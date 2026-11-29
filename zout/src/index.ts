@@ -94,3 +94,4 @@ export {
 } from "./adaptive";
 export { adaptiveTransition, sizeClassOf, type MeasureMode, type OrderReport, type ReorderMode, type SizeState } from "./adaptive-runtime";
 export { adaptivePanel, type ShellPanelVariant } from "./logic";
+export { loadZoutLocale } from "./locale";

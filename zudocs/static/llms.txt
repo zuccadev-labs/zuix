@@ -18,6 +18,7 @@
 - [CSP y Trusted Types](https://zuccadev-labs.github.io/zuix/docs/users/csp-y-trusted-types.md): Cómo usar la suite en una página con una política de seguridad de contenido estricta, y qué hace la suite con los datos que recibe.
 - [Conectar un editor visual](https://zuccadev-labs.github.io/zuix/docs/users/conectar-un-editor.md): Cómo un editor de páginas por bloques usa zuix: qué bloques hay y cómo se editan, en qué formato se guarda una página, cómo se pinta en un lienzo dentro de un iframe y cómo se exporta.
 - [Layouts adaptativos](https://zuccadev-labs.github.io/zuix/docs/users/layouts-adaptativos.md): Un layout responsive es el mismo layout estirado o plegado: las columnas se apilan, la sidebar pasa a cajón y poco más.
+- [Idiomas](https://zuccadev-labs.github.io/zuix/docs/users/idiomas.md): Cómo poner en otro idioma los textos que escriben los propios componentes: nombres accesibles, anuncios, botones de cierre, «Hoy», «3 resultados».
 
 ## Agentes
 
