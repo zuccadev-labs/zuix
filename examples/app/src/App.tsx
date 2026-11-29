@@ -61,6 +61,8 @@ import { Pickers } from "./screens/Pickers";
 import { AdaptiveScreen } from "./screens/Adaptive";
 import { CardsScreen } from "./screens/Cards";
 import { Infra } from "./screens/Infra";
+import { PagePieces } from "./screens/PagePieces";
+import { StudioScreen } from "./screens/Studio";
 
 const params = new URLSearchParams(window.location.search);
 const initialScreen: ScreenId = (() => {
@@ -264,6 +266,10 @@ export function App() {
       <Pickers />
     ) : active === "adaptive" ? (
       <AdaptiveScreen />
+    ) : active === "page" ? (
+      <PagePieces />
+    ) : active === "studio" ? (
+      <StudioScreen />
     ) : (
       <Editor />
     );

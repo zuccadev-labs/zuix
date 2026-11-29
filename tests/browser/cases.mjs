@@ -26,6 +26,7 @@ import reading from "./cases-reading.mjs";
 import listingCases from "./cases-listing.mjs";
 import adaptiveCases from "./cases-adaptive.mjs";
 import cardsCases from "./cases-cards.mjs";
+import pageCases from "./cases-page.mjs";
 import popoverApiCases from "./cases-popover-api.mjs";
 import rtlLocaleCases from "./cases-rtl-locale.mjs";
 import expressiveCases from "./cases-expressive.mjs";
@@ -295,6 +296,8 @@ const SCREENS = [
   "listing",
   "adaptive",
   "cards",
+  "page",
+  "studio",
 ];
 
 export const cases = [
@@ -676,8 +679,8 @@ export const cases = [
       await expectCount(
         page,
         ".z-palette__item",
-        42,
-        "42 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Pickers, Listing y Adaptive)",
+        44,
+        "44 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Pickers, Listing, Adaptive, Page y Studio)",
       );
       await settled(page);
       await shot(page, "overlay-palette");
@@ -3166,6 +3169,7 @@ export const cases = [
     rtlLocaleCases,
     expressiveCases,
     cardsCases,
+    pageCases,
   ].flatMap((build) => build(helpers())),
 
   // ───────────────────────────── DateField, TimeField y TimePicker ─────────────────────────────

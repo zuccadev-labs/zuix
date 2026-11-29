@@ -837,6 +837,36 @@ const messages: LocaleMessages<ZuiMessages> = {
     diskCount: "{count} {kind}",
     meter: "Belegter Speicher in {name}",
   },
+  audioPlayer: {
+    player: "Audioplayer", play: "Abspielen", pause: "Pausieren", seek: "Position",
+    back: "{seconds} Sekunden zurück", forward: "{seconds} Sekunden vor", speed: "Wiedergabegeschwindigkeit {rate}",
+  },
+  chatSearch: {
+    search: "In der Unterhaltung suchen", placeholder: "Nachrichten durchsuchen", count: "{current} von {total}", none: "Keine Ergebnisse",
+    previous: "Vorheriges Ergebnis", next: "Nächstes Ergebnis", close: "Suche schließen",
+  },
+  mentions: {
+    suggestions: "Vorschläge", loading: "Vorschläge werden geladen …", empty: "Keine Treffer",
+    error: "Vorschläge konnten nicht geladen werden", count: "{count} Vorschläge",
+  },
+  stackTrace: {
+    trace: "Stacktrace", copy: "Stacktrace kopieren", copied: "Stacktrace kopiert", copyFailed: "Kopieren fehlgeschlagen",
+    expand: "Frames anzeigen", collapse: "Frames ausblenden", library: "{count} Bibliotheks-Frames",
+    libraryOne: "{count} Bibliotheks-Frame", anonymous: "<anonymous>", frames: "Frames",
+  },
+  tableOfContents: { title: "Auf dieser Seite" },
+  topProgress: { loading: "Wird geladen", done: "Geladen" },
+  voiceInput: {
+    record: "Sprachnachricht aufnehmen", pause: "Aufnahme pausieren", resume: "Aufnahme fortsetzen", cancel: "Aufnahme abbrechen",
+    send: "Aufnahme senden", time: "Aufnahmedauer", recording: "Aufnahme läuft", paused: "Aufnahme pausiert",
+    cancelled: "Aufnahme abgebrochen", sent: "Aufnahme gesendet", unsupported: "Dieser Browser unterstützt keine Sprachaufnahme",
+    denied: "Der Zugriff auf das Mikrofon wurde verweigert. Erlaube ihn im Browser, um aufzunehmen.", failed: "Aufnahme konnte nicht gestartet werden",
+  },
+  webPreview: {
+    preview: "Webvorschau", address: "Adresse", back: "Zurück", forward: "Vorwärts", reload: "Neu laden",
+    open: "In neuem Tab öffnen", viewports: "Bildschirmgröße", desktop: "Desktop", tablet: "Tablet", mobile: "Mobil",
+    invalid: "Gib eine http- oder https-Adresse ein", empty: "Gib eine Adresse ein, um sie anzuzeigen",
+  },
   terminal: {
     terminal: "Terminal",
     output: "Terminalausgabe",
@@ -950,6 +980,10 @@ const de: LocalePack<typeof messages> = {
   id: "de",
   messages,
   same: [
+    "stackTrace.anonymous",
+    "webPreview.desktop",
+    "stackTrace.frames",
+    "webPreview.tablet",
     "deviceRoles.kvm",
     "deviceRoles.iot",
     "portPanel.connectors.rj45",

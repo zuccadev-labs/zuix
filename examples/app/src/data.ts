@@ -32,7 +32,9 @@ export type ScreenId =
   | "pickers"
   | "listing"
   | "adaptive"
-  | "cards";
+  | "cards"
+  | "page"
+  | "studio";
 
 export interface ScreenDef {
   id: ScreenId;
@@ -74,6 +76,8 @@ export const SCREENS: ScreenDef[] = [
   { id: "listing", title: "Listing", icon: "home-modern", hint: "Notifications, filters, prices, reviews and photos" },
   { id: "adaptive", title: "Adaptive", icon: "arrows-pointing-out", hint: "A template per size class, editable live" },
   { id: "cards", title: "Cards", icon: "rectangle-stack", hint: "Surfaces, pattern covers, products, people and pricing" },
+  { id: "page", title: "Page", icon: "bookmark", hint: "Contents, sticky bars, loading bar, views, mentions and search" },
+  { id: "studio", title: "Studio", icon: "wrench-screwdriver", hint: "Chat search, previews, voice, traces, audio and widgets" },
 ];
 
 export const isScreen = (value: string | null): value is ScreenId => SCREENS.some((s) => s.id === value);

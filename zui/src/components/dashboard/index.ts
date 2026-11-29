@@ -29,3 +29,4 @@ export { ProgressGoal, type ProgressGoalLabels, type ProgressGoalProps } from ".
 export { Tracker, type TrackerDay, type TrackerLabels, type TrackerProps, type TrackerStatus } from "./Tracker";
 export { BalanceCard, type BalanceCardProps, type BalanceAction } from "./BalanceCard";
 export { PaymentCard, type PaymentCardProps, type PaymentCardLabels } from "./PaymentCard";
+export { Widget, type WidgetLabels, type WidgetProps, type WidgetStatus } from "./Widget";

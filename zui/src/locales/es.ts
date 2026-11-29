@@ -836,6 +836,36 @@ const messages: LocaleMessages<ZuiMessages> = {
     diskCount: "{count} {kind}",
     meter: "Espacio usado en {name}",
   },
+  audioPlayer: {
+    player: "Reproductor de audio", play: "Reproducir", pause: "Pausar", seek: "Posición",
+    back: "Retroceder {seconds} segundos", forward: "Avanzar {seconds} segundos", speed: "Velocidad de reproducción {rate}",
+  },
+  chatSearch: {
+    search: "Buscar en la conversación", placeholder: "Buscar mensajes", count: "{current} de {total}", none: "Sin resultados",
+    previous: "Resultado anterior", next: "Resultado siguiente", close: "Cerrar la búsqueda",
+  },
+  mentions: {
+    suggestions: "Sugerencias", loading: "Cargando sugerencias…", empty: "Sin coincidencias",
+    error: "No se pudieron cargar las sugerencias", count: "{count} sugerencias",
+  },
+  stackTrace: {
+    trace: "Traza de la pila", copy: "Copiar la traza", copied: "Traza copiada", copyFailed: "No se pudo copiar",
+    expand: "Mostrar marcos", collapse: "Ocultar marcos", library: "{count} marcos de bibliotecas",
+    libraryOne: "{count} marco de biblioteca", anonymous: "<anonymous>", frames: "Marcos",
+  },
+  tableOfContents: { title: "En esta página" },
+  topProgress: { loading: "Cargando", done: "Cargado" },
+  voiceInput: {
+    record: "Grabar mensaje de voz", pause: "Pausar la grabación", resume: "Seguir grabando", cancel: "Cancelar la grabación",
+    send: "Enviar la grabación", time: "Tiempo de grabación", recording: "Grabando", paused: "Grabación en pausa",
+    cancelled: "Grabación cancelada", sent: "Grabación enviada", unsupported: "Este navegador no permite grabar la voz",
+    denied: "Se denegó el acceso al micrófono. Permítelo en el navegador para grabar.", failed: "No se pudo empezar a grabar",
+  },
+  webPreview: {
+    preview: "Vista previa web", address: "Dirección", back: "Atrás", forward: "Adelante", reload: "Recargar",
+    open: "Abrir en una pestaña nueva", viewports: "Tamaño de pantalla", desktop: "Escritorio", tablet: "Tableta", mobile: "Móvil",
+    invalid: "Escribe una dirección http o https", empty: "Escribe una dirección para verla",
+  },
   terminal: {
     terminal: "Terminal",
     output: "Salida del terminal",
@@ -949,6 +979,7 @@ const es: LocalePack<typeof messages> = {
   id: "es",
   messages,
   same: [
+    "stackTrace.anonymous",
     "deviceRoles.kvm",
     "deviceRoles.iot",
     "portPanel.connectors.rj45",

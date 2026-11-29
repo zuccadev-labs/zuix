@@ -7,6 +7,14 @@ import { DEFAULT_LABELS as AGENDA_LABELS } from "../core/agenda-view";
 import { PERPETUAL_LABELS } from "../core/agenda-year";
 import { AGENT_ANNOUNCE_LABELS } from "../core/agent-state";
 import { AGENT_PLAN_LABELS, AGENT_STATUS_LABELS, AI_LABELS, ARTIFACT_LABELS, SUGGESTIONS_LABELS, USAGE_METER_LABELS } from "../core/ai-widgets";
+import { AUDIO_PLAYER_LABELS } from "../core/audio-player-widget";
+import { CHAT_SEARCH_LABELS } from "../core/chat-search-widget";
+import { MENTIONS_LABELS } from "../core/mentions-widget";
+import { STACK_TRACE_LABELS } from "../core/stack-trace-widget";
+import { TOC_LABELS } from "../core/toc-widget";
+import { TOP_PROGRESS_LABELS } from "../core/top-progress";
+import { VOICE_INPUT_LABELS } from "../core/voice-input-widget";
+import { WEB_PREVIEW_LABELS } from "../core/web-preview-widget";
 import { CAROUSEL_LABELS } from "../core/carousel";
 import { CASCADER_LABELS } from "../core/cascader-widget";
 import { CATEGORY_BAR_LABELS } from "../core/category-bar";
@@ -137,6 +145,14 @@ export const messages = {
   linkKinds: LINK_LABELS,
   portPanel: PORT_PANEL_LABELS,
   storagePool: STORAGE_POOL_LABELS,
+  audioPlayer: AUDIO_PLAYER_LABELS,
+  chatSearch: CHAT_SEARCH_LABELS,
+  mentions: MENTIONS_LABELS,
+  stackTrace: STACK_TRACE_LABELS,
+  tableOfContents: TOC_LABELS,
+  topProgress: TOP_PROGRESS_LABELS,
+  voiceInput: VOICE_INPUT_LABELS,
+  webPreview: WEB_PREVIEW_LABELS,
   terminal: TERMINAL_LABELS,
   timeRange: TIME_RANGE_LABELS,
   timeline: TIMELINE_LABELS,

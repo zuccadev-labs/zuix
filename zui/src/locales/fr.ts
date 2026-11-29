@@ -839,6 +839,37 @@ const messages: LocaleMessages<ZuiMessages> = {
     diskCount: "{count} {kind}",
     meter: "Espace utilisé dans {name}",
   },
+  audioPlayer: {
+    player: "Lecteur audio", play: "Lire", pause: "Pause", seek: "Position",
+    back: "Reculer de {seconds} secondes", forward: "Avancer de {seconds} secondes", speed: "Vitesse de lecture {rate}",
+  },
+  chatSearch: {
+    search: "Rechercher dans la conversation", placeholder: "Rechercher des messages", count: "{current} sur {total}", none: "Aucun résultat",
+    previous: "Résultat précédent", next: "Résultat suivant", close: "Fermer la recherche",
+  },
+  mentions: {
+    suggestions: "Suggestions", loading: "Chargement des suggestions…", empty: "Aucune correspondance",
+    error: "Impossible de charger les suggestions", count: "{count} suggestions",
+  },
+  stackTrace: {
+    trace: "Pile d’appels", copy: "Copier la pile d’appels", copied: "Pile d’appels copiée", copyFailed: "Impossible de copier",
+    expand: "Afficher les cadres", collapse: "Masquer les cadres", library: "{count} cadres de bibliothèques",
+    libraryOne: "{count} cadre de bibliothèque", anonymous: "<anonymous>", frames: "Cadres",
+  },
+  tableOfContents: { title: "Sur cette page" },
+  topProgress: { loading: "Chargement", done: "Chargé" },
+  voiceInput: {
+    record: "Enregistrer un message vocal", pause: "Mettre l’enregistrement en pause", resume: "Reprendre l’enregistrement",
+    cancel: "Annuler l’enregistrement", send: "Envoyer l’enregistrement", time: "Durée de l’enregistrement", recording: "Enregistrement",
+    paused: "Enregistrement en pause", cancelled: "Enregistrement annulé", sent: "Enregistrement envoyé",
+    unsupported: "Ce navigateur ne permet pas d’enregistrer la voix",
+    denied: "L’accès au micro a été refusé. Autorisez-le dans le navigateur pour enregistrer.", failed: "Impossible de démarrer l’enregistrement",
+  },
+  webPreview: {
+    preview: "Aperçu web", address: "Adresse", back: "Précédent", forward: "Suivant", reload: "Recharger",
+    open: "Ouvrir dans un nouvel onglet", viewports: "Taille d’écran", desktop: "Ordinateur", tablet: "Tablette", mobile: "Mobile",
+    invalid: "Saisissez une adresse http ou https", empty: "Saisissez une adresse pour l’afficher",
+  },
   terminal: {
     terminal: "Terminal",
     output: "Sortie du terminal",
@@ -952,6 +983,11 @@ const fr: LocalePack<typeof messages> = {
   id: "fr",
   messages,
   same: [
+    "stackTrace.anonymous",
+    "mentions.suggestions",
+    "mentions.count",
+    "webPreview.mobile",
+    "audioPlayer.pause",
     "deviceRoles.kvm",
     "deviceRoles.iot",
     "portPanel.connectors.rj45",

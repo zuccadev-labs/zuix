@@ -17,6 +17,9 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
   `ModelPicker`) y retratos propios en `static/img/people` para sus vistas previas.
 - La guía «Diagramas de infraestructura» y las páginas del catálogo de `FolderCard`, `PortPanel`, `StoragePool`,
   `DiagramLegend`, `DeviceSummary`, `SpecList` y `Redact`, con `llms.txt` al día.
+- Páginas del catálogo de las piezas de página y de dominio de la 0.5 (TableOfContents, BackToTop, Affix,
+  TopProgress, DataView, OverflowList, Mentions, SearchView, Popconfirm, ChatSearch, WebPreview, Checkpoint,
+  VoiceInput, StackTrace, AudioPlayer, Waveform y Widget), con su vista previa sin React.
 - La guía «Conectar un editor visual» y la investigación del conector de editores, en el sitio y en `llms.txt`.
 - La guía «Layouts adaptativos» y las páginas de `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`,
   `AdaptiveTable` y `AdaptiveToolbar`.
