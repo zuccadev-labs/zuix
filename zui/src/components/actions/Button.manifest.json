@@ -14,10 +14,11 @@
         "outline",
         "ghost",
         "link",
-        "danger"
+        "danger",
+        "glass"
       ],
       "default": "secondary",
-      "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`)."
+      "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`). `glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
     },
     {
       "name": "size",
@@ -118,7 +119,10 @@
     "text-title",
     "button-tonal-bg",
     "button-tonal-bg-hover",
-    "button-tonal-fg"
+    "button-tonal-fg",
+    "media-chip-bg",
+    "media-fg",
+    "media-scrim"
   ],
   "classes": [
     "z-btn"

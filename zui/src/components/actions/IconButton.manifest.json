@@ -24,9 +24,11 @@
         "tonal",
         "outline",
         "ghost",
-        "danger"
+        "danger",
+        "glass"
       ],
-      "default": "ghost"
+      "default": "ghost",
+      "description": "`glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
     },
     {
       "name": "size",
@@ -119,7 +121,10 @@
     "control-height-xs",
     "control-height-xl",
     "control-radius-xl",
-    "radius-xs"
+    "radius-xs",
+    "media-chip-bg",
+    "media-fg",
+    "media-scrim"
   ],
   "classes": [
     "z-btn",

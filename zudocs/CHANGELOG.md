@@ -12,6 +12,9 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - La guía «Idiomas» en el sitio, y ejemplos con vista previa de las variantes de Material 3 Expressive (barra y
   anillo ondulados, botón tonal, grupo conectado, Slider desde el centro, etiqueta flotante, Modal a pantalla
   completa y FAB extendido por tallas).
+- Páginas del catálogo para las tarjetas de la 0.5 (`FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`,
+  `OfferCard`, `CardBanner`, `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard`,
+  `ModelPicker`) y retratos propios en `static/img/people` para sus vistas previas.
 - La guía «Conectar un editor visual» y la investigación del conector de editores, en el sitio y en `llms.txt`.
 - La guía «Layouts adaptativos» y las páginas de `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`,
   `AdaptiveTable` y `AdaptiveToolbar`.
@@ -39,6 +42,14 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
   externo con la documentación fuera de su configuración y lo comprueba.
 - `verify` rechaza una imagen relativa que sale de la carpeta de documentación: no está en la copia que se
   compila.
+### Cambiado
+
+- La portada usa las tarjetas de la 0.5: la composición del héroe es una tarjeta de cristal con halo y una tarjeta de
+  metal detrás; las cifras son StatTile elevadas con ficha de icono; cada categoría lleva una banda de portada con
+  patrón y tono y su ficha de icono, y las áreas de documentación son FeatureCard con patrón. Los patrones usan las
+  teselas de la hoja, sin semilla, para no sumar peso a la página.
+- El antetítulo de la portada de zuix ya no nombra la marca del sitio: «Suite de UI/UX de código abierto». La
+  plantilla sigue admitiendo `{brand}` en `home.eyebrow` para quien la use.
 
 ## [0.4.0] - 2026-11-23
 

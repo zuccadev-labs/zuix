@@ -70,6 +70,12 @@ const composer = {
   tools: "Herramientas",
   usage: "{used} de {limit} tokens ({percent})",
   stopped: "Detenido",
+  quoting: "Citando",
+  removeQuote: "Quitar la cita",
+  contexts: "Contexto",
+  dropTitle: "Suelta los archivos aquí",
+  dropHint: "Imágenes, documentos, audio y más",
+  recordingHint: "Grabando una nota de voz",
 };
 const perpetual = {
   title: "Calendario de una página",
@@ -806,6 +812,7 @@ const messages: LocaleMessages<ZuiMessages> = {
     nextGroup: "Persona siguiente",
     position: "Historia {index} de {count}, {author}",
   },
+  suggestions: { navigate: "para moverte", select: "para elegir", close: "para cerrar" },
   terminal: {
     terminal: "Terminal",
     output: "Salida del terminal",

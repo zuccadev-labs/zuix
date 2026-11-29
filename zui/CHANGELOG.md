@@ -12,7 +12,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   Lo usan `AdaptiveLayout` de zout y el conector del editor, que escribe el mismo marcado
   ([Layouts adaptativos](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/13-layouts-adaptativos.md)).
 - Idiomas: paquetes de textos para `en`, `es`, `pt` (de Brasil), `fr` y `de` que cubren todas las constantes
-  `*_LABELS` (910 claves), en `@zuccadev-labs/zuix-zui/locales/<id>`, uno por módulo para cargarlos bajo demanda (en
+  `*_LABELS` (925 claves), en `@zuccadev-labs/zuix-zui/locales/<id>`, uno por módulo para cargarlos bajo demanda (en
   el bundle de navegador, `zui.locale.<id>.js`). `LocaleProvider` y `useLocale` en React; `setLocale()` y el `lang`
   heredado en el modo DOM, que vuelve a pintar lo montado y escribe `lang` en `<html>`. Las `labels` por prop siguen
   mandando. Plurales con la sintaxis de ICU y `Intl.PluralRules`, listas con `Intl.ListFormat` (en inglés, la lista
@@ -23,6 +23,22 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   (también `data-origin` sin React), `Field` con `labelPlacement="floating"` y `Modal` con `fullScreen`
   (`compact` o `always`). El FAB extendido escala el texto con la talla y el menú del FAB pasa a una columna de
   acciones sin panel que entran escalonadas, con el «+» que gira a cierre.
+- Tarjetas de la 0.5 (apartado «Tarjetas» de la guía de zui):
+  - `Card` con `surface` (`plain`, `elevated`, `glass`, `tinted`, `neon`, `metal`), `tone`, `glow`, `grain` y `as`;
+    `CardHeader href` hace de la tarjeta entera un enlace (enlace extendido) con los demás controles por encima.
+  - `CardMedia placement="bleed"` con fundido de legibilidad (`scrim`, `tint`): el texto claro llega a 4.5:1 sobre
+    cualquier foto.
+  - `Backdrop` con siete patrones generados por semilla (`stars`, `triangles`, `plus`, `pixels`, `contours`, `grain`,
+    `halftone`), malla con semilla y `tone`. Motor en `core/pattern` (`patternSvg`, `patternUrl`, `patternVars`,
+    `meshVars`, `seedOf`) y `setBackdropPattern` en `/dom/effects`. Lo animable son propiedades registradas
+    (`--z-pattern-x`, `--z-pattern-y`, `--z-pattern-rotate`, `--z-pattern-scale`, `--z-pattern-k`).
+  - Componentes nuevos: `FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`, `OfferCard`, `CardBanner`,
+    `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard` y `ModelPicker`.
+  - `UserCard` con las variantes `profile`, `neon` y `portrait` y las props `tone`, `status` y `action`; `StatTile`
+    con `variant="elevated"`, `tone` y `layout="stacked"`; `Button` e `IconButton` con `variant="glass"`.
+  - `PromptInput` con `quote`, `contexts`, `voice`, `halo` y zona de soltar con borde punteado; barra de grabación
+    con rótulo y temporizador grande (también en `Composer`). `Suggestions` con `layout="list"`, `hints` y
+    `onDismiss`. Las entradas de `Menu` aceptan `appearance: "switch"`, `badge`, `media` e `indicator: "end"`.
 - Conector para editores visuales de páginas por bloques: `@zuccadev-labs/zuix-zui/editor` (sin React) y
   `@zuccadev-labs/zuix-zui/editor/react`. Lo describe
   [Conectar un editor visual](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/12-conectar-un-editor.md).

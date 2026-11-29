@@ -24,6 +24,7 @@ import charts from "./cases-charts.mjs";
 import reading from "./cases-reading.mjs";
 import listingCases from "./cases-listing.mjs";
 import adaptiveCases from "./cases-adaptive.mjs";
+import cardsCases from "./cases-cards.mjs";
 import popoverApiCases from "./cases-popover-api.mjs";
 import rtlLocaleCases from "./cases-rtl-locale.mjs";
 import expressiveCases from "./cases-expressive.mjs";
@@ -292,6 +293,7 @@ const SCREENS = [
   "flows",
   "listing",
   "adaptive",
+  "cards",
 ];
 
 export const cases = [
@@ -3161,6 +3163,7 @@ export const cases = [
     adaptiveCases,
     rtlLocaleCases,
     expressiveCases,
+    cardsCases,
   ].flatMap((build) => build(helpers())),
 
   // ───────────────────────────── DateField, TimeField y TimePicker ─────────────────────────────

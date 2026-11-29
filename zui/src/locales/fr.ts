@@ -71,6 +71,12 @@ const composer = {
   tools: "Outils",
   usage: "{used} sur {limit} jetons ({percent})",
   stopped: "Arrêté",
+  quoting: "Citation",
+  removeQuote: "Retirer la citation",
+  contexts: "Contexte",
+  dropTitle: "Déposez les fichiers ici",
+  dropHint: "Images, documents, audio et plus",
+  recordingHint: "Enregistrement d’un message vocal",
 };
 const perpetual = {
   title: "Calendrier sur une page",
@@ -809,6 +815,7 @@ const messages: LocaleMessages<ZuiMessages> = {
     nextGroup: "Personne suivante",
     position: "Story {index} sur {count}, {author}",
   },
+  suggestions: { navigate: "pour naviguer", select: "pour choisir", close: "pour fermer" },
   terminal: {
     terminal: "Terminal",
     output: "Sortie du terminal",
