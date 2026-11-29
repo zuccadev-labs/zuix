@@ -23,23 +23,13 @@
     {
       "name": "size",
       "type": "enum",
-      "values": [
-        "sm",
-        "md",
-        "lg"
-      ],
+      "values": ["sm", "md", "lg"],
       "default": "md"
     },
     {
       "name": "tone",
       "type": "enum",
-      "values": [
-        "accent",
-        "success",
-        "warning",
-        "danger",
-        "info"
-      ],
+      "values": ["accent", "success", "warning", "danger", "info"],
       "default": "accent"
     },
     {
@@ -51,10 +41,7 @@
     {
       "name": "orientation",
       "type": "enum",
-      "values": [
-        "horizontal",
-        "vertical"
-      ],
+      "values": ["horizontal", "vertical"],
       "default": "horizontal",
       "description": "`vertical` crece de abajo arriba y ocupa el alto del contenedor (mínimo 96 px)."
     },
@@ -71,19 +58,12 @@
     {
       "name": "variant",
       "type": "enum",
-      "values": [
-        "flat",
-        "wavy"
-      ],
+      "values": ["flat", "wavy"],
       "default": "flat",
       "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos."
     }
   ],
-  "states": [
-    "loading",
-    "complete",
-    "indeterminate"
-  ],
+  "states": ["loading", "complete", "indeterminate"],
   "tokens": [
     "fg-muted",
     "surface-3",
@@ -117,13 +97,7 @@
     "warning-solid",
     "warning-text"
   ],
-  "classes": [
-    "z-progress",
-    "z-progress__track",
-    "z-progress__fill",
-    "z-progress__segment",
-    "z-progress__value"
-  ],
+  "classes": ["z-progress", "z-progress__track", "z-progress__fill", "z-progress__segment", "z-progress__value"],
   "a11y": "role=\"progressbar\" con aria-valuenow (y aria-valuetext si se da); sin valor queda indeterminada. En vertical y por tramos sigue siendo una sola barra para las tecnologías de apoyo: los tramos son decorativos.",
   "examples": [
     {

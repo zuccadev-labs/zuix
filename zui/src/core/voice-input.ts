@@ -6,7 +6,11 @@ export type RecorderProblem = "unsupported" | "denied" | "failed";
 
 /** Qué falta para grabar en esta ventana; `null` si se puede intentar. */
 export function recorderSupport(view: unknown): RecorderProblem | null {
-  const w = view as { MediaRecorder?: unknown; navigator?: { mediaDevices?: { getUserMedia?: unknown } }; isSecureContext?: boolean } | null;
+  const w = view as {
+    MediaRecorder?: unknown;
+    navigator?: { mediaDevices?: { getUserMedia?: unknown } };
+    isSecureContext?: boolean;
+  } | null;
   if (!w || typeof w.MediaRecorder !== "function") return "unsupported";
   if (typeof w.navigator?.mediaDevices?.getUserMedia !== "function") return "unsupported";
   if (w.isSecureContext === false) return "unsupported";
@@ -48,7 +52,8 @@ export function recordedMs(clock: RecordingClock, now: number): number {
   return Math.max(0, end - clock.startedAt - clock.pausedMs);
 }
 
-export const pauseClock = (clock: RecordingClock, now: number): RecordingClock => (clock.pausedAt === null ? { ...clock, pausedAt: now } : clock);
+export const pauseClock = (clock: RecordingClock, now: number): RecordingClock =>
+  clock.pausedAt === null ? { ...clock, pausedAt: now } : clock;
 
 export const resumeClock = (clock: RecordingClock, now: number): RecordingClock =>
   clock.pausedAt === null ? clock : { ...clock, pausedMs: clock.pausedMs + Math.max(0, now - clock.pausedAt), pausedAt: null };

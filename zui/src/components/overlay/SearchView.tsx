@@ -103,7 +103,13 @@ export function SearchView({
       </button>
       <dialog className="z-searchview__view" id={viewId} aria-label={label} data-state="closed">
         <div className="z-searchview__header">
-          <button type="button" className="z-btn z-btn--ghost z-btn--icon z-searchview__back" data-size="md" aria-label={labels.back} title={labels.back}>
+          <button
+            type="button"
+            className="z-btn z-btn--ghost z-btn--icon z-searchview__back"
+            data-size="md"
+            aria-label={labels.back}
+            title={labels.back}
+          >
             <Icon name="arrow-left" size={18} />
           </button>
           <input
@@ -115,7 +121,13 @@ export function SearchView({
             autoComplete="off"
             enterKeyHint="search"
           />
-          <button type="button" className="z-btn z-btn--ghost z-btn--icon z-searchview__clear" data-size="md" aria-label={labels.clear} title={labels.clear}>
+          <button
+            type="button"
+            className="z-btn z-btn--ghost z-btn--icon z-searchview__clear"
+            data-size="md"
+            aria-label={labels.clear}
+            title={labels.clear}
+          >
             <Icon name="x-mark" size={18} />
           </button>
         </div>

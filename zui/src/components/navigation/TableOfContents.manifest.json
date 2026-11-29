@@ -59,14 +59,7 @@
       "description": "title («On this page»): nombre de la navegación y título visible."
     }
   ],
-  "states": [
-    "rest",
-    "hover",
-    "focus",
-    "current",
-    "compact",
-    "open"
-  ],
+  "states": ["rest", "hover", "focus", "current", "compact", "open"],
   "tokens": [
     "fg",
     "fg-muted",

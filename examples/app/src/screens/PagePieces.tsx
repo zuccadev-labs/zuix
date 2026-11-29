@@ -99,7 +99,9 @@ export function PagePieces() {
           <section aria-labelledby="pg-progress">
             <Stack gap={3}>
               <h2 id="pg-progress">Loading bar</h2>
-              <p>The bar at the top follows <code>topProgress</code>: start, trickle and done, as NProgress does.</p>
+              <p>
+                The bar at the top follows <code>topProgress</code>: start, trickle and done, as NProgress does.
+              </p>
               <Inline gap={2}>
                 <Button size="sm" onClick={() => topProgress.set(0.5)} data-testid="pg-half">
                   Set 50%
@@ -142,7 +144,10 @@ export function PagePieces() {
               <h2 id="pg-overflow">Overflow</h2>
               <p>Resize the window: what does not fit moves to the «+N» menu.</p>
               <div data-testid="pg-overflow">
-                <OverflowList label="Workspace sections" items={SECTIONS_NAV.map((s) => ({ ...s, onSelect: () => setLog(`Opened ${s.label}`) }))} />
+                <OverflowList
+                  label="Workspace sections"
+                  items={SECTIONS_NAV.map((s) => ({ ...s, onSelect: () => setLog(`Opened ${s.label}`) }))}
+                />
               </div>
               <p aria-live="polite" data-testid="pg-log">
                 {log}
@@ -160,14 +165,31 @@ export function PagePieces() {
                 ]}
                 onSelect={(item) => setChosen((list) => [...list.filter((c) => c.id !== item.id), item])}
               >
-                <Textarea aria-label="Comment" placeholder="Type @ for people or # for channels" rows={3} value={comment} onChange={(e) => setComment(e.target.value)} data-testid="pg-comment" />
+                <Textarea
+                  aria-label="Comment"
+                  placeholder="Type @ for people or # for channels"
+                  rows={3}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  data-testid="pg-comment"
+                />
               </Mentions>
               <Inline gap={2}>
                 <Button
                   size="sm"
                   variant="primary"
                   onClick={() => {
-                    setSent(encodeMentions(encodeMentions(comment, chosen.filter((c) => c.trigger === "@"), "@"), chosen.filter((c) => c.trigger === "#"), "#"));
+                    setSent(
+                      encodeMentions(
+                        encodeMentions(
+                          comment,
+                          chosen.filter((c) => c.trigger === "@"),
+                          "@",
+                        ),
+                        chosen.filter((c) => c.trigger === "#"),
+                        "#",
+                      ),
+                    );
                     setComment("");
                   }}
                 >
@@ -210,7 +232,9 @@ export function PagePieces() {
                         title={`Delete ${p.name}?`}
                         description="Its history goes with it."
                         confirmLabel="Delete"
-                        onConfirm={() => new Promise((r) => setTimeout(r, 400)).then(() => setRows((list) => list.filter((x) => x.id !== p.id)))}
+                        onConfirm={() =>
+                          new Promise((r) => setTimeout(r, 400)).then(() => setRows((list) => list.filter((x) => x.id !== p.id)))
+                        }
                         trigger={
                           <Button size="sm" variant="ghost" icon="trash" data-testid={`pg-delete-${p.id}`}>
                             Delete

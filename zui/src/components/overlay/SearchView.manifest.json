@@ -50,11 +50,7 @@
     {
       "name": "mode",
       "type": "enum",
-      "values": [
-        "auto",
-        "fullscreen",
-        "docked"
-      ],
+      "values": ["auto", "fullscreen", "docked"],
       "default": "auto",
       "description": "`auto`: pantalla completa por debajo de 600 px y acoplada por encima."
     },
@@ -69,13 +65,7 @@
       "description": "back y clear, en inglés por defecto."
     }
   ],
-  "states": [
-    "rest",
-    "hover",
-    "focus",
-    "open",
-    "filled"
-  ],
+  "states": ["rest", "hover", "focus", "open", "filled"],
   "tokens": [
     "control-bg",
     "control-bg-hover",

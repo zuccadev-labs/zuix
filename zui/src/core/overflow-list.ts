@@ -10,7 +10,14 @@ export type OverflowSide = "end" | "start";
  * (`moreWidth`), con `gap` entre cada dos. Nunca menos de `minVisible` ni más de los que hay. Con `side = "start"`
  * se recorta por el principio (los que quedan son los últimos).
  */
-export function fitCount(widths: readonly number[], available: number, gap = 0, moreWidth = 0, minVisible = 0, side: OverflowSide = "end"): number {
+export function fitCount(
+  widths: readonly number[],
+  available: number,
+  gap = 0,
+  moreWidth = 0,
+  minVisible = 0,
+  side: OverflowSide = "end",
+): number {
   const list = (side === "start" ? [...widths].reverse() : [...widths]).map((w) => (Number.isFinite(w) && w > 0 ? w : 0));
   const n = list.length;
   const space = Number.isFinite(available) ? Math.max(0, available) : 0;
@@ -53,7 +60,8 @@ export function attachOverflowList(root: HTMLElement, host: OverflowHost): () =>
     const list = items(root);
     const more = root.querySelector<HTMLElement>(":scope > .z-overflow-list__more");
     const style = getComputedStyle(root);
-    const available = root.clientWidth - (Number.parseFloat(style.paddingInlineStart) || 0) - (Number.parseFloat(style.paddingInlineEnd) || 0);
+    const available =
+      root.clientWidth - (Number.parseFloat(style.paddingInlineStart) || 0) - (Number.parseFloat(style.paddingInlineEnd) || 0);
     const gap = Number.parseFloat(style.columnGap) || 0;
     const count = fitCount(
       list.map((el) => el.getBoundingClientRect().width),
@@ -79,11 +87,13 @@ export function attachOverflowList(root: HTMLElement, host: OverflowHost): () =>
   };
   observeAll();
   // Elementos que se añaden o se quitan: se observan y se vuelve a medir.
-  const mutations = View?.MutationObserver ? new View.MutationObserver(() => {
-    observeAll();
-    last = -1;
-    schedule();
-  }) : null;
+  const mutations = View?.MutationObserver
+    ? new View.MutationObserver(() => {
+        observeAll();
+        last = -1;
+        schedule();
+      })
+    : null;
   mutations?.observe(root, { childList: true });
   if (!observer) View?.addEventListener("resize", schedule);
   measure();

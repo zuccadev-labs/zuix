@@ -99,7 +99,8 @@ function syncRange(group: HTMLElement, announce: boolean): void {
       badge.dataset.tone = "info";
       badge.dataset.variant = "soft";
       badge.dataset.size = "md";
-      const description = group.dataset.overnightDescription ?? localize("timeRange", TIME_RANGE_LABELS, localeOf(group)).overnightDescription;
+      const description =
+        group.dataset.overnightDescription ?? localize("timeRange", TIME_RANGE_LABELS, localeOf(group)).overnightDescription;
       badge.title = description;
       setMarkup(badge, '<z-icon name="moon" size="12"></z-icon><span aria-hidden="true"></span><span class="z-sr-only"></span>');
       badge.children[1]!.textContent = group.dataset.overnightLabel ?? localize("timeRange", TIME_RANGE_LABELS, localeOf(group)).overnight;

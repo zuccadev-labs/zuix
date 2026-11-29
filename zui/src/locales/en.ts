@@ -6,7 +6,14 @@ import { ACTIVITY_LABELS } from "../core/activity";
 import { DEFAULT_LABELS as AGENDA_LABELS } from "../core/agenda-view";
 import { PERPETUAL_LABELS } from "../core/agenda-year";
 import { AGENT_ANNOUNCE_LABELS } from "../core/agent-state";
-import { AGENT_PLAN_LABELS, AGENT_STATUS_LABELS, AI_LABELS, ARTIFACT_LABELS, SUGGESTIONS_LABELS, USAGE_METER_LABELS } from "../core/ai-widgets";
+import {
+  AGENT_PLAN_LABELS,
+  AGENT_STATUS_LABELS,
+  AI_LABELS,
+  ARTIFACT_LABELS,
+  SUGGESTIONS_LABELS,
+  USAGE_METER_LABELS,
+} from "../core/ai-widgets";
 import { AUDIO_PLAYER_LABELS } from "../core/audio-player-widget";
 import { CHAT_SEARCH_LABELS } from "../core/chat-search-widget";
 import { MENTIONS_LABELS } from "../core/mentions-widget";

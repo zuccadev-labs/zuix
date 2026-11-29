@@ -20,13 +20,7 @@
       "description": "suggestions, loading, empty, error y count («{count} suggestions»), en inglés por defecto."
     }
   ],
-  "states": [
-    "closed",
-    "open",
-    "loading",
-    "empty",
-    "error"
-  ],
+  "states": ["closed", "open", "loading", "empty", "error"],
   "tokens": [
     "popup-bg",
     "popup-radius",

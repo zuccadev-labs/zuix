@@ -218,10 +218,30 @@ export function CardsScreen() {
                 />
               </Grid>
               <Grid min={170} gap={5} className="app-cards-grid">
-                <UserCard variant="neon" tone="success" user={{ name: "Emma Reynolds", role: "Engineer", bio: "Vue.js expert", cover: ana }} href="#emma" />
-                <UserCard variant="neon" tone="info" user={{ name: "Fuwad Muhammed", role: "Designer", bio: "Visually astute", cover: leo }} href="#fuwad" />
-                <UserCard variant="neon" tone="danger" user={{ name: "Zainab Malik", role: "Marketing", bio: "Execution expert", cover: mia }} href="#zainab" />
-                <UserCard variant="neon" tone="warning" user={{ name: "Ethan Thompson", role: "Accountant", bio: "Insightful analysis", cover: sam }} href="#ethan" />
+                <UserCard
+                  variant="neon"
+                  tone="success"
+                  user={{ name: "Emma Reynolds", role: "Engineer", bio: "Vue.js expert", cover: ana }}
+                  href="#emma"
+                />
+                <UserCard
+                  variant="neon"
+                  tone="info"
+                  user={{ name: "Fuwad Muhammed", role: "Designer", bio: "Visually astute", cover: leo }}
+                  href="#fuwad"
+                />
+                <UserCard
+                  variant="neon"
+                  tone="danger"
+                  user={{ name: "Zainab Malik", role: "Marketing", bio: "Execution expert", cover: mia }}
+                  href="#zainab"
+                />
+                <UserCard
+                  variant="neon"
+                  tone="warning"
+                  user={{ name: "Ethan Thompson", role: "Accountant", bio: "Insightful analysis", cover: sam }}
+                  href="#ethan"
+                />
               </Grid>
               <Grid min={170} gap={5} className="app-cards-grid">
                 {[
@@ -252,7 +272,14 @@ export function CardsScreen() {
                 icon="clock"
                 message={
                   <>
-                    Closes in <Countdown to="2026-11-26T11:08:11Z" now={NOW} variant="inline" units={["hours", "minutes", "seconds"]} locale="en-US" />
+                    Closes in{" "}
+                    <Countdown
+                      to="2026-11-26T11:08:11Z"
+                      now={NOW}
+                      variant="inline"
+                      units={["hours", "minutes", "seconds"]}
+                      locale="en-US"
+                    />
                   </>
                 }
               >
@@ -339,7 +366,12 @@ export function CardsScreen() {
                 tone="success"
                 name="Basic"
                 price={{ amount: 29, currency: "USD", locale: "en-US", period: "/ month" }}
-                features={[{ label: "3 projects" }, { label: "Community support" }, { label: "Custom brands", included: false }, { label: "Audit log", included: false }]}
+                features={[
+                  { label: "3 projects" },
+                  { label: "Community support" },
+                  { label: "Custom brands", included: false },
+                  { label: "Audit log", included: false },
+                ]}
                 action={<Button>Choose Basic</Button>}
               />
               <PricingCard
@@ -348,14 +380,24 @@ export function CardsScreen() {
                 tone="info"
                 name="Professional"
                 price={{ amount: 39, currency: "USD", locale: "en-US", period: "/ month" }}
-                features={[{ label: "Unlimited projects" }, { label: "Priority support" }, { label: "Custom brands" }, { label: "Audit log", included: false }]}
+                features={[
+                  { label: "Unlimited projects" },
+                  { label: "Priority support" },
+                  { label: "Custom brands" },
+                  { label: "Audit log", included: false },
+                ]}
                 action={<Button variant="primary">Choose Professional</Button>}
               />
               <PricingCard
                 tone={5}
                 name="Business"
                 price={{ amount: 49, currency: "USD", locale: "en-US", period: "/ month" }}
-                features={[{ label: "Unlimited projects" }, { label: "Dedicated support" }, { label: "Custom brands" }, { label: "Audit log" }]}
+                features={[
+                  { label: "Unlimited projects" },
+                  { label: "Dedicated support" },
+                  { label: "Custom brands" },
+                  { label: "Audit log" },
+                ]}
                 action={<Button>Choose Business</Button>}
               />
             </PricingTable>
@@ -445,7 +487,14 @@ export function CardsScreen() {
                 <p className="app-filters__row" id="place-label">
                   Type of place
                 </p>
-                <RadioGroup aria-labelledby="place-label" variant="card" orientation="horizontal" value={place} onValueChange={setPlace} className="app-filters__places">
+                <RadioGroup
+                  aria-labelledby="place-label"
+                  variant="card"
+                  orientation="horizontal"
+                  value={place}
+                  onValueChange={setPlace}
+                  className="app-filters__places"
+                >
                   <Radio value="hotel">
                     <Icon name="building-office" size={18} /> Hotel
                   </Radio>
@@ -464,7 +513,14 @@ export function CardsScreen() {
                     </strong>
                   </p>
                   <RangeHistogram values={buckets} selected={[bucketOf(price[0]!), bucketOf(price[1]!)]} />
-                  <Slider min={0} max={2000} step={50} value={price} onValueChange={setPrice} thumbLabels={["Minimum price", "Maximum price"]} />
+                  <Slider
+                    min={0}
+                    max={2000}
+                    step={50}
+                    value={price}
+                    onValueChange={setPrice}
+                    thumbLabels={["Minimum price", "Maximum price"]}
+                  />
                 </div>
                 <div className="app-filters__row app-filters__stack">
                   <span aria-hidden="true">Hotel class</span>
@@ -510,7 +566,11 @@ export function CardsScreen() {
                   layout="list"
                   hints
                   label="Follow-up questions"
-                  items={["How should AI show uncertainty?", "Which UI elements build trust in AI responses?", "What signals make AI responses feel reliable?"]}
+                  items={[
+                    "How should AI show uncertainty?",
+                    "Which UI elements build trust in AI responses?",
+                    "What signals make AI responses feel reliable?",
+                  ]}
                 />
                 <PromptInput
                   id="cd-prompt"
@@ -527,7 +587,11 @@ export function CardsScreen() {
                 />
               </Card>
               <Stack gap={6}>
-                <PromptInput halo placeholder="Get a detailed report…" contexts={[{ id: "onboarding", label: "Onboarding meeting", icon: "calendar-days" }]} />
+                <PromptInput
+                  halo
+                  placeholder="Get a detailed report…"
+                  contexts={[{ id: "onboarding", label: "Onboarding meeting", icon: "calendar-days" }]}
+                />
                 <div className="app-model">
                   <ModelPicker
                     className="cd-model"

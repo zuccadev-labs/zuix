@@ -96,7 +96,7 @@ function watchHeadings(root: HTMLElement, host: WidgetHost<Config, State>): Spy 
     // Banda de 1 px en la línea de lectura: avisa cuando un encabezado la cruza en cualquier sentido.
     observer = new View(schedule, {
       root: scroller,
-      rootMargin: `${-line}px 0px ${-(Math.max(0, m.height - line - 1))}px 0px`,
+      rootMargin: `${-line}px 0px ${-Math.max(0, m.height - line - 1)}px 0px`,
       threshold: [0, 1],
     });
     for (const t of targets) if (t) observer.observe(t);
@@ -136,7 +136,8 @@ export function goToSection(root: HTMLElement, id: string, offset: number, smoot
   const top = target.getBoundingClientRect().top - m.viewTop + m.top - Math.max(0, offset);
   scrollToPosition(scroller, doc, top, scrollBehaviorFor(reducedMotion(), smooth));
   const view = doc.defaultView;
-  if (view && view.location.hash !== `#${encodeURIComponent(id)}`) view.history?.pushState?.(view.history.state, "", `#${encodeURIComponent(id)}`);
+  if (view && view.location.hash !== `#${encodeURIComponent(id)}`)
+    view.history?.pushState?.(view.history.state, "", `#${encodeURIComponent(id)}`);
   focusTarget(target);
   return true;
 }
@@ -256,7 +257,11 @@ export const tableOfContentsWidget: Widget<TableOfContentsProps, Config, State> 
     if (fromLinks.length && !linkItems.has(el)) linkItems.set(el, fromLinks);
     return {
       items: Array.isArray(json.items) ? (json.items as TocItem[]) : linkItems.get(el),
-      defaultActive: d.active ?? (links.find((a) => a.getAttribute("aria-current") === "true") ? fragmentId(links.find((a) => a.getAttribute("aria-current") === "true")!.getAttribute("href")) : undefined),
+      defaultActive:
+        d.active ??
+        (links.find((a) => a.getAttribute("aria-current") === "true")
+          ? fragmentId(links.find((a) => a.getAttribute("aria-current") === "true")!.getAttribute("href"))
+          : undefined),
       compact: yes(d.compact),
       defaultOpen: yes(d.open),
       offset: num(d.offset, 0),

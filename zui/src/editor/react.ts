@@ -98,7 +98,10 @@ function adaptiveProps(node: { type: string; adaptive?: AdaptiveSpec }, props: R
   if (!map) return;
   if (node.type === "AdaptiveTabs" || node.type === "AdaptiveTable") props.adaptive = { ...map, ...(props.adaptive as object) };
   else if (node.type === "AdaptiveToolbar" && Array.isArray(props.actions))
-    props.actions = props.actions.map((action: Record<string, unknown>) => ({ ...action, adaptive: { ...map, ...(action.adaptive as object) } }));
+    props.actions = props.actions.map((action: Record<string, unknown>) => ({
+      ...action,
+      adaptive: { ...map, ...(action.adaptive as object) },
+    }));
 }
 
 /** El documento como un elemento de React (un fragmento con los bloques del cuerpo). */
@@ -132,9 +135,7 @@ function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): R
     const children =
       node.type === "AdaptiveLayout" && item
         ? kids.map((kid) =>
-            isText(kid)
-              ? kid.text
-              : createElement(item, { key: kid.id, id: kid.id, adaptive: kid.adaptive }, one(kid, blocks, o)),
+            isText(kid) ? kid.text : createElement(item, { key: kid.id, id: kid.id, adaptive: kid.adaptive }, one(kid, blocks, o)),
           )
         : nodes(kids, blocks, o);
     return createElement(component, props, ...(children.length ? children : []));

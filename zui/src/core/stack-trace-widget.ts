@@ -109,7 +109,13 @@ export const stackTraceWidget: Widget<StackTraceProps, Config, State> = {
           { class: "z-stack-trace__group", key: `g${g.start}`, "data-open": on(open) },
           h(
             "button",
-            { type: "button", class: "z-stack-trace__toggle-group", "aria-expanded": String(open), "aria-controls": groupId, "data-start": g.start },
+            {
+              type: "button",
+              class: "z-stack-trace__toggle-group",
+              "aria-expanded": String(open),
+              "aria-controls": groupId,
+              "data-start": g.start,
+            },
             h("span", { class: "z-stack-trace__chevron", "aria-hidden": "true" }, icon("chevron-right", 12)),
             fill(g.frames.length === 1 ? labels.libraryOne : labels.library, { count: g.frames.length }),
           ),
@@ -136,7 +142,13 @@ export const stackTraceWidget: Widget<StackTraceProps, Config, State> = {
         ),
         h(
           "button",
-          { type: "button", class: "z-btn z-btn--ghost z-btn--icon z-stack-trace__copy", "data-size": "sm", "aria-label": labels.copy, title: labels.copy },
+          {
+            type: "button",
+            class: "z-btn z-btn--ghost z-btn--icon z-stack-trace__copy",
+            "data-size": "sm",
+            "aria-label": labels.copy,
+            title: labels.copy,
+          },
           icon("copy", 16),
         ),
         parsed.frames.length
@@ -156,7 +168,11 @@ export const stackTraceWidget: Widget<StackTraceProps, Config, State> = {
           : null,
       ),
       parsed.frames.length
-        ? h("ol", { class: "z-stack-trace__frames", id: framesId, key: "frames", "aria-label": labels.frames, hidden: !s.open || undefined }, ...rows)
+        ? h(
+            "ol",
+            { class: "z-stack-trace__frames", id: framesId, key: "frames", "aria-label": labels.frames, hidden: !s.open || undefined },
+            ...rows,
+          )
         : null,
     );
   },

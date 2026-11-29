@@ -23,12 +23,7 @@
     {
       "name": "size",
       "type": "enum",
-      "values": [
-        "sm",
-        "md",
-        "lg",
-        "xl"
-      ],
+      "values": ["sm", "md", "lg", "xl"],
       "default": "md",
       "description": "24, 40, 64 y 96 px. En `sm` no hay contenido central."
     },
@@ -40,13 +35,7 @@
     {
       "name": "tone",
       "type": "enum",
-      "values": [
-        "accent",
-        "success",
-        "warning",
-        "danger",
-        "info"
-      ],
+      "values": ["accent", "success", "warning", "danger", "info"],
       "default": "accent"
     },
     {
@@ -68,19 +57,12 @@
     {
       "name": "variant",
       "type": "enum",
-      "values": [
-        "flat",
-        "wavy"
-      ],
+      "values": ["flat", "wavy"],
       "default": "flat",
       "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible."
     }
   ],
-  "states": [
-    "loading",
-    "complete",
-    "indeterminate"
-  ],
+  "states": ["loading", "complete", "indeterminate"],
   "tokens": [
     "accent",
     "success",
@@ -94,11 +76,7 @@
     "duration-slow",
     "ease-standard"
   ],
-  "classes": [
-    "z-progress-ring",
-    "z-progress-ring__bar",
-    "z-progress-ring__content"
-  ],
+  "classes": ["z-progress-ring", "z-progress-ring__bar", "z-progress-ring__content"],
   "a11y": "El <progress> nativo da el rol progressbar, el valor y el estado indeterminado (sin `value`). El centro repite el valor y va con aria-hidden; si lo muestra de otra forma, `valueText` lo da como aria-valuetext. Con colores forzados, el anillo se pinta con CanvasText sobre GrayText. El giro indeterminado se ralentiza con prefers-reduced-motion y la transición del valor solo se anima sin esa preferencia.",
   "examples": [
     {

@@ -59,7 +59,10 @@ export interface ProgressController {
 }
 
 export function createProgress(options: ProgressOptions = {}): ProgressController {
-  const timers = options.timers ?? { set: (fn, ms) => setTimeout(fn, ms), clear: (id) => clearTimeout(id as ReturnType<typeof setTimeout>) };
+  const timers = options.timers ?? {
+    set: (fn, ms) => setTimeout(fn, ms),
+    clear: (id) => clearTimeout(id as ReturnType<typeof setTimeout>),
+  };
   const minimum = Math.max(0, Math.min(0.5, options.minimum ?? 0.08));
   const trickleMs = Math.max(16, options.trickleMs ?? 300);
   const doneMs = Math.max(0, options.doneMs ?? 400);

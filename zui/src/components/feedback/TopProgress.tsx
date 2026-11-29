@@ -1,6 +1,11 @@
 "use client";
 import type { Ref } from "react";
-import { topProgressWidget, type ProgressController, type TopProgressLabels, type TopProgressProps as CoreProps } from "../../core/top-progress";
+import {
+  topProgressWidget,
+  type ProgressController,
+  type TopProgressLabels,
+  type TopProgressProps as CoreProps,
+} from "../../core/top-progress";
 import { useWidget } from "../agenda/vtree";
 import { withRef } from "../../react-compat";
 

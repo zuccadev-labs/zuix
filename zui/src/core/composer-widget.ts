@@ -1087,7 +1087,10 @@ function makeWidget(root: "z-composer" | "z-prompt-input", kind: "chat" | "promp
   return {
     root,
     configure: (p) => {
-      const labels = { ...(kind === "prompt" ? localize("promptInput", PROMPT_INPUT_LABELS) : localize("composer", COMPOSER_LABELS)), ...p.labels };
+      const labels = {
+        ...(kind === "prompt" ? localize("promptInput", PROMPT_INPUT_LABELS) : localize("composer", COMPOSER_LABELS)),
+        ...p.labels,
+      };
       const triggers =
         p.mentions?.trigger === undefined ? ["@"] : typeof p.mentions.trigger === "string" ? [p.mentions.trigger] : p.mentions.trigger;
       return {

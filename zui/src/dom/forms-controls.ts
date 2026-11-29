@@ -296,7 +296,10 @@ const repainting = new WeakSet<HTMLElement>();
 
 function reorderLabels(zone: HTMLElement): ReorderLabels {
   try {
-    return { ...localize("reorder", REORDER_LABELS, localeOf(zone)), ...(JSON.parse(zone.dataset.reorderLabels ?? "{}") as Partial<ReorderLabels>) };
+    return {
+      ...localize("reorder", REORDER_LABELS, localeOf(zone)),
+      ...(JSON.parse(zone.dataset.reorderLabels ?? "{}") as Partial<ReorderLabels>),
+    };
   } catch {
     return localize("reorder", REORDER_LABELS, localeOf(zone));
   }

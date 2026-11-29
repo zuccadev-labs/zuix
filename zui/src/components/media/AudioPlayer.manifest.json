@@ -42,13 +42,7 @@
     {
       "name": "rates",
       "type": "number[]",
-      "default": [
-        1,
-        1.25,
-        1.5,
-        2,
-        0.75
-      ],
+      "default": [1, 1.25, 1.5, 2, 0.75],
       "description": "Velocidades que recorre el botón."
     },
     {
@@ -81,23 +75,8 @@
       "description": "player, play, pause, seek, back («Back {seconds} seconds»), forward y speed («Playback speed {rate}»), en inglés por defecto."
     }
   ],
-  "states": [
-    "paused",
-    "playing",
-    "loading",
-    "disabled"
-  ],
-  "tokens": [
-    "surface",
-    "line",
-    "panel-radius",
-    "accent",
-    "line-strong",
-    "fg",
-    "fg-muted",
-    "text-caption",
-    "text-small"
-  ],
+  "states": ["paused", "playing", "loading", "disabled"],
+  "tokens": ["surface", "line", "panel-radius", "accent", "line-strong", "fg", "fg-muted", "text-caption", "text-small"],
   "classes": [
     "z-audio-player",
     "z-audio-player__play",

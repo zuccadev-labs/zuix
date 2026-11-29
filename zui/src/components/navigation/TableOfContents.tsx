@@ -1,6 +1,11 @@
 "use client";
 import type { Ref } from "react";
-import { tableOfContentsWidget, type TableOfContentsLabels, type TableOfContentsProps as CoreProps, type TocItem } from "../../core/toc-widget";
+import {
+  tableOfContentsWidget,
+  type TableOfContentsLabels,
+  type TableOfContentsProps as CoreProps,
+  type TocItem,
+} from "../../core/toc-widget";
 import { useWidget } from "../agenda/vtree";
 import { withRef } from "../../react-compat";
 

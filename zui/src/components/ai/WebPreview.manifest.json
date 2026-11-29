@@ -38,21 +38,13 @@
     {
       "name": "viewport",
       "type": "enum",
-      "values": [
-        "desktop",
-        "tablet",
-        "mobile"
-      ],
+      "values": ["desktop", "tablet", "mobile"],
       "description": "Controlado."
     },
     {
       "name": "defaultViewport",
       "type": "enum",
-      "values": [
-        "desktop",
-        "tablet",
-        "mobile"
-      ],
+      "values": ["desktop", "tablet", "mobile"],
       "default": "desktop"
     },
     {
@@ -77,24 +69,8 @@
       "description": "preview, address, back, forward, reload, open, viewports, desktop, tablet, mobile, invalid y empty, en inglés por defecto."
     }
   ],
-  "states": [
-    "empty",
-    "loading",
-    "loaded",
-    "invalid"
-  ],
-  "tokens": [
-    "surface",
-    "surface-2",
-    "surface-3",
-    "canvas",
-    "line",
-    "panel-radius",
-    "danger-soft",
-    "danger-text",
-    "accent",
-    "font-mono"
-  ],
+  "states": ["empty", "loading", "loaded", "invalid"],
+  "tokens": ["surface", "surface-2", "surface-3", "canvas", "line", "panel-radius", "danger-soft", "danger-text", "accent", "font-mono"],
   "classes": [
     "z-web-preview",
     "z-web-preview__bar",

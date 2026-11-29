@@ -3,7 +3,15 @@
 
 import { DOCUMENT_JSON_SCHEMA } from "./document-schema";
 import { type SchemaError, pointerOf, validateSchema } from "./json-schema";
-import { type AdaptiveTemplates, SIZE_CLASS_NAMES, normalizeVariant, resolveAdaptive, resolveTemplate, templateAreas, templateProblems } from "./adaptive";
+import {
+  type AdaptiveTemplates,
+  SIZE_CLASS_NAMES,
+  normalizeVariant,
+  resolveAdaptive,
+  resolveTemplate,
+  templateAreas,
+  templateProblems,
+} from "./adaptive";
 import { accepts } from "./render";
 import { CHILDREN, slotsOf, textOf, walk } from "./tree";
 import { type Catalog, type CatalogBlock, DOCUMENT_SCHEMA_VERSION, type JsonSchema, type PageNode, isText } from "./types";

@@ -239,5 +239,11 @@ const put = (t: string, v: Record<string, string | number>) => format(t, v, { mi
 
 /** Texto de posición de una pieza (columnas y filas desde 1). */
 export function describeItem(item: GridItem, name: string, labels: Partial<GridLabels> = {}): string {
-  return put(labels.position ?? localize("dashboardGrid", GRID_LABELS).position, { name, x: item.x + 1, y: item.y + 1, w: item.w, h: item.h });
+  return put(labels.position ?? localize("dashboardGrid", GRID_LABELS).position, {
+    name,
+    x: item.x + 1,
+    y: item.y + 1,
+    w: item.w,
+    h: item.h,
+  });
 }

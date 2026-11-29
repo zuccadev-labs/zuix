@@ -17,7 +17,16 @@ export interface AffixProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /** Fija su contenido al desplazar con `position: sticky`; `data-stuck` (sombra) cuando está pegado. */
-export const Affix = withRef(function Affix({ side = "top", offset = 0, onStuckChange, className, style, ref, children, ...rest }: AffixProps) {
+export const Affix = withRef(function Affix({
+  side = "top",
+  offset = 0,
+  onStuckChange,
+  className,
+  style,
+  ref,
+  children,
+  ...rest
+}: AffixProps) {
   const node = useRef<HTMLDivElement | null>(null);
   const setNode = useMergedRef(node, ref);
   const handler = useRef(onStuckChange);

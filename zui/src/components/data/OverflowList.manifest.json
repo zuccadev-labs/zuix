@@ -17,10 +17,7 @@
     {
       "name": "side",
       "type": "enum",
-      "values": [
-        "end",
-        "start"
-      ],
+      "values": ["end", "start"],
       "default": "end",
       "description": "Por dónde se recorta."
     },
@@ -44,27 +41,13 @@
     {
       "name": "size",
       "type": "enum",
-      "values": [
-        "sm",
-        "md"
-      ],
+      "values": ["sm", "md"],
       "default": "sm"
     }
   ],
-  "states": [
-    "fits",
-    "overflowing"
-  ],
-  "tokens": [
-    "space-1"
-  ],
-  "classes": [
-    "z-overflow-list",
-    "z-overflow-list__item",
-    "z-overflow-list__text",
-    "z-overflow-list__more",
-    "z-overflow-list__count"
-  ],
+  "states": ["fits", "overflowing"],
+  "tokens": ["space-1"],
+  "classes": ["z-overflow-list", "z-overflow-list__item", "z-overflow-list__text", "z-overflow-list__more", "z-overflow-list__count"],
   "a11y": "El botón «+N» es un menu button (APG): nombre «3 more», aria-haspopup=menu y el menú con las entradas que no caben. Los elementos ocultos llevan inert y aria-hidden: no se tabulan ni se leen dos veces. Sin React: .z-overflow-list con .z-overflow-list__item[data-id], .z-overflow-list__more (data-z-open al menú) y en el menú una entrada [data-overflow-for] por elemento; elegirla pulsa el elemento original. data-side, data-min-visible y data-more-label.",
   "behavior": "dom",
   "examples": [

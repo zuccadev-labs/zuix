@@ -20,7 +20,6 @@ export interface DocsPagerLink {
   label: string;
 }
 
-
 export interface DocsLayoutProps {
   /** Barra superior (Navbar). */
   header?: ReactNode;
@@ -55,7 +54,9 @@ export function DocsLayout({ header, sidebar, toc, previous, next, labels: label
           </nav>
         ) : null}
         <div className="z-docs-layout__main">
-          {hasToc ? <TableOfContents className="z-docs-layout__toc-compact" compact items={items} labels={{ title: labels.onThisPage }} /> : null}
+          {hasToc ? (
+            <TableOfContents className="z-docs-layout__toc-compact" compact items={items} labels={{ title: labels.onThisPage }} />
+          ) : null}
           <article className="z-docs-layout__article">{children}</article>
           {previous || next ? (
             <nav className="z-docs-layout__pager" aria-label={labels.pager}>

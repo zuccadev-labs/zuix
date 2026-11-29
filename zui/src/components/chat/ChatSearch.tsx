@@ -22,7 +22,15 @@ export interface ChatSearchProps extends CoreProps {
  * Buscar en una conversación: campo, contador, anterior y siguiente (Intro, Mayús + Intro) y cerrar (Escape).
  * Resalta con la CSS Custom Highlight API sobre los mensajes de `target`, sin tocar su marcado.
  */
-export const ChatSearch = withRef(function ChatSearch({ onQueryChange, onMatchChange, onClose, id, className, ref, ...props }: ChatSearchProps) {
+export const ChatSearch = withRef(function ChatSearch({
+  onQueryChange,
+  onMatchChange,
+  onClose,
+  id,
+  className,
+  ref,
+  ...props
+}: ChatSearchProps) {
   return useWidget(chatSearchWidget, props, {
     id,
     className,

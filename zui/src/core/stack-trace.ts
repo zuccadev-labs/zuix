@@ -78,7 +78,10 @@ export function parseFrame(line: string, library: readonly string[] = LIBRARY_PA
  * Error de una pila en texto (`error.stack`) o de un objeto `Error`. La cabecera es lo que precede al primer marco;
  * en Firefox y Safari la pila no la trae, y entonces sale de `name` y `message` del objeto.
  */
-export function parseStack(input: string | { name?: string; message?: string; stack?: string } | null | undefined, library?: readonly string[]): ParsedError {
+export function parseStack(
+  input: string | { name?: string; message?: string; stack?: string } | null | undefined,
+  library?: readonly string[],
+): ParsedError {
   const obj = typeof input === "object" && input ? input : null;
   const text = typeof input === "string" ? input : (obj?.stack ?? "");
   const lines = text.split(/\r?\n/);

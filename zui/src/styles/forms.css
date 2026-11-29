@@ -95,9 +95,7 @@
       font-size var(--z-duration-fast) var(--z-ease-emphasized),
       color var(--z-duration-fast) var(--z-ease-standard);
   }
-  .z-field[data-label-placement="floating"]:has(
-      .z-input__control:placeholder-shown:not(:focus):not(:is(:autofill, :-webkit-autofill))
-    )
+  .z-field[data-label-placement="floating"]:has(.z-input__control:placeholder-shown:not(:focus):not(:is(:autofill, :-webkit-autofill)))
     > .z-field__label {
     inset-block-start: calc(var(--z-control-height-xl) / 2);
     translate: 0 -50%;

@@ -7,10 +7,7 @@
     {
       "name": "side",
       "type": "enum",
-      "values": [
-        "top",
-        "bottom"
-      ],
+      "values": ["top", "bottom"],
       "default": "top",
       "description": "Borde al que se pega."
     },
@@ -25,18 +22,9 @@
       "type": "(stuck: boolean) => void"
     }
   ],
-  "states": [
-    "rest",
-    "stuck"
-  ],
-  "tokens": [
-    "layer-sticky",
-    "shadow-sm",
-    "duration-fast"
-  ],
-  "classes": [
-    "z-affix"
-  ],
+  "states": ["rest", "stuck"],
+  "tokens": ["layer-sticky", "shadow-sm", "duration-fast"],
+  "classes": ["z-affix"],
   "a11y": "Sin semántica propia: no cambia el orden ni el árbol accesible, solo la posición visual. Sin React: .z-affix con data-side y --z-affix-offset; emite z:stuckchange { stuck }.",
   "behavior": "dom",
   "examples": [

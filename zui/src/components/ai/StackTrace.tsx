@@ -26,7 +26,9 @@ export const StackTrace = withRef(function StackTrace({ onFrameSelect, onCopy, i
     className,
     ref,
     handlers: {
-      "frame-select": onFrameSelect ? (detail: { frame: StackFrame; index: number }) => onFrameSelect(detail.frame, detail.index) : undefined,
+      "frame-select": onFrameSelect
+        ? (detail: { frame: StackFrame; index: number }) => onFrameSelect(detail.frame, detail.index)
+        : undefined,
       copy: onCopy,
     },
   });

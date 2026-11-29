@@ -4,7 +4,8 @@
 // MessageList, Checkpoint, WebPreview, VoiceInput (con un micrófono de prueba), StackTrace, AudioPlayer con la onda
 // calculada, Waveform controlada y Widget dentro de DashboardGrid.
 export default function ({ t, assert, poll, visible, gone }) {
-  const said = (page) => page.evaluate(() => [...document.querySelectorAll("[data-z-announcer] [aria-live]")].map((r) => r.textContent).join(" | "));
+  const said = (page) =>
+    page.evaluate(() => [...document.querySelectorAll("[data-z-announcer] [aria-live]")].map((r) => r.textContent).join(" | "));
   const focused = (page, selector) => page.evaluate((s) => document.activeElement?.matches(s) ?? false, selector);
   const scrollPage = (page, to) =>
     page.evaluate((y) => {
@@ -26,7 +27,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await scrollPage(page, "end");
         await poll(async () => (await toc.locator(".z-toc__summary-current").textContent()) === "Contents", "al final, la última");
         await page.evaluate(() => document.getElementById("pg-overflow").scrollIntoView({ block: "start" }));
-        await poll(() => page.evaluate(() => document.querySelector('[data-testid="pg-affix"]')?.hasAttribute("data-stuck")), "Affix pegado");
+        await poll(
+          () => page.evaluate(() => document.querySelector('[data-testid="pg-affix"]')?.hasAttribute("data-stuck")),
+          "Affix pegado",
+        );
         await shot(page, "page-toc-affix");
         await toc.locator("summary").click();
         await toc.locator('a[href="#pg-views"]').click();
@@ -34,7 +38,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await poll(async () => (await toc.locator('[aria-current="true"]').textContent()) === "List or grid", "aria-current en la elegida");
         assert(!(await toc.locator("details").evaluate((d) => d.open)), "el compacto se cierra al elegir");
         await scrollPage(page, 0);
-        await poll(() => page.evaluate(() => !document.querySelector('[data-testid="pg-affix"]')?.hasAttribute("data-stuck")), "Affix suelto arriba");
+        await poll(
+          () => page.evaluate(() => !document.querySelector('[data-testid="pg-affix"]')?.hasAttribute("data-stuck")),
+          "Affix suelto arriba",
+        );
       },
     },
     {
@@ -45,7 +52,11 @@ export default function ({ t, assert, poll, visible, gone }) {
         await toc.scrollIntoViewIfNeeded();
         await toc.locator("summary").click();
         await toc.locator('a[href="#pg-overflow"]').click();
-        const top = await page.evaluate(() => document.getElementById("pg-overflow").getBoundingClientRect().top - document.querySelector(".z-page").getBoundingClientRect().top);
+        const top = await page.evaluate(
+          () =>
+            document.getElementById("pg-overflow").getBoundingClientRect().top -
+            document.querySelector(".z-page").getBoundingClientRect().top,
+        );
         assert(Math.abs(top) < 4, `ya está arriba sin esperar: ${top}`);
       },
     },
@@ -89,7 +100,9 @@ export default function ({ t, assert, poll, visible, gone }) {
         assert((await view().getAttribute("data-layout")) === "list", "lista por defecto");
         await view().getByRole("radio", { name: "Grid" }).click();
         await poll(async () => (await view().getAttribute("data-layout")) === "grid", "rejilla");
-        const columns = await view().locator(".z-dataview__items").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+        const columns = await view()
+          .locator(".z-dataview__items")
+          .evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
         assert(columns > 1, `varias columnas: ${columns}`);
         await page.keyboard.press("ArrowLeft");
         await poll(async () => (await view().getAttribute("data-layout")) === "list", "flechas del radiogroup");
@@ -110,7 +123,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         const more = list.locator(".z-overflow-list__more");
         await poll(async () => !(await more.evaluate((el) => el.hasAttribute("data-overflow"))), "hay «+N»");
         const hidden = await list.locator(".z-overflow-list__item[data-overflow]").count();
-        assert(hidden > 0 && (await more.getAttribute("aria-label")) === `${hidden} more`, `nombre: ${await more.getAttribute("aria-label")}`);
+        assert(
+          hidden > 0 && (await more.getAttribute("aria-label")) === `${hidden} more`,
+          `nombre: ${await more.getAttribute("aria-label")}`,
+        );
         await more.click();
         await visible(page, ".z-menu:popover-open");
         const entries = await page.locator(".z-menu:popover-open [role=menuitem]").allTextContents();
@@ -133,7 +149,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await page.keyboard.press("Enter");
         await poll(async () => (await area.inputValue()) === "Ping @Ana López ", `insertado: ${await area.inputValue()}`);
         await page.keyboard.type("in #rel");
-        await poll(async () => (await list.getAttribute("aria-busy")) === "true" || (await list.locator("[role=option]").count()) === 1, "carga");
+        await poll(
+          async () => (await list.getAttribute("aria-busy")) === "true" || (await list.locator("[role=option]").count()) === 1,
+          "carga",
+        );
         await poll(async () => (await list.locator("[role=option]").count()) === 1, "canal del servidor");
         await page.keyboard.press("Tab");
         await poll(async () => (await area.inputValue()) === "Ping @Ana López in #releases ", `segunda: ${await area.inputValue()}`);
@@ -184,7 +203,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await visible(page, ".z-popconfirm:popover-open");
         await poll(() => focused(page, ".z-popconfirm .z-btn--secondary"), "foco en Cancelar");
         const description = await page.evaluate(() => document.activeElement.getAttribute("aria-describedby"));
-        assert(description && (await page.locator(`#${description}`).textContent()) === "Its history goes with it.", "Cancelar lleva la descripción");
+        assert(
+          description && (await page.locator(`#${description}`).textContent()) === "Its history goes with it.",
+          "Cancelar lleva la descripción",
+        );
         await shot(page, "page-popconfirm");
         await page.keyboard.press("Escape");
         await gone(page, ".z-popconfirm:popover-open");
@@ -192,7 +214,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await trigger.click();
         await visible(page, ".z-popconfirm:popover-open");
         await page.locator(".z-popconfirm").getByRole("button", { name: "Delete" }).click();
-        await poll(async () => (await page.locator(".z-popconfirm [data-z-confirm]").getAttribute("aria-busy")) === "true", "ocupado mientras espera");
+        await poll(
+          async () => (await page.locator(".z-popconfirm [data-z-confirm]").getAttribute("aria-busy")) === "true",
+          "ocupado mientras espera",
+        );
         await gone(page, t("pg-delete-atlas"));
       },
     },
@@ -204,7 +229,9 @@ export default function ({ t, assert, poll, visible, gone }) {
         await poll(async () => (await bar.locator(".z-chat-search__count").textContent()) === "1 of 3", "tres coincidencias");
         await bar.locator(".z-chat-search__input").press("Enter");
         await poll(async () => (await bar.locator(".z-chat-search__count").textContent()) === "2 of 3", "siguiente");
-        const sizes = await page.evaluate(() => (CSS.highlights ? [CSS.highlights.get("z-search")?.size, CSS.highlights.get("z-search-current")?.size] : null));
+        const sizes = await page.evaluate(() =>
+          CSS.highlights ? [CSS.highlights.get("z-search")?.size, CSS.highlights.get("z-search-current")?.size] : null,
+        );
         if (sizes) assert(sizes[0] === 2 && sizes[1] === 1, `resaltado: ${sizes}`);
         await shot(page, "studio-chat-search");
         await bar.locator(".z-chat-search__input").press("Escape");
@@ -221,7 +248,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         const restore = page.locator(".z-checkpoint").first().getByRole("button", { name: "Restore" });
         assert((await restore.getAttribute("aria-describedby")) !== null, "descrito por el nombre del punto");
         await restore.click();
-        await poll(async () => (await page.locator(".z-checkpoint").first().getByRole("button").textContent())?.includes("Restored"), "restaurado");
+        await poll(
+          async () => (await page.locator(".z-checkpoint").first().getByRole("button").textContent())?.includes("Restored"),
+          "restaurado",
+        );
         const wp = page.locator(".z-web-preview");
         await wp.scrollIntoViewIfNeeded();
         const frame = wp.locator("iframe");
@@ -261,7 +291,10 @@ export default function ({ t, assert, poll, visible, gone }) {
         await poll(async () => (await box.getAttribute("data-status")) === "recording", "graba");
         await poll(() => focused(page, ".z-voice-input__send"), "el foco va a enviar");
         await page.waitForTimeout(1200);
-        assert((await box.locator('[role="timer"]').textContent()) === "0:01", `tiempo: ${await box.locator('[role="timer"]').textContent()}`);
+        assert(
+          (await box.locator('[role="timer"]').textContent()) === "0:01",
+          `tiempo: ${await box.locator('[role="timer"]').textContent()}`,
+        );
         await shot(page, "studio-voice-recording");
         await box.getByRole("button", { name: "Pause recording" }).click();
         await poll(async () => (await box.getAttribute("data-status")) === "paused", "pausa");
@@ -273,7 +306,12 @@ export default function ({ t, assert, poll, visible, gone }) {
         await box.getByRole("button", { name: "Send recording" }).click();
         await poll(async () => (await box.getAttribute("data-status")) === "idle", "vuelve al botón");
         await visible(page, ".z-voice-note");
-        await poll(async () => /Recording sent/.test(await said(page)) || (await page.locator(".z-voice-input [data-live]").textContent()) === "Recording sent", "anuncia el envío");
+        await poll(
+          async () =>
+            /Recording sent/.test(await said(page)) ||
+            (await page.locator(".z-voice-input [data-live]").textContent()) === "Recording sent",
+          "anuncia el envío",
+        );
       },
     },
     {
@@ -300,9 +338,14 @@ export default function ({ t, assert, poll, visible, gone }) {
         const page = await open("studio");
         const player = page.locator(".z-audio-player");
         await player.scrollIntoViewIfNeeded();
-        await poll(async () => (await player.locator(".z-audio-player__times").textContent())?.endsWith("0:06"), "duración de los metadatos");
+        await poll(
+          async () => (await player.locator(".z-audio-player__times").textContent())?.endsWith("0:06"),
+          "duración de los metadatos",
+        );
         await poll(async () => (await player.locator(".z-audio-player__wave").getAttribute("aria-busy")) === null, "onda calculada");
-        const heights = await player.locator(".z-waveform__bar").evaluateAll((bars) => new Set(bars.map((b) => b.style.getPropertyValue("--z-peak"))).size);
+        const heights = await player
+          .locator(".z-waveform__bar")
+          .evaluateAll((bars) => new Set(bars.map((b) => b.style.getPropertyValue("--z-peak"))).size);
         assert(heights > 4, `la onda tiene forma: ${heights}`);
         await player.getByRole("button", { name: "Play", exact: true }).click();
         await poll(() => player.evaluate((el) => el.hasAttribute("data-playing")), "suena");

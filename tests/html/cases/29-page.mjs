@@ -11,17 +11,38 @@ export default async function ({ page, test, ok, card, settle }) {
       box.setAttribute("data-pg-layer", "");
       box.id = "pg-layer";
       box.innerHTML = html;
-      Object.assign(box.style, { position: "fixed", insetBlockStart: "0", insetInlineStart: "0", zIndex: "2147483000", inlineSize: "640px", padding: "24px", background: "Canvas" });
+      Object.assign(box.style, {
+        position: "fixed",
+        insetBlockStart: "0",
+        insetInlineStart: "0",
+        zIndex: "2147483000",
+        inlineSize: "640px",
+        padding: "24px",
+        background: "Canvas",
+      });
       document.querySelector(".page__main").append(box);
       window.__pg = [];
-      for (const type of ["z:activechange", "z:stuckchange", "z:layoutchange", "z:urlchange", "z:mention", "z:valuechange", "z:confirm", "z:copy", "z:play", "z:seek", "z:error"])
+      for (const type of [
+        "z:activechange",
+        "z:stuckchange",
+        "z:layoutchange",
+        "z:urlchange",
+        "z:mention",
+        "z:valuechange",
+        "z:confirm",
+        "z:copy",
+        "z:play",
+        "z:seek",
+        "z:error",
+      ])
         box.addEventListener(type, (e) => window.__pg.push([type, JSON.parse(JSON.stringify(e.detail ?? null))]));
       const zui = await import("/zui/dist/zui.dom.js");
       zui.hydrate(box);
     }, markup);
     return page.locator("#pg-layer");
   };
-  const clearLayer = () => page.evaluate(() => {
+  const clearLayer = () =>
+    page.evaluate(() => {
       for (const el of document.querySelectorAll("[data-pg-layer]")) el.remove();
     });
 
@@ -29,15 +50,23 @@ export default async function ({ page, test, ok, card, settle }) {
     const toc = card("TableOfContents").locator(".z-toc").first();
     await toc.scrollIntoViewIfNeeded();
     await settle();
-    ok((await toc.getAttribute("role")) === "navigation" && (await toc.getAttribute("aria-label")) === "On this page", "navegación con nombre");
+    ok(
+      (await toc.getAttribute("role")) === "navigation" && (await toc.getAttribute("aria-label")) === "On this page",
+      "navegación con nombre",
+    );
     ok((await toc.locator('[aria-current="true"]').textContent()) === "Introduction", "sección inicial");
     // Desplazar el artículo hasta «Usage»: el observador marca la sección (y `scrollend` cubre el salto).
     await page.evaluate(() => {
       const article = document.getElementById("toc-demo-article");
       article.scrollTop = article.scrollHeight;
     });
-    await page.waitForFunction(() => document.querySelector('.z-toc [aria-current="true"]')?.textContent === "Usage", null, { timeout: 3000 }).catch(() => {});
-    ok((await toc.locator('[aria-current="true"]').textContent()) === "Usage", `al final: ${await toc.locator('[aria-current="true"]').textContent()}`);
+    await page
+      .waitForFunction(() => document.querySelector('.z-toc [aria-current="true"]')?.textContent === "Usage", null, { timeout: 3000 })
+      .catch(() => {});
+    ok(
+      (await toc.locator('[aria-current="true"]').textContent()) === "Usage",
+      `al final: ${await toc.locator('[aria-current="true"]').textContent()}`,
+    );
     await toc.locator('a[href="#toc-install"]').click();
     await page.waitForTimeout(900);
     ok((await toc.locator('[aria-current="true"]').textContent()) === "Install", "el clic marca la sección");
@@ -96,7 +125,9 @@ export default async function ({ page, test, ok, card, settle }) {
     await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).topProgress.done());
     ok((await bar.getAttribute("aria-valuenow")) === "100", "lleno al terminar");
     await page.waitForFunction(() => document.querySelector("#pg-layer .z-top-progress")?.dataset.state === "idle");
-    const said = await page.evaluate(() => [...document.querySelectorAll("[data-z-announcer] [aria-live]")].map((r) => r.textContent).join("|"));
+    const said = await page.evaluate(() =>
+      [...document.querySelectorAll("[data-z-announcer] [aria-live]")].map((r) => r.textContent).join("|"),
+    );
     ok(said.includes("Loaded"), `anuncio del final: ${said}`);
     ok((await card("TopProgress").locator(".z-top-progress").first().getAttribute("aria-valuenow")) === "64", "valor fijo de la tarjeta");
     await clearLayer();
@@ -112,7 +143,11 @@ export default async function ({ page, test, ok, card, settle }) {
       document.getElementById("affix-scroll").scrollTop = 300;
     });
     await page.waitForFunction(() => document.querySelector("#pg-layer .z-affix")?.hasAttribute("data-stuck"));
-    const gap = await page.evaluate(() => document.querySelector("#pg-layer .z-affix").getBoundingClientRect().top - document.getElementById("affix-scroll").getBoundingClientRect().top);
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector("#pg-layer .z-affix").getBoundingClientRect().top -
+        document.getElementById("affix-scroll").getBoundingClientRect().top,
+    );
     ok(Math.abs(gap - 8) < 2, `pegado a 8 px: ${gap}`);
     ok((await page.evaluate(() => window.__pg.filter(([t]) => t === "z:stuckchange").length)) >= 1, "z:stuckchange");
     await clearLayer();
@@ -130,7 +165,11 @@ export default async function ({ page, test, ok, card, settle }) {
     await copy.getByRole("radio", { name: "Grid" }).click();
     ok((await page.evaluate(() => localStorage.getItem("pg-dataview"))) === "grid", "guardado");
     ok((await page.evaluate(() => JSON.stringify(window.__pg))).includes('"layout":"grid"'), "z:layoutchange");
-    await inject(markup.replace('class="z-dataview"', 'class="z-dataview" data-persist="pg-dataview"').replace('data-layout="list"', 'data-layout="list"'));
+    await inject(
+      markup
+        .replace('class="z-dataview"', 'class="z-dataview" data-persist="pg-dataview"')
+        .replace('data-layout="list"', 'data-layout="list"'),
+    );
     ok((await page.locator("#pg-layer .z-dataview").getAttribute("data-layout")) === "grid", "recuperado al montar");
     ok(
       (await page.locator('#pg-layer [role="radio"][value="grid"]').getAttribute("aria-checked")) === "true",
@@ -151,7 +190,9 @@ export default async function ({ page, test, ok, card, settle }) {
     ok((await list.locator(".z-overflow-list__item[data-overflow][inert]").count()) === hidden, "ocultos inertes");
     await page.evaluate(() => {
       window.__clicked = [];
-      document.querySelector('[data-component="OverflowList"] [data-id="settings"] button').addEventListener("click", () => window.__clicked.push("settings"));
+      document
+        .querySelector('[data-component="OverflowList"] [data-id="settings"] button')
+        .addEventListener("click", () => window.__clicked.push("settings"));
     });
     await more.click();
     await settle();
@@ -166,7 +207,9 @@ export default async function ({ page, test, ok, card, settle }) {
       el.style.flex = "none";
       el.style.inlineSize = "900px";
     });
-    await page.waitForFunction(() => document.querySelector('[data-component="OverflowList"] .z-overflow-list')?.dataset.hiddenCount === "0");
+    await page.waitForFunction(
+      () => document.querySelector('[data-component="OverflowList"] .z-overflow-list')?.dataset.hiddenCount === "0",
+    );
     ok(await more.evaluate((el) => el.hasAttribute("data-overflow")), "sin ocultos no hay «+N»");
     await list.evaluate((el) => {
       el.style.inlineSize = "";
@@ -185,7 +228,9 @@ export default async function ({ page, test, ok, card, settle }) {
     ok((await bar.locator(".z-chat-search__count").textContent()) === "2 of 2", "Intro avanza");
     await input.press("Shift+Enter");
     ok((await bar.locator(".z-chat-search__count").textContent()) === "1 of 2", "Mayús + Intro retrocede");
-    const marks = await page.evaluate(() => (CSS.highlights ? [CSS.highlights.get("z-search")?.size ?? 0, CSS.highlights.get("z-search-current")?.size ?? 0] : null));
+    const marks = await page.evaluate(() =>
+      CSS.highlights ? [CSS.highlights.get("z-search")?.size ?? 0, CSS.highlights.get("z-search-current")?.size ?? 0] : null,
+    );
     if (marks) ok(marks[0] === 1 && marks[1] === 1, `resaltado: ${marks}`);
     await input.fill("notes");
     await page.waitForTimeout(300);
@@ -209,7 +254,9 @@ export default async function ({ page, test, ok, card, settle }) {
   });
 
   await test("WebPreview: dirección no válida, navegar en el iframe aislado, atrás y anchos", async () => {
-    await inject('<div class="z-web-preview" data-viewports data-title="Local page" data-url="/zui/package.json" style="--z-web-preview-height: 240px"></div>');
+    await inject(
+      '<div class="z-web-preview" data-viewports data-title="Local page" data-url="/zui/package.json" style="--z-web-preview-height: 240px"></div>',
+    );
     const wp = page.locator("#pg-layer .z-web-preview");
     const frame = wp.locator("iframe");
     ok((await frame.getAttribute("sandbox")) === "allow-scripts allow-forms", "sandbox por defecto");
@@ -230,7 +277,11 @@ export default async function ({ page, test, ok, card, settle }) {
     await wp.getByRole("button", { name: "Mobile" }).click();
     // El ancho cambia con una transición: se espera a que acabe.
     await page
-      .waitForFunction(() => document.querySelector("#pg-layer .z-web-preview__viewport-frame").getBoundingClientRect().width <= 392, null, { timeout: 3000 })
+      .waitForFunction(
+        () => document.querySelector("#pg-layer .z-web-preview__viewport-frame").getBoundingClientRect().width <= 392,
+        null,
+        { timeout: 3000 },
+      )
       .catch(() => {});
     const width = await wp.locator(".z-web-preview__viewport-frame").evaluate((el) => el.getBoundingClientRect().width);
     ok(width <= 392, `ancho de móvil: ${width}`);
@@ -243,10 +294,14 @@ export default async function ({ page, test, ok, card, settle }) {
     const record = box.locator(".z-voice-input__record");
     ok((await record.textContent()).includes("Record voice message"), "botón con texto");
     await record.click();
-    await page.waitForFunction(() => {
-      const el = document.querySelector('[data-component="VoiceInput"] .z-voice-input');
-      return el?.dataset.status === "error" || el?.dataset.status === "recording";
-    }, null, { timeout: 5000 });
+    await page.waitForFunction(
+      () => {
+        const el = document.querySelector('[data-component="VoiceInput"] .z-voice-input');
+        return el?.dataset.status === "error" || el?.dataset.status === "recording";
+      },
+      null,
+      { timeout: 5000 },
+    );
     const status = await box.getAttribute("data-status");
     if (status === "recording") {
       await box.locator(".z-voice-input__cancel").click();
@@ -254,7 +309,10 @@ export default async function ({ page, test, ok, card, settle }) {
     } else {
       ok((await box.locator('[role="alert"]').count()) === 1, "motivo en un role=alert");
       ok(!(await record.isDisabled()), "se puede volver a intentar");
-      ok((await record.getAttribute("aria-describedby")) === (await box.locator(".z-voice-input__message").getAttribute("id")), "el botón se describe con el motivo");
+      ok(
+        (await record.getAttribute("aria-describedby")) === (await box.locator(".z-voice-input__message").getAttribute("id")),
+        "el botón se describe con el motivo",
+      );
     }
   });
 
@@ -339,10 +397,16 @@ export default async function ({ page, test, ok, card, settle }) {
       return import("/zui/dist/zui.dom.js").then((z) => z.setWidgetProps(el, { src: url }));
     });
     const player = page.locator("#pg-layer .z-audio-player");
-    await page.waitForFunction(() => document.querySelector("#pg-layer .z-audio-player__times")?.lastElementChild?.textContent === "0:04", null, { timeout: 5000 });
+    await page.waitForFunction(
+      () => document.querySelector("#pg-layer .z-audio-player__times")?.lastElementChild?.textContent === "0:04",
+      null,
+      { timeout: 5000 },
+    );
     ok((await player.getAttribute("aria-labelledby")) !== null, "grupo nombrado por el título");
     await player.getByRole("button", { name: "Play", exact: true }).click();
-    await page.waitForFunction(() => document.querySelector("#pg-layer .z-audio-player")?.hasAttribute("data-playing"), null, { timeout: 5000 });
+    await page.waitForFunction(() => document.querySelector("#pg-layer .z-audio-player")?.hasAttribute("data-playing"), null, {
+      timeout: 5000,
+    });
     await page.keyboard.press("k");
     await page.waitForFunction(() => !document.querySelector("#pg-layer .z-audio-player")?.hasAttribute("data-playing"));
     ok((await player.getByRole("button", { name: "Play", exact: true }).count()) === 1, "K pausa");
@@ -364,7 +428,10 @@ export default async function ({ page, test, ok, card, settle }) {
     await page.keyboard.type("Hi @");
     const list = card("Mentions").locator(".z-mentions__popup");
     await page.waitForFunction(() => document.querySelector('[data-component="Mentions"] .z-mentions__popup')?.matches(":popover-open"));
-    ok((await list.getAttribute("role")) === "listbox" && (await list.getAttribute("aria-label")) === "People", "listbox con nombre de la fuente");
+    ok(
+      (await list.getAttribute("role")) === "listbox" && (await list.getAttribute("aria-label")) === "People",
+      "listbox con nombre de la fuente",
+    );
     ok((await area.getAttribute("aria-controls")) === (await list.getAttribute("id")), "aria-controls");
     ok((await list.locator('[role="option"]').count()) === 3, "tres personas");
     await page.keyboard.type("br");
@@ -400,7 +467,9 @@ export default async function ({ page, test, ok, card, settle }) {
     ok(await focusIs('[data-component="SearchView"] .z-searchview__input'), "foco en el campo");
     await page.evaluate(() => {
       window.__sv = [];
-      document.querySelector('[data-component="SearchView"] .z-searchview').addEventListener("z:valuechange", (e) => window.__sv.push(e.detail.value));
+      document
+        .querySelector('[data-component="SearchView"] .z-searchview')
+        .addEventListener("z:valuechange", (e) => window.__sv.push(e.detail.value));
     });
     await page.keyboard.type("atl");
     ok((await page.evaluate(() => window.__sv.at(-1))) === "atl", "z:valuechange");
@@ -421,7 +490,10 @@ export default async function ({ page, test, ok, card, settle }) {
     const layer = page.locator("#popconfirm-demo");
     ok(await layer.evaluate((el) => el.matches(":popover-open")), "abre");
     ok(await focusIs("#popconfirm-demo [data-z-close]"), "foco en Cancelar");
-    ok((await page.evaluate(() => document.activeElement.getAttribute("aria-describedby"))) === "popconfirm-demo-description", "Cancelar lleva la descripción");
+    ok(
+      (await page.evaluate(() => document.activeElement.getAttribute("aria-describedby"))) === "popconfirm-demo-description",
+      "Cancelar lleva la descripción",
+    );
     await page.evaluate(() => {
       window.__confirmed = 0;
       document.getElementById("popconfirm-demo").addEventListener("z:confirm", () => window.__confirmed++);

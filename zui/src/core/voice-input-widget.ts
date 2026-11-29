@@ -146,7 +146,13 @@ export const voiceInputWidget: Widget<VoiceInputProps, Config, State> = {
           icon(s.support ? "microphone-slash" : "microphone", 16),
           c.showLabel ? h("span", { class: "z-voice-input__label" }, labels.record) : null,
         ),
-        problem ? h("p", { class: "z-voice-input__message", id: messageId, key: "message", role: s.support ? undefined : "alert" }, labels[problem]) : null,
+        problem
+          ? h(
+              "p",
+              { class: "z-voice-input__message", id: messageId, key: "message", role: s.support ? undefined : "alert" },
+              labels[problem],
+            )
+          : null,
         h("span", { class: "z-sr-only", "data-live": "", "aria-live": "polite", key: "live" }),
       );
     }
@@ -160,7 +166,9 @@ export const voiceInputWidget: Widget<VoiceInputProps, Config, State> = {
       h(
         "span",
         { class: "z-voice-input__level", "aria-hidden": "true", key: "level" },
-        ...levelBars(s.levels, c.bars).map((v, i) => h("span", { class: "z-voice-input__bar", key: String(i), s: { "--z-peak": v.toFixed(2) } })),
+        ...levelBars(s.levels, c.bars).map((v, i) =>
+          h("span", { class: "z-voice-input__bar", key: String(i), s: { "--z-peak": v.toFixed(2) } }),
+        ),
       ),
       button("z-btn--ghost z-voice-input__pause", paused ? labels.resume : labels.pause, paused ? "microphone" : "pause"),
       button("z-btn--primary z-voice-input__send", labels.send, "paper-airplane"),
@@ -168,7 +176,9 @@ export const voiceInputWidget: Widget<VoiceInputProps, Config, State> = {
     );
   },
   attach(root, host) {
-    const view = root.ownerDocument.defaultView as (Window & { MediaRecorder?: typeof MediaRecorder; AudioContext?: typeof AudioContext }) | null;
+    const view = root.ownerDocument.defaultView as
+      | (Window & { MediaRecorder?: typeof MediaRecorder; AudioContext?: typeof AudioContext })
+      | null;
     const support = recorderSupport(view);
     if (support) queueMicrotask(() => host.update({ support }));
     const focus = (selector: string) => requestAnimationFrame(() => root.querySelector<HTMLElement>(selector)?.focus());
@@ -337,4 +347,3 @@ export const voiceInputWidget: Widget<VoiceInputProps, Config, State> = {
     };
   },
 };
-

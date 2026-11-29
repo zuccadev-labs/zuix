@@ -137,7 +137,8 @@ export function attachMentions(root: HTMLElement, host: MentionsHost): () => voi
       }
       rows.push(row);
     });
-    const message = open.status === "loading" ? labels.loading : open.status === "error" ? labels.error : open.options.length ? "" : labels.empty;
+    const message =
+      open.status === "loading" ? labels.loading : open.status === "error" ? labels.error : open.options.length ? "" : labels.empty;
     if (message) {
       const status = doc.createElement("div");
       status.className = "z-mentions__status";
@@ -198,7 +199,13 @@ export function attachMentions(root: HTMLElement, host: MentionsHost): () => voi
     const same = open && open.match.start === match.start && open.source.trigger === source.trigger;
     const changed = !same || open?.match.query !== match.query;
     if (source.load) {
-      open = { match, source, options: same ? open!.options : [], active: same ? open!.active : 0, status: same ? open!.status : "loading" };
+      open = {
+        match,
+        source,
+        options: same ? open!.options : [],
+        active: same ? open!.active : 0,
+        status: same ? open!.status : "loading",
+      };
       if (changed) loaderFor(source)?.search(match.query, !same);
       render(false);
       return;

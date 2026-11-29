@@ -219,7 +219,11 @@ function attach(root: HTMLElement, host: Host): () => void {
 
 export const shortcutInputWidget: Widget<ShortcutInputProps, Config, State> = {
   root: "z-shortcut",
-  configure: (p) => ({ ...p, labels: { ...localize("shortcut", SHORTCUT_LABELS), ...p.labels }, requireModifier: p.requireModifier !== false }),
+  configure: (p) => ({
+    ...p,
+    labels: { ...localize("shortcut", SHORTCUT_LABELS), ...p.labels },
+    requireModifier: p.requireModifier !== false,
+  }),
   initial: (c) => ({
     value: normalizeShortcut(c.value ?? c.defaultValue ?? ""),
     recording: false,

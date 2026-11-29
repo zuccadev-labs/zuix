@@ -23,10 +23,7 @@
     {
       "name": "placement",
       "type": "enum",
-      "values": [
-        "sticky",
-        "fixed"
-      ],
+      "values": ["sticky", "fixed"],
       "default": "sticky",
       "description": "`sticky`: al pie de su contenedor; `fixed`: esquina de la ventana."
     },
@@ -52,24 +49,9 @@
       "description": "Tras subir."
     }
   ],
-  "states": [
-    "hidden",
-    "visible",
-    "hover",
-    "focus"
-  ],
-  "tokens": [
-    "shadow-md",
-    "layer-sticky",
-    "duration-normal",
-    "ease-emphasized",
-    "space-4"
-  ],
-  "classes": [
-    "z-back-to-top",
-    "z-back-to-top__button",
-    "z-back-to-top__label"
-  ],
+  "states": ["hidden", "visible", "hover", "focus"],
+  "tokens": ["shadow-md", "layer-sticky", "duration-normal", "ease-emphasized", "space-4"],
+  "classes": ["z-back-to-top", "z-back-to-top__button", "z-back-to-top__label"],
   "a11y": "Botón con nombre («Back to top»; con icono solo, también en title). Oculto con visibility: hidden y tabindex=-1: fuera del orden de tabulación y del árbol accesible. Si se oculta con el foco dentro (Inicio, Re Pág), el foco pasa al destino (`focusTarget`, el desplazador o el `<main>`), como pide la guía «scroll-position-aware-elements». Sin React: .z-back-to-top con data-threshold, data-target, data-focus-target, data-placement, data-show-label y data-label; emite z:click.",
   "behavior": "dom",
   "examples": [

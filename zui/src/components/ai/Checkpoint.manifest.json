@@ -51,19 +51,8 @@
       "default": false
     }
   ],
-  "states": [
-    "rest",
-    "restored",
-    "disabled"
-  ],
-  "tokens": [
-    "line-strong",
-    "fg",
-    "fg-muted",
-    "accent",
-    "success-text",
-    "text-caption"
-  ],
+  "states": ["rest", "restored", "disabled"],
+  "tokens": ["line-strong", "fg", "fg-muted", "accent", "success-text", "text-caption"],
   "classes": [
     "z-checkpoint",
     "z-checkpoint__rule",

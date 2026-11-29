@@ -21,7 +21,17 @@ export interface AudioPlayerProps extends CoreProps {
  * Reproductor de audio: reproducir, onda que hace de deslizador de posición, saltos, velocidad y teclado (K o Espacio,
  * J, L y las flechas sobre la onda). La onda es precalculada o se calcula con Web Audio (`analyze`).
  */
-export const AudioPlayer = withRef(function AudioPlayer({ onPlay, onPause, onEnded, onSeek, onRateChange, id, className, ref, ...props }: AudioPlayerProps) {
+export const AudioPlayer = withRef(function AudioPlayer({
+  onPlay,
+  onPause,
+  onEnded,
+  onSeek,
+  onRateChange,
+  id,
+  className,
+  ref,
+  ...props
+}: AudioPlayerProps) {
   return useWidget(audioPlayerWidget, props, {
     id,
     className,

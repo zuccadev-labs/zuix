@@ -1,6 +1,11 @@
 "use client";
 import type { Ref } from "react";
-import { webPreviewWidget, type WebPreviewLabels, type WebPreviewProps as CoreProps, type WebPreviewViewport } from "../../core/web-preview-widget";
+import {
+  webPreviewWidget,
+  type WebPreviewLabels,
+  type WebPreviewProps as CoreProps,
+  type WebPreviewViewport,
+} from "../../core/web-preview-widget";
 import { useWidget } from "../agenda/vtree";
 import { withRef } from "../../react-compat";
 

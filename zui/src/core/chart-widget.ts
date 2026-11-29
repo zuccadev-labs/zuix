@@ -157,7 +157,11 @@ export const chartWidget: Widget<ChartProps, ChartConfig, ChartState> = {
         return (v instanceof Date || typeof v === "string") && Number.isFinite(toTime(v));
       });
     const xType = p.xType === "time" || p.xType === "number" || p.xType === "category" ? p.xType : auto ? "time" : "category";
-    const labels = { ...localize("chart", CHART_LABELS), ...p.labels, types: { ...localize("chart", CHART_LABELS).types, ...p.labels?.types } };
+    const labels = {
+      ...localize("chart", CHART_LABELS),
+      ...p.labels,
+      types: { ...localize("chart", CHART_LABELS).types, ...p.labels?.types },
+    };
     return {
       type,
       data,

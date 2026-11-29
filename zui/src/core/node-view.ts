@@ -184,7 +184,12 @@ export function portTree(p: NodePort, t: number, labels: NodeCanvasLabels = loca
  * Árbol de un nodo por defecto (o de un grupo). `x`/`y` son la posición absoluta. El cuerpo es la descripción del
  * nodo; quien pinta con otro cuerpo usa el mismo envoltorio.
  */
-export function nodeTree(node: GraphNode, x: number, y: number, labels: NodeCanvasLabels = localize("nodeCanvas", NODE_CANVAS_LABELS)): VEl {
+export function nodeTree(
+  node: GraphNode,
+  x: number,
+  y: number,
+  labels: NodeCanvasLabels = localize("nodeCanvas", NODE_CANVAS_LABELS),
+): VEl {
   const label = nodeLabel(node);
   const color = colorVar(node.data.color as string | undefined);
   if (isGroup(node)) {

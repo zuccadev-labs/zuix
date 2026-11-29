@@ -372,6 +372,10 @@ export const ZOUT_BLOCKS: BlockSpec[] = [
     ],
     // El marcado de zout (`zout/html.json`): la rejilla y cada hijo como pieza, con las variables de las cinco clases.
     render: ({ props, children }) =>
-      adaptiveLayoutTree(props.templates as AdaptiveTemplates | undefined, props.measure === "viewport" ? "viewport" : "container", children),
+      adaptiveLayoutTree(
+        props.templates as AdaptiveTemplates | undefined,
+        props.measure === "viewport" ? "viewport" : "container",
+        children,
+      ),
   },
 ];

@@ -40,7 +40,13 @@ export function Checkpoint({
 }: CheckpointProps) {
   const nameId = `${useId().replace(/:/g, "")}-name`;
   return (
-    <div {...rest} className={cx("z-checkpoint", className)} role="group" aria-labelledby={nameId} data-restored={restored ? "" : undefined}>
+    <div
+      {...rest}
+      className={cx("z-checkpoint", className)}
+      role="group"
+      aria-labelledby={nameId}
+      data-restored={restored ? "" : undefined}
+    >
       <span className="z-checkpoint__rule" aria-hidden="true" />
       <span className="z-checkpoint__badge">
         <Icon name="bookmark" size={14} />

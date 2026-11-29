@@ -51,20 +51,8 @@
       "description": "search, placeholder, count («{current} of {total}»), none, previous, next y close, en inglés por defecto."
     }
   ],
-  "states": [
-    "empty",
-    "results",
-    "no-results"
-  ],
-  "tokens": [
-    "warning-soft",
-    "accent-solid",
-    "fg-on-accent",
-    "fg",
-    "fg-muted",
-    "danger-text",
-    "text-caption"
-  ],
+  "states": ["empty", "results", "no-results"],
+  "tokens": ["warning-soft", "accent-solid", "fg-on-accent", "fg", "fg-muted", "danger-text", "text-caption"],
   "classes": [
     "z-chat-search",
     "z-chat-search__field",

@@ -23,7 +23,16 @@ export interface VoiceInputProps extends CoreProps {
  * Grabar una nota de voz con MediaRecorder: nivel de la señal, tiempo, pausar, cancelar (o Escape) y enviar. Sin
  * MediaRecorder o sin permiso, lo dice y no se rompe.
  */
-export const VoiceInput = withRef(function VoiceInput({ onSend, onCancel, onStart, onError, id, className, ref, ...props }: VoiceInputProps) {
+export const VoiceInput = withRef(function VoiceInput({
+  onSend,
+  onCancel,
+  onStart,
+  onError,
+  id,
+  className,
+  ref,
+  ...props
+}: VoiceInputProps) {
   return useWidget(voiceInputWidget, props, {
     id,
     className,

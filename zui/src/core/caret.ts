@@ -46,7 +46,11 @@ export function caretBox(field: HTMLTextAreaElement | HTMLInputElement, position
   const style = getComputedStyle(field);
   const mirror = doc.createElement("div");
   const s = mirror.style;
-  for (const prop of COPIED) s.setProperty(prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`), style.getPropertyValue(prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)));
+  for (const prop of COPIED)
+    s.setProperty(
+      prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`),
+      style.getPropertyValue(prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)),
+    );
   s.position = "absolute";
   s.visibility = "hidden";
   s.top = "0";

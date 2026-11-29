@@ -10,7 +10,12 @@ export type AffixSide = "top" | "bottom";
  * ¿Pegado? `root` es el área del observador ya recortada (el desplazamiento más 1 px): pegada arriba, la pieza
  * asoma por encima de ese borde; abajo, por debajo. `ratio` es la parte que cabe dentro del área.
  */
-export function isStuck(side: AffixSide, ratio: number, rect: { top: number; bottom: number }, root: { top: number; bottom: number }): boolean {
+export function isStuck(
+  side: AffixSide,
+  ratio: number,
+  rect: { top: number; bottom: number },
+  root: { top: number; bottom: number },
+): boolean {
   if (!(ratio < 1)) return false;
   return side === "top" ? rect.top < root.top && rect.bottom > root.top : rect.bottom > root.bottom && rect.top < root.bottom;
 }

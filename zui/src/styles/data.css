@@ -783,10 +783,10 @@
     border-radius: 0;
     mask:
       radial-gradient(var(--z-wave-r) at left 50% bottom calc(-1 * var(--z-wave-m) * var(--z-wave-s)), var(--z-wave-g))
-        calc(50% - 2 * var(--z-wave-s) + var(--z-wave-shift)) calc(50% - var(--z-wave-h) / 2) / calc(4 * var(--z-wave-s))
-        var(--z-wave-h) repeat-x,
+      calc(50% - 2 * var(--z-wave-s) + var(--z-wave-shift)) calc(50% - var(--z-wave-h) / 2) / calc(4 * var(--z-wave-s)) var(--z-wave-h)
+      repeat-x,
       radial-gradient(var(--z-wave-r) at left 50% top calc(-1 * var(--z-wave-m) * var(--z-wave-s)), var(--z-wave-g))
-        calc(50% + var(--z-wave-shift)) calc(50% + var(--z-wave-h) / 2) / calc(4 * var(--z-wave-s)) var(--z-wave-h) repeat-x;
+      calc(50% + var(--z-wave-shift)) calc(50% + var(--z-wave-h) / 2) / calc(4 * var(--z-wave-s)) var(--z-wave-h) repeat-x;
   }
   .z-progress[data-variant="wavy"]:not([data-state="complete"]) .z-progress__fill {
     animation: z-wave-flow 1s linear infinite;

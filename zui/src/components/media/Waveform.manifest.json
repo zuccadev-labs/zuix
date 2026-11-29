@@ -55,23 +55,9 @@
       "description": "Onda calculada: guárdala para no volver a calcularla."
     }
   ],
-  "states": [
-    "rest",
-    "focus",
-    "loading",
-    "disabled"
-  ],
-  "tokens": [
-    "line-strong",
-    "accent",
-    "focus-width",
-    "accent-ring"
-  ],
-  "classes": [
-    "z-waveform",
-    "z-waveform__wave",
-    "z-waveform__bar"
-  ],
+  "states": ["rest", "focus", "loading", "disabled"],
+  "tokens": ["line-strong", "accent", "focus-width", "accent-ring"],
+  "classes": ["z-waveform", "z-waveform__wave", "z-waveform__bar"],
   "a11y": "role=slider (APG «slider») con aria-valuemin, aria-valuemax y aria-valuenow en segundos y aria-valuetext «0:07 / 0:42»: flechas cinco segundos (reflejadas en RTL), Re Pág y Av Pág quince, Inicio y Fin. aria-busy mientras se calcula. Las barras son decorativas. Sin React: .z-waveform con data-peaks, data-src, data-duration, data-position, data-bars y data-label; emite z:seek { position } y z:peaks.",
   "behavior": "dom",
   "examples": [

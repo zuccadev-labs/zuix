@@ -52,14 +52,29 @@ export interface WidgetProps {
  * `aria-busy`, vacío o error con reintento). Dentro de DashboardGrid es una de sus piezas: se mueve y se redimensiona
  * con la rejilla. Fuera de ella, una tarjeta.
  */
-export function Widget({ id, title, description, actions, menu, status = "ready", message, onRetry, surface, labels: labelsProp, className, children }: WidgetProps) {
+export function Widget({
+  id,
+  title,
+  description,
+  actions,
+  menu,
+  status = "ready",
+  message,
+  onRetry,
+  surface,
+  labels: labelsProp,
+  className,
+  children,
+}: WidgetProps) {
   const labels = { ...LABELS, ...labelsProp };
   const menuLabel = labels.menu.replace("{title}", title);
   const head =
     actions || menu?.length ? (
       <>
         {actions}
-        {menu?.length ? <Menu trigger={<IconButton icon="ellipsis-horizontal" label={menuLabel} size="sm" />} items={menu} label={menuLabel} /> : null}
+        {menu?.length ? (
+          <Menu trigger={<IconButton icon="ellipsis-horizontal" label={menuLabel} size="sm" />} items={menu} label={menuLabel} />
+        ) : null}
       </>
     ) : undefined;
   let body: ReactNode = children;
@@ -90,7 +105,14 @@ export function Widget({ id, title, description, actions, menu, status = "ready"
       </div>
     );
   return (
-    <DashboardGridItem id={id} title={title} description={description} actions={head} surface={surface} className={["z-widget", className].filter(Boolean).join(" ")}>
+    <DashboardGridItem
+      id={id}
+      title={title}
+      description={description}
+      actions={head}
+      surface={surface}
+      className={["z-widget", className].filter(Boolean).join(" ")}
+    >
       <div className="z-widget__body" data-status={status} aria-busy={status === "loading" || undefined}>
         {body}
       </div>

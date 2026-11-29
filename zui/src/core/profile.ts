@@ -102,7 +102,9 @@ export function validateProfile(
 
 /** Texto del contador de la biografía. */
 export const bioCounter = (bio: string, max = BIO_MAX, labels: Partial<ProfileLabels> = {}) =>
-  (labels.counter ?? localize("profile", PROFILE_LABELS).counter).replace("{count}", String(visibleLength(bio))).replace("{max}", String(max));
+  (labels.counter ?? localize("profile", PROFILE_LABELS).counter)
+    .replace("{count}", String(visibleLength(bio)))
+    .replace("{max}", String(max));
 
 export interface SettingRowLabels {
   saving: string;

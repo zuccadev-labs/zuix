@@ -14,7 +14,10 @@ export interface SetLocaleOptions {
  * Fija el idioma de los componentes: un paquete ya importado, varios (zui y zout), o una etiqueta (`"es"`), que carga
  * el paquete de zui bajo demanda. Devuelve una promesa que se cumple con los textos ya en pantalla.
  */
-export async function setLocale(locale: string | LocalePack<object> | readonly LocalePack<object>[], options: SetLocaleOptions = {}): Promise<void> {
+export async function setLocale(
+  locale: string | LocalePack<object> | readonly LocalePack<object>[],
+  options: SetLocaleOptions = {},
+): Promise<void> {
   const packs = typeof locale === "string" ? [] : Array.isArray(locale) ? [...locale] : [locale as LocalePack<object>];
   const id = typeof locale === "string" ? locale : packs[0]?.id;
   if (!id) return;

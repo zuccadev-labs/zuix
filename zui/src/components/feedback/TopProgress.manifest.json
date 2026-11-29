@@ -43,22 +43,9 @@
       "description": "loading (nombre y anuncio al empezar) y done (anuncio al terminar), en inglés por defecto."
     }
   ],
-  "states": [
-    "idle",
-    "loading",
-    "done",
-    "indeterminate"
-  ],
-  "tokens": [
-    "accent",
-    "layer-top",
-    "duration-slow",
-    "ease-out"
-  ],
-  "classes": [
-    "z-top-progress",
-    "z-top-progress__bar"
-  ],
+  "states": ["idle", "loading", "done", "indeterminate"],
+  "tokens": ["accent", "layer-top", "duration-slow", "ease-out"],
+  "classes": ["z-top-progress", "z-top-progress__bar"],
   "a11y": "role=progressbar con nombre, aria-valuemin, aria-valuemax y aria-valuenow (sin él si es indeterminada); en reposo, aria-hidden. El principio y el final se anuncian en la región viva compartida del documento (no dentro de la barra: sus hijos son presentacionales). La barra avanza con `scale`, sin animar el ancho; con movimiento reducido la indeterminada late despacio en vez de recorrer. Sin React: .z-top-progress sigue a `topProgress` de @zuccadev-labs/zuix-zui/dom/page, o a data-value, data-active, data-indeterminate y data-inline.",
   "behavior": "dom",
   "examples": [

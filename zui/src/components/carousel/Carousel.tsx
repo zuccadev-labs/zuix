@@ -13,7 +13,15 @@ import {
 } from "react";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { announceTo } from "../../core/announcer";
-import { autoplayInterval, barProgress, CAROUSEL_LABELS, perPageOf, snapPositions, type CarouselIndicators, type CarouselTexts } from "../../core/carousel";
+import {
+  autoplayInterval,
+  barProgress,
+  CAROUSEL_LABELS,
+  perPageOf,
+  snapPositions,
+  type CarouselIndicators,
+  type CarouselTexts,
+} from "../../core/carousel";
 import { format } from "../../core/locale";
 import { useLocale } from "../../locale";
 import {

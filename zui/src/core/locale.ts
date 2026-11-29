@@ -198,10 +198,19 @@ export const formatDate = (value: Date | number, options?: Intl.DateTimeFormatOp
  * Lista con `Intl.ListFormat` ("A, B y C"). En inglés, o sin idioma, se mantiene la lista con comas que ya escribían
  * los componentes ("A, B, C"): los textos en inglés no cambian.
  */
-export function formatList(items: readonly string[], options?: Intl.ListFormatOptions, locale: string | undefined = currentLocale()): string {
+export function formatList(
+  items: readonly string[],
+  options?: Intl.ListFormatOptions,
+  locale: string | undefined = currentLocale(),
+): string {
   const lang = resolveLocale(locale) ?? (locale ? norm(locale).split("-")[0] : undefined);
   if (!lang || lang === BASE || typeof Intl.ListFormat !== "function") return items.join(", ");
-  return cached("list", safeLocale(locale), options, () => new Intl.ListFormat(safeLocale(locale), { type: "conjunction", ...options })).format(items);
+  return cached(
+    "list",
+    safeLocale(locale),
+    options,
+    () => new Intl.ListFormat(safeLocale(locale), { type: "conjunction", ...options }),
+  ).format(items);
 }
 
 // Plural de ICU: `{n, plural, =0 {…} one {…} other {…}}`, con `#` para el número. Admite llaves anidadas
@@ -247,7 +256,8 @@ export function format(
   options: { locale?: string; missing?: (key: string) => string } = {},
 ): string {
   const missing = options.missing ?? ((k: string) => `{${k}}`);
-  const simple = (t: string) => t.replace(/\{(\w+)\}/g, (_, k: string) => (values[k] === undefined || values[k] === null ? missing(k) : String(values[k])));
+  const simple = (t: string) =>
+    t.replace(/\{(\w+)\}/g, (_, k: string) => (values[k] === undefined || values[k] === null ? missing(k) : String(values[k])));
   if (!template.includes(", plural,")) return simple(template);
   const lang = options.locale ?? pluralLang.get(template) ?? currentLocale();
   let out = "";

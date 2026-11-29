@@ -129,8 +129,21 @@ export function StudioScreen() {
                 </div>
               </Stack>
               <Stack gap={3}>
-                <Checkpoint label="Before refactor" time="09:12" dateTime="2026-11-25T09:12:00Z" description="Plan approved, no files changed" restored={restored === "refactor"} onRestore={() => setRestored("refactor")} />
-                <Checkpoint label="Tests passing" time="09:48" dateTime="2026-11-25T09:48:00Z" restored={restored === "tests"} onRestore={() => setRestored("tests")} />
+                <Checkpoint
+                  label="Before refactor"
+                  time="09:12"
+                  dateTime="2026-11-25T09:12:00Z"
+                  description="Plan approved, no files changed"
+                  restored={restored === "refactor"}
+                  onRestore={() => setRestored("refactor")}
+                />
+                <Checkpoint
+                  label="Tests passing"
+                  time="09:48"
+                  dateTime="2026-11-25T09:48:00Z"
+                  restored={restored === "tests"}
+                  onRestore={() => setRestored("tests")}
+                />
                 <VoiceInput showLabel maxDuration={60} onSend={setRecording} />
                 {recording ? <VoiceNote src={recordingUrl} duration={recording.duration} peaks={recording.peaks} /> : null}
               </Stack>

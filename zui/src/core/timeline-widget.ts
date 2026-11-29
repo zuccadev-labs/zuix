@@ -226,7 +226,11 @@ export const timelineWidget: Widget<TimelineViewProps, TimelineConfig, TimelineS
       weekStart: (((p.weekStartsOn ?? localeWeekInfo(p.locale).firstDay) % 7) + 7) % 7,
       today: valid(p.today) ? p.today : todayISO(),
       now: Number.isFinite(nowMs) ? (nowMs as number) : null,
-      labels: { ...localize("timeline", TIMELINE_LABELS), ...p.labels, scales: { ...localize("timeline", TIMELINE_LABELS).scales, ...p.labels?.scales } },
+      labels: {
+        ...localize("timeline", TIMELINE_LABELS),
+        ...p.labels,
+        scales: { ...localize("timeline", TIMELINE_LABELS).scales, ...p.labels?.scales },
+      },
     };
   },
   initial(config) {

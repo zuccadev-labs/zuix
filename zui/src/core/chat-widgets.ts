@@ -454,7 +454,11 @@ interface PinnedConfig {
 
 export const pinnedBarWidget: Widget<PinnedBarProps, PinnedConfig, { index: number }> = {
   root: "z-pinned-bar",
-  configure: (p) => ({ items: p.items ?? [], unpinnable: Boolean(p.unpinnable), labels: { ...localize("pinnedBar", PINNED_BAR_LABELS), ...p.labels } }),
+  configure: (p) => ({
+    items: p.items ?? [],
+    unpinnable: Boolean(p.unpinnable),
+    labels: { ...localize("pinnedBar", PINNED_BAR_LABELS), ...p.labels },
+  }),
   // Como en los clientes de mensajería: se muestra el último fijado y cada pulsación salta al anterior.
   initial: (c) => ({ index: Math.max(0, c.items.length - 1) }),
   control: (c, s) => (s.index >= c.items.length ? { index: Math.max(0, c.items.length - 1) } : s),

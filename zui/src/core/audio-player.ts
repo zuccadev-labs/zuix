@@ -41,14 +41,25 @@ interface AudioDecoder {
  * Onda de un audio con Web Audio: descarga, decodifica y reduce el primer canal a `bars` picos. Necesita CORS si el
  * audio es de otro origen. `null` si el navegador no tiene Web Audio, la descarga falla o se cancela.
  */
-export async function decodePeaks(view: Window | null, src: string, bars: number, signal?: AbortSignal): Promise<{ peaks: number[]; duration: number } | null> {
-  const w = view as (Window & { OfflineAudioContext?: new (c: number, l: number, r: number) => AudioDecoder; AudioContext?: new () => AudioDecoder }) | null;
+export async function decodePeaks(
+  view: Window | null,
+  src: string,
+  bars: number,
+  signal?: AbortSignal,
+): Promise<{ peaks: number[]; duration: number } | null> {
+  const w = view as
+    | (Window & { OfflineAudioContext?: new (c: number, l: number, r: number) => AudioDecoder; AudioContext?: new () => AudioDecoder })
+    | null;
   if (!w?.fetch || !src) return null;
   try {
     const response = await w.fetch(src, { signal });
     if (!response.ok) return null;
     const data = await response.arrayBuffer();
-    const ctx: AudioDecoder | null = w.OfflineAudioContext ? new w.OfflineAudioContext(1, 1, 44100) : w.AudioContext ? new w.AudioContext() : null;
+    const ctx: AudioDecoder | null = w.OfflineAudioContext
+      ? new w.OfflineAudioContext(1, 1, 44100)
+      : w.AudioContext
+        ? new w.AudioContext()
+        : null;
     if (!ctx) return null;
     const buffer = await ctx.decodeAudioData(data);
     void ctx.close?.().catch(() => {});

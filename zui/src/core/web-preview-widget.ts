@@ -103,7 +103,14 @@ export const webPreviewWidget: Widget<WebPreviewProps, Config, State> = {
   }),
   initial: (c) => {
     const url = c.url === undefined ? c.defaultUrl : c.url;
-    return { history: startHistory(url), prop: c.url, loading: Boolean(url), invalid: false, reloads: 0, viewport: c.viewport ?? c.defaultViewport };
+    return {
+      history: startHistory(url),
+      prop: c.url,
+      loading: Boolean(url),
+      invalid: false,
+      reloads: 0,
+      viewport: c.viewport ?? c.defaultViewport,
+    };
   },
   control(c, s) {
     let next = s;
@@ -121,7 +128,14 @@ export const webPreviewWidget: Widget<WebPreviewProps, Config, State> = {
     const tool = (cls: string, label: string, name: string, disabled?: boolean) =>
       h(
         "button",
-        { type: "button", class: `z-btn z-btn--ghost z-btn--icon ${cls}`, "data-size": "sm", "aria-label": label, title: label, disabled: disabled || undefined },
+        {
+          type: "button",
+          class: `z-btn z-btn--ghost z-btn--icon ${cls}`,
+          "data-size": "sm",
+          "aria-label": label,
+          title: label,
+          disabled: disabled || undefined,
+        },
         icon(name, 16),
       );
     return h(

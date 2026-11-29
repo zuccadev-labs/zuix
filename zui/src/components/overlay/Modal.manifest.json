@@ -40,22 +40,14 @@
     {
       "name": "size",
       "type": "enum",
-      "values": [
-        "sm",
-        "md",
-        "lg"
-      ],
+      "values": ["sm", "md", "lg"],
       "default": "md",
       "description": "Ancho máximo: 400, 560 o 720 px."
     },
     {
       "name": "fullScreen",
       "type": "enum",
-      "values": [
-        "none",
-        "compact",
-        "always"
-      ],
+      "values": ["none", "compact", "always"],
       "default": "none",
       "description": "A pantalla completa (Material 3 Expressive): `compact` en ventanas de menos de 600 px, `always` siempre. Todo el alto, el pie fijo abajo y las zonas seguras."
     },
@@ -85,10 +77,7 @@
       "type": "ReactNode"
     }
   ],
-  "states": [
-    "open",
-    "closed"
-  ],
+  "states": ["open", "closed"],
   "tokens": [
     "duration-fast",
     "duration-normal",

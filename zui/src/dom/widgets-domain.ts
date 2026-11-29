@@ -123,7 +123,9 @@ export function setMentionsLoader(el: HTMLElement, trigger: string, load: AsyncL
   const entry = mentions.get(el);
   if (!entry) return;
   const known = entry.sources.find((s) => s.trigger === trigger);
-  entry.sources = known ? entry.sources.map((s) => (s === known ? { ...s, items: undefined, load } : s)) : [...entry.sources, { trigger, load }];
+  entry.sources = known
+    ? entry.sources.map((s) => (s === known ? { ...s, items: undefined, load } : s))
+    : [...entry.sources, { trigger, load }];
 }
 
 /** Candidatos fijos de un disparador. */
@@ -131,5 +133,7 @@ export function setMentionsItems(el: HTMLElement, trigger: string, items: readon
   const entry = mentions.get(el);
   if (!entry) return;
   const known = entry.sources.find((s) => s.trigger === trigger);
-  entry.sources = known ? entry.sources.map((s) => (s === known ? { ...s, items, load: undefined } : s)) : [...entry.sources, { trigger, items }];
+  entry.sources = known
+    ? entry.sources.map((s) => (s === known ? { ...s, items, load: undefined } : s))
+    : [...entry.sources, { trigger, items }];
 }

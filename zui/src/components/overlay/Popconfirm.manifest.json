@@ -20,10 +20,7 @@
     {
       "name": "intent",
       "type": "enum",
-      "values": [
-        "default",
-        "danger"
-      ],
+      "values": ["default", "danger"],
       "default": "default",
       "description": "`danger` marca la acción como destructiva."
     },
@@ -68,40 +65,18 @@
     {
       "name": "side",
       "type": "enum",
-      "values": [
-        "top",
-        "right",
-        "bottom",
-        "left"
-      ],
+      "values": ["top", "right", "bottom", "left"],
       "default": "top"
     },
     {
       "name": "align",
       "type": "enum",
-      "values": [
-        "start",
-        "center",
-        "end"
-      ],
+      "values": ["start", "center", "end"],
       "default": "center"
     }
   ],
-  "states": [
-    "closed",
-    "open",
-    "busy"
-  ],
-  "tokens": [
-    "popup-bg",
-    "popup-radius",
-    "fg",
-    "fg-muted",
-    "info",
-    "danger",
-    "text-small",
-    "weight-semibold"
-  ],
+  "states": ["closed", "open", "busy"],
+  "tokens": ["popup-bg", "popup-radius", "fg", "fg-muted", "info", "danger", "text-small", "weight-semibold"],
   "classes": [
     "z-popconfirm",
     "z-popconfirm__content",

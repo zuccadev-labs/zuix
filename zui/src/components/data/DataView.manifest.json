@@ -26,19 +26,13 @@
     {
       "name": "layout",
       "type": "enum",
-      "values": [
-        "list",
-        "grid"
-      ],
+      "values": ["list", "grid"],
       "description": "Controlado."
     },
     {
       "name": "defaultLayout",
       "type": "enum",
-      "values": [
-        "list",
-        "grid"
-      ],
+      "values": ["list", "grid"],
       "default": "list"
     },
     {
@@ -72,15 +66,8 @@
       "description": "layout, list y grid, en inglés por defecto."
     }
   ],
-  "states": [
-    "list",
-    "grid",
-    "empty"
-  ],
-  "tokens": [
-    "space-2",
-    "space-3"
-  ],
+  "states": ["list", "grid", "empty"],
+  "tokens": ["space-2", "space-3"],
   "classes": [
     "z-dataview",
     "z-dataview__bar",

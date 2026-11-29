@@ -749,14 +749,22 @@ describe("adaptativo", () => {
     const html = toHTML(layout([section("m", { compact: { area: "main" }, expanded: { order: 2, hidden: false, variant: "x" } })]), {
       catalog,
     });
-    assert.match(html, /^<div class="z-adaptive" data-reorder="dom"><div class="z-adaptive__grid" style="--z-areas-compact: &quot;main&quot; &quot;aside&quot;; --z-columns-compact: minmax\(0, 1fr\);/);
+    assert.match(
+      html,
+      /^<div class="z-adaptive" data-reorder="dom"><div class="z-adaptive__grid" style="--z-areas-compact: &quot;main&quot; &quot;aside&quot;; --z-columns-compact: minmax\(0, 1fr\);/,
+    );
     assert.match(html, /--z-areas-expanded: &quot;main aside&quot;; --z-columns-expanded: 1fr 18rem;/);
-    assert.match(html, /<section data-item="m" data-z-adaptive="\{&quot;compact&quot;:\{&quot;area&quot;:&quot;main&quot;\}[^>]*class="z-adaptive__item"/);
+    assert.match(
+      html,
+      /<section data-item="m" data-z-adaptive="\{&quot;compact&quot;:\{&quot;area&quot;:&quot;main&quot;\}[^>]*class="z-adaptive__item"/,
+    );
     assert.match(html, /--z-place-compact: main; --z-order-compact: 0; [^"]*--z-place-expanded: main; --z-order-expanded: 2/);
     // Oculta en compact y medium: data-hidden-in, como AdaptiveItem.
     const hidden = toHTML(layout([section("n", { compact: { hidden: true }, expanded: { hidden: false, area: "aside" } })]), { catalog });
     assert.match(hidden, /data-hidden-in="compact medium"/);
-    const viewport = toHTML(doc([{ id: "al", type: "AdaptiveLayout", props: { measure: "viewport" }, children: [] } as PageNode]), { catalog });
+    const viewport = toHTML(doc([{ id: "al", type: "AdaptiveLayout", props: { measure: "viewport" }, children: [] } as PageNode]), {
+      catalog,
+    });
     assert.match(viewport, /data-measure="window"/);
   });
 

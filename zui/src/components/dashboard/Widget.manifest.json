@@ -30,12 +30,7 @@
     {
       "name": "status",
       "type": "enum",
-      "values": [
-        "ready",
-        "loading",
-        "empty",
-        "error"
-      ],
+      "values": ["ready", "loading", "empty", "error"],
       "default": "ready",
       "description": "Estado del cuerpo."
     },
@@ -52,10 +47,7 @@
     {
       "name": "surface",
       "type": "enum",
-      "values": [
-        "glass",
-        "solid"
-      ],
+      "values": ["glass", "solid"],
       "default": "glass"
     },
     {
@@ -64,25 +56,9 @@
       "description": "menu («{title} options»), loading, empty, error y retry, en inglés por defecto."
     }
   ],
-  "states": [
-    "ready",
-    "loading",
-    "empty",
-    "error"
-  ],
-  "tokens": [
-    "card-radius",
-    "fg-muted",
-    "danger",
-    "text-small"
-  ],
-  "classes": [
-    "z-widget",
-    "z-widget__body",
-    "z-widget__state",
-    "z-widget__message",
-    "z-widget__retry"
-  ],
+  "states": ["ready", "loading", "empty", "error"],
+  "tokens": ["card-radius", "fg-muted", "danger", "text-small"],
+  "classes": ["z-widget", "z-widget__body", "z-widget__state", "z-widget__message", "z-widget__retry"],
   "a11y": "Una región (section) nombrada por su título, como cada pieza de DashboardGrid; en edición hereda su asa y su teclado. El menú es un menu button con nombre «Revenue options». Cargando, el cuerpo lleva aria-busy y un Spinner con nombre; el error es un role=alert con el botón de reintentar. Sin React es marcado: el menú lo abre @zuccadev-labs/zuix-zui/dom/core (data-z-open) y el reintento lo atiende la aplicación.",
   "behavior": "dom",
   "examples": [

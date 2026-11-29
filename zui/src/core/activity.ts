@@ -102,4 +102,9 @@ export interface ActivityFeedLabels {
   empty: string;
 }
 
-export const ACTIVITY_LABELS: ActivityFeedLabels = { today: "Today", yesterday: "Yesterday", loadMore: "Load more", empty: "No activity yet" };
+export const ACTIVITY_LABELS: ActivityFeedLabels = {
+  today: "Today",
+  yesterday: "Yesterday",
+  loadMore: "Load more",
+  empty: "No activity yet",
+};

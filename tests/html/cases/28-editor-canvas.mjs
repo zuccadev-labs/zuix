@@ -173,7 +173,10 @@ export default async function ({ page, test, ok, note }) {
       await frame.waitForFunction(() => document.getElementById("page").dataset.zSizeClass === "expanded");
       const wide = await editor.evaluate(() => window.zuixEditor.connection.request("measureAreas", {}).then((m) => m.payload));
       const [wm, wa] = wide.areas.map((a) => a.rect);
-      ok(wide.sizeClass === "expanded" && Math.abs(wa.width - 288) < 1 && Math.abs(wm.y - wa.y) < 1 && wa.x > wm.x, `celdas de expanded: ${JSON.stringify(wide.areas)}`);
+      ok(
+        wide.sizeClass === "expanded" && Math.abs(wa.width - 288) < 1 && Math.abs(wm.y - wa.y) < 1 && wa.x > wm.x,
+        `celdas de expanded: ${JSON.stringify(wide.areas)}`,
+      );
       await editor.locator("#size").selectOption("");
     });
 

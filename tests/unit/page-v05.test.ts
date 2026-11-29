@@ -93,11 +93,14 @@ describe("TableOfContents (core/toc)", () => {
   });
   test("propiedad: la sangría está siempre en [0, 3] y el nivel más alto no lleva", () => {
     fc.assert(
-      fc.property(fc.array(fc.record({ id: fc.uuid(), label: fc.string(), level: fc.integer({ min: -2, max: 9 }) }), { minLength: 1, maxLength: 20 }), (items) => {
-        const rows = tocRows(items);
-        assert.ok(rows.every((r) => r.depth >= 0 && r.depth <= 3));
-        assert.ok(rows.some((r) => r.depth === 0));
-      }),
+      fc.property(
+        fc.array(fc.record({ id: fc.uuid(), label: fc.string(), level: fc.integer({ min: -2, max: 9 }) }), { minLength: 1, maxLength: 20 }),
+        (items) => {
+          const rows = tocRows(items);
+          assert.ok(rows.every((r) => r.depth >= 0 && r.depth <= 3));
+          assert.ok(rows.some((r) => r.depth === 0));
+        },
+      ),
     );
   });
   test("sección activa: la última que cruzó la línea, la primera si ninguna, la última al final", () => {
@@ -111,13 +114,17 @@ describe("TableOfContents (core/toc)", () => {
   });
   test("propiedad: el índice activo es el mayor con top ≤ línea (o el primero existente)", () => {
     fc.assert(
-      fc.property(fc.array(fc.option(fc.integer({ min: -2000, max: 2000 }), { nil: null }), { maxLength: 30 }), fc.integer({ min: 0, max: 800 }), (tops, line) => {
-        const i = activeHeading(tops, line);
-        const existing = tops.map((t, k) => (t === null ? -1 : k)).filter((k) => k >= 0);
-        if (!existing.length) return assert.equal(i, -1);
-        const passed = existing.filter((k) => (tops[k] as number) <= line);
-        assert.equal(i, passed.length ? passed[passed.length - 1] : existing[0]);
-      }),
+      fc.property(
+        fc.array(fc.option(fc.integer({ min: -2000, max: 2000 }), { nil: null }), { maxLength: 30 }),
+        fc.integer({ min: 0, max: 800 }),
+        (tops, line) => {
+          const i = activeHeading(tops, line);
+          const existing = tops.map((t, k) => (t === null ? -1 : k)).filter((k) => k >= 0);
+          if (!existing.length) return assert.equal(i, -1);
+          const passed = existing.filter((k) => (tops[k] as number) <= line);
+          assert.equal(i, passed.length ? passed[passed.length - 1] : existing[0]);
+        },
+      ),
     );
   });
   test("línea de lectura, desplazamiento y fragmentos", () => {
@@ -148,7 +155,10 @@ describe("TableOfContents (core/toc)", () => {
     assert.match(compact, /<details class="z-toc__compact">/);
     assert.match(compact, /z-toc__summary-current">Intro</);
     assert.doesNotMatch(html(tableOfContentsWidget, { items, hideTitle: true }), /z-toc__title/);
-    const controlled = tableOfContentsWidget.control!(tableOfContentsWidget.configure({ items, active: "api" }), { active: "intro", open: false });
+    const controlled = tableOfContentsWidget.control!(tableOfContentsWidget.configure({ items, active: "api" }), {
+      active: "intro",
+      open: false,
+    });
     assert.equal(controlled.active, "api");
   });
   test("clic: lleva a la sección, la marca, la enfoca y avisa", () => {
@@ -280,7 +290,10 @@ describe("TopProgress (core/top-progress)", () => {
     assert.deepEqual(progressView({}, { status: "loading", value: 0.3 }), { status: "loading", value: 0.3, determinate: true });
   });
   test("árbol: progressbar con valor, indeterminada sin aria-valuenow y en reposo oculta", () => {
-    assert.match(html(topProgressWidget, { value: 42 }), /role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"/);
+    assert.match(
+      html(topProgressWidget, { value: 42 }),
+      /role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"/,
+    );
     const indeterminate = html(topProgressWidget, { active: true });
     assert.match(indeterminate, /data-indeterminate/);
     assert.doesNotMatch(indeterminate, /aria-valuenow/);
@@ -290,7 +303,14 @@ describe("TopProgress (core/top-progress)", () => {
     el.dataset.active = "";
     el.dataset.inline = "";
     el.dataset.announce = "false";
-    assert.deepEqual(topProgressWidget.fromDom(el, {}), { value: 30, active: true, indeterminate: false, announce: false, inline: true, labels: undefined });
+    assert.deepEqual(topProgressWidget.fromDom(el, {}), {
+      value: 30,
+      active: true,
+      indeterminate: false,
+      announce: false,
+      inline: true,
+      labels: undefined,
+    });
   });
   test("pieza: sigue al controlador y anuncia el principio y el final", () => {
     const t = fake();
@@ -441,7 +461,16 @@ describe("ChatSearch (core/chat-search)", () => {
     assert.equal(stepMatch(0, 3, -1), 2);
     assert.equal(stepMatch(-1, 3, -1), 2);
     assert.equal(stepMatch(0, 0, 1), -1);
-    assert.equal(nearestMatch([{ index: 0, start: 0, end: 1 }, { index: 4, start: 0, end: 1 }], 2), 1);
+    assert.equal(
+      nearestMatch(
+        [
+          { index: 0, start: 0, end: 1 },
+          { index: 4, start: 0, end: 1 },
+        ],
+        2,
+      ),
+      1,
+    );
     assert.equal(nearestMatch([{ index: 0, start: 0, end: 1 }], 9), 0);
     assert.equal(nearestMatch([], 0), -1);
     assert.equal(countText(1, 7, "{current} of {total}", "No results"), "2 of 7");
@@ -668,12 +697,21 @@ describe("VoiceInput (core/voice-input)", () => {
     assert.equal(recorderSupport(null), "unsupported");
     assert.equal(recorderSupport({}), "unsupported");
     assert.equal(recorderSupport({ MediaRecorder: Number, navigator: {} }), "unsupported");
-    assert.equal(recorderSupport({ MediaRecorder: Number, navigator: { mediaDevices: { getUserMedia: () => {} } }, isSecureContext: false }), "unsupported");
-    assert.equal(recorderSupport({ MediaRecorder: Number, navigator: { mediaDevices: { getUserMedia: () => {} } }, isSecureContext: true }), null);
+    assert.equal(
+      recorderSupport({ MediaRecorder: Number, navigator: { mediaDevices: { getUserMedia: () => {} } }, isSecureContext: false }),
+      "unsupported",
+    );
+    assert.equal(
+      recorderSupport({ MediaRecorder: Number, navigator: { mediaDevices: { getUserMedia: () => {} } }, isSecureContext: true }),
+      null,
+    );
     assert.equal(problemOf({ name: "NotAllowedError" }), "denied");
     assert.equal(problemOf(new Error("x")), "failed");
     assert.equal(problemOf(null), "failed");
-    assert.equal(pickMimeType((t) => t === "audio/mp4"), "audio/mp4");
+    assert.equal(
+      pickMimeType((t) => t === "audio/mp4"),
+      "audio/mp4",
+    );
     assert.equal(pickMimeType(undefined), "");
     assert.equal(
       pickMimeType(() => {
@@ -822,17 +860,28 @@ describe("AudioPlayer y Waveform (core/audio-player)", () => {
   });
   test("propiedad: un salto queda dentro de [0, duración]", () => {
     fc.assert(
-      fc.property(fc.double({ min: -1e4, max: 1e4, noNaN: true }), fc.double({ min: -1e4, max: 1e4, noNaN: true }), fc.double({ min: 0.1, max: 1e4, noNaN: true }), (p, d, dur) => {
-        const v = skipBy(p, d, dur);
-        assert.ok(v >= 0 && v <= dur);
-      }),
+      fc.property(
+        fc.double({ min: -1e4, max: 1e4, noNaN: true }),
+        fc.double({ min: -1e4, max: 1e4, noNaN: true }),
+        fc.double({ min: 0.1, max: 1e4, noNaN: true }),
+        (p, d, dur) => {
+          const v = skipBy(p, d, dur);
+          assert.ok(v >= 0 && v <= dur);
+        },
+      ),
     );
   });
   test("onda: slider con tiempo y barras reproducidas", () => {
     const out = toHTML(waveNode({ peaks: [1, 2, 3, 4], bars: 4, position: 30, duration: 60, label: "Seek", cls: "z-waveform__wave" }));
-    assert.match(out, /role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="60" aria-valuenow="30" aria-valuetext="0:30 \/ 1:00"/);
+    assert.match(
+      out,
+      /role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="60" aria-valuenow="30" aria-valuetext="0:30 \/ 1:00"/,
+    );
     assert.equal((out.match(/data-played/g) ?? []).length, 2);
-    assert.match(toHTML(waveNode({ bars: 4, position: 0, duration: 0, label: "Seek", cls: "x", disabled: true, loading: true })), /tabindex="-1".*aria-disabled="true" aria-busy="true"/);
+    assert.match(
+      toHTML(waveNode({ bars: 4, position: 0, duration: 0, label: "Seek", cls: "x", disabled: true, loading: true })),
+      /tabindex="-1".*aria-disabled="true" aria-busy="true"/,
+    );
   });
   test("Waveform: el teclado busca y la posición controlada manda", () => {
     const { root, state, events, detach } = mountWidget(waveformWidget, { duration: 60, peaks: [1, 2, 3] });
@@ -927,7 +976,17 @@ describe("BackToTop, Affix y SearchView", () => {
     assert.equal(isStuck("bottom", 0.5, { top: 0, bottom: 40 }, root), false);
   });
   test("SearchView: recortes desde la caja de la barra", () => {
-    assert.deepEqual(growFrom({ left: 16, top: 12, right: 374, bottom: 60 }, { width: 390, height: 844 }), { top: 12, right: 16, bottom: 784, left: 16 });
-    assert.deepEqual(growFrom({ left: -5, top: -1, right: 500, bottom: 900 }, { width: 390, height: 844 }), { top: 0, right: 0, bottom: 0, left: 0 });
+    assert.deepEqual(growFrom({ left: 16, top: 12, right: 374, bottom: 60 }, { width: 390, height: 844 }), {
+      top: 12,
+      right: 16,
+      bottom: 784,
+      left: 16,
+    });
+    assert.deepEqual(growFrom({ left: -5, top: -1, right: 500, bottom: 900 }, { width: 390, height: 844 }), {
+      top: 0,
+      right: 0,
+      bottom: 0,
+      left: 0,
+    });
   });
 });

@@ -47,23 +47,8 @@
       "description": "trace, copy, copied, copyFailed, expand, collapse, library («{count} library frames»), libraryOne, anonymous y frames, en inglés por defecto."
     }
   ],
-  "states": [
-    "open",
-    "collapsed",
-    "library-open"
-  ],
-  "tokens": [
-    "code-bg",
-    "line",
-    "panel-radius",
-    "danger",
-    "danger-text",
-    "fg",
-    "fg-muted",
-    "row-hover",
-    "font-mono",
-    "text-code"
-  ],
+  "states": ["open", "collapsed", "library-open"],
+  "tokens": ["code-bg", "line", "panel-radius", "danger", "danger-text", "fg", "fg-muted", "row-hover", "font-mono", "text-code"],
   "classes": [
     "z-stack-trace",
     "z-stack-trace__head",

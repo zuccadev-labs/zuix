@@ -41,7 +41,9 @@ export function waveNode(o: {
       "data-loading": on(o.loading),
       s: { "--z-wave-progress": progress.toFixed(4) },
     },
-    ...bars.map((v, i) => h("span", { class: "z-waveform__bar", key: String(i), "data-played": on(i < played), s: { "--z-peak": v.toFixed(2) } })),
+    ...bars.map((v, i) =>
+      h("span", { class: "z-waveform__bar", key: String(i), "data-played": on(i < played), s: { "--z-peak": v.toFixed(2) } }),
+    ),
   );
 }
 
@@ -89,11 +91,10 @@ interface WaveState {
 const decoding = new WeakMap<HTMLElement, AbortController>();
 
 /** Calcula la onda de `src` si hace falta (una vez por fuente). */
-function ensurePeaks<C extends { peaks?: readonly number[]; src?: string; bars: number }, S extends { computed: WaveState["computed"]; loading: boolean }>(
-  root: HTMLElement,
-  host: WidgetHost<C, S>,
-  want: boolean,
-): void {
+function ensurePeaks<
+  C extends { peaks?: readonly number[]; src?: string; bars: number },
+  S extends { computed: WaveState["computed"]; loading: boolean },
+>(root: HTMLElement, host: WidgetHost<C, S>, want: boolean): void {
   const c = host.config();
   const s = host.state();
   if (!want || c.peaks?.length || !c.src || s.computed?.src === c.src || s.loading) return;
@@ -257,7 +258,14 @@ export const audioPlayerWidget: Widget<AudioPlayerProps, PlayerConfig, PlayerSta
     skipForward: Math.max(1, Number(p.skipForward) || 10),
     labels: { ...localize("audioPlayer", AUDIO_PLAYER_LABELS), ...p.labels },
   }),
-  initial: (c) => ({ playing: false, position: 0, rate: c.rates.includes(1) ? 1 : (c.rates[0] ?? 1), media: 0, computed: null, loading: false }),
+  initial: (c) => ({
+    playing: false,
+    position: 0,
+    rate: c.rates.includes(1) ? 1 : (c.rates[0] ?? 1),
+    media: 0,
+    computed: null,
+    loading: false,
+  }),
   tree(c, s, uid) {
     const { labels } = c;
     const duration = playerDuration(c, s);
@@ -317,17 +325,37 @@ export const audioPlayerWidget: Widget<AudioPlayerProps, PlayerConfig, PlayerSta
         { class: "z-audio-player__controls", key: "controls" },
         h(
           "button",
-          { type: "button", class: "z-btn z-btn--ghost z-btn--icon z-audio-player__back", "data-size": "sm", "aria-label": skipLabel(labels.back, c.skipBack), title: skipLabel(labels.back, c.skipBack), disabled: !c.src || undefined },
+          {
+            type: "button",
+            class: "z-btn z-btn--ghost z-btn--icon z-audio-player__back",
+            "data-size": "sm",
+            "aria-label": skipLabel(labels.back, c.skipBack),
+            title: skipLabel(labels.back, c.skipBack),
+            disabled: !c.src || undefined,
+          },
           icon("backward", 16),
         ),
         h(
           "button",
-          { type: "button", class: "z-btn z-btn--ghost z-btn--icon z-audio-player__forward", "data-size": "sm", "aria-label": skipLabel(labels.forward, c.skipForward), title: skipLabel(labels.forward, c.skipForward), disabled: !c.src || undefined },
+          {
+            type: "button",
+            class: "z-btn z-btn--ghost z-btn--icon z-audio-player__forward",
+            "data-size": "sm",
+            "aria-label": skipLabel(labels.forward, c.skipForward),
+            title: skipLabel(labels.forward, c.skipForward),
+            disabled: !c.src || undefined,
+          },
           icon("forward", 16),
         ),
         h(
           "button",
-          { type: "button", class: "z-btn z-btn--ghost z-audio-player__rate", "data-size": "sm", "aria-label": labels.speed.replace("{rate}", rateText(s.rate)), disabled: !c.src || undefined },
+          {
+            type: "button",
+            class: "z-btn z-btn--ghost z-audio-player__rate",
+            "data-size": "sm",
+            "aria-label": labels.speed.replace("{rate}", rateText(s.rate)),
+            disabled: !c.src || undefined,
+          },
           rateText(s.rate),
         ),
       ),
@@ -388,7 +416,10 @@ export const audioPlayerWidget: Widget<AudioPlayerProps, PlayerConfig, PlayerSta
       const wave = target.closest?.<HTMLElement>(".z-audio-player__wave");
       const s = host.state();
       const c = host.config();
-      const action = playerKey(event.key, { onButton: target.tagName === "BUTTON", modifier: event.ctrlKey || event.metaKey || event.altKey });
+      const action = playerKey(event.key, {
+        onButton: target.tagName === "BUTTON",
+        modifier: event.ctrlKey || event.metaKey || event.altKey,
+      });
       if (action) {
         event.preventDefault();
         if (action === "toggle") toggle();
