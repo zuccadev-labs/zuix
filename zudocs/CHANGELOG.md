@@ -15,6 +15,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - Páginas del catálogo para las tarjetas de la 0.5 (`FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`,
   `OfferCard`, `CardBanner`, `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard`,
   `ModelPicker`) y retratos propios en `static/img/people` para sus vistas previas.
+- La guía «Diagramas de infraestructura» y las páginas del catálogo de `FolderCard`, `PortPanel`, `StoragePool`,
+  `DiagramLegend`, `DeviceSummary`, `SpecList` y `Redact`, con `llms.txt` al día.
 - La guía «Conectar un editor visual» y la investigación del conector de editores, en el sitio y en `llms.txt`.
 - La guía «Layouts adaptativos» y las páginas de `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`,
   `AdaptiveTable` y `AdaptiveToolbar`.
@@ -42,6 +44,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
   externo con la documentación fuera de su configuración y lo comprueba.
 - `verify` rechaza una imagen relativa que sale de la carpeta de documentación: no está en la copia que se
   compila.
+- El equilibrado de títulos del sitio (`text-wrap: balance`) ya no alcanza a los títulos de las piezas de zui: una pestaña de `FolderCard` no se parte en dos líneas.
+
 ### Cambiado
 
 - La portada usa las tarjetas de la 0.5: la composición del héroe es una tarjeta de cristal con halo y una tarjeta de

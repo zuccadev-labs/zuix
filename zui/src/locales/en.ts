@@ -25,6 +25,10 @@ import { FUNNEL_LABELS, PROGRESS_GOAL_LABELS } from "../core/dashboard-trees";
 import { REORDER_LABELS as COLUMN_REORDER_LABELS } from "../core/datagrid-reorder";
 import { DATE_TIME_RANGE_LABELS } from "../core/datetime-range";
 import { DELIVERY_LABELS } from "../core/delivery";
+import { DIAGRAM_LEGEND_LABELS, LEGEND_LABELS } from "../core/diagram";
+import { LINK_LABELS, ROLE_LABELS } from "../core/inventory";
+import { PORT_PANEL_LABELS } from "../core/port-panel";
+import { STORAGE_POOL_LABELS } from "../core/storage-pool";
 import { DIFF_VIEWER_LABELS } from "../core/diff-widget";
 import { DURATION_FIELD_LABELS } from "../core/duration-widget";
 import { EMOJI_PICKER_LABELS } from "../core/emoji-picker-widget";
@@ -127,6 +131,12 @@ export const messages = {
   sparkline: SPARKLINE_LABELS,
   stories: STORIES_LABELS,
   suggestions: SUGGESTIONS_LABELS,
+  deviceRoles: ROLE_LABELS,
+  diagramLegend: DIAGRAM_LEGEND_LABELS,
+  legend: LEGEND_LABELS,
+  linkKinds: LINK_LABELS,
+  portPanel: PORT_PANEL_LABELS,
+  storagePool: STORAGE_POOL_LABELS,
   terminal: TERMINAL_LABELS,
   timeRange: TIME_RANGE_LABELS,
   timeline: TIMELINE_LABELS,

@@ -60,6 +60,7 @@ import { ListingScreen } from "./screens/Listing";
 import { Pickers } from "./screens/Pickers";
 import { AdaptiveScreen } from "./screens/Adaptive";
 import { CardsScreen } from "./screens/Cards";
+import { Infra } from "./screens/Infra";
 
 const params = new URLSearchParams(window.location.search);
 const initialScreen: ScreenId = (() => {
@@ -255,6 +256,8 @@ export function App() {
       <Flows />
     ) : active === "cards" ? (
       <CardsScreen />
+    ) : active === "infra" ? (
+      <Infra />
     ) : active === "listing" ? (
       <ListingScreen />
     ) : active === "pickers" ? (

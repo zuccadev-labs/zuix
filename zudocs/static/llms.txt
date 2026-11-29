@@ -7,7 +7,7 @@
 - [Zuix para usuarios](https://zuccadev-labs.github.io/zuix/docs/users.md): zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación con un solo estándar.
 - [Tokens](https://zuccadev-labs.github.io/zuix/docs/users/tokens.md): @zuccadev-labs/zuix-tokens es la fuente única de los valores de diseño.
 - [Zicon](https://zuccadev-labs.github.io/zuix/docs/users/zicon.md): @zuccadev-labs/zuix-zicon es el estándar iconográfico de la suite.
-- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 249 componentes en 19 grupos.
+- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 256 componentes en 19 grupos.
 - [Zout](https://zuccadev-labs.github.io/zuix/docs/users/zout.md): @zuccadev-labs/zuix-zout es el paquete de layouts y ventanas dinámicas.
 - [Zudocs](https://zuccadev-labs.github.io/zuix/docs/users/zudocs.md): @zuccadev-labs/zuix-zudocs es el estándar de documentación de la suite y su plantilla: un sitio Docusaurus con el estilo liquid glass, que se adapta a otro proyecto o marca editando un solo archivo.
 - [Usar zuix con cualquier framework](https://zuccadev-labs.github.io/zuix/docs/users/frameworks.md): zuix no es una biblioteca de React.
@@ -19,6 +19,7 @@
 - [Conectar un editor visual](https://zuccadev-labs.github.io/zuix/docs/users/conectar-un-editor.md): Cómo un editor de páginas por bloques usa zuix: qué bloques hay y cómo se editan, en qué formato se guarda una página, cómo se pinta en un lienzo dentro de un iframe y cómo se exporta.
 - [Layouts adaptativos](https://zuccadev-labs.github.io/zuix/docs/users/layouts-adaptativos.md): Un layout responsive es el mismo layout estirado o plegado: las columnas se apilan, la sidebar pasa a cajón y poco más.
 - [Idiomas](https://zuccadev-labs.github.io/zuix/docs/users/idiomas.md): Cómo poner en otro idioma los textos que escriben los propios componentes: nombres accesibles, anuncios, botones de cierre, «Hoy», «3 resultados».
+- [Diagramas de infraestructura](https://zuccadev-labs.github.io/zuix/docs/users/diagramas-de-infraestructura.md): Un diagrama de red o de homelab es un NodeCanvas con piezas propias: aristas que dicen la velocidad del enlace con su grosor, troncales en línea doble, conectores de un switch con sus VLAN, tarjetas…
 
 ## Agentes
 
@@ -362,11 +363,18 @@
 
 ## Componentes: Nodos
 
+- [DeviceSummary](https://zuccadev-labs.github.io/zuix/components/nodes/device-summary.md): Resumen de un equipo: icono o logotipo, modelo, dirección IP y nombre de host (en monoespaciada y enmascarables con Redact) y líneas de detalle.
+- [DiagramLegend](https://zuccadev-labs.github.io/zuix/components/nodes/diagram-legend.md): Leyenda de un diagrama: estilos de línea por categoría de arista (continua, discontinua, punteada, doble, con su color), grosores por valor (la velocidad de un enlace), colores de zona y símbolos.
+- [FolderCard](https://zuccadev-labs.github.io/zuix/components/nodes/folder-card.md): Tarjeta con pestaña de carpeta: el título y su tipo van en una pestaña sobre el borde («Core switch · switch») y el contenido debajo, con borde de color opcional.
 - [Node](https://zuccadev-labs.github.io/zuix/components/nodes/node.md): Nodo de un lienzo: caja con cabecera (icono, título y estado), cuerpo libre, puertos de entrada y salida con tipo, estados seleccionado, ejecutando (trazo que recorre el borde), correcto y error, y…
-- [NodeCanvas](https://zuccadev-labs.github.io/zuix/components/nodes/node-canvas.md): Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada y escalonada suave, con flecha, etiqueta y…
+- [NodeCanvas](https://zuccadev-labs.github.io/zuix/components/nodes/node-canvas.md): Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada, escalonada suave y ortogonal que esquiva…
 - [NodeControls](https://zuccadev-labs.github.io/zuix/components/nodes/node-controls.md): Controles de un NodeCanvas: acercar, alejar, encajar, bloquear y deshacer/rehacer, y ordenar si se pide.
 - [NodeListView](https://zuccadev-labs.github.io/zuix/components/nodes/node-list-view.md): Vista en lista de un grafo: una tabla de nodos (estado, entradas, salidas) y otra de conexiones, con «Show» para volver al nodo en el lienzo y quitar conexión.
 - [NodeMinimap](https://zuccadev-labs.github.io/zuix/components/nodes/node-minimap.md): Minimapa de un NodeCanvas: todos los nodos reducidos y el rectángulo visible.
+- [PortPanel](https://zuccadev-labs.github.io/zuix/components/nodes/port-panel.md): Cara de un equipo de red: conectores RJ45, SFP, QSFP o coaxial numerados, con estado (libre, enlazado, deshabilitado, expuesto), marcas de VLAN (barra alta = sin etiquetar, barras cortas =…
+- [Redact](https://zuccadev-labs.github.io/zuix/components/nodes/redact.md): Dato sensible (dominio, IP, correo o texto) que se enmascara para capturas y exportaciones.
+- [SpecList](https://zuccadev-labs.github.io/zuix/components/nodes/spec-list.md): Lista de especificaciones en losetas: tipo (en versalitas), pieza y detalle, con icono y marca de color opcionales.
+- [StoragePool](https://zuccadev-labs.github.io/zuix/components/nodes/storage-pool.md): Pool de discos: nombre, resumen de discos, uso con libre y total, y cada vdev con su fila de discos (HDD, SSD, NVMe), su tipo (RAIDZ1/2/3, mirror, single, stripe), cuántos discos pueden fallar y una…
 
 ## Componentes: Layouts
 
