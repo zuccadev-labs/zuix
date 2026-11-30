@@ -2,6 +2,7 @@
 // vivo con los componentes reales, Prisma con las piezas de la suite, cifras, categorías y áreas de documentación.
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import zicon from "@zuccadev-labs/zuix-zicon/manifest.json";
@@ -79,6 +80,14 @@ export default function Home() {
   const docsCount = areas.reduce((n, a) => n + a.items.length, 0);
   const layouts = groups.find((g) => g.id === "layout")?.count ?? 0;
   const base = useBaseUrl("/");
+  // FeatureCard pinta un <a> sin pasar por <Link>: la barra final se ajusta aquí, como haría Link, a `trailingSlash`.
+  const { trailingSlash } = useDocusaurusContext().siteConfig;
+  const slash = (path: string) =>
+    path === base || trailingSlash === undefined
+      ? path
+      : trailingSlash
+        ? path.replace(/\/?$/, "/")
+        : path.replace(/\/$/, "");
   return (
     <Layout description={site.tagline}>
       <main className="zd-home">
@@ -203,7 +212,7 @@ export default function Home() {
                   eyebrow={`${area.items.length} documentos`}
                   title={area.label}
                   description={area.description}
-                  href={area.items[0]?.path ?? `${base}docs/${area.id}`}
+                  href={slash(area.items[0]?.path ?? `${base}docs/${area.id}`)}
                 />
               </li>
             ))}
