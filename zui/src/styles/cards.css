@@ -1189,14 +1189,21 @@
   .z-user-card[data-variant="profile"] .z-user-card__actions > * {
     flex: 1 1 8rem;
   }
+  /* Compacta: identidad y acción en una fila; biografía, cifras y botones, si los hay, debajo y a todo el ancho (en
+     una fila se salían de la tarjeta en una ventana estrecha). */
   .z-user-card[data-variant="compact"] {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
   }
   .z-user-card[data-variant="compact"] .z-user-card__identity {
-    flex: 1;
+    flex: 1 1 12rem;
+    min-inline-size: 0;
     flex-wrap: nowrap;
     align-items: center;
+  }
+  .z-user-card[data-variant="compact"] > :is(.z-user-card__bio, .z-user-card__stats, .z-user-card__actions) {
+    flex: 1 1 100%;
   }
   .z-user-card__action {
     flex: none;
