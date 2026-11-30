@@ -1360,8 +1360,13 @@
     block-size: 1lh;
     color: var(--z-fg-muted);
   }
-  .z-suggestions[data-layout="list"] .z-suggestion:is(:focus-visible, :hover) {
+  .z-suggestions[data-layout="list"] .z-suggestion:focus-visible {
     background: var(--z-surface-3);
+  }
+  @media (hover: hover) {
+    .z-suggestions[data-layout="list"] .z-suggestion:hover {
+      background: var(--z-surface-3);
+    }
   }
   .z-suggestions[data-layout="list"] .z-suggestion:focus-visible {
     outline-offset: -2px;

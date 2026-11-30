@@ -197,7 +197,7 @@
       translate: 0 -2px;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
     :is(.z-card, .z-user-card):has(.z-card__link:hover) {
       translate: none;
     }
@@ -1335,6 +1335,8 @@
     .z-category-tile__arrow {
       transition: none;
     }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: reduce) {
     .z-category-tile:hover,
     .z-category-tile:hover .z-category-tile__arrow {
       translate: none;
