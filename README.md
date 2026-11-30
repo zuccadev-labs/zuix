@@ -184,10 +184,11 @@ Code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 The suite is on npm under the `@zuccadev-labs` organization
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). The current version is
-`0.4.0`. It grows the catalog to 224 components and 30 layouts (time, terminal and code, chat, AI and agents,
-dashboards, people and profiles, nodes, notifications, reviews and prices), adds a compat mode for browsers
-without the Popover API and makes the React binding work with React 18 as well as 19. Nothing was removed
-since `0.2.0`; `0.3.0` gave every component a new visual base. `0.2.0` was the one that broke
+`0.5.0`. It grows the catalog from 224 to 274 components and from 30 to 35 layouts and adds adaptive layouts
+by size class, component texts in five languages (`en`, `es`, `pt`, `fr`, `de`), a connector for visual page
+editors, infrastructure diagrams, cards with generated pattern covers and animated backgrounds, new charts, form
+pieces (Cascader, TreeSelect, MaskedInput) and `DataTable` as an editable, virtualized grid. Nothing was
+removed since `0.2.0`; `0.3.0` gave every component a new visual base. `0.2.0` was the one that broke
 with `0.1.0`: I dropped the third-party UI library the React binding was built on, moved dialogs to the
 native `<dialog>` and raised the minimum Node version. While the version is `0.x`, a `MINOR` bump may break
 ([Versioning](./docs/package/01-versionado.md)). Releases are published automatically when a version bump

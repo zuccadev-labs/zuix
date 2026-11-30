@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - `@zuccadev-labs/zuix-zui/adaptive` (y `@zuccadev-labs/zuix/zui/adaptive`): el núcleo de los layouts adaptativos, sin
@@ -195,6 +197,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Las celdas `Date` de `DataTable` se escriben con `Intl.DateTimeFormat` y `dateStyle: "medium"` (antes,
   `toLocaleDateString()`), con el idioma de `locale` si se da.
 - `Select`: las opciones llevan id y la activa se marca con `data-highlighted` desde el estado.
+- Las constantes de textos que vivían en componentes (`MetricCard`, `ActivityFeed`, `SettingRow`, `AccountMenu`,
+  `Lightbox`, `Stories`, `Carousel`) pasan a `src/core` para entrar en los paquetes de idioma. Sus tipos se siguen
+  exportando desde el mismo sitio.
 
 ### Corregido
 
@@ -213,12 +218,6 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Responder, reenviar, deshacer, rehacer, entrar y salir no se reflejaban en RTL (menú de cuenta, mensajes,
   `NodeControls`, firma).
 - Un `Node` suelto en una página RTL perdía sus puertos dentro de la caja.
-
-### Cambiado
-
-- Las constantes de textos que vivían en componentes (`MetricCard`, `ActivityFeed`, `SettingRow`, `AccountMenu`,
-  `Lightbox`, `Stories`, `Carousel`) pasan a `src/core` para entrar en los paquetes de idioma. Sus tipos se siguen
-  exportando desde el mismo sitio.
 
 ## [0.4.0] - 2026-11-23
 

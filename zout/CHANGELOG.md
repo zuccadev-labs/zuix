@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - Layouts adaptativos: para cada clase de tamaño (`compact`, `medium`, `expanded`, `large`, `xlarge`, las de Material 3)

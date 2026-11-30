@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - `@zuccadev-labs/zuix/zui/locales/<id>` y `/zout/locales/<id>` (`en`, `es`, `pt`, `fr`, `de`): los paquetes de

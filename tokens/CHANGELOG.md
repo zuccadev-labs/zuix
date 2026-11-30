@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - `button-tonal-bg`, `button-tonal-bg-hover` y `button-tonal-fg` para el botón tonal de zui (sobre `accent-soft` y

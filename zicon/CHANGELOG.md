@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - Iconos propios de la aplicación en tiempo de ejecución: `registerAppIcons` y `defineIcon` validan nombre, caja,

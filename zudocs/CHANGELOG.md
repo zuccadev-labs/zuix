@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
 ### Añadido
 
 - La guía «Idiomas» en el sitio, y ejemplos con vista previa de las variantes de Material 3 Expressive (barra y
