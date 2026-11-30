@@ -7,7 +7,7 @@
 - [Zuix para usuarios](https://zuccadev-labs.github.io/zuix/docs/users.md): zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación con un solo estándar.
 - [Tokens](https://zuccadev-labs.github.io/zuix/docs/users/tokens.md): @zuccadev-labs/zuix-tokens es la fuente única de los valores de diseño.
 - [Zicon](https://zuccadev-labs.github.io/zuix/docs/users/zicon.md): @zuccadev-labs/zuix-zicon es el estándar iconográfico de la suite.
-- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 273 componentes en 19 grupos.
+- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 274 componentes en 19 grupos.
 - [Zout](https://zuccadev-labs.github.io/zuix/docs/users/zout.md): @zuccadev-labs/zuix-zout es el paquete de layouts y ventanas dinámicas.
 - [Zudocs](https://zuccadev-labs.github.io/zuix/docs/users/zudocs.md): @zuccadev-labs/zuix-zudocs es el estándar de documentación de la suite y su plantilla: un sitio Docusaurus con el estilo liquid glass, que se adapta a otro proyecto o marca editando un solo archivo.
 - [Usar zuix con cualquier framework](https://zuccadev-labs.github.io/zuix/docs/users/frameworks.md): zuix no es una biblioteca de React.
@@ -282,6 +282,7 @@
 - [Confetti](https://zuccadev-labs.github.io/zuix/components/effects/confetti.md): Confeti de celebración: una ráfaga de papel (rectángulos y círculos con giro, gravedad y vaivén) en un lienzo fijo encima de la página, con los colores de gráfico de la marca.
 - [Glow](https://zuccadev-labs.github.io/zuix/components/effects/glow.md): Brillo que sigue al puntero sobre el borde, la superficie o ambos de lo que envuelve (spotlight de cristal).
 - [TextEffect](https://zuccadev-labs.github.io/zuix/components/effects/text-effect.md): Efectos de texto: aparición por palabras o letras (subiendo o desenfocada, al montarse o al entrar en pantalla), degradado con tokens de texto (fijo o en movimiento) y brillo que pasa (shimmer).
+- [Wallpaper](https://zuccadev-labs.github.io/zuix/components/effects/wallpaper.md): Fondo de pantalla: una escena animada (patrón con semilla sobre el lienzo, con dos resplandores esmeralda) detrás de un cristal esmeralda, con el contenido encima.
 
 ## Componentes: Medios
 

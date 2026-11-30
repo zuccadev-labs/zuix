@@ -22,6 +22,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   acento de la marca. Los niveles 3 y 4 de cada lado se miden como indicadores (3:1) en `pnpm tokens`.
 - Clases de tamaño: `size-compact`, `size-medium`, `size-expanded`, `size-large` y `size-xlarge` (0, 600, 840, 1200 y
   1600 px), los cortes de las *window size classes* de Material 3 que usan los layouts adaptativos de zout.
+- Cristal esmeralda de `Wallpaper`: `wallpaper-hue` (éxito con un 30 % de información, esmeralda en todas las
+  marcas), `wallpaper-glow`, `wallpaper-glass-bg` y `wallpaper-glass-edge`. `pnpm tokens` mide la superficie
+  `wallpaper-glass` (resplandor y cristal sobre el lienzo) con todos los tokens de texto; con `prefers-contrast: more`
+  el cristal es `surface-solid`.
 
 ### Cambiado
 

@@ -1,6 +1,6 @@
 # Zui
 
-`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 273 componentes en 19 grupos. Cada
+`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 274 componentes en 19 grupos. Cada
 componente es un contrato de HTML y CSS que solo lee tokens, así que una marca nueva no modifica componentes
 y el mismo marcado sirve en cualquier framework. El paquete trae dos formas de darle vida: el binding de
 React y `@zuccadev-labs/zuix-zui/dom`, sin framework ([Frameworks](./06-frameworks.md)). Sin framework se puede
@@ -24,7 +24,7 @@ El catálogo en vivo, con el código de cada ejemplo, está en [Componentes](/co
 | Estado | Alert, Banner, DotMatrix, EmptyState, ErrorBoundary, ErrorState, LoadingOverlay, NotificationBadge, NotificationCenter, Skeleton, Spinner, TopProgress |
 | Contenido | AspectRatio, Callout, Card, CardBanner, CardFooter, CardHeader, CardMedia, CategoryTile, CodeBlock, Divider, FeatureCard, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, OfferCard, Panel, PricingCard, PricingTable, ProductCard, Prose, RelativeTime, ScrollArea, Timer |
 | Medios | AudioPlayer, CompareSlider, ImageCropper, ImageList, Masonry, QRCode, SignaturePad, Waveform |
-| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect |
+| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect, Wallpaper |
 | Capas | ActionBar, Command, CommandPalette, ConfirmDialog, ContextMenu, Drawer, HoverCard, Menu, Modal, Popconfirm, Popover, SearchView, Toast, Toggletip, Tooltip, Tour |
 | Navegación | Accordion, Affix, BackToTop, Breadcrumb, Collapsible, Menubar, NavList, Pagination, Stepper, TableOfContents, Tabs, Tree |
 | Carousel | Carousel, Gallery, Lightbox, Stories |
@@ -42,7 +42,7 @@ Cada componente declara en el contrato qué necesita para funcionar:
 | `behavior` | Significado | Cuántos |
 |---|---|---|
 | `none` | Solo CSS. Basta el marcado | 90 |
-| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 182 |
+| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 183 |
 | `react` | Solo funciona con el binding de React. Hoy ninguno | 0 |
 
 `ErrorBoundary` es el único que solo existe en React: es un límite de errores de React, no un marcado.
@@ -744,6 +744,35 @@ la raíz (`patternSvg`, `patternUrl`, `patternVars`) dan la tesela para usarla e
 
 ```tsx
 <FeatureCard pattern="contours" seed={7} tone="success" title="Maps that stay readable" href="/maps" />
+```
+
+### Fondos animados y cristal esmeralda
+
+Con `animated`, `motion` elige cómo se mueve el dibujo de `Backdrop`:
+
+| `motion` | Qué hace |
+|---|---|
+| `drift` | Deriva una tesela en bucle. Es el movimiento por defecto. |
+| `parallax` | Añade detrás la misma tesela, más grande y tenue, que avanza más despacio: da profundidad. |
+| `breathe` | El dibujo crece un poco y se atenúa, y vuelve. |
+| `twinkle` | Dos copias de la tesela, desplazadas media tesela, se alternan: las estrellas centellean. |
+
+`parallax` y `twinkle` son de los patrones con semilla; en la rejilla, los puntos y los hexágonos el dibujo deriva, y
+la malla siempre fluye. Todo el movimiento es lento y solo usa `transform` y `opacity`, así que lo compone la GPU sin
+volver a pintar la tesela. Con movimiento reducido no hay animación y fuera de pantalla se detiene.
+
+`Wallpaper` es el fondo de pantalla: una escena animada (un `Backdrop` sobre el lienzo con dos resplandores
+esmeralda) detrás de un cristal esmeralda, y el contenido encima. Vale para una tarjeta, una sección o, con `fixed`,
+la página entera. `glass="clear"` usa el cristal de la suite y `glass="none"` lo quita, para poner el contenido en sus
+propias superficies. El cristal no desenfoca la escena: desenfocar una capa en movimiento costaría un repintado por
+fotograma. El tono sale de `wallpaper-hue` (éxito con un poco de información, así que es esmeralda en todas las
+marcas) y el texto sobre el cristal tiene su par de contraste (`wallpaper-glass`) comprobado en todas las marcas y
+temas.
+
+```tsx
+<Wallpaper fixed pattern="stars" seed="night" motion="twinkle">
+  <main>…</main>
+</Wallpaper>
 ```
 
 ### Composiciones

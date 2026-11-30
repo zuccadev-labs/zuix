@@ -32,6 +32,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
     `halftone`), malla con semilla y `tone`. Motor en `core/pattern` (`patternSvg`, `patternUrl`, `patternVars`,
     `meshVars`, `seedOf`) y `setBackdropPattern` en `/dom/effects`. Lo animable son propiedades registradas
     (`--z-pattern-x`, `--z-pattern-y`, `--z-pattern-rotate`, `--z-pattern-scale`, `--z-pattern-k`).
+  - Fondos animados: `Backdrop` con `motion` (`drift`, `parallax`, `breathe`, `twinkle`), lentos y solo con
+    `transform` y `opacity`. `Wallpaper` nuevo: escena animada detrás de un cristal esmeralda (`glass="emerald"`,
+    `clear` o `none`), para una tarjeta, una sección o, con `fixed`, la página entera.
   - Componentes nuevos: `FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`, `OfferCard`, `CardBanner`,
     `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard` y `ModelPicker`.
   - `UserCard` con las variantes `profile`, `neon` y `portrait` y las props `tone`, `status` y `action`; `StatTile`

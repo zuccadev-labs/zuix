@@ -192,6 +192,10 @@
     "media-surface": "color-mix(in srgb, {card-hue} 18%, {shadow-color})",
     "media-chip-bg": "color-mix(in srgb, {shadow-color} 66%, transparent)",
     "grain-opacity": "0.14",
+    "wallpaper-hue": "color-mix(in srgb, {success} 70%, {info})",
+    "wallpaper-glow": "color-mix(in srgb, {wallpaper-hue} 30%, transparent)",
+    "wallpaper-glass-bg": "color-mix(in srgb, color-mix(in srgb, {wallpaper-hue} 10%, {surface-solid}) 90%, transparent)",
+    "wallpaper-glass-edge": "color-mix(in srgb, {wallpaper-hue} 42%, transparent)",
 
     "panel-radius": "{radius-panel}",
     "popup-bg": "{overlay}",
@@ -319,6 +323,7 @@
     "line-strong": "color-mix(in srgb, {fg} 70%, transparent)",
     "glass-border": "color-mix(in srgb, {fg} 45%, transparent)",
     "glass-bg": "{surface-solid}",
+    "wallpaper-glass-bg": "{surface-solid}",
     "overlay": "{surface-solid}",
     "reading-bg": "{surface-solid}",
     "canvas-gradient": "none",
@@ -342,7 +347,8 @@
       "control-on-glass": { "over": "canvas", "layers": ["glass-bg", "control-bg"] },
       "card-elevated": { "layers": ["card-elevated-bg"] },
       "card-tinted": { "layers": ["surface-solid", "card-tinted-bg"] },
-      "card-neon": { "layers": ["surface-solid", "card-neon-bg"] }
+      "card-neon": { "layers": ["surface-solid", "card-neon-bg"] },
+      "wallpaper-glass": { "over": "canvas", "layers": ["wallpaper-glow", "wallpaper-glass-bg"] }
     },
     "text": ["fg", "fg-prose", "fg-muted", "fg-subtle", "accent-text", "success-text", "warning-text", "danger-text", "info-text"],
     "canvasText": ["canvas-fg", "canvas-fg-muted"],

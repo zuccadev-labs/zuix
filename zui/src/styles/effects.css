@@ -1,5 +1,6 @@
 /*
-  Efectos: Backdrop (rejilla, puntos, hexágonos, malla), BorderBeam (haz por el borde), Glow (brillo que
+  Efectos: Backdrop (rejilla, puntos, hexágonos, malla y patrones con semilla), Wallpaper (fondo animado tras un
+  cristal esmeralda), BorderBeam (haz por el borde), Glow (brillo que
   sigue al puntero), AttentionRing (anillo de atención) y TextEffect (aparición, degradado y brillo de texto).
 
   Reglas comunes:
@@ -62,6 +63,7 @@
   .z-backdrop {
     --z-backdrop-cell: 32px;
     --z-backdrop-k: 1;
+    --z-backdrop-play: running;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -229,20 +231,106 @@
     background-color: var(--z-pattern-color, var(--z-fg));
     opacity: calc(var(--z-grain-opacity) * var(--z-backdrop-k) * var(--z-pattern-k, 1));
   }
+  /* Segunda capa de los patrones con semilla, solo con `motion` parallax o twinkle: la misma tesela, más grande y
+     tenue detrás (profundidad) o desplazada media tesela (centelleo). Se extiende hacia el inicio lo que deriva. */
+  .z-backdrop[data-motion="parallax"]:is(
+      [data-pattern="stars"],
+      [data-pattern="triangles"],
+      [data-pattern="plus"],
+      [data-pattern="pixels"],
+      [data-pattern="contours"],
+      [data-pattern="grain"],
+      [data-pattern="halftone"]
+    )
+    .z-backdrop__layer {
+    --z-backdrop-far: calc(var(--z-pattern-size) * 1.75);
+  }
+  .z-backdrop:is([data-motion="parallax"], [data-motion="twinkle"]):is(
+      [data-pattern="stars"],
+      [data-pattern="triangles"],
+      [data-pattern="plus"],
+      [data-pattern="pixels"],
+      [data-pattern="contours"],
+      [data-pattern="grain"],
+      [data-pattern="halftone"]
+    )
+    .z-backdrop__layer::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--z-backdrop-far, var(--z-pattern-size)) * -1) 0;
+    inset-inline: calc(var(--z-backdrop-far, var(--z-pattern-size)) * -1) 0;
+    background-color: var(--z-pattern-color, color-mix(in srgb, var(--z-fg) 32%, transparent));
+    mask-image: var(--z-pattern-tile);
+    mask-size: var(--z-backdrop-far, var(--z-pattern-size)) var(--z-backdrop-far, var(--z-pattern-size));
+  }
+  .z-backdrop[data-motion="parallax"] .z-backdrop__layer::after {
+    opacity: min(1, calc(0.32 * var(--z-backdrop-k) * var(--z-pattern-k, 1)));
+  }
+  .z-backdrop[data-motion="twinkle"] .z-backdrop__layer::after {
+    mask-position: calc(var(--z-pattern-size) / 2) calc(var(--z-pattern-size) / 2);
+    /* Quieta (movimiento reducido o sin `animated`) no se ve: el dibujo queda como sin centelleo. */
+    opacity: 0;
+  }
+  /* Movimiento: lento y solo con transform, translate, scale y opacity (lo compone la GPU, sin repintar la tesela).
+     drift (por defecto) deriva una tesela; parallax mueve dos capas a distinta velocidad; breathe respira (escala y
+     opacidad); twinkle alterna dos copias de la tesela. La malla fluye con cualquiera. */
   @media (prefers-reduced-motion: no-preference) {
     .z-backdrop[data-animated]:not([data-pattern="mesh"]) .z-backdrop__layer::before {
-      animation: z-backdrop-drift 18s linear infinite;
+      animation: z-backdrop-drift 18s linear infinite var(--z-backdrop-play);
     }
     .z-backdrop[data-animated][data-pattern="mesh"] .z-backdrop__layer::before {
-      animation: z-backdrop-flow 22s var(--z-ease-standard) infinite alternate;
+      animation: z-backdrop-flow 22s var(--z-ease-standard) infinite alternate var(--z-backdrop-play);
     }
-    .z-backdrop[data-offscreen] .z-backdrop__layer::before {
-      animation-play-state: paused;
+    .z-backdrop[data-animated][data-motion="parallax"]:not([data-pattern="mesh"]) .z-backdrop__layer::before {
+      animation-duration: 48s;
+    }
+    .z-backdrop[data-animated][data-motion="parallax"] .z-backdrop__layer::after {
+      animation: z-backdrop-drift-far 110s linear infinite var(--z-backdrop-play);
+    }
+    .z-backdrop[data-animated][data-motion="breathe"]:not([data-pattern="mesh"]) .z-backdrop__layer {
+      animation: z-backdrop-breathe 9s var(--z-ease-standard) infinite alternate var(--z-backdrop-play);
+    }
+    .z-backdrop[data-animated][data-motion="breathe"]:not([data-pattern="mesh"]) .z-backdrop__layer::before {
+      animation: z-backdrop-swell 18s var(--z-ease-standard) infinite alternate var(--z-backdrop-play);
+    }
+    .z-backdrop[data-animated][data-motion="twinkle"]:not([data-pattern="mesh"]) .z-backdrop__layer::before {
+      animation: z-backdrop-twinkle 7s var(--z-ease-standard) infinite alternate var(--z-backdrop-play);
+    }
+    .z-backdrop[data-animated][data-motion="twinkle"] .z-backdrop__layer::after {
+      animation: z-backdrop-twinkle 7s var(--z-ease-standard) -7s infinite alternate var(--z-backdrop-play);
+    }
+    /* La pausa va por variable: cada `animation` la lleva, así ninguna regla más específica la reinicia. */
+    .z-backdrop[data-offscreen] {
+      --z-backdrop-play: paused;
     }
   }
   @keyframes z-backdrop-drift {
     to {
       translate: var(--z-backdrop-tile-x) var(--z-backdrop-tile-y);
+    }
+  }
+  @keyframes z-backdrop-drift-far {
+    to {
+      translate: var(--z-backdrop-far) var(--z-backdrop-far);
+    }
+  }
+  @keyframes z-backdrop-breathe {
+    to {
+      opacity: 0.55;
+    }
+  }
+  @keyframes z-backdrop-swell {
+    to {
+      scale: 1.06;
+    }
+  }
+  /* Centelleo: de la opacidad de la intensidad a un 15 % de ella; las dos copias van en contrafase. */
+  @keyframes z-backdrop-twinkle {
+    from {
+      opacity: min(1, calc(0.7 * var(--z-backdrop-k) * var(--z-pattern-k, 1)));
+    }
+    to {
+      opacity: calc(0.1 * var(--z-backdrop-k) * var(--z-pattern-k, 1));
     }
   }
   @keyframes z-backdrop-flow {
@@ -260,6 +348,67 @@
   @media (prefers-contrast: more) {
     .z-backdrop__layer {
       display: none;
+    }
+  }
+
+  /* ---- Wallpaper: fondo animado detrás de un cristal esmeralda ----
+     Escena (un Backdrop sobre el lienzo con dos resplandores del tono) y, encima, el cristal: tinte, bisel y brillo
+     especular en capas quietas, sin backdrop-filter (desenfocar una capa que se mueve costaría un repintado por
+     fotograma). El contenido va encima del cristal; el par de contraste es `wallpaper-glass` en los tokens. */
+  .z-wallpaper {
+    position: relative;
+    isolation: isolate;
+    border-radius: inherit;
+    color: var(--z-fg);
+  }
+  .z-wallpaper:not([data-fixed]) {
+    overflow: hidden;
+  }
+  .z-wallpaper > .z-wallpaper__scene {
+    --z-pattern-color: color-mix(in srgb, var(--z-wallpaper-hue) 62%, var(--z-fg));
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(62% 54% at 16% 10%, var(--z-wallpaper-glow), transparent 70%),
+      radial-gradient(56% 62% at 90% 84%, var(--z-wallpaper-glow), transparent 72%),
+      radial-gradient(40% 36% at 70% 18%, color-mix(in srgb, var(--z-wallpaper-hue) 14%, transparent), transparent 70%), var(--z-canvas);
+  }
+  .z-wallpaper > .z-wallpaper__glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      linear-gradient(118deg, transparent 20%, var(--z-glass-specular) 34%, transparent 46%),
+      conic-gradient(
+        from 205deg at 74% 26%,
+        color-mix(in srgb, var(--z-wallpaper-hue) 6%, transparent) 0 14%,
+        transparent 14% 33%,
+        color-mix(in srgb, var(--z-glass-highlight) 40%, transparent) 33% 41%,
+        transparent 41% 72%,
+        color-mix(in srgb, var(--z-wallpaper-hue) 5%, transparent) 72% 100%
+      ),
+      var(--z-wallpaper-glass-bg);
+    box-shadow:
+      inset 0 1px 0 var(--z-glass-highlight),
+      inset 0 0 0 1px var(--z-wallpaper-glass-edge);
+  }
+  .z-wallpaper[data-glass="clear"] > .z-wallpaper__glass {
+    background: linear-gradient(118deg, transparent 20%, var(--z-glass-specular) 34%, transparent 46%), var(--z-glass-bg);
+    box-shadow:
+      inset 0 1px 0 var(--z-glass-highlight),
+      inset 0 0 0 1px var(--z-glass-border);
+  }
+  .z-wallpaper[data-fixed] > :is(.z-wallpaper__scene, .z-wallpaper__glass) {
+    position: fixed;
+    border-radius: 0;
+  }
+  .z-wallpaper__content {
+    position: relative;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .z-wallpaper > .z-wallpaper__glass {
+      background: var(--z-surface-solid);
     }
   }
 
@@ -532,6 +681,7 @@
 
   /* Colores forzados: fuera las capas de color; el texto con degradado vuelve al color del sistema. */
   @media (forced-colors: active) {
+    .z-wallpaper > :is(.z-wallpaper__scene, .z-wallpaper__glass),
     .z-backdrop__layer,
     .z-beam__ring,
     .z-glow__fill,

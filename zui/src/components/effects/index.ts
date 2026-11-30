@@ -1,4 +1,5 @@
-export { Backdrop, type BackdropProps, type BackdropPattern } from "./Backdrop";
+export { Backdrop, type BackdropMotion, type BackdropProps, type BackdropPattern } from "./Backdrop";
+export { Wallpaper, type WallpaperProps } from "./Wallpaper";
 export { BorderBeam, type BorderBeamProps, type EffectTone } from "./BorderBeam";
 export { Glow, type GlowProps } from "./Glow";
 export { AttentionRing, type AttentionRingProps } from "./AttentionRing";

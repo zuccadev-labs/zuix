@@ -1,10 +1,11 @@
-// Galería de efectos: Backdrop, BorderBeam, Glow, AttentionRing y TextEffect en vivo, con sus variantes. Todos son
+// Galería de efectos: Backdrop, Wallpaper, BorderBeam, Glow, AttentionRing y TextEffect en vivo, con sus variantes. Todos son
 // decorativos y respetan el movimiento reducido; la vista previa va sobre el lienzo de la marca.
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 import {
   AttentionRing,
   Backdrop,
+  type BackdropMotion,
   type BackdropPattern,
   BorderBeam,
   Button,
@@ -13,13 +14,22 @@ import {
   type EffectTone,
   Glow,
   SegmentedControl,
+  Select,
   Switch,
   TextEffect,
+  Wallpaper,
+  type WallpaperProps,
 } from "@zuccadev-labs/zuix-zui";
 import { useState } from "react";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 
 type Intensity = "subtle" | "medium" | "strong";
+const MOTIONS: { value: BackdropMotion; label: string }[] = [
+  { value: "drift", label: "Deriva" },
+  { value: "parallax", label: "Parallax" },
+  { value: "breathe", label: "Respira" },
+  { value: "twinkle", label: "Centelleo" },
+];
 const TONES: { value: EffectTone; label: string }[] = [
   { value: "accent", label: "Acento" },
   { value: "info", label: "Info" },
@@ -31,19 +41,24 @@ function BackdropDemo() {
   const [pattern, setPattern] = useState<BackdropPattern>("grid");
   const [intensity, setIntensity] = useState<Intensity>("medium");
   const [animated, setAnimated] = useState(false);
+  const [motion, setMotion] = useState<BackdropMotion>("drift");
   return (
     <>
       <div className="zd-gallery__controls">
-        <SegmentedControl
-          size="sm"
-          label="Dibujo"
+        <Select
+          aria-label="Dibujo"
+          block={false}
           value={pattern}
-          onValueChange={setPattern}
-          items={[
+          onValueChange={(v) => setPattern(v as BackdropPattern)}
+          options={[
             { value: "grid", label: "Rejilla" },
             { value: "dots", label: "Puntos" },
             { value: "hex", label: "Hexágonos" },
             { value: "mesh", label: "Malla" },
+            { value: "stars", label: "Estrellas" },
+            { value: "triangles", label: "Triángulos" },
+            { value: "plus", label: "Cruces" },
+            { value: "contours", label: "Curvas de nivel" },
           ]}
         />
         <SegmentedControl
@@ -58,18 +73,67 @@ function BackdropDemo() {
           ]}
         />
         <Switch size="sm" checked={animated} onCheckedChange={setAnimated}>
-          Deriva
+          Movimiento
         </Switch>
+        {animated ? <SegmentedControl size="sm" label="Movimiento" value={motion} onValueChange={setMotion} items={MOTIONS} /> : null}
       </div>
-      <Backdrop className="zd-effect-stage" pattern={pattern} intensity={intensity} animated={animated}>
+      <Backdrop className="zd-effect-stage" pattern={pattern} intensity={intensity} animated={animated} motion={motion}>
         <div className="zd-effect-hero">
           <p className="zd-effect-eyebrow">Backdrop · {pattern}</p>
           <p className="zd-effect-title">Un estándar. Cualquier marca.</p>
           <p className="zd-effect-text">El texto encima conserva su contraste en todas las intensidades.</p>
         </div>
       </Backdrop>
-      <pre className="zd-gallery__snippet">
-        <code>{`<Backdrop pattern="${pattern}"${intensity !== "medium" ? ` intensity="${intensity}"` : ""}${animated ? " animated" : ""}>…</Backdrop>`}</code>
+      <pre className="zd-gallery__snippet zd-gallery__snippet--wrap">
+        <code>{`<Backdrop pattern="${pattern}"${intensity !== "medium" ? ` intensity="${intensity}"` : ""}${animated ? ` animated${motion !== "drift" ? ` motion="${motion}"` : ""}` : ""}>…</Backdrop>`}</code>
+      </pre>
+    </>
+  );
+}
+
+type Glass = NonNullable<WallpaperProps["glass"]>;
+
+function WallpaperDemo() {
+  const [pattern, setPattern] = useState<BackdropPattern>("triangles");
+  const [motion, setMotion] = useState<BackdropMotion>("parallax");
+  const [glass, setGlass] = useState<Glass>("emerald");
+  return (
+    <>
+      <div className="zd-gallery__controls">
+        <SegmentedControl
+          size="sm"
+          label="Dibujo"
+          value={pattern}
+          onValueChange={setPattern}
+          items={[
+            { value: "triangles", label: "Triángulos" },
+            { value: "stars", label: "Estrellas" },
+            { value: "plus", label: "Cruces" },
+            { value: "contours", label: "Curvas" },
+          ]}
+        />
+        <SegmentedControl size="sm" label="Movimiento" value={motion} onValueChange={setMotion} items={MOTIONS} />
+        <SegmentedControl
+          size="sm"
+          label="Cristal"
+          value={glass}
+          onValueChange={setGlass}
+          items={[
+            { value: "emerald", label: "Esmeralda" },
+            { value: "clear", label: "Claro" },
+            { value: "none", label: "Sin cristal" },
+          ]}
+        />
+      </div>
+      <Wallpaper className="zd-effect-stage" pattern={pattern} seed="zuix" motion={motion} glass={glass}>
+        <div className="zd-effect-hero">
+          <p className="zd-effect-eyebrow">Wallpaper · {glass}</p>
+          <p className="zd-effect-title">Bienvenido de nuevo.</p>
+          <p className="zd-effect-text">El texto va sobre el cristal, con su contraste comprobado en todas las marcas.</p>
+        </div>
+      </Wallpaper>
+      <pre className="zd-gallery__snippet zd-gallery__snippet--wrap">
+        <code>{`<Wallpaper pattern="${pattern}" seed="zuix"${motion !== "parallax" ? ` motion="${motion}"` : ""}${glass !== "emerald" ? ` glass="${glass}"` : ""}>…</Wallpaper>`}</code>
       </pre>
     </>
   );
@@ -174,8 +238,15 @@ const SECTIONS = [
     id: "backdrop",
     title: "Backdrop",
     slug: "backdrop",
-    text: "Fondos de rejilla, puntos, hexágonos o malla de color, en CSS.",
+    text: "Fondos de rejilla, puntos, hexágonos, malla de color o patrones con semilla, en CSS, con cuatro movimientos lentos.",
     demo: <BackdropDemo />,
+  },
+  {
+    id: "wallpaper",
+    title: "Wallpaper",
+    slug: "wallpaper",
+    text: "Fondo de pantalla: una escena animada detrás de un cristal esmeralda, para una sección o la página entera.",
+    demo: <WallpaperDemo />,
   },
   {
     id: "border-beam",
@@ -209,7 +280,7 @@ const SECTIONS = [
 
 export default function Effects() {
   return (
-    <Layout title="Efectos" description="Backdrop, BorderBeam, Glow, AttentionRing y TextEffect, en vivo.">
+    <Layout title="Efectos" description="Backdrop, Wallpaper, BorderBeam, Glow, AttentionRing y TextEffect, en vivo.">
       <DocsShell>
         <PageGrid>
           <Crumbs items={[{ label: "Referencia" }, { label: "Efectos" }]} />

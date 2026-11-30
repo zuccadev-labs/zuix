@@ -31,6 +31,13 @@
       "description": "Deriva lenta (rejilla, puntos, hexágonos) o flujo de la malla; nunca con movimiento reducido."
     },
     {
+      "name": "motion",
+      "type": "enum",
+      "values": ["drift", "parallax", "breathe", "twinkle"],
+      "default": "drift",
+      "description": "Movimiento con animated: deriva, dos capas a distinta velocidad (patrones con semilla), respiración o centelleo de dos copias de la tesela (patrones con semilla). Solo transform y opacity."
+    },
+    {
       "name": "cell",
       "type": "number",
       "default": 32,
@@ -49,7 +56,7 @@
       "description": "Color del dibujo; `media` es claro, para una portada oscura."
     }
   ],
-  "states": ["rest", "animated", "offscreen"],
+  "states": ["rest", "animated", "parallax", "breathe", "twinkle", "offscreen"],
   "tokens": ["fg", "accent", "info", "success", "ease-standard", "chart-3", "grain-opacity", "media-fg"],
   "classes": ["z-backdrop", "z-backdrop__layer", "z-backdrop__content"],
   "cssVars": [
@@ -94,6 +101,14 @@
     {
       "title": "Curvas de nivel del acento",
       "code": "<Backdrop pattern=\"contours\" seed=\"atlas\" tone=\"accent\" intensity=\"strong\">\n  <div style={{ padding: \"48px 24px\" }}>\n    <p><strong>Atlas</strong></p>\n  </div>\n</Backdrop>"
+    },
+    {
+      "title": "Triángulos en parallax",
+      "code": "<Backdrop pattern=\"triangles\" seed={12} animated motion=\"parallax\" fade=\"bottom\">\n  <div style={{ padding: \"48px 24px\" }}>\n    <p><strong>Depth</strong></p>\n  </div>\n</Backdrop>"
+    },
+    {
+      "title": "Estrellas que centellean",
+      "code": "<Backdrop pattern=\"stars\" seed=\"night\" animated motion=\"twinkle\">\n  <div style={{ padding: \"48px 24px\" }}>\n    <p><strong>Night shift</strong></p>\n  </div>\n</Backdrop>"
     }
   ]
 }

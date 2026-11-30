@@ -1,0 +1,82 @@
+{
+  "name": "Wallpaper",
+  "group": "effects",
+  "status": "new",
+  "description": "Fondo de pantalla: una escena animada (patrón con semilla sobre el lienzo, con dos resplandores esmeralda) detrás de un cristal esmeralda, con el contenido encima. Para una tarjeta, una sección o, con fixed, la página entera.",
+  "import": "import { Wallpaper } from \"@zuccadev-labs/zuix-zui\"",
+  "props": [
+    {
+      "name": "pattern",
+      "type": "enum",
+      "values": ["grid", "dots", "hex", "mesh", "stars", "triangles", "plus", "pixels", "contours", "grain", "halftone"],
+      "default": "triangles"
+    },
+    { "name": "seed", "type": "number | string", "description": "Semilla del dibujo (core/pattern)." },
+    {
+      "name": "motion",
+      "type": "enum",
+      "values": ["drift", "parallax", "breathe", "twinkle"],
+      "default": "parallax",
+      "description": "Movimiento de la escena (el de Backdrop)."
+    },
+    { "name": "still", "type": "boolean", "default": false, "description": "Escena quieta." },
+    {
+      "name": "intensity",
+      "type": "enum",
+      "values": ["subtle", "medium", "strong"],
+      "default": "strong",
+      "description": "Cuánto se nota el dibujo. Por defecto, strong bajo un cristal y subtle con glass=\"none\"."
+    },
+    {
+      "name": "glass",
+      "type": "enum",
+      "values": ["emerald", "clear", "none"],
+      "default": "emerald",
+      "description": "Cristal sobre la escena: esmeralda, el cristal de la suite o ninguno."
+    },
+    {
+      "name": "fixed",
+      "type": "boolean",
+      "default": false,
+      "description": "Fija la escena y el cristal a la ventana (fondo de la página entera)."
+    }
+  ],
+  "states": ["rest", "animated", "still", "offscreen"],
+  "tokens": [
+    "wallpaper-hue",
+    "wallpaper-glow",
+    "wallpaper-glass-bg",
+    "wallpaper-glass-edge",
+    "canvas",
+    "glass-bg",
+    "glass-border",
+    "glass-highlight",
+    "glass-specular",
+    "surface-solid",
+    "fg"
+  ],
+  "classes": ["z-wallpaper", "z-wallpaper__scene", "z-wallpaper__glass", "z-wallpaper__content", "z-backdrop", "z-backdrop__layer"],
+  "cssVars": ["--z-pattern-color", "--z-pattern-tile", "--z-pattern-size"],
+  "behavior": "dom",
+  "whenToUse": "Detrás de una portada, una pantalla de bienvenida o de acceso, una sección destacada o una tarjeta de lujo; con fixed, como fondo de toda una página.",
+  "whenNotToUse": "Detrás de tablas densas o de lectura larga: ahí va una superficie opaca. Dos fondos animados en la misma vista compiten entre sí.",
+  "a11y": "Decorativo: escena y cristal son aria-hidden y no reciben el puntero. El texto va sobre el cristal (par de contraste wallpaper-glass, comprobado en todas las marcas y temas). Solo se animan transform y opacity, nunca con prefers-reduced-motion, y la escena se detiene fuera de pantalla. Con prefers-reduced-transparency el cristal es opaco; con prefers-contrast: more el dibujo desaparece y el cristal es la superficie plena; con colores forzados, escena y cristal desaparecen.",
+  "examples": [
+    {
+      "title": "Sección con cristal esmeralda",
+      "code": "<Wallpaper seed=\"emerald\" style={{ borderRadius: 16 }}>\n  <div style={{ padding: \"64px 32px\" }}>\n    <p><strong>Welcome back</strong></p>\n    <p>Your workspace is ready.</p>\n  </div>\n</Wallpaper>"
+    },
+    {
+      "title": "Estrellas que centellean",
+      "code": "<Wallpaper pattern=\"stars\" seed={7} motion=\"twinkle\">\n  <div style={{ padding: \"64px 32px\" }}>\n    <p><strong>Night mode</strong></p>\n  </div>\n</Wallpaper>"
+    },
+    {
+      "title": "Cristal de la suite",
+      "code": "<Wallpaper pattern=\"contours\" seed=\"atlas\" motion=\"breathe\" glass=\"clear\">\n  <div style={{ padding: \"64px 32px\" }}>\n    <p><strong>Atlas</strong></p>\n  </div>\n</Wallpaper>"
+    },
+    {
+      "title": "Sin cristal, con tarjetas encima",
+      "code": "<Wallpaper pattern=\"plus\" seed={4} glass=\"none\">\n  <div style={{ padding: \"48px 32px\" }}>\n    <Card surface=\"glass\">\n      <CardHeader title=\"Storage\" subtitle=\"Buckets with versioning.\" />\n    </Card>\n  </div>\n</Wallpaper>"
+    }
+  ]
+}
