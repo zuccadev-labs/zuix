@@ -273,8 +273,12 @@ export default function ({ t, assert, poll, visible, gone }) {
     },
     {
       name: "VoiceInput (React) con un micrófono de prueba: graba, pausa, sigue, envía y la nota suena en VoiceNote",
-      async run({ open, shot }) {
+      async run({ open, shot, Unverifiable, browserName }) {
         const page = await open("studio");
+        // Sin MediaRecorder (WebKit de Playwright en Linux) el componente desactiva el botón y dice por qué: es lo que
+        // debe hacer, pero la grabación no se puede comprobar en ese motor.
+        if (await page.locator(".z-voice-input__record").isDisabled())
+          throw new Unverifiable(`${browserName} no ofrece MediaRecorder: el botón queda desactivado con su motivo`);
         // Micrófono de prueba: un oscilador a través de Web Audio. MediaRecorder y el analizador son los de verdad.
         await page.evaluate(() => {
           navigator.mediaDevices.getUserMedia = async () => {

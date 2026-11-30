@@ -1,7 +1,7 @@
 // Sin React: piezas de página y de dominio de la 0.5 (TableOfContents, BackToTop, Affix, TopProgress, DataView,
 // OverflowList, ChatSearch, WebPreview, VoiceInput, StackTrace, Widget, AudioPlayer, Waveform, Mentions, SearchView y
 // Popconfirm) desde las tarjetas del contrato HTML y marcado escrito a mano.
-export default async function ({ page, test, ok, card, settle }) {
+export default async function ({ page, test, ok, card, settle, browserName, Unverifiable }) {
   const focusIs = (selector) => page.evaluate((s) => document.activeElement?.matches(s) ?? false, selector);
   const inject = async (markup) => {
     await page.evaluate(async (html) => {
@@ -305,6 +305,17 @@ export default async function ({ page, test, ok, card, settle }) {
     const box = card("VoiceInput").locator(".z-voice-input");
     const record = box.locator(".z-voice-input__record");
     ok((await record.textContent()).includes("Record voice message"), "botón con texto");
+    if (await record.isDisabled()) {
+      ok((await box.locator(".z-voice-input__message").textContent()).includes("isn't available"), "dice que no se puede grabar");
+      throw new Unverifiable(`${browserName} no ofrece MediaRecorder: el botón queda desactivado con su motivo`);
+    }
+    // Sin permiso, en todos los motores: Firefox sin interfaz deja getUserMedia esperando un permiso que nadie concede.
+    await page.evaluate(() => {
+      const md = navigator.mediaDevices;
+      if (!md) return;
+      window.__gum = md.getUserMedia;
+      md.getUserMedia = () => Promise.reject(new DOMException("Permission denied", "NotAllowedError"));
+    });
     await record.click();
     await page.waitForFunction(
       () => {
@@ -326,6 +337,9 @@ export default async function ({ page, test, ok, card, settle }) {
         "el botón se describe con el motivo",
       );
     }
+    await page.evaluate(() => {
+      if (window.__gum) navigator.mediaDevices.getUserMedia = window.__gum;
+    });
   });
 
   await test("StackTrace: grupos de terceros, plegar y copiar", async () => {
@@ -429,6 +443,16 @@ export default async function ({ page, test, ok, card, settle }) {
     await player.getByRole("button", { name: /Playback speed/ }).click();
     ok((await player.locator(".z-audio-player__rate").textContent()) === "1.25×", "velocidad");
     ok((await page.locator("#pg-layer audio").evaluate((a) => a.playbackRate)) === 1.25, "playbackRate del audio");
+    // Se espera a que el audio termine de cargar antes de quitarlo: WebKit cancela la descarga del blob a medias y el
+    // caso «sin errores de red» la contaría como fallo.
+    await page
+      .locator("#pg-layer audio")
+      .evaluate(async (a) => {
+        a.pause();
+        const end = performance.now() + 3000;
+        while (a.networkState === HTMLMediaElement.NETWORK_LOADING && performance.now() < end) await new Promise((r) => setTimeout(r, 50));
+      })
+      .catch(() => {});
     await clearLayer();
   });
 
