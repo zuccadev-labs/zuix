@@ -76,7 +76,9 @@ for (const browserName of wanted) {
   });
   page.on("requestfailed", (r) => {
     // WebKit pide un audio, cancela esa petición y lo vuelve a pedir por rangos: no es un fallo de red.
-    if (r.resourceType() === "media" && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
+    // Playwright no siempre la clasifica como `media`: se reconoce por la extensión del archivo de audio.
+    const audio = r.resourceType() === "media" || /\.(wav|mp3|ogg|oga|webm|m4a)(\?|$)/i.test(r.url());
+    if (audio && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
     problems.push(`request: ${r.url()}`);
   });
   page.on("response", (r) => {
