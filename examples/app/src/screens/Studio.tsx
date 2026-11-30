@@ -76,6 +76,13 @@ function sampleAudio(): string {
   return URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
 }
 
+/**
+ * La URL del tono, una por página y sin revocar: con StrictMode el efecto se monta dos veces y revocarla en la
+ * limpieza dejaba al reproductor cargando un blob ya liberado (Firefox lo avisa: «could not be decoded»).
+ */
+let sampleUrl: string | undefined;
+const sampleAudioUrl = () => (sampleUrl ??= sampleAudio());
+
 const LAYOUT: DashboardLayoutValue = [
   { id: "revenue", x: 0, y: 0, w: 4, h: 2 },
   { id: "signups", x: 4, y: 0, w: 4, h: 2 },
@@ -93,13 +100,9 @@ export function StudioScreen() {
   const [position, setPosition] = useState(12);
   const [searching, setSearching] = useState(true);
   useEffect(() => {
-    const url = sampleAudio();
-    setAudio(url);
+    setAudio(sampleAudioUrl());
     const timer = setTimeout(() => setSignups("empty"), 1200);
-    return () => {
-      URL.revokeObjectURL(url);
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, []);
   useEffect(() => {
     if (!recording) return;

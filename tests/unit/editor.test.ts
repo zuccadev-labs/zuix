@@ -631,6 +631,8 @@ describe("marca", () => {
     assert.match(brand.set("nope", "1px")[0]?.message ?? "", /no existe/);
     assert.match(brand.set("__proto__", "1px")[0]?.message ?? "", /no existe/, "el prototipo no es un token");
     brand.reset("__proto__");
+    assert.match(brand.set("accent", "#3366ff", "__proto__" as "dark")[0]?.message ?? "", /el tema no existe/);
+    brand.reset("accent", "__proto__" as "dark");
     assert.equal(({} as Record<string, unknown>).polluted, undefined);
     assert.deepEqual(brand.set("space-4", "18px"), []);
     assert.equal(brand.cssVariables("light")["space-4"], "18px");

@@ -106,9 +106,13 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
   const brand: BrandFile = clone(start);
   brand.themes ??= { dark: {}, light: {} };
   const byName = new Map(tokens.tokens.map((t) => [t.name, t]));
-  /** Un nombre que no puede tocar el prototipo de las tablas de la marca, aunque llegue de fuera. */
+  /**
+   * Nombre y tema llegan de fuera (el editor los manda por postMessage): solo un token del catálogo y solo `dark` o
+   * `light`. Un tema como `__proto__` haría de `brand.themes[theme]` el prototipo de todos los objetos.
+   */
   const safeName = (name: string) => name !== "__proto__" && name !== "constructor" && name !== "prototype";
-  const themesOf = (theme?: Theme): Theme[] => (theme ? [theme] : ["dark", "light"]);
+  const isTheme = (theme: unknown): theme is Theme => theme === "dark" || theme === "light";
+  const themesOf = (theme?: Theme): Theme[] => (theme === undefined ? ["dark", "light"] : isTheme(theme) ? [theme] : []);
   const bucket = (spec: TokenSpec, theme: Theme): Record<string, string> => {
     if (spec.scope === "theme") return brand.themes[theme];
     const key = spec.scope === "scale" ? "scale" : "component";
@@ -134,8 +138,10 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
     set(name, value, theme) {
       const spec = safeName(name) ? byName.get(name) : undefined;
       if (!spec) return [{ token: name, message: "el token no existe" }];
+      if (theme !== undefined && !isTheme(theme)) return [{ token: name, message: "el tema no existe" }];
       const problems: TokenProblem[] = [];
       for (const t of themesOf(spec.scope === "theme" ? theme : "dark")) {
+        if (!safeName(name)) break;
         const target = bucket(spec, t);
         const before = target[name];
         target[name] = value;
@@ -158,6 +164,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
       const spec = safeName(name) ? byName.get(name) : undefined;
       if (!spec) return;
       for (const t of themesOf(theme)) {
+        if (!safeName(name)) break;
         const target = bucket(spec, t);
         const prev = original(spec, t, name);
         if (prev === undefined) delete target[name];
