@@ -396,27 +396,25 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
   await test("AudioPlayer: reproduce un audio, K pausa, L salta y la velocidad cambia", async () => {
     // Un segundo de silencio en WAV, hecho en la página (sin red).
     await inject('<div class="z-audio-player" data-title="Silence" data-peaks="1 2 3 2 1"></div>');
+    // El WAV se sirve por una ruta de la prueba (no un blob: WebKit da por fallida la carga de un blob de audio).
+    const rate = 8000;
+    const n = rate * 4;
+    const wav = Buffer.alloc(44 + n * 2);
+    wav.write("RIFF", 0);
+    wav.writeUInt32LE(36 + n * 2, 4);
+    wav.write("WAVEfmt ", 8);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(rate, 24);
+    wav.writeUInt32LE(rate * 2, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write("data", 36);
+    wav.writeUInt32LE(n * 2, 40);
+    await page.route("**/_test/silence.wav", (route) => route.fulfill({ contentType: "audio/wav", body: wav }));
     await page.evaluate(() => {
-      const rate = 8000;
-      const n = rate * 4;
-      const buf = new ArrayBuffer(44 + n * 2);
-      const v = new DataView(buf);
-      const s = (o, t) => {
-        for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i));
-      };
-      s(0, "RIFF");
-      v.setUint32(4, 36 + n * 2, true);
-      s(8, "WAVEfmt ");
-      v.setUint32(16, 16, true);
-      v.setUint16(20, 1, true);
-      v.setUint16(22, 1, true);
-      v.setUint32(24, rate, true);
-      v.setUint32(28, rate * 2, true);
-      v.setUint16(32, 2, true);
-      v.setUint16(34, 16, true);
-      s(36, "data");
-      v.setUint32(40, n * 2, true);
-      const url = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+      const url = `${location.origin}/_test/silence.wav`;
       const el = document.querySelector("#pg-layer .z-audio-player");
       el.dataset.src = url;
       // Atributo cambiado: se vuelve a pintar (setWidgetProps fuerza el pintado).
@@ -439,21 +437,22 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
     await page.locator("#pg-layer .z-audio-player__wave").focus();
     await page.keyboard.press("Home");
     await page.keyboard.press("l");
-    ok((await page.locator("#pg-layer .z-audio-player__wave").getAttribute("aria-valuenow")) === "4", "L salta (acotado a la duración)");
+    // El valor sale del audio (evento seeked/timeupdate): llega un instante después de la tecla.
+    const jumped = await page
+      .waitForFunction(() => document.querySelector("#pg-layer .z-audio-player__wave")?.getAttribute("aria-valuenow") === "4", null, {
+        timeout: 3000,
+      })
+      .then(
+        () => true,
+        () => false,
+      );
+    ok(jumped, `L salta (acotado a la duración): ${await page.locator("#pg-layer .z-audio-player__wave").getAttribute("aria-valuenow")}`);
     await player.getByRole("button", { name: /Playback speed/ }).click();
     ok((await player.locator(".z-audio-player__rate").textContent()) === "1.25×", "velocidad");
     ok((await page.locator("#pg-layer audio").evaluate((a) => a.playbackRate)) === 1.25, "playbackRate del audio");
-    // Se espera a que el audio termine de cargar antes de quitarlo: WebKit cancela la descarga del blob a medias y el
-    // caso «sin errores de red» la contaría como fallo.
-    await page
-      .locator("#pg-layer audio")
-      .evaluate(async (a) => {
-        a.pause();
-        const end = performance.now() + 3000;
-        while (a.networkState === HTMLMediaElement.NETWORK_LOADING && performance.now() < end) await new Promise((r) => setTimeout(r, 50));
-      })
-      .catch(() => {});
+    await page.locator("#pg-layer audio").evaluate((a) => a.pause());
     await clearLayer();
+    await page.unroute("**/_test/silence.wav");
   });
 
   await test("Mentions: @ abre la lista anclada al cursor, ↓ e Intro insertan, Escape cierra", async () => {

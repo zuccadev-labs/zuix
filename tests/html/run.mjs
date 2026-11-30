@@ -74,7 +74,11 @@ for (const browserName of wanted) {
   page.on("console", (m) => {
     if (m.type() === "error" && !m.text().includes("Failed to load resource")) problems.push(`console: ${m.text()}`);
   });
-  page.on("requestfailed", (r) => problems.push(`request: ${r.url()}`));
+  page.on("requestfailed", (r) => {
+    // WebKit pide un audio, cancela esa petición y lo vuelve a pedir por rangos: no es un fallo de red.
+    if (r.resourceType() === "media" && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
+    problems.push(`request: ${r.url()}`);
+  });
   page.on("response", (r) => {
     if (r.status() >= 400) problems.push(`${r.status()}: ${r.url()}`);
   });
