@@ -342,9 +342,10 @@ assert.ok(JSON.parse(readFileSync(resolve("@zuccadev-labs/zuix-zui/manifest.json
 const zui = resolve("@zuccadev-labs/zuix-zui").replace(/index\\.js$/, "");
 assert.match(readFileSync(zui + "components/overlay/Modal.js", "utf8"), /^"use client";/);
 assert.doesNotMatch(readFileSync(zui + "components/actions/Button.js", "utf8"), /use client/);
-// Los bundles de navegador no importan nada externo.
+// Los bundles de navegador no importan nada externo. «from» dentro de una cadena (la clave "from" de un esquema
+// JSON, por ejemplo) no es un import: se exige que no vaya tras una comilla y que le siga un especificador.
 for (const s of ["@zuccadev-labs/zuix-zui/dist/zui.dom.js", "@zuccadev-labs/zuix-zout/dist/zout.dom.js", "@zuccadev-labs/zuix-zicon/dist/zicon.element.js"])
-  assert.doesNotMatch(readFileSync(resolve(s), "utf8"), /from\\s*["'](?!\\.)/, s + " es autocontenido");
+  assert.doesNotMatch(readFileSync(resolve(s), "utf8"), /(?<!["'\\w])from\\s*["'](?![./])[@\\w]/, s + " es autocontenido");
 console.log("subpaths: " + specs.length + " entradas de exports resuelven a archivos publicados");
 `,
       "client.mjs": `import assert from "node:assert/strict";
