@@ -36,7 +36,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
     `transform` y `opacity`. `Wallpaper` nuevo: escena animada detrás de un cristal esmeralda (`glass="emerald"`,
     `clear` o `none`), para una tarjeta, una sección o, con `fixed`, la página entera.
   - Componentes nuevos: `FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`, `OfferCard`, `CardBanner`,
-    `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard` y `ModelPicker`.
+    `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard` y `ModelPicker`. `PricingTable`
+    reparte los planes en filas parejas: una columna o la fila entera, nunca dos arriba y uno suelto debajo.
   - `UserCard` con las variantes `profile`, `neon` y `portrait` y las props `tone`, `status` y `action`; `StatTile`
     con `variant="elevated"`, `tone` y `layout="stacked"`; `Button` e `IconButton` con `variant="glass"`.
   - `PromptInput` con `quote`, `contexts`, `voice`, `halo` y zona de soltar con borde punteado; barra de grabación

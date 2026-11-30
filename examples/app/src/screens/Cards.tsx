@@ -217,7 +217,7 @@ export function CardsScreen() {
                   action={<IconButton variant="primary" icon="paper-airplane" label="Message James Liu" />}
                 />
               </Grid>
-              <Grid min={170} gap={5} className="app-cards-grid">
+              <Grid min={220} gap={5} className="app-cards-grid">
                 <UserCard
                   variant="neon"
                   tone="success"

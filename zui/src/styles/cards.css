@@ -639,12 +639,31 @@
   .z-pricing-table__backdrop {
     border-radius: inherit;
   }
+  /* Filas parejas: los planes van en una columna o en una fila entera, nunca dos arriba y uno suelto debajo. La base
+     es la disposición ancha (la que queda sin container queries); por debajo, tres planes pasan a una columna y cuatro,
+     a dos. */
   .z-pricing-table__plans {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    justify-content: center;
     align-items: center;
     gap: var(--z-space-5);
     padding: var(--z-space-8) var(--z-space-6);
+  }
+  @container z-pricing (inline-size < 66rem) {
+    .z-pricing-table__plans:has(> :nth-child(4)):not(:has(> :nth-child(5))) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container z-pricing (inline-size < 50rem) {
+    .z-pricing-table__plans:has(> :nth-child(3)):not(:has(> :nth-child(4))) {
+      grid-template-columns: minmax(0, 28rem);
+    }
+  }
+  @container z-pricing (inline-size < 34rem) {
+    .z-pricing-table__plans {
+      grid-template-columns: minmax(0, 28rem);
+    }
   }
   @container z-pricing (inline-size > 52rem) {
     .z-pricing-table__plans > .z-pricing-card[data-featured] {
@@ -1201,6 +1220,17 @@
     min-inline-size: 0;
     flex-wrap: nowrap;
     align-items: center;
+  }
+  /* En una fila estrecha cede antes el rol (con elipsis) que el nombre. */
+  .z-user-card[data-variant="compact"] .z-user-card__names {
+    flex: 1 1 auto;
+  }
+  .z-user-card[data-variant="compact"] .z-user-card__role {
+    flex: 0 100 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .z-user-card[data-variant="compact"] > :is(.z-user-card__bio, .z-user-card__stats, .z-user-card__actions) {
     flex: 1 1 100%;

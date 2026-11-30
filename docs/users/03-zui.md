@@ -781,7 +781,7 @@ temas.
 |---|---|
 | FeatureCard | Portada con patrón (o imagen) y el texto centrado abajo sobre un fundido. |
 | ProductCard | Foto a sangre teñida con el precio grande y CTA de cristal, o foto inset con datos y CTA a todo el ancho. |
-| PricingCard, PricingTable | Planes de cristal sobre una mancha de color, con checks y cruces dichos en texto y el plan destacado. |
+| PricingCard, PricingTable | Planes de cristal sobre una mancha de color, con checks y cruces dichos en texto y el plan destacado. Los planes van en filas parejas: tres planes, en una columna o en tres. |
 | OfferCard | Oferta o perfil profesional: avatar, datos con icono, fichas, tarifa, descripción y acciones. |
 | CardBanner | Cinta de color que asoma por detrás de una tarjeta, con un mensaje o un Countdown. |
 | CategoryTile | Mosaico de categoría: enlace con relleno de color, icono en ficha, flecha y cifra. |
