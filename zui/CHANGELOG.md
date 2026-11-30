@@ -205,7 +205,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 - Entradas hostiles en tiempo lineal: `parseStack`/`parseFrame` (StackTrace), `fromHTML` del conector de editores
   (muchos `<!--` sin cerrar) y `parseRate` de los diagramas tenían expresiones con retroceso cuadrático. El editor de
-  marca rechaza `__proto__`, `constructor` y `prototype` como nombre de token, y `Mentions` ya no usa `Math.random`
+  marca rechaza `__proto__`, `constructor` y `prototype` como nombre de token y cualquier tema que no sea `dark` o
+  `light`, y `Mentions` ya no usa `Math.random`
   para el id de su lista.
 - `DataTable` ya no busca cada fila con `rows.indexOf` (con 10 000 filas eran 10⁸ comparaciones) y la selección
   ordena con un conjunto.
