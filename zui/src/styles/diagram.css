@@ -542,7 +542,7 @@
     block-size: 12px;
     border: 0;
     border-radius: 2px;
-    background: color-mix(in oklab, var(--z-accent) 55%, var(--z-surface-3));
+    background: color-mix(in oklab, var(--z-accent) 55%, var(--z-surface-solid));
   }
   .z-disk[data-kind="nvme"] {
     inline-size: 64px;
@@ -557,7 +557,7 @@
     border-radius: 2px;
     background: repeating-linear-gradient(
       to right,
-      color-mix(in oklab, var(--z-accent) 55%, var(--z-surface-3)) 0 10px,
+      color-mix(in oklab, var(--z-accent) 55%, var(--z-surface-solid)) 0 10px,
       transparent 10px 13px
     );
   }

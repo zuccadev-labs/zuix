@@ -6,8 +6,16 @@
 import { removePopoverApi } from "../../popover-api.mjs";
 
 const VIEWPORT = { width: 1440, height: 1000 };
-// Diferencias conocidas entre la hoja normal y la compat, con su motivo. Hoy ninguna.
-const KNOWN = [];
+// Diferencias conocidas entre la hoja normal y la compat, con su motivo. Las tres son mezclas sobre una variable que
+// la hoja compat no puede resolver de antemano; queda la aproximación del var(…, respaldo), como explica tools/compat.mjs.
+const KNOWN = [
+  // Zona de la leyenda y conector de PortPanel: el color llega en línea, desde los datos del diagrama.
+  ".z-diagram-legend__zone",
+  ".z-port__jack",
+  // Velo teñido de una tarjeta a sangre: --z-media-scrim-tinted depende de --z-card-hue, que cambia con el tono. El
+  // fundido empieza más tarde; el velo pleno, el que lleva el texto, es el mismo.
+  '.z-card:has(> .z-card__media[data-placement="bleed"][data-tint]) > .z-card__media ~ *',
+];
 
 export default async function ({ page, test, ok, note }) {
   const url = page.url();

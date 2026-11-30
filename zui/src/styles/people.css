@@ -355,11 +355,13 @@
     flex-direction: column-reverse;
     gap: var(--z-space-0-5);
   }
-  .z-user-card__stat dt {
+  /* Las cifras con StatGroup (desde la 0.5) llevan su propio estilo; esto es para el marcado anterior. Con las capas
+     aplanadas del modo compat, sin el :not() estas reglas ganarían a las de StatGroup por especificidad. */
+  .z-user-card__stat:not(.z-stat-group__item) dt {
     color: var(--z-fg-subtle);
     font-size: var(--z-text-caption);
   }
-  .z-user-card__stat dd {
+  .z-user-card__stat:not(.z-stat-group__item) dd {
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading);
