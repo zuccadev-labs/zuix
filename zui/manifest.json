@@ -32626,7 +32626,7 @@
    "examples": [
     {
      "title": "Buscar en la aplicación",
-     "code": "<SearchView label=\"Search projects\" placeholder=\"Search projects\">\n  <NavList label=\"Recent\">\n    <NavLink href=\"#atlas\" icon=\"folder\">Atlas</NavLink>\n    <NavLink href=\"#borealis\" icon=\"folder\">Borealis</NavLink>\n  </NavList>\n</SearchView>"
+     "code": "<SearchView label=\"Search projects\" placeholder=\"Search projects\">\n  <NavList label=\"Recent\">\n    <NavLink href=\"#\" icon=\"folder\">Atlas</NavLink>\n    <NavLink href=\"#\" icon=\"folder\">Borealis</NavLink>\n  </NavList>\n</SearchView>"
     }
    ],
    "origin": "Nuevo. Referencias: search bar y search view de Material 3 (crecimiento desde la barra, vista acoplada en pantallas grandes).",
