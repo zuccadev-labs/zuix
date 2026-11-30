@@ -2,10 +2,24 @@
 // se supone https), el historial propio de la barra (atrás y adelante entre las direcciones visitadas desde ella: el
 // historial de un iframe de otro origen no se puede leer) y el atributo `sandbox` con sus permisos conocidos. Puro.
 
-/** Dirección válida para la vista previa, o `null`. Sin esquema se supone `https://`; otros esquemas no pasan. */
-export function normalizeUrl(input: string): string | null {
+/**
+ * Dirección válida para la vista previa, o `null`. Sin esquema se supone `https://`; otros esquemas no pasan. Una ruta
+ * de la raíz (`/…`) se resuelve contra `base`, la dirección del documento; sin `base` no vale.
+ */
+export function normalizeUrl(input: string, base?: string): string | null {
   const text = (input ?? "").trim();
   if (!text || /\s/.test(text)) return null;
+  // Ruta de la raíz («/docs/a»): se resuelve contra `base` (la dirección del documento). Sin base no se adivina un
+  // dominio: «/zui/a» no es «https://zui/a».
+  if (text.startsWith("/") && !text.startsWith("//")) {
+    if (!base) return null;
+    try {
+      const url = new URL(text, base);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
   const withScheme = /^[a-z][a-z\d+.-]*:/i.test(text) ? text : `https://${text.replace(/^\/\//, "")}`;
   try {
     const url = new URL(withScheme);

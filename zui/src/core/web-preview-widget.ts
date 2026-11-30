@@ -85,13 +85,15 @@ interface State {
 const VIEWPORTS: readonly WebPreviewViewport[] = ["desktop", "tablet", "mobile"];
 const VIEWPORT_ICON: Record<WebPreviewViewport, string> = { desktop: "computer-desktop", tablet: "tablet", mobile: "mobile" };
 const isViewport = (v: unknown): v is WebPreviewViewport => VIEWPORTS.includes(v as WebPreviewViewport);
+/** Dirección del documento, para resolver rutas de la raíz (`/…`); no la hay al renderizar en el servidor. */
+const docBase = () => (typeof document === "undefined" ? undefined : document.baseURI);
 const startHistory = (url: string | null): UrlHistory => (url ? { entries: [url], index: 0 } : { entries: [], index: -1 });
 
 export const webPreviewWidget: Widget<WebPreviewProps, Config, State> = {
   root: "z-web-preview",
   configure: (p) => ({
-    url: p.url === undefined ? undefined : normalizeUrl(p.url),
-    defaultUrl: p.defaultUrl ? normalizeUrl(p.defaultUrl) : null,
+    url: p.url === undefined ? undefined : normalizeUrl(p.url, docBase()),
+    defaultUrl: p.defaultUrl ? normalizeUrl(p.defaultUrl, docBase()) : null,
     title: p.title,
     sandbox: sandboxValue(p.sandbox),
     allow: p.allow ?? "",
@@ -248,7 +250,7 @@ export const webPreviewWidget: Widget<WebPreviewProps, Config, State> = {
       event.preventDefault();
       const input = root.querySelector<HTMLInputElement>(".z-web-preview__input");
       if (!input || !host.config().editable) return;
-      const url = normalizeUrl(input.value);
+      const url = normalizeUrl(input.value, root.ownerDocument.baseURI);
       if (!url) {
         host.update({ invalid: true });
         return;

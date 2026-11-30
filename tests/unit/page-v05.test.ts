@@ -630,6 +630,9 @@ describe("WebPreview (core/web-preview)", () => {
     assert.equal(normalizeUrl("file:///etc/passwd"), null);
     assert.equal(normalizeUrl("not a url"), null);
     assert.equal(normalizeUrl(""), null);
+    assert.equal(normalizeUrl("/zui/package.json"), null, "una ruta de la raíz sin base no inventa un dominio");
+    assert.equal(normalizeUrl("/zui/package.json", "http://127.0.0.1:8080/examples/html/"), "http://127.0.0.1:8080/zui/package.json");
+    assert.equal(normalizeUrl("/x", "file:///tmp/a.html"), null, "base que no es http");
     assert.equal(displayUrl("https://example.com/"), "https://example.com");
     assert.equal(displayUrl("https://example.com/a/"), "https://example.com/a/");
   });
