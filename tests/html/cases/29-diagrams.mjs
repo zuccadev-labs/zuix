@@ -161,7 +161,7 @@ export default async function ({ page, test, ok, note }) {
     await box.locator("input").check();
     await until(async () => (await text()) !== before, "enmascara al marcar");
     const masked = await text();
-    ok(masked.startsWith("git.mylab.example.com"), `dominio: ${masked}`);
+    ok(/^git\.mylab\.example\.com\b/.test(masked), `dominio: ${masked}`);
     ok(!masked.includes("81.40.12.7") && /(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+/.test(masked), `IP: ${masked}`);
     ok(masked.endsWith("SSID"), "texto con sustituto fijo");
     ok((await box.locator("[data-redacted]").count()) === 3, "data-redacted");

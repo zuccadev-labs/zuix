@@ -165,11 +165,7 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
     await copy.getByRole("radio", { name: "Grid" }).click();
     ok((await page.evaluate(() => localStorage.getItem("pg-dataview"))) === "grid", "guardado");
     ok((await page.evaluate(() => JSON.stringify(window.__pg))).includes('"layout":"grid"'), "z:layoutchange");
-    await inject(
-      markup
-        .replace('class="z-dataview"', 'class="z-dataview" data-persist="pg-dataview"')
-        .replace('data-layout="list"', 'data-layout="list"'),
-    );
+    await inject(markup.replace('class="z-dataview"', 'class="z-dataview" data-persist="pg-dataview"'));
     ok((await page.locator("#pg-layer .z-dataview").getAttribute("data-layout")) === "grid", "recuperado al montar");
     ok(
       (await page.locator('#pg-layer [role="radio"][value="grid"]').getAttribute("aria-checked")) === "true",

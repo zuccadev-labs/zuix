@@ -136,7 +136,7 @@ export default function ({ t, assert, poll }) {
         };
         const svg = (await grab("infra-svg")).toString("utf8");
         assert(svg.startsWith("<svg") && svg.includes("<foreignObject"), "SVG con foreignObject");
-        assert(svg.includes("Core switch") && svg.includes("proxy.example.net"), "con el texto del diagrama");
+        assert(svg.includes("Core switch") && /proxy\.example\.net/.test(svg), "con el texto del diagrama");
         assert(!/style="[^"]*var\(--/.test(svg), "sin variables CSS sin resolver");
         assert(!svg.includes("z-node-controls") && !svg.includes("z-node-minimap"), "sin el cromo");
         const width = Number(/<svg[^>]* width="(\d+)"/.exec(svg)?.[1]);
@@ -148,7 +148,7 @@ export default function ({ t, assert, poll }) {
         // Al doble de escala; el ancho puede variar unos píxeles con los textos enmascarados.
         assert(Math.abs(pngWidth / 2 - width) < width * 0.05, `PNG al doble: ${pngWidth} vs ${width}`);
         const masked = (await grab("infra-svg")).toString("utf8");
-        assert(!masked.includes("proxy.example.net") && masked.includes("proxy.redacted.example"), "la exportación sale enmascarada");
+        assert(!/proxy\.example\.net/.test(masked) && /proxy\.redacted\.example/.test(masked), "la exportación sale enmascarada");
         await page.locator(t("infra-redact")).click();
       },
     },

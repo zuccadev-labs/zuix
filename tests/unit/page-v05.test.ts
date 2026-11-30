@@ -560,6 +560,27 @@ describe("StackTrace (core/stack-trace)", () => {
     assert.deepEqual(parseStack(null), { name: "", message: "", frames: [] });
     assert.equal(parseStack("just a message").message, "just a message");
   });
+  test("V8 con async, new, genéricos y sin función; entradas hostiles en tiempo lineal", () => {
+    assert.deepEqual(
+      ["at async load (http://x.test/a.js:1:2)", "at new  Foo (http://x.test/a.js:3:4)", "at http://x.test/b.js:5:6"].map((l) => {
+        const f = parseFrame(l)!;
+        return [f.fn, f.file, f.line, f.column];
+      }),
+      [
+        ["load", "http://x.test/a.js", 1, 2],
+        ["new Foo", "http://x.test/a.js", 3, 4],
+        ["", "http://x.test/b.js", 5, 6],
+      ],
+    );
+    assert.equal(parseFrame("Map<string, number>@http://x.test/a.js:1:1")?.fn, "Map<string, number>", "espacios dentro de <…>");
+    assert.equal(shortFile("http://x.test/src/a/b/c.ts?v=1#L2"), "…/b/c.ts");
+    const t0 = performance.now();
+    parseFrame(`at\t${"\t".repeat(50_000)}x`);
+    parseFrame(`${"\t".repeat(50_000)}@`);
+    shortFile(`${"#".repeat(50_000)}`);
+    parseStack(`Error: x\n${"at\t(".repeat(20_000)}`);
+    assert.ok(performance.now() - t0 < 500, `${Math.round(performance.now() - t0)} ms`);
+  });
   test("grupos, ruta corta, ubicación y texto para copiar", () => {
     const groups = groupFrames(parseStack(V8).frames);
     assert.deepEqual(

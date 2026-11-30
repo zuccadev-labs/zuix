@@ -36,11 +36,15 @@ function tokenize(html: string): Tag {
   const root: Tag = { name: "#root", attrs: {}, kids: [] };
   const stack: Tag[] = [root];
   const re =
-    /<!--[\s\S]*?-->|<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*\/?>|([^<]+|<)/g;
+    /<!--|<\/([a-zA-Z][\w-]*)\s*>|<([a-zA-Z][\w-]*)((?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*\/?>|([^<]+|<)/g;
   let m: RegExpExecArray | null = re.exec(html);
   while (m !== null) {
     const top = stack[stack.length - 1] as Tag;
-    if (m[1]) {
+    if (m[0] === "<!--") {
+      // El comentario se cierra con indexOf: con la expresión perezosa, muchos «<!--» sin cerrar eran cuadráticos.
+      const close = html.indexOf("-->", re.lastIndex);
+      re.lastIndex = close < 0 ? html.length : close + 3;
+    } else if (m[1]) {
       const name = m[1].toLowerCase();
       const at = stack.map((t) => t.name).lastIndexOf(name);
       if (at > 0) stack.length = at;

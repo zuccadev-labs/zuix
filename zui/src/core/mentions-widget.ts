@@ -12,6 +12,9 @@ import { filterMentions, findTrigger, insertMention, type MentionItem, type Ment
 import { place } from "./place";
 import { popoverOpen, showPopover } from "./popover";
 
+/** Contador de ids de las listas sin id propio en la página (no hace falta azar: solo que no se repitan). */
+let mentionsSeq = 0;
+
 export interface MentionSource {
   /** Carácter que abre la lista: `@`, `#`… */
   trigger: string;
@@ -76,7 +79,7 @@ export function attachMentions(root: HTMLElement, host: MentionsHost): () => voi
     root.append(popup);
   }
   const list = popup;
-  const uid = root.id || `z-mentions-${Math.random().toString(36).slice(2, 8)}`;
+  const uid = root.id || `z-mentions-${++mentionsSeq}`;
   list.id ||= `${uid}-list`;
   list.setAttribute("popover", "manual");
   list.setAttribute("role", "listbox");

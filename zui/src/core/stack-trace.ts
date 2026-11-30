@@ -44,27 +44,43 @@ function location(text: string): { file: string; line?: number; column?: number 
   return { file: m[1]!, line: Number(m[2]), column: m[3] ? Number(m[3]) : undefined };
 }
 
+/** Función y ubicación de un marco de V8 (lo que sigue a «at »): «fn (loc)» o «loc» suelta. */
+function v8Frame(rest: string): { fn: string; location: string } {
+  const body = /^async\s/.test(rest) ? rest.slice(6).trimStart() : rest;
+  const open = body.search(/\s\(/);
+  if (open < 0 || !body.endsWith(")")) return { fn: "", location: body };
+  const fn = body.slice(0, open).trimEnd();
+  return { fn: /^new\s/.test(fn) ? `new ${fn.slice(4).trimStart()}` : fn, location: body.slice(body.indexOf("(", open) + 1, -1) };
+}
+
+/** Si un nombre de función lleva espacios fuera de `<…>` (`<anonymous>`, genéricos): entonces no es un marco. */
+function spaceOutsideAngles(name: string): boolean {
+  let depth = 0;
+  for (const ch of name) {
+    if (ch === "<") depth++;
+    else if (ch === ">") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && /\s/.test(ch)) return true;
+  }
+  return false;
+}
+
 /** Un marco de una línea de pila, o `null` si la línea no lo es. */
 export function parseFrame(line: string, library: readonly string[] = LIBRARY_PATTERNS): StackFrame | null {
-  const raw = line.replace(/\s+$/, "");
-  const text = raw.trim();
+  const text = line.trim();
   if (!text) return null;
   let fn = "";
   let where: { file: string; line?: number; column?: number } | null = null;
-  // V8: «at fn (file:1:2)», «at file:1:2», «at async fn (…)», «at new Foo (…)».
-  const v8 = /^at\s+(?:async\s+)?(.*?)(?:\s+\((.*)\))?$/.exec(text);
+  // V8: «at fn (file:1:2)», «at file:1:2», «at async fn (…)», «at new Foo (…)». Se recorre sin expresiones con
+  // cuantificadores encadenados: una pila es texto ajeno y no debe poder disparar un retroceso cuadrático.
+  const v8 = /^at\s/.test(text) ? v8Frame(text.slice(3).trimStart()) : null;
   if (v8) {
-    if (v8[2] !== undefined) {
-      fn = v8[1]!.replace(/^new\s+/, "new ");
-      where = location(v8[2]);
-    } else {
-      where = location(v8[1]!);
-    }
+    fn = v8.fn;
+    where = location(v8.location);
   } else {
     // SpiderMonkey y JavaScriptCore: «fn@file:1:2», «@file:1:2», «fn@[native code]».
     // El primer «@»: una URL puede llevar otro (`/@vite/client`).
     const at = text.indexOf("@");
-    if (at < 0 || /\s/.test(text.slice(0, at).trim().replace(/<.*?>/g, ""))) return null;
+    if (at < 0 || spaceOutsideAngles(text.slice(0, at).trim())) return null;
     fn = text.slice(0, at);
     where = location(text.slice(at + 1));
   }
@@ -124,7 +140,8 @@ export function groupFrames(frames: readonly StackFrame[]): FrameGroup[] {
 
 /** Archivo corto para mostrar: sin origen ni consulta, con las dos últimas partes de la ruta. */
 export function shortFile(file: string): string {
-  const noQuery = file.replace(/[?#].*$/, "");
+  const cut = file.search(/[?#]/);
+  const noQuery = cut < 0 ? file : file.slice(0, cut);
   const path = noQuery.replace(/^[a-z][\w+.-]*:\/\/[^/]*/i, "");
   const parts = path.split("/").filter(Boolean);
   return parts.length > 2 ? `…/${parts.slice(-2).join("/")}` : parts.join("/") || noQuery;

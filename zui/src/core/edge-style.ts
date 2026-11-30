@@ -40,7 +40,7 @@ const UNITS: Record<string, number> = { k: 1e3, m: 1e6, g: 1e9, t: 1e12 };
 export function parseRate(value: string | number | undefined | null): number | null {
   if (typeof value === "number") return Number.isFinite(value) && value > 0 ? value : null;
   if (typeof value !== "string") return null;
-  const m = /^\s*(\d+(?:[.,]\d+)?)\s*([kmgt])?(?:b(?:it)?(?:\/s|ps)?|bps)?\s*$/i.exec(value);
+  const m = /^(\d+(?:[.,]\d+)?)\s*([kmgt])?(?:b(?:it)?(?:\/s|ps)?|bps)?$/i.exec(value.trim());
   if (!m) return null;
   const n = Number.parseFloat(m[1]!.replace(",", "."));
   const mult = m[2] ? UNITS[m[2].toLowerCase()]! : 1;

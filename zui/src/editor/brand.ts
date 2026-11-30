@@ -106,6 +106,8 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
   const brand: BrandFile = clone(start);
   brand.themes ??= { dark: {}, light: {} };
   const byName = new Map(tokens.tokens.map((t) => [t.name, t]));
+  /** Un nombre que no puede tocar el prototipo de las tablas de la marca, aunque llegue de fuera. */
+  const safeName = (name: string) => name !== "__proto__" && name !== "constructor" && name !== "prototype";
   const themesOf = (theme?: Theme): Theme[] => (theme ? [theme] : ["dark", "light"]);
   const bucket = (spec: TokenSpec, theme: Theme): Record<string, string> => {
     if (spec.scope === "theme") return brand.themes[theme];
@@ -130,7 +132,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
     },
     resolve: (name, theme = "dark") => expandToken(name, brand, theme, tokens.base),
     set(name, value, theme) {
-      const spec = byName.get(name);
+      const spec = safeName(name) ? byName.get(name) : undefined;
       if (!spec) return [{ token: name, message: "el token no existe" }];
       const problems: TokenProblem[] = [];
       for (const t of themesOf(spec.scope === "theme" ? theme : "dark")) {
@@ -153,7 +155,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
       return problems;
     },
     reset(name, theme) {
-      const spec = byName.get(name);
+      const spec = safeName(name) ? byName.get(name) : undefined;
       if (!spec) return;
       for (const t of themesOf(theme)) {
         const target = bucket(spec, t);

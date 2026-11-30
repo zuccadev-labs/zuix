@@ -83,6 +83,10 @@ describe("estilo de aristas", () => {
     assert.equal(parseRate(""), null);
     assert.equal(parseRate(-1), null);
     assert.equal(parseRate(undefined), null);
+    assert.equal(parseRate("  10 G  "), 1e10, "espacios alrededor");
+    const t0 = performance.now();
+    assert.equal(parseRate(`0${"\t".repeat(50_000)}x`), null);
+    assert.ok(performance.now() - t0 < 200, "una entrada hostil se descarta en tiempo lineal");
   });
   test("grosor por escala: clave exacta, interpolación logarítmica y número", () => {
     assert.equal(scaleWidth("10G"), SPEED_SCALE["10G"]);

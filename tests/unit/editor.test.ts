@@ -417,6 +417,13 @@ describe("HTML", () => {
     );
   });
 
+  test("comentarios: se saltan, y muchos «<!--» sin cerrar no son cuadráticos", () => {
+    assert.deepEqual(fromHTML("<p>a<!-- nota --></p>").skipped, []);
+    const t0 = performance.now();
+    fromHTML("<!--".repeat(50_000));
+    assert.ok(performance.now() - t0 < 500, `${Math.round(performance.now() - t0)} ms`);
+  });
+
   test("propiedad: documento → HTML → documento conserva el contenido", () => {
     fc.assert(
       fc.property(coreDoc, (d) => {
@@ -622,6 +629,9 @@ describe("marca", () => {
     assert.match(brand.set("space-4", "9999px")[0]?.message ?? "", /como mucho 256/);
     assert.match(brand.set("accent", "red; background: url(x)", "dark")[0]?.message ?? "", /caracteres/);
     assert.match(brand.set("nope", "1px")[0]?.message ?? "", /no existe/);
+    assert.match(brand.set("__proto__", "1px")[0]?.message ?? "", /no existe/, "el prototipo no es un token");
+    brand.reset("__proto__");
+    assert.equal(({} as Record<string, unknown>).polluted, undefined);
     assert.deepEqual(brand.set("space-4", "18px"), []);
     assert.equal(brand.cssVariables("light")["space-4"], "18px");
     assert.deepEqual(brand.set("fg-on-accent", "{accent}"), []);

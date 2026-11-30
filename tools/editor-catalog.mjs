@@ -12,7 +12,7 @@
 // Uso: node tools/editor-catalog.mjs [--verbose]
 import { build, transformSync } from "esbuild";
 import { spawnSync } from "node:child_process";
-import { closeSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { closeSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -686,11 +686,14 @@ for (const b of catalog.blocks) {
 // Contraste: el del navegador tiene que coincidir con el de tokens.
 // La salida va a un archivo: validate.mjs termina con process.exit y por una tubería se cortaría a 64 kB.
 const rowsFile = join(tmp, `editor-contrast-${process.pid}.json`);
-const fd = openSync(rowsFile, "w");
+const fd = openSync(rowsFile, "w+");
 spawnSync(process.execPath, [join(root, "tokens/src/validate.mjs"), "--json"], { stdio: ["ignore", fd, "inherit"] });
+// Se lee por el mismo descriptor que recibió la salida: volver a abrir la ruta dejaría una carrera entre las dos.
+const rowsBuffer = Buffer.alloc(fstatSync(fd).size);
+readSync(fd, rowsBuffer, 0, rowsBuffer.length, 0);
 closeSync(fd);
-const validateRows = JSON.parse(readFileSync(rowsFile, "utf8"));
 rmSync(rowsFile, { force: true });
+const validateRows = JSON.parse(rowsBuffer.toString("utf8"));
 const reference = new Map(validateRows.rows.map((r) => [`${r.where} · ${r.what}`, r.ratio]));
 let contrastRows = 0;
 for (const [name, b] of Object.entries(brandFiles)) {
