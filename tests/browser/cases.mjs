@@ -218,6 +218,12 @@ async function overflowReport(page) {
       for (let n = el.parentElement; n; n = n.parentElement) {
         const o = getComputedStyle(n).overflowX;
         if ((o === "auto" || o === "scroll") && n.scrollWidth > n.clientWidth) return true;
+        // Un ancestro que recorta (la mancha de PricingCard bajo `overflow: hidden`) y cabe en la ventana: lo que asoma
+        // de él no se ve.
+        if (o === "hidden" || o === "clip") {
+          const box = n.getBoundingClientRect();
+          if (box.left >= -1 && box.right <= window.innerWidth + 1) return true;
+        }
         // Recortes deliberados con su propio desplazamiento: el carrusel, la cinta de Marquee y el lienzo de nodos (en un
         // teléfono el grafo no cabe a un zoom legible y se recorre desplazando el lienzo).
         if (
@@ -679,8 +685,8 @@ export const cases = [
       await expectCount(
         page,
         ".z-palette__item",
-        44,
-        "44 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Pickers, Listing, Adaptive, Page y Studio)",
+        46,
+        "46 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Infrastructure, Pickers, Listing, Adaptive, Cards, Page y Studio)",
       );
       await settled(page);
       await shot(page, "overlay-palette");

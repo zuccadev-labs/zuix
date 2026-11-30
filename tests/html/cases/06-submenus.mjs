@@ -72,6 +72,12 @@ export default async function ({ page, test, ok, card, settle, shots, browserNam
       (await share.getAttribute("aria-expanded")) === "true" && (await share.getAttribute("data-state")) === "open",
       "estado del disparador",
     );
+    // El submenú entra con una animación: medido a mitad, la primera entrada aún no está en su sitio.
+    await page.locator("#actions-share").evaluate(async (el) => {
+      const end = performance.now() + 2000;
+      while (el.getAnimations({ subtree: true }).some((a) => a.playState === "running") && performance.now() < end)
+        await new Promise((r) => requestAnimationFrame(r));
+    });
     const [m, s, t] = [
       await page.locator("#actions").boundingBox(),
       await page.locator("#actions-share").boundingBox(),
