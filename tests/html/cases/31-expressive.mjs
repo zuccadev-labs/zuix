@@ -224,8 +224,9 @@ export default async function ({ page, test, ok }) {
     ok(look.panel === "rgba(0, 0, 0, 0)", `sin panel: ${look.panel}`);
     ok(look.radius > 4 && look.radius < look.height / 2, `acciones con esquinas redondeadas, no píldora: ${look.radius} en ${look.height}`);
     ok(look.bg !== "rgba(0, 0, 0, 0)", "cada acción con su relleno opaco");
-    const rotate = await fab.locator('svg[data-icon="plus"]').evaluate((el) => getComputedStyle(el).rotate);
-    ok(rotate === "45deg", `el «+» gira a cierre: ${rotate}`);
+    // El giro es una transición: se espera a que acabe en vez de leerlo justo al abrir.
+    const rotate = () => fab.locator('svg[data-icon="plus"]').evaluate((el) => getComputedStyle(el).rotate);
+    await until(async () => (await rotate()) === "45deg", `el «+» gira a cierre: ${await rotate()}`);
     await page.keyboard.press("Escape");
   });
 }

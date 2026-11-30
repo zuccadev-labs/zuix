@@ -329,7 +329,6 @@
   /* El menú del FAB (Material 3 Expressive): sin panel, una columna de acciones opacas alineadas al borde del FAB, que
      entran escalonadas; el «+» del FAB gira y queda como cierre. Con movimiento reducido, sin escalonado ni giro. */
   .z-menu.z-fab-menu {
-    display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: var(--z-space-1);
@@ -341,6 +340,11 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     overflow: visible;
+  }
+  /* Solo abierto: un `display` propio en el menú cerrado ganaría a `[popover]:not(:popover-open) { display: none }` del
+     navegador y la columna quedaría visible, tapando lo que hay debajo. */
+  .z-menu.z-fab-menu:popover-open {
+    display: flex;
   }
   .z-fab-menu .z-menu__item {
     inline-size: auto;
