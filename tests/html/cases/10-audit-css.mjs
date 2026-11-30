@@ -14,9 +14,9 @@ export default async function ({ page, test, ok, settle, browserName, note, Unve
   // cargadas: se desactivan y reactivan para que las evalúe otra vez.
   // Después se espera a que terminen las transiciones que haya disparado el cambio: un control que anima su fondo
   // parte del color que tenía un instante antes y, medido entonces, aún no muestra el estado final.
-  // Se mira `playState` en cada fotograma en vez de esperar a `animation.finished`: Chromium deja a veces esa promesa
-  // sin resolver en una transición que ya está en `finished` (los enlaces del índice de DocsLayout), y la espera no
-  // acababa nunca. El tope de 5 s solo corta una transición que no termine.
+  // Se mira `playState` en cada fotograma en vez de esperar a `animation.finished`: una transición en contenido que no
+  // se pinta (un <details> cerrado) no avanza y su promesa no se resuelve, y la espera no acabaría nunca. El tope de
+  // 5 s solo corta una transición que no termine.
   const restyle = () =>
     page.evaluate(async () => {
       for (const sheet of document.styleSheets) {

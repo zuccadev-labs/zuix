@@ -34,6 +34,12 @@
       color var(--z-duration-fast) var(--z-ease-standard),
       border-color var(--z-duration-fast) var(--z-ease-standard);
   }
+  /* Cerrado, el contenido del <details> no se pinta: una transición que empezara ahí (el scrollspy marca la sección
+     también en el índice compacto) no avanzaría nunca y su animation.finished no se resolvería. Al abrirlo el
+     estado ya está puesto: no hay nada que animar. */
+  .z-toc__compact:not([open]) .z-toc__link {
+    transition: none;
+  }
   .z-toc__entry[data-depth="1"] > .z-toc__link {
     padding-inline-start: var(--z-space-6);
   }
