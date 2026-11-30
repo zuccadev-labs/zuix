@@ -112,7 +112,24 @@ function clearMarks(doc: Document, run: Run | undefined): void {
 }
 
 /** Busca, resalta y lleva a la vista la coincidencia actual. Devuelve la búsqueda hecha. */
-function paint(root: HTMLElement, host: WidgetHost<Config, State>, scroll: boolean): void {
+/**
+ * Centra `el` en el contenedor con desplazamiento propio más cercano, sin mover la ventana: al montar con una consulta
+ * de partida la página no debe saltar hasta el chat. Sin contenedor propio no hace nada.
+ */
+function revealInContainer(el: Element): void {
+  const win = el.ownerDocument.defaultView;
+  for (let n = el.parentElement; n && n !== el.ownerDocument.body; n = n.parentElement) {
+    const o = win?.getComputedStyle(n).overflowY ?? "";
+    if (!/(auto|scroll)/.test(o) || n.scrollHeight <= n.clientHeight) continue;
+    const box = n.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    n.scrollTop += r.top - box.top - (n.clientHeight - r.height) / 2;
+    return;
+  }
+}
+
+/** `scroll`: `true` lleva la coincidencia a la vista (lo pide la persona), `"container"` solo dentro de su lista. */
+function paint(root: HTMLElement, host: WidgetHost<Config, State>, scroll: boolean | "container"): void {
   const doc = root.ownerDocument;
   const c = host.config();
   const s = host.state();
@@ -141,7 +158,9 @@ function paint(root: HTMLElement, host: WidgetHost<Config, State>, scroll: boole
   if (hit && !api) hit.setAttribute("data-search-current", "");
   if (current !== s.current || matches.length !== s.total) host.update({ current, total: matches.length });
   if (scroll && hit) {
-    (hit.closest(".z-message") ?? hit).scrollIntoView?.({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
+    const target = hit.closest(".z-message") ?? hit;
+    if (scroll === "container") revealInContainer(target);
+    else target.scrollIntoView?.({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
     host.emit("match-change", { index: current, total: matches.length, message: matches[current]!.index });
   }
 }
@@ -300,7 +319,7 @@ export const chatSearchWidget: Widget<ChatSearchProps, Config, State> = {
     watchers.set(root, watch);
     queueMicrotask(() => {
       watch();
-      paint(root, host, Boolean(host.state().query.trim()));
+      paint(root, host, host.state().query.trim() ? "container" : false);
     });
     return () => {
       clearTimeout(timer);

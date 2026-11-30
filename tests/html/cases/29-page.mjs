@@ -218,6 +218,18 @@ export default async function ({ page, test, ok, card, settle }) {
     });
   });
 
+  await test("ChatSearch: con una consulta de partida, montar no desplaza la ventana", async () => {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await inject(
+      '<div class="z-chat-search" data-target="pg-chat" data-query="tokens"></div><ol id="pg-chat" style="margin-top: 3000px">' +
+        '<li class="z-message"><div class="z-message__text">New tokens landed.</div></li></ol>',
+    );
+    await page.waitForTimeout(300);
+    ok((await page.locator("#pg-layer .z-chat-search__count").textContent()) === "1 of 1", "encuentra la coincidencia");
+    ok((await page.evaluate(() => window.scrollY)) === 0, `la ventana se movió a ${await page.evaluate(() => window.scrollY)}`);
+    await clearLayer();
+  });
+
   await test("ChatSearch: cuenta, avanza con Intro, resalta con la Highlight API y vuelve a buscar", async () => {
     const bar = card("ChatSearch").locator(".z-chat-search");
     await bar.scrollIntoViewIfNeeded();
