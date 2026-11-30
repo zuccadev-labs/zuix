@@ -23,7 +23,9 @@ const filter = process.argv
 const repeat = Math.max(1, Number(process.argv.find((a) => a.startsWith("--repeat="))?.slice(9)) || 1);
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer((req, res) => {
-  const file = join(root, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  // Las imágenes de muestra de los ejemplos (`/img/…`) son las del sitio: viven en zudocs/static/img.
+  const file = path.startsWith("/img/") ? join(root, "zudocs/static", normalize(path)) : join(root, normalize(path));
   // Se lee sin comprobar antes si existe: un archivo que falta o una carpeta fallan en la propia lectura.
   let body;
   try {

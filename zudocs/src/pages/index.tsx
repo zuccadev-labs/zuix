@@ -83,11 +83,7 @@ export default function Home() {
   // FeatureCard pinta un <a> sin pasar por <Link>: la barra final se ajusta aquí, como haría Link, a `trailingSlash`.
   const { trailingSlash } = useDocusaurusContext().siteConfig;
   const slash = (path: string) =>
-    path === base || trailingSlash === undefined
-      ? path
-      : trailingSlash
-        ? path.replace(/\/?$/, "/")
-        : path.replace(/\/$/, "");
+    path === base || trailingSlash === undefined ? path : trailingSlash ? path.replace(/\/?$/, "/") : path.replace(/\/$/, "");
   return (
     <Layout description={site.tagline}>
       <main className="zd-home">

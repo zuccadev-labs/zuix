@@ -210,11 +210,12 @@ window.__ready = true;
           interactions += 1;
           if ((await radio.getAttribute("aria-checked")) !== "true") failures.push(`${id}: el radio no queda marcado`);
         }
-        // La opción activa de un ToggleGroup `required` no se apaga: es su contrato. Los botones de un gráfico (leyenda que
-        // no deja ocultar la última serie y vista de tabla que cambia el marcado) tienen su caso en 18-charts.
+        // La opción activa de un ToggleGroup `required` no se apaga: es su contrato. Los anchos de WebPreview son un grupo
+        // con uno siempre elegido que vuelve a pintarse al cambiar; tienen su caso en 29-page. Los botones de un gráfico (leyenda que no deja ocultar la
+        // última serie y vista de tabla que cambia el marcado) tienen su caso en 18-charts.
         for (const pressed of await tab
           .locator(
-            '[data-z-dom] button[aria-pressed]:not(:disabled):not(.z-toggle-group[data-required] > [aria-pressed="true"]):not(.z-chart *)',
+            '[data-z-dom] button[aria-pressed]:not(:disabled):not(.z-toggle-group[data-required] > [aria-pressed="true"]):not(.z-web-preview__viewport):not(.z-chart *)',
           )
           .all()) {
           if (!(await pressed.isVisible())) continue;

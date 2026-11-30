@@ -83,7 +83,12 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
           for (const selector of list) {
             const seen = new Set();
             for (const el of document.querySelectorAll(selector)) {
-              if (el.closest("[hidden], [inert], [aria-hidden=true]") || el.matches(":disabled, [data-disabled], [aria-disabled=true]"))
+              // Lo invisible (visibility: hidden, como BackToTop antes de aparecer) no es un objetivo: no se puede pulsar.
+              if (
+                el.closest("[hidden], [inert], [aria-hidden=true]") ||
+                el.matches(":disabled, [data-disabled], [aria-disabled=true]") ||
+                getComputedStyle(el).visibility !== "visible"
+              )
                 continue;
               let r = el.getBoundingClientRect();
               if (!r.width || !r.height) continue;
