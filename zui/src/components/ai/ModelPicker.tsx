@@ -115,7 +115,13 @@ export function ModelPicker({
             <Icon name={current.icon} size={16} />
           ) : null}
           <span className="z-model-picker__label">{current?.label}</span>
-          {current?.badge ? <span className="z-model-picker__badge">{current.badge}</span> : null}
+          {/* El espacio separa la marca en el nombre accesible («Aurora 3 Beta»); en el botón flex no se ve. */}
+          {current?.badge ? (
+            <>
+              {" "}
+              <span className="z-model-picker__badge">{current.badge}</span>
+            </>
+          ) : null}
           <Icon name="chevron-up-down" size={14} />
         </button>
       }
