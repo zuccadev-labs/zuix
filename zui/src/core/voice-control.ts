@@ -35,9 +35,22 @@ export function watchAudio(audio: HTMLAudioElement, update: (u: VoiceUpdate) => 
       update({ playing: !audio.paused, position: audio.currentTime || 0 });
     });
   };
-  const play = () => update({ playing: true, position: audio.currentTime || 0 });
-  const pause = () => update({ playing: false, position: audio.currentTime || 0 });
-  const ended = () => update({ playing: false, position: 0, ended: true });
+  // `ended` también llega al saltar al final con el audio en pausa (HTML, «reaches the end»). Solo vuelve
+  // al principio si sonaba: al terminar de sonar, `pause` llega antes que `ended` y con `audio.ended` ya cierto.
+  let running = !audio.paused;
+  const play = () => {
+    running = true;
+    update({ playing: true, position: audio.currentTime || 0 });
+  };
+  const pause = () => {
+    if (!audio.ended) running = false;
+    update({ playing: false, position: audio.currentTime || 0 });
+  };
+  const ended = () => {
+    if (!running) return update({ playing: false, position: audio.currentTime || 0 });
+    running = false;
+    update({ playing: false, position: 0, ended: true });
+  };
   audio.addEventListener("play", play);
   audio.addEventListener("pause", pause);
   audio.addEventListener("ended", ended);

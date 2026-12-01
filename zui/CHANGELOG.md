@@ -7,6 +7,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Corregido
 
+- `AudioPlayer`, `VoiceNote` y las notas de voz de `MessageList`: saltar al final con el audio en pausa (L, la
+  flecha o Fin) lo devolvía al principio y emitía `ended`. El navegador también lanza `ended` en ese salto; ahora
+  solo vuelve a 0 y avisa si el audio sonaba.
 - `NodeListView`: los textos para lectores de las celdas (`.z-sr-only`, con posición absoluta) se salían de la tira
   que desplaza y ensanchaban el contenedor de fuera, que mostraba una barra horizontal. La tira es ahora su bloque
   contenedor.
