@@ -81,6 +81,10 @@ for (const browserName of wanted) {
     // Playwright no siempre la clasifica como `media`: se reconoce por la extensión del archivo de audio.
     const audio = r.resourceType() === "media" || /\.(wav|mp3|ogg|oga|webm|m4a)(\?|$)/i.test(r.url());
     if (audio && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
+    // Un iframe que se retira o cambia de dirección mientras carga cancela su petición (WebPreview navega y se quita
+    // enseguida): no es un fallo de red. Solo peticiones de documento de un marco que no es la página.
+    if (r.resourceType() === "document" && r.frame() !== page.mainFrame() && /cancel|abort|interrupt/i.test(r.failure()?.errorText ?? ""))
+      return;
     problems.push(`request: ${r.url()}`);
   });
   page.on("response", (r) => {

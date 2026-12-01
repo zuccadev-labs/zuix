@@ -197,21 +197,38 @@ export default async function ({ page, test, ok, card, settle, shots }) {
   await test("Accordion: abre una sección y cierra la otra", async () => {
     const items = card("Accordion").locator(".z-accordion__item");
     await items.nth(1).locator(".z-accordion__trigger").click();
-    await settle();
-    ok(
-      await items
-        .nth(1)
-        .locator(".z-accordion__content")
-        .evaluate((el) => !el.hidden && el.offsetHeight > 0),
-      "no abrió",
-    );
-    ok(
-      await items
-        .nth(0)
-        .locator(".z-accordion__content")
-        .evaluate((el) => el.hidden),
-      "no cerró la anterior",
-    );
+    // La apertura anima la altura desde 0: se espera a que crezca (con un retardo fijo, un runner lento aún medía 0).
+    const opened = await items
+      .nth(1)
+      .locator(".z-accordion__content")
+      .evaluate(
+        (el) =>
+          new Promise((resolve) => {
+            const start = performance.now();
+            const check = () =>
+              !el.hidden && el.offsetHeight > 0
+                ? resolve(true)
+                : performance.now() - start > 3000
+                  ? resolve(false)
+                  : requestAnimationFrame(check);
+            check();
+          }),
+      );
+    ok(opened, "no abrió");
+    // La anterior se cierra con su animación de salida y luego queda `hidden`.
+    const closed = await items
+      .nth(0)
+      .locator(".z-accordion__content")
+      .evaluate(
+        (el) =>
+          new Promise((resolve) => {
+            const start = performance.now();
+            const check = () =>
+              el.hidden ? resolve(true) : performance.now() - start > 3000 ? resolve(false) : requestAnimationFrame(check);
+            check();
+          }),
+      );
+    ok(closed, "no cerró la anterior");
   });
   await test("Switch, Checkbox, Radio, Toggle, SegmentedControl cambian de estado", async () => {
     for (const [name, sel, attr] of [
