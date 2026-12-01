@@ -207,21 +207,23 @@ init(datesModule, chartsModule);
 | Entrada | Qué conecta | Exporta además |
 |---|---|---|
 | `/dom/core` | Diálogos, popovers, menús y submenús, tooltip, `toast`, `confirm`, pestañas, acordeón, casillas, interruptores, radios, Rating, acciones (Toolbar, CopyButton…), navegación (Menubar, Collapsible), capas (Drawer, HoverCard, Toggletip, Tour, ActionBar, Banner) y lo básico de formularios: Select, Combobox, Slider, OTPInput, FileUpload, NumberInput, PasswordInput, Field, Listbox y TagsInput | `init`, `use`, `hydrate`, `destroy`, `download`, utilidades de atajos |
-| `/dom/dates` | Calendar, DatePicker y sus variantes, DateField, TimeField, TimePicker, DateTimePicker | `datesModule`, `setCalendarOptions`… |
+| `/dom/dates` | Calendar, DatePicker y sus variantes, DateField, TimeField, TimePicker, DateTimePicker, TimeRangePicker, DateTimeRangePicker, QuarterPicker | `datesModule`, `setCalendarOptions`… |
+| `/dom/forms` | Cascader, TreeSelect, MaskedInput, Mentions | `formsModule`, `setMask`, `setMaskedValue`, `setMentionsLoader`, `setWidgetProps`… |
 | `/dom/data` | Tree, CommandPalette, orden de Table, Pagination, DataTable, TransferList, NotificationCenter, FilterBar y ReviewCard | `dataModule`, `sortTable`, `setReviewExpanded`, `formatMoney`, `summarizePrice`… |
 | `/dom/content` | FormatNumber, FormatByte, FormatDate, Highlight, Marquee, JsonTree, Stepper con paneles, Timer, RelativeTime | `contentModule`, `setJsonTreeValue`… |
 | `/dom/agenda` | EventCalendar, TimelineView, PerpetualYear, FreeBusy, SlotPicker, CalendarHeatmap, HabitCalendar (trae `/dom/dates`) | `agendaModule`, `setAgendaEvents`… |
-| `/dom/charts` | AreaChart, BarChart, DonutChart, LineChart, PieChart, Sparkline | `chartsModule`, `setWidgetProps` |
+| `/dom/charts` | AnimatedNumber, AreaChart, BarChart, BulletChart, CategoryBar, ComboChart, DonutChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, Sparkline | `chartsModule`, `setWidgetProps` |
 | `/dom/color` | ColorPicker, ColorArea, ColorSlider, ColorSwatchPicker, ColorField, ColorPickerTrigger | `colorModule`, `setColorValue` |
-| `/dom/media` | Carousel, CompareSlider, ImageCropper, QRCode, SignaturePad, CircularSlider, ShortcutInput, Confetti | `mediaModule`, `carousel`… |
-| `/dom/effects` | DotMatrix, Backdrop, BorderBeam, Glow, AttentionRing, TextEffect | `effectsModule`, `setDotMatrixPattern` |
+| `/dom/media` | Carousel, CompareSlider, ImageCropper, QRCode, SignaturePad, CircularSlider, ShortcutInput, Confetti, AudioPlayer, Waveform | `mediaModule`, `carousel`… |
+| `/dom/effects` | DotMatrix, Backdrop, BorderBeam, Glow, AttentionRing, TextEffect | `effectsModule`, `setBackdropPattern`, `setDotMatrixPattern` |
 | `/dom/time` | Clock, AnalogClock, WorldClock, Countdown, DurationField, TimeZoneSelect (sobre el Combobox del núcleo) | `timeModule`, `refreshTimeZoneSelect`, `formatDuration` |
 | `/dom/terminal` | Terminal, LogConsole, CodeViewer, DiffViewer | `terminalModule`, `terminal(el)`, `appendLogEntries`, `setWidgetProps` |
-| `/dom/chat` | ConversationList, MessageList, Composer, EmojiPicker, VoiceNote, Reactions, CallCard, PinnedBar | `chatModule`, `messageList(el)`, `setWidgetProps`, `linkify`, `encodeMentions`, `chatRows` |
-| `/dom/ai` | AssistantMessage, PromptInput, Markdown, Reasoning, ToolCall, ApprovalCard, AgentPlan, Sources, Suggestions, Artifact, BranchPicker | `aiModule`, `setWidgetProps`, `createTextStream`, `parseMarkdown`, `activePath` |
+| `/dom/chat` | ConversationList, MessageList, Composer, EmojiPicker, VoiceNote, Reactions, CallCard, PinnedBar, ChatSearch | `chatModule`, `messageList(el)`, `setWidgetProps`, `linkify`, `encodeMentions`, `chatRows` |
+| `/dom/ai` | AssistantMessage, PromptInput, Markdown, Reasoning, ToolCall, ApprovalCard, AgentPlan, Sources, Suggestions, Artifact, BranchPicker, WebPreview, VoiceInput, StackTrace | `aiModule`, `setWidgetProps`, `createTextStream`, `parseMarkdown`, `activePath` |
 | `/dom/dashboard` | Gauge, DeltaBadge, ProgressGoal, BarList, FunnelChart, Tracker, KanbanBoard, DashboardGrid | `dashboardModule`, `getDashboardLayout`, `setDashboardLayout`, `moveCard`, `setWidgetProps` |
 | `/dom/people` | MemberList, ProfileEditor (Persona, UserCard, ProfileHeader, SettingsSection y SettingRow son solo marcado) | `peopleModule`, `filterMembers`, `validateProfile`, `setWidgetProps` |
-| `/dom/nodes` | NodeCanvas (nodos, puertos, aristas, grupos, minimapa, controles), NodeListView | `nodesModule`, `nodeCanvas(el)`, `setNodeGraph`, `destroyNodeCanvas`, `layeredLayout` |
+| `/dom/nodes` | NodeCanvas (nodos, puertos, aristas, grupos, minimapa, controles), NodeListView, PortPanel, enmascarado (`[data-sensitive]`, `[data-z-redact-toggle]`) | `nodesModule`, `nodeCanvas(el)`, `setNodeGraph`, `destroyNodeCanvas`, `layeredLayout`, `exportSVG`, `applyRedaction` |
+| `/dom/page` | TableOfContents, BackToTop, Affix, TopProgress, DataView, OverflowList, SearchView, Popconfirm | `pageModule`, `topProgress`, `setSearchViewOpen`, `goToSection` |
 
 `init(módulo, …)` y `use(módulo, …)` son repetibles: cada familia se registra una vez, en cualquier orden, y si
 `init()` ya corrió, `use()` conecta la familia nueva y prepara el documento. `@zuccadev-labs/zuix-zui/dom`
@@ -431,14 +433,19 @@ las declaraciones de tipos del paquete. `@zuccadev-labs/zuix-zui/dom` lo reexpor
 | | Tema y marca | `setTheme`, `setBrand` |
 | | Capas | `openDialog`, `closeDialog`, `openPopover`, `closePopover`, `place`, `openSubmenu`, `openMenubarMenu`, `setHintOpen`, `setDrawerSnap`, `startTour`, `closeActionBar`, `dismissBanner` |
 | | Avisos | `toast`, `toastPromise`, `confirm`, `announce` |
-| | Formularios | `setSelectValue`, `setComboboxValue`, `setComboboxOptions`, `setComboboxLoading`, `setListboxValue`, `setSliderValue`, `setOtpValue`, `setNumberInputValue`, `setTagsValue`, `reorderUpload` |
+| | Formularios | `setSelectValue`, `setComboboxValue`, `setComboboxOptions`, `setComboboxLoading`, `setListboxValue`, `setComboboxLoader`, `clearComboboxLoader`, `setSelectLoader`, `setListboxLoader`, `setSliderValue`, `setOtpValue`, `setNumberInputValue`, `setTagsValue`, `reorderUpload` |
 | | Navegación y estado | `selectTab`, `setCollapsibleOpen`, `expandSkeleton` |
 | | Descargas | `download`, `downloadBlob`, `downloadUrl`, `mimeFromName` |
 | | Atajos de teclado | `parseShortcut`, `normalizeShortcut`, `matchesShortcut`, `shortcutLabels` |
-| `/dom/dates` | Valor desde código | `setCalendarValue`, `setCalendarOptions`, `setDatePickerValue`, `setDateFieldValue`, `setTimeFieldValue`, `setTimePickerValue` |
+| | Idiomas ([Idiomas](./14-idiomas.md)) | `setLocale`, `localeOf`, `loadLocale`, `LOCALES`, `registerLocale`, `registeredLocales`, `resolveLocale`, `localize`, `formatMessage`, `formatNumber`, `formatDate`, `formatList`, `pluralRules` |
+| `/dom/dates` | Valor desde código | `setCalendarValue`, `setCalendarOptions`, `setDatePickerValue`, `setDateFieldValue`, `setTimeFieldValue`, `setTimePickerValue`, `setTimeRangeValue`, `setDateTimeRangeValue` |
 | | Fechas civiles | `formatDateRange`, `isoWeekText`, `weekNumber`, `weekStartOf`, `rangePresets`, `resolvePreset`, `PRESET_KEYS` |
-| `/dom/data` | Árbol y paleta | `toggleTreeItem`, `selectTreeItem`, `checkTreeItem`, `renameTreeItem`, `openPalette` |
-| | Tablas | `sortTable`, `setPage`, `setDataTablePage`, `setDataTableSelection`, `dataTableSelection`, `dataTableCSVFromDom` |
+| | Rangos y trimestres | `timeRangeInfo`, `dateTimeRangeText`, `parseDateTimeRange`, `addQuarters`, `quarterOf`, `quarterRange` |
+| `/dom/forms` | Máscaras | `setMask`, `setMaskedValue`, `applyMask`, `extractRaw`, `maskTemplate`, `MASK_PRESETS` |
+| | Árboles | `searchPaths`, `filterTree`, `strategyValue` |
+| | Menciones | `setMentionsLoader`, `setMentionsItems` |
+| `/dom/data` | Árbol y paleta | `toggleTreeItem`, `selectTreeItem`, `checkTreeItem`, `renameTreeItem`, `moveTreeItem`, `setTreeLoader`, `moveNode`, `TREE_DRAG_LABELS`, `openPalette` |
+| | Tablas | `sortTable`, `setPage`, `setDataTablePage`, `setDataTableSelection`, `dataTableSelection`, `dataTableCSVFromDom`, `setDataTableExpanded`, `setDataTableDetail` |
 | | Avisos | `badgeText`, `groupByDay`, `unreadCount` |
 | | Filtros | `toggleFilter`, `toggleOption`, `activeCount`, `chipText` |
 | | Opiniones e importes | `setReviewExpanded`, `formatMoney`, `summarizePrice` |
@@ -447,19 +454,25 @@ las declaraciones de tipos del paquete. `@zuccadev-labs/zuix-zui/dom` lo reexpor
 | `/dom/color` | Color | `setColorValue` |
 | `/dom/media` | Carrusel e historias | `carousel`, `storiesWidget`, `lightbox`, `openLightbox` |
 | | Medios | `setCompareValue`, `cropImage`, `cropImageBlob`, `signatureValue`, `signatureBlob`, `qrcodeSvg`, `confetti` |
-| `/dom/effects` | Efectos | `setDotMatrixPattern` |
+| `/dom/effects` | Efectos | `setBackdropPattern`, `setDotMatrixPattern` |
 | `/dom/time` | Tiempo | `refreshTimeZoneSelect`, `formatDuration`, `parseISODuration`, `toISODuration`, `durationToMs` |
 | `/dom/terminal` | Terminal | `terminal`, `appendLogEntries`, `parseAnsi`, `stripAnsi`, `createAnsiScreen` |
 | `/dom/chat` | Lista y entrega | `messageList`, `chatRows`, `dayLabel`, `arrivalText`, `typingText`, `mergeDelivery`, `toggleReaction` |
 | | Texto y enlaces | `linkify`, `safeHref`, `encodeMentions`, `mentionParts` |
 | | Emoji y voz | `EMOJI_SET`, `QUICK_REACTIONS`, `searchEmoji`, `peaksFrom` |
+| | Búsqueda | `findMatches` |
 | `/dom/ai` | Respuestas | `createTextStream`, `provisional`, `parseMarkdown`, `markdownText` |
 | | Ramas | `activePath`, `addBranch`, `branchInfo`, `selectBranch`, `stepBranch` |
 | | Uso | `compactTokens`, `formatCost` |
+| | Trazas y vista previa | `parseStack`, `stackText`, `normalizeUrl` |
 | `/dom/dashboard` | Rejilla | `getDashboardLayout`, `setDashboardLayout`, `normalizeLayout`, `parseLayout`, `serializeLayout`, `moveGridItem`, `resizeGridItem` |
 | | Kanban | `moveCard`, `locateCard` |
 | `/dom/people` | Miembros y perfil | `filterMembers`, `groupMembers`, `presenceText`, `validateProfile` |
+| `/dom/page` | Carga, índice y búsqueda | `topProgress`, `createProgress`, `goToSection`, `fitCount`, `setSearchViewOpen` |
 | `/dom/nodes` | Lienzo | `nodeCanvas`, `setNodeGraph`, `destroyNodeCanvas`, `layeredLayout`, `parseGraph`, `serializeGraph`, `describeGraph` |
+| | Diagramas | `diagramFromInventory`, `validateInventory`, `INVENTORY_SCHEMA`, `legendFromGraph`, `routeOrthogonal`, `SPEED_SCALE` |
+| | Exportar | `exportSVG`, `exportPNG`, `svgToPNG` |
+| | Enmascarado | `applyRedaction`, `setRedaction`, `isRedacted`, `onRedactionChange`, `redactText` |
 | Todas las de piezas con datos | Datos y retirada | `setWidgetProps`, `destroyWidget` |
 
 ## Qué cubre cada capa
@@ -474,6 +487,11 @@ las declaraciones de tipos del paquete. `@zuccadev-labs/zuix-zui/dom` lo reexpor
 | CommandPalette | `zui/dom`: `<dialog class="z-liquid z-palette">` abierto con `data-z-open`, con `data-z-hotkey="mod+k"` o con `openPalette(el)`. Filtra por etiqueta, detalle, `data-keywords` y grupo; flechas, Inicio/Fin, Intro y Escape; `z:select` con `detail.value`. `data-keep-open` no cierra al elegir |
 | Tree | `zui/dom`: expandir, plegar, selección y teclado de árbol (flechas, Inicio/Fin, letra, Intro, Espacio). Las ramas plegadas van en el marcado con `hidden`. `z:change` con `detail.value` y `detail.expanded`; `toggleTreeItem(li)`, `selectTreeItem(li)` |
 | DataTable (orden) | `zui/dom`: ordena las filas presentes al pulsar una cabecera con `aria-sort` (ascendente, descendente, sin orden). Tipo en `<th data-sort="number\|text\|date">`, valor en `<td data-sort-value>`; `data-manual-sort` en la tabla solo avisa. `z:sort` con `detail.key`, `direction` y `column`; `sortTable(th, direction)` |
+| DataTable (rejilla) | `zui/dom`: con `data-grid` (o `role="grid"`/`"treegrid"`) en la tabla, teclado de rejilla y edición de las celdas `data-editable` con las reglas de la cabecera (`data-editor`, `data-required`, `data-min`, `data-max`, `data-pattern`, `data-options`). `z:celledit` y `z:rowedit` son cancelables: con `preventDefault()` el valor no se aplica y `detail.error` se muestra. Grupos y árbol por `aria-level`/`aria-expanded` (`z:expandchange`), detalle con `.z-table__expand` (`z:detailchange`), columnas con `.z-table__grip` (`z:columnorder`). Con más de 200 filas o `data-virtual`, ventana virtual |
+| Listas largas | `zui/dom`: Select, Combobox, Listbox y Tree con muchas entradas en el marcado llevan `data-deferred` (content-visibility: Ctrl+F y los lectores siguen encontrándolo todo). ConversationList, MemberList y TransferList usan la misma ventana virtual que React (`data-virtualize`) |
+| Opciones del servidor | `setComboboxLoader(combo, load, { debounce, minLength })`, `setSelectLoader(select, load)` (con búsqueda en la lista) y `setListboxLoader(listbox, load)`: antirrebote, cancelación (`signal`), estados de carga, vacío y error (botón `data-retry`) y páginas. `data-searchable` en un `.z-select` añade la búsqueda local |
+| Tree (mover y cargar) | `zui/dom`: `data-draggable` en el árbol: puntero, o Ctrl/⌘+X, ↑/↓, Intro y Escape; `z:move` { value, target, position } cancelable y `moveTreeItem(tree, drop)`. Ramas con `data-has-children` y `setTreeLoader(tree, load)` para la carga diferida |
+| Tabs (menú «Más») | `zui/dom`: `data-overflow="menu"` en `.z-tabs__list`: el botón y su menú se crean tras la tira (`data-more-label` en `.z-tabs`) |
 | Pagination | `zui/dom`: cambia de página, recalcula el rango con huecos y emite `z:change` con `detail.value`. `data-page-count`, `data-siblings`, `data-page-label="Page {page}"`; `setPage(nav, page)` |
 | Carousel | `zui/dom`: `<div class="z-carousel" data-z-carousel data-effect="lens\|none" data-loop>` con un hijo por slide; monta la tira, las flechas, el contador y los anuncios. Arrastre con inercia, bucle, teclado y `prefers-reduced-motion` con el mismo motor que React. `z:change` con `detail.index`; `carousel(el)` devuelve `{ next, prev, goTo, refresh, destroy }`. Zonas curvas en WebGL: [modo `gl`](#carousel-en-webgl-modo-gl) |
 | Agenda, gráficos, color, medios, tiempo, terminal, chat, IA, dashboard, usuarios, nodos, NotificationCenter, FilterBar y ReviewCard | `zui/dom`, con su familia: el marcado lo pinta la pieza a partir de `data-*` y `data-props` ([Piezas con datos](#piezas-con-datos)). Persona, UserCard, ProfileHeader, MetricCard, ReviewSummary, PriceTag y PriceBreakdown son solo CSS |

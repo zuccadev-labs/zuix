@@ -5,6 +5,36 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
+### Añadido
+
+- `button-tonal-bg`, `button-tonal-bg-hover` y `button-tonal-fg` para el botón tonal de zui (sobre `accent-soft` y
+  `accent-text`).
+- Tokens de tarjetas: elevación por capas (`elevation-1`, `elevation-2`, `elevation-3`, `elevation-rim`, sobre
+  `shadow-color` y `shadow-k`, que sube a 3 en los temas oscuros), materiales (`card-elevated-bg`, `card-sheen`,
+  `card-hue`, `card-tinted-bg`, `card-neon-bg`), texto sobre foto (`media-scrim`, `media-scrim-tinted`,
+  `media-surface`, `media-chip-bg`, `media-fg`, `media-fg-muted`) y `grain-opacity`. `pnpm tokens` mide las superficies
+  `card-elevated`, `card-tinted` y `card-neon` y los pares de texto claro sobre los velos.
+- Diagramas: `diagram-trunk-core` (núcleo de una línea doble, de `surface-solid`), `port-jack-bg` y `port-socket`
+  (conector de `PortPanel`).
+- Escala divergente del mapa de calor (`HeatmapChart` con `scale="diverging"`): `heatmap-neg-hue` (de
+  `warning-text`) y `heatmap-pos-hue` (de `info-text`), cada una con cuatro niveles (`heatmap-neg-1…4`,
+  `heatmap-pos-1…4`) mezclados con `surface-solid`. Ámbar y azul se distinguen con daltonismo y no dependen del
+  acento de la marca. Los niveles 3 y 4 de cada lado se miden como indicadores (3:1) en `pnpm tokens`.
+- Clases de tamaño: `size-compact`, `size-medium`, `size-expanded`, `size-large` y `size-xlarge` (0, 600, 840, 1200 y
+  1600 px), los cortes de las *window size classes* de Material 3 que usan los layouts adaptativos de zout.
+- Cristal esmeralda de `Wallpaper`: `wallpaper-hue` (éxito con un 30 % de información, esmeralda en todas las
+  marcas), `wallpaper-glow`, `wallpaper-glass-bg` y `wallpaper-glass-edge`. `pnpm tokens` mide la superficie
+  `wallpaper-glass` (resplandor y cristal sobre el lienzo) con todos los tokens de texto; con `prefers-contrast: more`
+  el cristal es `surface-solid`.
+
+### Cambiado
+
+- `heatmap-2` baja del 56 % al 50 % del tono y `heatmap-3` sube del 78 % al 82 %: con `showValues` el valor escrito
+  en la celda llega a 4.5:1 en todas las marcas y temas (`fg` hasta el nivel 2, `surface-solid` desde el 3).
+  `CalendarHeatmap` usa los mismos niveles y apenas cambia.
+
 ## [0.4.0] - 2026-11-23
 
 ### Añadido

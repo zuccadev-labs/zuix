@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Grid, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
 import { Icon } from "@zuccadev-labs/zuix-zicon";
+import { ExpressiveSection } from "./Expressive";
+import { LargeListsSection } from "./scale";
 import {
   Button,
   ButtonGroup,
@@ -521,6 +523,7 @@ export function Inputs() {
           </Card>
         </Grid>
       </PageSection>
+      <ExpressiveSection />
       <PageSection title="Transfer list">
         <Stack gap={2}>
           <div data-testid="i-transfer">
@@ -536,6 +539,7 @@ export function Inputs() {
           <span className="app-muted" data-testid="i-transfer-value">{`Team: ${team.join(", ") || "none"}`}</span>
         </Stack>
       </PageSection>
+      <LargeListsSection />
     </Page>
   );
 }

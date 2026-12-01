@@ -7,6 +7,59 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
+### Añadido
+
+- La guía «Idiomas» en el sitio, y ejemplos con vista previa de las variantes de Material 3 Expressive (barra y
+  anillo ondulados, botón tonal, grupo conectado, Slider desde el centro, etiqueta flotante, Modal a pantalla
+  completa y FAB extendido por tallas).
+- Páginas del catálogo para las tarjetas de la 0.5 (`FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`,
+  `OfferCard`, `CardBanner`, `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard`,
+  `ModelPicker`) y retratos propios en `static/img/people` para sus vistas previas.
+- La guía «Diagramas de infraestructura» y las páginas del catálogo de `FolderCard`, `PortPanel`, `StoragePool`,
+  `DiagramLegend`, `DeviceSummary`, `SpecList` y `Redact`, con `llms.txt` al día.
+- Páginas del catálogo de las piezas de página y de dominio de la 0.5 (TableOfContents, BackToTop, Affix,
+  TopProgress, DataView, OverflowList, Mentions, SearchView, Popconfirm, ChatSearch, WebPreview, Checkpoint,
+  VoiceInput, StackTrace, AudioPlayer, Waveform y Widget), con su vista previa sin React.
+- La guía «Conectar un editor visual» y la investigación del conector de editores, en el sitio y en `llms.txt`.
+- La guía «Layouts adaptativos» y las páginas de `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`,
+  `AdaptiveTable` y `AdaptiveToolbar`.
+- Páginas del catálogo para `ScatterChart`, `RadarChart`, `ComboChart`, `HeatmapChart`, `BulletChart`,
+  `CategoryBar` y `AnimatedNumber`, con su vista previa sin framework, y `llms.txt` al día.
+- Páginas de Cascader, TreeSelect, MaskedInput, DateTimeRangePicker, TimeRangePicker y QuarterPicker, con la vista
+  previa sin React de cada ejemplo (salen de sus manifiestos).
+- Demos en vivo de los ejemplos nuevos de zui: `DataTable` como rejilla (edición, fijadas a los dos lados, columnas
+  reordenables), agrupada con agregados, en árbol con detalle y con 10 000 filas; `Select` con búsqueda y del
+  servidor; `Combobox` del servidor; `Tabs` con menú «Más»; `Tree` que se mueve y carga ramas.
+
+### Corregido
+
+- El sitio compilado llevaba rutas absolutas de la máquina que compila. En todos los sitios, el paquete común
+  (`main.js`) llevaba la configuración de Docusaurus entera, con las opciones de presets y temas, los módulos
+  de cliente y las carpetas de estáticos: rutas absolutas de la plantilla y de la documentación.
+  Con la documentación de un proyecto fuera de zuix, además, cada documento llevaba su ruta
+  (`"source":"@site/../../../../home/<usuario>/…/docs/…"`), y en el sitio de zuix el registro de rutas llevaba
+  la de las páginas de componente. Ahora la copia de la configuración que llega al navegador va sin esos
+  campos, ni los de rutas de `zudocs.config.json`; la documentación de otro proyecto se compila desde una copia
+  en su carpeta de trabajo, y las páginas de componente se registran con alias (`@site`, `@generated`).
+- `build` recorre el sitio compilado y falla si algún archivo lleva la ruta de la carpeta personal, la de
+  trabajo, la de zuix o las del proyecto, con el nombre del archivo; fuera de zuix el sitio no llega a la
+  carpeta de salida. `verify` lo comprueba sobre un sitio ya compilado. `pnpm test:site` compila un proyecto
+  externo con la documentación fuera de su configuración y lo comprueba.
+- `verify` rechaza una imagen relativa que sale de la carpeta de documentación: no está en la copia que se
+  compila.
+- El equilibrado de títulos del sitio (`text-wrap: balance`) ya no alcanza a los títulos de las piezas de zui: una pestaña de `FolderCard` no se parte en dos líneas.
+
+### Cambiado
+
+- La portada usa las tarjetas de la 0.5: la composición del héroe es una tarjeta de cristal con halo y una tarjeta de
+  metal detrás; las cifras son StatTile elevadas con ficha de icono; cada categoría lleva una banda de portada con
+  patrón y tono y su ficha de icono, y las áreas de documentación son FeatureCard con patrón. Los patrones usan las
+  teselas de la hoja, sin semilla, para no sumar peso a la página.
+- El antetítulo de la portada de zuix ya no nombra la marca del sitio: «Suite de UI/UX de código abierto». La
+  plantilla sigue admitiendo `{brand}` en `home.eyebrow` para quien la use.
+
 ## [0.4.0] - 2026-11-23
 
 ### Añadido

@@ -53,6 +53,13 @@
       "name": "valueText",
       "type": "string",
       "description": "aria-valuetext cuando el centro muestra el valor de otra forma."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["flat", "wavy"],
+      "default": "flat",
+      "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible."
     }
   ],
   "states": ["loading", "complete", "indeterminate"],
@@ -83,6 +90,10 @@
     {
       "title": "Tonos, grosor y contenido propio",
       "code": "<div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <CircularProgress label=\"Storage\" value={92} tone=\"danger\" showValue />\n  <CircularProgress label=\"Files\" value={3} max={5} size=\"xl\" thickness={10} tone=\"success\" valueText=\"3 of 5 files\">3/5</CircularProgress>\n</div>"
+    },
+    {
+      "title": "Ondulado",
+      "code": "<div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <CircularProgress label=\"Upload\" value={72} variant=\"wavy\" size=\"lg\" showValue />\n  <CircularProgress label=\"Loading\" variant=\"wavy\" size=\"lg\" />\n</div>"
     }
   ],
   "origin": "Circular Progress de Shark y NeonBlade; anillo hecho con `<progress>` nativo, conic-gradient y máscara.",

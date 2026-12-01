@@ -6,9 +6,11 @@
 // Este archivo es solo el registro y el montaje: cada familia registra sus piezas (./widgets-agenda,
 // ./widgets-charts, ./color, ./media) y comparte `widgetsPart`.
 
+import { defaultLocale, onLocaleChange, resolveLocale, withLocale } from "../core/locale";
 import type { VNode } from "../core/vnode";
 import { domEventName, focusActive, type Widget, type WidgetHost } from "../core/widget";
 import { emit, inDom } from "./forms-popup";
+import { localeOf } from "./locale";
 import type { DomPart } from "./shared";
 import { patchChildren } from "./vtree";
 
@@ -52,7 +54,25 @@ function propsJSON(el: HTMLElement): Record<string, unknown> {
 
 function configOf(el: HTMLElement, entry: Entry): unknown {
   const props = { ...(entry.widget.fromDom(el, propsJSON(el)) as Record<string, unknown>), ...entry.extra };
-  return entry.widget.configure(props);
+  // Idioma: el `lang` heredado con textos registrados o el de setLocale(). Con uno que no sea el inglés de siempre,
+  // también es el formato de Intl de la pieza si no trae `data-locale`.
+  const lang = localeOf(el);
+  const intl = lang && resolveLocale(lang) !== "en" ? lang : defaultLocale();
+  if (intl && props.locale === undefined) props.locale = intl;
+  return withLocale(lang, () => entry.widget.configure(props));
+}
+
+let watching = false;
+/** Al cambiar el idioma por defecto, las piezas montadas se vuelven a pintar con sus textos. */
+function watchLocale(): void {
+  if (watching) return;
+  watching = true;
+  onLocaleChange(() => {
+    for (const ref of mounted) {
+      const el = ref.deref();
+      if (el?.isConnected) render(el);
+    }
+  });
 }
 
 function render(el: HTMLElement, focus = false): void {
@@ -62,7 +82,7 @@ function render(el: HTMLElement, focus = false): void {
   const config = configOf(el, entry);
   if (widget.control) entry.state = widget.control(config, entry.state);
   if (!el.id) el.id = `${widget.root}-${++seq}`;
-  const tree = widget.tree(config, entry.state, el.id);
+  const tree = withLocale(localeOf(el), () => widget.tree(config, entry.state, el.id));
   const scripts = [...el.querySelectorAll(":scope > script, :scope > template")];
   for (const [k, value] of Object.entries(tree.a ?? {})) {
     if (k === "id" || k === "class") continue;
@@ -77,8 +97,14 @@ function render(el: HTMLElement, focus = false): void {
   for (const [k, value] of Object.entries(vars)) if (el.style.getPropertyValue(k) !== String(value)) el.style.setProperty(k, String(value));
   if (Object.keys(vars).length) el.dataset.zVars = Object.keys(vars).join(" ");
   for (const s of scripts) s.remove();
+  // Recolocar un nodo con clave al cambiar la ventana virtual lo saca un instante del documento y pierde el foco: si lo
+  // tenía, sigue en la pieza y está en una lista virtual, lo recupera (en el resto, el foco sigue su curso).
+  const active = el.ownerDocument.activeElement as HTMLElement | null;
+  const focused = active && el.contains(active) && active.closest("[data-virtual]") ? active : null;
   patchChildren(el, tree.c ?? []);
   el.append(...scripts);
+  // Después de devolver los datos (<script data-props>) a la pieza: el foco puede disparar otro pintado que los lee.
+  if (focused && focused !== el.ownerDocument.activeElement && el.contains(focused)) focused.focus({ preventScroll: true });
   for (const fill of slotFills) fill(el, tree.c ?? []);
   if (widget.after) widget.after(el, entry.host, focus);
   else if (focus) focusActive(el);
@@ -89,6 +115,7 @@ function mount(el: HTMLElement, widget: AnyWidget): void {
     render(el);
     return;
   }
+  watchLocale();
   const entry = { widget, extra: {}, state: null, detach: () => {} } as unknown as Entry;
   entries.set(el, entry);
   const ref = new WeakRef(el);

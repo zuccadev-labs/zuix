@@ -7,7 +7,7 @@
 - [Zuix para usuarios](https://zuccadev-labs.github.io/zuix/docs/users.md): zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación con un solo estándar.
 - [Tokens](https://zuccadev-labs.github.io/zuix/docs/users/tokens.md): @zuccadev-labs/zuix-tokens es la fuente única de los valores de diseño.
 - [Zicon](https://zuccadev-labs.github.io/zuix/docs/users/zicon.md): @zuccadev-labs/zuix-zicon es el estándar iconográfico de la suite.
-- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 224 componentes en 19 grupos.
+- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 274 componentes en 19 grupos.
 - [Zout](https://zuccadev-labs.github.io/zuix/docs/users/zout.md): @zuccadev-labs/zuix-zout es el paquete de layouts y ventanas dinámicas.
 - [Zudocs](https://zuccadev-labs.github.io/zuix/docs/users/zudocs.md): @zuccadev-labs/zuix-zudocs es el estándar de documentación de la suite y su plantilla: un sitio Docusaurus con el estilo liquid glass, que se adapta a otro proyecto o marca editando un solo archivo.
 - [Usar zuix con cualquier framework](https://zuccadev-labs.github.io/zuix/docs/users/frameworks.md): zuix no es una biblioteca de React.
@@ -16,6 +16,10 @@
 - [Accesibilidad](https://zuccadev-labs.github.io/zuix/docs/users/accesibilidad.md): El objetivo de la suite es WCAG 2.2 nivel AA, y lo trato como algo que se mide: lo que se puede comprobar con una máquina se comprueba en cada cambio y hace fallar la verificación.
 - [Compatibilidad](https://zuccadev-labs.github.io/zuix/docs/users/compatibilidad.md): Qué navegadores, qué versiones de Node, de React y de TypeScript, y qué bundlers admite la suite.
 - [CSP y Trusted Types](https://zuccadev-labs.github.io/zuix/docs/users/csp-y-trusted-types.md): Cómo usar la suite en una página con una política de seguridad de contenido estricta, y qué hace la suite con los datos que recibe.
+- [Conectar un editor visual](https://zuccadev-labs.github.io/zuix/docs/users/conectar-un-editor.md): Cómo un editor de páginas por bloques usa zuix: qué bloques hay y cómo se editan, en qué formato se guarda una página, cómo se pinta en un lienzo dentro de un iframe y cómo se exporta.
+- [Layouts adaptativos](https://zuccadev-labs.github.io/zuix/docs/users/layouts-adaptativos.md): Un layout responsive es el mismo layout estirado o plegado: las columnas se apilan, la sidebar pasa a cajón y poco más.
+- [Idiomas](https://zuccadev-labs.github.io/zuix/docs/users/idiomas.md): Cómo poner en otro idioma los textos que escriben los propios componentes: nombres accesibles, anuncios, botones de cierre, «Hoy», «3 resultados».
+- [Diagramas de infraestructura](https://zuccadev-labs.github.io/zuix/docs/users/diagramas-de-infraestructura.md): Un diagrama de red o de homelab es un NodeCanvas con piezas propias: aristas que dicen la velocidad del enlace con su grosor, troncales en línea doble, conectores de un switch con sus VLAN, tarjetas…
 
 ## Agentes
 
@@ -49,6 +53,7 @@
 - [Lint, pruebas y por qué no Barrits](https://zuccadev-labs.github.io/zuix/docs/investigations/lint-pruebas-y-barrits.md): La 0.1.0 salió sin linter, sin formateador y sin pruebas unitarias: tenía auditoría de estilo, tipos y pruebas de navegador.
 - [El sitio de documentación, medido](https://zuccadev-labs.github.io/zuix/docs/investigations/el-sitio-medido.md): zudocs lo había tratado como una plantilla que funcionaba: compilaba y no tenía enlaces rotos.
 - [Rendimiento de la agenda, medido](https://zuccadev-labs.github.io/zuix/docs/investigations/rendimiento-de-la-agenda.md): Cuando diseñé la agenda me puse un objetivo: 5000 eventos en un mes y 500 recursos sin tareas largas al navegar (50 ms por interacción como meta; un INP «bueno», por debajo de 200 ms, como mínimo).
+- [El conector de editores visuales](https://zuccadev-labs.github.io/zuix/docs/investigations/conector-de-editores.md): Noviembre de 2026, para la 0.5.
 
 ## Publicación
 
@@ -78,6 +83,7 @@
 ## Componentes: Formularios
 
 - [Calendar](https://zuccadev-labs.github.io/zuix/components/forms/calendar.md): Rejilla de fechas: una, varias o un rango, en uno o varios meses, con vistas de mes y año, preajustes y fechas reservadas.
+- [Cascader](https://zuccadev-labs.github.io/zuix/components/forms/cascader.md): Selección jerárquica por columnas (país › región › ciudad).
 - [Checkbox](https://zuccadev-labs.github.io/zuix/components/forms/checkbox.md): Casilla de verificación con etiqueta, descripción y estado indeterminado.
 - [CheckboxGroup](https://zuccadev-labs.github.io/zuix/components/forms/checkbox-group.md): Varias casillas de una misma pregunta en un fieldset con su título; valor como lista, casilla «todas» opcional y variante tarjeta.
 - [CircularSlider](https://zuccadev-labs.github.io/zuix/components/forms/circular-slider.md): Deslizador en un anillo, de círculo completo o de arco abierto (tipo dial), con el valor en el centro, marcas opcionales y el mismo tirador que Slider.
@@ -93,6 +99,7 @@
 - [DatePicker](https://zuccadev-labs.github.io/zuix/components/forms/date-picker.md): Campo de fecha con calendario propio en un popover: fecha única, rango o varias fechas, uno o varios meses, preajustes y confirmación.
 - [DateRangePicker](https://zuccadev-labs.github.io/zuix/components/forms/date-range-picker.md): Selector de rango: DatePicker en modo range con dos meses por defecto, vista previa que cruza los meses, preajustes relativos a hoy (rangePresets), minRange/maxRange y fechas reservadas.
 - [DateTimePicker](https://zuccadev-labs.github.io/zuix/components/forms/date-time-picker.md): Fecha y hora en un campo tecleable (DateField segmentado) con un calendario y un TimeField en el mismo panel.
+- [DateTimeRangePicker](https://zuccadev-labs.github.io/zuix/components/forms/date-time-range-picker.md): Rango de fecha y hora en un panel: el calendario de rango, una hora de inicio y otra de fin (TimeField), zona horaria opcional y preajustes («Last 24 hours», «Today»…).
 - [Editable](https://zuccadev-labs.github.io/zuix/components/forms/editable.md): Texto que se edita en su sitio (un título, un nombre): se ve como texto y pasa a ser un campo del mismo tamaño al activarlo.
 - [Field](https://zuccadev-labs.github.io/zuix/components/forms/field.md): Envoltura de campo: etiqueta, ayuda y mensaje de error enlazados al control.
 - [Fieldset](https://zuccadev-labs.github.io/zuix/components/forms/fieldset.md): Grupo de campos relacionados con su título (fieldset y legend), descripción y deshabilitado de una vez; FieldGroup reparte los campos con el ritmo del estándar.
@@ -101,11 +108,14 @@
 - [Input](https://zuccadev-labs.github.io/zuix/components/forms/input.md): Campo de texto de una línea con icono y contenido final opcionales.
 - [InputGroup](https://zuccadev-labs.github.io/zuix/components/forms/input-group.md): Campo con adornos: texto, icono, atajo de teclado, botón o tramo de prefijo al inicio, al final, encima o debajo del control, en un solo recuadro.
 - [Listbox](https://zuccadev-labs.github.io/zuix/components/forms/listbox.md): Lista de opciones siempre visible, de selección única o múltiple, con grupos, iconos, descripciones y búsqueda por letra.
+- [MaskedInput](https://zuccadev-labs.github.io/zuix/components/forms/masked-input.md): Campo con máscara: teléfono, tarjeta (15 o 16 cifras según el número), fecha, hora, matrícula, código postal o patrón propio con `9` (cifra), `a` (letra), `*` (letra o cifra) y funciones.
+- [Mentions](https://zuccadev-labs.github.io/zuix/components/forms/mentions.md): Menciones con `@` y `#` (o los disparadores que se pidan) sobre cualquier Textarea o Input que envuelva.
 - [MonthPicker](https://zuccadev-labs.github.io/zuix/components/forms/month-picker.md): Selector de mes: DatePicker en la vista de meses (rejilla 3 × 4).
 - [NativeSelect](https://zuccadev-labs.github.io/zuix/components/forms/native-select.md): Lista desplegable sobre el `<select>` nativo (lista del sistema) con el aspecto del resto de controles.
 - [NumberInput](https://zuccadev-labs.github.io/zuix/components/forms/number-input.md): Campo numérico con pasos, mínimo y máximo, botones que repiten al mantenerlos, rueda opcional y formato del locale con Intl.NumberFormat.
 - [OTPInput](https://zuccadev-labs.github.io/zuix/components/forms/otp-input.md): Código de un solo uso repartido en casillas.
 - [PasswordInput](https://zuccadev-labs.github.io/zuix/components/forms/password-input.md): Campo de contraseña con botón de mostrar u ocultar y medidor de fortaleza opcional.
+- [QuarterPicker](https://zuccadev-labs.github.io/zuix/components/forms/quarter-picker.md): Selector de trimestre (Q1–Q4 de cada año) con el mismo patrón que MonthPicker y YearPicker: botón con el valor y un panel con la rejilla del calendario, aquí de 2 × 2, con los meses de cada trimestre.
 - [Radio](https://zuccadev-labs.github.io/zuix/components/forms/radio.md): Opción de un `RadioGroup`, con etiqueta y descripción.
 - [RadioGroup](https://zuccadev-labs.github.io/zuix/components/forms/radio-group.md): Grupo de opciones excluyentes; contiene componentes `Radio`.
 - [SearchInput](https://zuccadev-labs.github.io/zuix/components/forms/search-input.md): Campo de búsqueda con icono, botón de borrado y estado de carga.
@@ -117,7 +127,9 @@
 - [Textarea](https://zuccadev-labs.github.io/zuix/components/forms/textarea.md): Campo de texto de varias líneas, con crecimiento automático opcional.
 - [TimeField](https://zuccadev-labs.github.io/zuix/components/forms/time-field.md): Hora de reloj que se teclea por segmentos (hora, minuto, segundo, AM/PM).
 - [TimePicker](https://zuccadev-labs.github.io/zuix/components/forms/time-picker.md): TimeField con un botón que abre un panel para elegir la hora: columnas de horas, minutos, (segundos) y AM/PM, o una lista de franjas filtrable al teclear.
+- [TimeRangePicker](https://zuccadev-labs.github.io/zuix/components/forms/time-range-picker.md): Rango de horas: dos TimePicker (inicio y fin) en un grupo.
 - [TransferList](https://zuccadev-labs.github.io/zuix/components/forms/transfer-list.md): Lista de transferencia: disponibles y elegidos con casillas, búsqueda opcional en cada lista y botones para mover lo marcado o todo lo visible.
+- [TreeSelect](https://zuccadev-labs.github.io/zuix/components/forms/tree-select.md): Select con un árbol en su panel.
 - [WeekPicker](https://zuccadev-labs.github.io/zuix/components/forms/week-picker.md): Selector de semana ISO 8601: elegir un día elige su semana (lunes a domingo), con el número de semana visible.
 - [YearPicker](https://zuccadev-labs.github.io/zuix/components/forms/year-picker.md): Selector de año: DatePicker en la vista de década (rejilla 3 × 4 con los años del borde atenuados).
 
@@ -139,17 +151,21 @@
 - [Chip](https://zuccadev-labs.github.io/zuix/components/data/chip.md): Ficha compacta: filtro conmutable, etiqueta eliminable o ambas.
 - [CircularProgress](https://zuccadev-labs.github.io/zuix/components/data/circular-progress.md): Anillo de avance sobre un <progress> nativo: determinado o indeterminado, con el valor o contenido propio en el centro.
 - [DataTable](https://zuccadev-labs.github.io/zuix/components/data/data-table.md): Tabla de datos genérica sobre el tipo de fila, con columnas ordenables, filas activables, selección con casillas, pie y paginación.
+- [DataView](https://zuccadev-labs.github.io/zuix/components/data/data-view.md): La misma colección como lista o como rejilla, con un conmutador (SegmentedControl) y la elección guardada en `localStorage` si se da `persistKey`.
 - [DescriptionList](https://zuccadev-labs.github.io/zuix/components/data/description-list.md): Pares término–descripción en un <dl>: propiedades de un recurso, metadatos, resumen de una ficha.
 - [FilterBar](https://zuccadev-labs.github.io/zuix/components/data/filter-bar.md): Barra de filtros: chips de interruptor y de menú en una fila que desplaza con el borde difuminado, «Clear» cuando hay alguno activo y el número de activos para lectores.
 - [Item](https://zuccadev-labs.github.io/zuix/components/data/item.md): Fila de contenido con medio (avatar, icono o imagen), título, descripción, metadato y acciones; enlace opcional que cubre toda la fila.
 - [Kbd](https://zuccadev-labs.github.io/zuix/components/data/kbd.md): Tecla o atajo de teclado.
 - [Meter](https://zuccadev-labs.github.io/zuix/components/data/meter.md): Medidor de una magnitud dentro de un rango conocido.
+- [OverflowList](https://zuccadev-labs.github.io/zuix/components/data/overflow-list.md): Fila de elementos en la que los que no caben pasan a un menú «+N».
 - [PriceBreakdown](https://zuccadev-labs.github.io/zuix/components/data/price-breakdown.md): Desglose de precio: filas con importes alineados, descuentos y créditos con signo, impuestos por importe o porcentaje, subtotal opcional y total destacado, con Intl.NumberFormat.
 - [PriceTag](https://zuccadev-labs.github.io/zuix/components/data/price-tag.md): Precio con moneda (Intl.NumberFormat), precio anterior tachado y unidad («/ night»).
 - [Progress](https://zuccadev-labs.github.io/zuix/components/data/progress.md): Barra de avance de una tarea, determinada o indeterminada; horizontal o vertical, continua o por tramos.
+- [RangeHistogram](https://zuccadev-labs.github.io/zuix/components/data/range-histogram.md): Histograma decorativo bajo un Slider de rango: resultados por tramo, con el tramo elegido resaltado.
 - [Rating](https://zuccadev-labs.github.io/zuix/components/data/rating.md): Valoración con estrellas: lectura (admite decimales) o entrada.
 - [ReviewCard](https://zuccadev-labs.github.io/zuix/components/data/review-card.md): Opinión: autor con Persona, valoración de solo lectura, fecha, título, texto largo plegable, fotos y respuesta del propietario.
 - [ReviewSummary](https://zuccadev-labs.github.io/zuix/components/data/review-summary.md): Resumen de opiniones: media, estrellas de solo lectura, número de valoraciones y distribución con una barra por estrella, cada una con su texto para lectores.
+- [StatGroup](https://zuccadev-labs.github.io/zuix/components/data/stat-group.md): Datos en fila dentro de una tarjeta (días, valoración, países): fichas, separadores o sin marco.
 - [StatTile](https://zuccadev-labs.github.io/zuix/components/data/stat-tile.md): Tesela de indicador: etiqueta, valor destacado y contexto.
 - [StatusDot](https://zuccadev-labs.github.io/zuix/components/data/status-dot.md): Punto de estado con su texto (en línea, ocupado, caído).
 - [SummaryList](https://zuccadev-labs.github.io/zuix/components/data/summary-list.md): Lista clave–valor con los valores alineados al final y en cifras tabulares: resumen de pedido, de plan o de reserva, con separadores y fila de total.
@@ -158,11 +174,18 @@
 
 ## Componentes: Gráficos
 
+- [AnimatedNumber](https://zuccadev-labs.github.io/zuix/components/charts/animated-number.md): Número que cuenta del valor anterior al nuevo con el formato de Intl.NumberFormat (moneda, porcentaje, unidades, compacto).
 - [AreaChart](https://zuccadev-labs.github.io/zuix/components/charts/area-chart.md): Gráfico de áreas: como LineChart con relleno lavado (≈16 %) y base en cero; `stacked` apila las series (positivos hacia arriba, negativos hacia abajo) y el tooltip suma el total.
 - [BarChart](https://zuccadev-labs.github.io/zuix/components/charts/bar-chart.md): Gráfico de barras verticales u horizontales, agrupadas o apiladas, con valores negativos: grosor máximo, extremo del dato redondeado y base recta, hueco de 2 px entre las que se tocan, banda…
+- [BulletChart](https://zuccadev-labs.github.io/zuix/components/charts/bullet-chart.md): Bala: por fila, el valor como barra sobre bandas de rangos cualitativos (de más oscura, la peor, a más clara) y el objetivo como marca, en horizontal o vertical, con una escala común, tooltip…
+- [CategoryBar](https://zuccadev-labs.github.io/zuix/components/charts/category-bar.md): Barra partida en tramos proporcionales a sus valores, uno por categoría con su color de serie, marcador opcional sobre la misma escala, rótulos acumulados en los límites, leyenda y tooltip por tramo.
+- [ComboChart](https://zuccadev-labs.github.io/zuix/components/charts/combo-chart.md): Barras y líneas en el mismo gráfico sobre un eje de categorías o tiempo: cada serie elige su forma (series.type) y su eje de valores, el principal o un secundario al final (series.axis = "end")…
 - [DonutChart](https://zuccadev-labs.github.io/zuix/components/charts/donut-chart.md): Anillo: parte de un todo con el total en el centro (o el sector activo al pasar o enfocar), leyenda con porcentajes que oculta sectores, hueco entre sectores y trama opcional.
+- [HeatmapChart](https://zuccadev-labs.github.io/zuix/components/charts/heatmap-chart.md): Mapa de calor: matriz de celdas (por ejemplo día × hora) con escala secuencial de cinco niveles o divergente de cuatro por lado alrededor de un punto medio, leyenda de la escala con el tramo de cada…
 - [LineChart](https://zuccadev-labs.github.io/zuix/components/charts/line-chart.md): Gráfico de líneas: una o varias series sobre un eje de categorías, tiempo (marcas de día, semana, mes o año y rótulos de Intl) o número; curva lineal, monótona o escalonada, huecos donde falta el…
 - [PieChart](https://zuccadev-labs.github.io/zuix/components/charts/pie-chart.md): Tarta: como DonutChart sin hueco central; los sectores se separan con un trazo de superficie y el tooltip sale junto al sector.
+- [RadarChart](https://zuccadev-labs.github.io/zuix/components/charts/radar-chart.md): Radar: un eje radial por fila, varias series como polígonos con relleno translúcido, retícula poligonal o circular con escala configurable (mínimo, máximo y divisiones, escrita bajo el radar para no…
+- [ScatterChart](https://zuccadev-labs.github.io/zuix/components/charts/scatter-chart.md): Dispersión: dos medidas por punto, varias series con forma propia (círculo, cuadrado, rombo, triángulo), burbujas con el área proporcional a una tercera medida, recta de regresión lineal opcional por…
 - [Sparkline](https://zuccadev-labs.github.io/zuix/components/charts/sparkline.md): Minigráfico en línea, área o barras: una serie sin ejes, con el último valor marcado.
 
 ## Componentes: Estado
@@ -178,17 +201,21 @@
 - [NotificationCenter](https://zuccadev-labs.github.io/zuix/components/feedback/notification-center.md): Centro de avisos: campana con el número de no leídos y un panel (popover) con los avisos agrupados por día, leídos y no leídos, acciones por aviso, «Mark all as read» y estado vacío.
 - [Skeleton](https://zuccadev-labs.github.io/zuix/components/feedback/skeleton.md): Marcador de posición mientras llega el contenido: el primitivo, envoltorio del contenido real (`loading`), ocho patrones de pantalla completos (`pattern`) y un grupo con el brillo sincronizado.
 - [Spinner](https://zuccadev-labs.github.io/zuix/components/feedback/spinner.md): Indicador de espera de duración desconocida: anillo giratorio, tres puntos que laten o cuatro barras.
+- [TopProgress](https://zuccadev-labs.github.io/zuix/components/feedback/top-progress.md): Barra de carga fija arriba de la ventana para navegaciones y peticiones: con valor (0–100), indeterminada (`active`) o siguiendo el controlador imperativo `topProgress` (`start()`, `set()`, `inc()`…
 
 ## Componentes: Contenido
 
 - [AspectRatio](https://zuccadev-labs.github.io/zuix/components/content/aspect-ratio.md): Caja que mantiene una proporción (CSS aspect-ratio); la imagen, el vídeo o el iframe de dentro la cubren.
 - [Callout](https://zuccadev-labs.github.io/zuix/components/content/callout.md): Nota destacada dentro de un contenido; estática.
-- [Card](https://zuccadev-labs.github.io/zuix/components/content/card.md): Superficie que agrupa contenido relacionado.
+- [Card](https://zuccadev-labs.github.io/zuix/components/content/card.md): Superficie que agrupa contenido relacionado, con seis materiales (plain, elevated, glass, tinted, neon, metal), tono, brillo, grano y enlace extendido.
+- [CardBanner](https://zuccadev-labs.github.io/zuix/components/content/card-banner.md): Cinta de color que asoma por detrás de una tarjeta, arriba o abajo, con un icono y un mensaje (una cuenta atrás con Countdown, «Available now»).
 - [CardFooter](https://zuccadev-labs.github.io/zuix/components/content/card-footer.md): Pie de una Card con sus acciones.
 - [CardHeader](https://zuccadev-labs.github.io/zuix/components/content/card-header.md): Cabecera de una Card: título, subtítulo y acción.
 - [CardMedia](https://zuccadev-labs.github.io/zuix/components/content/card-media.md): Media de cabecera de una Card (portada, imagen de producto) sobre AspectRatio, a sangre o dentro del relleno con radio concéntrico.
+- [CategoryTile](https://zuccadev-labs.github.io/zuix/components/content/category-tile.md): Mosaico de categoría: un enlace con relleno de color pleno, icono en ficha, flecha en la esquina, título y cifra.
 - [CodeBlock](https://zuccadev-labs.github.io/zuix/components/content/code-block.md): Bloque de código sin resaltado, con botón de copiar.
 - [Divider](https://zuccadev-labs.github.io/zuix/components/content/divider.md): Línea separadora entre bloques o entre elementos de una barra.
+- [FeatureCard](https://zuccadev-labs.github.io/zuix/components/content/feature-card.md): Tarjeta de característica: portada con un patrón generado por semilla (estrellas, triángulos, cruces, píxeles, curvas de nivel, malla, grano o semitono) o con una imagen, y el texto centrado abajo…
 - [FormatByte](https://zuccadev-labs.github.io/zuix/components/content/format-byte.md): Tamaño en bytes legible: decimal con las unidades de Intl («1.5 MB», «1,5 megabytes») o binario con símbolo IEC («1.4 MiB»), en un <data value> con los bytes exactos.
 - [FormatDate](https://zuccadev-labs.github.io/zuix/components/content/format-date.md): Fecha en un <time datetime> con Intl.DateTimeFormat, o relativa («hace 3 min») con `relative`, que delega en RelativeTime y se actualiza sola.
 - [FormatDuration](https://zuccadev-labs.github.io/zuix/components/content/format-duration.md): Duración legible en un <time datetime="PT…"> con Intl.DurationFormat: «1 hour, 30 minutes» (`long`), «1 hr, 30 min» (`short`), «1h 30m» (`narrow`) o «1:30:00» (`digital`).
@@ -196,7 +223,11 @@
 - [Highlight](https://zuccadev-labs.github.io/zuix/components/content/highlight.md): Marca con <mark> las coincidencias de una o varias consultas en un texto: sin distinguir mayúsculas, opcionalmente sin acentos o solo palabras completas; relleno de acento o subrayado ondulado.
 - [JsonTree](https://zuccadev-labs.github.io/zuix/components/content/json-tree.md): Visor de JSON y de valores de JavaScript como árbol: tipos con color, profundidad inicial, Map y Set, cadenas largas truncadas y copia de la ruta.
 - [Marquee](https://zuccadev-labs.github.io/zuix/components/content/marquee.md): Cinta que desfila sin fin (horizontal o vertical, inversa, velocidad, difuminado de bordes, separación): copias del contenido (las extra inert y aria-hidden), pausa al pasar o enfocar y botón de…
+- [OfferCard](https://zuccadev-labs.github.io/zuix/components/content/offer-card.md): Tarjeta elevada de oferta o de perfil profesional: avatar, título, datos con icono, fichas de estado, tarifa destacada, descripción y fila de acciones.
 - [Panel](https://zuccadev-labs.github.io/zuix/components/content/panel.md): Panel de cristal líquido: la pieza de cromo sobre la que flota la interfaz.
+- [PricingCard](https://zuccadev-labs.github.io/zuix/components/content/pricing-card.md): Plan de precio de cristal sobre una mancha de color: precio grande, lista de características con check o cruz, CTA y, en el destacado, borde y halo del tono con su insignia.
+- [PricingTable](https://zuccadev-labs.github.io/zuix/components/content/pricing-table.md): Fila de PricingCard sobre una malla de color desenfocada (Backdrop mesh con semilla); se reparte por el ancho y se apila en estrecho.
+- [ProductCard](https://zuccadev-labs.github.io/zuix/components/content/product-card.md): Tarjeta de producto o de alojamiento: foto a sangre que se funde hacia el tono con el precio grande encima y una acción de cristal, o foto inset con sus propias esquinas, el texto debajo y la acción…
 - [Prose](https://zuccadev-labs.github.io/zuix/components/content/prose.md): Tipografía de contenido largo (`.z-prose`): h1–h6, párrafos, enlaces, listas, citas, código en línea y bloques, kbd, mark, tablas, separadores, figuras, details y dl con el ritmo de lectura de la…
 - [RelativeTime](https://zuccadev-labs.github.io/zuix/components/content/relative-time.md): Tiempo relativo («3 minutes ago», «in 2 days») sobre un instante, con Intl.RelativeTimeFormat.
 - [ScrollArea](https://zuccadev-labs.github.io/zuix/components/content/scroll-area.md): Región desplazable con nombre y foco (para el teclado), barra con el color de la suite (scrollbar-color y scrollbar-width, ≥ 3:1 y más gruesa con prefers-contrast) y sombras que solo aparecen hacia…
@@ -213,7 +244,9 @@
 - [HoverCard](https://zuccadev-labs.github.io/zuix/components/overlay/hover-card.md): Vista previa al pasar el puntero o enfocar un enlace: un perfil, una incidencia, un repositorio.
 - [Menu](https://zuccadev-labs.github.io/zuix/components/overlay/menu.md): Menú desplegable de acciones anclado a un disparador.
 - [Modal](https://zuccadev-labs.github.io/zuix/components/overlay/modal.md): Diálogo modal centrado sobre un velo, con título, descripción, cuerpo y pie.
+- [Popconfirm](https://zuccadev-labs.github.io/zuix/components/overlay/popconfirm.md): Confirmación en línea anclada a su disparador, para una acción que no merece un diálogo modal (borrar una fila, descartar un borrador).
 - [Popover](https://zuccadev-labs.github.io/zuix/components/overlay/popover.md): Panel flotante anclado a un disparador, para contenido interactivo breve.
+- [SearchView](https://zuccadev-labs.github.io/zuix/components/overlay/search-view.md): Búsqueda de Material 3: una barra que al pulsarla crece hasta una vista de búsqueda, a pantalla completa en estrecho y acoplada bajo la barra en ancho.
 - [Toast](https://zuccadev-labs.github.io/zuix/components/overlay/toast.md): Avisos efímeros apilados en una esquina.
 - [Toggletip](https://zuccadev-labs.github.io/zuix/components/overlay/toggletip.md): Botón de ayuda («i») que muestra una explicación: se asoma al pasar o enfocar y el clic la deja fija.
 - [Tooltip](https://zuccadev-labs.github.io/zuix/components/overlay/tooltip.md): Burbuja de ayuda breve al pasar el cursor o enfocar un control.
@@ -222,12 +255,15 @@
 ## Componentes: Navegación
 
 - [Accordion](https://zuccadev-labs.github.io/zuix/components/navigation/accordion.md): Secciones plegables apiladas.
+- [Affix](https://zuccadev-labs.github.io/zuix/components/navigation/affix.md): Fija su contenido al desplazar con `position: sticky` (sin cálculos de posición en JavaScript).
+- [BackToTop](https://zuccadev-labs.github.io/zuix/components/navigation/back-to-top.md): Botón de volver arriba que aparece al pasar un umbral de desplazamiento.
 - [Breadcrumb](https://zuccadev-labs.github.io/zuix/components/navigation/breadcrumb.md): Ruta jerárquica hasta la página actual, con separador propio y migas del medio colapsadas en un menú.
 - [Collapsible](https://zuccadev-labs.github.io/zuix/components/navigation/collapsible.md): Bloque que se pliega y despliega con un botón: un detalle opcional, una lista larga o un texto que se recorta.
 - [Menubar](https://zuccadev-labs.github.io/zuix/components/navigation/menubar.md): Barra de menús de aplicación (File, Edit, View): una sola parada de tabulación y paso entre menús con las flechas.
 - [NavList](https://zuccadev-labs.github.io/zuix/components/navigation/nav-list.md): Navegación vertical para barras laterales: `NavList` agrupa y `NavLink` es cada destino con icono y estado activo.
 - [Pagination](https://zuccadev-labs.github.io/zuix/components/navigation/pagination.md): Navegación entre páginas numeradas con anterior, siguiente y huecos.
 - [Stepper](https://zuccadev-labs.github.io/zuix/components/navigation/stepper.md): Progreso por pasos de un flujo, con icono y estado de carga por paso y, opcionalmente, un panel por paso con Anterior/Siguiente.
+- [TableOfContents](https://zuccadev-labs.github.io/zuix/components/navigation/table-of-contents.md): Índice de la página con la sección que se lee marcada.
 - [Tabs](https://zuccadev-labs.github.io/zuix/components/navigation/tabs.md): Pestañas para alternar vistas: control segmentado, tira de pastillas o subrayado.
 - [Tree](https://zuccadev-labs.github.io/zuix/components/navigation/tree.md): Árbol jerárquico con expansión, selección simple o múltiple, casillas en cascada, renombrar y navegación por teclado.
 
@@ -241,20 +277,23 @@
 ## Componentes: Efectos
 
 - [AttentionRing](https://zuccadev-labs.github.io/zuix/components/effects/attention-ring.md): Anillo o halo de atención alrededor de un control o un panel (actividad nueva, paso de un recorrido): late unas veces y queda fijo.
-- [Backdrop](https://zuccadev-labs.github.io/zuix/components/effects/backdrop.md): Fondo decorativo en CSS detrás de una sección: rejilla, puntos, hexágonos o degradado de malla, con tres intensidades, desvanecido hacia los bordes y deriva lenta opcional.
+- [Backdrop](https://zuccadev-labs.github.io/zuix/components/effects/backdrop.md): Fondo decorativo en CSS detrás de una sección: rejilla, puntos, hexágonos, malla de color o un patrón generado con semilla (estrellas, triángulos, cruces, píxeles, curvas de nivel, grano, semitono)…
 - [BorderBeam](https://zuccadev-labs.github.io/zuix/components/effects/border-beam.md): Haz de luz que recorre el borde de lo que envuelve (tarjeta, panel, botón): un anillo enmascarado gira un degradado cónico con transform.
 - [Confetti](https://zuccadev-labs.github.io/zuix/components/effects/confetti.md): Confeti de celebración: una ráfaga de papel (rectángulos y círculos con giro, gravedad y vaivén) en un lienzo fijo encima de la página, con los colores de gráfico de la marca.
 - [Glow](https://zuccadev-labs.github.io/zuix/components/effects/glow.md): Brillo que sigue al puntero sobre el borde, la superficie o ambos de lo que envuelve (spotlight de cristal).
 - [TextEffect](https://zuccadev-labs.github.io/zuix/components/effects/text-effect.md): Efectos de texto: aparición por palabras o letras (subiendo o desenfocada, al montarse o al entrar en pantalla), degradado con tokens de texto (fijo o en movimiento) y brillo que pasa (shimmer).
+- [Wallpaper](https://zuccadev-labs.github.io/zuix/components/effects/wallpaper.md): Fondo de pantalla: una escena animada (patrón con semilla sobre el lienzo, con dos resplandores esmeralda) detrás de un cristal esmeralda, con el contenido encima.
 
 ## Componentes: Medios
 
+- [AudioPlayer](https://zuccadev-labs.github.io/zuix/components/media/audio-player.md): Reproductor de audio: reproducir y pausar, la onda que hace de deslizador de posición, tiempo, saltos atrás y adelante, velocidad y teclado (K o Espacio, J y L como en los reproductores de vídeo…
 - [CompareSlider](https://zuccadev-labs.github.io/zuix/components/media/compare-slider.md): Comparador antes/después: dos capas apiladas y un divisor que se arrastra o se mueve con el teclado.
 - [ImageCropper](https://zuccadev-labs.github.io/zuix/components/media/image-cropper.md): Recortador de imagen: área que se mueve y se redimensiona desde ocho asas, relación de aspecto fija o libre, forma rectangular o circular, rejilla de tercios y teclado.
 - [ImageList](https://zuccadev-labs.github.io/zuix/components/media/image-list.md): Lista de imágenes: rejilla regular (`standard`), acolchada con piezas de distinto tamaño (`quilted`), tejida (`woven`) o en mampostería (`masonry`), con título opcional encima o debajo.
 - [Masonry](https://zuccadev-labs.github.io/zuix/components/media/masonry.md): Mampostería: piezas de alto distinto en columnas sin huecos (tarjetas, notas, fotos).
 - [QRCode](https://zuccadev-labs.github.io/zuix/components/media/qr-code.md): Código QR con codificador propio (ISO/IEC 18004: modo byte en UTF-8, versiones 1–40, corrección L/M/Q/H, la máscara de menor penalización), dibujado como un único path de SVG, oscuro sobre claro con…
 - [SignaturePad](https://zuccadev-labs.github.io/zuix/components/media/signature-pad.md): Lienzo de firma: trazos con el puntero (con presión si el dispositivo la da, trazado suavizado), deshacer y borrar, y la alternativa accesible de escribir el nombre.
+- [Waveform](https://zuccadev-labs.github.io/zuix/components/media/waveform.md): Forma de onda que hace de deslizador de posición: precalculada (`peaks`) o calculada de `src` con Web Audio (descarga y decodifica el audio).
 
 ## Componentes: Tiempo
 
@@ -276,6 +315,7 @@
 
 - [CallCard](https://zuccadev-labs.github.io/zuix/components/chat/call-card.md): Tarjeta de llamada de cristal: entrante (aceptar, rechazar, avatar que suena), saliente («Calling…», colgar) y en curso (duración, silenciar, cámara, colgar).
 - [ChatHeader](https://zuccadev-labs.github.io/zuix/components/chat/chat-header.md): Cabecera de una conversación: volver (en móvil, a la lista), avatar con presencia, nombre, línea de estado («online», «last seen…», «typing…») y acciones (llamada, vídeo, buscar, menú).
+- [ChatSearch](https://zuccadev-labs.github.io/zuix/components/chat/chat-search.md): Buscar en una conversación: campo, contador («2 of 7»), anterior y siguiente (Intro y Mayús + Intro) y cerrar (Escape).
 - [Composer](https://zuccadev-labs.github.io/zuix/components/chat/composer.md): Caja de texto de chat: crece con el texto, Intro envía y Mayús+Intro salta de línea (nunca durante la composición de un IME), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con…
 - [ConversationList](https://zuccadev-labs.github.io/zuix/components/chat/conversation-list.md): Lista de conversaciones de mensajería: avatar con presencia, nombre, último mensaje (o quién escribe, o el borrador), hora corta, no leídos y menciones, silenciado y fijado, y la entrega de tu último…
 - [DeliveryStatus](https://zuccadev-labs.github.io/zuix/components/chat/delivery-status.md): Estado de entrega de un mensaje propio: enviando (reloj), enviado (una marca), entregado (dos), leído (dos marcas más gruesas y en acento, con otro texto) y fallido.
@@ -296,18 +336,24 @@
 - [Artifact](https://zuccadev-labs.github.io/zuix/components/ai/artifact.md): Artefacto generado por un asistente, en panel o tarjeta: título, tipo, Vista previa (HTML en un iframe aislado sin scripts, o Markdown) y Código (CodeViewer), versiones «‹ v3 ›», copiar y descargar.
 - [AssistantMessage](https://zuccadev-labs.github.io/zuix/components/ai/assistant-message.md): Respuesta de un asistente con partes en orden: texto en streaming con Markdown propio y cursor, razonamiento plegable, llamadas a herramientas, peticiones de aprobación, fuentes con citas en línea y…
 - [BranchPicker](https://zuccadev-labs.github.io/zuix/components/ai/branch-picker.md): «‹ 2 / 3 ›»: versiones de un mensaje editado o regenerado.
+- [Checkpoint](https://zuccadev-labs.github.io/zuix/components/ai/checkpoint.md): Punto de restauración en una conversación de un asistente: una divisoria con su nombre, la hora y el botón de restaurar la conversación (y lo que dependa de ella) a ese punto.
 - [Citation](https://zuccadev-labs.github.io/zuix/components/ai/citation.md): Cita en línea a una fuente: un número que es un enlace, con una tarjeta (título y dominio) al pasar el puntero o enfocarla.
 - [Markdown](https://zuccadev-labs.github.io/zuix/components/ai/markdown.md): Markdown mínimo propio: párrafos, encabezados, listas (anidadas, ordenadas y de tareas), citas, código en línea y en bloque (con el CodeViewer de la suite), tablas sencillas, énfasis, tachado…
+- [ModelPicker](https://zuccadev-labs.github.io/zuix/components/ai/model-picker.md): Selector de modelo como menú: interruptores de opciones (Auto, varios modelos), modelos con su marca y etiqueta (Beta, Soon) y la marca del elegido al final, submenú «More models» e interruptor al…
 - [PromptInput](https://zuccadev-labs.github.io/zuix/components/ai/prompt-input.md): Entrada de un asistente: campo que crece (Intro envía sin enviar durante un IME), adjuntos, selector de modelo, herramientas activables, uso de contexto y enviar ↔ parar en el mismo sitio.
 - [Reasoning](https://zuccadev-labs.github.io/zuix/components/ai/reasoning.md): Razonamiento de un modelo plegable: «Thinking…» con brillo mientras dura y «Thought for 12 s» al terminar, cuando se pliega solo (salvo que tengas el foco dentro).
 - [Sources](https://zuccadev-labs.github.io/zuix/components/ai/sources.md): Fuentes de una respuesta: resumen «4 sources» con iniciales de dominio y lista plegable numerada como sus citas, con título, dominio y extracto.
+- [StackTrace](https://zuccadev-labs.github.io/zuix/components/ai/stack-trace.md): Traza de un error, plegable: el tipo y el mensaje, los marcos de la aplicación a la vista y los de terceros (node_modules, node:, extensiones) plegados en grupos, y copiar.
 - [Suggestions](https://zuccadev-labs.github.io/zuix/components/ai/suggestions.md): Sugerencias de prompt: fila desplazable (con fundido en el borde solo si queda más) o rejilla de tarjetas para la pantalla de inicio.
 - [ToolCall](https://zuccadev-labs.github.io/zuix/components/ai/tool-call.md): Llamada a una herramienta: icono, nombre, estado en texto (pendiente, preparando, en curso, esperando aprobación, hecho, error, cancelado), duración y entrada/salida plegables como JSON con el…
 - [UsageMeter](https://zuccadev-labs.github.io/zuix/components/ai/usage-meter.md): Uso de la ventana de contexto: <meter> con aviso al 80 % y al 95 %, tokens compactos, desglose (entrada, salida, caché) y coste; en barra, anillo o en línea.
+- [VoiceInput](https://zuccadev-labs.github.io/zuix/components/ai/voice-input.md): Grabar una nota de voz con MediaRecorder: nivel de la señal (Web Audio), tiempo sin las pausas, pausar y seguir, cancelar y enviar.
+- [WebPreview](https://zuccadev-labs.github.io/zuix/components/ai/web-preview.md): Vista previa de una dirección en un iframe aislado (`sandbox`, sin referer, sin permisos), con barra de dirección, atrás y adelante entre lo visitado desde ella, recargar, abrir en otra pestaña y…
 
 ## Componentes: Dashboard y tableros
 
 - [ActivityFeed](https://zuccadev-labs.github.io/zuix/components/dashboard/activity-feed.md): Actividad reciente: avatar o icono, «Ana **closed** #42», hora relativa con la absoluta en <time>, agrupada por día en la zona de la persona y con «Load more».
+- [BalanceCard](https://zuccadev-labs.github.io/zuix/components/dashboard/balance-card.md): Tarjeta de saldo con el degradado de la marca: cifra grande con los decimales atenuados, variación, gráfico de tendencia y acciones rápidas.
 - [BarList](https://zuccadev-labs.github.io/zuix/components/dashboard/bar-list.md): Barras horizontales con etiqueta y valor: los primeros de algo (páginas, fuentes de tráfico, países).
 - [DashboardGrid](https://zuccadev-labs.github.io/zuix/components/dashboard/dashboard-grid.md): Rejilla de tarjetas de un dashboard: 12 columnas, cada pieza con columna, fila, ancho y alto.
 - [DeltaBadge](https://zuccadev-labs.github.io/zuix/components/dashboard/delta-badge.md): Variación frente al periodo anterior: flecha, magnitud y una frase para el lector con el sentido («up 12.4%, better than last month»).
@@ -317,8 +363,10 @@
 - [Leaderboard](https://zuccadev-labs.github.io/zuix/components/dashboard/leaderboard.md): Clasificación sencilla: rango (con empates), persona, valor con barra y variación.
 - [MetricCard](https://zuccadev-labs.github.io/zuix/components/dashboard/metric-card.md): Tarjeta de KPI completa: etiqueta, valor, variación con su sentido, minigráfico, meta con ritmo, nota y acciones; estados de carga, vacío y error.
 - [MetricGroup](https://zuccadev-labs.github.io/zuix/components/dashboard/metric-group.md): Fila de KPI: varias MetricCard en una banda de cristal con separadores (`glass`) o sueltas (`split`).
+- [PaymentCard](https://zuccadev-labs.github.io/zuix/components/dashboard/payment-card.md): Tarjeta bancaria de metal cepillado con grano, chip EMV en CSS, símbolo sin contacto y el número oculto salvo las cuatro últimas cifras.
 - [ProgressGoal](https://zuccadev-labs.github.io/zuix/components/dashboard/progress-goal.md): Avance hacia una meta con la marca del ritmo esperado: con `elapsed` dice si vas por delante, en ritmo o por detrás («92% of expected pace»).
 - [Tracker](https://zuccadev-labs.github.io/zuix/components/dashboard/tracker.md): Tira de estados por día (disponibilidad de un servicio, ejecuciones de un trabajo) con la disponibilidad calculada y la etiqueta del día activo al pasar el puntero o con el foco.
+- [Widget](https://zuccadev-labs.github.io/zuix/components/dashboard/widget.md): Marco de widget de un dashboard: cabecera con título, descripción, acciones y menú «⋯», y el cuerpo según su estado (cargando, vacío o error con reintento).
 
 ## Componentes: Usuarios y perfiles
 
@@ -333,14 +381,26 @@
 
 ## Componentes: Nodos
 
+- [DeviceSummary](https://zuccadev-labs.github.io/zuix/components/nodes/device-summary.md): Resumen de un equipo: icono o logotipo, modelo, dirección IP y nombre de host (en monoespaciada y enmascarables con Redact) y líneas de detalle.
+- [DiagramLegend](https://zuccadev-labs.github.io/zuix/components/nodes/diagram-legend.md): Leyenda de un diagrama: estilos de línea por categoría de arista (continua, discontinua, punteada, doble, con su color), grosores por valor (la velocidad de un enlace), colores de zona y símbolos.
+- [FolderCard](https://zuccadev-labs.github.io/zuix/components/nodes/folder-card.md): Tarjeta con pestaña de carpeta: el título y su tipo van en una pestaña sobre el borde («Core switch · switch») y el contenido debajo, con borde de color opcional.
 - [Node](https://zuccadev-labs.github.io/zuix/components/nodes/node.md): Nodo de un lienzo: caja con cabecera (icono, título y estado), cuerpo libre, puertos de entrada y salida con tipo, estados seleccionado, ejecutando (trazo que recorre el borde), correcto y error, y…
-- [NodeCanvas](https://zuccadev-labs.github.io/zuix/components/nodes/node-canvas.md): Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada y escalonada suave, con flecha, etiqueta y…
+- [NodeCanvas](https://zuccadev-labs.github.io/zuix/components/nodes/node-canvas.md): Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada, escalonada suave y ortogonal que esquiva…
 - [NodeControls](https://zuccadev-labs.github.io/zuix/components/nodes/node-controls.md): Controles de un NodeCanvas: acercar, alejar, encajar, bloquear y deshacer/rehacer, y ordenar si se pide.
 - [NodeListView](https://zuccadev-labs.github.io/zuix/components/nodes/node-list-view.md): Vista en lista de un grafo: una tabla de nodos (estado, entradas, salidas) y otra de conexiones, con «Show» para volver al nodo en el lienzo y quitar conexión.
 - [NodeMinimap](https://zuccadev-labs.github.io/zuix/components/nodes/node-minimap.md): Minimapa de un NodeCanvas: todos los nodos reducidos y el rectángulo visible.
+- [PortPanel](https://zuccadev-labs.github.io/zuix/components/nodes/port-panel.md): Cara de un equipo de red: conectores RJ45, SFP, QSFP o coaxial numerados, con estado (libre, enlazado, deshabilitado, expuesto), marcas de VLAN (barra alta = sin etiquetar, barras cortas =…
+- [Redact](https://zuccadev-labs.github.io/zuix/components/nodes/redact.md): Dato sensible (dominio, IP, correo o texto) que se enmascara para capturas y exportaciones.
+- [SpecList](https://zuccadev-labs.github.io/zuix/components/nodes/spec-list.md): Lista de especificaciones en losetas: tipo (en versalitas), pieza y detalle, con icono y marca de color opcionales.
+- [StoragePool](https://zuccadev-labs.github.io/zuix/components/nodes/storage-pool.md): Pool de discos: nombre, resumen de discos, uso con libre y total, y cada vdev con su fila de discos (HDD, SSD, NVMe), su tipo (RAIDZ1/2/3, mirror, single, stripe), cuántos discos pueden fallar y una…
 
 ## Componentes: Layouts
 
+- [AdaptiveLayout](https://zuccadev-labs.github.io/zuix/components/layout/adaptive-layout.md): Layout adaptativo: una plantilla de áreas distinta por clase de tamaño (compact, medium, expanded, large, xlarge) y piezas que declaran por clase su área, su orden y si se ocultan.
+- [AdaptiveSwitch](https://zuccadev-labs.github.io/zuix/components/layout/adaptive-switch.md): Una variante de un componente por clase de tamaño.
+- [AdaptiveTable](https://zuccadev-labs.github.io/zuix/components/layout/adaptive-table.md): Tabla de datos que en compacto pasa a una lista de tarjetas: el título de la fila y sus campos como lista de definiciones.
+- [AdaptiveTabs](https://zuccadev-labs.github.io/zuix/components/layout/adaptive-tabs.md): Pestañas que cambian de forma con la clase de tamaño: pestañas donde caben, un select nativo o una barra inferior en compacto.
+- [AdaptiveToolbar](https://zuccadev-labs.github.io/zuix/components/layout/adaptive-toolbar.md): Barra de herramientas que pasa acciones a un menú «más» según la clase de tamaño: cada acción declara en qué clases va al menú (variant: "menu") o se oculta.
 - [AppBar](https://zuccadev-labs.github.io/zuix/components/layout/app-bar.md): Barra de aplicación superior (top app bar de Material 3): pequeña, mediana o grande.
 - [AuthLayout](https://zuccadev-labs.github.io/zuix/components/layout/auth-layout.md): Página de acceso (entrar, registrarse, recuperar): tarjeta de cristal centrada sobre el lienzo (`centered`) o dividida con un lado de imagen (`split`).
 - [BottomNavigation](https://zuccadev-labs.github.io/zuix/components/layout/bottom-navigation.md): Navegación principal de móvil: de tres a cinco destinos con icono y etiqueta en una barra de cristal abajo, al alcance del pulgar y por encima de la zona segura.

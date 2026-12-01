@@ -1,6 +1,6 @@
 {
   "name": "@zuccadev-labs/zuix",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -48,6 +48,10 @@
     "./zui/dom/dates": {
       "types": "./zui-dom-dates.d.ts",
       "default": "./zui-dom-dates.js"
+    },
+    "./zui/dom/forms": {
+      "types": "./zui-dom-forms.d.ts",
+      "default": "./zui-dom-forms.js"
     },
     "./zui/dom/data": {
       "types": "./zui-dom-data.d.ts",
@@ -105,9 +109,29 @@
       "types": "./zui-dom-nodes.d.ts",
       "default": "./zui-dom-nodes.js"
     },
+    "./zui/dom/page": {
+      "types": "./zui-dom-page.d.ts",
+      "default": "./zui-dom-page.js"
+    },
     "./zui/dom/carousel-gl": {
       "types": "./zui-dom-carousel-gl.d.ts",
       "default": "./zui-dom-carousel-gl.js"
+    },
+    "./zui/adaptive": {
+      "types": "./zui-adaptive.d.ts",
+      "default": "./zui-adaptive.js"
+    },
+    "./editor": {
+      "types": "./editor.d.ts",
+      "default": "./editor.js"
+    },
+    "./editor/react": {
+      "types": "./editor-react.d.ts",
+      "default": "./editor-react.js"
+    },
+    "./editor/catalog": {
+      "types": "./editor-catalog.d.ts",
+      "default": "./editor-catalog.js"
     },
     "./zout": {
       "types": "./zout.d.ts",
@@ -146,6 +170,46 @@
     "./docusaurus.css": "./docusaurus.css",
     "./styles.css": "./styles.css",
     "./styles.compat.css": "./styles.compat.css",
+    "./zui/locales/en": {
+      "types": "./zui-locales-en.d.ts",
+      "default": "./zui-locales-en.js"
+    },
+    "./zui/locales/es": {
+      "types": "./zui-locales-es.d.ts",
+      "default": "./zui-locales-es.js"
+    },
+    "./zui/locales/pt": {
+      "types": "./zui-locales-pt.d.ts",
+      "default": "./zui-locales-pt.js"
+    },
+    "./zui/locales/fr": {
+      "types": "./zui-locales-fr.d.ts",
+      "default": "./zui-locales-fr.js"
+    },
+    "./zui/locales/de": {
+      "types": "./zui-locales-de.d.ts",
+      "default": "./zui-locales-de.js"
+    },
+    "./zout/locales/en": {
+      "types": "./zout-locales-en.d.ts",
+      "default": "./zout-locales-en.js"
+    },
+    "./zout/locales/es": {
+      "types": "./zout-locales-es.d.ts",
+      "default": "./zout-locales-es.js"
+    },
+    "./zout/locales/pt": {
+      "types": "./zout-locales-pt.d.ts",
+      "default": "./zout-locales-pt.js"
+    },
+    "./zout/locales/fr": {
+      "types": "./zout-locales-fr.d.ts",
+      "default": "./zout-locales-fr.js"
+    },
+    "./zout/locales/de": {
+      "types": "./zout-locales-de.d.ts",
+      "default": "./zout-locales-de.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -191,10 +255,10 @@
     "access": "public"
   },
   "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
   }
 }

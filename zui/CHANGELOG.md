@@ -5,6 +5,230 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-11-30
+
+### Añadido
+
+- `@zuccadev-labs/zuix-zui/adaptive` (y `@zuccadev-labs/zuix/zui/adaptive`): el núcleo de los layouts adaptativos, sin
+  React ni DOM: clases de tamaño, fusión de los ajustes por clase, plantillas, orden de lectura y variables por clase.
+  Lo usan `AdaptiveLayout` de zout y el conector del editor, que escribe el mismo marcado
+  ([Layouts adaptativos](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/13-layouts-adaptativos.md)).
+- Idiomas: paquetes de textos para `en`, `es`, `pt` (de Brasil), `fr` y `de` que cubren todas las constantes
+  `*_LABELS` (1029 claves), en `@zuccadev-labs/zuix-zui/locales/<id>`, uno por módulo para cargarlos bajo demanda (en
+  el bundle de navegador, `zui.locale.<id>.js`). `LocaleProvider` y `useLocale` en React; `setLocale()` y el `lang`
+  heredado en el modo DOM, que vuelve a pintar lo montado y escribe `lang` en `<html>`. Las `labels` por prop siguen
+  mandando. Plurales con la sintaxis de ICU y `Intl.PluralRules`, listas con `Intl.ListFormat` (en inglés, la lista
+  con comas de siempre) y `formatMessage`, `formatNumber`, `formatDate`, `formatList`, `localize`, `loadLocale` y
+  `registerLocale` en la raíz y en `/dom/core`. Guía: [Idiomas](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/14-idiomas.md).
+- Material 3 Expressive, variantes opcionales: `Progress` y `CircularProgress` con `variant="wavy"`, `Button` (e
+  `IconButton` y `CopyButton`) con `variant="tonal"`, `ButtonGroup` con `connected`, `Slider` con `origin="center"`
+  (también `data-origin` sin React), `Field` con `labelPlacement="floating"` y `Modal` con `fullScreen`
+  (`compact` o `always`). El FAB extendido escala el texto con la talla y el menú del FAB pasa a una columna de
+  acciones sin panel que entran escalonadas, con el «+» que gira a cierre.
+- Tarjetas de la 0.5 (apartado «Tarjetas» de la guía de zui):
+  - `Card` con `surface` (`plain`, `elevated`, `glass`, `tinted`, `neon`, `metal`), `tone`, `glow`, `grain` y `as`;
+    `CardHeader href` hace de la tarjeta entera un enlace (enlace extendido) con los demás controles por encima.
+  - `CardMedia placement="bleed"` con fundido de legibilidad (`scrim`, `tint`): el texto claro llega a 4.5:1 sobre
+    cualquier foto.
+  - `Backdrop` con siete patrones generados por semilla (`stars`, `triangles`, `plus`, `pixels`, `contours`, `grain`,
+    `halftone`), malla con semilla y `tone`. Motor en `core/pattern` (`patternSvg`, `patternUrl`, `patternVars`,
+    `meshVars`, `seedOf`) y `setBackdropPattern` en `/dom/effects`. Lo animable son propiedades registradas
+    (`--z-pattern-x`, `--z-pattern-y`, `--z-pattern-rotate`, `--z-pattern-scale`, `--z-pattern-k`).
+  - Fondos animados: `Backdrop` con `motion` (`drift`, `parallax`, `breathe`, `twinkle`), lentos y solo con
+    `transform` y `opacity`. `Wallpaper` nuevo: escena animada detrás de un cristal esmeralda (`glass="emerald"`,
+    `clear` o `none`), para una tarjeta, una sección o, con `fixed`, la página entera.
+  - Componentes nuevos: `FeatureCard`, `ProductCard`, `PricingCard`, `PricingTable`, `OfferCard`, `CardBanner`,
+    `CategoryTile`, `StatGroup`, `RangeHistogram`, `BalanceCard`, `PaymentCard` y `ModelPicker`. `PricingTable`
+    reparte los planes en filas parejas: una columna o la fila entera, nunca dos arriba y uno suelto debajo.
+  - `UserCard` con las variantes `profile`, `neon` y `portrait` y las props `tone`, `status` y `action`; `StatTile`
+    con `variant="elevated"`, `tone` y `layout="stacked"`; `Button` e `IconButton` con `variant="glass"`.
+  - `PromptInput` con `quote`, `contexts`, `voice`, `halo` y zona de soltar con borde punteado; barra de grabación
+    con rótulo y temporizador grande (también en `Composer`). `Suggestions` con `layout="list"`, `hints` y
+    `onDismiss`. Las entradas de `Menu` aceptan `appearance: "switch"`, `badge`, `media` e `indicator: "end"`.
+- Diagramas de infraestructura sobre `NodeCanvas`. Lo describe
+  [Diagramas de infraestructura](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/15-diagramas-de-infraestructura.md).
+  - Aristas con estilo, todo opcional en `GraphEdge`: `weight` con escala configurable (`edgeScale`, por defecto
+    `SPEED_SCALE`, de 10M a 100G e interpolación logarítmica), `width`, `dash` (`dashed`, `dotted`), `double`
+    (troncal con núcleo), `color` (tono, token o color libre, con su flecha), `sourceLabel` y `targetLabel`, y
+    `kind` para la leyenda.
+  - Tipo de arista `orthogonal`: esquinas redondeadas, esquiva los nodos (formas sencillas y A* sobre la rejilla
+    local) y reparte en carriles las que comparten tramo. Determinista; 600 aristas entre 300 nodos en unos
+    330 ms. `routeOrthogonal` y la opción `routing`.
+  - Nodos `cloud`, `folder` (pestaña de carpeta) y `text`, y zonas (`type: "zone"`) con borde discontinuo, etiqueta,
+    nota y color. Puertos `anchor`: la arista sale del elemento que dibuja el cuerpo del nodo.
+  - `FolderCard`, `PortPanel` (RJ45, SFP, QSFP y coaxial con estado, marcas de VLAN, destino y teclado),
+    `StoragePool`, `DiagramLegend` (con `legendFromGraph`), `DeviceSummary`, `SpecList` y `Redact`.
+  - `diagramFromInventory`, `validateInventory` e `INVENTORY_SCHEMA` (JSON Schema 2020-12): de un inventario JSON a
+    un grafo colocado por niveles. `layeredLayout` acepta `minLayer`.
+  - Exportar a SVG autocontenido y a PNG: `exportSVG`, `exportPNG` y `svgToPNG` para cualquier elemento, y
+    `handle.exportSVG` y `handle.exportPNG` para el lienzo entero. `handle.sizes` da las medidas reales y la opción
+    `cull={false}` pinta todo.
+  - Enmascarado de datos sensibles: `setRedaction`, `useRedaction`, `isRedacted`, `redactText`; en el modo DOM,
+    `[data-sensitive]`, `[data-z-redact-toggle]` y `applyRedaction`.
+  - `styles/diagram.css` (en `styles.css`).
+- Conector para editores visuales de páginas por bloques: `@zuccadev-labs/zuix-zui/editor` (sin React) y
+  `@zuccadev-labs/zuix-zui/editor/react`. Lo describe
+  [Conectar un editor visual](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/12-conectar-un-editor.md).
+  - Catálogo de bloques (`editor/catalog.json`, con `catalog.schema.json`), generado desde los manifiestos en
+    `pnpm check`: los componentes de zui y los layouts de zout, más diez bloques propios de contenido (`Heading`,
+    `Paragraph`, `Image`, `List`…). Props como JSON Schema 2020-12 con control sugerido y valor por defecto,
+    huecos y reglas de anidado, presets sacados de los ejemplos, eventos, `behavior`, contenedores de maquetación,
+    reglas de accesibilidad y tokens editables con su tipo y rango.
+  - Documento de página (`document.schema.json`): `validateDocument` con códigos estables y rutas,
+    `migrateDocument`, operaciones inmutables del árbol, `toHTML` y `toTrustedHTML` (el marcado de `html.json`, con
+    URL filtradas por esquema), `renderToDOM` (hidrata con `/dom`), `toReact` y `fromHTML`.
+  - Puente de lienzo para un iframe (`createCanvas`, `connectCanvas`): saludo con origen y emisor comprobados,
+    mensajes por un `MessagePort`, versión de protocolo, selección y paso del puntero con capas fuera del
+    documento, historial de deshacer, tema y tokens en vivo, puntos de anclaje y áreas para soltar.
+  - Adaptativo: `adaptive` por clase de tamaño (`compact` a `xlarge`) en cada nodo, plantillas de áreas de
+    `AdaptiveLayout`, variantes adaptativas de `AdaptiveTabs`, `AdaptiveTable` y `AdaptiveToolbar` (con alias), vista
+    previa por clase y mover piezas de área arrastrando en el lienzo, medidas sobre las celdas reales de la rejilla.
+    El marcado es el de `AdaptiveLayout` de zout.
+  - Edición de marca (`createBrandEditor`): tokens con tipo y rango, variables CSS en vivo, el contraste con las
+    mismas reglas que `pnpm tokens` y el archivo de marca validado con `brand.schema.json`.
+- `styles/editor.css` (en `styles.css`): las capas de selección del lienzo (`.z-editor-overlay`).
+- Gráficos nuevos sobre la misma pieza que `LineChart` (figure, leyenda, «View as table», resumen, tooltip por
+  puntero y por teclado, `locale`, RTL, movimiento reducido y `/dom/charts`):
+  - `ScatterChart`: dispersión con varias series (`seriesKey`) de forma propia, burbujas con el área proporcional a
+    `sizeKey`, recta de regresión lineal por serie (`trend`) con pendiente y R² en el resumen, y cada punto
+    enfocable: ←→ por la serie en orden de x, ↑↓ entre series.
+  - `RadarChart`: ejes radiales, una serie por polígono translúcido, retícula poligonal o circular (`gridShape`) y
+    escala con `yMin`, `yMax` y `yTicks`, escrita bajo el radar; cada eje es una cuña enfocable con los valores de
+    todas las series.
+  - `ComboChart`: barras y líneas en el mismo gráfico (`series[].type`) con eje secundario opcional
+    (`series[].axis: "end"`, `y2Format`, `y2Min`, `y2Max`). Las líneas van por encima de las barras.
+  - `HeatmapChart`: matriz de celdas en un `role="grid"` con flechas, Inicio/Fin, Ctrl+Inicio/Fin y Re Pág/Av
+    Pág; escala secuencial de cinco niveles o divergente de cuatro por lado alrededor de `midpoint`, leyenda con el
+    tramo de cada nivel, celdas sin dato con borde discontinuo y `showValues` (con colores forzados, siempre).
+  - `BulletChart`: valor, objetivo y rangos cualitativos (`ranges`, `rangeLabels`) por fila, en horizontal o
+    vertical, con escala común.
+- `CategoryBar`: barra segmentada por categorías con marcador, rótulos acumulados, leyenda y tramos enfocables
+  con tooltip (zona de 24 px de alto).
+- `AnimatedNumber`: número que cuenta del valor anterior al nuevo con `Intl.NumberFormat`. El servidor pinta el
+  valor final; el texto que cuenta está oculto a los lectores de pantalla y una copia con el final se anuncia una
+  sola vez con `live`. Sin cuenta con `prefers-reduced-motion` o `animate={false}`. Va como `value` de `StatTile`.
+- `MetricCard`: `animate` hace contar el valor numérico con `AnimatedNumber`. Sin la prop, nada cambia.
+- `core/chart`: regresión lineal, radio de burbuja, punto más cercano, navegación de dispersión y de rejilla, puntos
+  polares, niveles secuenciales y divergentes, tramos y cuenta de números, con pruebas de propiedades.
+- Formularios (grupo `forms`), con lógica pura en `core/`, binding de React, comportamiento sin framework, campo
+  nativo para `FormData`, `required` y `form.reset()`, y textos por `labels` en inglés por defecto:
+  - `Cascader`: selección jerárquica por columnas (país › región › ciudad), patrón combobox con
+    `aria-activedescendant`. Carga diferida con `loadChildren` para las opciones con `isLeaf: false` (indicador en la
+    opción y `aria-busy` en la columna), búsqueda por la ruta completa sin acentos, `changeOnSelect`, selección
+    múltiple con casillas en cascada y `showCheckedStrategy`. A 640 px o menos, una columna cada vez con «Back».
+  - `TreeSelect`: select con un árbol en su panel (`aria-haspopup="tree"`). Selección única o casillas con estado
+    mixto (las de `core/tree`, las mismas que `Tree`), búsqueda que expande lo que coincide, piezas con `maxChips` y
+    estrategia de valor `all`, `parent` o `child`.
+  - `MaskedInput`: presets `phone`, `card` (15 o 16 cifras según el prefijo), `date`, `time`, `plate` y `postal`,
+    patrones con `9`, `a`, `*` y escapes, funciones y ranuras propias. El cursor no salta al teclear, pegar o borrar
+    en medio (`beforeinput`); la composición de un IME y el autocompletado se reformatean al terminar. Crudo y
+    formateado en `onValueChange`; el formato va encima del campo y se anuncia con `aria-describedby`.
+  - `DateTimeRangePicker`: calendario de rango, hora de inicio y de fin, zona horaria opcional y preajustes; con
+    zona, el formulario recibe cada extremo con desfase y zona (RFC 9557, lo que lee `Temporal.ZonedDateTime.from`).
+  - `TimeRangePicker`: dos `TimePicker` que comprueban que el fin sea posterior al inicio o, con `allowOvernight`,
+    que cruce la medianoche, con indicador, duración y `minDuration`/`maxDuration`.
+  - `QuarterPicker`: trimestres `YYYY-Qn` en una rejilla de 2 × 2 con el patrón de `MonthPicker` y `YearPicker`.
+- `@zuccadev-labs/zuix-zui/dom/forms`: familia nueva con Cascader, TreeSelect y MaskedInput (`setMask`,
+  `setMaskedValue`). `/dom/dates` suma TimeRangePicker, DateTimeRangePicker y QuarterPicker (`setTimeRangeValue`,
+  `setDateTimeRangeValue`).
+- Ventana virtual en un solo núcleo (`core/virtual`, `core/virtual-runtime`, `core/virtual-widget`) que comparten el
+  binding de React y el modo DOM: alto fijo o medido, margen de filas, desplazamiento a un índice, la entrada con el
+  foco siempre en el documento y la posición para los lectores (`aria-setsize`/`aria-posinset`,
+  `aria-rowcount`/`aria-rowindex`). `MessageList` y la lista de `EventCalendar` pasan a él sin cambiar su API. Se
+  activa sola a partir de un umbral, o con `virtualize`, en `DataTable`, `Select`, `Combobox`, `Listbox`,
+  `CommandPalette`, `Command`, `Tree`, `ConversationList`, `MemberList` y `TransferList`. Ctrl+F solo encuentra lo
+  pintado; las listas del servidor en el modo DOM usan `content-visibility` y no pierden la búsqueda.
+- `DataTable` como rejilla (patrón APG «data grid», `grid`): teclado por celdas con una parada de Tab; edición en
+  línea por celda o por fila (`editable`, `editor`, `options`, `required`, `min`, `max`, `pattern`, `validate`,
+  `editMode`, `onCellEdit`, `onRowEdit`) con Intro y Tab para confirmar y Escape para cancelar; columnas fijadas al
+  final (`pinned: "end"`); agrupación con agregados (`groupBy`, `aggregate`, `formatAggregate`, `groupLabel`); datos
+  en árbol (`getRowChildren`, `expandedRows`); fila de detalle (`renderDetail`, `expandedDetails`); reordenar
+  columnas con puntero y teclado (`reorderable`, `columnOrder`); rango con Mayús también desde el teclado; y
+  `locale`/`dateFormat` para las celdas `Date`. 10 000 filas con unas 20 en el documento. El modo DOM tiene lo mismo
+  (`z:celledit`, `z:rowedit`, `z:expandchange`, `z:detailchange`, `z:columnorder`, `setDataTableExpanded`,
+  `setDataTableDetail`).
+- Opciones del servidor en `Select`, `Combobox` y `Listbox` (`loadOptions(query, { signal, page })`, `debounce`,
+  `minQueryLength`, `errorText`, `retryLabel`, `loadingMoreText`): antirrebote, cancelación con `AbortController`,
+  estados de carga, vacío y error con reintento, y páginas al llegar al final. `Select` con `searchable` filtra dentro
+  de la lista y conserva el título de los grupos. Modo DOM: `setComboboxLoader`, `clearComboboxLoader`,
+  `setSelectLoader`, `setListboxLoader` y `data-searchable`.
+- `Tree`: mover nodos con el puntero y con el teclado (Ctrl/⌘+X, ↑/↓, Intro, Escape), anunciado (`draggable`,
+  `onMove(drop, nodes)`, `canDrop`, `dragLabels`), carga diferida de ramas (`hasChildren`, `loadChildren`,
+  `loadErrorLabel`) y ventana virtual en plano. `moveNode` y `TREE_DRAG_LABELS` en la raíz. Modo DOM:
+  `data-draggable`, `z:move` cancelable, `moveTreeItem`, `setTreeLoader`.
+- `Tabs`: `overflow="menu"` lleva las pestañas que no caben a un menú «Más» (`moreLabel`); con `scroll`, la pestaña
+  elegida se lleva a la vista dentro de la tira. Modo DOM: `data-overflow="menu"` en la tira.
+- `wantsVirtual` y `virtualWindow` en la raíz.
+- Piezas de página: `TableOfContents` (scrollspy con IntersectionObserver, niveles, `aria-current`, desplazamiento
+  suave que respeta el movimiento reducido, foco en la sección y modo compacto), `BackToTop` (aparece al pasar un
+  umbral, `sticky` o `fixed`, y deja el foco al principio), `Affix` (`position: sticky` con `data-stuck`),
+  `TopProgress` con el controlador `topProgress` (`start`, `set`, `inc`, `done`, `reset`) y `createProgress`,
+  `DataView` (lista o rejilla con conmutador y `persistKey`) y `OverflowList` (lo que no cabe, a un menú «+N»).
+- `Mentions`: menciones con `@` y `#` sobre cualquier Textarea o Input, con la lista anclada al cursor, patrón
+  combobox y carga asíncrona (la de Combobox y Listbox).
+- `SearchView` (búsqueda de Material 3 que crece desde la barra: pantalla completa en estrecho, acoplada en ancho) y
+  `Popconfirm` (confirmación en línea sobre Popover, con espera si `onConfirm` devuelve una promesa).
+- `ChatSearch`: buscar en una conversación con contador, anterior y siguiente, y resaltado con la CSS Custom
+  Highlight API sin tocar el marcado de la lista. `findMatches` en la raíz y en `/dom/chat`.
+- IA: `WebPreview` (iframe con `sandbox`, barra de dirección http/https, historial propio, anchos de dispositivo,
+  compatible con CSP estricta), `Checkpoint` (punto de restauración), `VoiceInput` (grabar con MediaRecorder: nivel,
+  tiempo sin pausas, pausar, cancelar y enviar; degrada sin MediaRecorder o sin permiso) y `StackTrace` (pilas de V8,
+  Firefox y Safari con los marcos de terceros plegados y copiar). `parseStack`, `groupFrames`, `stackText` y
+  `normalizeUrl` en la raíz.
+- Medios: `AudioPlayer` (saltos, velocidad, teclas K, J y L) y `Waveform` (onda como deslizador, precalculada o
+  calculada con Web Audio), sobre la onda y el control del `<audio>` de `VoiceNote`.
+- Dashboard: `Widget`, marco de pieza de `DashboardGrid` con menú y estados de carga, vacío y error con reintento.
+- `@zuccadev-labs/zuix-zui/dom/page`: familia sin framework de TableOfContents, BackToTop, Affix, TopProgress,
+  DataView, OverflowList, SearchView y Popconfirm (`pageModule`, `topProgress`, `setSearchViewOpen`, `goToSection`).
+  ChatSearch entra en `/dom/chat`; WebPreview, VoiceInput y StackTrace en `/dom/ai`; AudioPlayer y Waveform en
+  `/dom/media`; Mentions en `/dom/forms` (`setMentionsLoader`, `setMentionsItems`).
+
+### Cambiado
+
+- `ChartLabels` suma los textos de los tipos nuevos (`keyboardScatter`, `keyboardGrid`, `scatterPoint`, `trend`,
+  `trendSummary`, `cell`, `scale`, `actual`, `target`, `bullet`, `inRange`, `band`, `radarScale`). Los existentes no cambian.
+- Las piezas comunes de los gráficos (cabecera, leyenda, tabla, ejes) pasan de `core/chart-widget` a
+  `core/chart-parts`; `core/chart-widget` sigue exportando los mismos tipos.
+- `BarChart` con eje de tiempo alterna los rótulos de seis o más meses en un contenedor estrecho, como `LineChart`.
+- En el modo sin framework, Select, Combobox, TagsInput, Tree y Calendar dejan en paz el marcado de otra pieza que
+  comparte sus clases: un `.z-select` o `.z-combobox` con `data-picker`, las piezas de un campo que no es `.z-tags` y
+  un árbol o un calendario con `data-widget`.
+- `options` pasa a opcional en `Select`, `Combobox` y `Listbox` (con `loadOptions` no hace falta).
+- Las celdas `Date` de `DataTable` se escriben con `Intl.DateTimeFormat` y `dateStyle: "medium"` (antes,
+  `toLocaleDateString()`), con el idioma de `locale` si se da.
+- `Select`: las opciones llevan id y la activa se marca con `data-highlighted` desde el estado.
+- Las constantes de textos que vivían en componentes (`MetricCard`, `ActivityFeed`, `SettingRow`, `AccountMenu`,
+  `Lightbox`, `Stories`, `Carousel`) pasan a `src/core` para entrar en los paquetes de idioma. Sus tipos se siguen
+  exportando desde el mismo sitio.
+
+### Corregido
+
+- Entradas hostiles en tiempo lineal: `parseStack`/`parseFrame` (StackTrace), `fromHTML` del conector de editores
+  (muchos `<!--` sin cerrar) y `parseRate` de los diagramas tenían expresiones con retroceso cuadrático. El editor de
+  marca rechaza `__proto__`, `constructor` y `prototype` como nombre de token y cualquier tema que no sea `dark` o
+  `light`, y `Mentions` ya no usa `Math.random`
+  para el id de su lista.
+- `DataTable` ya no busca cada fila con `rows.indexOf` (con 10 000 filas eran 10⁸ comparaciones) y la selección
+  ordena con un conjunto.
+- `DataTable` sin framework con ventana virtual: en WebKit, montar 10 000 filas tardaba unos 3 s porque las filas
+  salían del cuerpo de la tabla mientras seguía en el documento. Ahora salen con el cuerpo fuera y vuelve a su sitio:
+  unos 300 ms.
+- En el modo DOM, recolocar un nodo con clave al volver a pintar una pieza ya no le quita el foco.
+- `Calendar` sin framework: al subir a la vista de meses o de años, el foco iba al mes de hoy y no al que se estaba
+  viendo (con un `data-month` distinto del mes actual). Ahora hace lo mismo que el binding de React.
+- La prueba del submenú de Menu en `test:html` («abrió sin retardo») fallaba con la página cargada: comprobaba desde
+  fuera que el submenú aún no estaba abierto y la ida y vuelta al navegador pasaba de los 100 ms del retardo. Ahora
+  mide en la página el tiempo entre la entrada del puntero y la apertura. El menú no cambia.
+
+### Corregido (RTL)
+
+- La hora de un mensaje tapaba el texto cuando el texto iba en la dirección contraria a la de la página: ahora va
+  al final del texto.
+- La entrada y salida de `ToolCall` se escribían de derecha a izquierda en RTL: son código y van en LTR.
+- Responder, reenviar, deshacer, rehacer, entrar y salir no se reflejaban en RTL (menú de cuenta, mensajes,
+  `NodeControls`, firma).
+- Un `Node` suelto en una página RTL perdía sus puertos dentro de la caja.
+
 ## [0.4.0] - 2026-11-23
 
 ### Añadido

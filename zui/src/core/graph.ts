@@ -1,9 +1,11 @@
 // Modelo de datos de un lienzo de nodos `{ nodes, edges }`, serializable (JSON), y lo que se calcula de él sin
 // documento: índice, posición absoluta (los hijos de un grupo van relativos a él), cajas, adyacencia, ciclos, orden
 // topológico, nodos y aristas visibles y la descripción textual del grafo y de cada nodo.
+import { localize } from "./locale";
 
 import type { EdgeType, Side } from "./edge-path";
 import { intersects, type Point, type Rect, type Size } from "./viewport";
+import { format } from "./locale";
 
 export type NodeStatus = "idle" | "running" | "success" | "error";
 export type PortKind = "source" | "target";
@@ -19,6 +21,11 @@ export interface NodePort {
   label?: string;
   /** Máximo de conexiones del puerto. Sin límite por defecto. */
   max?: number;
+  /**
+   * El puerto lo dibuja el cuerpo del nodo (un elemento con `data-port-anchor` y `data-port` igual a su id, como los
+   * conectores de un PortPanel): no se pinta el asa por defecto y la arista sale del centro de ese elemento.
+   */
+  anchor?: boolean;
 }
 
 export interface NodeData {
@@ -30,6 +37,8 @@ export interface NodeData {
   status?: NodeStatus;
   /** Color del icono de la cabecera. */
   tone?: "accent" | "success" | "warning" | "danger" | "info";
+  /** Color de una zona o de un nodo de diagrama: tono, token (`chart-3`) o color libre. */
+  color?: string;
   [key: string]: unknown;
 }
 
@@ -41,7 +50,10 @@ export interface GraphNode<D extends NodeData = NodeData> {
   size?: Size;
   /** Grupo que lo contiene. */
   parentId?: string;
-  /** `group` pinta un grupo/subflujo; cualquier otro valor lo interpreta quien pinta. */
+  /**
+   * `group` pinta un grupo/subflujo y `zone` una zona (grupo con borde discontinuo, etiqueta y color: una DMZ, una
+   * VLAN); `cloud` una nube y `folder` una tarjeta con pestaña de carpeta. Cualquier otro valor lo interpreta quien pinta.
+   */
   type?: string;
   data: D;
   ports?: NodePort[];
@@ -60,6 +72,22 @@ export interface GraphEdge {
   label?: string;
   markerEnd?: "arrow" | "none";
   tone?: "neutral" | "accent" | "success" | "warning" | "danger";
+  /** Grosor en px. Gana a `weight`. */
+  width?: number;
+  /** Valor que fija el grosor según la escala del lienzo (`edgeScale`): por ejemplo la velocidad, `"10G"`. */
+  weight?: string | number;
+  /** Tipo de línea. Por defecto `solid`. */
+  dash?: "solid" | "dashed" | "dotted";
+  /** Línea doble con núcleo (un troncal). */
+  double?: boolean;
+  /** Color: tono (`accent`), token (`chart-3`) o color libre (`#58a6ff`). Gana a `tone`. */
+  color?: string;
+  /** Etiqueta junto al origen («10G» al lado del puerto). */
+  sourceLabel?: string;
+  /** Etiqueta junto al destino. */
+  targetLabel?: string;
+  /** Categoría de la arista para la leyenda (`trunk`, `wan`, `console`…). */
+  kind?: string;
 }
 
 export interface Graph<D extends NodeData = NodeData> {
@@ -68,7 +96,8 @@ export interface Graph<D extends NodeData = NodeData> {
 }
 
 export const DEFAULT_NODE_SIZE: Size = { width: 200, height: 76 };
-export const isGroup = (n: Pick<GraphNode, "type">) => n.type === "group";
+/** Un grupo o una zona: contiene nodos (`parentId`), se pinta debajo y se mueve con ellos. */
+export const isGroup = (n: Pick<GraphNode, "type">) => n.type === "group" || n.type === "zone";
 export const nodeLabel = (n: GraphNode | undefined) => (n ? String(n.data?.label ?? n.id) : "");
 
 /** Índice por id. */
@@ -242,7 +271,7 @@ export const GRAPH_LABELS: GraphLabels = {
   groupSummary: "group with {count} nodes",
 };
 
-const fill = (t: string, v: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ""));
+const fill = (t: string, v: Record<string, string | number>) => format(t, v, { missing: () => "" });
 
 /** Lista legible («A, B and C»; en el idioma de `locale`, inglés por defecto como los textos). */
 const listFormats = new Map<string, Intl.ListFormat | null>();
@@ -263,7 +292,7 @@ export function listText(items: string[], locale = "en"): string {
 export function describeNode(
   graph: Graph,
   id: string,
-  labels: GraphLabels = GRAPH_LABELS,
+  labels: GraphLabels = localize("graph", GRAPH_LABELS),
   locale?: string,
   adj = adjacency(graph.edges),
   index: Map<string, GraphNode> = indexNodes(graph.nodes),
@@ -294,7 +323,7 @@ export function describeNode(
 }
 
 /** Resumen del grafo («12 nodes, 14 connections»). */
-export const describeGraph = (graph: Graph, labels: GraphLabels = GRAPH_LABELS) =>
+export const describeGraph = (graph: Graph, labels: GraphLabels = localize("graph", GRAPH_LABELS)) =>
   fill(labels.graphSummary, { count: graph.nodes.length, edges: graph.edges.length });
 
 /** Grafo como JSON estable (para copiar, guardar o comparar). */

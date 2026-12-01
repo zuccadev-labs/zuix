@@ -98,9 +98,29 @@ export {
   type GridLayout,
 } from "./core/grid-layout";
 export { locateCard, moveCard } from "./core/kanban";
+export { moveNode } from "./core/tree";
+export { wantsVirtual, virtualWindow, type VirtualWindow } from "./core/virtual";
+export type { AsyncContext, AsyncLoader, AsyncPage } from "./core/async-options";
 export { funnelStages } from "./core/funnel";
 // Usuarios y perfiles: presencia, iniciales, miembros y validación del perfil.
 export { presenceText, presenceRank, PRESENCE_LABELS, type PresenceLabels as PresenceText } from "./core/user-presence";
 export { initialsOf } from "./core/initials";
 export { filterMembers, groupMembers, sortByName, sortByPresence } from "./core/members";
 export { validateProfile, validHandle, bioCounter } from "./core/profile";
+// Idiomas: proveedor de React, carga bajo demanda de los paquetes (`./locales/<id>`) y formato con Intl.
+export { LocaleProvider, useLocale, type LocaleApi, type LocaleProviderProps } from "./locale";
+export { loadLocale, LOCALES, type LocaleId } from "./locales/load";
+export {
+  format as formatMessage,
+  formatDate,
+  formatList,
+  formatNumber,
+  localize,
+  pluralRules,
+  registerLocale,
+  registeredLocales,
+  resolveLocale,
+  type LocaleMessages,
+  type LocalePack,
+  type Messages,
+} from "./core/locale";

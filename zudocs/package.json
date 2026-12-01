@@ -1,6 +1,6 @@
 {
   "name": "@zuccadev-labs/zuix-zudocs",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Estándar de documentación de la suite zuix y su plantilla Docusaurus con estilo liquid glass.",
   "bin": {
@@ -32,14 +32,14 @@
     "@zuccadev-labs/zuix-zui": "workspace:*",
     "clsx": "^2.1.1",
     "prism-react-renderer": "^2.4.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/tsconfig": "3.10.2",
     "@docusaurus/types": "3.10.2",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.3.0",
     "typescript": "^7.0.2"
   },
   "browserslist": {

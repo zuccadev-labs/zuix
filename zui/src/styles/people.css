@@ -355,11 +355,13 @@
     flex-direction: column-reverse;
     gap: var(--z-space-0-5);
   }
-  .z-user-card__stat dt {
+  /* Las cifras con StatGroup (desde la 0.5) llevan su propio estilo; esto es para el marcado anterior. Con las capas
+     aplanadas del modo compat, sin el :not() estas reglas ganarían a las de StatGroup por especificidad. */
+  .z-user-card__stat:not(.z-stat-group__item) dt {
     color: var(--z-fg-subtle);
     font-size: var(--z-text-caption);
   }
-  .z-user-card__stat dd {
+  .z-user-card__stat:not(.z-stat-group__item) dd {
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading);
@@ -597,6 +599,16 @@
     color: var(--z-fg-muted);
     font-size: var(--z-text-small);
     text-align: center;
+  }
+  /* Ventana virtual: la lista desplaza dentro de su propio alto y solo pinta lo que se ve. */
+  .z-member-list__scroll {
+    display: flex;
+    flex-direction: column;
+    gap: var(--z-space-3);
+    max-block-size: var(--z-member-list-height, 480px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-block-size: 0;
   }
   .z-member-list__group {
     display: flex;

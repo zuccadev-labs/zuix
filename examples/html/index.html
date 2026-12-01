@@ -31,8 +31,8 @@
 </button>
   </div>
 </section>
-<section class="z-card demo" data-component="ButtonGroup" data-behavior="none">
-  <header class="demo__head"><h3 class="demo__name">ButtonGroup</h3><span class="z-badge" data-tone="neutral">css</span></header>
+<section class="z-card demo" data-component="ButtonGroup" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ButtonGroup</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
 <div role="group" aria-label="History" class="z-btn-group" data-orientation="horizontal" data-attached="true">
   <button type="button" class="z-btn z-btn--secondary" data-size="md">
@@ -360,6 +360,24 @@
 <div class="z-branch" data-index="2" data-count="3"></div>
   </div>
 </section>
+<section class="z-card demo" data-component="Checkpoint" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">Checkpoint</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-checkpoint" role="group" aria-labelledby="_R_0_-name">
+  <span class="z-checkpoint__rule" aria-hidden="true"></span>
+  <span class="z-checkpoint__badge">
+    <z-icon name="bookmark" size="14"></z-icon>
+    <span class="z-checkpoint__label" id="_R_0_-name">Before refactor</span>
+    <time class="z-checkpoint__time" dateTime="2026-11-25T10:42:00Z">10:42</time>
+  </span>
+  <button type="button" class="z-btn z-btn--ghost z-checkpoint__restore" data-size="sm" aria-describedby="_R_0_-name">
+    <z-icon name="arrow-uturn-up-left" size="14"></z-icon>
+    Restore
+  </button>
+  <span class="z-checkpoint__rule" aria-hidden="true"></span>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="Citation" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Citation</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -379,6 +397,48 @@
   <div class="demo__stage">
 <div class="z-markdown-view">
   <script type="application/json" data-props>{"text": "Here is a **minimal** plan to ship the docs [1]:\n\n1. Freeze the API surface.\n2. Generate the HTML contract.\n3. Publish the site.\n\n```ts\nexport const ready = true;\n```\n\nSee the [release checklist](https://example.com/checklist) for details.", "sources": [{"title": "Release process", "url": "https://example.com/release"}, {"title": "HTML contract", "url": "https://example.org/contract"}]}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="ModelPicker" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ModelPicker</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<button type="button" class="z-btn z-btn--ghost z-model-picker" data-size="sm" aria-haspopup="menu" aria-expanded="false" data-z-open="#models">
+  <span class="z-sr-only">Model: </span>
+  <z-icon name="sparkles" size="16"></z-icon>
+  <span class="z-model-picker__label">Aurora 3</span>
+  <span class="z-model-picker__badge">Beta</span>
+  <z-icon name="chevron-up-down" size="14"></z-icon>
+</button>
+
+<div id="models" popover class="z-liquid z-menu z-model-picker__menu" role="menu" aria-label="Model" data-size="lg">
+  <div class="z-menu__label">Options</div>
+  <button type="button" role="menuitemcheckbox" aria-checked="false" class="z-menu__item" tabindex="-1">
+    <span class="z-menu__icon"></span>
+    <span class="z-menu__text">Auto</span>
+    <span class="z-menu__switch" aria-hidden="true"></span>
+  </button>
+  <div class="z-menu__separator" role="separator"></div>
+  <div class="z-menu__group" role="group" aria-labelledby="models-list">
+    <div class="z-menu__label" id="models-list">Models</div>
+    <button type="button" role="menuitemradio" aria-checked="true" class="z-menu__item" tabindex="-1" value="aurora-3">
+      <span class="z-menu__icon" aria-hidden="true"><z-icon name="sparkles" size="14"></z-icon></span>
+      <span class="z-menu__text">Aurora 3</span>
+      <span class="z-menu__badge">Beta</span>
+      <span class="z-menu__icon z-menu__check" data-kind="checkbox" data-end aria-hidden="true"><z-icon name="check" size="14"></z-icon></span>
+    </button>
+    <button type="button" role="menuitemradio" aria-checked="false" class="z-menu__item" tabindex="-1" value="orbit">
+      <span class="z-menu__icon" aria-hidden="true"><z-icon name="cpu-chip" size="14"></z-icon></span>
+      <span class="z-menu__text">Orbit 5</span>
+      <span class="z-menu__icon z-menu__check" data-kind="checkbox" data-end aria-hidden="true"><z-icon name="check" size="14"></z-icon></span>
+    </button>
+  </div>
+  <div class="z-menu__separator" role="separator"></div>
+  <button type="button" role="menuitemcheckbox" aria-checked="true" class="z-menu__item" tabindex="-1">
+    <span class="z-menu__icon"><z-icon name="clock" size="14"></z-icon></span>
+    <span class="z-menu__text">Temporary chat</span>
+    <span class="z-menu__switch" aria-hidden="true"></span>
+  </button>
 </div>
   </div>
 </section>
@@ -403,6 +463,14 @@
   <div class="demo__stage">
 <div class="z-sources-block" data-open>
   <script type="application/json" data-props>{"items": [{"title": "Release process", "url": "https://example.com/release"}, {"title": "HTML contract", "url": "https://example.org/contract"}]}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="StackTrace" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">StackTrace</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-stack-trace">
+  <script type="application/json" data-props>{"error": "TypeError: Cannot read properties of undefined (reading 'map')\n    at ProjectList (http://localhost:5173/src/screens/Projects.tsx:42:19)\n    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom.js:11548:26)\n    at mountIndeterminateComponent (http://localhost:5173/node_modules/.vite/deps/react-dom.js:14926:21)\n    at loadProjects (http://localhost:5173/src/data/projects.ts:17:5)"}</script>
 </div>
   </div>
 </section>
@@ -452,6 +520,18 @@
     </dl>
   </div>
 </div>
+  </div>
+</section>
+<section class="z-card demo" data-component="VoiceInput" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">VoiceInput</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-voice-input" data-show-label data-max-duration="120"></div>
+  </div>
+</section>
+<section class="z-card demo" data-component="WebPreview" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">WebPreview</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-web-preview" data-viewports data-title="Example site" style="--z-web-preview-height: 260px"></div>
   </div>
 </section>
 </div>
@@ -610,6 +690,14 @@
 </div>
 <h2 class="page__group">charts</h2>
 <div class="page__grid">
+<section class="z-card demo" data-component="AnimatedNumber" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">AnimatedNumber</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<span class="z-animated-number" data-value="48250" data-locale="en-US">
+  <script type="application/json" data-props>{"format":{"style":"currency","currency":"USD","maximumFractionDigits":0}}</script>
+</span>
+  </div>
+</section>
 <section class="z-card demo" data-component="AreaChart" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">AreaChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -626,11 +714,43 @@
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="BulletChart" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">BulletChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-chart" data-type="bullet" data-title="Customer satisfaction" data-description="Score out of 100" data-x-label="Region" data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"label":"North","value":82,"target":85},{"label":"South","value":64,"target":75},{"label":"East","value":91,"target":80},{"label":"West","value":47,"target":70}],"ranges":[50,75,100],"rangeLabels":["Poor","Fair","Good"]}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="CategoryBar" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">CategoryBar</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-category-bar" data-label="Error budget" data-show-labels data-legend data-locale="en-US">
+  <script type="application/json" data-props>{"values":[40,30,20,10],"categories":["Healthy","Watch","At risk","Critical"],"colors":[4,1,2,3],"marker":{"value":62}}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="ComboChart" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ComboChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-chart" data-type="combo" data-title="Revenue and margin" data-description="Monthly, 2026" data-x-key="month" data-markers data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"month":"2026-01","revenue":42000,"margin":0.18},{"month":"2026-02","revenue":48000,"margin":0.21},{"month":"2026-03","revenue":45000,"margin":0.19},{"month":"2026-04","revenue":61000,"margin":0.24},{"month":"2026-05","revenue":66000,"margin":0.26},{"month":"2026-06","revenue":72000,"margin":0.28}],"series":[{"key":"revenue","label":"Revenue"},{"key":"margin","label":"Margin","type":"line","axis":"end"}],"valueFormat":{"style":"currency","currency":"USD","maximumFractionDigits":0},"y2Format":{"style":"percent"}}</script>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="DonutChart" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">DonutChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
 <div class="z-chart" data-type="donut" data-title="Storage" data-description="GB by type" data-x-key="label" data-locale="en-US">
   <script type="application/json" data-props>{"data":[{"label":"Media","value":412},{"label":"Documents","value":186},{"label":"Backups","value":132},{"label":"Other","value":58}],"series":[{"key":"value","label":"GB"}],"valueFormat":{"style":"unit","unit":"gigabyte"}}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="HeatmapChart" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">HeatmapChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-chart" data-type="heatmap" data-title="Support tickets" data-description="By weekday and hour" data-x-key="hour" data-y-key="day" data-x-label="Hour" data-y-label="Day" data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"day":"Mon","hour":"08","value":4},{"day":"Mon","hour":"09","value":7},{"day":"Mon","hour":"10","value":10},{"day":"Mon","hour":"11","value":12},{"day":"Mon","hour":"12","value":18},{"day":"Mon","hour":"13","value":19},{"day":"Mon","hour":"14","value":14},{"day":"Mon","hour":"15","value":13},{"day":"Mon","hour":"16","value":12},{"day":"Mon","hour":"17","value":10},{"day":"Mon","hour":"18","value":7},{"day":"Mon","hour":"19","value":4},{"day":"Tue","hour":"08","value":6},{"day":"Tue","hour":"09","value":11},{"day":"Tue","hour":"10","value":15},{"day":"Tue","hour":"11","value":18},{"day":"Tue","hour":"12","value":25},{"day":"Tue","hour":"13","value":26},{"day":"Tue","hour":"14","value":21},{"day":"Tue","hour":"15","value":20},{"day":"Tue","hour":"16","value":18},{"day":"Tue","hour":"17","value":15},{"day":"Tue","hour":"18","value":11},{"day":"Tue","hour":"19","value":6},{"day":"Wed","hour":"08","value":8},{"day":"Wed","hour":"09","value":15},{"day":"Wed","hour":"10","value":20},{"day":"Wed","hour":"11","value":24},{"day":"Wed","hour":"12","value":32},{"day":"Wed","hour":"13","value":33},{"day":"Wed","hour":"14","value":28},{"day":"Wed","hour":"15","value":27},{"day":"Wed","hour":"16","value":24},{"day":"Wed","hour":"17","value":20},{"day":"Wed","hour":"18","value":15},{"day":"Wed","hour":"19","value":8},{"day":"Thu","hour":"08","value":4},{"day":"Thu","hour":"09","value":7},{"day":"Thu","hour":"10","value":10},{"day":"Thu","hour":"11","value":12},{"day":"Thu","hour":"12","value":18},{"day":"Thu","hour":"13","value":19},{"day":"Thu","hour":"14","value":14},{"day":"Thu","hour":"15","value":13},{"day":"Thu","hour":"16","value":12},{"day":"Thu","hour":"17","value":10},{"day":"Thu","hour":"18","value":7},{"day":"Thu","hour":"19","value":4},{"day":"Fri","hour":"08","value":6},{"day":"Fri","hour":"09","value":11},{"day":"Fri","hour":"10","value":15},{"day":"Fri","hour":"11","value":18},{"day":"Fri","hour":"12","value":25},{"day":"Fri","hour":"13","value":26},{"day":"Fri","hour":"14","value":21},{"day":"Fri","hour":"15","value":20},{"day":"Fri","hour":"16","value":18},{"day":"Fri","hour":"17","value":15},{"day":"Fri","hour":"18","value":11},{"day":"Fri","hour":"19","value":6}],"series":[{"key":"value","label":"Tickets"}]}</script>
 </div>
   </div>
 </section>
@@ -647,6 +767,22 @@
   <div class="demo__stage">
 <div class="z-chart" data-type="pie" data-title="Storage share" data-x-key="label" data-patterns data-locale="en-US">
   <script type="application/json" data-props>{"data":[{"label":"Media","value":412},{"label":"Documents","value":186},{"label":"Backups","value":132},{"label":"Other","value":58}],"series":[{"key":"value","label":"GB"}]}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="RadarChart" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">RadarChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-chart" data-type="radar" data-title="Model comparison" data-x-key="axis" data-y-max="100" data-y-ticks="4" data-markers data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"axis":"Speed","a":82,"b":64},{"axis":"Range","a":58,"b":88},{"axis":"Comfort","a":71,"b":76},{"axis":"Safety","a":90,"b":81},{"axis":"Price","a":52,"b":72},{"axis":"Tech","a":86,"b":60}],"series":[{"key":"a","label":"Model A"},{"key":"b","label":"Model B"}]}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="ScatterChart" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ScatterChart</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-chart" data-type="scatter" data-title="Revenue and margin" data-description="Bubble size: employees" data-x-key="revenue" data-y-key="margin" data-size-key="staff" data-series-key="segment" data-label-key="name" data-x-label="Revenue" data-y-label="Margin" data-size-label="Employees" data-trend data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"name":"Acme","revenue":12,"margin":18,"staff":120,"segment":"SMB"},{"name":"Birch","revenue":21,"margin":24,"staff":210,"segment":"SMB"},{"name":"Cobalt","revenue":33,"margin":20,"staff":260,"segment":"SMB"},{"name":"Delta","revenue":46,"margin":27,"staff":410,"segment":"Enterprise"},{"name":"Ember","revenue":59,"margin":31,"staff":520,"segment":"Enterprise"},{"name":"Fjord","revenue":74,"margin":36,"staff":780,"segment":"Enterprise"}],"series":[{"key":"SMB","label":"SMB"},{"key":"Enterprise","label":"Enterprise"}],"xValueFormat":{"style":"currency","currency":"USD","maximumFractionDigits":0},"valueFormat":{"style":"unit","unit":"percent"}}</script>
 </div>
   </div>
 </section>
@@ -696,6 +832,19 @@
     </button>
   </span>
 </header>
+  </div>
+</section>
+<section class="z-card demo" data-component="ChatSearch" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ChatSearch</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div style="display: grid; gap: 12px; max-width: 420px">
+  <div class="z-chat-search" data-target="chat-search-demo" data-query="release"></div>
+  <ol id="chat-search-demo" class="z-chat-search-demo" style="display: grid; gap: 8px; margin: 0; padding: 0; list-style: none">
+    <li class="z-message"><div class="z-message__text">The release notes are ready for review.</div></li>
+    <li class="z-message"><div class="z-message__text">I added the notes about the new tokens.</div></li>
+    <li class="z-message"><div class="z-message__text">Can you check the release date?</div></li>
+  </ol>
+</div>
   </div>
 </section>
 <section class="z-card demo" data-component="Composer" data-behavior="dom">
@@ -922,6 +1071,35 @@
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="CardBanner" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">CardBanner</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-card-banner" data-position="top" data-tone="info">
+  <div class="z-card-banner__strip">
+    <span class="z-card-banner__icon" aria-hidden="true">
+      <z-icon name="clock" size="16"></z-icon>
+    </span>
+    <span class="z-card-banner__message">Available now, open to new projects</span>
+  </div>
+  <div class="z-card-banner__card">
+    <article class="z-card z-offer-card" data-variant="elevated" data-surface="elevated" data-padding="lg">
+      <div class="z-offer-card__head">
+        <div class="z-offer-card__heading">
+          <h3 class="z-offer-card__title">Amine Tiffrent</h3>
+          <div class="z-offer-card__meta">
+            <span class="z-offer-card__fact">
+              <z-icon name="map-pin" size="14"></z-icon>
+              Algiers
+            </span>
+          </div>
+        </div>
+        <p class="z-offer-card__aside">$20/hour</p>
+      </div>
+    </article>
+  </div>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="CardFooter" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">CardFooter</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -969,6 +1147,21 @@
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="CategoryTile" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">CategoryTile</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<a href="/hotels" class="z-category-tile" data-tone="accent">
+  <span class="z-category-tile__icon" aria-hidden="true">
+    <z-icon name="building-office" size="18"></z-icon>
+  </span>
+  <span class="z-category-tile__arrow" aria-hidden="true">
+    <z-icon name="arrow-up-right" size="14"></z-icon>
+  </span>
+  <span class="z-category-tile__title">Hotels</span>
+  <span class="z-category-tile__count">1.4k</span>
+</a>
+  </div>
+</section>
 <section class="z-card demo" data-component="CodeBlock" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">CodeBlock</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -994,6 +1187,23 @@ pnpm dev</code>
 <div role="separator" aria-orientation="horizontal" class="z-divider" data-orientation="horizontal" data-spacing="md" data-emphasis="subtle" data-label="true">
   <span class="z-divider__label">or</span>
 </div>
+  </div>
+</section>
+<section class="z-card demo" data-component="FeatureCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">FeatureCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article data-pattern="stars" data-align="center" class="z-card z-feature-card" data-variant="elevated" data-surface="elevated" data-tone="info" data-padding="none">
+  <div class="z-backdrop z-feature-card__cover" data-pattern="stars" data-intensity="medium" data-fade="none" data-tone="media" data-seed="3" style="--z-pattern-tile:url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;180&#x27; height=&#x27;180&#x27; viewBox=&#x27;0 0 180 180&#x27;%3E%3Ccircle cx=&#x27;129.6&#x27; cy=&#x27;7&#x27; r=&#x27;0.41&#x27; fill-opacity=&#x27;0.71&#x27;/%3E%3Ccircle cx=&#x27;86.6&#x27; cy=&#x27;87.6&#x27; r=&#x27;0.55&#x27; fill-opacity=&#x27;0.58&#x27;/%3E%3Ccircle cx=&#x27;35.1&#x27; cy=&#x27;15&#x27; r=&#x27;0.71&#x27; fill-opacity=&#x27;0.73&#x27;/%3E%3Ccircle cx=&#x27;158.4&#x27; cy=&#x27;58.3&#x27; r=&#x27;0.57&#x27; fill-opacity=&#x27;0.65&#x27;/%3E%3Ccircle cx=&#x27;94.8&#x27; cy=&#x27;149.7&#x27; r=&#x27;0.36&#x27; fill-opacity=&#x27;0.78&#x27;/%3E%3Ccircle cx=&#x27;55.9&#x27; cy=&#x27;168.6&#x27; r=&#x27;0.67&#x27; fill-opacity=&#x27;0.68&#x27;/%3E%3Ccircle cx=&#x27;27.8&#x27; cy=&#x27;66.2&#x27; r=&#x27;0.35&#x27; fill-opacity=&#x27;0.26&#x27;/%3E%3Ccircle cx=&#x27;86.1&#x27; cy=&#x27;155.4&#x27; r=&#x27;0.86&#x27; fill-opacity=&#x27;0.72&#x27;/%3E%3Ccircle cx=&#x27;105.2&#x27; cy=&#x27;104.7&#x27; r=&#x27;0.63&#x27; fill-opacity=&#x27;0.57&#x27;/%3E%3Ccircle cx=&#x27;150.9&#x27; cy=&#x27;74.3&#x27; r=&#x27;0.72&#x27; fill-opacity=&#x27;0.59&#x27;/%3E%3Ccircle cx=&#x27;139.7&#x27; cy=&#x27;154&#x27; r=&#x27;0.63&#x27; fill-opacity=&#x27;0.66&#x27;/%3E%3Cpath d=&#x27;M126 78.9L127 82.9L131 83.9L127 84.9L126 88.9L125 84.9L121 83.9L125 82.9Z&#x27; fill-opacity=&#x27;0.95&#x27;/%3E%3Cpath d=&#x27;M128.3 117.1L129.2 121L133.1 121.9L129.2 122.8L128.3 126.7L127.4 122.8L123.5 121.9L127.4 121Z&#x27; fill-opacity=&#x27;0.95&#x27;/%3E%3Ccircle cx=&#x27;10.2&#x27; cy=&#x27;11.9&#x27; r=&#x27;1&#x27; fill-opacity=&#x27;0.46&#x27;/%3E%3Ccircle cx=&#x27;97.2&#x27; cy=&#x27;52.2&#x27; r=&#x27;0.76&#x27; fill-opacity=&#x27;0.6&#x27;/%3E%3Ccircle cx=&#x27;70.4&#x27; cy=&#x27;136.1&#x27; r=&#x27;1.06&#x27; fill-opacity=&#x27;0.64&#x27;/%3E%3Ccircle cx=&#x27;135.1&#x27; cy=&#x27;138.6&#x27; r=&#x27;0.66&#x27; fill-opacity=&#x27;0.34&#x27;/%3E%3Ccircle cx=&#x27;124.3&#x27; cy=&#x27;139.3&#x27; r=&#x27;1.09&#x27; fill-opacity=&#x27;0.84&#x27;/%3E%3Ccircle cx=&#x27;-3.5&#x27; cy=&#x27;104.9&#x27; r=&#x27;1.06&#x27; fill-opacity=&#x27;0.74&#x27;/%3E%3Ccircle cx=&#x27;176.5&#x27; cy=&#x27;104.9&#x27; r=&#x27;1.06&#x27; fill-opacity=&#x27;0.74&#x27;/%3E%3Cpath d=&#x27;M56.9 108.4L57.7 111.8L61.1 112.6L57.7 113.4L56.9 116.8L56.1 113.4L52.7 112.6L56.1 111.8Z&#x27; fill-opacity=&#x27;0.95&#x27;/%3E%3Ccircle cx=&#x27;107.8&#x27; cy=&#x27;25.4&#x27; r=&#x27;0.76&#x27; fill-opacity=&#x27;0.4&#x27;/%3E%3Ccircle cx=&#x27;158.6&#x27; cy=&#x27;8.8&#x27; r=&#x27;0.42&#x27; fill-opacity=&#x27;0.5&#x27;/%3E%3Ccircle cx=&#x27;160.1&#x27; cy=&#x27;5.2&#x27; r=&#x27;0.43&#x27; fill-opacity=&#x27;0.42&#x27;/%3E%3Ccircle cx=&#x27;-1.2&#x27; cy=&#x27;94.2&#x27; r=&#x27;0.35&#x27; fill-opacity=&#x27;0.34&#x27;/%3E%3Ccircle cx=&#x27;178.8&#x27; cy=&#x27;94.2&#x27; r=&#x27;0.35&#x27; fill-opacity=&#x27;0.34&#x27;/%3E%3Ccircle cx=&#x27;116.8&#x27; cy=&#x27;113.4&#x27; r=&#x27;0.87&#x27; fill-opacity=&#x27;0.73&#x27;/%3E%3Ccircle cx=&#x27;22.6&#x27; cy=&#x27;34.7&#x27; r=&#x27;0.81&#x27; fill-opacity=&#x27;0.66&#x27;/%3E%3Ccircle cx=&#x27;104&#x27; cy=&#x27;131.1&#x27; r=&#x27;1.06&#x27; fill-opacity=&#x27;0.31&#x27;/%3E%3Ccircle cx=&#x27;173.6&#x27; cy=&#x27;35.1&#x27; r=&#x27;0.72&#x27; fill-opacity=&#x27;0.51&#x27;/%3E%3Ccircle cx=&#x27;99.3&#x27; cy=&#x27;50&#x27; r=&#x27;0.36&#x27; fill-opacity=&#x27;0.53&#x27;/%3E%3Ccircle cx=&#x27;140.3&#x27; cy=&#x27;60.6&#x27; r=&#x27;0.63&#x27; fill-opacity=&#x27;0.84&#x27;/%3E%3Ccircle cx=&#x27;14.2&#x27; cy=&#x27;18.5&#x27; r=&#x27;0.45&#x27; fill-opacity=&#x27;0.77&#x27;/%3E%3Ccircle cx=&#x27;138.8&#x27; cy=&#x27;151.1&#x27; r=&#x27;0.4&#x27; fill-opacity=&#x27;0.45&#x27;/%3E%3Ccircle cx=&#x27;46.9&#x27; cy=&#x27;24&#x27; r=&#x27;0.66&#x27; fill-opacity=&#x27;0.39&#x27;/%3E%3Ccircle cx=&#x27;3.4&#x27; cy=&#x27;98.4&#x27; r=&#x27;0.64&#x27; fill-opacity=&#x27;0.83&#x27;/%3E%3Ccircle cx=&#x27;183.4&#x27; cy=&#x27;98.4&#x27; r=&#x27;0.64&#x27; fill-opacity=&#x27;0.83&#x27;/%3E%3Ccircle cx=&#x27;161&#x27; cy=&#x27;162.5&#x27; r=&#x27;0.59&#x27; fill-opacity=&#x27;0.42&#x27;/%3E%3Ccircle cx=&#x27;36.7&#x27; cy=&#x27;138&#x27; r=&#x27;0.5&#x27; fill-opacity=&#x27;0.48&#x27;/%3E%3C/svg%3E&quot;);--z-pattern-size:180px">
+    <div class="z-backdrop__layer" aria-hidden="true"></div>
+    <div class="z-backdrop__content"></div>
+  </div>
+  <div class="z-feature-card__body">
+    <h3 class="z-feature-card__title">
+      <a class="z-card__link" href="/security">Fingerprint security</a>
+    </h3>
+    <p class="z-feature-card__description">Biometric sign-in keeps every account unique and safe.</p>
+  </div>
+</article>
   </div>
 </section>
 <section class="z-card demo" data-component="FormatByte" data-behavior="dom">
@@ -1079,6 +1289,43 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="OfferCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">OfferCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article class="z-card z-offer-card" data-variant="elevated" data-surface="elevated" data-padding="lg">
+  <div class="z-offer-card__head">
+    <div class="z-offer-card__heading">
+      <h3 class="z-offer-card__title">Landing page designer</h3>
+      <div class="z-offer-card__meta">
+        <span class="z-offer-card__fact">
+          <z-icon name="bookmark" size="14"></z-icon>
+          Saved 2 days ago
+        </span>
+        <span class="z-badge" data-tone="success" data-variant="soft" data-size="md">
+          <z-icon name="banknotes" size="12"></z-icon>
+          $600
+        </span>
+        <span class="z-badge" data-tone="info" data-variant="soft" data-size="md">
+          <z-icon name="clock" size="12"></z-icon>
+          1 week
+        </span>
+      </div>
+    </div>
+  </div>
+  <p class="z-offer-card__description">A clean, modern landing page for a dental SaaS product.</p>
+  <div class="z-offer-card__actions">
+    <button type="button" class="z-btn z-btn--primary" data-size="md">
+      <z-icon name="paper-airplane" size="16"></z-icon>
+      Apply
+    </button>
+    <button type="button" class="z-btn z-btn--danger" data-size="md">
+      <z-icon name="trash" size="16"></z-icon>
+      Remove
+    </button>
+  </div>
+</article>
+  </div>
+</section>
 <section class="z-card demo" data-component="Panel" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Panel</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -1102,6 +1349,145 @@ malaga" data-ignore-accents="">Un
     <span class="z-stat__value">48,120</span>
   </div>
 </section>
+  </div>
+</section>
+<section class="z-card demo" data-component="PricingCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">PricingCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article data-featured="true" class="z-card z-liquid z-pricing-card" data-variant="elevated" data-surface="glass" data-tone="info" data-glow="true" data-padding="lg">
+  <span class="z-pricing-card__blob" aria-hidden="true"></span>
+  <div class="z-pricing-card__head">
+    <h3 class="z-pricing-card__name">Professional</h3>
+    <span class="z-pricing-card__badge">Most popular</span>
+  </div>
+  <p class="z-pricing-card__price">
+    <span class="z-pricing-card__amount">$39</span>
+    <span class="z-pricing-card__period">/ month</span>
+  </p>
+  <ul class="z-pricing-card__features">
+    <li class="z-pricing-card__feature" data-included="">
+      <z-icon name="check-circle" size="18"></z-icon>
+      <span>
+        <span class="z-sr-only">Included: </span>
+        Unlimited projects
+      </span>
+    </li>
+    <li class="z-pricing-card__feature" data-included="">
+      <z-icon name="check-circle" size="18"></z-icon>
+      <span>
+        <span class="z-sr-only">Included: </span>
+        Priority support
+      </span>
+    </li>
+    <li class="z-pricing-card__feature">
+      <z-icon name="x-circle" size="18"></z-icon>
+      <span>
+        <span class="z-sr-only">Not included: </span>
+        Audit log
+      </span>
+    </li>
+  </ul>
+  <div class="z-pricing-card__action">
+    <button type="button" class="z-btn z-btn--primary" data-size="md">Choose Professional</button>
+  </div>
+</article>
+  </div>
+</section>
+<section class="z-card demo" data-component="PricingTable" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">PricingTable</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<section aria-label="Plans" class="z-pricing-table">
+  <div class="z-backdrop z-pricing-table__backdrop" data-pattern="mesh" data-intensity="strong" data-fade="none" data-seed="11" style="--z-mesh-x1:51%;--z-mesh-y1:53%;--z-mesh-c1:var(--z-chart-4);--z-mesh-x2:58%;--z-mesh-y2:81%;--z-mesh-c2:var(--z-accent);--z-mesh-x3:53%;--z-mesh-y3:59%;--z-mesh-c3:var(--z-chart-3);--z-mesh-x4:48%;--z-mesh-y4:80%;--z-mesh-c4:var(--z-chart-5)">
+    <div class="z-backdrop__layer" aria-hidden="true"></div>
+    <div class="z-backdrop__content">
+      <div class="z-pricing-table__plans">
+        <article class="z-card z-liquid z-pricing-card" data-variant="elevated" data-surface="glass" data-tone="success" data-padding="lg">
+          <span class="z-pricing-card__blob" aria-hidden="true"></span>
+          <div class="z-pricing-card__head">
+            <h3 class="z-pricing-card__name">Basic</h3>
+          </div>
+          <p class="z-pricing-card__price">
+            <span class="z-pricing-card__amount">$29</span>
+            <span class="z-pricing-card__period">/ month</span>
+          </p>
+          <ul class="z-pricing-card__features">
+            <li class="z-pricing-card__feature" data-included="">
+              <z-icon name="check-circle" size="18"></z-icon>
+              <span>
+                <span class="z-sr-only">Included: </span>
+                3 projects
+              </span>
+            </li>
+            <li class="z-pricing-card__feature">
+              <z-icon name="x-circle" size="18"></z-icon>
+              <span>
+                <span class="z-sr-only">Not included: </span>
+                Custom brands
+              </span>
+            </li>
+          </ul>
+          <div class="z-pricing-card__action">
+            <button type="button" class="z-btn z-btn--secondary" data-size="md">Choose Basic</button>
+          </div>
+        </article>
+        <article data-featured="true" class="z-card z-liquid z-pricing-card" data-variant="elevated" data-surface="glass" data-tone="info" data-glow="true" data-padding="lg">
+          <span class="z-pricing-card__blob" aria-hidden="true"></span>
+          <div class="z-pricing-card__head">
+            <h3 class="z-pricing-card__name">Professional</h3>
+            <span class="z-pricing-card__badge">Most popular</span>
+          </div>
+          <p class="z-pricing-card__price">
+            <span class="z-pricing-card__amount">$39</span>
+            <span class="z-pricing-card__period">/ month</span>
+          </p>
+          <ul class="z-pricing-card__features">
+            <li class="z-pricing-card__feature" data-included="">
+              <z-icon name="check-circle" size="18"></z-icon>
+              <span>
+                <span class="z-sr-only">Included: </span>
+                Unlimited projects
+              </span>
+            </li>
+            <li class="z-pricing-card__feature" data-included="">
+              <z-icon name="check-circle" size="18"></z-icon>
+              <span>
+                <span class="z-sr-only">Included: </span>
+                Custom brands
+              </span>
+            </li>
+          </ul>
+          <div class="z-pricing-card__action">
+            <button type="button" class="z-btn z-btn--primary" data-size="md">Choose Professional</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+  </div>
+</section>
+<section class="z-card demo" data-component="ProductCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">ProductCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article data-layout="bleed" class="z-card z-product-card" data-variant="elevated" data-surface="elevated" data-tone="info" data-padding="md">
+  <div data-placement="bleed" data-scrim="bottom" data-tint="true" class="z-aspect z-card__media" style="--z-aspect:1.7777777777777777">
+    <img src="/img/carousel/glacier.svg" alt="" loading="lazy" decoding="async"/>
+  </div>
+  <div class="z-product-card__body">
+    <span class="z-price z-product-card__price" data-size="lg">
+      <span class="z-price__current">$256</span>
+    </span>
+    <div class="z-product-card__heading">
+      <h3 class="z-product-card__title">
+        <a class="z-card__link" href="/shop/glacier">Glacier shell jacket</a>
+      </h3>
+    </div>
+    <p class="z-product-card__subtitle">Wind-proof, packable</p>
+    <div class="z-product-card__action">
+      <button type="button" class="z-btn z-btn--glass" data-size="md">Buy now</button>
+    </div>
+  </div>
+</article>
   </div>
 </section>
 <section class="z-card demo" data-component="Prose" data-behavior="none">
@@ -1237,6 +1623,59 @@ malaga" data-ignore-accents="">Un
     </ol>
   </section>
 </section>
+  </div>
+</section>
+<section class="z-card demo" data-component="BalanceCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">BalanceCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article class="z-balance-card" aria-label="Total balance">
+  <h2 class="z-balance-card__label">Total balance</h2>
+  <data class="z-balance-card__value" value="84250.8">$84,250
+    <span class="z-balance-card__fraction">.80</span>
+  </data>
+  <p class="z-balance-card__delta">
+    <span class="z-balance-card__chip">
+      <z-icon name="arrow-up-right" size="12"></z-icon>
+      +8.42%
+    </span>
+    +$6,540.20 this month
+  </p>
+  <span class="z-sparkline z-balance-card__trend" role="img" aria-label="Total balance: from 42 to 71, low 41, high 71" data-type="area" data-color="1" data-values="42,44,41,47,52,50,58,63,71" data-label="Total balance" data-locale="en-US">
+    <svg class="z-sparkline__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="z-sparkline__area" d="M0 90.23L12.5 84.483L25 93.103L37.5 75.862L50 61.494L62.5 67.241L75 44.253L87.5 29.885L100 6.897L100 100L87.5 100L75 100L62.5 100L50 100L37.5 100L25 100L12.5 100L0 100Z">
+    </path>
+    <path class="z-sparkline__line" d="M0 90.23L12.5 84.483L25 93.103L37.5 75.862L50 61.494L62.5 67.241L75 44.253L87.5 29.885L100 6.897">
+  </path>
+</svg>
+<span class="z-sparkline__end" aria-hidden="true" style="--x:1;--y:0.931"></span>
+</span>
+<ul class="z-balance-card__actions">
+<li>
+  <button type="button" class="z-balance-card__action">
+    <span class="z-balance-card__action-icon" aria-hidden="true">
+      <z-icon name="arrow-up-tray" size="18"></z-icon>
+    </span>
+    Send
+  </button>
+</li>
+<li>
+  <button type="button" class="z-balance-card__action">
+    <span class="z-balance-card__action-icon" aria-hidden="true">
+      <z-icon name="arrow-down-tray" size="18"></z-icon>
+    </span>
+    Request
+  </button>
+</li>
+<li>
+  <button type="button" class="z-balance-card__action">
+    <span class="z-balance-card__action-icon" aria-hidden="true">
+      <z-icon name="plus" size="18"></z-icon>
+    </span>
+    Top up
+  </button>
+</li>
+</ul>
+</article>
   </div>
 </section>
 <section class="z-card demo" data-component="BarList" data-behavior="dom">
@@ -1586,6 +2025,35 @@ malaga" data-ignore-accents="">Un
 </section>
   </div>
 </section>
+<section class="z-card demo" data-component="PaymentCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">PaymentCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<article aria-label="Card ending in 4242" class="z-card z-payment-card" data-variant="elevated" data-surface="metal" data-tone="accent" data-grain="true" data-padding="lg">
+  <div class="z-payment-card__top">
+    <span class="z-payment-card__issuer">zuix bank</span>
+    <span class="z-payment-card__contactless" aria-hidden="true">
+      <z-icon name="wifi" size="20"></z-icon>
+    </span>
+  </div>
+  <span class="z-payment-card__chip" aria-hidden="true"></span>
+  <p class="z-payment-card__number">
+    <span aria-hidden="true">•••• •••• •••• </span>
+    <span class="z-sr-only">Card ending in </span>
+    4242
+  </p>
+  <div class="z-payment-card__bottom">
+    <span class="z-payment-card__field">
+      <span class="z-payment-card__caption">Card holder</span>
+      Ana Ruiz
+    </span>
+    <span class="z-payment-card__field">
+      <span class="z-payment-card__caption">Expires</span>
+      08/29
+    </span>
+  </div>
+</article>
+  </div>
+</section>
 <section class="z-card demo" data-component="ProgressGoal" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">ProgressGoal</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -1596,6 +2064,37 @@ malaga" data-ignore-accents="">Un
   <header class="demo__head"><h3 class="demo__name">Tracker</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
 <div class="z-tracker" data-label="API" data-days='[{"status":"ok","label":"Nov 1"},{"status":"ok","label":"Nov 2"},{"status":"warning","label":"Nov 3","note":"12 min"},{"status":"ok","label":"Nov 4"},{"status":"error","label":"Nov 5","note":"41 min"},{"status":"ok","label":"Nov 6"},{"status":"maintenance","label":"Nov 7"},{"status":"ok","label":"Nov 8"}]'></div>
+  </div>
+</section>
+<section class="z-card demo" data-component="Widget" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Widget</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<section class="z-dashboard-grid__item z-liquid z-widget" data-id="revenue" data-name="Revenue" aria-labelledby="widget-demo-title" style="max-width: 360px">
+  <header class="z-dashboard-grid__head">
+    <div class="z-dashboard-grid__titles">
+      <h2 class="z-dashboard-grid__title" id="widget-demo-title">Revenue</h2>
+      <p class="z-dashboard-grid__description">Last 30 days</p>
+    </div>
+    <div class="z-dashboard-grid__actions">
+      <button type="button" class="z-btn z-btn--icon z-btn--ghost" data-size="sm" aria-label="Revenue options" title="Revenue options" aria-haspopup="menu" aria-expanded="false" data-z-open="#widget-demo-menu" data-z-placement="bottom-end">
+        <z-icon name="ellipsis-horizontal" size="16"></z-icon>
+      </button>
+    </div>
+  </header>
+  <div class="z-dashboard-grid__body">
+    <div class="z-widget__body" data-status="ready">
+      <div class="z-stat z-liquid" data-variant="glass">
+        <span class="z-stat__head"><span class="z-stat__label">Revenue</span></span>
+        <span class="z-stat__value">$48.2k</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="widget-demo-menu" popover class="z-liquid z-menu" role="menu" aria-label="Revenue options" data-size="md">
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1"><span class="z-menu__icon"><z-icon name="arrow-path" size="14"></z-icon></span><span class="z-menu__text">Refresh</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-danger><span class="z-menu__icon"><z-icon name="trash" size="14"></z-icon></span><span class="z-menu__text">Remove</span></button>
+</div>
   </div>
 </section>
 </div>
@@ -1715,6 +2214,36 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="DataView" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">DataView</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-dataview" data-layout="grid" style="--z-dataview-min:180px">
+  <div class="z-dataview__bar">
+    <div role="radiogroup" aria-label="Layout" class="z-segmented z-dataview__switch" data-size="sm">
+      <button type="button" role="radio" aria-checked="false" data-state="off" value="list" tabindex="-1" class="z-segmented__item">
+        <z-icon name="list-bullet" size="14"></z-icon>
+        <span class="z-segmented__label">List</span>
+      </button>
+      <button type="button" role="radio" aria-checked="true" data-state="on" value="grid" tabindex="0" class="z-segmented__item">
+        <z-icon name="squares-2x2" size="14"></z-icon>
+        <span class="z-segmented__label">Grid</span>
+      </button>
+    </div>
+  </div>
+  <ul class="z-dataview__items" aria-label="Projects">
+    <li class="z-dataview__item">
+      <div class="z-card" data-variant="elevated" data-padding="sm">Atlas</div>
+    </li>
+    <li class="z-dataview__item">
+      <div class="z-card" data-variant="elevated" data-padding="sm">Borealis</div>
+    </li>
+    <li class="z-dataview__item">
+      <div class="z-card" data-variant="elevated" data-padding="sm">Cirrus</div>
+    </li>
+  </ul>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="DescriptionList" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">DescriptionList</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -1813,6 +2342,29 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="OverflowList" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">OverflowList</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-overflow-list" role="group" aria-label="Sections" data-more-label="{count} more" style="max-width: 340px">
+  <div class="z-overflow-list__item" data-id="home"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Home</span></button></div>
+  <div class="z-overflow-list__item" data-id="projects"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Projects</span></button></div>
+  <div class="z-overflow-list__item" data-id="reports"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Reports</span></button></div>
+  <div class="z-overflow-list__item" data-id="billing"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Billing</span></button></div>
+  <div class="z-overflow-list__item" data-id="members"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Members</span></button></div>
+  <div class="z-overflow-list__item" data-id="settings"><button type="button" class="z-btn z-btn--ghost" data-size="sm"><span class="z-overflow-list__text">Settings</span></button></div>
+  <button type="button" class="z-btn z-btn--ghost z-overflow-list__more" data-size="sm" aria-haspopup="menu" aria-expanded="false" data-z-open="#overflow-menu" data-z-placement="bottom-end" aria-label="0 more" data-overflow><span class="z-overflow-list__count">+0</span></button>
+</div>
+
+<div id="overflow-menu" popover class="z-liquid z-menu" role="menu" aria-label="More sections" data-size="md">
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="home" hidden><span class="z-menu__text">Home</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="projects" hidden><span class="z-menu__text">Projects</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="reports" hidden><span class="z-menu__text">Reports</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="billing" hidden><span class="z-menu__text">Billing</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="members" hidden><span class="z-menu__text">Members</span></button>
+  <button type="button" role="menuitem" class="z-menu__item" tabindex="-1" data-overflow-for="settings" hidden><span class="z-menu__text">Settings</span></button>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="PriceBreakdown" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">PriceBreakdown</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -1871,6 +2423,23 @@ malaga" data-ignore-accents="">Un
   <div class="z-progress__track" role="progressbar" aria-label="Upload progress" aria-valuemin="0">
     <div class="z-progress__fill" style="--z-progress-value:0%"></div>
   </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="RangeHistogram" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">RangeHistogram</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-range-histogram" aria-hidden="true">
+  <span class="z-range-histogram__bar" style="--z-bar:0.1"></span>
+  <span class="z-range-histogram__bar" style="--z-bar:0.25"></span>
+  <span class="z-range-histogram__bar" data-in="" style="--z-bar:0.45"></span>
+  <span class="z-range-histogram__bar" data-in="" style="--z-bar:0.7"></span>
+  <span class="z-range-histogram__bar" data-in="" style="--z-bar:1"></span>
+  <span class="z-range-histogram__bar" data-in="" style="--z-bar:0.9"></span>
+  <span class="z-range-histogram__bar" data-in="" style="--z-bar:0.6"></span>
+  <span class="z-range-histogram__bar" style="--z-bar:0.35"></span>
+  <span class="z-range-histogram__bar" style="--z-bar:0.2"></span>
+  <span class="z-range-histogram__bar" style="--z-bar:0.1"></span>
 </div>
   </div>
 </section>
@@ -2047,6 +2616,25 @@ malaga" data-ignore-accents="">Un
     </ul>
   </div>
 </div>
+  </div>
+</section>
+<section class="z-card demo" data-component="StatGroup" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">StatGroup</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<dl class="z-stat-group" data-variant="tiles" data-align="center">
+  <div class="z-stat-group__item">
+    <dt class="z-stat-group__label">Countries</dt>
+    <dd class="z-stat-group__value">28</dd>
+  </div>
+  <div class="z-stat-group__item">
+    <dt class="z-stat-group__label">Exhibitions</dt>
+    <dd class="z-stat-group__value">10</dd>
+  </div>
+  <div class="z-stat-group__item">
+    <dt class="z-stat-group__label">Rating</dt>
+    <dd class="z-stat-group__value">4.9</dd>
+  </div>
+</dl>
   </div>
 </section>
 <section class="z-card demo" data-component="StatTile" data-behavior="none">
@@ -2285,6 +2873,26 @@ malaga" data-ignore-accents="">Un
 </p>
   </div>
 </section>
+<section class="z-card demo" data-component="Wallpaper" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Wallpaper</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div style="border-radius:16px" class="z-wallpaper" data-glass="emerald">
+  <div aria-hidden="true" class="z-backdrop z-wallpaper__scene" data-pattern="triangles" data-intensity="strong" data-fade="none" data-seed="emerald" data-animated="" data-motion="parallax" style="--z-pattern-tile:url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; width=&#x27;200&#x27; height=&#x27;200&#x27; viewBox=&#x27;0 0 200 200&#x27;%3E%3Cpath d=&#x27;M171.7 87.9L173.8 91.5L169.6 91.5Z&#x27; fill-opacity=&#x27;0.43&#x27;/%3E%3Cpath d=&#x27;M28.7 53.1L33.2 60.8L24.3 60.8Z&#x27; fill-opacity=&#x27;0.56&#x27;/%3E%3Cpath d=&#x27;M133.4 156.4L138.2 164.7L128.6 164.7Z&#x27; fill-opacity=&#x27;0.41&#x27;/%3E%3Cpath d=&#x27;M58.5 13L61.8 18.7L55.3 18.7Z&#x27; fill-opacity=&#x27;0.56&#x27;/%3E%3Cpath d=&#x27;M160.9 155.8L164 161.2L157.8 161.2Z&#x27; fill-opacity=&#x27;0.59&#x27;/%3E%3Cpath d=&#x27;M126.3 179.7L130.5 186.9L122.2 186.9Z&#x27; fill-opacity=&#x27;0.65&#x27;/%3E%3Cpath d=&#x27;M185.4 56.9L189.1 63.5L181.6 63.5Z&#x27; fill-opacity=&#x27;0.85&#x27;/%3E%3Cpath d=&#x27;M53.8 82.5L56.5 87.3L51.1 87.3Z&#x27; fill-opacity=&#x27;0.44&#x27;/%3E%3Cpath d=&#x27;M185.5 -4.8L190.3 3.5L180.7 3.5Z&#x27; fill-opacity=&#x27;0.65&#x27;/%3E%3Cpath d=&#x27;M185.5 195.2L190.3 203.5L180.7 203.5Z&#x27; fill-opacity=&#x27;0.65&#x27;/%3E%3Cpath d=&#x27;M49 132.6L52.8 139.3L45.1 139.3Z&#x27; fill-opacity=&#x27;0.82&#x27;/%3E%3Cpath d=&#x27;M189.9 64.2L194.9 72.9L184.8 72.9Z&#x27; fill-opacity=&#x27;0.9&#x27;/%3E%3Cpath d=&#x27;M-9.1 40.4L-4.4 48.5L-13.8 48.5Z&#x27; fill-opacity=&#x27;0.54&#x27;/%3E%3Cpath d=&#x27;M190.9 40.4L195.6 48.5L186.2 48.5Z&#x27; fill-opacity=&#x27;0.54&#x27;/%3E%3Cpath d=&#x27;M73.9 132.1L77 137.5L70.8 137.5Z&#x27; fill-opacity=&#x27;0.77&#x27;/%3E%3Cpath d=&#x27;M138.2 39.9L141.8 46.2L134.5 46.2Z&#x27; fill-opacity=&#x27;0.59&#x27;/%3E%3Cpath d=&#x27;M192.8 48.6L195.8 53.8L189.8 53.8Z&#x27; fill-opacity=&#x27;0.82&#x27;/%3E%3Cpath d=&#x27;M195 119.7L197.1 123.3L193 123.3Z&#x27; fill-opacity=&#x27;0.77&#x27;/%3E%3Cpath d=&#x27;M130.7 119.3L133.6 124.3L127.8 124.3Z&#x27; fill-opacity=&#x27;0.77&#x27;/%3E%3C/svg%3E&quot;);--z-pattern-size:200px">
+    <div class="z-backdrop__layer" aria-hidden="true"></div>
+    <div class="z-backdrop__content"></div>
+  </div>
+  <div class="z-wallpaper__glass" aria-hidden="true"></div>
+  <div class="z-wallpaper__content">
+    <div style="padding:64px 32px">
+      <p>
+        <strong>Welcome back</strong>
+      </p>
+      <p>Your workspace is ready.</p>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
 </div>
 <h2 class="page__group">feedback</h2>
 <div class="page__grid">
@@ -2440,6 +3048,14 @@ malaga" data-ignore-accents="">Un
 <span class="z-spinner" data-size="md" data-tone="accent" role="status" aria-label="Loading"></span>
   </div>
 </section>
+<section class="z-card demo" data-component="TopProgress" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">TopProgress</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div style="position: relative; height: 24px">
+  <div class="z-top-progress" data-inline data-value="64" data-announce="false"></div>
+</div>
+  </div>
+</section>
 </div>
 <h2 class="page__group">forms</h2>
 <div class="page__grid">
@@ -2447,6 +3063,14 @@ malaga" data-ignore-accents="">Un
   <header class="demo__head"><h3 class="demo__name">Calendar</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
 <div class="z-calendar" id="due-calendar" data-mode="single" data-locale="en-US" data-week-start="0" data-value="2026-11-13" data-min="2026-11-05" data-max="2026-12-20"></div>
+  </div>
+</section>
+<section class="z-card demo" data-component="Cascader" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Cascader</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-cascader" data-searchable data-clearable data-name="location" data-label="Location">
+  <script type="application/json" data-props>{"options": [{"value": "es", "label": "Spain", "children": [{"value": "md", "label": "Madrid", "children": [{"value": "mad", "label": "Madrid"}, {"value": "alc", "label": "Alcalá de Henares"}]}, {"value": "ct", "label": "Catalonia", "children": [{"value": "bcn", "label": "Barcelona"}, {"value": "gir", "label": "Girona"}]}]}, {"value": "pt", "label": "Portugal", "children": [{"value": "lis", "label": "Lisbon", "children": [{"value": "lis-c", "label": "Lisbon"}, {"value": "sin", "label": "Sintra"}]}]}], "value": ["es", "md", "alc"], "levelLabels": ["Country", "Region", "City"]}</script>
+</div>
   </div>
 </section>
 <section class="z-card demo" data-component="Checkbox" data-behavior="dom">
@@ -2880,6 +3504,17 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="DateTimeRangePicker" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">DateTimeRangePicker</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<span class="z-select z-dtrange" data-picker id="window" data-size="md" data-block data-name="window" data-time-zone data-time-zones="UTC,Europe/Madrid,America/New_York,Asia/Tokyo" data-locale="en-US" data-hour-cycle="24" data-today="2026-11-25" data-presets='[{"label":"Today","value":"today"},{"label":"Next 7 days","value":"next-7-days"}]'>
+  <button type="button" class="z-select__control" aria-haspopup="dialog" aria-expanded="false" aria-controls="window-panel" data-state="closed"><span class="z-sr-only">Maintenance window</span><span class="z-select__value"></span></button>
+  <span class="z-select__chevron"><z-icon name="calendar-date-range" size="16"></z-icon></span>
+  <input type="text" class="z-native-input" aria-hidden="true" tabindex="-1" name="window" value="2026-11-28T22:00+01:00[Europe/Madrid]/2026-11-29T02:00+01:00[Europe/Madrid]">
+</span>
+<div id="window-panel" popover="manual" class="z-liquid z-popover z-datepicker__panel z-dtrange__panel" role="dialog" aria-label="Choose date and time range"></div>
+  </div>
+</section>
 <section class="z-card demo" data-component="Editable" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">Editable</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -3085,6 +3720,27 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="MaskedInput" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">MaskedInput</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<span class="z-masked" data-size="md" data-mask="phone">
+  <span class="z-masked__format" id="_R_0_-format">Format: (___) ___-____</span>
+  <span class="z-input" data-size="md">
+    <input aria-label="Phone" aria-describedby="_R_0_-format" type="text" class="z-input__control" inputMode="numeric" autoComplete="tel-national" spellCheck="false" autoCorrect="off" value="(555) 123-4567"/>
+  </span>
+  <input type="hidden" name="phone" value="5551234567"/>
+</span>
+  </div>
+</section>
+<section class="z-card demo" data-component="Mentions" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Mentions</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-mentions" id="mentions-demo">
+  <textarea class="z-textarea" aria-label="Comment" placeholder="Type @ or #" rows="3"></textarea>
+  <script type="application/json" data-props>{"sources": [{"trigger": "@", "label": "People", "items": [{"id": "u1", "label": "Ana López", "description": "Design"}, {"id": "u2", "label": "Bruno Díaz", "description": "Engineering"}, {"id": "u3", "label": "Carla Ruiz", "description": "Support"}]}, {"trigger": "#", "label": "Channels", "items": [{"id": "c1", "label": "releases"}, {"id": "c2", "label": "design"}]}]}</script>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="MonthPicker" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">MonthPicker</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -3177,6 +3833,12 @@ malaga" data-ignore-accents="">Un
     </div>
   </div>
 </div>
+  </div>
+</section>
+<section class="z-card demo" data-component="QuarterPicker" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">QuarterPicker</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-quarterpicker" data-name="quarter" data-label="Fiscal quarter" data-locale="en-US" data-today="2026-11-25" data-min="2024-Q1" data-max="2027-Q4" data-value="2026-Q4"></div>
   </div>
 </section>
 <section class="z-card demo" data-component="Radio" data-behavior="dom">
@@ -3399,11 +4061,37 @@ malaga" data-ignore-accents="">Un
 <div id="start-time-panel" popover="manual" class="z-liquid z-popover z-timepicker__panel" role="dialog" aria-label="Choose time"></div>
   </div>
 </section>
+<section class="z-card demo" data-component="TimeRangePicker" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">TimeRangePicker</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-timerange" role="group" aria-label="Opening hours" data-size="md" data-name="hours">
+  <div class="z-input z-datefield z-timefield z-timepicker" id="hours-start" role="group" aria-label="Start time" data-size="md" data-locale="en-US" data-granularity="minute" data-value="09:00">
+    <button type="button" class="z-input__action z-timepicker__trigger" aria-label="Start time" title="Start time" aria-haspopup="dialog" aria-expanded="false" aria-controls="hours-start-panel"><z-icon name="clock" size="16"></z-icon></button>
+  </div>
+  <div id="hours-start-panel" popover="manual" class="z-liquid z-popover z-timepicker__panel" role="dialog" aria-label="Start time"></div>
+  <span class="z-timerange__sep" aria-hidden="true"><z-icon name="arrow-right" size="16"></z-icon></span>
+  <div class="z-input z-datefield z-timefield z-timepicker" id="hours-end" role="group" aria-label="End time" data-size="md" data-locale="en-US" data-granularity="minute" data-value="17:30">
+    <button type="button" class="z-input__action z-timepicker__trigger" aria-label="End time" title="End time" aria-haspopup="dialog" aria-expanded="false" aria-controls="hours-end-panel"><z-icon name="clock" size="16"></z-icon></button>
+  </div>
+  <div id="hours-end-panel" popover="manual" class="z-liquid z-popover z-timepicker__panel" role="dialog" aria-label="End time"></div>
+  <span class="z-timerange__meta" aria-live="polite"></span>
+  <input type="text" class="z-native-input" aria-hidden="true" tabindex="-1" name="hours" value="09:00/17:30">
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="TransferList" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">TransferList</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
 <div class="z-transfer" data-searchable data-name="members">
   <script type="application/json" data-props>{"items": [{"value": "ana", "label": "Ana Torres", "description": "Design"}, {"value": "ben", "label": "Ben Okafor", "description": "Engineering"}, {"value": "chen", "label": "Chen Wei", "description": "Engineering"}, {"value": "dara", "label": "Dara Singh", "description": "Product", "disabled": true}, {"value": "eli", "label": "Eli Moreau", "description": "Support"}, {"value": "femi", "label": "Femi Adeyemi", "description": "Sales"}], "value": ["chen"], "labels": {"source": "People", "target": "Team"}}</script>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="TreeSelect" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">TreeSelect</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-treeselect" data-clearable data-name="team" data-label="Team" data-value="infra">
+  <script type="application/json" data-props>{"nodes": [{"value": "eng", "label": "Engineering", "children": [{"value": "web", "label": "Web"}, {"value": "mobile", "label": "Mobile"}, {"value": "platform", "label": "Platform", "children": [{"value": "infra", "label": "Infrastructure"}, {"value": "data", "label": "Data"}]}]}, {"value": "design", "label": "Design", "children": [{"value": "brand", "label": "Brand"}, {"value": "product", "label": "Product design"}]}, {"value": "sales", "label": "Sales", "disabled": true}]}</script>
 </div>
   </div>
 </section>
@@ -3444,6 +4132,12 @@ malaga" data-ignore-accents="">Un
 </div>
 <h2 class="page__group">media</h2>
 <div class="page__grid">
+<section class="z-card demo" data-component="AudioPlayer" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">AudioPlayer</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-audio-player" data-title="Design systems at scale" data-subtitle="Episode 12" data-duration="1834" data-peaks="3 5 8 6 9 4 3 7 9 6 4 2 5 8 7 3 4 6 8 9 7 5 3 2 4 6 9 8 6 4 3 5" style="max-width: 560px"></div>
+  </div>
+</section>
 <section class="z-card demo" data-component="CompareSlider" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">CompareSlider</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -3572,6 +4266,12 @@ malaga" data-ignore-accents="">Un
 </div>
   </div>
 </section>
+<section class="z-card demo" data-component="Waveform" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Waveform</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-waveform" data-duration="42" data-position="12" data-label="Seek interview" data-peaks="3 5 8 6 9 4 3 7 9 6 4 2 5 8 7 3 4 6 8 9 7 5 3 2 4 6 9 8 6 4 3 5" style="max-width: 420px"></div>
+  </div>
+</section>
 </div>
 <h2 class="page__group">navigation</h2>
 <div class="page__grid">
@@ -3601,6 +4301,28 @@ malaga" data-ignore-accents="">Un
       <div class="z-accordion__body">Yes, from the billing page.</div>
     </div>
   </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="Affix" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Affix</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-affix" data-side="top" style="--z-affix-offset:8px">
+  <div role="toolbar" aria-label="Filters" aria-orientation="horizontal" class="z-toolbar z-liquid" data-variant="glass" data-size="md">
+    <button type="button" class="z-btn z-btn--secondary" data-size="sm">
+      <z-icon name="funnel" size="14"></z-icon>
+      Filters
+    </button>
+  </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="BackToTop" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">BackToTop</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div id="btt-demo" tabindex="0" role="region" aria-label="Changelog" style="max-height: 200px; overflow: auto">
+  <p style="min-height: 600px">Scroll this panel to bring the button up.</p>
+  <div class="z-back-to-top" data-threshold="120" data-show-label data-label="Back to top"></div>
 </div>
   </div>
 </section>
@@ -3815,6 +4537,26 @@ malaga" data-ignore-accents="">Un
 </ol>
   </div>
 </section>
+<section class="z-card demo" data-component="TableOfContents" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">TableOfContents</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 16px">
+  <div id="toc-demo-article" tabindex="0" role="region" aria-label="Release notes" style="max-height: 220px; overflow: auto">
+    <h3 id="toc-intro">Introduction</h3>
+    <p style="min-height: 180px">Why the release exists.</p>
+    <h3 id="toc-install">Install</h3>
+    <p style="min-height: 180px">Package manager and versions.</p>
+    <h4 id="toc-peer">Peer dependencies</h4>
+    <p style="min-height: 180px">React is optional.</p>
+    <h3 id="toc-usage">Usage</h3>
+    <p style="min-height: 180px">Import the styles first.</p>
+  </div>
+  <div class="z-toc" data-label="On this page" data-active="toc-intro">
+    <script type="application/json" data-props>{"items": [{"id": "toc-intro", "label": "Introduction", "level": 3}, {"id": "toc-install", "label": "Install", "level": 3}, {"id": "toc-peer", "label": "Peer dependencies", "level": 4}, {"id": "toc-usage", "label": "Usage", "level": 3}]}</script>
+  </div>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="Tabs" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">Tabs</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -3916,6 +4658,198 @@ malaga" data-ignore-accents="">Un
 </div>
 <h2 class="page__group">nodes</h2>
 <div class="page__grid">
+<section class="z-card demo" data-component="DeviceSummary" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">DeviceSummary</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-device">
+  <span class="z-device__media" aria-hidden="true">
+    <z-icon name="server-stack" size="22"></z-icon>
+  </span>
+  <div class="z-device__text">
+    <span class="z-device__title">Managed switch · 8× 2.5G</span>
+    <span class="z-device__address">
+      <span class="z-device__ip">
+        <span class="z-redact" data-sensitive="ip">10.0.99.2</span>
+      </span>
+      <span class="z-device__sep" aria-hidden="true"> · </span>
+      <span class="z-device__host">
+        <span class="z-redact" data-sensitive="domain">switch.internal</span>
+      </span>
+    </span>
+    <span class="z-device__meta">Switch OS 7.1</span>
+  </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="DiagramLegend" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">DiagramLegend</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<section class="z-diagram-legend">
+  <h3 class="z-diagram-legend__title">Legend</h3>
+  <ul class="z-diagram-legend__list" role="list">
+    <li class="z-diagram-legend__item" data-type="line">
+      <span class="z-diagram-legend__key">
+        <svg class="z-diagram-legend__swatch" viewBox="0 0 44 14" width="44" height="14" aria-hidden="true" focusable="false">
+          <g class="z-edge" data-double="" style="--z-edge-width:5.5px">
+            <path class="z-edge__path" d="M 3 7 L 41 7">
+          </path>
+          <path class="z-edge__core" d="M 3 7 L 41 7">
+        </path>
+      </g>
+    </svg>
+  </span>
+  <span class="z-diagram-legend__label">
+    <span class="z-sr-only">Double line: </span>
+    802.1Q trunk (tagged VLANs)
+  </span>
+</li>
+<li class="z-diagram-legend__item" data-type="line">
+  <span class="z-diagram-legend__key">
+    <svg class="z-diagram-legend__swatch" viewBox="0 0 44 14" width="44" height="14" aria-hidden="true" focusable="false">
+      <g class="z-edge" data-color="" style="--z-edge-color:var(--z-chart-1)">
+        <path class="z-edge__path" d="M 3 7 L 41 7">
+      </path>
+    </g>
+  </svg>
+</span>
+<span class="z-diagram-legend__label">
+  <span class="z-sr-only">Solid line: </span>
+  Access port, colored by VLAN
+</span>
+</li>
+<li class="z-diagram-legend__item" data-type="line">
+<span class="z-diagram-legend__key">
+  <svg class="z-diagram-legend__swatch" viewBox="0 0 44 14" width="44" height="14" aria-hidden="true" focusable="false">
+    <g class="z-edge" data-tone="danger">
+      <path class="z-edge__path" d="M 3 7 L 41 7">
+    </path>
+  </g>
+</svg>
+</span>
+<span class="z-diagram-legend__label">
+<span class="z-sr-only">Solid line: </span>
+WAN uplink
+</span>
+</li>
+<li class="z-diagram-legend__item" data-type="line">
+<span class="z-diagram-legend__key">
+<svg class="z-diagram-legend__swatch" viewBox="0 0 44 14" width="44" height="14" aria-hidden="true" focusable="false">
+  <g class="z-edge" data-dash="dashed" style="--z-edge-dash:6 4.4">
+    <path class="z-edge__path" d="M 3 7 L 41 7">
+  </path>
+</g>
+</svg>
+</span>
+<span class="z-diagram-legend__label">
+<span class="z-sr-only">Dashed line: </span>
+KVM console
+</span>
+</li>
+<li class="z-diagram-legend__item" data-type="width">
+<span class="z-diagram-legend__label">Line width</span>
+<span class="z-diagram-legend__widths">
+<span class="z-diagram-legend__width">
+<svg class="z-diagram-legend__swatch" viewBox="0 0 28 14" width="28" height="14" aria-hidden="true" focusable="false">
+  <g class="z-edge" data-tone="accent" style="--z-edge-width:5.5px">
+    <path class="z-edge__path" d="M 3 7 L 25 7">
+  </path>
+</g>
+</svg>
+<span class="z-diagram-legend__value">10G</span>
+</span>
+<span class="z-diagram-legend__width">
+<svg class="z-diagram-legend__swatch" viewBox="0 0 28 14" width="28" height="14" aria-hidden="true" focusable="false">
+<g class="z-edge" data-tone="accent" style="--z-edge-width:3px">
+  <path class="z-edge__path" d="M 3 7 L 25 7">
+</path>
+</g>
+</svg>
+<span class="z-diagram-legend__value">2.5G</span>
+</span>
+<span class="z-diagram-legend__width">
+<svg class="z-diagram-legend__swatch" viewBox="0 0 28 14" width="28" height="14" aria-hidden="true" focusable="false">
+<g class="z-edge" data-tone="accent">
+<path class="z-edge__path" d="M 3 7 L 25 7">
+</path>
+</g>
+</svg>
+<span class="z-diagram-legend__value">1G</span>
+</span>
+<span class="z-diagram-legend__width">
+<svg class="z-diagram-legend__swatch" viewBox="0 0 28 14" width="28" height="14" aria-hidden="true" focusable="false">
+<g class="z-edge" data-tone="accent" style="--z-edge-width:1.25px">
+<path class="z-edge__path" d="M 3 7 L 25 7">
+</path>
+</g>
+</svg>
+<span class="z-diagram-legend__value">100M</span>
+</span>
+</span>
+</li>
+<li class="z-diagram-legend__item" data-type="zone">
+<span class="z-diagram-legend__key">
+<span class="z-diagram-legend__zone" aria-hidden="true" style="--z-zone-color:var(--z-chart-2)"></span>
+</span>
+<span class="z-diagram-legend__label">
+<span class="z-sr-only">Zone: </span>
+VLAN 20 · DMZ
+</span>
+</li>
+<li class="z-diagram-legend__item" data-type="symbol">
+<span class="z-diagram-legend__key">
+<span class="z-diagram-legend__chip" aria-hidden="true">LAN</span>
+</span>
+<span class="z-diagram-legend__label">only from LAN or VPN</span>
+</li>
+<li class="z-diagram-legend__item" data-type="symbol">
+<span class="z-diagram-legend__key">
+<span class="z-diagram-legend__symbol z-port__vlans" aria-hidden="true">
+<span class="z-port__vlan" data-untagged="" style="--z-vlan-color:var(--z-chart-1)"></span>
+<span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-2)"></span>
+<span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-4)"></span>
+</span>
+</span>
+<span class="z-diagram-legend__label">port VLANs (tall = untagged)</span>
+</li>
+</ul>
+</section>
+  </div>
+</section>
+<section class="z-card demo" data-component="FolderCard" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">FolderCard</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<section id="core" class="z-folder-card" aria-labelledby="core-title" style="--z-folder-color:var(--z-chart-6)">
+  <div class="z-folder-card__tab">
+    <span class="z-folder-card__icon" aria-hidden="true">
+      <z-icon name="server-stack" size="16"></z-icon>
+    </span>
+    <h3 class="z-folder-card__title" id="core-title">Core switch</h3>
+    <span class="z-folder-card__kind">switch</span>
+  </div>
+  <div class="z-folder-card__body">
+    <div class="z-device">
+      <span class="z-device__media" aria-hidden="true">
+        <z-icon name="server-stack" size="22"></z-icon>
+      </span>
+      <div class="z-device__text">
+        <span class="z-device__title">Managed switch · 8× 2.5G + 2× SFP+</span>
+        <span class="z-device__address">
+          <span class="z-device__ip">
+            <span class="z-redact" data-sensitive="ip">10.0.99.2</span>
+          </span>
+          <span class="z-device__sep" aria-hidden="true"> · </span>
+          <span class="z-device__host">
+            <span class="z-redact" data-sensitive="domain">switch.internal</span>
+          </span>
+        </span>
+        <span class="z-device__meta">Switch OS 7.1</span>
+      </div>
+    </div>
+    <div class="z-folder-card__footer">configured as a pure L2 switch</div>
+  </div>
+</section>
+  </div>
+</section>
 <section class="z-card demo" data-component="Node" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Node</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -4028,6 +4962,188 @@ malaga" data-ignore-accents="">Un
   <header class="demo__head"><h3 class="demo__name">NodeMinimap</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
 <nav class="z-node-minimap z-liquid" aria-label="Minimap" tabindex="0"></nav>
+  </div>
+</section>
+<section class="z-card demo" data-component="PortPanel" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">PortPanel</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-port-panel" role="listbox" aria-orientation="horizontal" aria-label="Core switch ports">
+  <div class="z-port-panel__group" role="presentation" data-group="rj45">
+    <div class="z-port" role="option" tabindex="0" aria-selected="false" aria-label="Port 1 Firewall, connected, tagged LAN, IoT, and MGMT" data-port="p1" data-port-anchor="" data-side="bottom" data-connector="rj45" data-state="linked">
+      <span class="z-port__number" aria-hidden="true">1</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true">
+        <span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-1)"></span>
+        <span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-4)"></span>
+        <span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-6)"></span>
+      </span>
+      <span class="z-port__to" aria-hidden="true">Firewall</span>
+    </div>
+    <div class="z-port" role="option" tabindex="-1" aria-selected="false" aria-label="Port 2 Desk, connected, untagged LAN, 2.5G" data-port="p2" data-port-anchor="" data-side="bottom" data-connector="rj45" data-state="linked" data-vlan="" style="--z-port-color:var(--z-chart-1)">
+      <span class="z-port__number" aria-hidden="true">2</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true">
+        <span class="z-port__vlan" data-untagged="" style="--z-vlan-color:var(--z-chart-1)"></span>
+      </span>
+      <span class="z-port__to" aria-hidden="true">Desk</span>
+    </div>
+    <div class="z-port" role="option" tabindex="-1" aria-selected="false" aria-label="Port 3 free" data-port="p3" data-port-anchor="" data-side="bottom" data-connector="rj45" data-state="free">
+      <span class="z-port__number" aria-hidden="true">3</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true"></span>
+      <span class="z-port__to" aria-hidden="true">free</span>
+    </div>
+    <div class="z-port" role="option" tabindex="-1" aria-selected="false" aria-label="Port 4 Access point, connected, untagged MGMT, tagged LAN and IoT" data-port="p4" data-port-anchor="" data-side="bottom" data-connector="rj45" data-state="linked" data-vlan="" style="--z-port-color:var(--z-chart-6)">
+      <span class="z-port__number" aria-hidden="true">4</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true">
+        <span class="z-port__vlan" data-untagged="" style="--z-vlan-color:var(--z-chart-6)"></span>
+        <span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-1)"></span>
+        <span class="z-port__vlan" style="--z-vlan-color:var(--z-chart-4)"></span>
+      </span>
+      <span class="z-port__to" aria-hidden="true">Access point</span>
+    </div>
+    <div class="z-port" role="option" tabindex="-1" aria-selected="false" aria-disabled="true" aria-label="Port 5, disabled, bad cable" title="bad cable" data-port="p5" data-port-anchor="" data-side="bottom" data-connector="rj45" data-state="disabled">
+      <span class="z-port__number" aria-hidden="true">5</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true"></span>
+      <span class="z-port__to" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="z-port-panel__group" role="presentation" data-group="sfp">
+    <div class="z-port" role="option" tabindex="-1" aria-selected="false" aria-label="Port SFP+1 Server, connected, SFP, untagged LAN, 10G" data-port="s1" data-port-anchor="" data-side="bottom" data-connector="sfp" data-state="linked" data-vlan="" style="--z-port-color:var(--z-chart-1)">
+      <span class="z-port__number" aria-hidden="true">SFP+1</span>
+      <span class="z-port__jack" aria-hidden="true">
+        <span class="z-port__socket"></span>
+      </span>
+      <span class="z-port__vlans" aria-hidden="true">
+        <span class="z-port__vlan" data-untagged="" style="--z-vlan-color:var(--z-chart-1)"></span>
+      </span>
+      <span class="z-port__to" aria-hidden="true">Server</span>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="Redact" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">Redact</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<span class="z-redact" data-sensitive="domain">git.example.net</span>
+  </div>
+</section>
+<section class="z-card demo" data-component="SpecList" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">SpecList</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-spec-group">
+  <span class="z-spec-group__title">Hardware</span>
+  <ul class="z-spec-list" data-columns="2">
+    <li class="z-spec">
+      <span class="z-spec__icon" aria-hidden="true">
+        <z-icon name="cpu-chip" size="18"></z-icon>
+      </span>
+      <span class="z-spec__text">
+        <span class="z-spec__label">CPU</span>
+        <span class="z-spec__value">16-core CPU</span>
+        <span class="z-spec__note">32 threads</span>
+      </span>
+    </li>
+    <li class="z-spec">
+      <span class="z-spec__icon" aria-hidden="true">
+        <z-icon name="rectangle-stack" size="18"></z-icon>
+      </span>
+      <span class="z-spec__text">
+        <span class="z-spec__label">Memory</span>
+        <span class="z-spec__value">64 GB DDR5</span>
+        <span class="z-spec__note">ECC</span>
+      </span>
+    </li>
+    <li class="z-spec">
+      <span class="z-spec__icon" aria-hidden="true">
+        <z-icon name="arrows-right-left" size="18"></z-icon>
+      </span>
+      <span class="z-spec__text">
+        <span class="z-spec__label">Network</span>
+        <span class="z-spec__value">Dual 10G SFP+</span>
+        <span class="z-spec__note">VLAN-aware bridge</span>
+      </span>
+    </li>
+    <li class="z-spec">
+      <span class="z-spec__icon" aria-hidden="true">
+        <z-icon name="circle-stack" size="18"></z-icon>
+      </span>
+      <span class="z-spec__text">
+        <span class="z-spec__label">SSD</span>
+        <span class="z-spec__value">NVMe 2 TB</span>
+        <span class="z-spec__note">guest disks</span>
+      </span>
+    </li>
+  </ul>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="StoragePool" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">StoragePool</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<section class="z-storage-pool" aria-label="tank">
+  <div class="z-storage-pool__head">
+    <h3 class="z-storage-pool__name">tank</h3>
+    <span class="z-storage-pool__disks">6 HDD + 2 SSD</span>
+    <span class="z-storage-pool__usage">49% used · 22.2 TiB free · 43.6 TiB usable</span>
+  </div>
+  <div class="z-storage-pool__meter" role="meter" aria-label="Used space in tank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49" aria-valuetext="49% used · 22.2 TiB free · 43.6 TiB usable" style="--z-pool-used:49.1%">
+    <span class="z-storage-pool__fill"></span>
+  </div>
+  <ul class="z-storage-pool__vdevs" role="list">
+    <li class="z-storage-pool__vdev" data-layout="raidz2">
+      <span class="z-storage-pool__drives" data-disk="hdd" aria-hidden="true">
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="hdd">
+          <span class="z-disk__face"></span>
+        </span>
+      </span>
+      <span class="z-storage-pool__title">data · RAIDZ2</span>
+      <span class="z-storage-pool__meta">6× 12 TB HDD</span>
+      <span class="z-storage-pool__meta">2 disks may fail</span>
+    </li>
+    <li class="z-storage-pool__vdev" data-layout="mirror">
+      <span class="z-storage-pool__drives" data-disk="ssd" aria-hidden="true">
+        <span class="z-disk" data-kind="ssd">
+          <span class="z-disk__face"></span>
+        </span>
+        <span class="z-disk" data-kind="ssd">
+          <span class="z-disk__face"></span>
+        </span>
+      </span>
+      <span class="z-storage-pool__title">special vdev · mirror</span>
+      <span class="z-storage-pool__meta">1 disk may fail</span>
+      <span class="z-storage-pool__meta">metadata · 18 / 238 GiB used</span>
+    </li>
+  </ul>
+</section>
   </div>
 </section>
 </div>
@@ -4311,6 +5427,31 @@ malaga" data-ignore-accents="">Un
 </dialog>
   </div>
 </section>
+<section class="z-card demo" data-component="Popconfirm" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">Popconfirm</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<button type="button" class="z-btn z-btn--danger" data-size="md" aria-haspopup="dialog" aria-expanded="false" data-z-open="#popconfirm-demo" data-z-placement="top">
+  <z-icon name="trash" size="16"></z-icon>
+  Delete
+</button>
+
+<div id="popconfirm-demo" popover class="z-liquid z-popover z-popconfirm" role="dialog" aria-labelledby="popconfirm-demo-title" data-arrow>
+  <div class="z-popover__body">
+    <div class="z-popconfirm__content" data-intent="danger">
+      <span class="z-popconfirm__icon" aria-hidden="true"><z-icon name="exclamation-triangle" size="18"></z-icon></span>
+      <div class="z-popconfirm__text">
+        <p class="z-popconfirm__title" id="popconfirm-demo-title">Delete this row?</p>
+        <p class="z-popconfirm__description" id="popconfirm-demo-description">Its history goes with it.</p>
+      </div>
+    </div>
+    <div class="z-popconfirm__actions">
+      <button type="button" class="z-btn z-btn--secondary" data-size="sm" autofocus aria-describedby="popconfirm-demo-description" data-z-close>Cancel</button>
+      <button type="button" class="z-btn z-btn--danger" data-size="sm" aria-describedby="popconfirm-demo-description" data-z-confirm>Delete</button>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="Popover" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">Popover</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -4318,6 +5459,44 @@ malaga" data-ignore-accents="">Un
 
 <div id="usage" popover class="z-liquid z-popover" role="dialog" aria-label="Usage">
   412 GB of 512 GB used.
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="SearchView" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">SearchView</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-searchview" data-mode="auto">
+  <button type="button" class="z-searchview__bar" aria-haspopup="dialog" aria-expanded="false" aria-controls="z-sv-_R_0_-view">
+    <z-icon name="magnifying-glass" size="18"></z-icon>
+    <span class="z-searchview__text">Search projects</span>
+  </button>
+  <dialog class="z-searchview__view" id="z-sv-_R_0_-view" aria-label="Search projects" data-state="closed">
+    <div class="z-searchview__header">
+      <button type="button" class="z-btn z-btn--ghost z-btn--icon z-searchview__back" data-size="md" aria-label="Back" title="Back">
+        <z-icon name="arrow-left" size="18"></z-icon>
+      </button>
+      <input class="z-searchview__input" type="search" aria-label="Search projects" placeholder="Search projects" autoComplete="off" enterKeyHint="search" value=""/>
+      <button type="button" class="z-btn z-btn--ghost z-btn--icon z-searchview__clear" data-size="md" aria-label="Clear search" title="Clear search">
+        <z-icon name="x-mark" size="18"></z-icon>
+      </button>
+    </div>
+    <div class="z-searchview__results">
+      <nav aria-label="Recent" class="z-navlist">
+        <a class="z-navlink" href="#">
+          <span class="z-navlink__icon">
+            <z-icon name="folder" size="16"></z-icon>
+          </span>
+          <span class="z-navlink__label">Atlas</span>
+        </a>
+        <a class="z-navlink" href="#">
+          <span class="z-navlink__icon">
+            <z-icon name="folder" size="16"></z-icon>
+          </span>
+          <span class="z-navlink__label">Borealis</span>
+        </a>
+      </nav>
+    </div>
+  </dialog>
 </div>
   </div>
 </section>
@@ -4704,18 +5883,18 @@ malaga" data-ignore-accents="">Un
     <span class="z-user-card__role">Design</span>
   </div>
   <p class="z-user-card__bio">Design systems and the odd typeface.</p>
-  <dl class="z-user-card__stats">
-    <div class="z-user-card__stat">
-      <dt>Followers</dt>
-      <dd>1.2k</dd>
+  <dl class="z-stat-group z-user-card__stats" data-variant="plain" data-align="start">
+    <div class="z-stat-group__item z-user-card__stat">
+      <dt class="z-stat-group__label">Followers</dt>
+      <dd class="z-stat-group__value">1.2k</dd>
     </div>
-    <div class="z-user-card__stat">
-      <dt>Projects</dt>
-      <dd>34</dd>
+    <div class="z-stat-group__item z-user-card__stat">
+      <dt class="z-stat-group__label">Projects</dt>
+      <dd class="z-stat-group__value">34</dd>
     </div>
-    <div class="z-user-card__stat">
-      <dt>Reviews</dt>
-      <dd>210</dd>
+    <div class="z-stat-group__item z-user-card__stat">
+      <dt class="z-stat-group__label">Reviews</dt>
+      <dd class="z-stat-group__value">210</dd>
     </div>
   </dl>
   <div class="z-user-card__actions">
@@ -4823,6 +6002,108 @@ malaga" data-ignore-accents="">Un
 </div>
 <h2 class="page__group">layout</h2>
 <div class="page__grid">
+<section class="z-card demo" data-component="AdaptiveLayout" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">AdaptiveLayout</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-adaptive" data-reorder="dom">
+  <div class="z-adaptive__grid" style="--z-areas-compact:&quot;header&quot; &quot;main&quot; &quot;aside&quot;;--z-columns-compact:minmax(0, 1fr);--z-rows-compact:none;--z-areas-medium:&quot;header header&quot; &quot;main aside&quot;;--z-columns-medium:minmax(0, 2fr) minmax(0, 1fr);--z-rows-medium:none;--z-areas-expanded:&quot;nav header header&quot; &quot;nav main aside&quot;;--z-columns-expanded:200px minmax(0, 2fr) minmax(0, 1fr);--z-rows-expanded:none;--z-areas-large:&quot;nav header header&quot; &quot;nav main aside&quot;;--z-columns-large:200px minmax(0, 2fr) minmax(0, 1fr);--z-rows-large:none;--z-areas-xlarge:&quot;nav header header&quot; &quot;nav main aside&quot;;--z-columns-xlarge:200px minmax(0, 2fr) minmax(0, 1fr);--z-rows-xlarge:none">
+    <div class="z-adaptive__item" data-item="header" style="--z-place-compact:header;--z-order-compact:0;--z-place-medium:header;--z-order-medium:0;--z-place-expanded:header;--z-order-expanded:0;--z-place-large:header;--z-order-large:0;--z-place-xlarge:header;--z-order-xlarge:0">
+      <h2>Overview</h2>
+    </div>
+    <div class="z-adaptive__item" data-item="nav" data-hidden-in="compact medium" style="--z-place-compact:auto;--z-order-compact:0;--z-place-medium:auto;--z-order-medium:0;--z-place-expanded:nav;--z-order-expanded:0;--z-place-large:nav;--z-order-large:0;--z-place-xlarge:nav;--z-order-xlarge:0">
+      <button type="button" class="z-btn z-btn--secondary">Reports</button>
+    </div>
+    <div class="z-adaptive__item" data-item="main" style="--z-place-compact:main;--z-order-compact:0;--z-place-medium:main;--z-order-medium:0;--z-place-expanded:main;--z-order-expanded:0;--z-place-large:main;--z-order-large:0;--z-place-xlarge:main;--z-order-xlarge:0">
+      <p>Weekly activity.</p>
+    </div>
+    <div class="z-adaptive__item" data-item="aside" style="--z-place-compact:aside;--z-order-compact:0;--z-place-medium:aside;--z-order-medium:0;--z-place-expanded:aside;--z-order-expanded:0;--z-place-large:aside;--z-order-large:0;--z-place-xlarge:aside;--z-order-xlarge:0">
+      <button type="button" class="z-btn z-btn--secondary">Export</button>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="AdaptiveSwitch" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">AdaptiveSwitch</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-adaptive-switch">
+  <div class="z-adaptive-switch__variant" data-variant="icon" data-classes="compact">
+    <button type="button" title="New project" aria-label="New project" class="z-btn z-btn--icon z-btn--ghost" data-size="md">
+      <z-icon name="plus" size="16"></z-icon>
+    </button>
+  </div>
+  <div class="z-adaptive-switch__variant" data-variant="text" data-classes="medium expanded large xlarge">
+    <button type="button" class="z-btn z-btn--primary" data-size="md">
+      <z-icon name="plus" size="16"></z-icon>
+      New project
+    </button>
+  </div>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="AdaptiveTable" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">AdaptiveTable</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-adaptive-switch z-adaptive-table">
+  <div class="z-adaptive-switch__variant" data-variant="cards" data-classes="compact">
+    <ul class="z-adaptive-cards" aria-label="Projects">
+      <li class="z-adaptive-card">
+        <h3 class="z-adaptive-card__title">Atlas</h3>
+        <dl class="z-adaptive-card__fields">
+          <div class="z-adaptive-card__field">
+            <dt>Owner</dt>
+            <dd>Marta Ruiz</dd>
+          </div>
+          <div class="z-adaptive-card__field">
+            <dt>Tasks</dt>
+            <dd>18</dd>
+          </div>
+        </dl>
+      </li>
+      <li class="z-adaptive-card">
+        <h3 class="z-adaptive-card__title">Borealis</h3>
+        <dl class="z-adaptive-card__fields">
+          <div class="z-adaptive-card__field">
+            <dt>Owner</dt>
+            <dd>Ken Adams</dd>
+          </div>
+          <div class="z-adaptive-card__field">
+            <dt>Tasks</dt>
+            <dd>4</dd>
+          </div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+  <div class="z-adaptive-switch__variant" data-variant="table" data-classes="medium expanded large xlarge">
+    <div class="z-table-wrap" data-framed="true">
+      <table class="z-table" data-density="comfortable">
+        <caption class="z-table__caption">Projects</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-key="name">Name</th>
+            <th scope="col" data-key="owner">Owner</th>
+            <th scope="col" data-key="tasks" data-align="end">Tasks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Atlas</td>
+            <td>Marta Ruiz</td>
+            <td data-align="end">18</td>
+          </tr>
+          <tr>
+            <td>Borealis</td>
+            <td>Ken Adams</td>
+            <td data-align="end">4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="AppBar" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">AppBar</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
@@ -5087,22 +6368,27 @@ malaga" data-ignore-accents="">Un
       </nav>
     </nav>
     <div class="z-docs-layout__main">
-      <details class="z-docs-layout__toc-compact">
-        <summary class="z-docs-layout__toc-summary">On this page
-          <z-icon name="chevron-down" size="14"></z-icon>
-        </summary>
-        <ul class="z-docs-layout__toc-list">
-          <li data-level="2">
-            <a class="z-docs-layout__toc-link" href="#docs-install">Install</a>
-          </li>
-          <li data-level="2">
-            <a class="z-docs-layout__toc-link" href="#docs-usage">Usage</a>
-          </li>
-          <li data-level="3">
-            <a class="z-docs-layout__toc-link" href="#docs-usage-react">With React</a>
-          </li>
-        </ul>
-      </details>
+      <div role="navigation" aria-label="On this page" data-compact="" id="z-toc-_R_b_" class="z-toc z-docs-layout__toc-compact">
+        <details class="z-toc__compact">
+          <summary class="z-toc__summary">
+            <span class="z-toc__summary-title">On this page</span>
+            <span class="z-toc__chevron" aria-hidden="true">
+              <z-icon name="chevron-down" size="14"></z-icon>
+            </span>
+          </summary>
+          <ol class="z-toc__list">
+            <li class="z-toc__entry" data-depth="0">
+              <a class="z-toc__link" href="#docs-install">Install</a>
+            </li>
+            <li class="z-toc__entry" data-depth="0">
+              <a class="z-toc__link" href="#docs-usage">Usage</a>
+            </li>
+            <li class="z-toc__entry" data-depth="1">
+              <a class="z-toc__link" href="#docs-usage-react">With React</a>
+            </li>
+          </ol>
+        </details>
+      </div>
       <article class="z-docs-layout__article">
         <div class="z-prose" data-size="md">
           <h1>Getting started</h1>
@@ -5130,20 +6416,20 @@ malaga" data-ignore-accents="">Un
         </a>
       </nav>
     </div>
-    <nav class="z-docs-layout__toc" aria-label="On this page">
-      <p class="z-docs-layout__toc-title" aria-hidden="true">On this page</p>
-      <ul class="z-docs-layout__toc-list">
-        <li data-level="2">
-          <a class="z-docs-layout__toc-link" href="#docs-install">Install</a>
+    <div role="navigation" aria-label="On this page" id="z-toc-_R_4_" class="z-toc z-docs-layout__toc">
+      <p class="z-toc__title" aria-hidden="true">On this page</p>
+      <ol class="z-toc__list">
+        <li class="z-toc__entry" data-depth="0">
+          <a class="z-toc__link" href="#docs-install">Install</a>
         </li>
-        <li data-level="2">
-          <a class="z-docs-layout__toc-link" href="#docs-usage">Usage</a>
+        <li class="z-toc__entry" data-depth="0">
+          <a class="z-toc__link" href="#docs-usage">Usage</a>
         </li>
-        <li data-level="3">
-          <a class="z-docs-layout__toc-link" href="#docs-usage-react">With React</a>
+        <li class="z-toc__entry" data-depth="1">
+          <a class="z-toc__link" href="#docs-usage-react">With React</a>
         </li>
-      </ul>
-    </nav>
+      </ol>
+    </div>
   </div>
 </div>
   </div>
@@ -6319,6 +7605,9 @@ document.querySelector("#inbox").addEventListener("z:readchange", (event) => con
 // Calendar
 document.querySelector("#due-calendar").addEventListener("z:change", (event) => console.log(event.detail.value));
 
+// Cascader
+document.querySelector(".z-cascader").addEventListener("z:change", (event) => console.log(event.detail.value, event.detail.labels));
+
 // Combobox
 document.querySelector("#country").addEventListener("z:change", (event) => console.log(event.detail.value));
 
@@ -6328,11 +7617,17 @@ document.querySelector("#deadline").addEventListener("z:change", (event) => cons
 // DatePicker
 document.querySelector("#due").addEventListener("z:change", (event) => console.log(event.detail.value));
 
+// DateTimeRangePicker
+document.querySelector("#window").addEventListener("z:change", (event) => console.log(event.detail.value));
+
 // FileUpload
 document.querySelector("#images").addEventListener("z:change", (event) => console.log(event.detail.files.length, event.detail.rejected.length));
 
 // OTPInput
 document.querySelector("#code").addEventListener("z:change", (event) => { if (event.detail.complete) console.log(event.detail.value); });
+
+// QuarterPicker
+document.querySelector(".z-quarterpicker").addEventListener("z:change", (event) => console.log(event.detail.value, event.detail.from, event.detail.to));
 
 // Select
 document.querySelector("#view").addEventListener("z:change", (event) => console.log(event.detail.value));

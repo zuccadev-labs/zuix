@@ -137,7 +137,11 @@ export default async function ({ page, test, ok, settle, shots }) {
     await page.keyboard.press("Escape");
     ok((await page.getAttribute(root, "data-view")) === "day", "Escape vuelve a los días");
     await page.locator(`${root} .z-calendar__today`).click();
-    const today = await page.evaluate(() => new Date().toISOString().slice(0, 7));
+    // Mes local, como lo calcula el componente: toISOString() daría el de UTC.
+    const today = await page.evaluate(() => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    });
     ok((await page.getAttribute(root, "data-month")) === today, "Hoy lleva al mes actual");
   });
 

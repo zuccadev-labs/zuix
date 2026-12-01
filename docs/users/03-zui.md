@@ -1,11 +1,11 @@
 # Zui
 
-`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 224 componentes en 19 grupos. Cada
+`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 274 componentes en 19 grupos. Cada
 componente es un contrato de HTML y CSS que solo lee tokens, así que una marca nueva no modifica componentes
 y el mismo marcado sirve en cualquier framework. El paquete trae dos formas de darle vida: el binding de
 React y `@zuccadev-labs/zuix-zui/dom`, sin framework ([Frameworks](./06-frameworks.md)). Sin framework se puede
 cargar todo (`/dom`) o el núcleo (`/dom/core`) más las familias que use la página (`/dom/dates`, `/dom/agenda`,
-`/dom/charts`…): ver [Elegir entrada](./06-frameworks.md#elegir-entrada-todo-o-por-familias).
+`/dom/charts`, `/dom/forms`, `/dom/page`…): ver [Elegir entrada](./06-frameworks.md#elegir-entrada-todo-o-por-familias).
 
 No depende de ninguna biblioteca de UI. En ejecución solo necesita `@zuccadev-labs/zuix-tokens`;
 `@zuccadev-labs/zuix-zicon` es un peer obligatorio y React y React DOM (18.2 o posterior, o 19) son peers opcionales.
@@ -17,31 +17,32 @@ El catálogo en vivo, con el código de cada ejemplo, está en [Componentes](/co
 | Grupo | Componentes |
 |---|---|
 | Acciones | Button, ButtonGroup, CopyButton, DownloadTrigger, Fab, FabMenu, IconButton, Link, SegmentedControl, SplitButton, Swap, Toggle, ToggleGroup, Toolbar |
-| Formularios | Calendar, Checkbox, CheckboxGroup, CircularSlider, ColorArea, ColorField, ColorPicker, ColorPickerTrigger, ColorSlider, ColorSwatchPicker, Combobox, DateField, DateInput, DatePicker, DateRangePicker, DateTimePicker, Editable, Field, Fieldset, FileUpload, Form, Input, InputGroup, Listbox, MonthPicker, NativeSelect, NumberInput, OTPInput, PasswordInput, Radio, RadioGroup, SearchInput, Select, ShortcutInput, Slider, Switch, TagsInput, Textarea, TimeField, TimePicker, TransferList, WeekPicker, YearPicker |
+| Formularios | Calendar, Cascader, Checkbox, CheckboxGroup, CircularSlider, ColorArea, ColorField, ColorPicker, ColorPickerTrigger, ColorSlider, ColorSwatchPicker, Combobox, DateField, DateInput, DatePicker, DateRangePicker, DateTimePicker, DateTimeRangePicker, Editable, Field, Fieldset, FileUpload, Form, Input, InputGroup, Listbox, MaskedInput, Mentions, MonthPicker, NativeSelect, NumberInput, OTPInput, PasswordInput, QuarterPicker, Radio, RadioGroup, SearchInput, Select, ShortcutInput, Slider, Switch, TagsInput, Textarea, TimeField, TimePicker, TimeRangePicker, TransferList, TreeSelect, WeekPicker, YearPicker |
 | Agenda | CalendarHeatmap, EventCalendar, FreeBusy, HabitCalendar, PerpetualYear, SlotPicker, TimelineView |
-| Datos | Avatar, AvatarGroup, Badge, Chip, CircularProgress, DataTable, DescriptionList, FilterBar, Item, Kbd, Meter, PriceBreakdown, PriceTag, Progress, Rating, ReviewCard, ReviewSummary, StatTile, StatusDot, SummaryList, Table, Timeline |
-| Gráficos | AreaChart, BarChart, DonutChart, LineChart, PieChart, Sparkline |
-| Estado | Alert, Banner, DotMatrix, EmptyState, ErrorBoundary, ErrorState, LoadingOverlay, NotificationBadge, NotificationCenter, Skeleton, Spinner |
-| Contenido | AspectRatio, Callout, Card, CardFooter, CardHeader, CardMedia, CodeBlock, Divider, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, Panel, Prose, RelativeTime, ScrollArea, Timer |
-| Medios | CompareSlider, ImageCropper, ImageList, Masonry, QRCode, SignaturePad |
-| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect |
-| Capas | ActionBar, Command, CommandPalette, ConfirmDialog, ContextMenu, Drawer, HoverCard, Menu, Modal, Popover, Toast, Toggletip, Tooltip, Tour |
-| Navegación | Accordion, Breadcrumb, Collapsible, Menubar, NavList, Pagination, Stepper, Tabs, Tree |
+| Datos | Avatar, AvatarGroup, Badge, Chip, CircularProgress, DataTable, DataView, DescriptionList, FilterBar, Item, Kbd, Meter, OverflowList, PriceBreakdown, PriceTag, Progress, RangeHistogram, Rating, ReviewCard, ReviewSummary, StatGroup, StatTile, StatusDot, SummaryList, Table, Timeline |
+| Gráficos | AnimatedNumber, AreaChart, BarChart, BulletChart, CategoryBar, ComboChart, DonutChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, Sparkline |
+| Estado | Alert, Banner, DotMatrix, EmptyState, ErrorBoundary, ErrorState, LoadingOverlay, NotificationBadge, NotificationCenter, Skeleton, Spinner, TopProgress |
+| Contenido | AspectRatio, Callout, Card, CardBanner, CardFooter, CardHeader, CardMedia, CategoryTile, CodeBlock, Divider, FeatureCard, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, OfferCard, Panel, PricingCard, PricingTable, ProductCard, Prose, RelativeTime, ScrollArea, Timer |
+| Medios | AudioPlayer, CompareSlider, ImageCropper, ImageList, Masonry, QRCode, SignaturePad, Waveform |
+| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect, Wallpaper |
+| Capas | ActionBar, Command, CommandPalette, ConfirmDialog, ContextMenu, Drawer, HoverCard, Menu, Modal, Popconfirm, Popover, SearchView, Toast, Toggletip, Tooltip, Tour |
+| Navegación | Accordion, Affix, BackToTop, Breadcrumb, Collapsible, Menubar, NavList, Pagination, Stepper, TableOfContents, Tabs, Tree |
 | Carousel | Carousel, Gallery, Lightbox, Stories |
 | Tiempo | AnalogClock, Clock, Countdown, DurationField, TimeZoneSelect, WorldClock |
 | Terminal y código | CodeViewer, DiffViewer, LogConsole, Terminal |
-| Chat y mensajería | CallCard, ChatHeader, Composer, ConversationList, DeliveryStatus, EmojiPicker, MessageBubble, MessageList, PinnedBar, Reactions, ThreadSummary, TypingIndicator, VoiceNote |
-| IA y agentes | AgentPlan, AgentStatus, ApprovalCard, Artifact, AssistantMessage, BranchPicker, Citation, Markdown, PromptInput, Reasoning, Sources, Suggestions, ToolCall, UsageMeter |
-| Dashboard y tableros | ActivityFeed, BarList, DashboardGrid, DeltaBadge, FunnelChart, Gauge, KanbanBoard, Leaderboard, MetricCard, MetricGroup, ProgressGoal, Tracker |
+| Chat y mensajería | CallCard, ChatHeader, ChatSearch, Composer, ConversationList, DeliveryStatus, EmojiPicker, MessageBubble, MessageList, PinnedBar, Reactions, ThreadSummary, TypingIndicator, VoiceNote |
+| IA y agentes | AgentPlan, AgentStatus, ApprovalCard, Artifact, AssistantMessage, BranchPicker, Checkpoint, Citation, Markdown, ModelPicker, PromptInput, Reasoning, Sources, StackTrace, Suggestions, ToolCall, UsageMeter, VoiceInput, WebPreview |
+| Dashboard y tableros | ActivityFeed, BalanceCard, BarList, DashboardGrid, DeltaBadge, FunnelChart, Gauge, KanbanBoard, Leaderboard, MetricCard, MetricGroup, PaymentCard, ProgressGoal, Tracker, Widget |
 | Usuarios y perfiles | AccountMenu, MemberList, Persona, PresenceBadge, ProfileEditor, ProfileHeader, SettingsSection, UserCard |
 | Nodos | Node, NodeCanvas, NodeControls, NodeListView, NodeMinimap |
+| Diagramas | DeviceSummary, DiagramLegend, FolderCard, PortPanel, Redact, SpecList, StoragePool |
 
 Cada componente declara en el contrato qué necesita para funcionar:
 
 | `behavior` | Significado | Cuántos |
 |---|---|---|
-| `none` | Solo CSS. Basta el marcado | 73 |
-| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 150 |
+| `none` | Solo CSS. Basta el marcado | 90 |
+| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 183 |
 | `react` | Solo funciona con el binding de React. Hoy ninguno | 0 |
 
 `ErrorBoundary` es el único que solo existe en React: es un límite de errores de React, no un marcado.
@@ -112,6 +113,153 @@ escribir `dialog.z-modal`, no `.z-modal[role=dialog]`.
   `Select required` y `DatePicker required` usan además la validación nativa: el formulario no se envía vacío.
 - `Slider` con varios tiradores envía un campo por tirador con el mismo `name`.
 - `FileUpload` con `name` conserva los archivos aceptados en el campo y el formulario los envía.
+
+## Formularios de la 0.5
+
+Seis selectores nuevos para formularios. Todos envían su valor con `name` (en un campo nativo oculto que da también
+la validación `required` del navegador), vuelven al valor con el que se montaron con `form.reset()` y avisan a la
+aplicación del cambio, así un valor controlado no se queda atrás. Los textos visibles llegan por `labels` (y
+`messages` donde hay validación), en inglés por defecto. Sin React: Cascader, TreeSelect y MaskedInput en
+`/dom/forms`; DateTimeRangePicker, TimeRangePicker y QuarterPicker en `/dom/dates`.
+
+### Cascader
+
+Selección jerárquica por columnas: país › región › ciudad. El valor es la ruta de valores (`["es", "md", "alc"]`) y
+el formulario recibe `es/md/alc` (`separator` lo cambia). Con `searchable`, lo que se teclea busca en la ruta completa
+sin mayúsculas ni acentos («alcala» encuentra «Spain / Madrid / Alcalá de Henares»). Una opción con `isLeaf: false` y
+sin `children` pide sus hijos con `loadChildren` al abrirla, con un indicador de carga en la opción y `aria-busy` en
+la columna; si la promesa falla, queda como hoja y se emite `onLoadError`. `changeOnSelect` deja elegir una rama sin
+llegar a una hoja. `multiple` pone casillas con estado mixto (las de `Tree`) y `showCheckedStrategy` decide si una
+rama marcada entera cuenta como la rama (`parent`, por defecto), como todas sus rutas (`all`) o solo como sus hojas
+(`child`). En una ventana de 640 px o menos se ve una columna cada vez, con «Back» y el nombre del nivel anterior.
+
+El teclado es el de un combobox: el foco se queda en el campo, flechas arriba y abajo recorren la columna, derecha
+abre la rama (izquierda en RTL), izquierda vuelve, Intro elige y Escape vacía la búsqueda o cierra.
+
+```tsx
+import { Cascader, type CascaderOption } from "@zuccadev-labs/zuix-zui";
+
+const places: CascaderOption[] = [
+  { value: "es", label: "Spain", children: [{ value: "md", label: "Madrid", children: [{ value: "alc", label: "Alcalá de Henares" }] }] },
+  { value: "fr", label: "France", isLeaf: false },
+];
+
+export function Location() {
+  return (
+    <Cascader
+      name="location"
+      searchable
+      levelLabels={["Country", "Region", "City"]}
+      options={places}
+      loadChildren={(option) => fetch(`/api/regions/${option.value}`).then((r) => r.json())}
+      onValueChange={(path, { labels }) => console.log(path, labels)}
+    />
+  );
+}
+```
+
+```html
+<div class="z-cascader" data-searchable data-name="location" data-label="Location">
+  <script type="application/json" data-props>{"options":[{"value":"es","label":"Spain","children":[{"value":"md","label":"Madrid"}]}],"levelLabels":["Country","Region"]}</script>
+</div>
+```
+
+Sin React, la carga diferida se pasa por propiedad: `setWidgetProps(el, { loadChildren })`. Emite `z:change { value,
+labels, option }`, `z:load { path, options }` y `z:loaderror { path, error }`.
+
+### TreeSelect
+
+Un select con un árbol en su panel: el campo es un combobox con `aria-haspopup="tree"` y la fila activa va por
+`aria-activedescendant`. Teclear filtra y expande los antepasados de lo que coincide. Con `multiple`, las casillas son
+las de `Tree` (la misma lógica de `core/tree`), lo elegido va en piezas dentro del campo (`maxChips` resume el resto en
+«+N») y el valor sale según `showCheckedStrategy`, como en Cascader.
+
+```tsx
+import { TreeSelect } from "@zuccadev-labs/zuix-zui";
+
+<TreeSelect
+  multiple
+  name="teams"
+  nodes={[{ value: "eng", label: "Engineering", children: [{ value: "web", label: "Web" }, { value: "mobile", label: "Mobile" }] }]}
+  defaultValue={["web"]}
+  onValueChange={(value) => console.log(value)}
+/>;
+```
+
+```html
+<div class="z-treeselect" data-multiple data-name="teams" data-label="Teams">
+  <script type="application/json" data-props>{"nodes":[{"value":"eng","label":"Engineering","children":[{"value":"web","label":"Web"}]}],"value":["web"]}</script>
+</div>
+```
+
+### MaskedInput
+
+Campo con máscara: presets `phone`, `card` (15 cifras en 4-6-5 si empieza por 34 o 37; si no, 16 en grupos de 4),
+`date`, `time`, `plate` y `postal`, un patrón con `9` (cifra), `a` (letra), `*` (letra o cifra) y `\` para escapar,
+una función que elige el patrón según lo tecleado o una máscara completa con ranuras propias. Cada edición se calcula
+sobre el valor crudo con `beforeinput`, así el cursor queda tras lo tecleado al escribir, pegar o borrar en medio; la
+composición de un IME, el autocompletado y los teclados de móvil que no dejan cancelar la edición se reformatean al
+terminar. `onValueChange` da el crudo, el texto formateado y si está completo. El formato va encima del campo (debajo
+lo taparía el teclado del móvil) y se anuncia con `aria-describedby`; con el valor a medias, el campo no es válido
+(`incompleteMessage`). El formulario recibe el crudo, o el texto con `submit="formatted"`.
+
+```tsx
+<MaskedInput mask="phone" name="phone" onValueChange={(raw, { value, complete }) => console.log(raw, value, complete)} />
+<MaskedInput mask="aa-9999-**" formatHint="AB-1234-X9" name="order" />
+```
+
+```html
+<span class="z-masked" data-mask="phone">
+  <span class="z-masked__format" id="phone-format">Format: (___) ___-____</span>
+  <span class="z-input"><input class="z-input__control" type="text" inputmode="numeric" autocomplete="tel-national" aria-describedby="phone-format"></span>
+  <input type="hidden" name="phone">
+</span>
+```
+
+Sin React: `setMaskedValue(el, raw)` y, para ranuras propias o un patrón que es una función, `setMask(el, spec)`.
+
+### DateTimeRangePicker
+
+Rango de fecha y hora en un panel: el calendario de rango (`Calendar`), una hora de inicio y otra de fin (`TimeField`),
+preajustes (`last-hour`, `last-24-hours`, `today`, `yesterday`, `last-7-days`, `next-7-days`, `this-week` o una
+función) y, con `showTimeZone`, la zona horaria. El valor (`{ start, end, timeZone }`) cambia con «Apply»; Escape y
+«Cancel» lo descartan. Con zona, el formulario recibe cada extremo con su desfase y su zona,
+`2026-11-28T22:00+01:00[Europe/Madrid]/2026-11-29T02:00+01:00[Europe/Madrid]`, que es lo que lee
+`Temporal.ZonedDateTime.from`: la hora queda atada al lugar. Sin zona, el reloj civil, como `datetime-local`.
+
+```tsx
+<DateTimeRangePicker
+  name="window"
+  showTimeZone
+  presets={[{ label: "Today", value: "today" }, { label: "Next 7 days", value: "next-7-days" }]}
+  onValueChange={({ start, end, timeZone }) => console.log(start, end, timeZone)}
+/>
+```
+
+### TimeRangePicker
+
+Dos `TimePicker` en un grupo. El fin tiene que ser posterior al inicio; con `allowOvernight` puede caer al día
+siguiente y un indicador («+1 day», «Ends the next day» para lectores) lo dice. Muestra la duración y admite
+`minDuration` y `maxDuration`. El formulario recibe `22:00/06:00`; un rango que no vale lleva su mensaje en el campo
+nativo (lo muestra un `Field` con `validate`).
+
+```tsx
+<TimeRangePicker name="shift" allowOvernight defaultValue={{ start: "22:00", end: "06:00" }} />
+```
+
+### QuarterPicker
+
+Trimestres con el mismo patrón que `MonthPicker` y `YearPicker`: un botón con el valor y un panel con la rejilla del
+calendario, aquí de 2 × 2 (Q1 Q2 / Q3 Q4) con los meses de cada uno. Valor `YYYY-Qn`; `onValueChange` recibe además el
+primer y el último día. Flechas, Inicio, Fin, Re Pág y Av Pág (con Mayús, de diez en diez años), con `min` y `max`.
+
+```tsx
+<QuarterPicker name="quarter" min="2024-Q1" max="2027-Q4" onValueChange={(value, { from, to }) => console.log(value, from, to)} />
+```
+
+```html
+<div class="z-quarterpicker" data-name="quarter" data-label="Fiscal quarter" data-min="2024-Q1" data-max="2027-Q4" data-value="2026-Q4"></div>
+```
 
 ## Familias de la 0.4
 
@@ -324,6 +472,28 @@ export function Flow() {
 El lienzo es una sola parada de Tab: las flechas van al nodo más cercano, Alt y flechas lo mueven e Intro entra en
 él. Cada nodo se describe con sus puertos y conexiones. `setNodeGraph(el, graph)` cambia el grafo; `serializeGraph` y `parseGraph` lo guardan.
 
+### Diagramas de infraestructura
+
+El mismo lienzo dibuja diagramas de red y de laboratorio: aristas con grosor por velocidad (`weight: "10G"`),
+discontinuas, punteadas o dobles (troncales), con color de token o libre y etiquetas en los extremos; el tipo
+`orthogonal` esquiva los nodos y reparte en carriles las aristas que comparten tramo. Nodos `cloud`, `folder`
+(tarjeta con pestaña) y `text`, y zonas (`type: "zone"`) con su color. Las piezas sueltas:
+
+| Componente | Qué es |
+|---|---|
+| `FolderCard` | Tarjeta con pestaña de carpeta («Core switch · switch»), dentro o fuera del lienzo |
+| `PortPanel` | Cara de un equipo: RJ45, SFP, QSFP o coaxial, estado, marcas de VLAN y destino; los conectores son anclas de aristas |
+| `StoragePool` | Pool de discos con vdevs, tolerancia a fallos y uso |
+| `DiagramLegend` | Leyenda que se deduce del grafo (`legendFromGraph`) |
+| `DeviceSummary` | Modelo, IP, host y detalle de un equipo |
+| `SpecList` | Losetas de especificaciones (hardware, servicios, redes) |
+| `Redact` | Dato sensible que se enmascara con el interruptor global `setRedaction` (`useRedaction`, `isRedacted`, `redactText`) |
+
+`diagramFromInventory(inventario)` convierte un inventario JSON en el grafo, colocado por niveles; el esquema es
+`INVENTORY_SCHEMA` y `validateInventory` señala referencias rotas. `exportSVG(el)` y `exportPNG(el)` exportan
+cualquier elemento, y `handle.exportSVG()` el lienzo entero. La guía completa, con el esquema y los límites de la
+exportación, está en [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md).
+
 ### Avisos
 
 `NotificationCenter` (campana con panel de avisos agrupados por día) y `NotificationBadge` (contador con tope).
@@ -449,12 +619,242 @@ Cambiar un filtro emite `z:change { value, id }`; `toggleFilter` y `toggleOption
 - El binding funciona con React 18.2 o posterior y con 19. En 18, los componentes que aceptan `ref` son objetos de
   `forwardRef`, no funciones ([React](./10-compatibilidad.md#react)).
 
+## Gráficos
+
+`LineChart`, `AreaChart`, `BarChart`, `DonutChart`, `PieChart`, `ScatterChart`, `RadarChart`, `ComboChart`,
+`HeatmapChart` y `BulletChart` son el mismo componente con otro `type`: un `figure` con título, leyenda, botón
+«View as table» que cambia el gráfico por su tabla, resumen para lectores de pantalla, tooltip al pasar o enfocar y
+una sola parada de Tab con flechas entre puntos. `CategoryBar`, `AnimatedNumber` y `Sparkline` son piezas sueltas.
+Todo está en `/dom/charts` sin React. Los números y las fechas salen de `Intl` con `locale`, el color de cada
+serie es un token `--z-chart-1…8` que sigue a la serie aunque se oculten otras, y nada depende solo del color:
+formas de marcador, trazos, tramas y, con colores forzados, `CanvasText`. Con `prefers-reduced-motion` no hay
+animación de entrada ni cuenta.
+
+- `ScatterChart`: un punto por fila (`xKey`, `yKey`), series por el valor de `seriesKey` con forma propia,
+  burbujas con `sizeKey` (el área es proporcional al valor) y `trend` para la recta de regresión de cada serie,
+  con su pendiente y R² en el resumen. ←→ recorren la serie en orden de x y ↑↓ cambian de serie.
+- `RadarChart`: un eje radial por fila y un polígono translúcido por serie. La escala se fija con `yMin`, `yMax` y
+  `yTicks` y se escribe bajo el radar («Scale 0 to 100, rings every 25»), no sobre los anillos; `gridShape="circle"`
+  cambia la retícula.
+- `ComboChart`: cada serie dice si es barra o línea (`type`) y en qué eje va (`axis: "end"` para el secundario,
+  con `y2Format`, `y2Min` y `y2Max`).
+- `HeatmapChart`: una celda por fila (`xKey` columna, `yKey` fila, `valueKey` valor) en un `role="grid"` con
+  flechas, Inicio/Fin y Ctrl+Inicio/Fin. `scale="sequential"` usa cinco niveles del acento
+  (`--z-heatmap-0…4`); `scale="diverging"`, cuatro por lado alrededor de `midpoint` en azul y ámbar
+  (`--z-heatmap-pos-*`, `--z-heatmap-neg-*`). La leyenda dice el tramo de cada nivel y `showValues` escribe el
+  valor en la celda.
+- `BulletChart`: valor, objetivo y rangos cualitativos (`ranges`, `rangeLabels`) por fila, en horizontal o
+  `orientation="vertical"`. Las filas comparten escala: medidas de unidades distintas van en gráficos distintos.
+- `CategoryBar`: tramos proporcionales a `values`, con `categories`, `colors`, `marker`, `showLabels` y `legend`.
+- `AnimatedNumber`: cuenta del valor anterior al nuevo con `format` de `Intl.NumberFormat`. El servidor pinta el
+  valor final, así que no hay desajuste de hidratación; el texto que cuenta está oculto a los lectores de
+  pantalla y una copia con el final se lee una vez (`live="polite"` la anuncia al cambiar). Va solo, como
+  `value` de `StatTile` o con `animate` en `MetricCard`.
+
+```tsx
+import { AnimatedNumber, HeatmapChart, StatTile } from "@zuccadev-labs/zuix-zui";
+
+export function Load({ cells, orders }: { cells: { day: string; hour: string; value: number }[]; orders: number }) {
+  return (
+    <>
+      <StatTile label="Orders" value={<AnimatedNumber value={orders} live="polite" locale="en-US" />} />
+      <HeatmapChart title="Support tickets" data={cells} xKey="hour" yKey="day" locale="en-US" />
+    </>
+  );
+}
+```
+
+```html
+<div class="z-chart" data-type="heatmap" data-title="Support tickets" data-x-key="hour" data-y-key="day" data-locale="en-US">
+  <script type="application/json" data-props>{"data":[{"day":"Mon","hour":"09","value":4}]}</script>
+</div>
+<span class="z-animated-number" data-value="1284" data-live="polite" data-locale="en-US"></span>
+```
+
+Sin React, `setWidgetProps(el, { value: 1500 })` cambia el número y lo hace contar, y `setWidgetProps(el, { data })`
+repinta un gráfico con datos nuevos.
+
+## Idiomas
+
+Los textos propios de los componentes salen en inglés salvo que los cambies. `labels` por prop sigue mandando; por
+debajo, `LocaleProvider` (React) o `setLocale()` (sin React) ponen los de un paquete de idioma: `en`, `es`, `pt`,
+`fr` y `de`, en `@zuccadev-labs/zuix-zui/locales/<id>`.
+
+```tsx
+import { LocaleProvider, useLocale } from "@zuccadev-labs/zuix-zui";
+import es from "@zuccadev-labs/zuix-zui/locales/es";
+
+<LocaleProvider locale="es" messages={es}>
+  <Cascader options={regions} />
+</LocaleProvider>;
+```
+
+`loadLocale(id)` carga un paquete bajo demanda; `useLocale()` da el idioma vigente y `formatNumber`, `formatDate`,
+`formatList` y `messages()` en ese idioma. Plurales, carga bajo demanda, el `lang` heredado y cómo añadir un idioma:
+[Idiomas](./14-idiomas.md).
+## Tarjetas (0.5)
+
+Las tarjetas tienen materiales, portadas generadas y composiciones listas. Todo sale de tokens por marca y tema, y
+`pnpm tokens` mide el contraste de cada superficie nueva.
+
+### Materiales de Card
+
+`Card` gana `surface`: `plain` (la de siempre), `elevated` (opaca, con elevación por capas y canto luminoso), `glass`
+(cristal líquido), `tinted` (teñida con su tono), `neon` (borde y halo del tono) y `metal` (relleno pleno cepillado,
+texto claro). `tone` elige el tono (`accent`, uno de estado o un color de gráfico del 1 al 8), `glow` añade un halo y
+`grain` un grano fino de ruido SVG. La elevación son cuatro tokens: `elevation-1`, `elevation-2`, `elevation-3` (sombras
+compuestas suaves que se intensifican en oscuro con `shadow-k`) y `elevation-rim` (el canto interior).
+
+```tsx
+<Card surface="elevated" as="article">
+  <CardHeader title="Atlas" subtitle="Design tokens rollout" href="/projects/atlas" />
+  <CardFooter>
+    <Button size="sm">Share</Button>
+  </CardFooter>
+</Card>
+```
+
+Con `href`, el título de `CardHeader` es el único enlace y su zona de clic cubre la tarjeta (enlace extendido); los
+botones de dentro siguen por encima y el foco se dibuja en la tarjeta. En HTML es la clase `z-card__link` en el enlace
+del título:
+
+```html
+<article class="z-card" data-surface="elevated" data-variant="elevated" data-padding="md">
+  <div class="z-card__header">
+    <div class="z-card__heading">
+      <h3 class="z-card__title"><a class="z-card__link" href="/projects/atlas">Atlas</a></h3>
+    </div>
+  </div>
+</article>
+```
+
+`CardMedia placement="bleed"` pone la foto a sangre y el contenido encima, abajo. Cada pieza de texto va sobre el
+velo pleno (`media-scrim`, o `media-scrim-tinted` con `tint`), que arranca con un fundido por encima de la primera
+línea: el texto claro llega a 4.5:1 sobre cualquier imagen. `Button variant="glass"` es el botón para ir sobre una foto.
+
+### Portadas con patrón
+
+`Backdrop` dibuja, además de rejilla, puntos, hexágonos y malla, siete patrones generados con semilla: `stars`,
+`triangles`, `plus`, `pixels`, `contours` (curvas de nivel), `grain` y `halftone`. La misma `seed` da siempre el mismo
+dibujo. El patrón es una tesela SVG periódica usada como máscara: el color lo pone el token (`tone`), así que sirve en
+todas las marcas y temas. Lo animable son propiedades registradas (`--z-pattern-x`, `--z-pattern-y`,
+`--z-pattern-rotate`, `--z-pattern-scale`, `--z-pattern-k`); con movimiento reducido no deriva y con colores forzados
+desaparece. Sin framework, `setBackdropPattern(el, "stars", 3)` de `/dom/effects` cambia el dibujo, y las funciones de
+la raíz (`patternSvg`, `patternUrl`, `patternVars`) dan la tesela para usarla en cualquier sitio.
+
+```tsx
+<FeatureCard pattern="contours" seed={7} tone="success" title="Maps that stay readable" href="/maps" />
+```
+
+### Fondos animados y cristal esmeralda
+
+Con `animated`, `motion` elige cómo se mueve el dibujo de `Backdrop`:
+
+| `motion` | Qué hace |
+|---|---|
+| `drift` | Deriva una tesela en bucle. Es el movimiento por defecto. |
+| `parallax` | Añade detrás la misma tesela, más grande y tenue, que avanza más despacio: da profundidad. |
+| `breathe` | El dibujo crece un poco y se atenúa, y vuelve. |
+| `twinkle` | Dos copias de la tesela, desplazadas media tesela, se alternan: las estrellas centellean. |
+
+`parallax` y `twinkle` son de los patrones con semilla; en la rejilla, los puntos y los hexágonos el dibujo deriva, y
+la malla siempre fluye. Todo el movimiento es lento y solo usa `transform` y `opacity`, así que lo compone la GPU sin
+volver a pintar la tesela. Con movimiento reducido no hay animación y fuera de pantalla se detiene.
+
+`Wallpaper` es el fondo de pantalla: una escena animada (un `Backdrop` sobre el lienzo con dos resplandores
+esmeralda) detrás de un cristal esmeralda, y el contenido encima. Vale para una tarjeta, una sección o, con `fixed`,
+la página entera. `glass="clear"` usa el cristal de la suite y `glass="none"` lo quita, para poner el contenido en sus
+propias superficies. El cristal no desenfoca la escena: desenfocar una capa en movimiento costaría un repintado por
+fotograma. El tono sale de `wallpaper-hue` (éxito con un poco de información, así que es esmeralda en todas las
+marcas) y el texto sobre el cristal tiene su par de contraste (`wallpaper-glass`) comprobado en todas las marcas y
+temas.
+
+```tsx
+<Wallpaper fixed pattern="stars" seed="night" motion="twinkle">
+  <main>…</main>
+</Wallpaper>
+```
+
+### Composiciones
+
+| Componente | Qué es |
+|---|---|
+| FeatureCard | Portada con patrón (o imagen) y el texto centrado abajo sobre un fundido. |
+| ProductCard | Foto a sangre teñida con el precio grande y CTA de cristal, o foto inset con datos y CTA a todo el ancho. |
+| PricingCard, PricingTable | Planes de cristal sobre una mancha de color, con checks y cruces dichos en texto y el plan destacado. Los planes van en filas parejas: tres planes, en una columna o en tres. |
+| OfferCard | Oferta o perfil profesional: avatar, datos con icono, fichas, tarifa, descripción y acciones. |
+| CardBanner | Cinta de color que asoma por detrás de una tarjeta, con un mensaje o un Countdown. |
+| CategoryTile | Mosaico de categoría: enlace con relleno de color, icono en ficha, flecha y cifra. |
+| StatGroup | Datos en fila dentro de una tarjeta (fichas, separadores o sin marco). |
+| RangeHistogram | Histograma decorativo bajo un Slider de rango. |
+| BalanceCard | Saldo con el degradado de la marca, decimales atenuados, gráfico y acciones. |
+| PaymentCard | Tarjeta bancaria de metal con grano, chip en CSS y el número oculto salvo las cuatro últimas cifras. |
+| ModelPicker | Selector de modelo como menú: interruptores, modelos con etiqueta, submenú y chat temporal. |
+
+`UserCard` suma las variantes `profile` (limpia, con estadísticas en fichas y dos acciones), `neon` (color vivo con
+halo, rol con check y nombre en mayúsculas) y `portrait` (la foto entera con el nombre sobre un desenfoque), con
+`tone`, `status` y `action`. `StatTile` suma `variant="elevated"`, `tone` y `layout="stacked"`.
+
+`PromptInput` suma `quote` (cita del acento con «Quitar»), `contexts` (fichas de borde punteado), `voice` (micrófono y
+barra de grabación con temporizador), `halo` y una zona de soltar archivos con borde punteado. `Suggestions` suma
+`layout="list"` con `hints`: pistas de teclado, ↑ ↓ para recorrer y Esc para cerrar. Las entradas de `Menu` aceptan
+`appearance: "switch"`, `badge`, `media` e `indicator: "end"`.
+
+Accesibilidad: nada depende solo del color (las características no incluidas lo dicen en texto, el estado lleva
+icono y texto), sin transparencias el cristal pasa a opaco y los desenfoques se quitan, y con colores forzados las
+tarjetas quedan con borde del sistema, sin sombras, halos, grano ni dibujo.
+
 ## Dirección de escritura
 
 Dentro de un contenedor con `dir="rtl"` las hojas se reflejan (usan propiedades lógicas), los iconos
 direccionales se voltean y el teclado se invierte donde el patrón lo pide: en `Tabs`, `Menu`, `Slider`,
 `RadioGroup`, `SegmentedControl`, `Calendar`, `Tree` y `Rating` la flecha izquierda avanza. La dirección se
 lee del DOM; no hay proveedor ni prop.
+
+En las familias de la 0.4 (chat, IA, dashboard, personas, nodos, terminal y tiempo) la regla es que una flecha
+lleva al elemento que está en ese lado de la pantalla:
+
+- Van de derecha a izquierda los filtros de `ConversationList`, la rejilla y las pestañas de `EmojiPicker`, las
+  columnas de `KanbanBoard`, los días de `Tracker`, las piezas de `DashboardGrid`, los archivos de `CodeViewer`,
+  las unidades de `Countdown` y las ciudades de `WorldClock`.
+- Siguen de izquierda a derecha, en cualquier dirección: el código (`CodeViewer`, `DiffViewer`, `Terminal`, la
+  entrada y salida de `ToolCall`), la rejilla de `LogConsole`, los segmentos de `DurationField` (se escriben como una
+  hora) y el lienzo de `NodeCanvas`, que es espacial: → lleva al nodo de la derecha y un puerto `data-side="left"`
+  está a la izquierda también en un nodo suelto.
+- Responder, reenviar, deshacer, rehacer, entrar y salir se reflejan donde aparezcan. La hora de un mensaje va al
+  final de su texto aunque el texto vaya en la dirección contraria a la de la página (`dir="auto"`).
+
+## Material 3 Expressive (0.5)
+
+Variantes opcionales sobre componentes que ya existían: sin ellas, nada cambia. Todas leen tokens y respetan el
+movimiento reducido.
+
+```tsx
+<Progress label="Exporting" value={64} variant="wavy" showValue />
+<CircularProgress label="Loading" variant="wavy" size="lg" />
+<Button variant="tonal" icon="eye">Preview</Button>
+<ButtonGroup label="View" connected>
+  <Button aria-pressed="true" icon="squares-2x2">Grid</Button>
+  <Button aria-pressed="false" icon="list-bullet">List</Button>
+</ButtonGroup>
+<Slider aria-label="Balance" defaultValue={[-20]} min={-50} max={50} origin="center" />
+<Field label="Email" labelPlacement="floating">
+  <Input type="email" autoComplete="email" />
+</Field>
+<Modal title="New event" fullScreen="compact" trigger={<Button>New event</Button>}>…</Modal>
+```
+
+| Variante | Qué hace |
+|---|---|
+| `Progress` y `CircularProgress` con `variant="wavy"` | Lo hecho es una onda y lo que falta, una línea (o un anillo) plana tras un hueco. La onda avanza mientras hay trabajo; con movimiento reducido se queda quieta y el anillo indeterminado gira más despacio. El `role="progressbar"` (o el `<progress>`) sigue siendo el control accesible |
+| `Button` con `variant="tonal"` | Relleno suave del acento, entre el primario y el secundario. Tokens `--z-button-tonal-bg`, `--z-button-tonal-bg-hover` y `--z-button-tonal-fg`. También en `IconButton` y `CopyButton` |
+| `ButtonGroup` con `connected` | 2 px entre piezas, esquinas interiores cerradas y las exteriores con el radio del botón. La pieza pulsada (`aria-pressed`, `data-state="on"` o `data-active`) recupera sus cuatro esquinas y se rellena: el estado se lee por color y por forma |
+| `Slider` con `origin="center"` | Con un tirador, la pista se rellena desde el punto medio entre `min` y `max` hasta el valor, con una marca en el centro. Para ajustes con cero en medio. En el modo DOM, `data-origin="center"` |
+| `Field` con `labelPlacement="floating"` | La etiqueta va dentro del campo mientras está vacío y sube al enfocarlo, al escribir o cuando el navegador lo autocompleta. Sigue siendo un `<label for>`. «Vacío» es `:placeholder-shown`: `Input` pone un marcador vacío si no le das uno, y el tuyo solo se ve con la etiqueta arriba. Con `Input` (también con icono); sin efecto en `layout="inline"` |
+| `Modal` con `fullScreen` | `compact` ocupa toda la ventana por debajo de 600 px de ancho; `always`, siempre. Sin radio, todo el alto dinámico, el pie fijo abajo y las zonas seguras |
+| `Fab` extendido y `FabMenu` | El texto del FAB extendido crece con la talla (`sm`, `md`, `lg`). El menú del FAB no tiene panel: una columna de acciones opacas alineadas al borde del FAB que entran escalonadas, y el «+» gira a cierre |
+
+Nada es una píldora: el grupo conectado y las acciones del menú del FAB son rectángulos de esquinas redondeadas.
 
 ## Táctil
 
@@ -500,14 +900,293 @@ Con `prefers-reduced-transparency` o `prefers-contrast: more` el cristal pasa a 
 Arrastre con inercia, bucle infinito, flechas, teclado y anuncios para lectores de pantalla. Si el navegador
 no ofrece WebGL2 se pregunta una sola vez por página y el carrusel sigue en `css`.
 
+## Escala y rejilla (0.5)
+
+Las listas y tablas que ya había aguantan miles de entradas y la tabla de datos se comporta como una rejilla. Todo es
+opcional: sin las props nuevas, el marcado y el comportamiento son los de la 0.4.
+
+### Listas largas: ventana virtual
+
+Con muchas entradas solo se pintan las que se ven, más unas de margen. Se activa sola a partir de un umbral y se
+controla con `virtualize`: `false` nunca, `true` siempre, un número es el umbral propio.
+
+| Componente | Umbral por defecto | Desplaza en |
+|---|---|---|
+| `DataTable` | 200 filas | su propio alto (`--z-datatable-height`, 560 px), con la cabecera fija |
+| `Select`, `Combobox`, `Listbox` | 100 opciones | la lista |
+| `CommandPalette`, `Command` | 150 comandos | la lista |
+| `Tree` | 200 filas visibles | su propio alto (`--z-tree-height`, 480 px); las filas pasan a plano |
+| `ConversationList` | 150 conversaciones | la lista |
+| `MemberList` | 200 personas | su propio alto (`--z-member-list-height`, 480 px) |
+| `TransferList` | 200 opciones por lista | cada lista |
+
+Las ventanas que ya existían (`MessageList`, `LogConsole`, `TimelineView` y la lista de `EventCalendar`) usan el mismo
+núcleo, `core/virtual`, que comparten el binding de React y el modo DOM. Lo que garantiza:
+
+- La entrada con el foco (o la activa de un `aria-activedescendant`, o la que se edita) no sale nunca del documento:
+  el foco sobrevive al reciclado y las flechas llevan a una entrada que aún no estaba pintada.
+- Los lectores reciben la posición y el total: `aria-setsize` y `aria-posinset` en listas y árboles,
+  `aria-rowcount` y `aria-rowindex` en la tabla.
+- Altura fija o medida: las filas de alto variable (mensajes, detalle de una tabla, grupos) se miden al pintarse.
+
+El límite: la búsqueda del navegador (Ctrl+F) solo encuentra lo pintado. Para eso están los filtros de la tabla y las
+búsquedas de las listas. En el modo DOM, una lista o un árbol que llegan enteros en el marcado del servidor no salen
+del documento: llevan `content-visibility: auto` y Ctrl+F los encuentra igual. La tabla del modo DOM sí recicla filas
+(con más de 200, o con `data-virtual`).
+
+### DataTable como rejilla
+
+Con columnas editables, agrupación o datos en árbol (o con `grid`), la tabla sigue el patrón APG «data grid»: una sola
+parada de Tab en el cuerpo y el foco por celdas.
+
+```tsx
+<DataTable
+  caption="Team"
+  locale="es-ES"
+  rows={people}
+  rowKey={(p) => p.id}
+  selectable
+  reorderable
+  onCellEdit={({ rowKey, key, value }) => (value === "taken" ? "Ese nombre ya existe" : save(rowKey, key, value))}
+  columns={[
+    { key: "name", header: "Name", accessor: (p) => p.name, pinned: "start", editable: true, required: true },
+    { key: "seats", header: "Seats", accessor: (p) => p.seats, editable: true, editor: "number", min: 1, max: 50 },
+    { key: "joined", header: "Joined", accessor: (p) => p.joined, pinned: "end" },
+  ]}
+/>
+```
+
+| Tecla | Qué hace |
+|---|---|
+| Flechas, Inicio, Fin, RePág, AvPág | Mueven la celda activa; Ctrl+Inicio y Ctrl+Fin van a la primera y la última |
+| F2, Intro o una letra | Editan la celda (la letra empieza el valor) |
+| Intro / Tab / Escape (editando) | Confirma / confirma y pasa a la siguiente editable / cancela |
+| → y ← en la primera celda | Abren y cierran un grupo o una rama; ← en un hijo va a su padre |
+| Mayús+Espacio, Mayús+↑/↓, Mayús+clic | Seleccionan un rango de filas (con `selectable`) |
+| Espacio, ←/→, Espacio, Escape (en el asa) | Cogen, mueven, sueltan y devuelven una columna (`reorderable`) |
+
+- Edición por celda o por fila (`editMode="row"`). Reglas por columna (`required`, `min`, `max`, `pattern`, `editor`
+  con `options`) y `validate`. `onCellEdit` y `onRowEdit` devuelven un mensaje (o una promesa con él) para rechazar:
+  el campo se queda abierto con `aria-invalid` y el mensaje se anuncia. La tabla no cambia `rows`.
+- Columnas fijadas a los dos lados: `pinned: "start" | "end"`.
+- Agrupación: `groupBy` (una columna o varias) y `aggregate` por columna (`sum`, `avg`, `min`, `max`, `count` o una
+  función). El agregado sale en la fila de cada grupo y en el pie si la columna no tiene `footer`.
+- Datos en árbol: `getRowChildren` y `expandedRows`. Fila de detalle: `renderDetail` y `expandedDetails`.
+- Las celdas `Date` se escriben con `locale` y `dateFormat` de la tabla, no con el idioma del entorno: en render de
+  servidor, fija `locale` (y `timeZone` en `dateFormat`) y no hay desajuste de hidratación.
+
+Rendimiento: con 10 000 filas, en el documento hay unas 20; ordenar y filtrar trabajan sobre todas. La prueba de
+tiempo está en `tests/browser/cases-scale.mjs` (React) y `tests/html/cases/28-scale.mjs` (modo DOM).
+
+### Opciones del servidor
+
+`Combobox`, `Select` y `Listbox` aceptan `loadOptions(query, { signal, page })`, que devuelve `{ options, hasMore }` o
+un array. La petición sale tras `debounce` ms sin teclear (250), la anterior se cancela con su `AbortController` (pasa
+`signal` a `fetch`) y la página siguiente se pide al llegar al final de la lista. Hay estado de carga (`aria-busy`),
+de vacío y de error con un botón de reintentar (Intro también reintenta). `Select` con `loadOptions` lleva búsqueda;
+sin ella, `searchable` la añade y filtra las opciones locales conservando el título de los grupos con coincidencias.
+
+### Tree: mover nodos y cargar ramas
+
+- `draggable`: se arrastra con el puntero (marcador delante, dentro o detrás) o con el teclado: Ctrl/⌘+X coge el
+  nodo, ↑/↓ eligen el sitio, Intro o Ctrl/⌘+V lo sueltan y Escape cancela. Cada paso se anuncia. `onMove(drop, nodes)`
+  recibe el movimiento y el árbol ya movido; `canDrop` limita los destinos.
+- `loadChildren`: una rama con `hasChildren` pide sus hijos al abrirse por primera vez (aria-busy mientras llegan).
+- La selección múltiple con casillas ya estaba (`checkable`, `selectionMode="multiple"`).
+
+### Tabs que no caben
+
+`overflow="scroll"` (por defecto) desplaza la tira, difumina el borde con pestañas ocultas y lleva la elegida a la
+vista. `overflow="menu"` deja las que caben y pone las demás en un menú «Más» tras la tira: el botón queda fuera del
+tablist, y la pestaña elegida nunca va al menú.
+
+## Piezas de página y de dominio (0.5)
+
+Diecisiete piezas que antes resolvía cada aplicación por su cuenta. Las de página son las que acompañan a un
+documento largo o a una colección; las de dominio, las que repiten los productos de chat, asistentes, dashboards y
+audio. Todas siguen el mismo reparto: la lógica pura en `core/` (con pruebas de propiedades), el árbol o la
+interacción compartidos por React y el modo DOM, y los textos visibles por `labels`, en inglés por defecto. Sin React:
+TableOfContents, BackToTop, Affix, TopProgress, DataView, OverflowList, SearchView y Popconfirm en `/dom/page`;
+ChatSearch en `/dom/chat`; WebPreview, VoiceInput y StackTrace en `/dom/ai`; AudioPlayer y Waveform en `/dom/media`;
+Mentions en `/dom/forms`. Checkpoint es solo marcado y Widget, marcado más el menú del núcleo.
+
+### TableOfContents
+
+Índice de la página con la sección que se lee marcada con `aria-current="true"`. No escucha cada `scroll`: un
+IntersectionObserver vigila una banda de 1 px en la línea de lectura (un cuarto del alto visible bajo `offset`, como
+mucho 160 px) y solo mide cuando un encabezado la cruza; `scrollend` cubre los saltos largos (Inicio, Fin), que la banda
+no ve, y al final del documento se marca la última sección aunque sea corta. Al elegir un enlace desplaza (suave, salvo
+con `prefers-reduced-motion` o `smooth={false}`), añade la entrada al historial y lleva el foco a la sección. `compact`
+lo convierte en un `<details>` con la sección actual en el resumen. `active` lo controla la aplicación;
+`onActiveChange` avisa de cada cambio. DocsLayout de zout ya no tiene índice propio: usa este, en las dos formas.
+
+Probé la vía nativa (`scroll-target-group` y `:target-current`), pero no admite un desplazamiento por una barra fija
+ni un índice controlado, y solo existe en Chromium; la dejo para cuando la tengan todos los motores.
+
+```tsx
+<TableOfContents offset={64} items={[{ id: "install", label: "Install", level: 2 }, { id: "peer", label: "Peer dependencies", level: 3 }]} />
+```
+
+```html
+<div class="z-toc" data-offset="64">
+  <script type="application/json" data-props>{"items":[{"id":"install","label":"Install","level":2}]}</script>
+</div>
+```
+
+Sin `data-props`, el modo DOM lee la lista de los enlaces `.z-toc__link` ya escritos (así monta el índice que renderiza
+el servidor).
+
+### BackToTop y Affix
+
+BackToTop aparece al pasar `threshold` px (400) del desplazador (`target`, o el ancestro que desplaza). La colocación
+es CSS: `sticky` al pie de su contenedor, sin calcular posiciones, o `fixed` en la esquina de la ventana. Al pulsar sube
+y deja el foco en `focusTarget`, el desplazador o el `<main>`; si se oculta con el foco dentro (Inicio, Re Pág), el foco
+va al mismo sitio en vez de perderse en el `<body>`. Oculto, sale del orden de tabulación.
+
+Affix fija su contenido con `position: sticky` (`side`, `offset`); un IntersectionObserver solo dice cuándo está
+pegado, para la sombra (`data-stuck`) y para `onStuckChange`.
+
+```tsx
+<Affix offset={64}><Toolbar label="Filters">…</Toolbar></Affix>
+<BackToTop threshold={300} showLabel />
+```
+
+### TopProgress
+
+Barra de carga fija arriba. Tres formas: con `value` (0–100), indeterminada con `active`, o siguiendo un controlador
+imperativo al estilo de NProgress: `topProgress.start()`, `set(0.5)`, `inc()`, `done()` y `reset()`. El goteo avanza
+deprisa al principio y cada vez más despacio sin llegar al final; `done()` llena la barra y la oculta. `createProgress()`
+da otro controlador para una barra propia (`controller`). El principio y el final se anuncian («Loading», «Loaded»)
+en la región viva del documento, no dentro de la barra, cuyos hijos son presentacionales. Con `inline` va dentro de su
+contenedor.
+
+```tsx
+import { TopProgress, topProgress } from "@zuccadev-labs/zuix-zui";
+
+<TopProgress />;
+router.on("start", () => topProgress.start());
+router.on("done", () => topProgress.done());
+```
+
+### DataView
+
+La misma colección como lista o como rejilla, con un conmutador (SegmentedControl). `renderItem(item, layout)` pinta
+cada elemento; la rejilla reparte celdas de `min` px (220) sin cortes por tamaño de pantalla. Con `persistKey` la
+elección se guarda en `localStorage` y se recupera tras montar: la primera pintura es siempre la de `defaultLayout`,
+así el render del servidor coincide. El almacenamiento se lee con try/catch (ventana privada, datos bloqueados).
+
+```tsx
+<DataView label="Projects" persistKey="projects-layout" items={projects} renderItem={(p, layout) => <ProjectCard project={p} compact={layout === "list"} />} />
+```
+
+### OverflowList
+
+Una fila de elementos en la que lo que no cabe pasa a un menú «+N». Un ResizeObserver mide la fila; los que sobran
+siguen en el documento, fuera del flujo, invisibles e inertes, para poder medirlos, y el menú los repite. `side="start"`
+recorta por el principio (migas de pan) y `minVisible` deja siempre algunos. Sin React, cada elemento lleva `data-id` y
+el menú una entrada `[data-overflow-for]` por elemento; elegirla pulsa el original.
+
+### Mentions
+
+Menciones con `@` y `#` sobre cualquier Textarea o Input que envuelva. Cada fuente es `{ trigger, items }` o
+`{ trigger, load }`: la carga asíncrona es la de Combobox y Listbox (antirrebote, cancelación con `AbortSignal`,
+estados de carga, vacío y error). La lista se ancla al cursor (un espejo del campo da su posición) y sigue el patrón
+combobox: el foco se queda en el campo, ↑/↓ mueven la opción activa (`aria-activedescendant`), Intro o Tab insertan y
+Escape cierra. Funciona con un campo controlado de React: el texto se escribe con el setter nativo y un evento `input`.
+Al enviar, `encodeMentions` pasa lo visible a tokens.
+
+```tsx
+<Mentions sources={[{ trigger: "@", items: people }, { trigger: "#", load: (q, { signal }) => searchChannels(q, signal) }]} onSelect={remember}>
+  <Textarea aria-label="Comment" value={text} onChange={(e) => setText(e.target.value)} />
+</Mentions>
+```
+
+Sin React: `.z-mentions` con el campo dentro y `{ "sources": [...] }` en `data-props`; `setMentionsLoader(el, "#",
+load)` y `setMentionsItems(el, "@", items)`; emite `z:mention { item }`.
+
+### SearchView
+
+La búsqueda de Material 3: una barra que al pulsarla crece hasta una vista de búsqueda. Por debajo de 600 px ocupa la
+pantalla; por encima se queda acoplada sobre la barra, con su ancho (`mode` lo fija). Es un `<dialog>` abierto con
+`showModal()`: lo de debajo queda inerte, Escape o volver cierran y el foco vuelve a la barra. El crecimiento es un
+`clip-path` desde la caja de la barra, sin animación con movimiento reducido. `value` y `open` se pueden controlar; los
+resultados son los hijos.
+
+### Popconfirm
+
+Confirmación en línea anclada al disparador, para lo que no merece un diálogo modal. Es un Popover con título,
+descripción y Cancelar y Confirmar. El foco empieza en Cancelar, la acción segura, y los dos botones llevan la
+descripción en `aria-describedby`; Escape o un clic fuera cancelan. Si `onConfirm` devuelve una promesa, Confirmar
+espera ocupado (`aria-busy`) y, si se rechaza, la confirmación sigue abierta. Sin React: un `.z-popover.z-popconfirm`
+con `[data-z-close]` y `[data-z-confirm]`; confirmar emite `z:confirm` y cierra, salvo `preventDefault()`.
+
+### ChatSearch
+
+Buscar dentro de una conversación: campo, contador («2 of 7»), anterior y siguiente (Intro, Mayús + Intro) y cerrar
+(Escape). Busca sin mayúsculas ni acentos en el texto de los mensajes de `target` (`selector`, `.z-message__text`
+por defecto) y resalta con la CSS Custom Highlight API, sin tocar el marcado de la lista; sin la API, subraya el mensaje
+y rodea el actual. Cuando llegan mensajes, vuelve a buscar. `onMatchChange` da el índice del mensaje, para quien
+pinte una lista virtual y tenga que llevarlo a la vista.
+
+### WebPreview
+
+Vista previa de una dirección en un iframe aislado: `sandbox` («allow-scripts allow-forms» por defecto; los permisos
+desconocidos se descartan), sin referer y sin permisos (`allow`). La barra solo admite http y https (sin esquema
+supone https), lleva atrás y adelante entre lo visitado desde ella (el historial de un iframe de otro origen no se puede
+leer), recargar, abrir en otra pestaña y anchos de dispositivo (`viewports`). Funciona con una CSP estricta: el ancho
+es una variable escrita por CSSOM. Una página que prohíbe que la enmarquen se queda en blanco y el navegador no lo
+cuenta; por eso siempre está «Open in new tab».
+
+### Checkpoint
+
+Punto de restauración en una conversación con un asistente: una divisoria con nombre, hora (`time`, `dateTime`),
+`description` y el botón de restaurar (`onRestore`), que se describe con el nombre del punto. `restored` lo desactiva.
+
+### VoiceInput
+
+Grabar una nota de voz con MediaRecorder: nivel de la señal con Web Audio, tiempo sin las pausas, pausar y seguir,
+cancelar (o Escape) y enviar. `onSend` recibe `{ blob, duration, peaks, type }`, con 40 picos listos para VoiceNote.
+Sin MediaRecorder o fuera de un contexto seguro, el botón queda desactivado con su motivo; sin permiso del micrófono,
+lo dice en un `role="alert"` y se puede volver a intentar (`onError`). `maxDuration` envía sola al llegar.
+
+### StackTrace
+
+Traza de un error, plegable. Lee las pilas de V8 (Chrome, Node, Edge), Firefox y Safari, separa los marcos de la
+aplicación de los de terceros (`libraryPatterns`: `node_modules`, `node:`, extensiones…) y pliega los de terceros
+seguidos en grupos. Copiar deja la traza en el formato de V8. Con `selectable`, cada marco es un botón
+(`onFrameSelect`) para abrirlo en el editor. `parseStack`, `groupFrames` y `stackText` se exportan sueltos.
+
+### AudioPlayer y Waveform
+
+AudioPlayer: reproducir, la onda como deslizador de posición, tiempo, saltos (`skipBack`, `skipForward`), velocidad
+(`rates`) y teclado: K o Espacio reproducen, J y L saltan, las flechas buscan sobre la onda. Waveform es esa onda
+sola, con `position` controlable y `onSeek`. Las dos aceptan `peaks` precalculados o la calculan con Web Audio (en
+AudioPlayer, con `analyze`; descarga el audio entero y necesita CORS si es de otro origen). La onda, el reloj, las
+velocidades y el control del `<audio>` son los de VoiceNote: una sola pista suena a la vez en el documento.
+
+### Widget
+
+Marco de widget de un dashboard: título, descripción, `actions`, un menú «⋯» (`menu`) y el cuerpo según `status`:
+cargando (`aria-busy` y un Spinner con nombre), vacío o error con `onRetry`. Dentro de DashboardGrid es una de sus
+piezas, así que se mueve y se redimensiona con la rejilla, con su teclado; fuera, una tarjeta.
+
+```tsx
+<DashboardGrid layout={layout} onLayoutChange={setLayout}>
+  <Widget id="revenue" title="Revenue" status={revenue.status} onRetry={revenue.retry} menu={[{ id: "refresh", label: "Refresh" }]}>
+    <StatTile label="Revenue" value={revenue.value} />
+  </Widget>
+</DashboardGrid>
+```
+
 ## Reglas de uso
 
 1. No se pasan colores, radios ni sombras por `style` o clases sueltas.
 2. Si una variante no existe, se añade al sistema.
 3. El cristal no se aplica sobre áreas de lectura o edición de texto.
 4. Los componentes de dominio (pagos, reservas, mapas) viven en la aplicación.
-5. `DataTable` muestra una fecha sin `render` con `toLocaleDateString()`. En render de servidor, con otra
-   zona horaria o idioma que el navegador, eso produce un desajuste de hidratación: para fechas, pasa `render`.
+5. `DataTable` escribe una fecha sin `render` con su `locale` y su `dateFormat`. Sin `locale`, usa el idioma del
+   entorno: en render de servidor, con otro idioma o zona horaria que el navegador, eso produce un desajuste de
+   hidratación. Para fechas, pasa `locale` (y `timeZone` en `dateFormat`) o `render`.
 
 ## Funciones de la raíz
 
@@ -527,12 +1206,17 @@ fuera de ellos. Son funciones puras salvo los hooks; las firmas están en las de
 | Atajos de teclado | `parseShortcut`, `normalizeShortcut`, `matchesShortcut`, `shortcutFromEvent`, `shortcutLabels`, `formatShortcutValue`, `ariaKeyshortcuts`, `isApplePlatform` |
 | Descargas | `download`, `mimeFromName` |
 | Medios y efectos | `qrcodeSvg`, `cropImage`, `cropImageBlob`, `signatureValue`, `signatureBlob`, `confetti`, `DOT_PATTERNS` |
-| Chat | `mergeDelivery`, `toggleReaction`, `encodeMentions`, `mentionParts`, `linkify`, `safeHref`, `searchEmoji`, `peaksFrom`, `EMOJI_SET`, `QUICK_REACTIONS` |
-| IA | `createTextStream`, `provisional`, `activePath`, `addBranch`, `branchInfo`, `selectBranch`, `stepBranch`, `siblings` |
+| Patrones de portada | `patternSvg`, `patternUrl`, `patternVars`, `meshVars`, `seedOf`, `SEEDED_PATTERNS`, `PATTERN_TILE` |
+| Chat | `mergeDelivery`, `toggleReaction`, `encodeMentions`, `mentionParts`, `linkify`, `safeHref`, `searchEmoji`, `peaksFrom`, `findMatches`, `EMOJI_SET`, `QUICK_REACTIONS` |
+| IA | `createTextStream`, `provisional`, `activePath`, `addBranch`, `branchInfo`, `selectBranch`, `stepBranch`, `siblings`, `parseStack`, `groupFrames`, `stackText`, `normalizeUrl` |
+| Carga de página | `topProgress`, `createProgress` |
 | Dashboard | `computeDelta`, `computePace`, `elapsedFraction`, `funnelStages`, `normalizeLayout`, `parseLayout`, `serializeLayout`, `sortLayout`, `compactLayout`, `fitColumns`, `moveGridItem`, `resizeGridItem`, `moveCard`, `locateCard` |
 | Usuarios | `presenceText`, `presenceRank`, `PRESENCE_LABELS`, `initialsOf`, `filterMembers`, `groupMembers`, `sortByName`, `sortByPresence`, `validateProfile`, `validHandle`, `bioCounter` |
+| Listas largas y árboles | `wantsVirtual`, `virtualWindow`, `moveNode` |
 | Nodos | `layeredLayout`, `parseGraph`, `serializeGraph`, `describeGraph`, `describeNode` |
-| Textos por defecto | `REVIEW_SUMMARY_LABELS`, `REVIEW_CARD_LABELS`, `FILTER_BAR_LABELS`, `NOTIFICATION_CENTER_LABELS` |
+| Diagramas | `diagramFromInventory`, `validateInventory`, `INVENTORY_SCHEMA`, `legendFromGraph`, `routeOrthogonal`, `cloudPath`, `parseRate`, `SPEED_SCALE`, `exportSVG`, `exportPNG`, `svgToPNG`, `setRedaction`, `isRedacted`, `redactText`, `useRedaction` |
+| Textos por defecto | `REVIEW_SUMMARY_LABELS`, `REVIEW_CARD_LABELS`, `FILTER_BAR_LABELS`, `NOTIFICATION_CENTER_LABELS`, `TREE_DRAG_LABELS` |
+| Idiomas | `LocaleProvider`, `useLocale`, `loadLocale`, `LOCALES`, `registerLocale`, `registeredLocales`, `resolveLocale`, `localize`, `formatMessage`, `formatNumber`, `formatDate`, `formatList`, `pluralRules` ([Idiomas](./14-idiomas.md)) |
 
 ## Manifiestos
 

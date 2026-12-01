@@ -48,3 +48,7 @@ export {
   type FilterOption,
   type FilterValue,
 } from "./FilterBar";
+export { StatGroup, type StatGroupProps, type StatGroupItem } from "./StatGroup";
+export { RangeHistogram, type RangeHistogramProps } from "./RangeHistogram";
+export { DataView, type DataViewLabels, type DataViewLayout, type DataViewProps } from "./DataView";
+export { OverflowList, type OverflowItem, type OverflowListProps } from "./OverflowList";

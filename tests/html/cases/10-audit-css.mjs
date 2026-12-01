@@ -14,14 +14,19 @@ export default async function ({ page, test, ok, settle, browserName, note, Unve
   // cargadas: se desactivan y reactivan para que las evalúe otra vez.
   // Después se espera a que terminen las transiciones que haya disparado el cambio: un control que anima su fondo
   // parte del color que tenía un instante antes y, medido entonces, aún no muestra el estado final.
+  // Se mira `playState` en cada fotograma en vez de esperar a `animation.finished`: una transición en contenido que no
+  // se pinta (un <details> cerrado) no avanza y su promesa no se resuelve, y la espera no acabaría nunca. El tope de
+  // 5 s solo corta una transición que no termine.
   const restyle = () =>
     page.evaluate(async () => {
       for (const sheet of document.styleSheets) {
         sheet.disabled = true;
         sheet.disabled = false;
       }
-      const running = document.getAnimations().filter((animation) => animation instanceof CSSTransition);
-      await Promise.all(running.map((animation) => animation.finished.catch(() => {})));
+      const end = performance.now() + 5000;
+      const running = () =>
+        document.getAnimations().some((animation) => animation instanceof CSSTransition && animation.playState === "running");
+      while (running() && performance.now() < end) await new Promise((r) => requestAnimationFrame(r));
     });
   const media = async (features) => {
     try {
@@ -193,7 +198,8 @@ export default async function ({ page, test, ok, settle, browserName, note, Unve
         ...document.querySelectorAll(
           "main :is(button, a[href], input:not([type=hidden]), select, textarea, [role='slider'], [role='treeitem'] > .z-tree__row, label.z-check, label.z-radio, label.z-switch, label.z-upload)",
         ),
-      ].filter((el) => visible(el) && !el.classList.contains("z-sr-only") && !el.disabled);
+        // Sin puntero (`pointer-events: none`, como el campo nativo oculto de un control propio) no es un objetivo.
+      ].filter((el) => visible(el) && !el.classList.contains("z-sr-only") && !el.disabled && getComputedStyle(el).pointerEvents !== "none");
       // Un control dentro de una etiqueta que lo activa comparte objetivo con ella.
       const box = (el) => (el.closest("label.z-check, label.z-radio, label.z-switch") ?? el).getBoundingClientRect();
       const failing = [];

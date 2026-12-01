@@ -27,6 +27,11 @@
       "name": "icon",
       "type": "IconName",
       "description": "Icono en una baldosa delante del título (decorativo)."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "description": "El título es un enlace (.z-card__link) cuya zona de clic cubre la tarjeta; los demás controles siguen por encima."
     }
   ],
   "states": ["rest"],

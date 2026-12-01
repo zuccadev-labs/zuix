@@ -4,9 +4,10 @@ zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación c
 marca replica el sistema cambiando un archivo. El estándar es HTML, CSS y tokens: sirve con cualquier
 framework o sin ninguno, y trae un binding de React.
 
-Esta documentación describe la `0.4.0`. Desde la `0.2.0` no he retirado nada: la `0.3.0` cambió el aspecto
-y la `0.4.0` añade familias de componentes, el modo compat para navegadores anteriores a la Popover API y el
-binding con React 18. Si sobrescribes variables de algún componente, repasa los apartados «Cambiado» del
+Esta documentación describe la `0.5.0`. Desde la `0.2.0` no he retirado nada: la `0.3.0` cambió el aspecto,
+la `0.4.0` añadió familias de componentes, el modo compat para navegadores anteriores a la Popover API y el
+binding con React 18, y la `0.5.0` trae layouts adaptativos, textos en cinco idiomas, el conector para editores
+visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos. Si sobrescribes variables de algún componente, repasa los apartados «Cambiado» del
 `CHANGELOG.md` de zui. Si vienes de la
 `0.1.0`, lo que se rompe y cómo arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
 
@@ -25,6 +26,10 @@ binding con React 18. Si sobrescribes variables de algún componente, repasa los
 | 09 | [Accesibilidad](./09-accesibilidad.md) | Qué garantiza la suite, cómo se mide y qué queda en manos de la aplicación |
 | 10 | [Compatibilidad](./10-compatibilidad.md) | Navegadores, Node, React, TypeScript y bundlers admitidos |
 | 11 | [CSP y Trusted Types](./11-csp-y-trusted-types.md) | Cómo desplegar con una política de seguridad de contenido estricta |
+| 12 | [Conectar un editor visual](./12-conectar-un-editor.md) | Catálogo de bloques, documento de página, lienzo en un iframe y cómo escribir un adaptador |
+| 13 | [Layouts adaptativos](./13-layouts-adaptativos.md) | Cómo elegir un layout distinto por clase de tamaño, en vez de estirar el mismo |
+| 14 | [Idiomas](./14-idiomas.md) | Cómo poner en otro idioma los textos de los componentes, con React y sin él |
+| 15 | [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md) | Cómo se dibuja una red o un homelab desde un inventario, se exporta a SVG o PNG y se enmascaran los datos |
 
 ## Paquetes
 
@@ -33,8 +38,8 @@ binding con React 18. Si sobrescribes variables de algún componente, repasa los
 | `@zuccadev-labs/zuix` | Paraguas: la suite completa en una dependencia | [Instalar](#instalar) |
 | `@zuccadev-labs/zuix-tokens` | Fuente única de valores de diseño. Una marca es un archivo | [Tokens](./01-tokens.md) |
 | `@zuccadev-labs/zuix-zicon` | 366 iconos en outline y solid | [Zicon](./02-zicon.md) |
-| `@zuccadev-labs/zuix-zui` | 224 componentes accesibles que solo leen tokens | [Zui](./03-zui.md) |
-| `@zuccadev-labs/zuix-zout` | 30 layouts: shell, paneles, pestañas, rejillas, layouts de página | [Zout](./04-zout.md) |
+| `@zuccadev-labs/zuix-zui` | 274 componentes accesibles que solo leen tokens | [Zui](./03-zui.md) |
+| `@zuccadev-labs/zuix-zout` | 35 layouts: shell, paneles, pestañas, rejillas, layouts de página | [Zout](./04-zout.md) |
 | `@zuccadev-labs/zuix-zudocs` | Estándar de documentación y plantilla Docusaurus. No se publica en npm | [Zudocs](./05-zudocs.md) |
 
 ## Instalar
@@ -59,7 +64,9 @@ pnpm add react react-dom
 | `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css` | Una sola marca en `:root` |
 | `@zuccadev-labs/zuix/tailwind.css`, `/docusaurus.css` | Puentes de los tokens a Tailwind 4 y a Docusaurus |
 | `@zuccadev-labs/zuix/zui`, `/zui/dom`, `/zui/dom/carousel-gl` | Las mismas entradas de `@zuccadev-labs/zuix-zui` |
+| `@zuccadev-labs/zuix/zui/adaptive` | El núcleo de los layouts adaptativos, sin React ni DOM ([Layouts adaptativos](./13-layouts-adaptativos.md)) |
 | `@zuccadev-labs/zuix/zui/dom/core`, `/zui/dom/<familia>` | El núcleo y cada familia del modo sin framework: `dates`, `data`, `content`, `agenda`, `charts`, `color`, `media`, `effects`, `time`, `terminal`, `chat`, `ai`, `dashboard`, `people` y `nodes` ([Elegir entrada](./06-frameworks.md#elegir-entrada-todo-o-por-familias)) |
+| `@zuccadev-labs/zuix/editor`, `/editor/react`, `/editor/catalog` | El conector de editores visuales de `@zuccadev-labs/zuix-zui/editor` y su catálogo como módulo ([Conectar un editor](./12-conectar-un-editor.md)) |
 | `@zuccadev-labs/zuix/zout`, `/zout/dom` | `@zuccadev-labs/zuix-zout`, `@zuccadev-labs/zuix-zout/dom` |
 | `@zuccadev-labs/zuix/zicon`, `/zicon/core`, `/zicon/dom`, `/zicon/element`, `/zicon/all` | Las mismas entradas de `@zuccadev-labs/zuix-zicon` |
 

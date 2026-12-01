@@ -13,6 +13,7 @@ import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright-core";
 import { applyNoWebgl, noWebglLaunch } from "../webgl.mjs";
+import { shiftClock } from "../clock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const here = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,9 @@ const filter = process.argv
 const repeat = Math.max(1, Number(process.argv.find((a) => a.startsWith("--repeat="))?.slice(9)) || 1);
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer((req, res) => {
-  const file = join(root, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  // Las imágenes de muestra de los ejemplos (`/img/…`) son las del sitio: viven en zudocs/static/img.
+  const file = path.startsWith("/img/") ? join(root, "zudocs/static", normalize(path)) : join(root, normalize(path));
   // Se lee sin comprobar antes si existe: un archivo que falta o una carpeta fallan en la propia lectura.
   let body;
   try {
@@ -67,12 +70,23 @@ for (const browserName of wanted) {
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.setDefaultTimeout(15000);
+  await shiftClock(page);
   const problems = [];
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   page.on("console", (m) => {
     if (m.type() === "error" && !m.text().includes("Failed to load resource")) problems.push(`console: ${m.text()}`);
   });
-  page.on("requestfailed", (r) => problems.push(`request: ${r.url()}`));
+  page.on("requestfailed", (r) => {
+    // WebKit pide un audio, cancela esa petición y lo vuelve a pedir por rangos: no es un fallo de red.
+    // Playwright no siempre la clasifica como `media`: se reconoce por la extensión del archivo de audio.
+    const audio = r.resourceType() === "media" || /\.(wav|mp3|ogg|oga|webm|m4a)(\?|$)/i.test(r.url());
+    if (audio && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
+    // Un iframe que se retira o cambia de dirección mientras carga cancela su petición (WebPreview navega y se quita
+    // enseguida): no es un fallo de red. Solo peticiones de documento de un marco que no es la página.
+    if (r.resourceType() === "document" && r.frame() !== page.mainFrame() && /cancel|abort|interrupt/i.test(r.failure()?.errorText ?? ""))
+      return;
+    problems.push(`request: ${r.url()}`);
+  });
   page.on("response", (r) => {
     if (r.status() >= 400) problems.push(`${r.status()}: ${r.url()}`);
   });

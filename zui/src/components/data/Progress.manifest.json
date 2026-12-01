@@ -54,6 +54,13 @@
       "name": "valueText",
       "type": "string",
       "description": "aria-valuetext («3 of 5 steps»)."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["flat", "wavy"],
+      "default": "flat",
+      "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos."
     }
   ],
   "states": ["loading", "complete", "indeterminate"],
@@ -108,6 +115,10 @@
     {
       "title": "Vertical",
       "code": "<div style={{ height: 120, display: \"flex\", gap: 16 }}>\n  <Progress label=\"CPU\" value={72} orientation=\"vertical\" showValue />\n  <Progress label=\"Memory\" value={38} orientation=\"vertical\" tone=\"info\" showValue />\n  <Progress label=\"Disk\" value={4} max={5} segments={5} orientation=\"vertical\" tone=\"warning\" />\n</div>"
+    },
+    {
+      "title": "Ondulada",
+      "code": "<div style={{ display: \"grid\", gap: 16 }}>\n  <Progress label=\"Exporting\" value={64} variant=\"wavy\" showValue />\n  <Progress label=\"Syncing\" variant=\"wavy\" />\n</div>"
     }
   ],
   "origin": "Barra de progreso de zutool."

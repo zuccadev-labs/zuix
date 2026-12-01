@@ -28,7 +28,13 @@ export type ScreenId =
   | "kanban"
   | "login"
   | "flows"
-  | "listing";
+  | "infra"
+  | "pickers"
+  | "listing"
+  | "adaptive"
+  | "cards"
+  | "page"
+  | "studio";
 
 export interface ScreenDef {
   id: ScreenId;
@@ -65,7 +71,13 @@ export const SCREENS: ScreenDef[] = [
   { id: "kanban", title: "Board", icon: "view-columns", hint: "Kanban board with drag and keyboard" },
   { id: "login", title: "Sign in", icon: "lock-closed", hint: "Glass sign-in page" },
   { id: "flows", title: "Flows", icon: "share", hint: "Node editor with ports, edges and minimap" },
+  { id: "infra", title: "Infrastructure", icon: "server-stack", hint: "Home lab diagram from an inventory, with export" },
+  { id: "pickers", title: "Pickers", icon: "list-bullet", hint: "Cascader, tree select, masks and ranges" },
   { id: "listing", title: "Listing", icon: "home-modern", hint: "Notifications, filters, prices, reviews and photos" },
+  { id: "adaptive", title: "Adaptive", icon: "arrows-pointing-out", hint: "A template per size class, editable live" },
+  { id: "cards", title: "Cards", icon: "rectangle-stack", hint: "Surfaces, pattern covers, products, people and pricing" },
+  { id: "page", title: "Page", icon: "bookmark", hint: "Contents, sticky bars, loading bar, views, mentions and search" },
+  { id: "studio", title: "Studio", icon: "wrench-screwdriver", hint: "Chat search, previews, voice, traces, audio and widgets" },
 ];
 
 export const isScreen = (value: string | null): value is ScreenId => SCREENS.some((s) => s.id === value);

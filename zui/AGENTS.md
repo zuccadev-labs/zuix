@@ -33,7 +33,10 @@ verificación. Un cambio está terminado cuando la verificación pasa.
    de UI; el linter rechaza su importación. Cualquier otra dependencia nueva necesita mi aprobación.
 10. **Sin dominio.** Pagos, reservas, mapas o clima viven en la aplicación, no aquí.
 11. **Texto visible por props.** Los componentes no fijan idioma: las etiquetas llegan por props, con valor
-    por defecto en inglés.
+    por defecto en inglés en una constante `*_LABELS` exportada desde `src/core/`. La constante entra en
+    `src/locales/en.ts` con su espacio de nombres y en los paquetes `es`, `pt`, `fr` y `de` (`pnpm locales` lo
+    exige); el componente la mezcla con `localize(espacio, CONSTANTE)` (core y solo marcado) o
+    `useLocale().messages(espacio, CONSTANTE)` (cliente), siempre por debajo de `labels`.
 12. **`"use client"`** en la primera línea de un módulo con hooks, contexto o manejadores de eventos propios.
     Un componente de solo marcado no lo lleva: así se renderiza en un Server Component.
 
@@ -176,6 +179,14 @@ tabla de su grupo de `docs/users/03-zui.md`, y una función nueva de `/dom/<fami
 Campos del contrato HTML: `behavior` (`none` | `dom` | `react`; se deduce si falta) y `html` (lista de
 `{ title, code, script? }`) cuando el marcado no sale del render estático.
 
+### Conector de editores (`src/editor/`)
+
+- `src/editor/blocks/` define los bloques que el conector serializa sin React. Cada función reproduce el marcado de
+  su componente; `pnpm editor` lo compara con `html.json` en cada ejemplo expresable como documento. Si cambias el
+  marcado de uno de esos componentes (Button, Link, Card, Panel, Stack, Grid…), cambia también su bloque.
+- El catálogo (`editor/catalog.json`) y `src/editor/blocks.generated.ts` los genera `pnpm editor`: no se editan.
+- Lo que el editor recibe como texto o URL del usuario se escapa al escribir y las URL pasan por `safeUrl`.
+
 ## No hacer
 
 | En lugar de | Usa |
@@ -211,6 +222,7 @@ pnpm typecheck    # sin errores
 pnpm manifest     # todo componente exportado tiene manifiesto válido
 pnpm barrels      # todo componente con manifiesto se exporta desde la raíz del paquete
 pnpm html         # el contrato HTML se regenera
+pnpm editor       # el catálogo del conector de editores y su comparación con html.json
 pnpm docs:coverage # el componente, sus props y sus funciones aparecen en la documentación de usuario
 pnpm test:unit    # si tocaste src/core o lógica cubierta
 pnpm test:html    # si tocaste src/dom, native.css o un componente con behavior "dom"

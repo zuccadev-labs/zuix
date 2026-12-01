@@ -18,13 +18,13 @@ el workflow `release` al fusionar en `main` la subida de versión
 
 ## Qué se publica
 
-| Paquete | Contenido | Tarball 0.1.0 | Tarball 0.2.0 | Tarball 0.3.0 | Tarball 0.4.0 |
-|---|---|---|---|---|---|
-| `@zuccadev-labs/zuix-tokens` (`tokens/`) | CSS y JSON generados, DTCG, marcas, capas de compatibilidad y esquemas | 20,9 kB · 24 archivos | 42,1 kB · 30 | 59,6 kB · 30 | 104,0 kB · 34 |
-| `@zuccadev-labs/zuix-zicon` (`zicon/`) | ESM por icono, declaraciones, sprite, SVG sueltos, `<z-icon>` para navegador | 715,1 kB · 1425 | 721,8 kB · 1425 | 723,4 kB · 1425 | 771,3 kB · 1508 |
-| `@zuccadev-labs/zuix-zui` (`zui/`) | ESM de componentes, lógica y `dom`, declaraciones, CSS, contrato HTML, bundles de navegador | 416,7 kB · 292 | 556,3 kB · 383 | 2047,9 kB · 919 | 3450,1 kB · 1499 |
-| `@zuccadev-labs/zuix-zout` (`zout/`) | ESM de layouts y `dom`, declaraciones, CSS, contrato HTML, bundles de navegador | 69,1 kB · 44 | 81,7 kB · 44 | 202,5 kB · 89 | 278,1 kB · 141 |
-| `@zuccadev-labs/zuix` (`suite/`) | Paraguas: depende de los otros cuatro y los reexporta bajo subrutas. Sin código propio | 4,1 kB · 26 | 5,1 kB · 33 | 5,9 kB · 51 | 6,9 kB · 67 |
+| Paquete | Contenido | Tarball 0.1.0 | Tarball 0.2.0 | Tarball 0.3.0 | Tarball 0.4.0 | Tarball 0.5.0 |
+|---|---|---|---|---|---|---|
+| `@zuccadev-labs/zuix-tokens` (`tokens/`) | CSS y JSON generados, DTCG, marcas, capas de compatibilidad y esquemas | 20,9 kB · 24 archivos | 42,1 kB · 30 | 59,6 kB · 30 | 104,0 kB · 34 | 146,5 kB · 34 |
+| `@zuccadev-labs/zuix-zicon` (`zicon/`) | ESM por icono, declaraciones, sprite, SVG sueltos, `<z-icon>` para navegador | 715,1 kB · 1425 | 721,8 kB · 1425 | 723,4 kB · 1425 | 771,3 kB · 1508 | 787,9 kB · 1511 |
+| `@zuccadev-labs/zuix-zui` (`zui/`) | ESM de componentes, lógica y `dom`, declaraciones, CSS, contrato HTML, bundles de navegador | 416,7 kB · 292 | 556,3 kB · 383 | 2047,9 kB · 919 | 3450,1 kB · 1499 | 5086,2 kB · 1947 |
+| `@zuccadev-labs/zuix-zout` (`zout/`) | ESM de layouts y `dom`, declaraciones, CSS, contrato HTML, bundles de navegador | 69,1 kB · 44 | 81,7 kB · 44 | 202,5 kB · 89 | 278,1 kB · 141 | 345,0 kB · 189 |
+| `@zuccadev-labs/zuix` (`suite/`) | Paraguas: depende de los otros cuatro y los reexporta bajo subrutas. Sin código propio | 4,1 kB · 26 | 5,1 kB · 33 | 5,9 kB · 51 | 6,9 kB · 67 | 8,2 kB · 99 |
 
 Tamaño del tarball comprimido (en kB de 1024 bytes) y número de archivos, con `pnpm pack`. La columna de la
 `0.2.0` la medí el 2026-11-18 sobre los tarballs de la versión, antes de publicarla. `zui` crece porque ahora lleva dentro la lógica que
@@ -41,10 +41,15 @@ iconos al cargarse) y cualquier importación desde él trae todo el comportamien
 
 La columna de la `0.3.0` es la de los tarballs publicados; la que puse antes de publicarla era algo menor. La de
 la `0.4.0` la medí el 2026-11-23, después de subir la versión. `zui` pasa de 144 a 224 componentes, `zout` de 19
-a 30 piezas y `zicon` de 346 a 366 iconos; `tokens` crece por las hojas del modo compat. Descomprimido, `zui`
+a 35 piezas y `zicon` de 346 a 366 iconos; `tokens` crece por las hojas del modo compat. Descomprimido, `zui`
 ocupa 14,4 MB: 6 MB de mapas de fuente, 3,6 MB de JavaScript y 2,1 MB de CSS. Importar solo `Button` añade
 1,9 kB minificados, y `dist/zui.dom.js` sube a unos 1018 kB porque el modo sin framework cubre ya las familias
 nuevas.
+
+La de la `0.5.0` la medí el 2026-11-30, después de subir la versión. `zui` pasa de 224 a 274 componentes y `zout`
+de 30 a 35 layouts; los dos crecen además por los paquetes de idioma (uno por módulo), y `zui` por el conector de
+editores, con su catálogo y su esquema. Descomprimido, `zui` ocupa 22 MB: 8,9 MB de mapas de fuente, 5,4 MB de
+JavaScript y 2,8 MB de CSS. `dist/zui.dom.js` sube a unos 1275 kB.
 
 Ninguno incluye `src/`, pruebas ni `compat/*.inventory.json`; todos llevan `README.md`, `CHANGELOG.md` y
 `LICENSE`. `zui` lleva además `AGENTS.md` y `THIRD_PARTY_NOTICES.md`, y `zicon`, `AGENTS.md`.

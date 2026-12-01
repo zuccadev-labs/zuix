@@ -23,6 +23,12 @@
       "description": "Une las piezas. Con `false` quedan separadas por 8 px."
     },
     {
+      "name": "connected",
+      "type": "boolean",
+      "default": false,
+      "description": "Grupo conectado (Material 3 Expressive): 2 px entre piezas, esquinas interiores cerradas y la pieza pulsada con sus cuatro esquinas. Manda sobre `attached`."
+    },
+    {
       "name": "children",
       "type": "ReactNode",
       "description": "Button, IconButton, el disparador de un Menu, un Input o ButtonGroupSeparator."
@@ -48,6 +54,10 @@
     {
       "title": "Separado",
       "code": "<ButtonGroup label=\"Actions\" attached={false}>\n  <Button variant=\"outline\">Cancel</Button>\n  <Button variant=\"primary\">Save</Button>\n</ButtonGroup>"
+    },
+    {
+      "title": "Conectado",
+      "code": "<ButtonGroup label=\"View\" connected>\n  <Button aria-pressed=\"false\" icon=\"list-bullet\">List</Button>\n  <Button aria-pressed=\"true\" icon=\"squares-2x2\">Grid</Button>\n  <Button aria-pressed=\"false\" icon=\"calendar-days\">Calendar</Button>\n</ButtonGroup>"
     }
   ],
   "origin": "Nuevo. Referencia de variantes: Button Group de Shark UI (horizontal, vertical, separador). Forma del estándar liquid glass."

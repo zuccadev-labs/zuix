@@ -31,6 +31,7 @@
 // Uso (desde la raíz; antes `pnpm check` y, para el sitio, el build de zudocs):
 //   pnpm audit:visual [--target site,app,html] [--brands dazlabs,zutool,zenith] [--themes dark,light]
 //                     [--widths 1440,768,390] [--filter <texto>[,<texto>…]] [--out <carpeta>] [--shots] [--no-axe]
+//                     [--dir rtl]
 //                     [--site <carpeta compilada>] [--base /ruta/] [--max <n páginas>] [--report]
 //   AUDIT_OUT=<carpeta>  carpeta de salida (por defecto .tmp/visual-audit, fuera del control de versiones)
 //   --report             reclasifica el último raw.json sin abrir el navegador (para afinar los detectores)
@@ -74,6 +75,8 @@ const baseArg = opt("--base");
 const maxPages = Number(opt("--max", "0")) || Number.POSITIVE_INFINITY;
 const shots = flag("--shots");
 const noAxe = flag("--no-axe");
+// --dir rtl: cada página de derecha a izquierda (`dir` en <html> antes de medir).
+const dir = opt("--dir", "ltr") === "rtl" ? "rtl" : "ltr";
 const reportOnly = flag("--report");
 const concurrency = Number(opt("--jobs", "4")) || 4;
 mkdirSync(out, { recursive: true });
@@ -587,7 +590,12 @@ function collect({ TOKENS, families, coarse }) {
       }
       if (!covered && across.some(Boolean) && across.some((c) => !c)) covered = across.find(Boolean);
       el.style.pointerEvents = pe;
-      if (covered) add("texto-tapado", el, `tapado por ${sig(covered)}`, { text: ownText(el).slice(0, 40) });
+      if (covered)
+        add("texto-tapado", el, `tapado por ${sig(covered)}`, {
+          text: ownText(el).slice(0, 40),
+          // Una columna fijada de una tabla que desplaza tapa lo que pasa por debajo, como debe.
+          pinned: Boolean(covered.closest?.("[data-pinned]") || el.closest("[data-pinned]")),
+        });
     }
   }
   scrollTo(0, 0);
@@ -1544,7 +1552,7 @@ function sitePages() {
 function appScreens() {
   const data = readFileSync(join(root, "examples/app/src/data.ts"), "utf8");
   const shell = [...data.slice(data.indexOf("SCREENS")).matchAll(/\{ id: "([a-z-]+)"/g)].map((m) => m[1]);
-  return [...new Set(shell), "audit", "layers", "agenda-stage", "planning-stage"];
+  return [...new Set(shell), "audit", "layers", "agenda-stage", "planning-stage", "scale-stage", "adaptive-stage"];
 }
 
 // ── Recorrido ──────────────────────────────────────────────────────────────────────────────────────────
@@ -1661,7 +1669,7 @@ async function audit(browser, job, axeSource) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(25000);
-  const record = { ...job, errors: [], issues: [], focus: [], fonts: [], axe: [] };
+  const record = { ...job, dir, errors: [], issues: [], focus: [], fonts: [], axe: [] };
   page.on("pageerror", (e) => record.errors.push(`pageerror: ${e.message.slice(0, 200)}`));
   page.on("console", (m) => {
     if (m.type() === "error" && !/Failed to load resource/.test(m.text())) record.errors.push(`consola: ${m.text().slice(0, 200)}`);
@@ -1681,6 +1689,7 @@ async function audit(browser, job, axeSource) {
     if (job.injected) await page.addStyleTag({ path: join(root, `tokens/dist/brands/${job.brand}.css`) });
     if (job.setBrand) await page.evaluate((b) => (document.documentElement.dataset.brand = b), job.brand);
     if (job.setTheme) await page.evaluate((t) => (document.documentElement.dataset.theme = t), job.theme);
+    if (dir === "rtl") await page.evaluate(() => (document.documentElement.dir = "rtl"));
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(job.target === "app" ? 600 : 250);
     const families = [...FAMILIES[job.brand], ...(job.injected ? FAMILIES.dazlabs : [])];
@@ -1840,6 +1849,7 @@ function classify(recs) {
         [/z-event/, /padding-left 9px/, "space-1-5 + ancho de la barra del evento"],
         [/^small$/, /padding-left 22px/, "space-4 + space-1-5: alineado con el nombre del mes (año perpetuo)"],
         [/z-sidebar__sub/, /margin-left 19px/, "space-3 + space-2 − 1 px: la guía bajo el centro del icono"],
+        [/z-product-card__body/, /(padding|margin)-top -?128px/, "2 × space-16: el fundido de legibilidad sube sobre la foto"],
       ];
       const sum = i.type === "escala-espaciado" && SUMS.find(([sig, detail]) => sig.test(i.sig) && detail.test(i.detail));
       if (sum) {
@@ -1861,8 +1871,8 @@ function classify(recs) {
                 ? "opción de segmentado: con puntero grueso la zona táctil crece a 40 px con ::before"
                 : /z-resize|z-table__resize|z-split__divider/.test(i.sig)
                   ? "tirador de redimensionado: 12 px con ratón, 40 con puntero grueso (::before) y flechas con teclado; más ancho taparía la barra de desplazamiento del panel"
-                  : /z-heatmap__cell/.test(i.sig)
-                    ? "celda de un mapa de calor de 53 semanas: el tamaño es esencial a la presentación; una sola parada de Tab y flechas"
+                  : /z-heatmap__cell|z-chart__cell/.test(i.sig)
+                    ? "celda de un mapa de calor (53 semanas, o día × hora en HeatmapChart): el tamaño es esencial a la presentación; una sola parada de Tab y flechas"
                     : /z-rating__star/.test(i.sig)
                       ? "media estrella: la estrella entera mide 24 px y el valor se fija también con flechas"
                       : /z-timeline__booking/.test(i.sig)
@@ -2001,6 +2011,11 @@ function classify(recs) {
           }
           break;
         case "texto-tapado":
+          if (i.pinned) {
+            verdict = "aceptado";
+            why = "columna fijada de una tabla que desplaza en horizontal: lo de debajo se alcanza desplazando";
+            break;
+          }
           // El mundo del lienzo es más grande que la vista: el minimapa y los controles flotan sobre él como sobre un
           // mapa, y lo que queda debajo se alcanza desplazando (y desde la vista en lista).
           if (i.world && /z-node-(minimap|controls)/.test(i.detail)) {

@@ -15,13 +15,21 @@ import timeTerminal from "./cases-time-terminal.mjs";
 import chatAi from "./cases-chat-ai.mjs";
 import dashboardPeople from "./cases-dashboard-people.mjs";
 import nodesCases from "./cases-nodes.mjs";
+import diagramCases from "./cases-diagrams.mjs";
 import transferCases from "./cases-transfer.mjs";
+import pickersCases from "./cases-pickers.mjs";
 import datagridCases from "./cases-datagrid.mjs";
+import scaleCases from "./cases-scale.mjs";
 import carouselsCases from "./cases-carousels.mjs";
 import charts from "./cases-charts.mjs";
 import reading from "./cases-reading.mjs";
 import listingCases from "./cases-listing.mjs";
+import adaptiveCases from "./cases-adaptive.mjs";
+import cardsCases from "./cases-cards.mjs";
+import pageCases from "./cases-page.mjs";
 import popoverApiCases from "./cases-popover-api.mjs";
+import rtlLocaleCases from "./cases-rtl-locale.mjs";
+import expressiveCases from "./cases-expressive.mjs";
 import { carouselAtRest } from "../rest.mjs";
 
 const t = (id) => `[data-testid="${id}"]`;
@@ -210,6 +218,12 @@ async function overflowReport(page) {
       for (let n = el.parentElement; n; n = n.parentElement) {
         const o = getComputedStyle(n).overflowX;
         if ((o === "auto" || o === "scroll") && n.scrollWidth > n.clientWidth) return true;
+        // Un ancestro que recorta (la mancha de PricingCard bajo `overflow: hidden`) y cabe en la ventana: lo que asoma
+        // de él no se ve.
+        if (o === "hidden" || o === "clip") {
+          const box = n.getBoundingClientRect();
+          if (box.left >= -1 && box.right <= window.innerWidth + 1) return true;
+        }
         // Recortes deliberados con su propio desplazamiento: el carrusel, la cinta de Marquee y el lienzo de nodos (en un
         // teléfono el grafo no cabe a un zoom legible y se recorre desplazando el lienzo).
         if (
@@ -286,6 +300,10 @@ const SCREENS = [
   "login",
   "flows",
   "listing",
+  "adaptive",
+  "cards",
+  "page",
+  "studio",
 ];
 
 export const cases = [
@@ -667,8 +685,8 @@ export const cases = [
       await expectCount(
         page,
         ".z-palette__item",
-        40,
-        "40 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in y Listing)",
+        46,
+        "46 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Infrastructure, Pickers, Listing, Adaptive, Cards, Page y Studio)",
       );
       await settled(page);
       await shot(page, "overlay-palette");
@@ -2744,6 +2762,8 @@ export const cases = [
             for (const el of document.querySelectorAll(selector)) {
               if (el.closest("[hidden], [inert], [aria-hidden=true]") || el.matches(":disabled, [data-disabled], [aria-disabled=true]"))
                 continue;
+              // Lo que no se ve (una pestaña que no cabe, en el menú «Más») no es un objetivo.
+              if (el.checkVisibility && !el.checkVisibility({ visibilityProperty: true })) continue;
               let r = el.getBoundingClientRect();
               if (!r.width || !r.height) continue;
               const key = `${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -3145,9 +3165,17 @@ export const cases = [
     dashboardPeople,
     carouselsCases,
     nodesCases,
+    diagramCases,
     transferCases,
+    pickersCases,
     datagridCases,
+    scaleCases,
     listingCases,
+    adaptiveCases,
+    rtlLocaleCases,
+    expressiveCases,
+    cardsCases,
+    pageCases,
   ].flatMap((build) => build(helpers())),
 
   // ───────────────────────────── DateField, TimeField y TimePicker ─────────────────────────────
