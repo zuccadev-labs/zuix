@@ -193,7 +193,9 @@ jobs:
     name: Navegador (${{ matrix.browser }})
     needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Firefox es el más lento de los tres en los runners: en la 0.4 tardaba 73 minutos y la 0.5 suma unos
+    # cincuenta componentes. El nombre del trabajo no cambia: lo exige la protección de main.
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
