@@ -301,6 +301,18 @@ async function runBrowser(browserName, server, selected) {
         // `expectConsoleReact18`: lo mismo, solo con REACT=18 (un aviso que React 19 ya no da).
         if (reactMajor === "18" && testCase.expectConsoleReact18)
           record.problems = record.problems.filter((problem) => !testCase.expectConsoleReact18.test(problem));
+        // Firefox sin dispositivo de audio (los runners de CI) no puede reproducir y avisa «could not be decoded»
+        // con NS_ERROR_DOM_MEDIA_MEDIASINK_ERR: falla la salida, no el archivo. Solo se descartan los avisos de los
+        // recursos cuyo fallo es ese; uno que no se decodifica de verdad sigue haciendo fallar el caso.
+        const noSink = new Set(
+          record.problems.flatMap((p) =>
+            p.includes("NS_ERROR_DOM_MEDIA_MEDIASINK_ERR") ? (p.match(/Media resource (\S+)/)?.slice(1) ?? []) : [],
+          ),
+        );
+        if (noSink.size)
+          record.problems = record.problems.filter(
+            (p) => ![...noSink].some((url) => p.includes(`Media resource ${url} could not be decoded`)),
+          );
         if (record.problems.length) {
           status = "fail";
           detail = `Errores de consola o de página:\n  ${[...new Set(record.problems)].join("\n  ")}`;

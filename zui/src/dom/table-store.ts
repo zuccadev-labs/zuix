@@ -101,7 +101,13 @@ export function virtualizeTable(table: HTMLTableElement, scroller: HTMLElement, 
   scroller.classList.add("z-table-wrap--virtual");
   table.setAttribute("data-virtual", "");
   table.toggleAttribute("data-sticky", true);
+  // Con el cuerpo fuera del documento: WebKit invalida estilos fila a fila al quitarlas en su sitio (con la hoja de
+  // zui, 10 000 filas pasaban de un segundo; fuera, unos 60 ms). El `<tbody>` es el mismo y vuelve a su sitio.
+  const parent = body.parentNode!;
+  const next = body.nextSibling;
+  body.remove();
   body.replaceChildren(before, after);
+  parent.insertBefore(body, next);
   const headRows = table.tHead?.rows.length ?? 0;
   table.setAttribute("aria-rowcount", String(headRows + rows.length + (table.tFoot?.rows.length ?? 0)));
   const paint = () => {

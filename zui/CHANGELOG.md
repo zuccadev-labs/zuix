@@ -210,6 +210,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   para el id de su lista.
 - `DataTable` ya no busca cada fila con `rows.indexOf` (con 10 000 filas eran 10⁸ comparaciones) y la selección
   ordena con un conjunto.
+- `DataTable` sin framework con ventana virtual: en WebKit, montar 10 000 filas tardaba unos 3 s porque las filas
+  salían del cuerpo de la tabla mientras seguía en el documento. Ahora salen con el cuerpo fuera y vuelve a su sitio:
+  unos 300 ms.
 - En el modo DOM, recolocar un nodo con clave al volver a pintar una pieza ya no le quita el foco.
 - `Calendar` sin framework: al subir a la vista de meses o de años, el foco iba al mes de hoy y no al que se estaba
   viendo (con un `data-month` distinto del mes actual). Ahora hace lo mismo que el binding de React.
