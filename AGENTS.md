@@ -98,7 +98,8 @@ informa.
 Un cambio está terminado cuando pasan `pnpm check` y el build de zudocs, más lo que corresponda de la tabla.
 Los runners de CI no ofrecen WebGL en Firefox: `NO_WEBGL=1 BROWSER=firefox pnpm test:browser` lo reproduce
 en local. Un caso de navegador que falla una vez se mide antes de tocarlo: `node tests/browser/run.mjs
-<filtro> --repeat=25` (`tests/html/run.mjs` y `tests/site/run.mjs` admiten el mismo argumento).
+<filtro> --repeat=25` (`tests/html/run.mjs` y `tests/site/run.mjs` admiten el mismo argumento). Si depende del día (la CI corre en UTC),
+`TZ=UTC ZUIX_NOW=2026-12-01T01:00:00Z` fija la fecha del navegador en `tests/html` y `tests/browser`.
 
 ## Cuando falta algo
 

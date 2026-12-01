@@ -1005,8 +1005,11 @@ function onClick(event: MouseEvent): void {
       showMonth(cal, shiftMonth(visibleMonth(cal, c), (nav.dataset.nav === "previous" ? -1 : 1) * navStep(view, c.n, c.paged)));
       render(cal);
     } else if (target.closest(".z-calendar__view")) {
-      setView(cal, VIEWS[VIEWS.indexOf(viewOf(cal, c)) + 1] ?? "year");
-      stateOf(cal).focused = null;
+      // Como en React: al subir de vista, el foco va al mes (o al año) que se estaba viendo, no al de hoy.
+      const from = viewOf(cal, c);
+      const month = visibleMonth(cal, c);
+      setView(cal, VIEWS[VIEWS.indexOf(from) + 1] ?? "year");
+      stateOf(cal).focused = from === "day" ? month : month.slice(0, 4);
       render(cal);
       cal.querySelector<HTMLElement>('.z-calendar__grid [tabindex="0"]')?.focus();
     } else if (day?.dataset.date && day.getAttribute("aria-disabled") !== "true") pick(cal, day.dataset.date);

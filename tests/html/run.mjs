@@ -13,6 +13,7 @@ import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, firefox, webkit } from "playwright-core";
 import { applyNoWebgl, noWebglLaunch } from "../webgl.mjs";
+import { shiftClock } from "../clock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const here = dirname(fileURLToPath(import.meta.url));
@@ -69,6 +70,7 @@ for (const browserName of wanted) {
   }
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.setDefaultTimeout(15000);
+  await shiftClock(page);
   const problems = [];
   page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
   page.on("console", (m) => {

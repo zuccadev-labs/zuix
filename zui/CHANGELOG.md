@@ -211,6 +211,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `DataTable` ya no busca cada fila con `rows.indexOf` (con 10 000 filas eran 10⁸ comparaciones) y la selección
   ordena con un conjunto.
 - En el modo DOM, recolocar un nodo con clave al volver a pintar una pieza ya no le quita el foco.
+- `Calendar` sin framework: al subir a la vista de meses o de años, el foco iba al mes de hoy y no al que se estaba
+  viendo (con un `data-month` distinto del mes actual). Ahora hace lo mismo que el binding de React.
 - La prueba del submenú de Menu en `test:html` («abrió sin retardo») fallaba con la página cargada: comprobaba desde
   fuera que el submenú aún no estaba abierto y la ida y vuelta al navegador pasaba de los 100 ms del retardo. Ahora
   mide en la página el tiempo entre la entrada del puntero y la apertura. El menú no cambia.

@@ -18,6 +18,7 @@ import { cases } from "./cases.mjs";
 import { fakePopoverPolyfill, removePopoverApi } from "../popover-api.mjs";
 import { touchContext, touchDriver } from "../touch.mjs";
 import { WEBGL_UNAVAILABLE_WARNING, applyNoWebgl, noWebgl, noWebglLaunch } from "../webgl.mjs";
+import { shiftClock } from "../clock.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -195,6 +196,7 @@ function makeContext(engine, baseUrl, record, shots) {
         : { viewport: { width, height }, reducedMotion, hasTouch, deviceScaleFactor: 1, ...(timezoneId ? { timezoneId } : {}) },
     );
     const page = await context.newPage();
+    await shiftClock(page);
     if (popover === "none" || popover === "polyfill") await page.addInitScript(removePopoverApi);
     if (popover === "polyfill") await page.addInitScript(fakePopoverPolyfill);
     if (reducedTransparency && browserName === "chromium") {
