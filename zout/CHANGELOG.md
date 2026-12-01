@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.1] - 2026-12-01
+
 ### Corregido
 
 - `AdaptiveLayout`, `AdaptiveSwitch` y `AdaptiveToolbar` son su propio contenedor de consulta, y con esa contención
