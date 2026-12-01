@@ -63,7 +63,7 @@
   "html": [
     {
       "title": "Al pie de un panel que desplaza",
-      "code": "<div id=\"btt-demo\" tabindex=\"0\" role=\"region\" aria-label=\"Changelog\" style=\"max-height: 200px; overflow: auto\">\n  <p style=\"min-height: 600px\">Scroll this panel to bring the button up.</p>\n  <div class=\"z-back-to-top\" data-threshold=\"120\" data-show-label data-label=\"Back to top\"></div>\n</div>"
+      "code": "<div id=\"btt-demo\" tabindex=\"0\" role=\"region\" aria-label=\"Changelog\" style=\"max-height: 200px; overflow: auto\">\n  <p>Scroll this panel to bring the button up.</p><p>0.5 \u00b7 Visual editor connector and page document</p><p>0.5 \u00b7 PricingTable, ProductCard and UserCard</p><p>0.5 \u00b7 Diagrams with edge rates</p><p>0.4 \u00b7 Chat, assistant and approvals</p><p>0.4 \u00b7 Node canvas with list view</p><p>0.4 \u00b7 Time family: clocks and countdowns</p><p>0.3 \u00b7 Cascader, TreeSelect and MaskedInput</p><p>0.3 \u00b7 DateTimeRangePicker and QuarterPicker</p><p>0.2 \u00b7 Own primitives and measured contrast</p><p>0.2 \u00b7 Supply chain checks</p><p>0.1 \u00b7 Tokens, icons, components and layouts</p>\n  <div class=\"z-back-to-top\" data-threshold=\"120\" data-show-label data-label=\"Back to top\"></div>\n</div>"
     }
   ],
   "origin": "Nuevo. Referencias: la guía «scroll-position-aware-elements» de modern-web-guidance y el BackTop de Ant Design."

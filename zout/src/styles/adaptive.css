@@ -8,6 +8,10 @@
 @layer zout {
   .z-adaptive {
     container: z-adaptive / inline-size;
+    /* Con contención de tamaño su ancho intrínseco es 0: en una fila flex o en algo que se ajusta al contenido se
+       quedaba en nada. Ocupa el ancho disponible, que es lo que mide. */
+    box-sizing: border-box;
+    inline-size: 100%;
     min-inline-size: 0;
   }
   .z-adaptive[data-measure="window"] {
@@ -190,6 +194,9 @@
      hoja lo hace siempre. */
   .z-adaptive-switch {
     container: z-adaptive-switch / inline-size;
+    /* Ocupa el ancho disponible (ver .z-adaptive). */
+    box-sizing: border-box;
+    inline-size: 100%;
     min-inline-size: 0;
   }
   .z-adaptive-switch[data-measure="window"] {
@@ -274,7 +281,8 @@
   }
   .z-adaptive-card__fields {
     display: grid;
-    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    /* La etiqueta no parte palabras («Owne/r»): parte en los espacios, como mucho a su palabra más larga. */
+    grid-template-columns: minmax(min-content, max-content) minmax(0, 1fr);
     gap: var(--z-space-1) var(--z-space-4);
     margin: 0;
     font-size: var(--z-text-small);
@@ -306,6 +314,9 @@
   }
   .z-adaptive-toolbar {
     container: z-adaptive-toolbar / inline-size;
+    /* Ocupa el ancho disponible (ver .z-adaptive). */
+    box-sizing: border-box;
+    inline-size: 100%;
     min-inline-size: 0;
   }
   .z-adaptive-toolbar[data-measure="window"] {

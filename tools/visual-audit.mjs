@@ -1849,7 +1849,11 @@ function classify(recs) {
         [/z-event/, /padding-left 9px/, "space-1-5 + ancho de la barra del evento"],
         [/^small$/, /padding-left 22px/, "space-4 + space-1-5: alineado con el nombre del mes (año perpetuo)"],
         [/z-sidebar__sub/, /margin-left 19px/, "space-3 + space-2 − 1 px: la guía bajo el centro del icono"],
-        [/z-product-card__body/, /(padding|margin)-top -?128px/, "2 × space-16: el fundido de legibilidad sube sobre la foto"],
+        [
+          /z-product-card__body|z-card__(header|body)/,
+          /(padding|margin)-top -?128px/,
+          "2 × space-16: el fundido de legibilidad sube sobre la foto",
+        ],
       ];
       const sum = i.type === "escala-espaciado" && SUMS.find(([sig, detail]) => sig.test(i.sig) && detail.test(i.detail));
       if (sum) {

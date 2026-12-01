@@ -734,6 +734,9 @@
     gap: var(--z-space-4);
   }
   .z-node-list__scroll {
+    /* Bloque contenedor de los textos para lectores (.z-sr-only, absolutos) de las celdas: sin él se salían de la
+       tira que desplaza y ensanchaban lo de fuera. */
+    position: relative;
     min-inline-size: 0;
     overflow-x: auto;
     border-radius: var(--z-radius-md);

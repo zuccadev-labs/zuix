@@ -5,6 +5,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `NodeListView`: los textos para lectores de las celdas (`.z-sr-only`, con posición absoluta) se salían de la tira
+  que desplaza y ensanchaban el contenedor de fuera, que mostraba una barra horizontal. La tira es ahora su bloque
+  contenedor.
+- Ejemplos de `TableOfContents` y `BackToTop`: el artículo de prueba usa `z-prose` y se apila en estrecho (los títulos
+  partían palabras en una columna de 112 px), y el panel desplaza entradas de verdad en lugar de un párrafo inflado.
+
 ## [0.5.0] - 2026-11-30
 
 ### Añadido

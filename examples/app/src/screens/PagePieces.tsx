@@ -98,7 +98,9 @@ export function PagePieces() {
         <Stack gap={8}>
           <section aria-labelledby="pg-progress">
             <Stack gap={3}>
-              <h2 id="pg-progress">Loading bar</h2>
+              <h2 id="pg-progress" className="z-section__title">
+                Loading bar
+              </h2>
               <p>
                 The bar at the top follows <code>topProgress</code>: start, trickle and done, as NProgress does.
               </p>
@@ -118,7 +120,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-views">
             <Stack gap={3}>
-              <h2 id="pg-views">List or grid</h2>
+              <h2 id="pg-views" className="z-section__title">
+                List or grid
+              </h2>
               <CollectionView
                 label="Projects"
                 persistKey="zuix-demo-projects-layout"
@@ -141,7 +145,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-overflow">
             <Stack gap={3}>
-              <h2 id="pg-overflow">Overflow</h2>
+              <h2 id="pg-overflow" className="z-section__title">
+                Overflow
+              </h2>
               <p>Resize the window: what does not fit moves to the «+N» menu.</p>
               <div data-testid="pg-overflow">
                 <OverflowList
@@ -157,7 +163,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-mentions">
             <Stack gap={3}>
-              <h2 id="pg-mentions">Mentions</h2>
+              <h2 id="pg-mentions" className="z-section__title">
+                Mentions
+              </h2>
               <Mentions
                 sources={[
                   { trigger: "@", label: "People", items: PEOPLE },
@@ -206,7 +214,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-search">
             <Stack gap={3}>
-              <h2 id="pg-search">Search view</h2>
+              <h2 id="pg-search" className="z-section__title">
+                Search view
+              </h2>
               <SearchView id="pg-searchview" label="Search projects" placeholder="Search projects" value={query} onValueChange={setQuery}>
                 <NavList label="Projects">
                   {found.map((p) => (
@@ -221,7 +231,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-confirm">
             <Stack gap={3}>
-              <h2 id="pg-confirm">Inline confirm</h2>
+              <h2 id="pg-confirm" className="z-section__title">
+                Inline confirm
+              </h2>
               <Grid min={240} gap={3}>
                 {rows.map((p) => (
                   <Card key={p.id} padding="sm">
@@ -250,7 +262,9 @@ export function PagePieces() {
 
           <section aria-labelledby="pg-contents">
             <Stack gap={3}>
-              <h2 id="pg-contents">Contents</h2>
+              <h2 id="pg-contents" className="z-section__title">
+                Contents
+              </h2>
               <p>The same index, compact, for a narrow column.</p>
               <div style={{ maxWidth: 320 }}>
                 <TableOfContents id="pg-toc-compact" compact items={SECTIONS.map((s) => ({ ...s }))} labels={{ title: "Jump to" }} />
