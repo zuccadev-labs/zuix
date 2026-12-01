@@ -158,6 +158,9 @@ const IGNORED_CONSOLE = [
   // Firefox avisa de que 127.0.0.1 «rastrea rebotes» cuando el servidor local lleva un rato recibiendo páginas sin
   // activación de usuario. Es del navegador y del origen de prueba, no de la suite.
   /has been classified as a bounce tracker/,
+  // Firefox, con el servidor de desarrollo de Vite: las hojas llegan inyectadas por JavaScript y una medida temprana
+  // (la auditoría recorre preview.html recién cargada) dispara el aviso. En un build las hojas van en <link>.
+  /Layout was forced before the page was fully loaded/,
 ];
 
 function makeContext(engine, baseUrl, record, shots) {
