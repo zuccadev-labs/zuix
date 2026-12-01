@@ -112,7 +112,9 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
    */
   const safeName = (name: string) => name !== "__proto__" && name !== "constructor" && name !== "prototype";
   const isTheme = (theme: unknown): theme is Theme => theme === "dark" || theme === "light";
-  const themesOf = (theme?: Theme): Theme[] => (theme === undefined ? ["dark", "light"] : isTheme(theme) ? [theme] : []);
+  // Literales nuevos, nunca el valor recibido: lo que sale de aquí no puede ser `__proto__`.
+  const themesOf = (theme?: Theme): Theme[] =>
+    theme === undefined ? ["dark", "light"] : theme === "dark" ? ["dark"] : theme === "light" ? ["light"] : [];
   const bucket = (spec: TokenSpec, theme: Theme): Record<string, string> => {
     if (spec.scope === "theme") return brand.themes[theme];
     const key = spec.scope === "scale" ? "scale" : "component";
@@ -141,7 +143,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
       if (theme !== undefined && !isTheme(theme)) return [{ token: name, message: "el tema no existe" }];
       const problems: TokenProblem[] = [];
       for (const t of themesOf(spec.scope === "theme" ? theme : "dark")) {
-        if (!safeName(name)) break;
+        if (name === "__proto__" || name === "constructor" || name === "prototype") break;
         const target = bucket(spec, t);
         const before = target[name];
         target[name] = value;
@@ -164,7 +166,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
       const spec = safeName(name) ? byName.get(name) : undefined;
       if (!spec) return;
       for (const t of themesOf(theme)) {
-        if (!safeName(name)) break;
+        if (name === "__proto__" || name === "constructor" || name === "prototype") break;
         const target = bucket(spec, t);
         const prev = original(spec, t, name);
         if (prev === undefined) delete target[name];
