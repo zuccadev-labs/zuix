@@ -15,8 +15,12 @@ export default function ({ assert, poll }) {
   const step = async (page, key) => {
     const before = await focusX(page);
     await page.keyboard.press(key);
-    await page.waitForTimeout(80);
-    const after = await focusX(page);
+    // Hasta que el foco se mueva (o un segundo): con un retardo fijo, WebKit cargado a veces aún no lo había movido.
+    let after = before;
+    for (let waited = 0; waited < 1000 && Math.abs(after - before) <= 1; waited += 50) {
+      await page.waitForTimeout(50);
+      after = await focusX(page);
+    }
     return after < before - 1 ? "left" : after > before + 1 ? "right" : "none";
   };
   const mirrored = (loc) => loc.evaluate((el) => getComputedStyle(el).scale === "-1 1");

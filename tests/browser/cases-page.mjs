@@ -338,6 +338,10 @@ export default function ({ t, assert, poll, visible, gone }) {
     },
     {
       name: "AudioPlayer y Waveform (React): onda calculada con Web Audio, reproducir, K, velocidad y posición controlada",
+      // Firefox sin dispositivo de audio (los runners de CI) no puede reproducir y avisa «could not be decoded»
+      // (NS_ERROR_DOM_MEDIA_MEDIASINK_ERR): falla la salida, no el archivo. Que el archivo se decodifica lo prueba
+      // el propio caso: la duración sale de los metadatos y la onda, de Web Audio.
+      expectConsole: /Media resource blob:\S+ could not be decoded/,
       async run({ open, shot }) {
         const page = await open("studio");
         const player = page.locator(".z-audio-player");
