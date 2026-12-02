@@ -5,6 +5,17 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.1] - 2026-12-01
+
+### Corregido
+
+- `AdaptiveLayout`, `AdaptiveSwitch` y `AdaptiveToolbar` son su propio contenedor de consulta, y con esa contención
+  su ancho intrínseco es 0: dentro de una fila flex o de algo que se ajusta al contenido se quedaban en nada (la
+  barra de `AdaptiveToolbar` salía como una tira vertical). Ahora ocupan el ancho disponible, que es lo que miden.
+- `AdaptiveTable` en tarjetas: la etiqueta de cada campo ya no parte palabras («Owne/r»); como mucho parte en los
+  espacios.
+- El ejemplo de `AdaptiveLayout` usa el título de sección del contrato en lugar de un `<h2>` sin estilo.
+
 ## [0.5.0] - 2026-11-30
 
 ### Añadido

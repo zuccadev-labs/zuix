@@ -90,32 +90,37 @@ export function ExpressiveSection() {
         </Card>
         <Card className="app-demo" data-testid="x3-overlays">
           <CardHeader title="Full-screen dialog and FAB menu" subtitle="Compact windows and speed dial" />
-          <Inline gap={4} align="center">
-            <Modal
-              trigger={
-                <Button variant="tonal" data-testid="x3-open">
-                  New event
-                </Button>
-              }
-              title="New event"
-              fullScreen="compact"
-              footer={<Button variant="primary">Save</Button>}
-            >
-              <Field label="Title" labelPlacement="floating">
-                <Input name="title" />
-              </Field>
-            </Modal>
-            <FabMenu
-              icon="plus"
-              label="Create"
-              items={[
-                { id: "doc", label: "Document", icon: "document-text", onSelect: () => setAction("doc") },
-                { id: "image", label: "Image", icon: "photo", onSelect: () => setAction("image") },
-                { id: "folder", label: "Folder", icon: "folder-plus", onSelect: () => setAction("folder") },
-              ]}
-            />
-            <span className="app-muted" data-testid="x3-action">{`Created: ${action}`}</span>
-          </Inline>
+          {/* Dos filas: el FAB (56 px) no comparte línea con un botón de la escala de controles. */}
+          <Stack gap={4}>
+            <Inline gap={4} align="center">
+              <Modal
+                trigger={
+                  <Button variant="tonal" data-testid="x3-open">
+                    New event
+                  </Button>
+                }
+                title="New event"
+                fullScreen="compact"
+                footer={<Button variant="primary">Save</Button>}
+              >
+                <Field label="Title" labelPlacement="floating">
+                  <Input name="title" />
+                </Field>
+              </Modal>
+            </Inline>
+            <Inline gap={4} align="center">
+              <FabMenu
+                icon="plus"
+                label="Create"
+                items={[
+                  { id: "doc", label: "Document", icon: "document-text", onSelect: () => setAction("doc") },
+                  { id: "image", label: "Image", icon: "photo", onSelect: () => setAction("image") },
+                  { id: "folder", label: "Folder", icon: "folder-plus", onSelect: () => setAction("folder") },
+                ]}
+              />
+              <span className="app-muted" data-testid="x3-action">{`Created: ${action}`}</span>
+            </Inline>
+          </Stack>
         </Card>
       </Grid>
     </PageSection>
