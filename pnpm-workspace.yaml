@@ -49,6 +49,16 @@ overrides:
   "uuid@<11.1.1": ^11.1.1
   # GHSA-ghv9-86vm-4v8m (crítico, solo Windows), vía Docusaurus > execa. La 7.1 tiene las mismas dependencias y engines.
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.0
+  # GHSA-v36f-rjg3-3v46 (crítico), GHSA-c4gv-fww2-jp3r, GHSA-9g4r-f5gq-qjrr, GHSA-7487-9gcw-9w8w y GHSA-v674-7268-hvqh,
+  # vía webpack-dev-server > sockjs. Misma 0.8, mismas dependencias.
+  "websocket-driver@<0.8.1": ^0.8.1
+  # GHSA-37g9-w4hg-h9qr (alto), en las dos ramas que se usan: la 7 (webpack-bundle-analyzer) y la 8.
+  "ws@>=7.0.0 <7.5.14": ^7.5.14
+  "ws@>=8.0.0 <8.23.0": ^8.23.0
+  # GHSA-hvp5-3mrg-q5hg (alto), vía webpack-dev-server. Parche dentro de la 2.
+  "http-proxy-middleware@>=0.8.0 <2.0.12": ^2.0.12
+  # GHSA-6jpm-p5cq-9q44 (moderado), vía Vite y webpack. Parche dentro de la 5.
+  "terser@>=5.0.0 <5.51.3": ^5.51.3
 
 # Avisos sin versión corregida, revisados uno a uno. `pnpm audit` los da por vistos; cualquier otro sigue haciendo
 # fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).

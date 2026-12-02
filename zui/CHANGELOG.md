@@ -9,6 +9,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Corregido
 
+- `formatColor(…, "oklch")` (y `ColorPicker` en ese formato): escribir un color, leerlo y volver a escribirlo podía
+  cambiar el último decimal del croma cuando caía justo en el redondeo. Ahora se escriben los canales que, leídos,
+  dan los mismos.
 - `AudioPlayer`, `VoiceNote` y las notas de voz de `MessageList`: saltar al final con el audio en pausa (L, la
   flecha o Fin) lo devolvía al principio y emitía `ended`. El navegador también lanza `ended` en ese salto; ahora
   solo vuelve a 0 y avisa si el audio sonaba.

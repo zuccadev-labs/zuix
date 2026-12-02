@@ -289,8 +289,15 @@ export function formatColor(rgba: Rgba, format: ColorFormat = "hex"): string {
   }
   // Sin recortar: lo leído de un `oklch()` puede salirse de 0–255 por menos del margen de la gama, y recortarlo
   // movería el croma de los colores casi negros al volver a escribirlo.
-  const { l, c: chroma, h } = oklchChannels({ ...rgba, a: c.a });
-  return fn("oklch", [`${l}%`, chroma, h], c.a);
+  // Redondear un canal mueve el color y, al leerlo, otro canal puede caer al otro lado de su redondeo (un croma de
+  // 0,27155 justo). Se escriben los canales que, leídos, dan los mismos: escribir, leer y escribir no cambia nada.
+  let ch = oklchChannels({ ...rgba, a: c.a });
+  for (let i = 0; i < 4; i++) {
+    const next = oklchChannels(oklchToRgb({ l: ch.l / 100, c: ch.c, h: ch.h, a: c.a }));
+    if (next.l === ch.l && next.c === ch.c && next.h === ch.h) break;
+    ch = next;
+  }
+  return fn("oklch", [`${ch.l}%`, ch.c, ch.h], c.a);
 }
 
 /** Canales HSL redondeados como se escriben (tono entero, porcentajes enteros), sin tono si no hay saturación. */
