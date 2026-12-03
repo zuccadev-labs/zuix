@@ -65,7 +65,7 @@ export function findConfig(explicit) {
 // ── Validación ──────────────────────────────────────────────────────────────────────────────────────────
 /**
  * Valida `value` contra el subconjunto de JSON Schema que usa zudocs.schema.json:
- * type, enum, const, required, properties, additionalProperties: false, items, minItems, uniqueItems,
+ * type, enum, const, required, properties, additionalProperties: false, items, minItems, maxItems, uniqueItems,
  * minLength, maxLength y pattern. Cada palabra clave del esquema se aplica: un esquema con una palabra
  * que este validador no conoce es un error de programación y se dice.
  * @returns {string[]} problemas encontrados, con la ruta del campo.
@@ -86,6 +86,7 @@ export function validateSchema(value, schema, path = "$") {
     "additionalProperties",
     "items",
     "minItems",
+    "maxItems",
     "uniqueItems",
     "minLength",
     "maxLength",
@@ -113,6 +114,8 @@ export function validateSchema(value, schema, path = "$") {
   if (kind === "array") {
     if (schema.minItems !== undefined && value.length < schema.minItems)
       out.push(`${path}: necesita al menos ${schema.minItems} elemento(s)`);
+    if (schema.maxItems !== undefined && value.length > schema.maxItems)
+      out.push(`${path}: admite como máximo ${schema.maxItems} elemento(s)`);
     if (schema.uniqueItems && new Set(value.map((v) => JSON.stringify(v))).size !== value.length)
       out.push(`${path}: tiene elementos repetidos`);
     if (schema.items) for (const [i, v] of value.entries()) out.push(...validateSchema(v, schema.items, `${path}[${i}]`));

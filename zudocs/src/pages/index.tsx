@@ -21,14 +21,38 @@ import {
   type PatternName,
 } from "@zuccadev-labs/zuix-zui";
 import { useState } from "react";
+import { CopyButton } from "../components/Copy";
+import { ConfigLink, HomeSections } from "../components/HomeSections";
 import { HomePrism } from "../components/HomePrism";
-import { PackageInstall } from "../components/PackageInstall";
+import { PackageInstall, parseInstall } from "../components/PackageInstall";
 import { useSiteData, useZudocs } from "../site";
 
 // Portadas de las tarjetas: cada categoría y cada área de documentación lleva un patrón y un tono, en orden. Sin
 // semilla: la tesela por defecto de la hoja (nada que pese en el HTML de la página).
 const PATTERNS: readonly PatternName[] = ["stars", "contours", "triangles", "halftone", "plus", "pixels", "grain", "mesh"];
 const TONES: readonly CardTone[] = ["accent", "info", "success", 3, 5, "warning", 7, 1];
+
+/** Orden copiable bajo el héroe: con pestañas por gestor si es una instalación de paquetes; si no, tal cual. */
+function InstallCommand({ command }: { command: string }) {
+  const spec = parseInstall(command);
+  if (spec) return <PackageInstall {...spec} />;
+  return (
+    <div className="zd-install">
+      <div className="zd-install__body">
+        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: en un móvil la orden se desplaza en horizontal y debe poder hacerse con el teclado */}
+        <div className="zd-install__cmd" role="region" aria-label="Orden" tabIndex={0}>
+          <code>
+            <span className="zd-install__prompt" aria-hidden="true">
+              ${" "}
+            </span>
+            {command}
+          </code>
+        </div>
+        <CopyButton text={command} name="la orden" />
+      </div>
+    </div>
+  );
+}
 
 /** Composición en vivo: los componentes reales sobre una tarjeta de cristal, con una tarjeta de metal detrás. */
 function Showcase() {
@@ -103,23 +127,41 @@ export default function Home() {
                 </>
               ) : null}
             </h1>
-            {site.tagline ? <p className="zd-hero__lead">{site.tagline}</p> : null}
+            {(home.subtitle ?? site.tagline) ? <p className="zd-hero__lead">{home.subtitle ?? site.tagline}</p> : null}
             <div className="zd-hero__actions">
-              {cta ? (
+              {home.actions?.map((a, i) => (
+                <ConfigLink
+                  key={a.label}
+                  link={a}
+                  className={`z-btn z-btn--${a.variant ?? (i === 0 ? "primary" : "secondary")}`}
+                  data-size="lg"
+                >
+                  {a.icon ? <Icon name={a.icon} size={16} /> : null}
+                  {a.label}
+                  {i === 0 && !a.icon ? <Icon name="arrow-right" size={16} /> : null}
+                </ConfigLink>
+              ))}
+              {!home.actions && cta ? (
                 <Link className="z-btn z-btn--primary" data-size="lg" to={cta.to}>
                   {cta.label} <Icon name="arrow-right" size={16} />
                 </Link>
               ) : null}
-              {site.pages.components ? (
+              {!home.actions && site.pages.components ? (
                 <Link className="z-btn z-btn--secondary" data-size="lg" to="/components">
                   Ver componentes
                 </Link>
               ) : null}
             </div>
-            {home.suite ? <PackageInstall title="Añade la suite" packages={["@zuccadev-labs/zuix"]} /> : null}
+            {home.install ? (
+              <InstallCommand command={home.install} />
+            ) : home.suite ? (
+              <PackageInstall title="Añade la suite" packages={["@zuccadev-labs/zuix"]} />
+            ) : null}
           </div>
           {home.suite ? <Showcase /> : null}
         </section>
+
+        {home.sections?.length ? <HomeSections sections={home.sections} /> : null}
 
         {home.suite ? (
           <section className="zd-container zd-home-section zd-home-prism" aria-labelledby="zd-home-pieces">

@@ -1,5 +1,7 @@
 // zudocs/scripts/config.mjs: argumentos, búsqueda y validación de la configuración, y carpeta de salida segura.
+// zudocs/scripts/verify.mjs: las comprobaciones de la portada y el pie que el esquema no puede expresar.
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, parse, resolve } from "node:path";
@@ -101,7 +103,7 @@ describe("validateSchema", () => {
       name: { type: "string", minLength: 1, maxLength: 5 },
       mode: { enum: ["a", "b"] },
       fixed: { const: 1 },
-      list: { type: "array", minItems: 1, uniqueItems: true, items: { type: "integer" } },
+      list: { type: "array", minItems: 1, maxItems: 4, uniqueItems: true, items: { type: "integer" } },
       slug: { type: "string", pattern: "^[a-z]+$", patternHint: "solo minúsculas" },
     },
   };
@@ -126,6 +128,7 @@ describe("validateSchema", () => {
   test("longitud máxima, lista vacía y campo obligatorio", () => {
     assert.match(validateSchema({ name: "abcdef" }, schema)[0], /como máximo 5/);
     assert.match(validateSchema({ name: "a", list: [] }, schema)[0], /al menos 1/);
+    assert.match(validateSchema({ name: "a", list: [1, 2, 3, 4, 5] }, schema)[0], /\$\.list: admite como máximo 4 elemento/);
     assert.deepEqual(validateSchema({}, schema), ['$: falta "name"']);
   });
   test("un campo desconocido sugiere el más parecido (errata o mayúsculas)", () => {
@@ -243,5 +246,76 @@ describe("loadZudocs", () => {
   test("la carpeta de documentación debe existir", () => {
     project({ docs: { path: "no-hay", areas: [{ ...own.docs.areas[0], id: "guia" }] } });
     assert.throws(() => loadZudocs({}), /docs\.path/);
+  });
+});
+
+describe("verify: portada y pie", () => {
+  const verify = (overrides) => {
+    const config = project(overrides);
+    writeFileSync(join(dir, "docs/guia/README.md"), "# Guía\n\nPortada del área.\n");
+    const r = spawnSync(process.execPath, [join(templateDir, "scripts/verify.mjs"), "--config", config], {
+      encoding: "utf8",
+      env: { ...process.env, ZUDOCS_VERIFY_OUTPUT: "0" },
+    });
+    return { status: r.status, errors: r.stderr };
+  };
+  const home = {
+    subtitle: "Frase.",
+    actions: [
+      { label: "Empezar", to: "/docs/guia" },
+      { label: "Código", href: "https://example.org", icon: "code-bracket" },
+    ],
+    install: "pnpm add paquete",
+    sections: [
+      { type: "features", title: "Qué trae", items: [{ icon: "bolt", title: "Rápido", text: "Mucho.", bullets: ["a", "b"] }] },
+      { type: "steps", title: "Pasos", items: [{ title: "Instala" }], code: [{ language: "bash", code: "pnpm add paquete" }] },
+      { type: "links", title: "Piezas", items: [{ title: "Motor", links: [{ label: "Docs", to: "/docs/guia#portada" }] }] },
+      { type: "stats", items: [{ value: "3", label: "piezas" }] },
+    ],
+  };
+  test("una portada completa y unas columnas del pie válidas pasan", () => {
+    const r = verify({ home, footerColumns: [{ title: "Recursos", links: [{ label: "Guía", to: "/docs/guia" }] }] });
+    assert.equal(r.status, 0, r.errors);
+  });
+  test("icono que no existe, enlace sin destino o con dos, y ruta que no se publica", () => {
+    const r = verify({
+      home: {
+        actions: [{ label: "Uno" }, { label: "Dos", to: "/docs/guia", href: "https://example.org" }, { label: "Tres", to: "/no-existe" }],
+        sections: [{ type: "features", title: "T", items: [{ icon: "no-existe", title: "a", text: "b" }] }],
+      },
+      footerColumns: [{ title: "C", links: [{ label: "Iconos", to: "/icons" }] }],
+    });
+    assert.equal(r.status, 1);
+    for (const expected of [
+      /home\.actions\[0\] \("Uno"\): falta "to" o "href"/,
+      /home\.actions\[1\] \("Dos"\): lleva "to" y "href"/,
+      /home\.actions\[2\] \("Tres"\): \/no-existe no es una página del sitio/,
+      /home\.sections\[0\] \(features\)\.items\[0\]: el icono "no-existe" no existe/,
+      /footerColumns\[0\]\.links\[0\] \("Iconos"\): \/icons no es una página/,
+    ])
+      assert.match(r.errors, expected);
+  });
+  test("cada sección lleva los campos de su tipo y ninguno de otro", () => {
+    const r = verify({
+      home: {
+        sections: [
+          { type: "features", items: [{ title: "a", value: "1" }] },
+          { type: "stats", items: [{ value: "1" }], code: [{ language: "bash", code: "x" }] },
+          { type: "links", id: "x", title: "L", items: [{ title: "a" }] },
+          { type: "steps", id: "x", title: "S", items: [{ title: "a" }] },
+        ],
+      },
+    });
+    assert.equal(r.status, 1);
+    for (const expected of [
+      /home\.sections\[0\] \(features\): falta "title"/,
+      /home\.sections\[0\] \(features\)\.items\[0\]: falta "text"/,
+      /home\.sections\[0\] \(features\)\.items\[0\]: "value" no va en una sección features/,
+      /home\.sections\[1\] \(stats\): "code" solo va en una sección steps/,
+      /home\.sections\[1\] \(stats\)\.items\[0\]: falta "label"/,
+      /home\.sections\[2\] \(links\)\.items\[0\]: falta "links"/,
+      /home\.sections\[3\] \(steps\): el ancla "x" se repite/,
+    ])
+      assert.match(r.errors, expected);
   });
 });

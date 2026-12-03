@@ -1,6 +1,6 @@
 // Decide qué iconos entran en el paquete común del sitio. El set completo de zicon pesa más que todo el
 // resto del JavaScript junto; solo las páginas de catálogo (/icons y /components) lo cargan entero.
-// El resto del sitio registra los iconos que de verdad puede dibujar: los de las áreas, los que nombran
+// El resto del sitio registra los iconos que de verdad puede dibujar: los de las áreas y la portada, los que nombran
 // los componentes de zui y zout, los de las páginas de la plantilla y los escritos en documentos .mdx.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +22,15 @@ const walk = (dir, test) =>
 /** Nombres de iconos que el sitio puede necesitar fuera de las páginas de catálogo, ordenados. */
 export function siteIcons(ctx) {
   const known = new Set(JSON.parse(readFileSync(join(repoDir, "zicon/manifest.json"), "utf8")).icons.map((i) => i.name));
-  const names = new Set(["document-text", ...ctx.site.docs.areas.map((a) => a.icon).filter(Boolean)]);
+  const home = ctx.site.home ?? {};
+  const names = new Set(
+    [
+      "document-text",
+      ...ctx.site.docs.areas.map((a) => a.icon),
+      ...(home.actions ?? []).map((a) => a.icon),
+      ...(home.sections ?? []).flatMap((s) => s.items.map((i) => i.icon)),
+    ].filter(Boolean),
+  );
   // Las páginas de catálogo (iconos y la página de cada componente) importan el set completo por su cuenta: sus
   // demos no cuentan aquí.
   const CATALOG = /(pages[\\/]icons\.tsx|components[\\/]ComponentPage[\\/].*)$/;

@@ -164,6 +164,55 @@ Cambiar `brand` cambia colores, material y fuentes de todo el sitio. No se toca 
 CSS del tema. `fonts` va con la marca: si no se actualiza, el sitio usa la fuente de reserva de la marca
 nueva. Es el mismo modelo que usa Mintlify con su `docs.json`.
 
+### Portada
+
+La portada se declara en `home`, sin escribir React. Los campos que no se declaran mantienen lo de siempre:
+sin `actions`, la llamada a la acción y «Ver componentes»; sin `subtitle`, la `tagline`.
+
+| Campo | Qué pinta |
+|---|---|
+| `subtitle` | La frase bajo el título |
+| `actions` | Hasta tres botones. Cada uno con `label` y `to` (ruta del sitio) o `href` (URL externa); `variant` (`primary`, `secondary`, `ghost`) e `icon` opcionales. El primero es `primary` si no se dice otra cosa |
+| `install` | Una orden copiable bajo el héroe. Si es una instalación de un gestor (`pnpm add …`), sale con pestañas pnpm/npm/yarn/bun |
+| `sections` | Secciones tras el héroe, en el orden en que se declaran |
+| `footerColumns` | Columnas de enlaces del pie, fuera de `home`: `title` y `links` |
+
+Cada sección lleva `type`, `title` (salvo `stats`), `subtitle` e `id` opcionales, e `items`:
+
+| `type` | Cada elemento de `items` | Además |
+|---|---|---|
+| `features` | `title`, `text`, `icon`, de 2 a 4 `bullets` y un `link` | |
+| `steps` | `title` y `text`: los pasos, numerados | `code`: bloques con `language`, `code` y `title`, con el botón de copiar del sitio |
+| `links` | `title`, `text`, `icon` y de 1 a 3 `links` | |
+| `stats` | `value` (la cifra, como texto) y `label`; `icon` opcional | |
+
+```json
+"home": {
+  "title": "Mi proyecto",
+  "subtitle": "Datos, usuarios y archivos detrás de una sola API.",
+  "actions": [
+    { "label": "Empezar", "to": "/docs/users" },
+    { "label": "GitHub", "href": "https://github.com/organizacion/proyecto", "icon": "code-bracket" }
+  ],
+  "install": "deno run -A jsr:@organizacion/cli init miapp",
+  "sections": [
+    {
+      "type": "features",
+      "title": "Qué incluye",
+      "items": [
+        { "icon": "circle-stack", "title": "Datos", "text": "Base de datos y archivos.", "bullets": ["Consultas", "Archivos"] }
+      ]
+    },
+    { "type": "stats", "items": [{ "value": "308", "label": "rutas" }] }
+  ]
+}
+```
+
+`verify` comprueba lo que el esquema no puede: que cada enlace lleve `to` o `href` y no los dos, que una ruta
+`to` sea una página que se publica (un documento, la portada de un área o una página de catálogo activada),
+que los iconos existan en zicon y que cada elemento lleve los campos de su tipo de sección y ninguno de otro.
+Los colores salen de los tokens de la marca y la portada no añade JavaScript: lo único interactivo es copiar.
+
 ### Publicarlo
 
 `url` y `baseUrl` dicen dónde vivirá el sitio; con ellos se escriben las canónicas, el sitemap, `robots.txt`
@@ -285,7 +334,7 @@ mal escrito no rompe el build: la página muestra el error de Mermaid en su luga
 
 | Página | Contenido |
 |---|---|
-| Portada | Presentación, llamada a la acción y áreas; con `home.suite`, la instalación con pestañas por gestor, una composición en vivo, las cifras de la suite, las categorías de componentes y el Carousel |
+| Portada | Presentación, llamada a la acción y áreas; las secciones de `home.sections` ([Portada](#portada)); con `home.suite`, la instalación con pestañas por gestor, una composición en vivo, las cifras de la suite, las categorías de componentes y el Carousel |
 | Documentación | Una sección por área, con la portada del área en primer lugar. Cada documento: anterior/siguiente, «Copiar página», migas, título, entradilla, fecha y tiempo de lectura, e índice «En esta página» |
 | [Componentes](/components) | Índice con tarjetas por categoría y buscador, y una página por componente de `zui` y `zout` (`/components/<grupo>/<componente>`), generada desde los manifiestos. Opcional: `pages.components` |
 | [Iconos](/icons) | Buscador de `zicon` por forma o concepto. Opcional: `pages.icons` |

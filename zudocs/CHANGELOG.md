@@ -7,6 +7,17 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Añadido
+
+- Portada declarada en la configuración: `home.subtitle`, `home.actions` (hasta tres botones con ruta del sitio o
+  URL externa), `home.install` (orden copiable, con pestañas por gestor si es una instalación de paquetes) y
+  `home.sections`, con cuatro tipos: `features` (tarjetas con icono, texto, viñetas y enlace), `steps` (pasos
+  numerados junto a bloques de código), `links` (tarjetas con enlaces agrupados) y `stats` (cifras escritas en la
+  configuración). Columnas de enlaces en el pie con `footerColumns`. Sin estos campos la portada y el pie no
+  cambian ([Portada](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/05-zudocs.md#portada)).
+- `verify` comprueba los enlaces (`to` o `href`, y que la ruta se publique), los iconos y los campos de cada tipo
+  de sección. El validador del esquema admite `maxItems`.
+
 ## [0.5.1] - 2026-12-01
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

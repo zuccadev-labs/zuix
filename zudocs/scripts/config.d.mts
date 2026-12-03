@@ -5,6 +5,39 @@ export interface ZudocsArea {
   icon?: string;
   description?: string;
 }
+export interface ZudocsLink {
+  label: string;
+  to?: string;
+  href?: string;
+}
+export interface ZudocsHomeItem {
+  icon?: string;
+  title?: string;
+  text?: string;
+  bullets?: string[];
+  link?: ZudocsLink;
+  links?: ZudocsLink[];
+  value?: string;
+  label?: string;
+}
+export interface ZudocsHomeSection {
+  type: "features" | "steps" | "links" | "stats";
+  id?: string;
+  title?: string;
+  subtitle?: string;
+  items: ZudocsHomeItem[];
+  code?: { title?: string; language: string; code: string }[];
+}
+export interface ZudocsHome {
+  eyebrow?: string;
+  title?: string;
+  emphasis?: string;
+  suite?: boolean;
+  subtitle?: string;
+  actions?: (ZudocsLink & { variant?: "primary" | "secondary" | "ghost"; icon?: string })[];
+  install?: string;
+  sections?: ZudocsHomeSection[];
+}
 export interface ZudocsConfig {
   name: string;
   tagline?: string;
@@ -22,7 +55,8 @@ export interface ZudocsConfig {
   outDir?: string;
   docs: { path: string; areas: ZudocsArea[] };
   pages?: { components?: boolean; icons?: boolean; tokens?: boolean };
-  home?: { eyebrow?: string; title?: string; emphasis?: string; suite?: boolean };
+  home?: ZudocsHome;
+  footerColumns?: { title: string; links: ZudocsLink[] }[];
   markdown?: { mermaid?: boolean; untrusted?: boolean };
   search?: { enabled?: boolean; languages?: string[] };
   navbar?: { label: string; to?: string; href?: string }[];

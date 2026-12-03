@@ -208,6 +208,158 @@
           "type": "boolean",
           "default": false,
           "description": "Muestra las cifras y el carrusel de piezas de la suite zuix."
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Frase bajo el título. Por defecto, `tagline`."
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "Botones del héroe, en orden (hasta tres). Sustituyen a la llamada a la acción y a «Ver componentes».",
+          "items": {
+            "type": "object",
+            "required": ["label"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "type": "string", "minLength": 1, "maxLength": 32 },
+              "to": { "type": "string", "pattern": "^/[^\\s]*$", "patternHint": "ruta del sitio que empieza por /, sin el baseUrl" },
+              "href": {
+                "type": "string",
+                "pattern": "^(https://|mailto:|pathname:///)\\S+$",
+                "patternHint": "URL https, mailto o pathname:///ruta para un archivo de la carpeta de estáticos"
+              },
+              "variant": {
+                "type": "string",
+                "enum": ["primary", "secondary", "ghost"],
+                "default": "primary",
+                "description": "Estilo del botón. Por defecto, el primero es `primary` y los demás `secondary`."
+              },
+              "icon": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "patternHint": "nombre de un icono de zicon, como bolt" }
+            }
+          }
+        },
+        "install": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^\\n]+$",
+          "patternHint": "una orden de una línea",
+          "description": "Orden copiable bajo el héroe. Una instalación de un gestor (`pnpm add …`, `npm install …`) sale con pestañas pnpm/npm/yarn/bun."
+        },
+        "sections": {
+          "type": "array",
+          "description": "Secciones de la portada tras el héroe, en orden. `features`: tarjetas con icono, texto, viñetas y enlace. `steps`: pasos numerados con bloques de código. `links`: tarjetas con enlaces agrupados. `stats`: banda de cifras.",
+          "items": {
+            "type": "object",
+            "required": ["type", "items"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["features", "steps", "links", "stats"] },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "patternHint": "ancla en minúsculas, como empezar",
+                "description": "Ancla de la sección (/#id). Por defecto, el tipo y su posición."
+              },
+              "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Obligatorio salvo en `stats`." },
+              "subtitle": { "type": "string", "maxLength": 300 },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 12,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+                      "patternHint": "nombre de un icono de zicon, como bolt"
+                    },
+                    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+                    "text": { "type": "string", "maxLength": 300 },
+                    "bullets": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 4,
+                      "description": "Solo en `features`: de 2 a 4 viñetas.",
+                      "items": { "type": "string", "minLength": 1, "maxLength": 120 }
+                    },
+                    "link": {
+                      "type": "object",
+                      "required": ["label"],
+                      "additionalProperties": false,
+                      "description": "Enlace: `to` (ruta del sitio) o `href` (URL externa), no los dos.",
+                      "properties": {
+                        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+                        "to": {
+                          "type": "string",
+                          "pattern": "^/[^\\s]*$",
+                          "patternHint": "ruta del sitio que empieza por /, sin el baseUrl"
+                        },
+                        "href": {
+                          "type": "string",
+                          "pattern": "^(https://|mailto:|pathname:///)\\S+$",
+                          "patternHint": "URL https, mailto o pathname:///ruta para un archivo de la carpeta de estáticos"
+                        }
+                      }
+                    },
+                    "links": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 3,
+                      "description": "Solo en `links`: de 1 a 3 enlaces.",
+                      "items": {
+                        "type": "object",
+                        "required": ["label"],
+                        "additionalProperties": false,
+                        "description": "Enlace: `to` (ruta del sitio) o `href` (URL externa), no los dos.",
+                        "properties": {
+                          "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+                          "to": {
+                            "type": "string",
+                            "pattern": "^/[^\\s]*$",
+                            "patternHint": "ruta del sitio que empieza por /, sin el baseUrl"
+                          },
+                          "href": {
+                            "type": "string",
+                            "pattern": "^(https://|mailto:|pathname:///)\\S+$",
+                            "patternHint": "URL https, mailto o pathname:///ruta para un archivo de la carpeta de estáticos"
+                          }
+                        }
+                      }
+                    },
+                    "value": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 24,
+                      "description": "Solo en `stats`: la cifra, como texto («308», «100 %»)."
+                    },
+                    "label": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Solo en `stats`: qué cuenta la cifra." }
+                  }
+                }
+              },
+              "code": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 4,
+                "description": "Solo en `steps`: bloques de código junto a los pasos, con el botón de copiar del sitio.",
+                "items": {
+                  "type": "object",
+                  "required": ["language", "code"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+                    "language": { "type": "string", "pattern": "^[a-z0-9+#-]+$", "patternHint": "lenguaje del resaltado, como bash o ts" },
+                    "code": { "type": "string", "minLength": 1, "maxLength": 4000 }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -318,6 +470,38 @@
       "type": "string",
       "maxLength": 300,
       "description": "Texto del pie."
+    },
+    "footerColumns": {
+      "type": "array",
+      "maxItems": 5,
+      "description": "Columnas de enlaces del pie (hasta cinco), sobre el texto y los enlaces de siempre.",
+      "items": {
+        "type": "object",
+        "required": ["title", "links"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "links": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "additionalProperties": false,
+              "description": "Enlace: `to` (ruta del sitio) o `href` (URL externa), no los dos.",
+              "properties": {
+                "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+                "to": { "type": "string", "pattern": "^/[^\\s]*$", "patternHint": "ruta del sitio que empieza por /, sin el baseUrl" },
+                "href": {
+                  "type": "string",
+                  "pattern": "^(https://|mailto:|pathname:///)\\S+$",
+                  "patternHint": "URL https, mailto o pathname:///ruta para un archivo de la carpeta de estáticos"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "trailingSlash": {
       "type": "boolean",
