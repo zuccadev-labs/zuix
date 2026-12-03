@@ -1914,9 +1914,24 @@ a[class*="skipToContent"]:focus {
   flex-wrap: wrap;
   gap: var(--z-space-3);
 }
+/* Sin la composición de la suite al lado, el texto del héroe ocupa todo el ancho. */
+.zd-hero[data-solo] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* La caja crece con la orden hasta el ancho disponible; si aun así no cabe (en un móvil), la orden pasa a la línea
+   siguiente en lugar de desplazarse sin barra, que parecía cortada. Copiar copia la orden entera. */
 .zd-hero .zd-install {
-  inline-size: min(100%, 520px);
+  inline-size: fit-content;
+  min-inline-size: min(100%, 520px);
+  max-inline-size: 100%;
   margin-block-start: var(--z-space-2);
+}
+.zd-hero .zd-install__body {
+  padding-block: var(--z-space-2);
+}
+.zd-hero .zd-install__cmd code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 /* Composición de la portada: la tarjeta de cristal con los controles delante y una tarjeta de metal detrás, girada. */
 .zd-showcase-stage {
@@ -2054,6 +2069,144 @@ a[class*="skipToContent"]:focus {
 .zd-areas .zd-area-card {
   flex: 1;
   min-block-size: 16rem;
+}
+/* Secciones de la configuración (`home.sections`). Características: icono en ficha, título, texto, viñetas y un
+   enlace al pie de la tarjeta. */
+/* auto-fit con columnas de 20rem: seis tarjetas quedan en dos filas de tres y tres llenan la fila. */
+.zd-features,
+.zd-link-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--z-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zd-feature,
+.zd-link-card {
+  gap: var(--z-space-3);
+}
+.zd-feature__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--z-control-height-lg);
+  block-size: var(--z-control-height-lg);
+  border: 1px solid var(--z-line);
+  border-radius: var(--z-control-radius-lg);
+  background: var(--z-accent-soft);
+  color: var(--z-accent-text);
+}
+.zd-feature__title,
+.zd-link-card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  margin: 0;
+  color: var(--z-fg);
+  font-size: var(--z-text-title);
+  font-weight: var(--z-weight-semibold);
+}
+.zd-feature__text,
+.zd-link-card__text,
+.zd-home-step__text {
+  margin: 0;
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-small);
+  line-height: var(--z-leading-ui);
+}
+.zd-feature__bullets,
+.zd-link-card__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--z-text-small);
+}
+.zd-feature__bullets li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--z-space-2);
+  color: var(--z-fg);
+}
+.zd-feature__bullets .z-icon {
+  flex: none;
+  color: var(--z-success-text);
+}
+.zd-feature__link,
+.zd-link-card__links {
+  margin-block-start: auto;
+}
+/* Pasos: numerados con un contador, a la izquierda; los bloques de código, a la derecha (apilados en estrecho). */
+.zd-steps {
+  display: grid;
+  gap: var(--z-space-8);
+  align-items: start;
+}
+.zd-steps[data-code] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.zd-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zd-home-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--z-space-4);
+}
+.zd-home-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-1);
+  min-inline-size: 0;
+  padding-block-start: var(--z-space-2);
+}
+.zd-home-step__number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--z-control-height-lg);
+  block-size: var(--z-control-height-lg);
+  border: 1px solid var(--z-line);
+  border-radius: var(--z-control-radius-lg);
+  background: var(--z-accent-soft);
+  color: var(--z-accent-text);
+  font-weight: var(--z-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.zd-home-step__title {
+  margin: 0;
+  color: var(--z-fg);
+  font-size: var(--z-text-title);
+  font-weight: var(--z-weight-semibold);
+}
+.zd-steps__code {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-4);
+  min-inline-size: 0;
+}
+.zd-steps__code > * {
+  margin: 0;
+}
+/* Cifras de la configuración: tantas columnas como quepan, no cuatro fijas. */
+.zd-stats--config {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zd-stats--config > li {
+  display: flex;
+}
+.zd-stats--config .z-stat {
+  flex: 1;
 }
 /* Prisma de la portada: una pieza de la suite por slide, con su composición en vivo sobre una ilustración. */
 .zd-home-prism .zd-home-section__text a {
@@ -2288,6 +2441,28 @@ a[class*="skipToContent"]:focus {
 }
 .zd-footer a:hover {
   color: var(--z-fg);
+}
+/* Columnas de enlaces del pie (`footerColumns`). */
+.zd-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--z-space-6);
+  padding-block: var(--z-space-6);
+  border-block-start: 1px solid var(--z-line);
+}
+.zd-footer__heading {
+  margin: 0 0 var(--z-space-3);
+  color: var(--z-fg);
+  font-size: var(--z-text-small);
+  font-weight: var(--z-weight-semibold);
+}
+.zd-footer__column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .zd-notfound {
   display: grid;
@@ -2536,6 +2711,9 @@ mark[data-markjs] {
 @media (max-width: 1024px) {
   .zd-nav__links {
     display: none;
+  }
+  .zd-steps[data-code] {
+    grid-template-columns: minmax(0, 1fr);
   }
   .zd-hero {
     grid-template-columns: minmax(0, 1fr);

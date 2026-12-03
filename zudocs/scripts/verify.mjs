@@ -2,8 +2,8 @@
 //   node scripts/verify.mjs [--config <ruta>]            los avisos no hacen fallar
 //   node scripts/verify.mjs [--config <ruta>] --strict   los avisos también hacen fallar
 //
-// Errores: configuración contra su esquema, marca, iconos, logo, favicon e imagen social, navbar, llms.append,
-// fuentes locales, áreas con carpeta y README, front matter, rutas repetidas, enlaces relativos, anclas e
+// Errores: configuración contra su esquema, marca, iconos, logo, favicon e imagen social, navbar, portada y pie,
+// llms.append, fuentes locales, áreas con carpeta y README, front matter, rutas repetidas, enlaces relativos, anclas e
 // imágenes que no existen o que salen de la documentación, iconos desconocidos en .mdx y, si ya hay un sitio
 // compilado, rutas del sistema de archivos local dentro de él.
 // Avisos: nombres fuera de convención, prefijos repetidos, sin título o con varios, títulos vacíos o repetidos,
@@ -140,6 +140,59 @@ if (ctx) {
     checkTrust(doc);
     if (doc.file.endsWith(".mdx")) checkIcons(doc);
   }
+
+  // ── 6b. Portada y pie ─────────────────────────────────────────────────────
+  // Lo que el esquema no puede decir: cada enlace lleva `to` o `href` (no los dos), los iconos existen, una ruta
+  // del sitio es una página que se publica y cada sección lleva los campos de su tipo y ninguno de otro.
+  const route = (to) => to.replace(/[?#].*$/, "").replace(/\/+$/, "") || "/";
+  const pageRoute = (r) => {
+    if (r === "/" || r === "/search" || routes.has(r.slice(1))) return true;
+    const page = PAGES.find((p) => r === `/${p}` || r.startsWith(`/${p}/`));
+    return page ? ctx.pages[page] : false;
+  };
+  const checkLink = (where, link) => {
+    if (!link.to && !link.href) errors.push(`${where} ("${link.label}"): falta "to" o "href"`);
+    else if (link.to && link.href) errors.push(`${where} ("${link.label}"): lleva "to" y "href"; solo uno`);
+    else if (link.to && !pageRoute(route(link.to)))
+      errors.push(`${where} ("${link.label}"): ${link.to} no es una página del sitio (documento, área o página de catálogo activada)`);
+  };
+  const checkIcon = (where, name) => {
+    if (name && !icons.has(name)) errors.push(`${where}: el icono "${name}" no existe en zicon/manifest.json`);
+  };
+  const home = site.home ?? {};
+  for (const [i, a] of (home.actions ?? []).entries()) {
+    checkLink(`home.actions[${i}]`, a);
+    checkIcon(`home.actions[${i}]`, a.icon);
+  }
+  // Campos de cada tipo de sección: los de las tarjetas (`items[]`) y si la sección lleva título y código.
+  const FIELDS = {
+    features: { required: ["title", "text"], allowed: ["icon", "title", "text", "bullets", "link"] },
+    steps: { required: ["title"], allowed: ["title", "text"] },
+    links: { required: ["title", "links"], allowed: ["icon", "title", "text", "links"] },
+    stats: { required: ["value", "label"], allowed: ["icon", "value", "label"] },
+  };
+  const ids = new Set();
+  for (const [i, sec] of (home.sections ?? []).entries()) {
+    const at = `home.sections[${i}] (${sec.type})`;
+    const spec = FIELDS[sec.type];
+    if (!spec) continue;
+    if (sec.type !== "stats" && !sec.title) errors.push(`${at}: falta "title"`);
+    if (sec.code && sec.type !== "steps") errors.push(`${at}: "code" solo va en una sección steps`);
+    const id = sec.id ?? `${sec.type}-${i + 1}`;
+    if (ids.has(id)) errors.push(`${at}: el ancla "${id}" se repite`);
+    ids.add(id);
+    for (const [j, item] of (sec.items ?? []).entries()) {
+      const where = `${at}.items[${j}]`;
+      for (const key of spec.required) if (item[key] === undefined) errors.push(`${where}: falta "${key}"`);
+      for (const key of Object.keys(item))
+        if (!spec.allowed.includes(key)) errors.push(`${where}: "${key}" no va en una sección ${sec.type}`);
+      checkIcon(where, item.icon);
+      if (item.link) checkLink(`${where}.link`, item.link);
+      for (const [k, l] of (item.links ?? []).entries()) checkLink(`${where}.links[${k}]`, l);
+    }
+  }
+  for (const [i, col] of (site.footerColumns ?? []).entries())
+    for (const [k, l] of col.links.entries()) checkLink(`footerColumns[${i}].links[${k}]`, l);
 
   /** Enlaces e imágenes: el archivo debe existir, quedar dentro de la documentación y tener el ancla pedida. */
   function checkLinks(doc) {
