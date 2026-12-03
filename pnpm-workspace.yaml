@@ -59,6 +59,8 @@ overrides:
   "http-proxy-middleware@>=0.8.0 <2.0.12": ^2.0.12
   # GHSA-6jpm-p5cq-9q44 (moderado), vía Vite y webpack. Parche dentro de la 5.
   "terser@>=5.0.0 <5.51.3": ^5.51.3
+  # GHSA-qm7q-q8h9-jg8q (moderado), vía Docusaurus > mermaid. Parche dentro de la 3.
+  "dompurify@<3.4.18": ^3.4.18
 
 # Avisos sin versión corregida, revisados uno a uno. `pnpm audit` los da por vistos; cualquier otro sigue haciendo
 # fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).
