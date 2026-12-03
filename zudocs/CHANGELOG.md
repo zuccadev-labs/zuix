@@ -14,7 +14,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
   `home.sections`, con cuatro tipos: `features` (tarjetas con icono, texto, viñetas y enlace), `steps` (pasos
   numerados junto a bloques de código), `links` (tarjetas con enlaces agrupados) y `stats` (cifras escritas en la
   configuración). Columnas de enlaces en el pie con `footerColumns`. Sin estos campos la portada y el pie no
-  cambian ([Portada](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/05-zudocs.md#portada)).
+  cambian. Sin la composición de la suite, el héroe ocupa todo el ancho, y una orden larga pasa a la línea
+  siguiente en lugar de cortarse ([Portada](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/05-zudocs.md#portada)).
 - `verify` comprueba los enlaces (`to` o `href`, y que la ruta se publique), los iconos y los campos de cada tipo
   de sección. El validador del esquema admite `maxItems`.
 

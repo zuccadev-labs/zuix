@@ -111,7 +111,7 @@ export default function Home() {
   return (
     <Layout description={site.tagline}>
       <main className="zd-home">
-        <section className="zd-container zd-hero" aria-labelledby="zd-hero-title">
+        <section className="zd-container zd-hero" aria-labelledby="zd-hero-title" data-solo={home.suite ? undefined : ""}>
           <div className="zd-hero__copy">
             {eyebrow ? (
               <p className="zd-hero__eyebrow">

@@ -1914,9 +1914,24 @@ a[class*="skipToContent"]:focus {
   flex-wrap: wrap;
   gap: var(--z-space-3);
 }
+/* Sin la composición de la suite al lado, el texto del héroe ocupa todo el ancho. */
+.zd-hero[data-solo] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* La caja crece con la orden hasta el ancho disponible; si aun así no cabe (en un móvil), la orden pasa a la línea
+   siguiente en lugar de desplazarse sin barra, que parecía cortada. Copiar copia la orden entera. */
 .zd-hero .zd-install {
-  inline-size: min(100%, 520px);
+  inline-size: fit-content;
+  min-inline-size: min(100%, 520px);
+  max-inline-size: 100%;
   margin-block-start: var(--z-space-2);
+}
+.zd-hero .zd-install__body {
+  padding-block: var(--z-space-2);
+}
+.zd-hero .zd-install__cmd code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 /* Composición de la portada: la tarjeta de cristal con los controles delante y una tarjeta de metal detrás, girada. */
 .zd-showcase-stage {
