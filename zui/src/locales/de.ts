@@ -682,6 +682,12 @@ const messages: LocaleMessages<ZuiMessages> = {
     allRead: "Alle Benachrichtigungen als gelesen markiert",
     viewAll: "Alle anzeigen",
   },
+  password: {
+    toggle: "Passwort anzeigen",
+    toggleHint: "Zeigt das Passwort auf dem Bildschirm",
+    strengthPrefix: "Stärke:",
+    strength: ["Zu kurz", "Schwach", "Mittel", "Gut", "Stark"],
+  },
   perpetual,
   pinnedBar: { pinned: "Angeheftete Nachricht", position: "Angeheftete Nachricht {i} von {n}", unpin: "Lösen" },
   presence: {

@@ -162,7 +162,7 @@ export default function ({ assert, poll }) {
       },
     },
     {
-      name: "Idiomas (React) · LocaleProvider carga el español al montar, ChatLayout trae sus textos de zout y los plurales siguen al idioma",
+      name: "Idiomas (React) · LocaleProvider carga el español al montar, ChatLayout trae sus textos de zout, PasswordInput sale en español y los plurales siguen al idioma",
       async run({ open }) {
         const page = await open("chat", { query: "lang=es" });
         const search = page.locator(".z-conversation-list__search input").first();
@@ -172,6 +172,17 @@ export default function ({ assert, poll }) {
           "las regiones de ChatLayout en español",
         );
         assert((await page.evaluate(() => document.documentElement.lang)) === "es", "<html lang> es");
+        const inputs = await open("inputs", { query: "lang=es" });
+        const box = inputs.locator("[data-testid='i-password'] .z-password");
+        await poll(
+          async () => (await box.locator(".z-password__toggle").getAttribute("aria-label")) === "Mostrar contraseña",
+          "el botón de PasswordInput en español",
+        );
+        await box.locator("input").fill("abc");
+        await poll(
+          async () => ((await box.locator(".z-password__label").textContent()) ?? "").startsWith("Fortaleza:"),
+          "el medidor de PasswordInput en español",
+        );
         const fr = await open("profile", { query: "lang=fr" });
         const count = fr.locator(".z-member-list__count").first();
         await poll(async () => /^\d+ membres?$/.test(((await count.textContent()) ?? "").trim()), "MemberList cuenta en francés").catch(

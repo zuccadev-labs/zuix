@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `PasswordInput`: el nombre del botón de mostrar, su aviso y los textos del medidor salían siempre en inglés, aunque
+  hubiera un `LocaleProvider` en español. Ahora salen en el idioma activo (en, es, pt, fr y de), y una prop sigue
+  mandando sobre él. En el modo sin framework, el medidor toma el idioma de la página.
+
 ## [0.5.1] - 2026-12-01
 
 ### Corregido
