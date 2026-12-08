@@ -24706,24 +24706,26 @@
     {
      "name": "strengthLabels",
      "type": "[string, string, string, string, string]",
-     "default": "[\"Too short\", \"Weak\", \"Fair\", \"Good\", \"Strong\"]"
+     "default": "[\"Too short\", \"Weak\", \"Fair\", \"Good\", \"Strong\"]",
+     "description": "Por defecto, los del idioma activo (LocaleProvider)."
     },
     {
      "name": "strengthPrefix",
      "type": "string",
-     "default": "Strength:"
+     "default": "Strength:",
+     "description": "Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
      "name": "toggleLabel",
      "type": "string",
      "default": "Show password",
-     "description": "Nombre del botón; no cambia al pulsarlo (el estado lo da aria-pressed)."
+     "description": "Nombre del botón; no cambia al pulsarlo (el estado lo da aria-pressed). Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
      "name": "toggleHint",
      "type": "string",
      "default": "Shows the password on screen",
-     "description": "Aviso que se lee con el botón."
+     "description": "Aviso que se lee con el botón. Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
      "name": "size",
@@ -24787,7 +24789,7 @@
     "z-password__label",
     "z-input"
    ],
-   "a11y": "Input nativo `type=\"password\"` con autocomplete, sin autocorrección ni mayúsculas automáticas, que admite pegar. El botón es `type=\"button\"` con aria-pressed y un nombre fijo («Show password»), aria-controls al campo y un aviso por aria-describedby. El medidor tiene texto además del color y se lee con el campo (aria-describedby): no se anuncia en cada tecla, y no juzga hasta que hay algo escrito.",
+   "a11y": "Input nativo `type=\"password\"` con autocomplete, sin autocorrección ni mayúsculas automáticas, que admite pegar. El botón es `type=\"button\"` con aria-pressed y un nombre fijo («Show password», o el del idioma activo), aria-controls al campo y un aviso por aria-describedby. El medidor tiene texto además del color y se lee con el campo (aria-describedby): no se anuncia en cada tecla, y no juzga hasta que hay algo escrito.",
    "examples": [
     {
      "title": "Entrar",
