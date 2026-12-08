@@ -51,7 +51,7 @@ overrides:
   "cross-spawn@>=7.0.0 <7.1.0": ^7.1.0
   # GHSA-v36f-rjg3-3v46 (crítico), GHSA-c4gv-fww2-jp3r, GHSA-9g4r-f5gq-qjrr, GHSA-7487-9gcw-9w8w y GHSA-v674-7268-hvqh,
   # vía webpack-dev-server > sockjs. Misma 0.8, mismas dependencias.
-  "websocket-driver@<0.8.1": ^0.8.1
+  "websocket-driver@<0.8.3": ^0.8.3
   # GHSA-37g9-w4hg-h9qr (alto), en las dos ramas que se usan: la 7 (webpack-bundle-analyzer) y la 8.
   "ws@>=7.0.0 <7.5.14": ^7.5.14
   "ws@>=8.0.0 <8.23.0": ^8.23.0

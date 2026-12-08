@@ -55,7 +55,8 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
     (`docs/package/02-publicacion.md`).
 12. **El repositorio es público.** Sin rutas absolutas, nombres de proyectos privados ni credenciales en
     archivos versionados. Una herramienta que lee de fuera recibe la ruta por argumento o variable de entorno.
-    El piloto de zudocs sobre Zenith (`examples/zenith-docs/`) no se versiona: Zenith es privado.
+    El piloto de zudocs sobre Zenith (`examples/zenith-docs/`) no se versiona aquí: Zenith es público
+    (github.com/zuccadev-labs/Zenith, docs en GitHub Pages, paquetes en JSR y npm) y su documentación vive en su repo.
 13. **Documentación en `docs/`, en español**, por áreas (`users`, `agents`, `development`, `package`,
     `investigations`), con el estándar de `docs/agents/03-documentacion.md`. Los ejemplos de código llevan la
     interfaz en inglés. El `README.md` de la raíz y los de los paquetes van en inglés.
