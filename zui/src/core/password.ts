@@ -2,6 +2,25 @@
 // comprobación del servidor (listas de contraseñas filtradas, políticas): solo guía a la persona mientras escribe.
 // Sin DOM ni efectos al importar.
 
+/** Textos de PasswordInput: los cambia el idioma (`LocaleProvider`) o una prop. */
+export interface PasswordInputLabels {
+  /** Nombre accesible del botón de mostrar. */
+  toggle: string;
+  /** Aviso que lee el lector al llegar al botón. */
+  toggleHint: string;
+  /** Prefijo del texto del medidor. */
+  strengthPrefix: string;
+  /** Niveles del medidor, de 0 a 4. */
+  strength: readonly [string, string, string, string, string];
+}
+
+export const PASSWORD_LABELS: PasswordInputLabels = {
+  toggle: "Show password",
+  toggleHint: "Shows the password on screen",
+  strengthPrefix: "Strength:",
+  strength: ["Too short", "Weak", "Fair", "Good", "Strong"],
+};
+
 export interface PasswordChecks {
   /** Al menos `minLength` caracteres (8 por defecto). */
   length: boolean;

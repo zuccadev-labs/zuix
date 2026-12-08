@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type Ref } from "react";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
-import { passwordStrength } from "../../core/password";
+import { PASSWORD_LABELS, passwordStrength } from "../../core/password";
 import { cx } from "../../cx";
 import { useControllable } from "../../primitives/hooks";
 import { useMergedRef } from "../../refs";
 import { ICON_SIZE, type ControlSize } from "../actions/types";
 import { useFieldControl } from "./Field";
 import { withRef } from "../../react-compat";
+import { useLocale } from "../../locale";
 
 export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   size?: ControlSize;
@@ -40,8 +41,6 @@ export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputEl
   ref?: Ref<HTMLInputElement>;
 }
 
-const LABELS = ["Too short", "Weak", "Fair", "Good", "Strong"] as const;
-
 /**
  * Campo de contraseña con botón de mostrar u ocultar (aria-pressed) y medidor opcional. Admite pegar y el
  * autocompletado del gestor de contraseñas; el medidor se lee con el campo (aria-describedby), sin anunciar cada tecla.
@@ -53,12 +52,12 @@ export const PasswordInput = withRef(function PasswordInput({
   visible: visibleProp,
   defaultVisible = false,
   onVisibleChange,
-  toggleLabel = "Show password",
-  toggleHint = "Shows the password on screen",
+  toggleLabel: ownToggleLabel,
+  toggleHint: ownToggleHint,
   hideOnSubmit = true,
   strength,
-  strengthLabels = LABELS,
-  strengthPrefix = "Strength:",
+  strengthLabels: ownStrengthLabels,
+  strengthPrefix: ownStrengthPrefix,
   className,
   inputClassName,
   id,
@@ -72,6 +71,12 @@ export const PasswordInput = withRef(function PasswordInput({
   ...rest
 }: PasswordInputProps) {
   const auto = useId();
+  // Textos del idioma activo (LocaleProvider); una prop los sustituye.
+  const labels = useLocale().messages("password", PASSWORD_LABELS);
+  const toggleLabel = ownToggleLabel ?? labels.toggle;
+  const toggleHint = ownToggleHint ?? labels.toggleHint;
+  const strengthLabels = ownStrengthLabels ?? labels.strength;
+  const strengthPrefix = ownStrengthPrefix ?? labels.strengthPrefix;
   const meterId = strength !== undefined && strength !== false ? `${auto}-strength` : undefined;
   const hintId = `${auto}-toggle-hint`;
   const {
@@ -110,8 +115,8 @@ export const PasswordInput = withRef(function PasswordInput({
       className={cx("z-password", className)}
       data-size={size}
       data-strength={typeof strength === "number" ? score : undefined}
-      data-labels={strengthLabels === LABELS ? undefined : strengthLabels.join("|")}
-      data-prefix={strengthPrefix === "Strength:" ? undefined : strengthPrefix}
+      data-labels={strengthLabels === PASSWORD_LABELS.strength ? undefined : strengthLabels.join("|")}
+      data-prefix={strengthPrefix === PASSWORD_LABELS.strengthPrefix ? undefined : strengthPrefix}
       data-keep-visible={hideOnSubmit ? undefined : ""}
     >
       <span

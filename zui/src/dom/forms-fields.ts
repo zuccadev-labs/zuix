@@ -18,9 +18,11 @@
 // Form           form.z-form[novalidate]: al enviar comprueba los controles y, si falla alguno, cancela el envío,
 //                lleva el foco al primer error y emite z:invalid en el formulario.
 import { clampNumber, formatNumber, parseNumber, stepNumber } from "../core/number";
-import { passwordStrength } from "../core/password";
+import { localize } from "../core/locale";
+import { PASSWORD_LABELS, passwordStrength } from "../core/password";
 import { messageAttribute, validateForm, validityMessage, VALIDITY_KEYS, type ValidityMessages } from "../core/validity";
 import { all, emit, flag, inDom } from "./forms-popup";
+import { localeOf } from "./locale";
 import type { Listen } from "./shared";
 
 /* ---------- InputGroup ---------- */
@@ -40,8 +42,6 @@ function onAddonDown(event: MouseEvent): void {
 
 /* ---------- PasswordInput ---------- */
 
-const LABELS = ["Too short", "Weak", "Fair", "Good", "Strong"];
-
 function paintMeter(box: HTMLElement): void {
   const input = box.querySelector<HTMLInputElement>(".z-input__control");
   const meter = box.querySelector<HTMLElement>(".z-password__meter");
@@ -53,8 +53,10 @@ function paintMeter(box: HTMLElement): void {
   if (rated) meter.dataset.score = String(score);
   else delete meter.dataset.score;
   const label = meter.querySelector(".z-password__label");
-  const labels = box.dataset.labels?.split("|") ?? LABELS;
-  if (label) label.textContent = rated ? `${box.dataset.prefix ?? "Strength:"} ${labels[score] ?? LABELS[score]}` : "";
+  // data-labels y data-prefix mandan; sin ellos, los textos del idioma de la página (lang o LocaleProvider).
+  const texts = localize("password", PASSWORD_LABELS, localeOf(box));
+  const labels = box.dataset.labels?.split("|") ?? texts.strength;
+  if (label) label.textContent = rated ? `${box.dataset.prefix ?? texts.strengthPrefix} ${labels[score] ?? texts.strength[score]}` : "";
 }
 
 function setVisible(box: HTMLElement, visible: boolean): void {
