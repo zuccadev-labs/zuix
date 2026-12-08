@@ -683,6 +683,12 @@ const messages: LocaleMessages<ZuiMessages> = {
     allRead: "Toutes les notifications ont été marquées comme lues",
     viewAll: "Tout afficher",
   },
+  password: {
+    toggle: "Afficher le mot de passe",
+    toggleHint: "Affiche le mot de passe à l’écran",
+    strengthPrefix: "Robustesse :",
+    strength: ["Trop court", "Faible", "Moyen", "Bon", "Fort"],
+  },
   perpetual,
   pinnedBar: { pinned: "Message épinglé", position: "Message épinglé {i} sur {n}", unpin: "Désépingler" },
   presence: {
