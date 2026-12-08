@@ -682,6 +682,12 @@ const messages: LocaleMessages<ZuiMessages> = {
     allRead: "Todas las notificaciones se marcaron como leídas",
     viewAll: "Ver todas",
   },
+  password: {
+    toggle: "Mostrar contraseña",
+    toggleHint: "Muestra la contraseña en pantalla",
+    strengthPrefix: "Fortaleza:",
+    strength: ["Demasiado corta", "Débil", "Aceptable", "Buena", "Fuerte"],
+  },
   perpetual,
   pinnedBar: { pinned: "Mensaje fijado", position: "Mensaje fijado {i} de {n}", unpin: "Dejar de fijar" },
   presence: {
