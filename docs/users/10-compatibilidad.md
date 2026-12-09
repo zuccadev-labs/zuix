@@ -68,7 +68,7 @@ función).
 | [backdrop-filter](https://web-platform-dx.github.io/web-features-explorer/features/backdrop-filter/) | Cristal de superficies y capas (`.z-liquid`) (88) | 76 (Edge 79) | 103 | 18 | 18 | **Degradación.** Sin desenfoque: queda el fondo translúcido del token. Safari lo tiene con prefijo desde la 9 y la suite escribe también `-webkit-backdrop-filter` |
 | [text-wrap: balance](https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-balance/) | Títulos repartidos en líneas parejas (13) | 114 | 121 | 17.5 | 17.5 | **Degradación.** Corte de línea normal |
 
-Versiones de web-features 3.47.0. Entre paréntesis, los usos que cuenta el generador en el CSS empaquetado o en el código sin framework.
+Versiones de web-features 3.48.0. Entre paréntesis, los usos que cuenta el generador en el CSS empaquetado o en el código sin framework.
 
 <!-- fin de la matriz -->
 
