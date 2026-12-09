@@ -42,16 +42,16 @@
     "editor": "node tools/editor-catalog.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "axe-core": "^4.14.1",
     "canvaskit-wasm": "0.42.0",
     "esbuild": "^0.28.2",
     "fast-check": "4.11.0",
     "happy-dom": "^21.0.4",
     "lightningcss": "^1.33.0",
-    "playwright-core": "^1.65.1",
+    "playwright-core": "^1.65.2",
     "tsx": "^4.23.15",
-    "web-features": "^3.47.0"
+    "web-features": "^3.48.0"
   },
   "license": "MIT"
 }
