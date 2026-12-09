@@ -356,6 +356,29 @@ window.__ready = true;
             ),
           3000,
         );
+        // Y con el desplazamiento quieto: un carrusel que aún se asienta (rueda, coverflow) deja caras a media
+        // opacidad durante unos fotogramas, y axe las mediría a mitad de camino.
+        await tab.evaluate(
+          () =>
+            new Promise((resolve) => {
+              const read = () =>
+                [...document.querySelectorAll("*")]
+                  .filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+                  .map((el) => `${el.scrollLeft},${el.scrollTop}`)
+                  .join("|");
+              let last = read();
+              let still = 0;
+              const started = performance.now();
+              const tick = () => {
+                const now = read();
+                still = now === last ? still + 1 : 0;
+                last = now;
+                if (still >= 5 || performance.now() - started > 3000) resolve();
+                else requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+            }),
+        );
         await tab.evaluate(axeSource);
         const violations = await tab.evaluate(async () => {
           // Sin iframes: los de la suite van aislados (sandbox sin scripts), axe no puede entrar y en Firefox su postMessage al marco es un error de consola.
