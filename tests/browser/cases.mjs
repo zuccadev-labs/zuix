@@ -186,6 +186,20 @@ async function drag(page, from, to, steps = 12) {
   await page.mouse.up();
 }
 
+/** Caja de un elemento cuando deja de moverse: misma posición en lecturas separadas por dos fotogramas. */
+async function stableBox(page, selector, timeout = 3000) {
+  const loc = page.locator(selector).first();
+  let prev = await loc.boundingBox();
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const box = await loc.boundingBox();
+    if (prev && box && box.x === prev.x && box.y === prev.y && box.height === prev.height) return box;
+    prev = box;
+  }
+  return prev;
+}
+
 const center = async (page, selector) => {
   const box = await page.locator(selector).first().boundingBox();
   assert(box, `${selector} sin caja`);
@@ -3539,7 +3553,8 @@ export const cases = [
       // Lejos del borde del contenedor: cerca de él, el arrastre desplaza solo (y alarga más).
       await page.locator(moved).evaluate((el) => el.scrollIntoView({ block: "center" }));
       await page.hover(moved);
-      const box = await page.locator(moved).boundingBox();
+      // WebKit puede seguir colocando la vista tras scrollIntoView: se mide cuando la caja está quieta.
+      const box = await stableBox(page, moved);
       await drag(
         page,
         { x: box.x + box.width / 2, y: box.y + box.height - 3 },

@@ -55,9 +55,8 @@ export default function ({ t, assert, poll }) {
         const fill = () =>
           page.locator(`${root} .z-carousel__dot[aria-current="true"]`).evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
         const a = await fill();
-        await page.waitForTimeout(400);
-        const b = await fill();
-        assert(a !== b, "el llenado avanza");
+        // Se espera a que cambie en vez de comparar dos muestras fijas: en Firefox la animación puede tardar en arrancar.
+        await poll(async () => (await fill()) !== a, "el llenado avanza");
         const start = await activeOf(page, "c-progress");
         await poll(async () => (await activeOf(page, "c-progress")) !== start, "avanza solo", 6000);
       },

@@ -22,7 +22,9 @@ export default function ({ t, assert, sleep, poll, visible, gone, settled }) {
     poll(async () => {
       const s = await stack(page);
       return s.modals.length === 0 && s.popovers.length === 0 && !s.locked;
-    }, message);
+    }, message).catch(async (e) => {
+      throw new Error(`${e.message}: ${JSON.stringify(await stack(page))}`);
+    });
   const same = (actual, expected, message) =>
     assert(
       JSON.stringify(actual) === JSON.stringify(expected),
