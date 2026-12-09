@@ -179,6 +179,10 @@ export default async function ({ page, test, ok, note, browserName }) {
     await page.waitForFunction(() =>
       document.activeElement?.closest(".z-agendalist__day")?.querySelector("h3")?.textContent.includes("30"),
     );
+    // El desplazamiento puede llegar unos fotogramas después del foco (WebKit): se espera, no se lee al instante.
+    await page
+      .waitForFunction((sel) => document.querySelector(`${sel} .z-agendalist`)?.scrollTop > 10_000, root, { timeout: 3000 })
+      .catch(() => {});
     const top = await page.locator(`${root} .z-agendalist`).evaluate((el) => el.scrollTop);
     ok(top > 10_000, `la lista se desplaza hasta el foco: ${top}`);
     await page.keyboard.press("Home");
