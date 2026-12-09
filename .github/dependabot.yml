@@ -5,6 +5,9 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    # examples/react18 prueba la suite con React 18: Dependabot no lo toca (lo subiría a React 19).
+    exclude-paths:
+      - examples/react18/**
     schedule:
       interval: weekly
       day: monday
