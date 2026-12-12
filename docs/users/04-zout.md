@@ -15,7 +15,7 @@ pantalla; no dibuja contenido. Usa los tokens para medidas y material, y depende
 | `SplitPane`, `Pane` | Paneles divididos con divisores arrastrables | zutool |
 | `TabStrip` | Pestañas de trabajo con cierre y alta, grupos de color, indicadores y reordenación | zutool |
 | `PaneHeader` | Cabecera de panel: icono, título, línea secundaria y acciones en una barra de herramientas | Propio |
-| `PaneLayout` | Mosaico de paneles redimensionables: dividir, mover, cerrar y arrastrar un panel al borde de otro | Propio |
+| `PaneLayout` | Mosaico de paneles redimensionables: dividir, mover, cerrar y arrastrar un panel al borde de otro; maximizar, soltar archivos, franja, panel acoplado y tono de grupo por panel | Propio |
 | `FloatingPanel` | Ventana flotante no modal que se arrastra y se redimensiona con puntero o teclado | Propio |
 | `TitleBar` | Cabecera para ventanas sin marco. Es un `<header>` | zutool |
 | `ResizeHandle` | Tirador de redimensionado | zutool |
@@ -165,7 +165,7 @@ Solo actúa dentro de un contenedor `[data-z-dom]`. Aplicación completa de ejem
 | `Sidebar` plegable | `.z-sidebar[data-collapsed]` y un botón `.z-sidebar__trigger[aria-controls]` | `data-shortcut` (Ctrl/⌘+B). Plegada, usa el tooltip y el popover de `@zuccadev-labs/zuix-zui/dom`: hay que cargarlo también |
 | `TabStrip` reordenable | `.z-tabstrip[data-reorderable]`, `.z-tabstrip__status[role=status]`, `.z-tabstrip__chip` por grupo | `data-moved-label` con `{title}`, `{position}` y `{total}` |
 | `FloatingPanel` | `.z-floatpanel[role=dialog]` con `.z-floatpanel__header`, `__handle`, `__resize` y `__close` | `data-strategy="absolute"` lo acota a su contenedor; `data-min-width`, `data-min-height`; `data-z-panel="#id"` en un botón lo abre |
-| `PaneLayout` | `.z-panelayout` con `.z-split` anidados y `.z-panelayout__pane[data-pane-id]` | `data-pane-action="move-left\|move-right\|move-up\|move-down\|close\|split-right\|split-down"` en los items de su menú |
+| `PaneLayout` | `.z-panelayout` con `.z-split` anidados y `.z-panelayout__pane[data-pane-id]`; en el cuerpo, `.z-panelayout__body` con `__banner`, `__content` y `__dock` | `data-pane-action="move-left\|move-right\|move-up\|move-down\|close\|split-right\|split-down\|maximize"` en los items de su menú (`data-maximize-label` y `data-restore-label` cambian el texto del item); `data-tone` en el panel; `data-drop-external` en el mosaico acepta archivos y texto |
 | Navegación de sitio | `.z-navbar`, `.z-navmenu`, `.z-skiplink`, `.z-bottomnav` | Los mismos atributos que produce el binding (`zout/html.json`) |
 | `AdaptiveLayout` | `.z-adaptive > .z-adaptive__grid > .z-adaptive__item` | `data-reorder="dom\|visual"`, `data-measure="window"`, `data-transition`; en cada pieza, `data-item` y `data-hidden-in`; la colocación, en variables (`--z-areas-*`, `--z-place-*`, `--z-order-*`) |
 | `AdaptiveSwitch` | `.z-adaptive-switch > .z-adaptive-switch__variant` | `data-variant` y `data-classes` (clases en que se muestra) en cada variante |
@@ -190,7 +190,7 @@ import {
   selectWorkTab, closeWorkTab, addWorkTab, moveWorkTab, setTabGroupCollapsed, setSectionOpen,
   setSidebarCollapsed, setSidebarItemOpen,
   openFloatingPanel, closeFloatingPanel, setFloatingPanelRect,
-  getPaneLayout, setPaneLayout, splitLayoutPane,
+  getPaneLayout, setPaneLayout, splitLayoutPane, setPaneMaximized, neighbor,
   setChatView, setChatWidgetOpen,
   setAdaptiveTemplates, setAdaptiveItem, getAdaptiveTemplates,
   sizeClassOf, observeSizeClass, sizeClassFor, SIZE_CLASSES, adaptiveTransition,
@@ -220,6 +220,18 @@ Las funciones que usan por dentro `AppBar` y `DocsLayout` salen también de la r
 `appBarProgress(scroll, distance)` da el avance 0…1 del pliegue de la barra y `activeSection(tops, line, atEnd)`, la
 sección que se está leyendo. Los textos por defecto de `ChatLayout` están en `CHAT_LAYOUT_LABELS`.
 
+`neighbor(layout, id, side, rtl)` da el panel vecino de un `PaneLayout` hacia `left`, `right`, `up` o `down`, calculado
+sobre el árbol y sin medir el documento. Sale de la raíz y de `/dom`, para enlazar atajos propios:
+
+```js
+const next = neighbor(getPaneLayout(mosaic), current, "right");
+// El foco va al primer control del panel (en un terminal, su textarea).
+if (next) mosaic.querySelector(`[data-pane-id="${next}"] .z-pane__body`)?.querySelector("textarea, input, [tabindex]")?.focus();
+```
+
+`setPaneMaximized(layout, id)` maximiza un panel (`null` lo restaura): cubre el mosaico y los demás siguen en el
+documento, ocultos e inertes.
+
 ### Eventos
 
 Burbujean y se pueden cancelar con `preventDefault()`; cancelado, el módulo no toca el DOM y decide la
@@ -244,6 +256,8 @@ aplicación.
 | `z:layout` | `.z-panelayout` | `{ layout }` | (informativo) |
 | `z:split` | `.z-panelayout` | `{ id, direction }` | La aplicación llama a `splitLayoutPane` con el panel nuevo |
 | `z:close` | `.z-panelayout` | `{ id }` | No se cierra el panel |
+| `z:maximize` | `.z-panelayout` | `{ id }`, `null` al restaurar | (informativo) |
+| `z:dropexternal` | `.z-panelayout[data-drop-external]` | `{ id, dataTransfer, edge }` | (informativo: la aplicación decide qué hacer con lo soltado) |
 | `z:select` | `.z-bottomnav` | `{ value }` | No se mueve `aria-current` |
 | `z:viewchange` | `.z-chat-layout` | `{ view }`: `list`, `conversation` o `details` | No cambia la vista ni el historial |
 | `z:open`, `z:close` | `.z-chat-layout[data-variant="widget"]` | | (informativos) |
