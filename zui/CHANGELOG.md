@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.2] - 2026-12-09
+
 ### Corregido
 
 - `PasswordInput`: el nombre del botón de mostrar, su aviso y los textos del medidor salían siempre en inglés, aunque

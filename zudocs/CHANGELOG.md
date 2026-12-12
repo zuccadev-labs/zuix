@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.5.2] - 2026-12-09
+
 ### Añadido
 
 - Portada declarada en la configuración: `home.subtitle`, `home.actions` (hasta tres botones con ruta del sitio o
