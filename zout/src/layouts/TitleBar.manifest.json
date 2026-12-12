@@ -28,6 +28,16 @@
       "values": ["header", "div"],
       "default": "header",
       "description": "`header` es la cabecera de la aplicación (región banner). `div` para una barra que no lo es: un Shell anidado o una segunda ventana en la misma página."
+    },
+    {
+      "name": "regionProps",
+      "type": "Partial<Record<TitleBarRegion, PartAttributes>>",
+      "description": "Atributos de cada envoltura de región: `brand`, `center`, `actions` y `window`. La clase se suma a la propia."
+    },
+    {
+      "name": "dragRegion",
+      "type": "`data-${string}`",
+      "description": "Atributo de zona de arrastre (p. ej. `data-tauri-drag-region`). Se pone en la raíz y en cada envoltura de región, para que el relleno y los huecos también muevan la ventana."
     }
   ],
   "tokens": ["canvas-fg", "layer-sticky", "text-body", "space-1", "space-2"],

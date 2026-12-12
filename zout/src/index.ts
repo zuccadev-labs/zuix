@@ -5,7 +5,8 @@ export { SidePanel, Sidebar, SidebarSection, type SidePanelProps, type SidebarPr
 export { SidebarItem, SidebarTrigger, type SidebarItemProps, type SidebarTriggerProps } from "./layouts/SidebarItem";
 export { SplitPane, Pane, type SplitPaneProps, type PaneProps } from "./layouts/SplitPane";
 export { TabStrip, type TabStripProps, type WorkTab, type TabGroup, type TabGroupTone } from "./layouts/TabStrip";
-export { TitleBar, type TitleBarProps } from "./layouts/TitleBar";
+export { TitleBar, type TitleBarProps, type TitleBarRegion } from "./layouts/TitleBar";
+export type { PartAttributes } from "./layouts/parts";
 export { PaneHeader, type PaneHeaderProps } from "./layouts/PaneHeader";
 export { FloatingPanel, type FloatingPanelProps } from "./layouts/FloatingPanel";
 export { PaneLayout, type PaneLayoutProps, type PaneInfo, type PaneLayoutLabels } from "./layouts/PaneLayout";

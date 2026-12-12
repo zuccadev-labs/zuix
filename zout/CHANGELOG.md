@@ -5,6 +5,19 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `TitleBar`, `Sidebar` y `SidebarSection` pasan a su raíz los atributos que no son props (`data-*`, `aria-*`, `id`).
+- `TitleBar`: `regionProps` pone atributos en cada envoltura de región (`brand`, `center`, `actions`, `window`), y
+  `dragRegion` marca la raíz y las envolturas con un atributo de zona de arrastre (p. ej. `data-tauri-drag-region`),
+  para que el relleno y los huecos entre regiones también muevan una ventana sin marco.
+- `SidebarSection`: `icon` delante del título; `chevron` para sustituir el indicador de plegado; `foldProps` para los
+  atributos del botón de plegar (un nombre accesible o un `title` distintos del título, anclas de un recorrido);
+  `countWhen="folded"` para ver el contador solo con la sección plegada, y `unmountWhenClosed` para no montar los
+  hijos de una sección plegada.
+- `Shell`: `bodyProps` y `mainProps` ponen atributos en `.z-shell__body` y en el área principal.
+- Tipo `PartAttributes`, el de los atributos de una pieza interna.
+
 ## [0.5.2] - 2026-12-09
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
