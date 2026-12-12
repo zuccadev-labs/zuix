@@ -483,7 +483,11 @@
     "z-panelayout__grab",
     "z-panelayout__drop",
     "z-panelayout__menu",
-    "z-panelayout__status"
+    "z-panelayout__status",
+    "z-panelayout__body",
+    "z-panelayout__banner",
+    "z-panelayout__content",
+    "z-panelayout__dock"
    ],
    "behavior": "dom",
    "examples": [

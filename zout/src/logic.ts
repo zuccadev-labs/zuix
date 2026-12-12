@@ -429,7 +429,8 @@ export interface Box {
 
 /**
  * Panel vecino de `id` en una dirección física de la pantalla, según los rectángulos de los paneles: el más cercano
- * cuyo centro queda hacia ese lado y que se solapa en el otro eje. Null si no hay.
+ * cuyo centro queda hacia ese lado y que se solapa en el otro eje; a igual distancia, el más alineado con él. Null
+ * si no hay.
  */
 export function neighborPane(
   rects: readonly { id: string; rect: Box }[],
@@ -440,7 +441,7 @@ export function neighborPane(
   if (!from) return null;
   const cx = from.left + from.width / 2;
   const cy = from.top + from.height / 2;
-  let best: { id: string; d: number } | null = null;
+  let best: { id: string; d: number; across: number } | null = null;
   for (const { id: other, rect } of rects) {
     if (other === id) continue;
     const ox = rect.left + rect.width / 2;
@@ -452,9 +453,42 @@ export function neighborPane(
       : rect.left < from.left + from.width && rect.left + rect.width > from.left;
     if (!ahead || !overlap) continue;
     const d = horizontal ? Math.abs(ox - cx) : Math.abs(oy - cy);
-    if (!best || d < best.d) best = { id: other, d };
+    // A igual distancia en el eje del movimiento, gana el más alineado en el otro (el que queda enfrente).
+    const across = horizontal ? Math.abs(oy - cy) : Math.abs(ox - cx);
+    if (!best || d < best.d - 1e-9 || (Math.abs(d - best.d) <= 1e-9 && across < best.across)) best = { id: other, d, across };
   }
   return best?.id ?? null;
+}
+
+/**
+ * Rectángulos de los paneles de un árbol en una caja de 1×1, según los repartos de cada división. Sirve para
+ * calcular vecinos sin medir el documento.
+ */
+export function paneRects(node: PaneNode, box: Box = { left: 0, top: 0, width: 1, height: 1 }): { id: string; rect: Box }[] {
+  if (node.type === "pane") return [{ id: node.id, rect: box }];
+  const total = node.sizes.reduce((a, b) => a + b, 0) || node.children.length;
+  let offset = 0;
+  return node.children.flatMap((child, i) => {
+    const share = (node.sizes[i] ?? total / node.children.length) / total;
+    const rect =
+      node.direction === "row"
+        ? { left: box.left + offset * box.width, top: box.top, width: share * box.width, height: box.height }
+        : { left: box.left, top: box.top + offset * box.height, width: box.width, height: share * box.height };
+    offset += share;
+    return paneRects(child, rect);
+  });
+}
+
+/**
+ * Panel vecino de `id` en el árbol, hacia un lado de la pantalla. Para enlazar atajos propios (p. ej. Alt+flechas)
+ * que muevan el foco entre paneles. Con `rtl`, una fila se pinta de derecha a izquierda. Null si no hay vecino.
+ */
+export function neighbor(layout: PaneNode, id: string, side: "left" | "right" | "up" | "down", rtl = false): string | null {
+  const rects = paneRects(layout).map(({ id: pane, rect }) => ({
+    id: pane,
+    rect: rtl ? { ...rect, left: 1 - rect.left - rect.width } : rect,
+  }));
+  return neighborPane(rects, id, side);
 }
 
 // ── Navbar de sitio ───────────────────────────────────────────────────────────────────────────────────────────

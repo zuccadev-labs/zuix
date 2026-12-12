@@ -20,7 +20,7 @@
       "name": "panes",
       "type": "Record<string, PaneInfo>",
       "required": true,
-      "description": "Por id: { title, icon?, subtitle?, actions?, content, closable? }."
+      "description": "Por id: { title, icon?, subtitle?, actions?, content, closable? }. Cada `PaneInfo` admite además `banner` (franja entre cabecera y contenido), `dock` y `dockSize` (panel acoplado abajo, redimensionable), `tone` (accent, info, success, warning, danger: borde y franja de la cabecera de un grupo) y `header: false` (sin cabecera)."
     },
     {
       "name": "onSplit",
@@ -41,9 +41,29 @@
       "name": "labels",
       "type": "Partial<PaneLayoutLabels>",
       "description": "menu(title), splitRight, splitDown, moveLeft, moveRight, moveUp, moveDown, close, divider, moved(title). En inglés por defecto."
+    },
+    {
+      "name": "onDropExternal",
+      "type": "(id: string, data: DataTransfer, edge: DropEdge) => void",
+      "description": "Soltar archivos o texto sobre un panel. Marca el borde o el centro igual que al arrastrar una cabecera."
+    },
+    {
+      "name": "maximizedId",
+      "type": "string | null",
+      "description": "Panel maximizado (controlado): cubre el mosaico sin perder el árbol ni desmontar los demás."
+    },
+    {
+      "name": "onMaximizedChange",
+      "type": "(id: string | null) => void",
+      "description": "Con él, el menú de cada panel ofrece maximizar y restaurar."
+    },
+    {
+      "name": "onDockSizeChange",
+      "type": "(id: string, size: number) => void",
+      "description": "Nuevo alto del panel acoplado. Con él y `dockSize`, el alto es controlado."
     }
   ],
-  "states": ["rest", "focused", "dragging", "drop"],
+  "states": ["rest", "focused", "dragging", "drop", "maximized"],
   "tokens": ["accent", "accent-soft", "radius-lg", "layer-raised", "space-1"],
   "classes": [
     "z-panelayout",
@@ -51,9 +71,13 @@
     "z-panelayout__grab",
     "z-panelayout__drop",
     "z-panelayout__menu",
-    "z-panelayout__status"
+    "z-panelayout__status",
+    "z-panelayout__body",
+    "z-panelayout__banner",
+    "z-panelayout__content",
+    "z-panelayout__dock"
   ],
-  "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby). Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido.",
+  "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby). Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido. Con un panel maximizado, los demás quedan inertes y ocultos, sin desmontarse. Un panel sin cabecera (`header: false`) se nombra con `aria-label` a partir de su título. El tirador del panel acoplado es un separador con flechas, Inicio y doble clic.",
   "examples": [
     {
       "title": "Editor, vista previa y terminal",
