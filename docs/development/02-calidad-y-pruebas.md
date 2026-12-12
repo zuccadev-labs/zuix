@@ -191,6 +191,10 @@ En las tres:
   puntero sintéticos, que ejercitan los manejadores pero no la decisión del navegador.
 - **Sin WebGL**: `NO_WEBGL=1` lanza los motores sin WebGL, como el Firefox sin interfaz de los runners de CI.
   Los casos del modo `gl` del Carousel quedan entonces como no verificables, no como fallos.
+- **Aplicación empaquetada**: con `ZUIX_TEST_BUILD=1`, `tests/browser/run.mjs` empaqueta la aplicación de
+  ejemplo una vez (build en modo desarrollo: React con sus avisos y sin minificar) y la sirve con `vite preview`.
+  Sin la variable usa el servidor de desarrollo, que sirve cientos de módulos sueltos a cada contexto nuevo. La CI
+  la activa porque así cada caso tarda bastante menos, sobre todo en Firefox.
 
 `pnpm test:blur` es una prueba aparte: mide por píxeles que Firefox con ventana pinta el desenfoque del
 cristal. Necesita una pantalla X (`xvfb-run -a pnpm test:blur`). Existe porque el Firefox sin interfaz, y sus

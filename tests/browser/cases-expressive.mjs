@@ -33,8 +33,12 @@ export default function ({ t, assert, poll }) {
           return radius[0] === radius[1];
         }, `la pulsada con sus cuatro esquinas: ${radius}`);
         const grid = group.locator(".z-btn").nth(1);
-        const inner = await grid.evaluate((el) => parseFloat(getComputedStyle(el).borderStartStartRadius));
-        assert(inner <= 6, `la suelta cierra su esquina interior: ${inner}`);
+        // La esquina interior también tiene transición: se espera a que se asiente, no se lee a mitad (Firefox daba 6.00001).
+        let inner = Number.NaN;
+        await poll(async () => {
+          inner = await grid.evaluate((el) => parseFloat(getComputedStyle(el).borderStartStartRadius));
+          return inner <= 6;
+        }, `la suelta cierra su esquina interior: ${inner}`);
         const thumb = page.locator(`${t("x3-slider")} .z-slider__thumb`);
         await thumb.focus();
         for (let i = 0; i < 6; i++) await page.keyboard.press("ArrowRight");

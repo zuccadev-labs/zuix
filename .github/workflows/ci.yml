@@ -203,6 +203,8 @@ jobs:
         browser: [chromium, firefox, webkit]
     env:
       BROWSER: ${{ matrix.browser }}
+      # La suite de React sirve la aplicación empaquetada (tests/browser/run.mjs): cada caso carga mucho antes.
+      ZUIX_TEST_BUILD: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -240,6 +242,7 @@ jobs:
     timeout-minutes: 60
     env:
       REACT: "18"
+      ZUIX_TEST_BUILD: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
