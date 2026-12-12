@@ -61,6 +61,10 @@ overrides:
   "terser@>=5.0.0 <5.51.3": ^5.51.3
   # GHSA-qm7q-q8h9-jg8q (moderado), vía Docusaurus > mermaid. Parche dentro de la 3.
   "dompurify@<3.4.18": ^3.4.18
+  # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 y GHSA-9j36-46c5-8qff (moderados), vía Docusaurus > svgo > css-select.
+  # No hay parche en la 6: la 8.1 es la primera corregida. Es solo ESM; css-select la carga con require(), que Node
+  # admite desde la 22.12 (el mínimo del repositorio). Solo afecta al build del sitio, no a lo que se publica.
+  "css-what@<8.1.0": ^8.1.0
 
 # Avisos sin versión corregida, revisados uno a uno. `pnpm audit` los da por vistos; cualquier otro sigue haciendo
 # fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).
