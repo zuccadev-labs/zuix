@@ -28,11 +28,6 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   - `PaneInfo.header: false`: panel sin cabecera.
   - `neighbor(layout, id, side)`: el panel vecino hacia un lado, para enlazar atajos propios (Alt+flechas).
 
-### Cambiado
-
-- `PaneLayout`: «Mover a la izquierda/derecha/arriba/abajo» elige, entre dos vecinos a la misma distancia, el que queda
-  enfrente del panel (antes, el primero del árbol).
-
 ## [0.5.2] - 2026-12-09
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

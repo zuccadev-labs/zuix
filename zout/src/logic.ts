@@ -429,8 +429,8 @@ export interface Box {
 
 /**
  * Panel vecino de `id` en una dirección física de la pantalla, según los rectángulos de los paneles: el más cercano
- * cuyo centro queda hacia ese lado y que se solapa en el otro eje; a igual distancia, el más alineado con él. Null
- * si no hay.
+ * cuyo centro queda hacia ese lado y que se solapa en el otro eje; a igual distancia, el primero del árbol. Null si
+ * no hay.
  */
 export function neighborPane(
   rects: readonly { id: string; rect: Box }[],
@@ -441,7 +441,7 @@ export function neighborPane(
   if (!from) return null;
   const cx = from.left + from.width / 2;
   const cy = from.top + from.height / 2;
-  let best: { id: string; d: number; across: number } | null = null;
+  let best: { id: string; d: number } | null = null;
   for (const { id: other, rect } of rects) {
     if (other === id) continue;
     const ox = rect.left + rect.width / 2;
@@ -453,9 +453,7 @@ export function neighborPane(
       : rect.left < from.left + from.width && rect.left + rect.width > from.left;
     if (!ahead || !overlap) continue;
     const d = horizontal ? Math.abs(ox - cx) : Math.abs(oy - cy);
-    // A igual distancia en el eje del movimiento, gana el más alineado en el otro (el que queda enfrente).
-    const across = horizontal ? Math.abs(oy - cy) : Math.abs(ox - cx);
-    if (!best || d < best.d - 1e-9 || (Math.abs(d - best.d) <= 1e-9 && across < best.across)) best = { id: other, d, across };
+    if (!best || d < best.d) best = { id: other, d };
   }
   return best?.id ?? null;
 }

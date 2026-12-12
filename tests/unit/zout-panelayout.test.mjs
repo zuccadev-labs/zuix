@@ -51,7 +51,7 @@ describe("neighbor y paneRects", () => {
   });
 
   test("vecinos por los cuatro lados; null en el borde", () => {
-    assert.equal(neighbor(TREE, "a", "right"), "c", "a igual distancia, el que queda enfrente: el centro de c está más cerca del de a");
+    assert.equal(neighbor(TREE, "a", "right"), "b", "a igual distancia, el primero del árbol (como «Move right»)");
     assert.equal(neighbor(TREE, "b", "left"), "a");
     assert.equal(neighbor(TREE, "b", "down"), "c");
     assert.equal(neighbor(TREE, "c", "up"), "b");
@@ -60,7 +60,7 @@ describe("neighbor y paneRects", () => {
   });
 
   test("en RTL la fila se lee al revés", () => {
-    assert.equal(neighbor(TREE, "a", "left", true), "c");
+    assert.equal(neighbor(TREE, "a", "left", true), "b");
     assert.equal(neighbor(TREE, "b", "right", true), "a");
   });
 });
