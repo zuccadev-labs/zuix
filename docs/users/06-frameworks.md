@@ -445,7 +445,7 @@ las declaraciones de tipos del paquete. `@zuccadev-labs/zuix-zui/dom` lo reexpor
 | | Árboles | `searchPaths`, `filterTree`, `strategyValue` |
 | | Menciones | `setMentionsLoader`, `setMentionsItems` |
 | `/dom/data` | Árbol y paleta | `toggleTreeItem`, `selectTreeItem`, `checkTreeItem`, `renameTreeItem`, `moveTreeItem`, `setTreeLoader`, `moveNode`, `TREE_DRAG_LABELS`, `openPalette` |
-| | Tablas | `sortTable`, `setPage`, `setDataTablePage`, `setDataTableSelection`, `dataTableSelection`, `dataTableCSVFromDom`, `setDataTableExpanded`, `setDataTableDetail` |
+| | Tablas | `sortTable`, `setPage`, `setDataTablePage`, `setDataTableSelection`, `dataTableSelection`, `setDataTableFilters`, `dataTableFilters`, `dataTableCSVFromDom`, `setDataTableExpanded`, `setDataTableDetail` |
 | | Avisos | `badgeText`, `groupByDay`, `unreadCount` |
 | | Filtros | `toggleFilter`, `toggleOption`, `activeCount`, `chipText` |
 | | Opiniones e importes | `setReviewExpanded`, `formatMoney`, `summarizePrice` |

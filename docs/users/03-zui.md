@@ -975,6 +975,39 @@ parada de Tab en el cuerpo y el foco por celdas.
 - Las celdas `Date` se escriben con `locale` y `dateFormat` de la tabla, no con el idioma del entorno: en render de
   servidor, fija `locale` (y `timeZone` en `dateFormat`) y no hay desajuste de hidratación.
 
+### Filtros desde fuera de la tabla
+
+Los filtros de `DataTable` se controlan desde fuera: `filters` con `onFiltersChange`, o `defaultFilters` para el valor
+inicial. Un filtro se aplica aunque su columna no tenga `filterable`: la fila de filtros puede no estar y los controles
+ir encima de la tabla. Cada filtro es de uno de estos dos tipos:
+
+- **Texto** (`{ name: "ana" }`): busca el texto dentro del de la celda, sin acentos ni mayúsculas.
+- **Lista de valores** (`{ status: ["active", "paused"] }`): deja las filas cuyo valor de `accessor` es uno de ellos.
+  Se compara el valor (el identificador), no lo que se pinta. Una lista vacía no filtra.
+
+El tipo de los filtros es `DataTableFilters`. La tabla lo toma como genérico de lo que le pases: con solo texto sigue
+siendo `Record<string, string>`, y `onFiltersChange` recibe el mismo tipo.
+
+Con una `FilterBar`, el valor de cada filtro de menú ya es una lista y pasa tal cual:
+
+```tsx
+const [chips, setChips] = useState<FilterValue>({});
+const [name, setName] = useState("");
+const filters = { name, status: Array.isArray(chips.status) ? chips.status : [] };
+
+<SearchInput placeholder="Search by name" value={name} onValueChange={setName} />
+<FilterBar filters={[{ id: "status", label: "Status", options: STATUSES }]} value={chips} onChange={({ value }) => setChips(value)} />
+<DataTable rows={people} columns={columns} filters={filters} />
+```
+
+La fila de filtros solo escribe texto: si una columna tiene una lista, su campo sale vacío, y escribir en él sustituye
+la lista por el texto.
+
+Sin framework, `setDataTableFilters(el, { name: "ana", status: ["active"] })` pone los filtros (sustituye a los que
+hubiera, rellena los campos de la fila de filtros y vuelve a la página 1) y `dataTableFilters(el)` los lee. Una lista
+compara el `data-value` de cada celda (`<td data-value="active">Activo</td>`) o, si no lo lleva, su texto. Los dos
+emiten o siguen `z:filterchange`.
+
 Rendimiento: con 10 000 filas, en el documento hay unas 20; ordenar y filtrar trabajan sobre todas. La prueba de
 tiempo está en `tests/browser/cases-scale.mjs` (React) y `tests/html/cases/28-scale.mjs` (modo DOM).
 

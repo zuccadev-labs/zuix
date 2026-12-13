@@ -175,12 +175,12 @@
     },
     {
       "name": "filters",
-      "type": "Record<string, string>",
-      "description": "Filtros por columna (controlado). Una columna con `filterable: true` lleva un campo bajo la cabecera; filtra por `text(row)` o `accessor`, sin acentos ni mayúsculas, y vuelve a la página 1."
+      "type": "Record<string, string | string[]>",
+      "description": "Filtros por columna (controlado). Una columna con `filterable: true` lleva un campo bajo la cabecera; el texto filtra por `text(row)` o `accessor`, sin acentos ni mayúsculas, y vuelve a la página 1. Una lista (`{ status: [\"active\", \"paused\"] }`) deja las filas cuyo valor de `accessor` es uno de ellos (sin React, el `data-value` de la celda o su texto). Se aplican aunque la columna no sea filtrable."
     },
     {
       "name": "defaultFilters",
-      "type": "Record<string, string>"
+      "type": "Record<string, string | string[]>"
     },
     {
       "name": "onFiltersChange",

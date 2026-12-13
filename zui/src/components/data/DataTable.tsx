@@ -21,7 +21,7 @@ import {
 } from "../../core/datagrid-model";
 import { bindColumnReorder, type ReorderLabels } from "../../core/datagrid-reorder";
 import { applyPinned, bindColumnResize } from "../../core/datagrid-runtime";
-import { clampWidth, filterRows, toCSV } from "../../core/datagrid";
+import { clampWidth, filterRows, toCSV, type FilterQuery } from "../../core/datagrid";
 import { download } from "../../core/download";
 import { headerState, pageCountOf, pageSlice, rangeKeys, toggleAll, toggleKey, type RowKey } from "../../core/selection";
 import { wantsVirtual } from "../../core/virtual";
@@ -96,7 +96,13 @@ export interface DataTableColumn<T> {
   reorderable?: boolean;
 }
 
-export interface DataTableProps<T>
+/**
+ * Filtros de DataTable por clave de columna: texto que debe aparecer en la celda, o lista de valores (la fila pasa si
+ * el valor de la columna es uno de ellos).
+ */
+export type DataTableFilters = Readonly<Record<string, FilterQuery>>;
+
+export interface DataTableProps<T, F extends DataTableFilters = Record<string, string>>
   extends Pick<
     TableProps,
     "density" | "framed" | "striped" | "stickyHeader" | "fixed" | "caption" | "captionHidden" | "className" | "wrapperClassName"
@@ -146,10 +152,14 @@ export interface DataTableProps<T>
   rangeLabel?: (from: number, to: number, total: number) => string;
   paginationLabel?: string;
 
-  /** Filtros por columna (controlado): `{ clave: texto }`. */
-  filters?: Readonly<Record<string, string>>;
-  defaultFilters?: Readonly<Record<string, string>>;
-  onFiltersChange?: (filters: Record<string, string>) => void;
+  /**
+   * Filtros por columna (controlado): `{ clave: texto }`, o `{ clave: ["a", "b"] }` para quedarse con las filas cuyo
+   * valor (lo que devuelve `accessor`) es uno de esos. Se aplican aunque la columna no sea `filterable`. La fila de
+   * filtros solo edita los de texto.
+   */
+  filters?: F;
+  defaultFilters?: F;
+  onFiltersChange?: (filters: F) => void;
   /** Nombre de cada campo de filtro. */
   filterLabel?: (column: DataTableColumn<T>) => string;
   /** Anchos en px por clave tras redimensionar. */
@@ -243,6 +253,14 @@ export function cellText<T>(column: DataTableColumn<T>, row: T): string {
   return isDate(v) ? v.toISOString().slice(0, 10) : String(v);
 }
 
+/** Valor de una celda para un filtro de lista: lo que devuelve `accessor` (fechas en ISO), o su texto si no hay. */
+export function cellValue<T>(column: DataTableColumn<T>, row: T): string {
+  if (!column.accessor) return cellText(column, row);
+  const v = column.accessor(row);
+  if (v === null || v === undefined) return "";
+  return isDate(v) ? v.toISOString().slice(0, 10) : String(v);
+}
+
 /** Valor de una celda tal como se pinta: fechas y lógicos con el idioma de la tabla, el resto tal cual. */
 export function cellContent<T>(
   column: DataTableColumn<T>,
@@ -263,7 +281,7 @@ export function dataTableCSV<T>(rows: ReadonlyArray<T>, columns: ReadonlyArray<D
 }
 
 const EMPTY: ReadonlyArray<RowKey> = [];
-const NO_FILTERS: Readonly<Record<string, string>> = {};
+const NO_FILTERS: DataTableFilters = {};
 const NO_STRINGS: ReadonlyArray<string> = [];
 const SELECT_COL = "__select";
 const DETAIL_COL = "__detail";
@@ -310,7 +328,7 @@ const EDIT_LABEL = (column: DataTableColumn<never>) => `Edit ${headerText(column
 const vkey = <T,>(row: GridRow<T>): string => (row.kind === "row" ? String(row.key) : row.key);
 
 /** Tabla de datos genérica sobre el tipo de fila, con columnas ordenables, selección de filas, pie y paginación. */
-export function DataTable<T>({
+export function DataTable<T, F extends DataTableFilters = Record<string, string>>({
   rows,
   columns,
   rowKey,
@@ -339,7 +357,7 @@ export function DataTable<T>({
   rangeLabel = (from, to, total) => `${from}–${to} of ${total}`,
   paginationLabel = "Pagination",
   filters: filtersProp,
-  defaultFilters = NO_FILTERS,
+  defaultFilters = NO_FILTERS as F,
   onFiltersChange,
   filterLabel = (column) => `Filter ${headerText(column)}`,
   onColumnResize,
@@ -379,7 +397,7 @@ export function DataTable<T>({
   virtualize,
   rowHeight,
   ...tableProps
-}: DataTableProps<T>) {
+}: DataTableProps<T, F>) {
   const [inner, setInner] = useState<SortState | null>(defaultSort);
   const active = sort === undefined ? inner : sort;
   const [selected, setSelected] = useControllable<ReadonlyArray<RowKey>>(
@@ -388,7 +406,7 @@ export function DataTable<T>({
     onSelectionChange as ((keys: ReadonlyArray<RowKey>) => void) | undefined,
   );
   const [page, setPage] = useControllable<number>(pageProp, defaultPage, onPageChange);
-  const [filters, setFilters] = useControllable<Readonly<Record<string, string>>>(filtersProp, defaultFilters, onFiltersChange);
+  const [filters, setFilters] = useControllable<F>(filtersProp, defaultFilters, onFiltersChange);
   const [collapsed, setCollapsed] = useControllable<ReadonlyArray<string>>(
     collapsedGroups,
     defaultCollapsedGroups,
@@ -447,10 +465,18 @@ export function DataTable<T>({
   const keyOf = (row: T) => rowKey(row, indexOfRow.get(row) ?? -1);
 
   const filtered = useMemo(() => {
-    return filterRows(rows, filters, (row, key) => {
-      const column = byKey.get(key);
-      return column ? cellText(column, row) : "";
-    });
+    return filterRows(
+      rows,
+      filters,
+      (row, key) => {
+        const column = byKey.get(key);
+        return column ? cellText(column, row) : "";
+      },
+      (row, key) => {
+        const column = byKey.get(key);
+        return column ? cellValue(column, row) : "";
+      },
+    );
   }, [rows, byKey, filters]);
 
   const sorted = useMemo(() => {
@@ -847,9 +873,9 @@ export function DataTable<T>({
   const footer = columns.some((c) => c.footer !== undefined || c.aggregate !== undefined);
   const filterable = columns.some((c) => c.filterable);
   const setFilter = (key: string, value: string) => {
-    const next = { ...filters, [key]: value };
+    const next: Record<string, FilterQuery> = { ...filters, [key]: value };
     if (!value) delete next[key];
-    setFilters(next);
+    setFilters(next as F);
     if (paged) setPage(1);
   };
   const pinAttr = (column: DataTableColumn<T>) => (column.pinned === "end" ? "end" : column.pinned ? "" : undefined);
@@ -1276,7 +1302,7 @@ export function DataTable<T>({
                     className="z-input__control z-table__filter"
                     aria-label={filterLabel(column)}
                     placeholder={headerText(column)}
-                    value={filters[column.key] ?? ""}
+                    value={typeof filters[column.key] === "string" ? (filters[column.key] as string) : ""}
                     onChange={(event) => setFilter(column.key, event.target.value)}
                   />
                 ) : null}

@@ -1,5 +1,13 @@
 export { Table, type TableProps } from "./Table";
-export { DataTable, type DataTableProps, type DataTableColumn, type SortState, type SortDirection, type RowKey } from "./DataTable";
+export {
+  DataTable,
+  type DataTableProps,
+  type DataTableFilters,
+  type DataTableColumn,
+  type SortState,
+  type SortDirection,
+  type RowKey,
+} from "./DataTable";
 export { Badge, type BadgeProps } from "./Badge";
 export { Chip, type ChipProps } from "./Chip";
 export { Avatar, type AvatarProps, type AvatarSize, type AvatarStatus } from "./Avatar";
