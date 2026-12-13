@@ -16,6 +16,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   (o su texto). El tipo de los filtros es un genérico (`DataTableFilters`): con solo texto, sigue siendo
   `Record<string, string>`.
 
+### Corregido
+
+- `Tabs` con `overflow="menu"` y `variant="underline"` mandaba al menú «Más» todas las pestañas menos la elegida,
+  aunque cupieran. La pestaña baja 1 px sobre el borde de la tira, y el observador la contaba como recortada por ese
+  píxel. Ahora solo cuenta si cabe de ancho. Igual en React y sin framework.
+
 ## [0.5.2] - 2026-12-09
 
 ### Corregido

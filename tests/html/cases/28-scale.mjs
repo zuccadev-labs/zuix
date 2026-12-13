@@ -487,6 +487,31 @@ export default async function ({ page, test, ok, note }) {
     ok(fits, "la elegida cabe en la tira");
   });
 
+  // X10: la pestaña underline baja 1 px sobre el borde de la tira (margin-block-end: -1px) y la tira recorta. El
+  // observador la veía al 97 % y la mandaba al menú aunque cupiera de ancho: solo cuenta el recorte horizontal.
+  await test("Escala · Tabs sin React · underline con menú «Más»: si caben todas, ninguna va al menú", async () => {
+    const tabs = ["Overview", "Activity", "Members", "Billing"];
+    const html = `<div class="z-tabs" data-orientation="horizontal" style="inline-size: 900px"><div role="tablist" class="z-tabs__list" data-variant="underline" data-size="md" data-orientation="horizontal" data-overflow="menu" aria-label="Sections">${tabs
+      .map(
+        (label, i) =>
+          `<button type="button" role="tab" class="z-tabs__tab" data-value="u${i}" data-state="${i ? "inactive" : "active"}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span class="z-tabs__label">${label}</span></button>`,
+      )
+      .join("")}</div></div>`;
+    await mount(html, [], 1000);
+    // Da tiempo al observador: si fuera a marcar alguna, ya lo habría hecho.
+    await page.waitForTimeout(300);
+    const state = await page.evaluate(() => {
+      const list = document.querySelector("[data-sc-layer] [role=tablist]");
+      const more = document.querySelector("[data-sc-layer] .z-tabs__more");
+      return {
+        clipped: [...list.querySelectorAll(".z-tabs__tab[data-clipped]")].map((t) => t.dataset.value),
+        moreShown: Boolean(more && !more.hidden),
+      };
+    });
+    ok(state.clipped.length === 0, `pestañas marcadas como recortadas: ${state.clipped}`);
+    ok(!state.moreShown, "el botón «Más» no aparece");
+  });
+
   await test("Escala · ConversationList, MemberList y TransferList sin React · 1 000 entradas con la ventana virtual de core", async () => {
     const now = Date.parse("2026-11-19T10:00:00Z");
     const items = Array.from({ length: 1000 }, (_, i) => ({
