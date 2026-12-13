@@ -1,5 +1,5 @@
 // Pestañas que no caben con el menú «Más» (Tabs con overflow="menu"): un IntersectionObserver con raíz en la tira y
-// umbral 1 marca en `data-clipped` las pestañas que no se ven enteras (se ocultan con visibility y salen del orden de
+// umbral 1 marca en `data-clipped` las pestañas que no se ven enteras de ancho (la raíz se amplía en vertical) (se ocultan con visibility y salen del orden de
 // foco y del árbol de accesibilidad, pero conservan su caja para que el observador vea cuándo vuelven a caber). La
 // pestaña elegida nunca va al menú: si no cabe, se ocultan con `data-displaced` las anteriores, la más cercana primero,
 // hasta que quepa. Lo comparten el binding de React y el modo DOM; sin efectos al importar.
@@ -57,7 +57,9 @@ export function trackTabOverflow(list: HTMLElement, onChange: (values: string[])
         for (const { target, intersectionRatio } of entries) target.toggleAttribute("data-clipped", intersectionRatio < 0.99);
         report();
       },
-      { root: list, threshold: 1 },
+      // La raíz crece en vertical: una pestaña que baja sobre el borde (underline, margin-block-end: -1px) o con su
+      // indicador no cuenta como recortada. Solo importa si cabe de ancho.
+      { root: list, threshold: 1, rootMargin: "8px 0px" },
     );
     for (const tab of tabsOf(list)) observer.observe(tab);
   };
