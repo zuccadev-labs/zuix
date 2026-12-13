@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.3] - 2026-12-13
+
 ### Añadido
 
 - `DataTable` sin framework: `dataTableFilters(el)` y `setDataTableFilters(el, { clave: texto })` leen y ponen los
