@@ -767,6 +767,92 @@ export default async function ({ page, test, ok, settle, shots }) {
     ok((await code()) === "42____" && (await page.locator('#code input[type="hidden"]').inputValue()) === "42", "setOtpValue");
     await events();
   });
+  await test("OTPInput de cristal: halo que sigue al foco, entrada de cada carácter, cascada al pegar y estados", async () => {
+    await inject("OTPInput", 3);
+    const glass = page.locator("#otp-glass");
+    const cells = glass.locator(".z-otp__cell");
+    const glow = glass.locator(".z-otp__glow");
+    ok(
+      JSON.stringify(await cells.evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-i")))) ===
+        '["0","1","2","3","4","5"]',
+      "hydrate da a cada casilla su posición",
+    );
+    // Sin el halo en el marcado, hydrate lo añade, decorativo.
+    await glow.evaluate((el) => el.remove());
+    await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).hydrate(document.querySelector("#otp-glass").parentElement));
+    ok((await glow.count()) === 1 && (await glow.getAttribute("aria-hidden")) === "true", "halo añadido");
+
+    await cells.nth(0).focus();
+    await page.waitForFunction(() => !document.querySelector("#otp-glass .z-otp__glow").hasAttribute("data-instant"));
+    const placed = () =>
+      glow.evaluate((el) => ({
+        placed: el.hasAttribute("data-placed"),
+        x: el.style.getPropertyValue("--z-otp-glow-x"),
+        w: el.style.getPropertyValue("--z-otp-glow-w"),
+      }));
+    const at = (i) => cells.nth(i).evaluate((el) => ({ x: `${el.offsetLeft}px`, w: `${el.offsetWidth}px` }));
+    let seen = await placed();
+    let want = await at(0);
+    ok(
+      seen.placed && seen.x === want.x && seen.w === want.w,
+      `halo en la primera casilla: ${JSON.stringify(seen)} ${JSON.stringify(want)}`,
+    );
+    ok(
+      (await glass.evaluate((el) => getComputedStyle(el.querySelector(".z-otp__cell")).caretColor)) === "rgba(0, 0, 0, 0)",
+      "el cursor del sistema se oculta: dibuja el suyo el halo",
+    );
+
+    await page.keyboard.type("12");
+    seen = await placed();
+    want = await at(2);
+    ok(seen.x === want.x, `el halo sigue al foco: ${seen.x} frente a ${want.x}`);
+    const state = () =>
+      cells.evaluateAll((list) =>
+        list.map((el) => `${el.hasAttribute("data-filled") ? "f" : "_"}${el.hasAttribute("data-pop") ? "p" : "_"}`).join(" "),
+      );
+    ok((await state()) === "fp fp __ __ __ __", `cada carácter entra: ${await state()}`);
+
+    await cells.nth(2).evaluate((el) => {
+      const data = new DataTransfer();
+      data.setData("text", "345678");
+      el.dispatchEvent(
+        new ClipboardEvent("paste", { clipboardData: data, dataType: "text/plain", data: "345678", bubbles: true, cancelable: true }),
+      );
+    });
+    // Pegar sustituye el código entero: entran en cascada las casillas que cambian.
+    const delays = await cells.evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-delay")));
+    ok(JSON.stringify(delays) === '["0ms","45ms","90ms","135ms","180ms","225ms"]', `cascada: ${JSON.stringify(delays)}`);
+    ok((await glass.getAttribute("data-complete")) === "", "completo");
+    const names = () => cells.nth(0).evaluate((el) => getComputedStyle(el).animationName);
+    ok((await names()).includes("z-otp-sweep"), `barrido al completar: ${await names()}`);
+
+    await glass.evaluate((el) => el.setAttribute("data-invalid", ""));
+    ok((await glass.evaluate((el) => getComputedStyle(el).animationName)) === "z-otp-shake", "sacudida con data-invalid");
+    await glass.evaluate((el) => {
+      el.removeAttribute("data-invalid");
+      el.setAttribute("data-success", "");
+    });
+    ok((await names()) === "z-otp-success", `pulso con data-success: ${await names()}`);
+
+    // Movimiento reducido: los mismos estados, sin animación ni deslizamiento.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    ok(
+      // La capa base deja las transiciones en 0.01 ms dentro de .z-root: instantáneas igualmente.
+      (await names()) === "none" && Number.parseFloat(await glow.evaluate((el) => getComputedStyle(el).transitionDuration)) < 0.001,
+      `sin animaciones con movimiento reducido: ${await names()} ${await glow.evaluate((el) => getComputedStyle(el).transitionDuration)}`,
+    );
+    ok(
+      (await cells.nth(0).evaluate((el) => getComputedStyle(el).borderTopColor)) !==
+        (await page
+          .locator("#code .z-otp__cell")
+          .first()
+          .evaluate((el) => getComputedStyle(el).borderTopColor)),
+      "el estado de éxito se sigue viendo",
+    );
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await glass.screenshot({ path: join(shots, "otp-glass.png") });
+    await events();
+  });
 
   /* ---------- FileUpload ---------- */
 

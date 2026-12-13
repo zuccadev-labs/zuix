@@ -11,6 +11,40 @@ export default function ({ t, assert, poll, visible, gone, settled, focusOn, exp
 
   return [
     {
+      name: "OTPInput de cristal: escribir, error con sacudida, pegar el código bueno y éxito",
+      async run({ open }) {
+        const page = await screen(open);
+        const group = `${t("i-otp-glass")} .z-otp`;
+        const cells = page.locator(`${group} .z-otp__cell`);
+        await expectAttr(page, group, "data-surface", "glass");
+        await cells.nth(0).click();
+        await poll(
+          () => page.locator(`${group} .z-otp__glow`).evaluate((el) => el.hasAttribute("data-placed")),
+          "el halo aparece en la casilla",
+        );
+        await page.keyboard.type("111111");
+        await expectText(page, t("i-otp-glass-status"), "invalid");
+        await expectAttr(page, group, "data-invalid", "true");
+        const pops = await cells.evaluateAll((list) => list.filter((el) => el.hasAttribute("data-pop")).length);
+        assert(pops === 6, `cada carácter entra con su animación: ${pops}`);
+        await press(page, "Backspace");
+        await expectText(page, t("i-otp-glass-status"), "idle", "borrar quita el error");
+        await cells.nth(0).evaluate((el) => {
+          const data = new DataTransfer();
+          data.setData("text", "123 456");
+          el.dispatchEvent(
+            new ClipboardEvent("paste", { clipboardData: data, dataType: "text/plain", data: "123 456", bubbles: true, cancelable: true }),
+          );
+        });
+        await expectText(page, t("i-otp-glass-status"), "success");
+        await expectAttr(page, group, "data-success", "true");
+        await expectAttr(page, group, "data-complete", "true");
+        const delays = await cells.evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-delay")));
+        assert(delays.at(-1) !== "0ms", `el pegado entra en cascada: ${delays}`);
+        await settled(page);
+      },
+    },
+    {
       name: "ToggleGroup y SegmentedControl subrayado: una parada de Tab, flechas y estado",
       async run({ open }) {
         const page = await screen(open);

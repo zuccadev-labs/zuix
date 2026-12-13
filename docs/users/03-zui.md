@@ -114,6 +114,42 @@ escribir `dialog.z-modal`, no `.z-modal[role=dialog]`.
 - `Slider` con varios tiradores envía un campo por tirador con el mismo `name`.
 - `FileUpload` con `name` conserva los archivos aceptados en el campo y el formulario los envía.
 
+### OTPInput de cristal
+
+`surface="glass"` pinta las casillas de cristal: fondo translúcido con desenfoque, sacado de los tokens `glass-*`. El
+borde de cada casilla sigue siendo `control-border`, que llega a 3:1 frente al fondo. Es para pantallas cuyo único fin
+es escribir un código: el segundo paso de un inicio de sesión, un PIN o un código de recuperación.
+
+```tsx
+<OTPInput
+  surface="glass"
+  length={6}
+  groups={[3, 3]}
+  autoFocus
+  label="Authenticator code"
+  invalid={failed}
+  success={verified}
+  onChange={() => setFailed(false)}
+  onComplete={(code) => verify(code)}
+/>
+```
+
+| Momento | Qué se ve |
+|---|---|
+| Al montarse | Las casillas entran en cascada, de izquierda a derecha |
+| Foco | Un halo de acento se desliza hasta la casilla. Si la casilla está vacía, lleva un cursor que parpadea |
+| Cada carácter | Entra con escala, fundido y desenfoque. Al pegar o autocompletar, las casillas se llenan en cascada |
+| Código completo | Una banda de luz recorre las casillas y el separador pasa a acento |
+| `success` | Borde y tinte de éxito, con un pulso que recorre las casillas |
+| `invalid` | Borde y tinte de peligro, con una sacudida corta. Se repite cada vez que `invalid` vuelve a `true` |
+
+Con `prefers-reduced-motion: reduce` se ven los mismos estados, sin animación. Con
+`prefers-reduced-transparency: reduce` la casilla es opaca. Con colores forzados el halo desaparece y queda el contorno
+de foco del sistema. `mask` (PIN) y `mode="text"` (códigos alfanuméricos) funcionan igual.
+
+Sin React, el grupo lleva `data-surface="glass"`. `hydrate` añade el halo (`.z-otp__glow`) si el marcado no lo trae.
+Los estados `data-success` y `data-invalid` los pone la aplicación.
+
 ## Formularios de la 0.5
 
 Seis selectores nuevos para formularios. Todos envían su valor con `name` (en un campo nativo oculto que da también

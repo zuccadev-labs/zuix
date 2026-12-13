@@ -1,6 +1,8 @@
 "use client";
-import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
+import { otpBreaks, otpClean, placeOtpGlow, popOtpEntries } from "../../core/otp";
 import { cx } from "../../cx";
+import { useIsoLayoutEffect } from "../../primitives/hooks";
 import { useFieldControl, useFieldLabel } from "./Field";
 
 export interface OTPInputProps {
@@ -16,7 +18,14 @@ export interface OTPInputProps {
   /** Oculta los caracteres. */
   mask?: boolean;
   size?: "md" | "lg";
+  /**
+   * `glass`: casillas de cristal con movimiento (halo que sigue al foco, entrada de cada carácter, barrido al
+   * completar, sacudida con `invalid`). Con movimiento reducido, los mismos estados sin animación.
+   */
+  surface?: "solid" | "glass";
   invalid?: boolean;
+  /** Código aceptado: tinte de éxito y, en cristal, un pulso. */
+  success?: boolean;
   disabled?: boolean;
   autoFocus?: boolean;
   /** Nombre accesible del grupo. */
@@ -42,7 +51,9 @@ export function OTPInput({
   mode = "numeric",
   mask,
   size = "md",
+  surface = "solid",
   invalid,
+  success,
   disabled,
   autoFocus,
   label,
@@ -53,22 +64,32 @@ export function OTPInput({
   className,
 }: OTPInputProps) {
   // Posiciones tras las que va un separador (fin de cada grupo salvo el último).
-  const breaks = new Set<number>();
-  if (groups?.length) {
-    let at = 0;
-    for (const size of groups.slice(0, -1)) {
-      at += size;
-      if (at > 0 && at < length) breaks.add(at);
-    }
-  }
+  const breaks = otpBreaks(length, groups);
+  const glass = surface === "glass";
   const { invalid: isInvalid, "aria-describedby": describedBy } = useFieldControl({ invalid });
   // Dentro de un Field con etiqueta, el grupo se nombra con ella; si no, con `label`.
   const fieldLabel = useFieldLabel();
   const named = label === undefined && fieldLabel ? { "aria-labelledby": fieldLabel } : { "aria-label": label ?? "Verification code" };
   const [inner, setInner] = useState(defaultValue);
   const cells = useRef<Array<HTMLInputElement | null>>([]);
+  const group = useRef<HTMLDivElement | null>(null);
   const current = (value ?? inner).slice(0, length);
-  const clean = (text: string) => text.replace(mode === "numeric" ? /\D/g : /[^a-zA-Z0-9]/g, "");
+  const clean = (text: string) => otpClean(text, mode);
+
+  // Cristal: cada carácter nuevo entra con su animación, también si el valor llega de fuera (controlado).
+  const shown = useRef(current);
+  useIsoLayoutEffect(() => {
+    if (glass) popOtpEntries(cells.current, shown.current, current);
+    shown.current = current;
+  }, [current, glass]);
+  // El halo sigue a la casilla con foco aunque cambie el ancho del grupo (columna estrecha, fuente que carga).
+  useEffect(() => {
+    const node = group.current;
+    if (!glass || !node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => placeOtpGlow(node));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [glass]);
 
   const commit = (next: string) => {
     const trimmed = next.slice(0, length);
@@ -120,12 +141,16 @@ export function OTPInput({
 
   return (
     <div
+      ref={group}
       role="group"
       {...named}
       aria-describedby={describedBy}
       className={cx("z-otp", className)}
       data-size={size}
+      data-surface={glass ? "glass" : undefined}
       data-invalid={isInvalid || undefined}
+      data-success={success || undefined}
+      data-complete={current.length === length || undefined}
     >
       {Array.from({ length }, (_, index) => [
         // biome-ignore lint/suspicious/noArrayIndexKey: el separador va tras una posición fija del código.
@@ -137,6 +162,9 @@ export function OTPInput({
             cells.current[index] = node;
           }}
           className="z-otp__cell"
+          // Posición de la casilla: retrasa su entrada en cascada al montarse.
+          style={glass ? ({ "--z-otp-i": index } as CSSProperties) : undefined}
+          data-filled={current[index] ? "" : undefined}
           type={mask ? "password" : "text"}
           inputMode={mode === "numeric" ? "numeric" : "text"}
           autoComplete={index === 0 ? "one-time-code" : "off"}
@@ -150,10 +178,14 @@ export function OTPInput({
           onChange={(event) => handleInput(index, event.target.value)}
           onKeyDown={(event) => handleKeyDown(index, event)}
           onPaste={handlePaste}
-          onFocus={(event) => event.target.select()}
+          onFocus={(event) => {
+            event.target.select();
+            if (glass && group.current) placeOtpGlow(group.current, event.target);
+          }}
           placeholder={placeholder}
         />,
       ])}
+      {glass ? <span className="z-otp__glow" aria-hidden="true" /> : null}
       {name ? <input type="hidden" name={name} value={current} /> : null}
     </div>
   );

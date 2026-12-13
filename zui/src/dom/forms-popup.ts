@@ -21,7 +21,8 @@
 //             data-close-on-select y data-count-label. z:change { value }.
 // Slider      .z-slider: data-min, data-max, data-step, data-value ("60" o "20,80"), data-orientation, data-disabled.
 //             z:change { value, index }.
-// OTPInput    .z-otp: data-mode="numeric|text", data-value. z:change { value, complete }.
+// OTPInput    .z-otp: data-mode="numeric|text", data-value. z:change { value, complete }. Con data-surface="glass",
+//             hydrate añade el halo (.z-otp__glow) y la posición de cada casilla; data-success y data-invalid, a mano.
 // FileUpload  .z-upload: data-max-size (bytes); accept y multiple, en el input. Lista opcional: ul.z-upload__files.
 //             z:change { files, rejected }. Rejilla: data-layout="grid" (con multiple, lo elegido se suma), data-sortable
 //             (asa para reordenar con puntero y teclado; z:reorder { files, from, to }), data-cover (la primera es la

@@ -7,6 +7,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- `OTPInput` de cristal: `surface="glass"` (sin framework, `data-surface="glass"`) pinta las casillas translúcidas con
+  desenfoque y les da movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con su propio
+  cursor, entrada de cada carácter (en cascada al pegar), un barrido de luz al completar el código, un pulso con
+  `success` y una sacudida con `invalid`. Con movimiento reducido se ven los mismos estados sin animación. Sirve para el
+  segundo paso de un inicio de sesión, un PIN con `mask` o un código alfanumérico con `mode="text"`.
+- `OTPInput`: `success` (sin framework, `data-success`) marca el código aceptado. El grupo lleva `data-complete` cuando
+  todas las casillas tienen carácter, y cada casilla, `data-filled` cuando tiene uno.
 - `DataTable` sin framework: `dataTableFilters(el)` y `setDataTableFilters(el, { clave: texto })` leen y ponen los
   filtros desde fuera, para controles propios encima de la tabla. Como `filters` en React, un filtro se aplica también
   a una columna sin campo en la fila de filtros, o a una tabla sin esa fila. Emite `z:filterchange` si cambian.

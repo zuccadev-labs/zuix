@@ -141,6 +141,7 @@ const COVERED = [
   "zui/src/core/cascader.ts",
   "zui/src/core/mask.ts",
   "zui/src/core/mask-control.ts",
+  "zui/src/core/otp.ts",
   "zui/src/core/quarter.ts",
   "zui/src/core/time-range.ts",
   "zui/src/core/datetime-range.ts",

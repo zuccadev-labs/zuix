@@ -79,6 +79,38 @@ const show = (value: unknown) =>
   Array.isArray(value) ? value.join(",") || "none" : value === null || value === "" ? "none" : String(value);
 
 /** Piezas de formularios y acciones con su valor a la vista, para las pruebas en navegador. */
+/** Código de dos pasos y PIN sobre cristal: 123456 se acepta; otro código completo se rechaza. */
+function GlassCodes() {
+  const [code, setCode] = useState("");
+  const [status, setStatus] = useState<"idle" | "invalid" | "success">("idle");
+  return (
+    <Stack gap={3}>
+      <div data-testid="i-otp-glass">
+        <OTPInput
+          surface="glass"
+          size="lg"
+          length={6}
+          groups={[3, 3]}
+          label="Two-factor code"
+          value={code}
+          invalid={status === "invalid"}
+          success={status === "success"}
+          onChange={(next) => {
+            setCode(next);
+            setStatus("idle");
+          }}
+          onComplete={(next) => setStatus(next === "123456" ? "success" : "invalid")}
+        />
+      </div>
+      <span className="app-muted">
+        Status: <output data-testid="i-otp-glass-status">{status}</output>
+      </span>
+      <OTPInput surface="glass" length={4} mask label="PIN" />
+      <OTPInput surface="glass" length={8} mode="text" groups={[4, 4]} label="Recovery code" />
+    </Stack>
+  );
+}
+
 export function Inputs() {
   const [team, setTeam] = useState<string[]>(["chen"]);
   const [seats, setSeats] = useState<number | null>(3);
@@ -396,6 +428,7 @@ export function Inputs() {
                 Value: <output data-testid="i-rating-value">{stars}</output>
               </span>
               <OTPInput length={6} groups={[3, 3]} placeholder="·" label="Authenticator code" />
+              <GlassCodes />
               <FileUpload multiple showFiles onFiles={() => {}} hint="Images or PDF." accept="image/*,.pdf" />
             </Stack>
           </Card>

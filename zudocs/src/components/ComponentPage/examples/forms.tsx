@@ -239,6 +239,42 @@ export const forms: Record<string, ExampleDemos> = {
         </div>
       );
     },
+    "Cristal para un código de dos pasos": () => {
+      const [code, setCode] = useState("");
+      const [status, setStatus] = useState<"idle" | "invalid" | "success">("idle");
+      return (
+        <div className="zd-demo-stack zd-demo-stack--center">
+          <OTPInput
+            surface="glass"
+            size="lg"
+            length={6}
+            groups={[3, 3]}
+            label="Authenticator code"
+            value={code}
+            invalid={status === "invalid"}
+            success={status === "success"}
+            onChange={(next) => {
+              setCode(next);
+              setStatus("idle");
+            }}
+            onComplete={(next) => setStatus(next === "123456" ? "success" : "invalid")}
+          />
+          <p className="zd-demo-hint">
+            {status === "success" ? "Code accepted." : status === "invalid" ? "Wrong code. Try 123456." : "Type or paste 123456."}
+          </p>
+        </div>
+      );
+    },
+    "PIN de cristal oculto": () => (
+      <div className="zd-demo-stack zd-demo-stack--center">
+        <OTPInput surface="glass" length={4} mask label="PIN" />
+      </div>
+    ),
+    "Token alfanumérico de cristal": () => (
+      <div className="zd-demo-stack zd-demo-stack--center">
+        <OTPInput surface="glass" length={8} mode="text" groups={[4, 4]} label="Recovery code" />
+      </div>
+    ),
   },
   Select: {
     "Búsqueda y grupos": () => (

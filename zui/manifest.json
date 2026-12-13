@@ -24546,9 +24546,25 @@
      "default": "md"
     },
     {
+     "name": "surface",
+     "type": "enum",
+     "values": [
+      "solid",
+      "glass"
+     ],
+     "default": "solid",
+     "description": "`glass`: casillas de cristal (fondo translúcido con desenfoque) con movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con un cursor propio, entrada de cada carácter (escalonada al pegar), barrido de luz al completar, pulso con `success` y sacudida con `invalid`. Con movimiento reducido, los mismos estados sin animación."
+    },
+    {
      "name": "invalid",
      "type": "boolean",
      "default": false
+    },
+    {
+     "name": "success",
+     "type": "boolean",
+     "default": false,
+     "description": "Código aceptado: borde de éxito y, en cristal, un pulso que recorre las casillas."
     },
     {
      "name": "disabled",
@@ -24593,7 +24609,9 @@
     "focus",
     "active",
     "disabled",
-    "invalid"
+    "invalid",
+    "success",
+    "complete"
    ],
    "tokens": [
     "control-height-lg",
@@ -24620,12 +24638,35 @@
     "space-2-5",
     "radius-xs",
     "line-strong",
-    "fg-subtle"
+    "fg-subtle",
+    "glass-bg",
+    "glass-highlight",
+    "glass-specular",
+    "glass-blur",
+    "glass-saturate",
+    "shadow-sm",
+    "accent-soft",
+    "success",
+    "success-text",
+    "success-soft",
+    "danger-text",
+    "danger-soft",
+    "duration-press",
+    "duration-normal",
+    "duration-slow",
+    "ease-spring",
+    "ease-emphasized",
+    "ease-out",
+    "space-0-5",
+    "space-3",
+    "space-4",
+    "space-6",
+    "surface-solid"
    ],
    "classes": [
     "z-otp"
    ],
-   "a11y": "role group con nombre; cada casilla tiene su aria-label. Avance automático, Retroceso, Supr, flechas y pegado del código completo; autocomplete one-time-code. Sin React (`@zuccadev-labs/zuix-zui/dom`): el role=group con su nombre y el aria-label de cada casilla van en el marcado; el módulo aporta el avance automático, Retroceso, flechas y el pegado del código completo, y emite `z:change` con `detail.complete`. El separador es decorativo (aria-hidden).",
+   "a11y": "role group con nombre; cada casilla tiene su aria-label. Avance automático, Retroceso, Supr, flechas y pegado del código completo; autocomplete one-time-code. Sin React (`@zuccadev-labs/zuix-zui/dom`): el role=group con su nombre y el aria-label de cada casilla van en el marcado; el módulo aporta el avance automático, Retroceso, flechas y el pegado del código completo, y emite `z:change` con `detail.complete`. El separador es decorativo (aria-hidden). En cristal, el halo (.z-otp__glow) y su cursor son decorativos (aria-hidden); el contorno de foco sigue ahí, transparente, y con colores forzados el sistema lo pinta y el halo desaparece. Con prefers-reduced-motion los estados cambian sin animación y con prefers-reduced-transparency la casilla es opaca.",
    "behavior": "dom",
    "examples": [
     {
@@ -24639,6 +24680,18 @@
     {
      "title": "Con separador",
      "code": "<OTPInput length={6} groups={[3, 3]} placeholder=\"·\" label=\"Authenticator code\" />"
+    },
+    {
+     "title": "Cristal para un código de dos pasos",
+     "code": "<OTPInput surface=\"glass\" length={6} groups={[3, 3]} autoFocus label=\"Authenticator code\" invalid={failed} success={verified} onChange={() => setFailed(false)} onComplete={(code) => verify(code)} />"
+    },
+    {
+     "title": "PIN de cristal oculto",
+     "code": "<OTPInput surface=\"glass\" length={4} mask label=\"PIN\" />"
+    },
+    {
+     "title": "Token alfanumérico de cristal",
+     "code": "<OTPInput surface=\"glass\" length={8} mode=\"text\" groups={[4, 4]} label=\"Recovery code\" />"
     }
    ],
    "html": [
@@ -24654,6 +24707,11 @@
     {
      "title": "Con separador",
      "code": "<div role=\"group\" aria-label=\"Authenticator code\" class=\"z-otp\" id=\"totp\" data-size=\"md\" data-mode=\"numeric\">\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Character 1 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 2 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 3 of 6\" placeholder=\"·\" />\n  <span class=\"z-otp__separator\" aria-hidden=\"true\"></span>\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 4 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 5 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 6 of 6\" placeholder=\"·\" />\n</div>"
+    },
+    {
+     "title": "Cristal",
+     "code": "<div role=\"group\" aria-label=\"Authenticator code\" class=\"z-otp\" id=\"otp-glass\" data-size=\"lg\" data-mode=\"numeric\" data-surface=\"glass\">\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Character 1 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 2 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 3 of 6\" />\n  <span class=\"z-otp__separator\" aria-hidden=\"true\"></span>\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 4 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 5 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 6 of 6\" />\n  <span class=\"z-otp__glow\" aria-hidden=\"true\"></span>\n</div>",
+     "script": "const otp = document.querySelector(\"#otp-glass\");\notp.addEventListener(\"z:change\", (event) => {\n  otp.removeAttribute(\"data-invalid\");\n  otp.removeAttribute(\"data-success\");\n  if (event.detail.complete) otp.toggleAttribute(event.detail.value === \"123456\" ? \"data-success\" : \"data-invalid\", true);\n});"
     }
    ],
    "origin": "Nuevo.",
