@@ -166,6 +166,7 @@
     "./tokens/dazlabs.css": "./tokens-dazlabs.css",
     "./tokens/zutool.css": "./tokens-zutool.css",
     "./tokens/zenith.css": "./tokens-zenith.css",
+    "./tokens/zuccadev.css": "./tokens-zuccadev.css",
     "./tailwind.css": "./tailwind.css",
     "./docusaurus.css": "./docusaurus.css",
     "./styles.css": "./styles.css",

@@ -253,7 +253,7 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
         return getComputedStyle(probe)[prop];
       };
       const bad = [];
-      for (const brand of ["dazlabs", "zutool", "zenith"])
+      for (const brand of ["dazlabs", "zutool", "zenith", "zuccadev"])
         for (const theme of ["dark", "light"]) {
           html.dataset.brand = brand;
           html.dataset.theme = theme;

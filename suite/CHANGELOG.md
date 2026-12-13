@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `@zuccadev-labs/zuix/tokens/zuccadev.css`: la nueva marca `zuccadev` sola en `:root`.
+
 ## [0.5.2] - 2026-12-09
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

@@ -90,7 +90,7 @@ for (const dir of Object.values(packages)) {
     // Las tablas abrevian la subruta (`/dom/data`, `tokens.compat.css`, `css/<marca>.css`).
     const short = (s) => new RegExp(`[\`/ ]${escapeRe(s)}(?![\\w.-])`).test(haystack);
     const bare = sub.slice(1);
-    const abbreviated = key !== "." && (short(bare) || short(bare.replace(/\b(dazlabs|zenith|zutool)\b/, "<marca>")));
+    const abbreviated = key !== "." && (short(bare) || short(bare.replace(/\b(dazlabs|zenith|zuccadev|zutool)\b/, "<marca>")));
     // El paraguas documenta sus subrutas de zui por patrón: «las mismas rutas cuelgan de …/zui/dom/…».
     const byPattern = dir === "suite" && /^\.\/zui\/dom\//.test(key) && haystack.includes(`${pkg.name}/zui/dom/…`);
     if (!literal && !abbreviated && !byPattern) missing.push(key);

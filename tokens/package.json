@@ -39,9 +39,11 @@
     "./css/dazlabs.css": "./dist/brands/dazlabs.css",
     "./css/zenith.css": "./dist/brands/zenith.css",
     "./css/zutool.css": "./dist/brands/zutool.css",
+    "./css/zuccadev.css": "./dist/brands/zuccadev.css",
     "./css/dazlabs.compat.css": "./dist/brands/dazlabs.compat.css",
     "./css/zenith.compat.css": "./dist/brands/zenith.compat.css",
     "./css/zutool.compat.css": "./dist/brands/zutool.compat.css",
+    "./css/zuccadev.compat.css": "./dist/brands/zuccadev.compat.css",
     "./css/*": "./dist/brands/*",
     "./compat/*": "./dist/compat/*"
   },

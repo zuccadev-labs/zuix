@@ -553,6 +553,7 @@ export const SHEETS = {
     ["tokens/dist/brands/dazlabs.css", "tokens/dist/brands/dazlabs.compat.css"],
     ["tokens/dist/brands/zenith.css", "tokens/dist/brands/zenith.compat.css"],
     ["tokens/dist/brands/zutool.css", "tokens/dist/brands/zutool.compat.css"],
+    ["tokens/dist/brands/zuccadev.css", "tokens/dist/brands/zuccadev.compat.css"],
   ],
 };
 

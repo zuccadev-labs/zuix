@@ -221,8 +221,8 @@ defecto.
 `pnpm audit:visual` (`tools/visual-audit.mjs`) mide en Chrome lo que la auditoría de estilo no puede ver en el
 código: el valor que de verdad calcula el navegador. Recorre el sitio compilado (todas las páginas del sitemap,
 la búsqueda y la 404), cada pantalla de `examples/app` (`?screen=`) y `examples/html`, en las marcas, temas y
-anchos que se le pidan (por defecto dazlabs, zutool y zenith; claro y oscuro; 1440, 768 y 390 px). El sitio se
-compila con una marca: las otras se inyectan con su hoja de `tokens/dist/brands/` para medir color y contraste.
+anchos que se le pidan (por defecto dazlabs, zutool, zenith y zuccadev; claro y oscuro; 1440, 768 y 390 px).
+El sitio se compila con una marca: las otras se inyectan con su hoja de `tokens/dist/brands/` para medir color y contraste.
 
 | Comprobación | Qué es un defecto |
 |---|---|

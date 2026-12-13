@@ -29,7 +29,7 @@
 //   consola y red    errores de página, de consola y peticiones fallidas
 //
 // Uso (desde la raíz; antes `pnpm check` y, para el sitio, el build de zudocs):
-//   pnpm audit:visual [--target site,app,html] [--brands dazlabs,zutool,zenith] [--themes dark,light]
+//   pnpm audit:visual [--target site,app,html] [--brands dazlabs,zutool,zenith,zuccadev] [--themes dark,light]
 //                     [--widths 1440,768,390] [--filter <texto>[,<texto>…]] [--out <carpeta>] [--shots] [--no-axe]
 //                     [--dir rtl]
 //                     [--site <carpeta compilada>] [--base /ruta/] [--max <n páginas>] [--report]
@@ -65,7 +65,7 @@ const list = (v) =>
     .map((s) => s.trim())
     .filter(Boolean);
 const targets = list(opt("--target", "site,app,html"));
-const brands = list(opt("--brands", "dazlabs,zutool,zenith"));
+const brands = list(opt("--brands", "dazlabs,zutool,zenith,zuccadev"));
 const themes = list(opt("--themes", "dark,light"));
 const widths = list(opt("--widths", "1440,768,390")).map(Number);
 const filter = opt("--filter")?.toLowerCase();
@@ -95,7 +95,7 @@ const TOKENS = {
 };
 // Familias por marca: primera familia de cada pila (sans, display, mono), leída de las marcas.
 const FAMILIES = {};
-for (const b of ["dazlabs", "zutool", "zenith"]) {
+for (const b of ["dazlabs", "zutool", "zenith", "zuccadev"]) {
   const brand = JSON.parse(readFileSync(join(root, `tokens/brands/${b}.json`), "utf8"));
   FAMILIES[b] = Object.values(brand.fonts).flatMap((stack) =>
     stack
@@ -108,7 +108,7 @@ for (const b of ["dazlabs", "zutool", "zenith"]) {
 
 // Familia principal de cada pila: la que debe cargar (las siguientes son alternativas).
 const FIRST = {};
-for (const b of ["dazlabs", "zutool", "zenith"]) {
+for (const b of ["dazlabs", "zutool", "zenith", "zuccadev"]) {
   const brand = JSON.parse(readFileSync(join(root, `tokens/brands/${b}.json`), "utf8"));
   FIRST[b] = [...new Set(Object.values(brand.fonts).map((stack) => stack.split(",")[0].trim().replace(/^"|"$/g, "")))];
 }
@@ -1612,11 +1612,11 @@ async function run() {
               jobs.push({
                 target: "app",
                 page: `?screen=${screen}`,
-                url: `${srv.origin}/?screen=${screen}&theme=${theme}&brand=${brand === "zenith" ? "dazlabs" : brand}`,
+                url: `${srv.origin}/?screen=${screen}&theme=${theme}&brand=${brand === "zenith" || brand === "zuccadev" ? "dazlabs" : brand}`,
                 brand,
                 theme,
                 width,
-                setBrand: brand === "zenith",
+                setBrand: brand === "zenith" || brand === "zuccadev",
               });
       }
     }
