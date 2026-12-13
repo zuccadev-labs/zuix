@@ -290,6 +290,14 @@ const messages: LocaleMessages<ZuiMessages> = {
     keyboard: "Usa las flechas para moverte entre los segmentos.",
     noData: "Sin datos",
   },
+  cellEdit: {
+    required: "Obligatorio",
+    number: "Escribe un número",
+    min: "Debe ser al menos {min}",
+    max: "Debe ser como mucho {max}",
+    pattern: "Formato no válido",
+    option: "Elige una de las opciones",
+  },
   chart: {
     viewAsTable: "Ver como tabla",
     legend: "Series",
@@ -413,6 +421,22 @@ const messages: LocaleMessages<ZuiMessages> = {
     resize: "Redimensionar {name}",
     instructions:
       "Espacio o Intro seleccionan la tarjeta; las flechas la mueven, Mayús y flechas la redimensionan, Intro la suelta y Escape cancela.",
+  },
+  dataTable: {
+    empty: "Sin datos",
+    sort: "Ordenar",
+    selectAll: "Seleccionar todas las filas",
+    selectRow: "Seleccionar la fila {n}",
+    selected: "{n, plural, one {# seleccionada} other {# seleccionadas}}",
+    range: "{from}–{to} de {total}",
+    pagination: "Paginación",
+    filter: "Filtrar {column}",
+    resize: "Cambiar el ancho de {column}",
+    export: "Exportar CSV",
+    edit: "Editar {column}",
+    detail: "Detalle de la fila {n}",
+    expand: "Desplegar",
+    moveColumn: "Mover {column}",
   },
   dateTimeRange: {
     placeholder: "Selecciona un rango de fecha y hora",

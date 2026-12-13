@@ -290,6 +290,14 @@ const messages: LocaleMessages<ZuiMessages> = {
     keyboard: "Mit den Pfeiltasten zwischen den Segmenten wechseln.",
     noData: "Keine Daten",
   },
+  cellEdit: {
+    required: "Pflichtfeld",
+    number: "Geben Sie eine Zahl ein",
+    min: "Muss mindestens {min} sein",
+    max: "Darf höchstens {max} sein",
+    pattern: "Ungültiges Format",
+    option: "Wählen Sie eine der Optionen",
+  },
   chart: {
     viewAsTable: "Als Tabelle anzeigen",
     legend: "Datenreihen",
@@ -413,6 +421,22 @@ const messages: LocaleMessages<ZuiMessages> = {
     resize: "Größe von {name} ändern",
     instructions:
       "Leertaste oder Eingabe nimmt die Karte auf; Pfeiltasten verschieben sie, Umschalt und Pfeiltasten ändern die Größe, Eingabe legt sie ab und Escape bricht ab.",
+  },
+  dataTable: {
+    empty: "Keine Daten",
+    sort: "Sortieren",
+    selectAll: "Alle Zeilen auswählen",
+    selectRow: "Zeile {n} auswählen",
+    selected: "{n} ausgewählt",
+    range: "{from}–{to} von {total}",
+    pagination: "Seitennavigation",
+    filter: "{column} filtern",
+    resize: "Breite von {column} ändern",
+    export: "Als CSV exportieren",
+    edit: "{column} bearbeiten",
+    detail: "Details zu Zeile {n}",
+    expand: "Aufklappen",
+    moveColumn: "{column} verschieben",
   },
   dateTimeRange: {
     placeholder: "Datums- und Zeitbereich auswählen",

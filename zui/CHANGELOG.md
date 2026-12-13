@@ -25,6 +25,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `Textarea`, `SearchInput`, `NumberInput`, `PasswordInput` y el campo de `Field`) medían su relleno y su borde de
   más: 326 px en una columna de 300. Ahora cada elemento de zuix (clase `z-*`) se mide con `box-sizing: border-box`,
   en la capa base y sin especificidad, como en las páginas donde se prueban. La aplicación ya no necesita el reset.
+- `DataTable`: el rango («1–4 of 4»), los nombres de los filtros, de las casillas, del ancho y del movimiento de
+  columnas, la exportación, el vacío, el detalle y los errores al editar salían siempre en inglés, aunque la tabla
+  llevara `locale="es"` o hubiera un `LocaleProvider`. Ahora siguen el `locale` de la tabla o, sin él, el del
+  proveedor, en los cinco idiomas, con plural en «2 seleccionadas». Una prop sigue mandando. Sin framework, el
+  rango, el recuento y los errores al editar siguen el idioma de la página (`lang`).
 
 ## [0.5.2] - 2026-12-09
 

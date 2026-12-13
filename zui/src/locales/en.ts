@@ -23,6 +23,8 @@ import { TOP_PROGRESS_LABELS } from "../core/top-progress";
 import { VOICE_INPUT_LABELS } from "../core/voice-input-widget";
 import { WEB_PREVIEW_LABELS } from "../core/web-preview-widget";
 import { CAROUSEL_LABELS } from "../core/carousel";
+import { DATA_TABLE_LABELS } from "../core/datagrid";
+import { CELL_MESSAGES } from "../core/datagrid-model";
 import { CASCADER_LABELS } from "../core/cascader-widget";
 import { CATEGORY_BAR_LABELS } from "../core/category-bar";
 import { CHART_LABELS } from "../core/chart-parts";
@@ -97,6 +99,7 @@ export const messages = {
   carousel: CAROUSEL_LABELS,
   cascader: CASCADER_LABELS,
   categoryBar: CATEGORY_BAR_LABELS,
+  cellEdit: CELL_MESSAGES,
   chart: CHART_LABELS,
   chat: CHAT_LABELS,
   codeViewer: CODE_VIEWER_LABELS,
@@ -106,6 +109,7 @@ export const messages = {
   conversationList: CONVERSATION_LIST_LABELS,
   countdown: COUNTDOWN_LABELS,
   dashboardGrid: GRID_LABELS,
+  dataTable: DATA_TABLE_LABELS,
   dateTimeRange: DATE_TIME_RANGE_LABELS,
   delivery: DELIVERY_LABELS,
   delta: DELTA_LABELS,
