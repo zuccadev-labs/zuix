@@ -8,7 +8,7 @@ Esta página dice qué garantiza la suite, cómo se mide y qué queda en manos d
 
 | Qué | Cómo | Criterio |
 |---|---|---|
-| Contraste del texto | `pnpm tokens` cruza cada token de texto con cada superficie, en las tres marcas y los dos temas | 1.4.3, 4.5:1 |
+| Contraste del texto | `pnpm tokens` cruza cada token de texto con cada superficie, en las cuatro marcas y los dos temas | 1.4.3, 4.5:1 |
 | Contraste de los pares reales | El mismo comando lee de las hojas de `zui` y `zout` qué color va sobre qué fondo y mide cada par | 1.4.3 (4.5:1) y 1.4.11 (3:1) |
 | Bordes de control y anillo de foco | Medidos contra la superficie que los rodea | 1.4.11 y 2.4.7, 3:1 |
 | Roles, nombres y estados | axe-core en cada pantalla de las suites de navegador, en claro y oscuro, también con menús, diálogos y selectores abiertos. Las violaciones graves y críticas hacen fallar | Reglas WCAG 2 A y AA de axe |

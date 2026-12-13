@@ -133,8 +133,8 @@ Límites que conozco:
 
 - **Los colores mezclados son estáticos.** Si la aplicación redefine un token base (`--z-accent`) en tiempo de
   ejecución, los derivados (`--z-accent-soft`, `--z-accent-hover`, los tonos de los componentes) no lo siguen. Las
-  hojas compat cubren las marcas que trae el paquete (dazlabs, zenith y zutool); con los tokens de otra marca, cada
-  mezcla de los componentes cae en su respaldo.
+  hojas compat cubren las marcas que trae el paquete (dazlabs, zenith, zuccadev y zutool); con los tokens de otra
+  marca, cada mezcla de los componentes cae en su respaldo.
 - **Respaldo de una mezcla que no se puede calcular.** Cuando la variable llega de otro sitio que el CSS (un estilo
   en línea, como el color de un calendario elegido por la persona), queda el color que más pesa en la mezcla: un
   fondo al 15 % de un color queda transparente.

@@ -79,6 +79,7 @@ Para conservar los tamaños de ratón en táctil: `:root { --z-touch-target: 0px
 | `dazlabs` (por defecto) | `#E74327` | DM Sans, JetBrains Mono | Manual de marca DAZLABS, sobre el material de zutool |
 | `zutool` | `#FF6118` | Plus Jakarta Sans | Tokens de zutool |
 | `zenith` | Índigo | Geist, Geist Mono | La creé para el piloto local de zudocs sobre Zenith; usa la familia base |
+| `zuccadev` | `#4AB9E7` (cian) | Unbounded, Hanken Grotesk, JetBrains Mono | Marca personal de zuccadev, tomada de su letrero de neón: cian, lavanda y rojo sobre azul noche |
 
 La marca por defecto se fija en `tokens/config.json`. Cómo crear una: [Cambiar de marca](../agents/01-marca.md).
 
@@ -86,7 +87,9 @@ La marca por defecto se fija en `tokens/config.json`. Cómo crear una: [Cambiar 
 
 La familia base de la suite es **Geist** con **Geist Mono** (licencia OFL 1.1, variables): es la que lleva una
 marca sin tipografía propia y la de la plantilla de [Cambiar de marca](../agents/01-marca.md). Una marca con
-identidad declara la suya: `dazlabs` usa DM Sans también en los titulares y `zutool`, Plus Jakarta Sans.
+identidad declara la suya: `dazlabs` usa DM Sans también en los titulares; `zutool`, Plus Jakarta Sans, y `zuccadev`, Unbounded en los
+titulares y Hanken Grotesk en el texto (las cargan `@fontsource-variable/unbounded` y
+`@fontsource-variable/hanken-grotesk`, más `@fontsource-variable/jetbrains-mono` para el código).
 
 Los tokens solo declaran la pila (`font-display`, `font-sans`, `font-mono`), con alternativas del sistema
 detrás: los paquetes no incluyen archivos de fuente. Cargarlas es cosa de la aplicación, por ejemplo con
@@ -157,8 +160,8 @@ otra herramienta que lea el formato; no los he importado en ninguna.
 - una capa de compatibilidad deja una variable antigua sin destino.
 
 Las superficies translúcidas se componen sobre el fondo de la aplicación, incluidos los extremos de su
-degradado: es una cota conservadora. Hoy son 654 comprobaciones entre las tres marcas y los dos temas, y
-pasan todas. Por qué lo mido así: [Accesibilidad medida](../investigations/09-accesibilidad-medida.md).
+degradado: es una cota conservadora. Hoy son 2384 comprobaciones entre las cuatro marcas y los dos temas,
+y pasan todas. Por qué lo mido así: [Accesibilidad medida](../investigations/09-accesibilidad-medida.md).
 
 ## Reglas
 

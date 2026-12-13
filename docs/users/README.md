@@ -61,7 +61,7 @@ pnpm add react react-dom
 | `@zuccadev-labs/zuix/styles.css` | `tokens.css` + estilos de `zui` + estilos de `zout`, en ese orden. Necesita un bundler |
 | `@zuccadev-labs/zuix/tokens.css` | `@zuccadev-labs/zuix-tokens/tokens.css` (todas las marcas) |
 | `@zuccadev-labs/zuix/styles.compat.css`, `/tokens.compat.css` | Las mismas hojas para Chromium 109, Firefox 115 y Safari 15.4 ([Modo compat](./10-compatibilidad.md#modo-compat)) |
-| `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css` | Una sola marca en `:root` |
+| `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css`, `/tokens/zuccadev.css` | Una sola marca en `:root` |
 | `@zuccadev-labs/zuix/tailwind.css`, `/docusaurus.css` | Puentes de los tokens a Tailwind 4 y a Docusaurus |
 | `@zuccadev-labs/zuix/zui`, `/zui/dom`, `/zui/dom/carousel-gl` | Las mismas entradas de `@zuccadev-labs/zuix-zui` |
 | `@zuccadev-labs/zuix/zui/adaptive` | El núcleo de los layouts adaptativos, sin React ni DOM ([Layouts adaptativos](./13-layouts-adaptativos.md)) |

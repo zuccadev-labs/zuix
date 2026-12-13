@@ -55,7 +55,7 @@ Estos tokens salen de los que define la marca; solo se escriben si el derivado n
 | `success-soft`, `warning-soft`, `danger-soft`, `info-soft` | El color al 18 o 20 % |
 
 Si el acento de la marca no da contraste con texto blanco, se define `accent-solid` con un tono más oscuro,
-como hacen las tres marcas incluidas en su tema oscuro.
+como hacen las marcas incluidas en su tema oscuro.
 
 ## Qué valida `pnpm tokens`
 

@@ -174,6 +174,7 @@ export default async function ({ page, test, ok, note }) {
     ["dark", "dazlabs"],
     ["light", "zutool"],
     ["light", "zenith"],
+    ["dark", "zuccadev"],
   ])
     await test(`compat: cada elemento con los colores de la hoja normal (${brand}, ${theme})`, async () => {
       const pages = [await open({ theme, brand }), await open({ compat: true, theme, brand })];

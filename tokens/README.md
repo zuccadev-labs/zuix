@@ -81,8 +81,8 @@ An application reads semantic and component tokens, never primitives.
 
 ## Brands and validation
 
-`dazlabs` (default), `zutool` and `zenith`, each in a dark and a light theme. The build validates every
-brand and theme: the schema, the required tokens, and WCAG 2.2 contrast — every text token on every surface
+`dazlabs` (default), `zutool`, `zenith` and `zuccadev`, each in a dark and a light theme. The build
+validates every brand and theme: the schema, the required tokens, and WCAG 2.2 contrast — every text token on every surface
 (4.5:1), the color pairs the component stylesheets actually use, and control borders and the focus ring
 (3:1). A pair below its minimum fails the build.
 

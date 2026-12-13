@@ -5,6 +5,15 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Marca `zuccadev` (`brands/zuccadev.json`), la marca personal de zuccadev sacada de su letrero de neón: lienzo
+  azul noche, acento cian (`#4AB9E7` en oscuro; `#1A6F96` en claro, 5,2:1 sobre el papel) y lavanda y rojo como
+  primitivos (`--zp-lavender-400`, `--zp-red-500`). Fuentes: Unbounded en los titulares, Hanken Grotesk en el texto
+  y JetBrains Mono en el código. Sale en `tokens.css` con `data-brand="zuccadev"`, en `css/zuccadev.css`, en
+  `css/zuccadev.compat.css`, en `dtcg/zuccadev.dark.tokens.json` y `dtcg/zuccadev.light.tokens.json` y en
+  `tokens.json`.
+
 ## [0.5.2] - 2026-12-09
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
