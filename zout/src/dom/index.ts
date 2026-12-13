@@ -35,7 +35,10 @@
 //                                             intercambia en el centro); items de menú [data-pane-action=move-left|
 //                                             move-right|move-up|move-down|close|split-right|split-down]. z:layout
 //                                             { layout } tras cada cambio; z:split { id, direction } para dividir
-//                                             (la aplicación llama a splitLayoutPane con el panel nuevo)
+//                                             (la aplicación llama a splitLayoutPane con el panel nuevo).
+//                                             [data-pane-action=maximize] o setPaneMaximized maximizan y restauran
+//                                             (z:maximize { id }); con data-drop-external, soltar archivos o texto
+//                                             sobre un panel emite z:dropexternal { id, dataTransfer, edge }
 //   data-collapsed                            en .z-sidebar: plegada a iconos (setSidebarCollapsed la alterna)
 //   .z-sidebar__trigger[aria-controls]        botón que pliega y despliega la sidebar; data-shortcut: Ctrl/⌘+B
 // La sidebar plegada usa del modo sin framework de zui el tooltip (`data-z-tooltip`) y el popover anclado
@@ -125,6 +128,7 @@ function inOpenLayer(el: Element, within = true): boolean {
 }
 
 export type { PanelMode } from "../logic";
+export { neighbor } from "../logic";
 export type ShellSide = "sidebar" | "inspector";
 export type ShellModes = Record<ShellSide, PanelMode>;
 
@@ -1025,7 +1029,14 @@ function paneAction(item: HTMLElement): void {
   if (!layout || !id || !tree) return;
   if (action === "close") {
     const next = removePane(tree, id);
-    if (next && emit(layout, "close", { id })) setPaneLayout(layout, next);
+    if (next && emit(layout, "close", { id })) {
+      if (layout.dataset.maximized === id) setPaneMaximized(layout, null);
+      setPaneLayout(layout, next);
+    }
+    return;
+  }
+  if (action === "maximize") {
+    setPaneMaximized(layout, layout.dataset.maximized === id ? null : id);
     return;
   }
   if (action === "split-right" || action === "split-down") {
@@ -1091,6 +1102,70 @@ function paneDragEnd(event: PointerEvent, cancelled: boolean): void {
   if (next === tree) return;
   setPaneLayout(d.layout, next);
   announcePane(d.layout, d.id);
+}
+
+/**
+ * Maximiza un panel del mosaico (`null` lo restaura): cubre el mosaico sin perder el árbol, y los demás siguen en el
+ * documento, ocultos e inertes. Emite z:maximize { id } en el mosaico.
+ */
+export function setPaneMaximized(layout: HTMLElement, id: string | null): void {
+  const target = id ? paneSections(layout).find((el) => el.dataset.paneId === id) : undefined;
+  const next = target ? id : null;
+  if (next) layout.dataset.maximized = next;
+  else delete layout.dataset.maximized;
+  for (const section of paneSections(layout)) {
+    const on = section === target;
+    if (on) section.dataset.maximized = "true";
+    else delete section.dataset.maximized;
+    section.inert = next !== null && !on;
+  }
+  // El item del menú dice lo que hará: maximizar o restaurar (data-maximize-label / data-restore-label).
+  for (const item of layout.querySelectorAll<HTMLElement>('[data-pane-action="maximize"]')) {
+    const text = item.querySelector(".z-menu__text") ?? item;
+    const label = item.dataset.paneFor === next ? item.dataset.restoreLabel : item.dataset.maximizeLabel;
+    if (label) text.textContent = label;
+  }
+  emit(layout, "maximize", { id: next });
+}
+
+// Soltar contenido externo (arrastrar y soltar nativo) en un mosaico con data-drop-external.
+function externalPane(event: DragEvent): { layout: HTMLElement; section: HTMLElement } | null {
+  const section = event.target instanceof Element ? event.target.closest<HTMLElement>(".z-panelayout__pane[data-pane-id]") : null;
+  const layout = section?.closest<HTMLElement>(".z-panelayout[data-drop-external]");
+  return section && layout && inDom(layout) && !paneDrag ? { layout, section } : null;
+}
+function externalEdge(section: HTMLElement, event: DragEvent): DropEdge {
+  return paneDropEdge(section.getBoundingClientRect(), { x: event.clientX, y: event.clientY }, isRtl(section));
+}
+function onExternalDragOver(event: DragEvent): void {
+  const hit = externalPane(event);
+  if (!hit) return;
+  event.preventDefault();
+  const edge = externalEdge(hit.section, event);
+  const current = hit.layout.querySelector<HTMLElement>(".z-panelayout__drop");
+  if (current?.parentElement === hit.section && current.dataset.edge === edge) return;
+  current?.remove();
+  const overlay = document.createElement("div");
+  overlay.className = "z-panelayout__drop";
+  overlay.dataset.edge = edge;
+  overlay.setAttribute("aria-hidden", "true");
+  hit.section.append(overlay);
+}
+function onExternalDragLeave(event: DragEvent): void {
+  const hit = externalPane(event);
+  if (!hit || (event.relatedTarget instanceof Node && hit.section.contains(event.relatedTarget))) return;
+  hit.section.querySelector(":scope > .z-panelayout__drop")?.remove();
+}
+function onExternalDrop(event: DragEvent): void {
+  const hit = externalPane(event);
+  if (!hit) return;
+  event.preventDefault();
+  hit.layout.querySelector(".z-panelayout__drop")?.remove();
+  emit(hit.layout, "dropexternal", {
+    id: hit.section.dataset.paneId,
+    dataTransfer: event.dataTransfer,
+    edge: externalEdge(hit.section, event),
+  });
 }
 
 /* ---------- Delegación de eventos ---------- */
@@ -1491,6 +1566,9 @@ export function init(): void {
   };
   document.addEventListener("pointerdown", markPane, true);
   document.addEventListener("focusin", markPane);
+  document.addEventListener("dragover", onExternalDragOver);
+  document.addEventListener("dragleave", onExternalDragLeave);
+  document.addEventListener("drop", onExternalDrop);
   document.addEventListener("dragstart", (event) => {
     if (event.target instanceof Element && event.target.closest(".z-tabstrip[data-reorderable] .z-tabstrip__select"))
       event.preventDefault();

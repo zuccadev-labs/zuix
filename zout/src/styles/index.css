@@ -1182,6 +1182,75 @@
   .z-panelayout__drop[data-edge="block-end"] {
     inset-block-start: 50%;
   }
+  /* Tono de grupo: borde del panel y franja de su cabecera. El foco sigue mandando sobre el borde. */
+  .z-panelayout__pane[data-tone="accent"] {
+    --z-pane-tone: var(--z-accent);
+  }
+  .z-panelayout__pane[data-tone="info"] {
+    --z-pane-tone: var(--z-info);
+  }
+  .z-panelayout__pane[data-tone="success"] {
+    --z-pane-tone: var(--z-success);
+  }
+  .z-panelayout__pane[data-tone="warning"] {
+    --z-pane-tone: var(--z-warning);
+  }
+  .z-panelayout__pane[data-tone="danger"] {
+    --z-pane-tone: var(--z-danger);
+  }
+  .z-panelayout__pane[data-tone] > .z-pane:not([data-focused="true"]) {
+    border-color: var(--z-pane-tone);
+  }
+  .z-panelayout__pane[data-tone] > .z-pane > .z-pane__header {
+    box-shadow: inset 0 2px 0 var(--z-pane-tone);
+  }
+  /* Maximizado: el panel cubre el mosaico; los demás siguen montados debajo, ocultos e inertes. Las celdas que lo
+     contienen dejan de ser su bloque contenedor para que la referencia sea el mosaico. */
+  .z-panelayout[data-maximized] :is(.z-split, .z-split__pane) {
+    position: static;
+  }
+  .z-panelayout[data-maximized] .z-panelayout__pane[data-maximized] {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-layer-raised);
+  }
+  .z-panelayout[data-maximized] .z-panelayout__pane:not([data-maximized]),
+  .z-panelayout[data-maximized] .z-split__divider {
+    visibility: hidden;
+  }
+  /* Franja y panel acoplado: el contenido ocupa lo que queda y es quien desplaza. */
+  .z-pane__body:has(> .z-panelayout__body) {
+    display: flex;
+    overflow: hidden;
+  }
+  .z-panelayout__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+  .z-panelayout__banner {
+    flex: 0 0 auto;
+    border-block-end: 1px solid var(--z-line);
+  }
+  .z-panelayout__content {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+  .z-panelayout__dock {
+    position: relative;
+    flex: 0 0 auto;
+    max-block-size: calc(100% - var(--z-space-12));
+    overflow: auto;
+    border-block-start: 1px solid var(--z-line);
+  }
+  /* Dentro de la caja: el acoplado desplaza y recortaría la parte del tirador que sobresale. */
+  .z-panelayout__dock > .z-resize[data-side="top"] {
+    inset-block-start: 0;
+  }
 
   /* ── Float: un elemento sobre la esquina o el borde de otro ───────────── */
   .z-float {

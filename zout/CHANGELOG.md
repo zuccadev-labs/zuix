@@ -17,6 +17,16 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   hijos de una sección plegada.
 - `Shell`: `bodyProps` y `mainProps` ponen atributos en `.z-shell__body` y en el área principal.
 - Tipo `PartAttributes`, el de los atributos de una pieza interna.
+- `PaneLayout`, para un espacio de trabajo de terminales:
+  - `onDropExternal(id, data, edge)`: soltar archivos o texto sobre un panel, que marca el borde o el centro igual
+    que al arrastrar una cabecera. Sin framework, `data-drop-external` y el evento `z:dropexternal`.
+  - `PaneInfo.banner`: franja fija entre la cabecera y el contenido.
+  - `PaneInfo.dock` y `dockSize`: panel acoplado abajo, redimensionable; `onDockSizeChange` lo hace controlado.
+  - `PaneInfo.tone`: borde y franja de la cabecera para los paneles de un grupo.
+  - `maximizedId` y `onMaximizedChange`: un panel cubre el mosaico sin perder el árbol ni desmontar los demás; el
+    menú ofrece maximizar y restaurar. Sin framework, `setPaneMaximized` y la acción `maximize` (`z:maximize`).
+  - `PaneInfo.header: false`: panel sin cabecera.
+  - `neighbor(layout, id, side)`: el panel vecino hacia un lado, para enlazar atajos propios (Alt+flechas).
 
 ## [0.5.2] - 2026-12-09
 

@@ -1,9 +1,11 @@
 "use client";
-import { useId, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type DragEvent, type PointerEvent, type ReactNode } from "react";
 import { IconButton, Menu, type MenuEntry } from "@zuccadev-labs/zuix-zui";
 import { cx } from "../cx";
 import { dropEdge, movePane, neighborPane, paneIds, removePane, setSizesAt, splitPane, type DropEdge, type PaneNode } from "../logic";
+import { inertProp } from "../react-compat";
 import { PaneHeader } from "./PaneHeader";
+import { ResizeHandle } from "./ResizeHandle";
 import { Pane, SplitPane } from "./SplitPane";
 
 export interface PaneInfo {
@@ -15,7 +17,22 @@ export interface PaneInfo {
   content: ReactNode;
   /** Se puede cerrar desde su menú. Por defecto, true si hay más de un panel. */
   closable?: boolean;
+  /** Franja fija entre la cabecera y el contenido: una barra de búsqueda, un aviso. */
+  banner?: ReactNode;
+  /** Panel acoplado abajo, redimensionable desde su borde superior: procesos hijos, registros. */
+  dock?: ReactNode;
+  /** Alto del panel acoplado en px. Con `onDockSizeChange` es controlado; sin él, el inicial. Por defecto, 160. */
+  dockSize?: number;
+  /** Tono del borde y la cabecera. Los paneles de un mismo grupo comparten tono (p. ej. los que reciben la misma escritura). */
+  tone?: PaneTone;
+  /** `false`: sin cabecera, para un panel que dibuja la suya. No se arrastra ni tiene menú. */
+  header?: boolean;
 }
+
+export type PaneTone = "accent" | "info" | "success" | "warning" | "danger";
+
+const DOCK_SIZE = 160;
+const DOCK_MIN = 48;
 
 export interface PaneLayoutLabels {
   menu: (title: string) => string;
@@ -28,6 +45,9 @@ export interface PaneLayoutLabels {
   close: string;
   divider: string;
   moved: (title: string) => string;
+  maximize: string;
+  restore: string;
+  dock: string;
 }
 
 const LABELS: PaneLayoutLabels = {
@@ -41,6 +61,9 @@ const LABELS: PaneLayoutLabels = {
   close: "Close pane",
   divider: "Resize panes",
   moved: (title) => `${title} moved`,
+  maximize: "Maximize",
+  restore: "Restore",
+  dock: "Resize docked panel",
 };
 
 export interface PaneLayoutProps {
@@ -57,6 +80,17 @@ export interface PaneLayoutProps {
   focusedId?: string;
   onFocusedChange?: (id: string) => void;
   labels?: Partial<PaneLayoutLabels>;
+  /**
+   * Soltar contenido externo (archivos, texto) sobre un panel: recibe el panel, los datos y el borde marcado, igual
+   * que al arrastrar una cabecera (`center` si cae en medio). Sin él, el mosaico no acepta lo que llega de fuera.
+   */
+  onDropExternal?: (id: string, data: DataTransfer, edge: DropEdge) => void;
+  /** Panel maximizado (controlado): ocupa todo el mosaico sin perder el árbol ni desmontar los demás. `null`, ninguno. */
+  maximizedId?: string | null;
+  /** Con él, el menú de cada panel ofrece maximizar y restaurar. */
+  onMaximizedChange?: (id: string | null) => void;
+  /** Nuevo alto del panel acoplado de `id` al redimensionarlo. */
+  onDockSizeChange?: (id: string, size: number) => void;
   className?: string;
 }
 
@@ -76,6 +110,10 @@ export function PaneLayout({
   focusedId,
   onFocusedChange,
   labels: labelsProp,
+  onDropExternal,
+  maximizedId,
+  onMaximizedChange,
+  onDockSizeChange,
   className,
 }: PaneLayoutProps) {
   const labels = { ...LABELS, ...labelsProp };
@@ -88,6 +126,8 @@ export function PaneLayout({
   const [dragging, setDragging] = useState<string | null>(null);
   const drag = useRef<{ id: string; pointerId: number; x: number; y: number; active: boolean } | null>(null);
   const count = paneIds(layout).length;
+  const maximized = maximizedId && paneIds(layout).includes(maximizedId) ? maximizedId : null;
+  const [dockSizes, setDockSizes] = useState<Record<string, number>>({});
 
   const focus = (id: string) => {
     if (id === focused) return;
@@ -139,6 +179,18 @@ export function PaneLayout({
           refocusMenu(id);
         },
       });
+    if (onMaximizedChange && count > 1) {
+      entries.push({ type: "separator" });
+      entries.push({
+        id: maximized === id ? "restore" : "maximize",
+        label: maximized === id ? labels.restore : labels.maximize,
+        icon: maximized === id ? "arrows-pointing-in" : "arrows-pointing-out",
+        onSelect: () => {
+          onMaximizedChange(maximized === id ? null : id);
+          refocusMenu(id);
+        },
+      });
+    }
     if (panes[id]?.closable ?? count > 1) {
       entries.push({ type: "separator" });
       entries.push({
@@ -150,6 +202,7 @@ export function PaneLayout({
           const next = removePane(layout, id);
           if (!next) return;
           onLayoutChange(next);
+          if (maximized === id) onMaximizedChange?.(null);
           onClose?.(id);
         },
       });
@@ -191,57 +244,121 @@ export function PaneLayout({
     if (d.active && !cancelled && drop) moveTo(d.id, drop.target, drop.edge);
   };
 
+  /* ---- Soltar contenido externo (arrastrar y soltar nativo; el de las cabeceras va por puntero) ---- */
+  const externalEdge = (e: DragEvent<HTMLElement>) => {
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    return dropEdge(e.currentTarget.getBoundingClientRect(), { x: e.clientX, y: e.clientY }, rtl);
+  };
+  const externalProps = (id: string) =>
+    onDropExternal
+      ? {
+          onDragOver: (e: DragEvent<HTMLElement>) => {
+            e.preventDefault();
+            const edge = externalEdge(e);
+            if (drop?.target !== id || drop.edge !== edge) setDrop({ target: id, edge });
+          },
+          onDragLeave: (e: DragEvent<HTMLElement>) => {
+            if (!(e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget))) setDrop(null);
+          },
+          onDrop: (e: DragEvent<HTMLElement>) => {
+            e.preventDefault();
+            const edge = externalEdge(e);
+            setDrop(null);
+            onDropExternal(id, e.dataTransfer, edge);
+          },
+        }
+      : undefined;
+
+  const body = (id: string, info: PaneInfo | undefined) => {
+    if (!info?.banner && !info?.dock) return info?.content;
+    const controlled = info.dockSize !== undefined && onDockSizeChange;
+    const size = controlled ? (info.dockSize as number) : (dockSizes[id] ?? info.dockSize ?? DOCK_SIZE);
+    const dockId = `${uid}-${id}-dock`;
+    return (
+      <div className="z-panelayout__body">
+        {info.banner ? <div className="z-panelayout__banner">{info.banner}</div> : null}
+        <div className="z-panelayout__content">{info.content}</div>
+        {info.dock ? (
+          <div className="z-panelayout__dock" id={dockId} style={{ blockSize: size }}>
+            <ResizeHandle
+              side="top"
+              size={size}
+              min={DOCK_MIN}
+              defaultSize={info.dockSize ?? DOCK_SIZE}
+              label={labels.dock}
+              controls={dockId}
+              onResize={(next) => {
+                if (!controlled) setDockSizes((all) => ({ ...all, [id]: next }));
+                onDockSizeChange?.(id, next);
+              }}
+            />
+            {info.dock}
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
   const render = (node: PaneNode, path: number[]): ReactNode => {
     if (node.type === "pane") {
       const info = panes[node.id];
       const titleId = `${uid}-${node.id}-title`;
+      const hasHeader = info?.header !== false;
+      const covered = maximized !== null && maximized !== node.id;
       return (
         <section
           key={node.id}
           className="z-panelayout__pane"
           data-pane-id={node.id}
-          aria-labelledby={titleId}
+          aria-labelledby={hasHeader ? titleId : undefined}
+          aria-label={hasHeader ? undefined : (info?.title ?? node.id)}
           data-dragging={dragging === node.id || undefined}
+          data-tone={info?.tone}
+          data-maximized={maximized === node.id || undefined}
+          inert={inertProp(covered)}
           onPointerDown={() => focus(node.id)}
           onFocus={() => focus(node.id)}
+          {...externalProps(node.id)}
         >
           <Pane
             focused={count > 1 ? focused === node.id : undefined}
             header={
-              <div
-                className="z-panelayout__grab"
-                onPointerDown={onHeaderDown(node.id)}
-                onPointerMove={onHeaderMove}
-                onPointerUp={(e) => onHeaderUp(e, false)}
-                onPointerCancel={(e) => onHeaderUp(e, true)}
-              >
-                <PaneHeader
-                  title={info?.title ?? node.id}
-                  titleId={titleId}
-                  icon={info?.icon}
-                  subtitle={info?.subtitle}
-                  focused={count > 1 ? focused === node.id : undefined}
-                  actionsLabel={labels.menu(info?.title ?? node.id)}
-                  actions={info?.actions}
-                  menu={
-                    <Menu
-                      label={labels.menu(info?.title ?? node.id)}
-                      items={menuFor(node.id)}
-                      trigger={
-                        <IconButton
-                          icon="ellipsis-horizontal"
-                          label={labels.menu(info?.title ?? node.id)}
-                          size="sm"
-                          className="z-panelayout__menu"
-                        />
-                      }
-                    />
-                  }
-                />
-              </div>
+              hasHeader ? (
+                <div
+                  className="z-panelayout__grab"
+                  onPointerDown={onHeaderDown(node.id)}
+                  onPointerMove={onHeaderMove}
+                  onPointerUp={(e) => onHeaderUp(e, false)}
+                  onPointerCancel={(e) => onHeaderUp(e, true)}
+                >
+                  <PaneHeader
+                    title={info?.title ?? node.id}
+                    titleId={titleId}
+                    icon={info?.icon}
+                    subtitle={info?.subtitle}
+                    focused={count > 1 ? focused === node.id : undefined}
+                    actionsLabel={labels.menu(info?.title ?? node.id)}
+                    actions={info?.actions}
+                    menu={
+                      <Menu
+                        label={labels.menu(info?.title ?? node.id)}
+                        items={menuFor(node.id)}
+                        trigger={
+                          <IconButton
+                            icon="ellipsis-horizontal"
+                            label={labels.menu(info?.title ?? node.id)}
+                            size="sm"
+                            className="z-panelayout__menu"
+                          />
+                        }
+                      />
+                    }
+                  />
+                </div>
+              ) : undefined
             }
           >
-            {info?.content}
+            {body(node.id, info)}
           </Pane>
           {drop?.target === node.id ? <div className="z-panelayout__drop" data-edge={drop.edge} aria-hidden="true" /> : null}
         </section>
@@ -261,7 +378,13 @@ export function PaneLayout({
   };
 
   return (
-    <div ref={root} className={cx("z-panelayout", className)} data-dragging={dragging ? "" : undefined}>
+    <div
+      ref={root}
+      className={cx("z-panelayout", className)}
+      data-dragging={dragging ? "" : undefined}
+      data-maximized={maximized ?? undefined}
+      data-drop-external={onDropExternal ? "" : undefined}
+    >
       {render(layout, [])}
       <span className="z-panelayout__status z-sr-only" role="status">
         {announce}
