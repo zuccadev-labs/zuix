@@ -39,17 +39,21 @@ import { bindGrid, type GridHandle } from "../core/datagrid-grid";
 import { CELL_MESSAGES, moveColumn, validateCell, type CellRules } from "../core/datagrid-model";
 import { bindColumnReorder } from "../core/datagrid-reorder";
 import { bindColumnResize, layoutPinned } from "../core/datagrid-runtime";
-import { isActiveFilter, matchesQuery, toCSV, type FilterQuery } from "../core/datagrid";
+import { DATA_TABLE_LABELS, isActiveFilter, matchesQuery, toCSV, type FilterQuery } from "../core/datagrid";
 import { download } from "../core/download";
 import { headerState, pageCountOf, pageSlice, rangeKeys, toggleAll, toggleKey, type RowKey } from "../core/selection";
 import { setPage } from "./collections";
 import type { Listen } from "./shared";
 import { bodyRowsOf, refreshBody, revealRow, virtualizeTable } from "./table-store";
-import { format } from "../core/locale";
+import { format, localize } from "../core/locale";
+import { localeOf } from "./locale";
+
+/** Textos de la tabla en el idioma de la página (o del `lang` más cercano). */
+const texts = (el: Element) => localize("dataTable", DATA_TABLE_LABELS, localeOf(el));
 
 const ROOT = ".z-datatable";
 const inDom = (el: Element) => el.closest("[data-z-dom]") !== null;
-const fill = (template: string, values: Record<string, number>) => format(template, values, { missing: () => "" });
+const fill = (template: string, values: Record<string, number>, locale?: string) => format(template, values, { missing: () => "", locale });
 
 function emit(el: Element, name: string, detail?: unknown, cancelable = false): boolean {
   return el.dispatchEvent(new CustomEvent(`z:${name}`, { bubbles: true, cancelable, detail }));
@@ -123,7 +127,9 @@ function paintSelection(root: HTMLElement, keys: ReadonlyArray<RowKey>): void {
   }
   const count = root.querySelector<HTMLElement>(".z-datatable__count");
   if (count) {
-    const text = set.size ? fill(root.dataset.selectedLabel ?? "{n} selected", { n: set.size, total: bodyRows(root).length }) : "";
+    const text = set.size
+      ? fill(root.dataset.selectedLabel ?? texts(root).selected, { n: set.size, total: bodyRows(root).length }, localeOf(root))
+      : "";
     if (count.textContent !== text) count.textContent = text;
     count.toggleAttribute("data-empty", set.size === 0);
   }
@@ -266,7 +272,7 @@ function applyPage(root: HTMLElement, wanted: number): number {
   if (table) refreshBody(table);
   const range = root.querySelector<HTMLElement>(".z-datatable__range");
   if (range) {
-    const text = fill(root.dataset.rangeLabel ?? "{from}–{to} of {total}", { from, to, total: rows.length });
+    const text = fill(root.dataset.rangeLabel ?? texts(root).range, { from, to, total: rows.length }, localeOf(root));
     if (range.textContent !== text) range.textContent = text;
   }
   const nav = root.querySelector<HTMLElement>(".z-datatable__bar .z-pagination");
@@ -435,7 +441,7 @@ function commitEditor(table: HTMLTableElement): boolean {
     const field = fieldOf(cell);
     const value = field?.value ?? "";
     const error = validateCell(value, rulesOf(headerCell(table, cell)), {
-      ...CELL_MESSAGES,
+      ...localize("cellEdit", CELL_MESSAGES, localeOf(table)),
       ...(JSON.parse(table.dataset.validationMessages ?? "{}") as Partial<typeof CELL_MESSAGES>),
     });
     showError(cell, error);

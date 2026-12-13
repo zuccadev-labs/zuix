@@ -52,6 +52,10 @@ export function App({ children }) {
 - Se puede anidar: un `LocaleProvider locale="fr"` dentro de otro en español pone en francés solo lo que envuelve.
 - El proveedor también decide el formato de Intl: las piezas que tienen prop `locale` (fechas, números, horas) la
   toman de él si no se la pasas.
+- `DataTable` usa su prop `locale` también para sus textos: con `locale="es"`, el rango («1–10 de 42»), los
+  filtros, la selección, la exportación y los errores al editar salen en español aunque no haya proveedor, siempre
+  que el paquete de ese idioma esté registrado (`messages` del proveedor o `registerLocale`). Sin `locale`, sigue
+  al proveedor. Cada texto se puede fijar con su prop (`rangeLabel`, `filterLabel`…).
 - `useLocale()` devuelve el idioma vigente y `messages(espacio, base)`, `formatNumber`, `formatDate` y
   `formatList` en ese idioma, para los textos de la propia aplicación.
 

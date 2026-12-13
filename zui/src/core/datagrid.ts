@@ -3,6 +3,28 @@
 
 import { fold } from "./search";
 
+/**
+ * Textos de DataTable (espacio de nombres `dataTable`). Plantillas: `{n}` es un número de fila o de filas, `{column}`
+ * el título de la columna. Cada uno se cambia también con su prop (`rangeLabel`, `filterLabel`…).
+ */
+export const DATA_TABLE_LABELS = {
+  empty: "No data",
+  sort: "Sort",
+  selectAll: "Select all rows",
+  selectRow: "Select row {n}",
+  selected: "{n} selected",
+  range: "{from}–{to} of {total}",
+  pagination: "Pagination",
+  filter: "Filter {column}",
+  resize: "Resize {column}",
+  export: "Export CSV",
+  edit: "Edit {column}",
+  detail: "Details of row {n}",
+  expand: "Expand",
+  moveColumn: "Move {column}",
+};
+export type DataTableTexts = typeof DATA_TABLE_LABELS;
+
 /** Coincide si cada palabra de `query` aparece en `text` (sin acentos ni mayúsculas). Vacío coincide siempre. */
 export function matchesFilter(text: string, query: string): boolean {
   const words = fold(query).split(/\s+/).filter(Boolean);

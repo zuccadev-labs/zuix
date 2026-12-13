@@ -291,6 +291,14 @@ const messages: LocaleMessages<ZuiMessages> = {
     keyboard: "Utilisez les flèches pour passer d’un segment à l’autre.",
     noData: "Aucune donnée",
   },
+  cellEdit: {
+    required: "Obligatoire",
+    number: "Saisissez un nombre",
+    min: "Doit être au moins {min}",
+    max: "Doit être au plus {max}",
+    pattern: "Format non valide",
+    option: "Choisissez l’une des options",
+  },
   chart: {
     viewAsTable: "Afficher sous forme de tableau",
     legend: "Séries",
@@ -413,6 +421,22 @@ const messages: LocaleMessages<ZuiMessages> = {
     resize: "Redimensionner {name}",
     instructions:
       "Espace ou Entrée prend la carte ; les flèches la déplacent, Maj et les flèches la redimensionnent, Entrée la dépose et Échap annule.",
+  },
+  dataTable: {
+    empty: "Aucune donnée",
+    sort: "Trier",
+    selectAll: "Sélectionner toutes les lignes",
+    selectRow: "Sélectionner la ligne {n}",
+    selected: "{n, plural, one {# sélectionnée} other {# sélectionnées}}",
+    range: "{from}–{to} sur {total}",
+    pagination: "Pagination",
+    filter: "Filtrer {column}",
+    resize: "Redimensionner {column}",
+    export: "Exporter en CSV",
+    edit: "Modifier {column}",
+    detail: "Détails de la ligne {n}",
+    expand: "Développer",
+    moveColumn: "Déplacer {column}",
   },
   dateTimeRange: {
     placeholder: "Sélectionner une plage de dates et d’heures",
@@ -1058,6 +1082,7 @@ const fr: LocalePack<typeof messages> = {
   messages,
   same: [
     "stackTrace.anonymous",
+    "dataTable.pagination",
     "mentions.suggestions",
     "mentions.count",
     "webPreview.mobile",

@@ -21,7 +21,9 @@ import {
 } from "../../core/datagrid-model";
 import { bindColumnReorder, type ReorderLabels } from "../../core/datagrid-reorder";
 import { applyPinned, bindColumnResize } from "../../core/datagrid-runtime";
-import { clampWidth, filterRows, toCSV, type FilterQuery } from "../../core/datagrid";
+import { clampWidth, DATA_TABLE_LABELS, filterRows, toCSV, type FilterQuery } from "../../core/datagrid";
+import { format, localize } from "../../core/locale";
+import { useLocale } from "../../locale";
 import { download } from "../../core/download";
 import { headerState, pageCountOf, pageSlice, rangeKeys, toggleAll, toggleKey, type RowKey } from "../../core/selection";
 import { wantsVirtual } from "../../core/virtual";
@@ -320,9 +322,6 @@ const RowView = memo(
 );
 
 // Textos por defecto fuera del componente: una función nueva en cada pintado obligaría a repintar todas las filas.
-const SELECT_ROW_LABEL = (_row: unknown, index: number) => `Select row ${index + 1}`;
-const DETAIL_LABEL = (_row: unknown, index: number) => `Details of row ${index + 1}`;
-const EDIT_LABEL = (column: DataTableColumn<never>) => `Edit ${headerText(column)}`;
 
 /** Clave de una fila plana para la ventana virtual y la navegación. */
 const vkey = <T,>(row: GridRow<T>): string => (row.kind === "row" ? String(row.key) : row.key);
@@ -338,32 +337,32 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
   manualSort,
   onRowClick,
   isRowSelected,
-  empty = "No data",
-  sortLabel = "Sort",
+  empty: emptyProp,
+  sortLabel: sortLabelProp,
   selectable,
   selectedKeys,
   defaultSelectedKeys = EMPTY,
   onSelectionChange,
   isRowSelectable,
-  selectAllLabel = "Select all rows",
-  selectRowLabel = SELECT_ROW_LABEL,
-  selectedLabel = (count) => `${count} selected`,
+  selectAllLabel: selectAllLabelProp,
+  selectRowLabel: selectRowLabelProp,
+  selectedLabel: selectedLabelProp,
   pageSize,
   page: pageProp,
   defaultPage = 1,
   onPageChange,
   manualPagination,
   rowCount,
-  rangeLabel = (from, to, total) => `${from}–${to} of ${total}`,
-  paginationLabel = "Pagination",
+  rangeLabel: rangeLabelProp,
+  paginationLabel: paginationLabelProp,
   filters: filtersProp,
   defaultFilters = NO_FILTERS as F,
   onFiltersChange,
-  filterLabel = (column) => `Filter ${headerText(column)}`,
+  filterLabel: filterLabelProp,
   onColumnResize,
-  resizeLabel = (column) => `Resize ${headerText(column)}`,
+  resizeLabel: resizeLabelProp,
   exportable,
-  exportLabel = "Export CSV",
+  exportLabel: exportLabelProp,
   exportFileName = "table.csv",
   locale,
   dateFormat,
@@ -372,7 +371,7 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
   onCellEdit,
   onRowEdit,
   validationMessages,
-  editLabel = EDIT_LABEL,
+  editLabel: editLabelProp,
   groupBy,
   collapsedGroups,
   defaultCollapsedGroups = NO_STRINGS,
@@ -386,18 +385,58 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
   expandedDetails,
   defaultExpandedDetails = EMPTY,
   onExpandedDetailsChange,
-  detailLabel = DETAIL_LABEL,
-  expandLabel = "Expand",
+  detailLabel: detailLabelProp,
+  expandLabel: expandLabelProp,
   reorderable,
   columnOrder,
   defaultColumnOrder = NO_STRINGS,
   onColumnOrderChange,
-  moveColumnLabel = (column) => `Move ${headerText(column)}`,
+  moveColumnLabel: moveColumnLabelProp,
   reorderLabels,
   virtualize,
   rowHeight,
   ...tableProps
 }: DataTableProps<T, F>) {
+  // Textos: la prop manda; si no, el idioma de la tabla (`locale`) o el del LocaleProvider.
+  const ui = useLocale();
+  const t = useMemo(
+    () => (locale ? localize("dataTable", DATA_TABLE_LABELS, locale) : ui.messages("dataTable", DATA_TABLE_LABELS)),
+    [locale, ui],
+  );
+  const cellTexts = useMemo(
+    () => (locale ? localize("cellEdit", CELL_MESSAGES, locale) : ui.messages("cellEdit", CELL_MESSAGES)),
+    [locale, ui],
+  );
+  const lang = locale ?? ui.locale;
+  // Las funciones por defecto solo cambian con el idioma: las filas memorizadas no se repintan por ellas.
+  const defaults = useMemo(() => {
+    const fmt = (template: string, values: Record<string, string | number>) => format(template, values, { locale: lang });
+    const named = (template: string) => (column: DataTableColumn<T>) => fmt(template, { column: headerText(column) });
+    return {
+      selectRow: (_row: T, index: number) => fmt(t.selectRow, { n: index + 1 }),
+      selected: (count: number, total: number) => fmt(t.selected, { n: count, total }),
+      range: (from: number, to: number, total: number) => fmt(t.range, { from, to, total }),
+      filter: named(t.filter),
+      resize: named(t.resize),
+      edit: named(t.edit),
+      detail: (_row: T, index: number) => fmt(t.detail, { n: index + 1 }),
+      moveColumn: named(t.moveColumn),
+    };
+  }, [t, lang]);
+  const empty = emptyProp === undefined ? t.empty : emptyProp;
+  const sortLabel = sortLabelProp ?? t.sort;
+  const selectAllLabel = selectAllLabelProp ?? t.selectAll;
+  const selectRowLabel = selectRowLabelProp ?? defaults.selectRow;
+  const selectedLabel = selectedLabelProp ?? defaults.selected;
+  const rangeLabel = rangeLabelProp ?? defaults.range;
+  const paginationLabel = paginationLabelProp ?? t.pagination;
+  const filterLabel = filterLabelProp ?? defaults.filter;
+  const resizeLabel = resizeLabelProp ?? defaults.resize;
+  const exportLabel = exportLabelProp ?? t.export;
+  const editLabel = editLabelProp ?? defaults.edit;
+  const detailLabel = detailLabelProp ?? defaults.detail;
+  const expandLabel = expandLabelProp ?? t.expand;
+  const moveColumnLabel = moveColumnLabelProp ?? defaults.moveColumn;
   const [inner, setInner] = useState<SortState | null>(defaultSort);
   const active = sort === undefined ? inner : sort;
   const [selected, setSelected] = useControllable<ReadonlyArray<RowKey>>(
@@ -446,7 +485,7 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
   useEffect(() => {
     if (pinned && tableRef.current) applyPinned(tableRef.current);
   });
-  const messages = { ...CELL_MESSAGES, ...validationMessages };
+  const messages = { ...cellTexts, ...validationMessages };
 
   // Columnas en el orden de la persona, con las fijadas a sus lados.
   const ordered = useMemo(() => {
