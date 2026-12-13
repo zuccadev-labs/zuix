@@ -8,8 +8,9 @@
 //   chromium es el Chrome del sistema; firefox y webkit son los de Playwright
 //   (`pnpm exec playwright-core install firefox webkit`). Termina con código ≠ 0 si algún caso falla
 //   en algún navegador. Capturas y results.json en tests/browser/shots/<navegador>/.
-import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import net from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -97,18 +98,38 @@ const freePort = () =>
     });
   });
 
-async function startServer() {
-  const port = await freePort();
-  const child = spawn(
+// ZUIX_TEST_BUILD=1: la aplicación se empaqueta una vez (build en modo desarrollo: React con sus avisos, sin
+// minificar) y se sirve con `vite preview`. Con el servidor de desarrollo, cada caso abre un contexto sin caché que
+// pide cientos de módulos sueltos; empaquetada, la página carga en una fracción de ese tiempo.
+const prebuilt = process.env.ZUIX_TEST_BUILD === "1";
+
+function buildApp() {
+  const outDir = mkdtempSync(join(tmpdir(), "zuix-app-"));
+  const vite = join(appDir, "node_modules", "vite", "bin", "vite.js");
+  const result = spawnSync(
     process.execPath,
-    [join(appDir, "node_modules", "vite", "bin", "vite.js"), "--port", String(port), "--strictPort", "--host", "127.0.0.1"],
+    [vite, "build", "--mode", "development", "--minify", "false", "--outDir", outDir, "--emptyOutDir"],
     {
       cwd: appDir,
-      stdio: ["ignore", "pipe", "pipe"],
-      // Sin vigilancia de archivos ni HMR (examples/app/vite.config.ts): la suite no depende de quién edite el repositorio mientras corre.
-      env: { ...process.env, NO_COLOR: "1", ZUIX_TEST_SERVER: "1" },
+      encoding: "utf8",
+      env: { ...process.env, NO_COLOR: "1", NODE_ENV: "development" },
     },
   );
+  if (result.status !== 0) throw new Error(`El build de la aplicación falló:\n${result.stdout}\n${result.stderr}`);
+  return outDir;
+}
+
+async function startServer() {
+  const port = await freePort();
+  const outDir = prebuilt ? buildApp() : null;
+  const vite = join(appDir, "node_modules", "vite", "bin", "vite.js");
+  const serve = ["--port", String(port), "--strictPort", "--host", "127.0.0.1"];
+  const child = spawn(process.execPath, outDir ? [vite, "preview", "--outDir", outDir, ...serve] : [vite, ...serve], {
+    cwd: appDir,
+    stdio: ["ignore", "pipe", "pipe"],
+    // Sin vigilancia de archivos ni HMR (examples/app/vite.config.ts): la suite no depende de quién edite el repositorio mientras corre.
+    env: { ...process.env, NO_COLOR: "1", ZUIX_TEST_SERVER: "1" },
+  });
   let log = "";
   child.stdout.on("data", (d) => {
     log += d;
@@ -137,8 +158,12 @@ async function startServer() {
     pid: child.pid,
     stop: () =>
       new Promise((resolve) => {
-        if (child.exitCode !== null) return resolve();
-        child.once("exit", resolve);
+        const done = () => {
+          if (outDir) rmSync(outDir, { recursive: true, force: true });
+          resolve();
+        };
+        if (child.exitCode !== null) return done();
+        child.once("exit", done);
         child.kill("SIGTERM");
       }),
     log: () => log,
