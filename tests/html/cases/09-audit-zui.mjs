@@ -94,316 +94,323 @@ window.__ready = true;
     .filter(([, c]) => c.behavior !== "react")
     .flatMap(([name, c]) => c.examples.map((example, index) => ({ name, index, example, behavior: c.behavior })));
 
-  await test(`contrato: los ${all.length} ejemplos de zui/html.json cargan sin errores, sin violaciones graves de axe y responden`, async () => {
-    const failures = [];
-    let interactions = 0;
-    for (const { name, index, example } of all) {
-      const id = `${name} #${index + 1} "${example.title}"`;
-      const file = `ex-${name}-${index}.html`;
-      write(file, examplePage(name, example));
-      const { tab, problems } = await openPage(file);
-      // Espera a que se cumpla `check` (hasta `timeout` ms) y devuelve si se cumplió. Sustituye a «esperar N ms y mirar
-      // una vez»: con la CPU saturada una animación de salida de 200 ms puede tardar un segundo, y eso no es un fallo
-      // del componente. Lo que se comprueba es lo mismo; solo cambia cuánto se espera antes de darlo por incumplido.
-      const soon = async (check, timeout = 5000) => {
-        const end = Date.now() + timeout;
-        for (;;) {
-          if (await check()) return true;
-          if (Date.now() > end) return false;
-          await tab.waitForTimeout(40);
-        }
-      };
-      try {
-        await soon(
-          () => tab.evaluate(() => [...document.querySelectorAll("z-icon")].every((i) => i.querySelector("svg.z-icon path"))),
-          3000,
-        );
-        // Iconos dibujados y nada desbordado.
-        const state = await tab.evaluate(() => ({
-          icons: [...document.querySelectorAll("z-icon")]
-            .filter((i) => !i.querySelector("svg.z-icon path"))
-            .map((i) => i.getAttribute("name")),
-          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-          ids: [...document.querySelectorAll("[id]")].map((el) => el.id).filter((v, i, list) => list.indexOf(v) !== i),
-        }));
-        if (state.icons.length) failures.push(`${id}: iconos sin dibujar (${state.icons.join(", ")})`);
-        if (state.overflow) failures.push(`${id}: desbordamiento horizontal`);
-        if (state.ids.length) failures.push(`${id}: ids duplicados (${state.ids.join(", ")})`);
+  await test(
+    `contrato: los ${all.length} ejemplos de zui/html.json cargan sin errores, sin violaciones graves de axe y responden`,
+    async () => {
+      const failures = [];
+      let interactions = 0;
+      for (const { name, index, example } of all) {
+        const id = `${name} #${index + 1} "${example.title}"`;
+        const file = `ex-${name}-${index}.html`;
+        write(file, examplePage(name, example));
+        const { tab, problems } = await openPage(file);
+        // Espera a que se cumpla `check` (hasta `timeout` ms) y devuelve si se cumplió. Sustituye a «esperar N ms y mirar
+        // una vez»: con la CPU saturada una animación de salida de 200 ms puede tardar un segundo, y eso no es un fallo
+        // del componente. Lo que se comprueba es lo mismo; solo cambia cuánto se espera antes de darlo por incumplido.
+        const soon = async (check, timeout = 5000) => {
+          const end = Date.now() + timeout;
+          for (;;) {
+            if (await check()) return true;
+            if (Date.now() > end) return false;
+            await tab.waitForTimeout(40);
+          }
+        };
+        try {
+          await soon(
+            () => tab.evaluate(() => [...document.querySelectorAll("z-icon")].every((i) => i.querySelector("svg.z-icon path"))),
+            3000,
+          );
+          // Iconos dibujados y nada desbordado.
+          const state = await tab.evaluate(() => ({
+            icons: [...document.querySelectorAll("z-icon")]
+              .filter((i) => !i.querySelector("svg.z-icon path"))
+              .map((i) => i.getAttribute("name")),
+            overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+            ids: [...document.querySelectorAll("[id]")].map((el) => el.id).filter((v, i, list) => list.indexOf(v) !== i),
+          }));
+          if (state.icons.length) failures.push(`${id}: iconos sin dibujar (${state.icons.join(", ")})`);
+          if (state.overflow) failures.push(`${id}: desbordamiento horizontal`);
+          if (state.ids.length) failures.push(`${id}: ids duplicados (${state.ids.join(", ")})`);
 
-        // Interacción genérica según lo que el marcado declara.
-        for (const opener of await tab.locator("[data-z-open]").all()) {
-          const ref = await opener.getAttribute("data-z-open");
-          if (await opener.isDisabled().catch(() => false)) continue;
-          await opener.click();
-          const isOpen = () =>
-            tab.evaluate((r) => {
+          // Interacción genérica según lo que el marcado declara.
+          for (const opener of await tab.locator("[data-z-open]").all()) {
+            const ref = await opener.getAttribute("data-z-open");
+            if (await opener.isDisabled().catch(() => false)) continue;
+            await opener.click();
+            const isOpen = () =>
+              tab.evaluate((r) => {
+                const el = document.getElementById(r.slice(1));
+                return el ? (el instanceof HTMLDialogElement ? el.open : el.matches(":popover-open")) : null;
+              }, ref);
+            await soon(async () => (await isOpen()) === true);
+            const opened = await isOpen();
+            if (opened !== true) failures.push(`${id}: data-z-open="${ref}" no abre`);
+            interactions += 1;
+            // Cada capa tiene nombre accesible mientras está abierta.
+            const unnamed = await tab.evaluate((r) => {
               const el = document.getElementById(r.slice(1));
-              return el ? (el instanceof HTMLDialogElement ? el.open : el.matches(":popover-open")) : null;
+              const role = el.getAttribute("role") ?? (el instanceof HTMLDialogElement ? "dialog" : "");
+              return (
+                ["dialog", "alertdialog", "menu", "listbox"].includes(role) &&
+                !el.getAttribute("aria-label") &&
+                !document.getElementById(el.getAttribute("aria-labelledby") ?? "") &&
+                !document.querySelector(`[aria-controls="${el.id}"], [data-z-open="#${el.id}"]`)?.textContent.trim()
+              );
             }, ref);
-          await soon(async () => (await isOpen()) === true);
-          const opened = await isOpen();
-          if (opened !== true) failures.push(`${id}: data-z-open="${ref}" no abre`);
-          interactions += 1;
-          // Cada capa tiene nombre accesible mientras está abierta.
-          const unnamed = await tab.evaluate((r) => {
-            const el = document.getElementById(r.slice(1));
-            const role = el.getAttribute("role") ?? (el instanceof HTMLDialogElement ? "dialog" : "");
-            return (
-              ["dialog", "alertdialog", "menu", "listbox"].includes(role) &&
-              !el.getAttribute("aria-label") &&
-              !document.getElementById(el.getAttribute("aria-labelledby") ?? "") &&
-              !document.querySelector(`[aria-controls="${el.id}"], [data-z-open="#${el.id}"]`)?.textContent.trim()
-            );
-          }, ref);
-          if (unnamed) failures.push(`${id}: la capa ${ref} no tiene nombre accesible`);
-          await tab.keyboard.press("Escape");
-          const isClosed = () =>
-            tab.evaluate((r) => {
-              const el = document.getElementById(r.slice(1));
-              return el instanceof HTMLDialogElement ? !el.open : !el.matches(":popover-open");
-            }, ref);
-          // Un diálogo estático no se cierra con Escape: no hay por qué agotar el plazo esperándolo.
-          const staticLayer = await tab.evaluate((r) => document.getElementById(r.slice(1)).hasAttribute("data-z-static"), ref);
-          if (staticLayer) await tab.waitForTimeout(320);
-          else await soon(isClosed);
-          const closed = await isClosed();
-          if (!closed) {
-            // Un diálogo estático no se cierra con Escape: se cierra con su botón.
-            const isStatic = await tab.evaluate((r) => document.getElementById(r.slice(1)).hasAttribute("data-z-static"), ref);
-            if (!isStatic) failures.push(`${id}: Escape no cierra ${ref}`);
-            await tab.evaluate((r) => {
-              const el = document.getElementById(r.slice(1));
-              if (el instanceof HTMLDialogElement) el.close();
-              else el.hidePopover();
-            }, ref);
-          }
-        }
-        for (const tabs of await tab.locator(".z-tabs").all()) {
-          const second = tabs.locator(".z-tabs__tab:not([data-disabled]):not([disabled])").nth(1);
-          if (!(await second.count())) continue;
-          await second.click();
-          interactions += 1;
-          if ((await second.getAttribute("aria-selected")) !== "true") failures.push(`${id}: la segunda pestaña no se selecciona`);
-          const panel = await second.getAttribute("aria-controls");
-          if (panel && (await tab.evaluate((p) => document.getElementById(p)?.hidden !== false, panel)))
-            failures.push(`${id}: el panel ${panel} sigue oculto`);
-        }
-        for (const control of await tab
-          .locator(
-            // `:disabled` también cubre los botones de un <fieldset disabled>.
-            'button[role="switch"]:not(:disabled):not([data-disabled]), button[role="checkbox"]:not(:disabled):not([data-disabled])',
-          )
-          .all()) {
-          // Una fila de otra página de la tabla (paginada en el cliente) está oculta: no se pulsa.
-          if (!(await control.isVisible())) continue;
-          const before = await control.getAttribute("aria-checked");
-          await control.click();
-          interactions += 1;
-          if ((await control.getAttribute("aria-checked")) === before)
-            failures.push(`${id}: ${await control.getAttribute("role")} no cambia de estado`);
-        }
-        for (const group of await tab.locator('[role="radiogroup"]').all()) {
-          const radio = group.locator('[role="radio"]:not(:disabled):not([data-disabled])').last();
-          // Un grupo dentro de un popover cerrado (ColorPickerTrigger) no se ve hasta abrirlo: tiene su caso propio.
-          if (!(await radio.count()) || !(await radio.isVisible())) continue;
-          await radio.click();
-          interactions += 1;
-          if ((await radio.getAttribute("aria-checked")) !== "true") failures.push(`${id}: el radio no queda marcado`);
-        }
-        // La opción activa de un ToggleGroup `required` no se apaga: es su contrato. Los anchos de WebPreview son un grupo
-        // con uno siempre elegido que vuelve a pintarse al cambiar; tienen su caso en 29-page. Los botones de un gráfico (leyenda que no deja ocultar la
-        // última serie y vista de tabla que cambia el marcado) tienen su caso en 18-charts.
-        for (const pressed of await tab
-          .locator(
-            '[data-z-dom] button[aria-pressed]:not(:disabled):not(.z-toggle-group[data-required] > [aria-pressed="true"]):not(.z-web-preview__viewport):not(.z-chart *)',
-          )
-          .all()) {
-          if (!(await pressed.isVisible())) continue;
-          const before = await pressed.getAttribute("aria-pressed");
-          await pressed.click();
-          interactions += 1;
-          if ((await pressed.getAttribute("aria-pressed")) === before) failures.push(`${id}: aria-pressed no cambia`);
-        }
-        for (const trigger of await tab
-          .locator('.z-accordion__trigger[aria-expanded="false"]:not([disabled]):not([data-disabled])')
-          .elementHandles()) {
-          await trigger.click();
-          interactions += 1;
-          if ((await trigger.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: la sección del acordeón no se abre`);
-        }
-        // DatePicker y los selectores con panel propio (`data-picker`: DateTimeRangePicker, QuarterPicker) no son un Select.
-        for (const control of await tab
-          .locator(".z-select:not(.z-datepicker):not([data-picker]) > button.z-select__control:not([disabled])")
-          .all()) {
-          // Un Select generado desde React no trae su lista (va por portal): el contrato sin framework es el escrito a mano.
-          if (!(await control.evaluate((b) => document.getElementById(b.getAttribute("aria-controls") ?? "")))) {
-            failures.push(`${id}: Select sin lista en el marcado (aria-controls no apunta a nada)`);
-            continue;
-          }
-          await control.click();
-          await soon(async () => (await control.getAttribute("aria-expanded")) === "true");
-          interactions += 1;
-          if ((await control.getAttribute("aria-expanded")) !== "true") {
-            failures.push(`${id}: Select no abre`);
-            continue;
-          }
-          await tab.keyboard.press("End");
-          await tab.keyboard.press("Enter");
-          // Un Select múltiple marca sin cerrar: se cierra con Escape.
-          if (await control.evaluate((b) => b.parentElement.hasAttribute("data-multiple"))) await tab.keyboard.press("Escape");
-          await soon(async () => (await control.getAttribute("aria-expanded")) === "false");
-          if ((await control.getAttribute("aria-expanded")) !== "false") failures.push(`${id}: Select no cierra al elegir`);
-        }
-        for (const input of await tab.locator(".z-combobox input.z-input__control:not([disabled])").all()) {
-          await input.click();
-          await soon(async () => (await input.getAttribute("aria-expanded")) === "true");
-          interactions += 1;
-          if ((await input.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: Combobox no abre`);
-          await tab.keyboard.press("Escape");
-        }
-        for (const control of await tab.locator(".z-datepicker > button.z-select__control:not([disabled])").all()) {
-          await control.click();
-          // Un día, o un mes o un año en MonthPicker y YearPicker.
-          const onCell = () => tab.evaluate(() => document.activeElement?.matches(".z-calendar__day, .z-calendar__unit") === true);
-          await soon(onCell);
-          interactions += 1;
-          if (!(await onCell())) failures.push(`${id}: DatePicker no enfoca un día al abrir`);
-          await tab.keyboard.press("Escape");
-          await soon(async () => (await control.getAttribute("aria-expanded")) !== "true");
-        }
-        for (const cal of await tab.locator("[data-z-dom] .z-calendar").all()) {
-          if (!(await cal.isVisible())) continue;
-          interactions += 1;
-          if ((await cal.locator(".z-calendar__day").count()) < 28) failures.push(`${id}: Calendar sin rejilla`);
-        }
-        for (const thumb of await tab.locator(".z-slider:not([data-disabled]) .z-slider__thumb").all()) {
-          const before = await thumb.getAttribute("aria-valuenow");
-          await thumb.focus();
-          await tab.keyboard.press("End");
-          await tab.keyboard.press("ArrowLeft");
-          interactions += 1;
-          if ((await thumb.getAttribute("aria-valuenow")) === before && before === (await thumb.getAttribute("aria-valuemax")))
-            failures.push(`${id}: Slider no responde al teclado`);
-          if (!(await thumb.getAttribute("aria-label")) && !(await thumb.getAttribute("aria-labelledby")))
-            failures.push(`${id}: tirador de Slider sin nombre accesible`);
-        }
-        for (const cell of await tab.locator(".z-otp").all()) {
-          const first = cell.locator(".z-otp__cell:not([disabled])").first();
-          if (!(await first.count())) continue;
-          await first.click();
-          await tab.keyboard.type("7");
-          interactions += 1;
-          if ((await first.inputValue()) !== "7" && (await cell.getAttribute("data-mode")) !== "text")
-            failures.push(`${id}: OTPInput no acepta un dígito`);
-        }
-        for (const nav of await tab.locator("[data-z-dom] .z-pagination").all()) {
-          const next = nav.locator(":scope > .z-pagination__btn").last();
-          if (await next.isDisabled()) continue;
-          const before = await nav.locator('[aria-current="page"]').textContent();
-          await next.click();
-          interactions += 1;
-          if ((await nav.locator('[aria-current="page"]').textContent()) === before) failures.push(`${id}: Pagination no avanza`);
-        }
-        for (const sorter of await tab.locator("[data-z-dom] .z-table__sort").all()) {
-          const sortOf = () => sorter.evaluate((b) => b.closest("th").getAttribute("aria-sort"));
-          const before = await sortOf();
-          await sorter.click();
-          interactions += 1;
-          if ((await sortOf()) === before) failures.push(`${id}: DataTable no cambia el orden`);
-        }
-        for (const item of await tab
-          .locator('[data-z-dom] [role="treeitem"][aria-expanded="false"]:not([aria-disabled="true"])')
-          .elementHandles()) {
-          if (!(await item.isVisible())) continue;
-          await (await item.$(":scope > .z-tree__row")).click();
-          interactions += 1;
-          if ((await item.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: Tree no expande`);
-        }
-        for (const arrow of await tab.locator(".z-carousel__arrow").all()) {
-          if (await arrow.isDisabled()) continue;
-          await arrow.click();
-          interactions += 1;
-        }
-        for (const host of await tab.locator("[data-z-tooltip]").all()) {
-          await host.hover();
-          await soon(async () => (await tab.locator('.z-tooltip[role="tooltip"]').count()) > 0);
-          interactions += 1;
-          if (!(await tab.locator('.z-tooltip[role="tooltip"]').count())) failures.push(`${id}: Tooltip no aparece`);
-          await tab.mouse.move(2, 2);
-          await soon(async () => (await tab.locator('.z-tooltip[role="tooltip"]').count()) === 0, 3000);
-        }
-        // Botones que el script del ejemplo conecta (toast, confirm): un clic no debe lanzar.
-        for (const button of await tab.locator("main > button[id]:not([data-z-open]), main > .z-btn[id]:not([data-z-open])").all()) {
-          await button.click();
-          await tab.waitForTimeout(150);
-          interactions += 1;
-          if (await tab.locator("dialog.z-confirm[open]").count()) {
+            if (unnamed) failures.push(`${id}: la capa ${ref} no tiene nombre accesible`);
             await tab.keyboard.press("Escape");
-            await soon(async () => (await tab.locator("dialog.z-confirm[open]").count()) === 0);
+            const isClosed = () =>
+              tab.evaluate((r) => {
+                const el = document.getElementById(r.slice(1));
+                return el instanceof HTMLDialogElement ? !el.open : !el.matches(":popover-open");
+              }, ref);
+            // Un diálogo estático no se cierra con Escape: no hay por qué agotar el plazo esperándolo.
+            const staticLayer = await tab.evaluate((r) => document.getElementById(r.slice(1)).hasAttribute("data-z-static"), ref);
+            if (staticLayer) await tab.waitForTimeout(320);
+            else await soon(isClosed);
+            const closed = await isClosed();
+            if (!closed) {
+              // Un diálogo estático no se cierra con Escape: se cierra con su botón.
+              const isStatic = await tab.evaluate((r) => document.getElementById(r.slice(1)).hasAttribute("data-z-static"), ref);
+              if (!isStatic) failures.push(`${id}: Escape no cierra ${ref}`);
+              await tab.evaluate((r) => {
+                const el = document.getElementById(r.slice(1));
+                if (el instanceof HTMLDialogElement) el.close();
+                else el.hidePopover();
+              }, ref);
+            }
           }
+          for (const tabs of await tab.locator(".z-tabs").all()) {
+            const second = tabs.locator(".z-tabs__tab:not([data-disabled]):not([disabled])").nth(1);
+            if (!(await second.count())) continue;
+            await second.click();
+            interactions += 1;
+            if ((await second.getAttribute("aria-selected")) !== "true") failures.push(`${id}: la segunda pestaña no se selecciona`);
+            const panel = await second.getAttribute("aria-controls");
+            if (panel && (await tab.evaluate((p) => document.getElementById(p)?.hidden !== false, panel)))
+              failures.push(`${id}: el panel ${panel} sigue oculto`);
+          }
+          for (const control of await tab
+            .locator(
+              // `:disabled` también cubre los botones de un <fieldset disabled>.
+              'button[role="switch"]:not(:disabled):not([data-disabled]), button[role="checkbox"]:not(:disabled):not([data-disabled])',
+            )
+            .all()) {
+            // Una fila de otra página de la tabla (paginada en el cliente) está oculta: no se pulsa.
+            if (!(await control.isVisible())) continue;
+            const before = await control.getAttribute("aria-checked");
+            await control.click();
+            interactions += 1;
+            if ((await control.getAttribute("aria-checked")) === before)
+              failures.push(`${id}: ${await control.getAttribute("role")} no cambia de estado`);
+          }
+          for (const group of await tab.locator('[role="radiogroup"]').all()) {
+            const radio = group.locator('[role="radio"]:not(:disabled):not([data-disabled])').last();
+            // Un grupo dentro de un popover cerrado (ColorPickerTrigger) no se ve hasta abrirlo: tiene su caso propio.
+            if (!(await radio.count()) || !(await radio.isVisible())) continue;
+            await radio.click();
+            interactions += 1;
+            if ((await radio.getAttribute("aria-checked")) !== "true") failures.push(`${id}: el radio no queda marcado`);
+          }
+          // La opción activa de un ToggleGroup `required` no se apaga: es su contrato. Los anchos de WebPreview son un grupo
+          // con uno siempre elegido que vuelve a pintarse al cambiar; tienen su caso en 29-page. Los botones de un gráfico (leyenda que no deja ocultar la
+          // última serie y vista de tabla que cambia el marcado) tienen su caso en 18-charts.
+          for (const pressed of await tab
+            .locator(
+              '[data-z-dom] button[aria-pressed]:not(:disabled):not(.z-toggle-group[data-required] > [aria-pressed="true"]):not(.z-web-preview__viewport):not(.z-chart *)',
+            )
+            .all()) {
+            if (!(await pressed.isVisible())) continue;
+            const before = await pressed.getAttribute("aria-pressed");
+            await pressed.click();
+            interactions += 1;
+            if ((await pressed.getAttribute("aria-pressed")) === before) failures.push(`${id}: aria-pressed no cambia`);
+          }
+          for (const trigger of await tab
+            .locator('.z-accordion__trigger[aria-expanded="false"]:not([disabled]):not([data-disabled])')
+            .elementHandles()) {
+            await trigger.click();
+            interactions += 1;
+            if ((await trigger.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: la sección del acordeón no se abre`);
+          }
+          // DatePicker y los selectores con panel propio (`data-picker`: DateTimeRangePicker, QuarterPicker) no son un Select.
+          for (const control of await tab
+            .locator(".z-select:not(.z-datepicker):not([data-picker]) > button.z-select__control:not([disabled])")
+            .all()) {
+            // Un Select generado desde React no trae su lista (va por portal): el contrato sin framework es el escrito a mano.
+            if (!(await control.evaluate((b) => document.getElementById(b.getAttribute("aria-controls") ?? "")))) {
+              failures.push(`${id}: Select sin lista en el marcado (aria-controls no apunta a nada)`);
+              continue;
+            }
+            await control.click();
+            await soon(async () => (await control.getAttribute("aria-expanded")) === "true");
+            interactions += 1;
+            if ((await control.getAttribute("aria-expanded")) !== "true") {
+              failures.push(`${id}: Select no abre`);
+              continue;
+            }
+            await tab.keyboard.press("End");
+            await tab.keyboard.press("Enter");
+            // Un Select múltiple marca sin cerrar: se cierra con Escape.
+            if (await control.evaluate((b) => b.parentElement.hasAttribute("data-multiple"))) await tab.keyboard.press("Escape");
+            await soon(async () => (await control.getAttribute("aria-expanded")) === "false");
+            if ((await control.getAttribute("aria-expanded")) !== "false") failures.push(`${id}: Select no cierra al elegir`);
+          }
+          for (const input of await tab.locator(".z-combobox input.z-input__control:not([disabled])").all()) {
+            await input.click();
+            await soon(async () => (await input.getAttribute("aria-expanded")) === "true");
+            interactions += 1;
+            if ((await input.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: Combobox no abre`);
+            await tab.keyboard.press("Escape");
+          }
+          for (const control of await tab.locator(".z-datepicker > button.z-select__control:not([disabled])").all()) {
+            await control.click();
+            // Un día, o un mes o un año en MonthPicker y YearPicker.
+            const onCell = () => tab.evaluate(() => document.activeElement?.matches(".z-calendar__day, .z-calendar__unit") === true);
+            await soon(onCell);
+            interactions += 1;
+            if (!(await onCell())) failures.push(`${id}: DatePicker no enfoca un día al abrir`);
+            await tab.keyboard.press("Escape");
+            await soon(async () => (await control.getAttribute("aria-expanded")) !== "true");
+          }
+          for (const cal of await tab.locator("[data-z-dom] .z-calendar").all()) {
+            if (!(await cal.isVisible())) continue;
+            interactions += 1;
+            if ((await cal.locator(".z-calendar__day").count()) < 28) failures.push(`${id}: Calendar sin rejilla`);
+          }
+          for (const thumb of await tab.locator(".z-slider:not([data-disabled]) .z-slider__thumb").all()) {
+            const before = await thumb.getAttribute("aria-valuenow");
+            await thumb.focus();
+            await tab.keyboard.press("End");
+            await tab.keyboard.press("ArrowLeft");
+            interactions += 1;
+            if ((await thumb.getAttribute("aria-valuenow")) === before && before === (await thumb.getAttribute("aria-valuemax")))
+              failures.push(`${id}: Slider no responde al teclado`);
+            if (!(await thumb.getAttribute("aria-label")) && !(await thumb.getAttribute("aria-labelledby")))
+              failures.push(`${id}: tirador de Slider sin nombre accesible`);
+          }
+          for (const cell of await tab.locator(".z-otp").all()) {
+            const first = cell.locator(".z-otp__cell:not([disabled])").first();
+            if (!(await first.count())) continue;
+            await first.click();
+            await tab.keyboard.type("7");
+            interactions += 1;
+            if ((await first.inputValue()) !== "7" && (await cell.getAttribute("data-mode")) !== "text")
+              failures.push(`${id}: OTPInput no acepta un dígito`);
+          }
+          for (const nav of await tab.locator("[data-z-dom] .z-pagination").all()) {
+            const next = nav.locator(":scope > .z-pagination__btn").last();
+            if (await next.isDisabled()) continue;
+            const before = await nav.locator('[aria-current="page"]').textContent();
+            await next.click();
+            interactions += 1;
+            if ((await nav.locator('[aria-current="page"]').textContent()) === before) failures.push(`${id}: Pagination no avanza`);
+          }
+          for (const sorter of await tab.locator("[data-z-dom] .z-table__sort").all()) {
+            const sortOf = () => sorter.evaluate((b) => b.closest("th").getAttribute("aria-sort"));
+            const before = await sortOf();
+            await sorter.click();
+            interactions += 1;
+            if ((await sortOf()) === before) failures.push(`${id}: DataTable no cambia el orden`);
+          }
+          for (const item of await tab
+            .locator('[data-z-dom] [role="treeitem"][aria-expanded="false"]:not([aria-disabled="true"])')
+            .elementHandles()) {
+            if (!(await item.isVisible())) continue;
+            await (await item.$(":scope > .z-tree__row")).click();
+            interactions += 1;
+            if ((await item.getAttribute("aria-expanded")) !== "true") failures.push(`${id}: Tree no expande`);
+          }
+          for (const arrow of await tab.locator(".z-carousel__arrow").all()) {
+            if (await arrow.isDisabled()) continue;
+            await arrow.click();
+            interactions += 1;
+          }
+          for (const host of await tab.locator("[data-z-tooltip]").all()) {
+            await host.hover();
+            await soon(async () => (await tab.locator('.z-tooltip[role="tooltip"]').count()) > 0);
+            interactions += 1;
+            if (!(await tab.locator('.z-tooltip[role="tooltip"]').count())) failures.push(`${id}: Tooltip no aparece`);
+            await tab.mouse.move(2, 2);
+            await soon(async () => (await tab.locator('.z-tooltip[role="tooltip"]').count()) === 0, 3000);
+          }
+          // Botones que el script del ejemplo conecta (toast, confirm): un clic no debe lanzar.
+          for (const button of await tab.locator("main > button[id]:not([data-z-open]), main > .z-btn[id]:not([data-z-open])").all()) {
+            await button.click();
+            await tab.waitForTimeout(150);
+            interactions += 1;
+            if (await tab.locator("dialog.z-confirm[open]").count()) {
+              await tab.keyboard.press("Escape");
+              await soon(async () => (await tab.locator("dialog.z-confirm[open]").count()) === 0);
+            }
+          }
+          await tab.mouse.move(2, 2);
+          // axe mide contraste y visibilidad: se evalúa con las animaciones de entrada y salida ya terminadas.
+          await soon(
+            () =>
+              tab.evaluate(() =>
+                document
+                  .getAnimations()
+                  .every(
+                    (a) =>
+                      a.playState !== "running" ||
+                      a.effect?.getComputedTiming().iterations === Infinity ||
+                      a.timeline !== document.timeline,
+                  ),
+              ),
+            3000,
+          );
+          // Y con el desplazamiento quieto: un carrusel que aún se asienta (rueda, coverflow) deja caras a media
+          // opacidad durante unos fotogramas, y axe las mediría a mitad de camino.
+          await tab.evaluate(
+            () =>
+              new Promise((resolve) => {
+                const read = () =>
+                  [...document.querySelectorAll("*")]
+                    .filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
+                    .map((el) => `${el.scrollLeft},${el.scrollTop}`)
+                    .join("|");
+                let last = read();
+                let still = 0;
+                const started = performance.now();
+                const tick = () => {
+                  const now = read();
+                  still = now === last ? still + 1 : 0;
+                  last = now;
+                  if (still >= 5 || performance.now() - started > 3000) resolve();
+                  else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+              }),
+          );
+          await tab.evaluate(axeSource);
+          const violations = await tab.evaluate(async () => {
+            // Sin iframes: los de la suite van aislados (sandbox sin scripts), axe no puede entrar y en Firefox su postMessage al marco es un error de consola.
+            const result = await window.axe.run(document, { resultTypes: ["violations"], iframes: false });
+            return result.violations
+              .filter((v) => v.impact === "serious" || v.impact === "critical")
+              .map(
+                (v) =>
+                  `${v.id}: ${v.nodes
+                    .slice(0, 3)
+                    .map((n) => n.target.join(" "))
+                    .join("; ")}`,
+              );
+          });
+          for (const violation of violations) failures.push(`${id}: axe ${violation}`);
+          for (const problem of problems) failures.push(`${id}: ${problem}`);
+        } catch (error) {
+          failures.push(`${id}: ${String(error.message).split("\n")[0]}`);
+        } finally {
+          await tab.close();
         }
-        await tab.mouse.move(2, 2);
-        // axe mide contraste y visibilidad: se evalúa con las animaciones de entrada y salida ya terminadas.
-        await soon(
-          () =>
-            tab.evaluate(() =>
-              document
-                .getAnimations()
-                .every(
-                  (a) =>
-                    a.playState !== "running" || a.effect?.getComputedTiming().iterations === Infinity || a.timeline !== document.timeline,
-                ),
-            ),
-          3000,
-        );
-        // Y con el desplazamiento quieto: un carrusel que aún se asienta (rueda, coverflow) deja caras a media
-        // opacidad durante unos fotogramas, y axe las mediría a mitad de camino.
-        await tab.evaluate(
-          () =>
-            new Promise((resolve) => {
-              const read = () =>
-                [...document.querySelectorAll("*")]
-                  .filter((el) => el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth)
-                  .map((el) => `${el.scrollLeft},${el.scrollTop}`)
-                  .join("|");
-              let last = read();
-              let still = 0;
-              const started = performance.now();
-              const tick = () => {
-                const now = read();
-                still = now === last ? still + 1 : 0;
-                last = now;
-                if (still >= 5 || performance.now() - started > 3000) resolve();
-                else requestAnimationFrame(tick);
-              };
-              requestAnimationFrame(tick);
-            }),
-        );
-        await tab.evaluate(axeSource);
-        const violations = await tab.evaluate(async () => {
-          // Sin iframes: los de la suite van aislados (sandbox sin scripts), axe no puede entrar y en Firefox su postMessage al marco es un error de consola.
-          const result = await window.axe.run(document, { resultTypes: ["violations"], iframes: false });
-          return result.violations
-            .filter((v) => v.impact === "serious" || v.impact === "critical")
-            .map(
-              (v) =>
-                `${v.id}: ${v.nodes
-                  .slice(0, 3)
-                  .map((n) => n.target.join(" "))
-                  .join("; ")}`,
-            );
-        });
-        for (const violation of violations) failures.push(`${id}: axe ${violation}`);
-        for (const problem of problems) failures.push(`${id}: ${problem}`);
-      } catch (error) {
-        failures.push(`${id}: ${String(error.message).split("\n")[0]}`);
-      } finally {
-        await tab.close();
       }
-    }
-    note(`${all.length} ejemplos · ${interactions} interacciones comprobadas`);
-    ok(failures.length === 0, `${failures.length} problemas: ${failures.slice(0, 40).join(" ‖ ")}`);
-  });
+      note(`${all.length} ejemplos · ${interactions} interacciones comprobadas`);
+      ok(failures.length === 0, `${failures.length} problemas: ${failures.slice(0, 40).join(" ‖ ")}`);
+      // Recorre los 560 ejemplos con axe: unos 5 min en local con Chromium, más en los runners. Tiene su propio límite.
+    },
+    { timeout: 30 * 60_000 },
+  );
 
   /* ---------- 2. Seguridad ---------- */
 
