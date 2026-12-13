@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `DataTable` sin framework: `dataTableFilters(el)` y `setDataTableFilters(el, { clave: texto })` leen y ponen los
+  filtros desde fuera, para controles propios encima de la tabla. Como `filters` en React, un filtro se aplica también
+  a una columna sin campo en la fila de filtros, o a una tabla sin esa fila. Emite `z:filterchange` si cambian.
+
 ## [0.5.2] - 2026-12-09
 
 ### Corregido

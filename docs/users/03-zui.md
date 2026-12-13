@@ -975,6 +975,23 @@ parada de Tab en el cuerpo y el foco por celdas.
 - Las celdas `Date` se escriben con `locale` y `dateFormat` de la tabla, no con el idioma del entorno: en render de
   servidor, fija `locale` (y `timeZone` en `dateFormat`) y no hay desajuste de hidratación.
 
+### Filtros desde fuera de la tabla
+
+Los filtros de `DataTable` se controlan desde fuera: `filters` (texto por clave de columna) con `onFiltersChange`, o
+`defaultFilters` para el valor inicial. Un filtro se aplica aunque su columna no tenga `filterable`: la fila de filtros
+puede no estar y los controles ir encima de la tabla. Cada filtro busca su texto dentro del de la celda, sin acentos
+ni mayúsculas.
+
+```tsx
+const [filters, setFilters] = useState<Record<string, string>>({});
+<SearchInput placeholder="Search by name" value={filters.name ?? ""} onValueChange={(name) => setFilters({ ...filters, name })} />
+<DataTable rows={people} columns={columns} filters={filters} onFiltersChange={setFilters} />
+```
+
+Sin framework, `setDataTableFilters(el, { name: "ana" })` pone los filtros (sustituye a los que hubiera, rellena los
+campos de la fila de filtros y vuelve a la página 1) y `dataTableFilters(el)` los lee. Los dos emiten o siguen
+`z:filterchange`.
+
 Rendimiento: con 10 000 filas, en el documento hay unas 20; ordenar y filtrar trabajan sobre todas. La prueba de
 tiempo está en `tests/browser/cases-scale.mjs` (React) y `tests/html/cases/28-scale.mjs` (modo DOM).
 

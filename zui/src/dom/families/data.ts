@@ -23,9 +23,11 @@ export {
 } from "../collections";
 export {
   dataTableCSVFromDom,
+  dataTableFilters,
   dataTableSelection,
   setDataTableDetail,
   setDataTableExpanded,
+  setDataTableFilters,
   setDataTablePage,
   setDataTableSelection,
 } from "../datatable";
