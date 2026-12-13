@@ -100,7 +100,10 @@ interface CalState {
 const states = new WeakMap<HTMLElement, CalState>();
 const hooks = new WeakMap<HTMLElement, CalendarOptions>();
 let calSeq = 0;
-let optionsVersion = 0;
+// Versión de las opciones de cada calendario: entra en su forma, y al cambiar se rehace su estructura. Es por
+// calendario: un contador común hacía que las opciones de uno rehicieran todos los demás en su siguiente pintado (el del
+// foco llega con el mousedown, y el día bajo el puntero se sustituía antes del clic).
+const optionsVersion = new WeakMap<HTMLElement, number>();
 
 function stateOf(cal: HTMLElement): CalState {
   let state = states.get(cal);
@@ -473,7 +476,7 @@ function render(cal: HTMLElement): void {
   if (months > 1) cal.style.setProperty("--z-calendar-months", String(months));
   else cal.style.removeProperty("--z-calendar-months");
   const { value: _value, zId: _id, ...rest } = cal.dataset;
-  const shape = JSON.stringify([model.view, model.firstMonth, rest, optionsVersion, hooks.has(cal)]);
+  const shape = JSON.stringify([model.view, model.firstMonth, rest, optionsVersion.get(cal) ?? 0, hooks.has(cal)]);
   if (state.shape !== shape || !cal.querySelector(".z-calendar__main")) {
     state.shape = shape;
     // La estructura se rehace: el foco vuelve a la pieza equivalente (flecha, select, preajuste, día…).
@@ -618,7 +621,7 @@ export function setCalendarValue(cal: HTMLElement, value: CalendarValue | DateRa
 /** Funciones de un Calendar (fechas deshabilitadas o reservadas, modificadores, contenido por día) y lo vuelve a pintar. */
 export function setCalendarOptions(cal: HTMLElement, options: CalendarOptions): void {
   hooks.set(cal, options);
-  optionsVersion++;
+  optionsVersion.set(cal, (optionsVersion.get(cal) ?? 0) + 1);
   if (cal.querySelector(".z-calendar__main") || calendarAt(cal)) render(cal);
 }
 

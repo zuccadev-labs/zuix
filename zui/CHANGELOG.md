@@ -5,6 +5,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
+  un calendario (`setCalendarOptions`, que también usan `SlotPicker` y las piezas de agenda al pintarse) obligaban a
+  todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo
+  el puntero se sustituía antes de soltar, así que el navegador no emitía el clic. Ahora cada calendario solo se rehace
+  con sus propias opciones.
+
 ## [0.5.3] - 2026-12-13
 
 ### Añadido

@@ -71,6 +71,32 @@ export default async function ({ page, test, ok, settle, shots }) {
     ok((await page.locator(`${root} [role=grid]`).getAttribute("aria-multiselectable")) === "true", "aria-multiselectable");
   });
 
+  // Las opciones de un calendario no rehacen otro: antes, `setCalendarOptions` en cualquier calendario de la página
+  // obligaba a los demás a reconstruir su rejilla en el siguiente pintado. El del foco llega con el `mousedown`, así
+  // que el día bajo el puntero se sustituía antes del `mouseup` y el navegador no emitía el clic.
+  await test("Calendar: las opciones de otro calendario no hacen perder un clic en este", async () => {
+    if (!(await page.locator("#meetings-calendar").count())) await inject("Calendar", "Varias fechas");
+    const root = "#meetings-calendar";
+    await page.locator(root).scrollIntoViewIfNeeded();
+    await changes();
+    const others = await page.evaluate(async (sel) => {
+      const { setCalendarOptions } = await import("/zui/dist/zui.dom.js");
+      const list = [...document.querySelectorAll(".z-calendar")].filter((cal) => !cal.matches(sel));
+      for (const cal of list) setCalendarOptions(cal, {});
+      return list.length;
+    }, root);
+    ok(others > 0, "hay otro calendario en la página");
+    const before = await page.locator(`${root} .z-calendar__day[data-date="2026-11-12"]`).first().elementHandle();
+    await day(root, "2026-11-12").click();
+    await page.waitForFunction(() => window.__zdates.length > 0, null, { timeout: 2000 }).catch(() => {});
+    const seen = await changes();
+    ok(
+      seen.some((c) => c.id === "meetings-calendar"),
+      `el clic llega: ${JSON.stringify(seen)}`,
+    );
+    ok(await before.evaluate((el) => el.isConnected), "el día pulsado es el mismo nodo (no se rehízo la rejilla)");
+  });
+
   await test("Calendar: desplegables nativos de mes y año", async () => {
     await inject("Calendar", "Selectores de mes y año");
     const root = "#caption-calendar";
