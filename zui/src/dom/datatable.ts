@@ -8,8 +8,9 @@
 //               data-range-label="{from}–{to} of {total}". z:pagechange { value } en .z-datatable. setDataTablePage(el, n).
 //   Filtros    fila tr.z-table__filters en thead con input.z-table__filter por columna: oculta las filas cuyo texto en
 //               esa columna no contiene el filtro (sin acentos ni mayúsculas) y repagina. z:filterchange { value }.
-//               Desde fuera: dataTableFilters(el) y setDataTableFilters(el, { clave: texto }), también para columnas
-//               sin campo de filtro (la clave es el data-key de la cabecera).
+//               Desde fuera: dataTableFilters(el) y setDataTableFilters(el, { clave: texto | ["valor", …] }), también
+//               para columnas sin campo de filtro (la clave es el data-key de la cabecera). Una lista compara el
+//               data-value de la celda (o su texto) con cada valor.
 //   Ancho      span.z-table__resize[role=separator] en las cabeceras: puntero o flechas. z:columnresize { key, width }.
 //   Fijadas    th[data-pinned]: la columna queda fija al inicio al desplazar en horizontal.
 //   Exportar   button.z-datatable__export: descarga las filas filtradas (todas las páginas) en CSV
@@ -38,7 +39,7 @@ import { bindGrid, type GridHandle } from "../core/datagrid-grid";
 import { CELL_MESSAGES, moveColumn, validateCell, type CellRules } from "../core/datagrid-model";
 import { bindColumnReorder } from "../core/datagrid-reorder";
 import { bindColumnResize, layoutPinned } from "../core/datagrid-runtime";
-import { matchesFilter, toCSV } from "../core/datagrid";
+import { isActiveFilter, matchesQuery, toCSV, type FilterQuery } from "../core/datagrid";
 import { download } from "../core/download";
 import { headerState, pageCountOf, pageSlice, rangeKeys, toggleAll, toggleKey, type RowKey } from "../core/selection";
 import { setPage } from "./collections";
@@ -143,7 +144,7 @@ const filterInputs = (root: Element) => [...root.querySelectorAll<HTMLInputEleme
 
 // Filtros puestos desde fuera (setDataTableFilters) sobre columnas sin campo en la fila de filtros, o en una tabla sin
 // esa fila: como en React, un filtro se aplica aunque la columna no sea filtrable.
-const outsideFilters = new WeakMap<Element, Record<string, string>>();
+const outsideFilters = new WeakMap<Element, Record<string, FilterQuery>>();
 
 /** Índice de la columna por el `data-key` de su cabecera (o por su índice, si la cabecera no lleva clave). */
 function columnIndex(root: Element, key: string): number {
@@ -155,16 +156,17 @@ function columnIndex(root: Element, key: string): number {
 }
 
 /** Filtros actuales por índice de columna (o `data-key` de la cabecera): los de la fila de filtros y los de fuera. */
-function readFilters(root: Element): { index: number; key: string; query: string }[] {
+function readFilters(root: Element): { index: number; key: string; query: FilterQuery }[] {
   const fromInputs = filterInputs(root)
     .map((input) => {
       const cell = input.closest<HTMLTableCellElement>("th, td");
       const index = cell?.cellIndex ?? -1;
       const head = tableOf(root)?.tHead?.rows[0]?.cells[index] as HTMLElement | undefined;
-      return { index, key: head?.dataset.key ?? String(index), query: input.value };
+      return { index, key: head?.dataset.key ?? String(index), query: input.value as FilterQuery };
     })
     .filter((f) => f.index >= 0);
-  const taken = new Set(fromInputs.map((f) => f.key));
+  // Un campo vacío no tapa una lista puesta desde fuera en la misma columna.
+  const taken = new Set(fromInputs.filter((f) => isActiveFilter(f.query)).map((f) => f.key));
   const fromOutside = Object.entries(outsideFilters.get(root) ?? {})
     .filter(([key]) => !taken.has(key))
     .map(([key, query]) => ({ index: columnIndex(root, key), key, query }))
@@ -172,26 +174,27 @@ function readFilters(root: Element): { index: number; key: string; query: string
   return [...fromInputs, ...fromOutside];
 }
 
-const filtersOf = (root: Element): Record<string, string> =>
+const filtersOf = (root: Element): Record<string, FilterQuery> =>
   Object.fromEntries(
     readFilters(root)
-      .filter((f) => f.query)
+      .filter((f) => isActiveFilter(f.query))
       .map((f) => [f.key, f.query]),
   );
 
-/** Filtros activos por clave de columna (`data-key` de la cabecera, o su índice). */
-export function dataTableFilters(root: HTMLElement): Record<string, string> {
+/** Filtros activos por clave de columna (`data-key` de la cabecera, o su índice): texto o lista de valores. */
+export function dataTableFilters(root: HTMLElement): Record<string, FilterQuery> {
   return filtersOf(root);
 }
 
 /**
  * Pone los filtros de la tabla desde fuera (sustituye a los que hubiera): rellena los campos de la fila de filtros y
- * guarda los de columnas sin campo. Oculta las filas que no pasan, vuelve a la página 1 y emite z:filterchange si
- * cambian. Para controles propios encima de la tabla (un buscador, un Select de estado).
+ * guarda los de columnas sin campo. Un filtro es texto (la celda lo contiene) o una lista de valores: la fila pasa si
+ * el `data-value` de la celda (o su texto) es uno de ellos. Oculta las filas que no pasan, vuelve a la página 1 y
+ * emite z:filterchange si cambian. Para controles propios encima de la tabla (un buscador, una FilterBar).
  */
-export function setDataTableFilters(root: HTMLElement, filters: Readonly<Record<string, string>>): void {
+export function setDataTableFilters(root: HTMLElement, filters: Readonly<Record<string, FilterQuery>>): void {
   const before = JSON.stringify(filtersOf(root));
-  const rest: Record<string, string> = {};
+  const rest: Record<string, FilterQuery> = {};
   const inputs = new Map(
     filterInputs(root).map((input) => {
       const index = input.closest<HTMLTableCellElement>("th, td")?.cellIndex ?? -1;
@@ -199,8 +202,13 @@ export function setDataTableFilters(root: HTMLElement, filters: Readonly<Record<
       return [head?.dataset.key ?? String(index), input] as const;
     }),
   );
-  for (const [key, input] of inputs) input.value = filters[key] ?? "";
-  for (const [key, query] of Object.entries(filters)) if (!inputs.has(key) && query) rest[key] = query;
+  for (const [key, input] of inputs) {
+    const query = filters[key];
+    input.value = typeof query === "string" ? query : "";
+  }
+  // Las listas van aparte aunque la columna tenga campo: el campo solo escribe texto.
+  for (const [key, query] of Object.entries(filters))
+    if (isActiveFilter(query) && (typeof query !== "string" || !inputs.has(key))) rest[key] = Array.isArray(query) ? [...query] : query;
   outsideFilters.set(root, rest);
   applyFilters(root);
   const after = filtersOf(root);
@@ -208,9 +216,13 @@ export function setDataTableFilters(root: HTMLElement, filters: Readonly<Record<
 }
 
 function applyFilters(root: HTMLElement): void {
-  const active = readFilters(root).filter((f) => f.query.trim());
+  const active = readFilters(root).filter((f) => isActiveFilter(f.query));
   for (const row of bodyRows(root)) {
-    const ok = active.every((f) => matchesFilter(row.cells[f.index]?.textContent ?? "", f.query));
+    const ok = active.every((f) => {
+      const cell = row.cells[f.index];
+      const text = cell?.textContent ?? "";
+      return matchesQuery(text, cell?.dataset.value ?? text.trim(), f.query);
+    });
     row.toggleAttribute("data-filtered-out", !ok);
     if (!ok) row.hidden = true;
     else if (!root.dataset.pageSize) row.hidden = false;
@@ -697,6 +709,14 @@ function onFilterInput(event: Event): void {
   if (!(input instanceof HTMLInputElement) || !input.matches(".z-table__filter")) return;
   const root = input.closest<HTMLElement>(ROOT);
   if (!root || !inDom(root)) return;
+  // Escribir en el campo de una columna descarta la lista que se le hubiera puesto desde fuera.
+  const index = input.closest<HTMLTableCellElement>("th, td")?.cellIndex ?? -1;
+  const key = (tableOf(root)?.tHead?.rows[0]?.cells[index] as HTMLElement | undefined)?.dataset.key ?? String(index);
+  const outside = outsideFilters.get(root);
+  if (outside && key in outside) {
+    const { [key]: _dropped, ...rest } = outside;
+    outsideFilters.set(root, rest);
+  }
   applyFilters(root);
   emit(root, "filterchange", { value: filtersOf(root) });
 }

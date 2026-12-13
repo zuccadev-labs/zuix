@@ -11,11 +11,37 @@ export function matchesFilter(text: string, query: string): boolean {
   return words.every((w) => haystack.includes(w));
 }
 
-/** Filas que cumplen todos los filtros (`{ clave de columna: texto }`). */
-export function filterRows<T>(rows: readonly T[], filters: Readonly<Record<string, string>>, textOf: (row: T, key: string) => string): T[] {
-  const active = Object.entries(filters).filter(([, q]) => q.trim());
+/** Filtro de una columna: texto que debe aparecer en la celda, o lista de valores exactos (uno de ellos). */
+export type FilterQuery = string | readonly string[];
+
+/** Un filtro está activo si tiene texto (sin contar espacios) o al menos un valor en la lista. */
+export const isActiveFilter = (query: FilterQuery | undefined): boolean =>
+  typeof query === "string" ? query.trim() !== "" : Array.isArray(query) && query.length > 0;
+
+/**
+ * Coincide con un filtro: el texto, como `matchesFilter` sobre el texto de la celda; la lista, si el valor de la celda
+ * es exactamente uno de ellos (los valores no se pliegan: son identificadores).
+ */
+export function matchesQuery(text: string, value: string, query: FilterQuery): boolean {
+  if (typeof query === "string") return matchesFilter(text, query);
+  return query.length === 0 || query.includes(value);
+}
+
+/**
+ * Filas que cumplen todos los filtros (`{ clave de columna: texto | valores }`). `textOf` da el texto de la celda;
+ * `listValueOf`, el valor con el que se compara una lista (por defecto, el mismo texto).
+ */
+export function filterRows<T>(
+  rows: readonly T[],
+  filters: Readonly<Record<string, FilterQuery>>,
+  textOf: (row: T, key: string) => string,
+  listValueOf: (row: T, key: string) => string = textOf,
+): T[] {
+  const active = Object.entries(filters).filter(([, q]) => isActiveFilter(q));
   if (!active.length) return [...rows];
-  return rows.filter((row) => active.every(([key, q]) => matchesFilter(textOf(row, key), q)));
+  return rows.filter((row) =>
+    active.every(([key, q]) => (typeof q === "string" ? matchesFilter(textOf(row, key), q) : q.includes(listValueOf(row, key)))),
+  );
 }
 
 export type CsvCell = string | number | boolean | Date | null | undefined;
