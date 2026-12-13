@@ -2,9 +2,10 @@
 // Prueba el contrato HTML sin framework: sirve el repo, abre examples/html/index.html y ejercita
 // @zuccadev-labs/zuix-zui/dom y @zuccadev-labs/zuix-zout/dom. Sale con código ≠ 0 si algo falla. Capturas en tests/html/shots/<navegador>/.
 // Uso: node tests/html/run.mjs [filtro] [--repeat=N]      BROWSER=chromium|firefox|webkit|all (por defecto chromium)   NO_WEBGL=1 sin WebGL
+//   ZUIX_CASE_TIMEOUT=ms corta un caso colgado (por defecto 300000; un caso largo pide más con test(nombre, fn, { timeout })).
 //   --repeat=N repite N veces la pasada completa de cada navegador, con una página nueva cada vez (los casos comparten página).
 // Los casos viven en tests/html/cases/*.mjs: cada archivo exporta `default async (ctx)` y registra casos
-// con ctx.test(nombre, fn). ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable }.
+// con ctx.test(nombre, fn, { timeout? }). ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable }.
 // `throw new Unverifiable(motivo)` marca el caso como no verificable en ese motor (no cuenta como fallo);
 // `note(texto)` deja una observación bajo el caso en curso.
 import { createServer } from "node:http";
@@ -21,6 +22,7 @@ const filter = process.argv
   .slice(2)
   .find((a) => !a.startsWith("--"))
   ?.toLowerCase();
+const CASE_TIMEOUT = Number(process.env.ZUIX_CASE_TIMEOUT) || 300000;
 const repeat = Math.max(1, Number(process.argv.find((a) => a.startsWith("--repeat="))?.slice(9)) || 1);
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json" };
 const server = createServer((req, res) => {
@@ -94,15 +96,33 @@ for (const browserName of wanted) {
   const results = [];
   let notes = [];
   const note = (text) => notes.push(text);
-  async function test(name, fn) {
+  // Un caso colgado (el motor deja de responder) se corta a los CASE_TIMEOUT ms (o su `timeout`) con su nombre, y la pasada termina
+  // ahí: la página compartida ya no es fiable. Sin este límite, el job se quedaba mudo hasta el timeout de la CI.
+  let hung = false;
+  async function test(name, fn, { timeout = CASE_TIMEOUT } = {}) {
     if (filter && !name.toLowerCase().includes(filter)) return;
+    if (hung) return;
     notes = [];
+    const started = Date.now();
+    let timer;
     try {
-      await fn();
+      await Promise.race([
+        fn(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => {
+            hung = true;
+            reject(new Error(`se colgó: más de ${timeout / 1000} s sin terminar; la pasada se corta aquí`));
+          }, timeout);
+        }),
+      ]);
       results.push([true, name, notes]);
     } catch (error) {
       if (error instanceof Unverifiable) {
         results.push([null, `${name} — ${error.message}`, notes]);
+        return;
+      }
+      if (hung) {
+        results.push([false, `${name} — ${error.message}`, notes]);
         return;
       }
       await page.screenshot({ path: join(shots, `FAIL-${results.length}.png`) }).catch(() => {});
@@ -115,6 +135,11 @@ for (const browserName of wanted) {
         notes,
       ]);
       await page.keyboard.press("Escape").catch(() => {});
+    } finally {
+      clearTimeout(timer);
+      // Progreso en vivo: si algo se cuelga, el registro dice cuál fue el último caso que terminó.
+      const last = results.at(-1);
+      console.log(`  ${last[0] ? "ok" : last[0] === null ? "n/v" : "FAIL"} ${name} (${Date.now() - started} ms)`);
     }
   }
   const ok = (cond, msg) => {
@@ -127,10 +152,13 @@ for (const browserName of wanted) {
   await page.waitForFunction(() => customElements.get("z-icon"));
   const ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable };
   for (const file of caseFiles) await (await import(pathToFileURL(join(here, "cases", file)).href)).default(ctx);
-  await page.mouse.move(5, 5);
-  await page.screenshot({ path: join(shots, "page-dark.png"), fullPage: true }).catch(() => {});
-  await test("sin errores de consola ni de red", async () => ok(problems.length === 0, problems.slice(0, 5).join(" | ")));
-  await browser.close();
+  if (!hung) {
+    await page.mouse.move(5, 5);
+    await page.screenshot({ path: join(shots, "page-dark.png"), fullPage: true }).catch(() => {});
+    await test("sin errores de consola ni de red", async () => ok(problems.length === 0, problems.slice(0, 5).join(" | ")));
+  }
+  // Con el motor colgado, close() puede no volver nunca.
+  await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
 
   for (const [pass, name, extra = []] of results) {
     console.log(`${pass ? "✓" : pass === null ? "–" : "✗"} [${browserName}] ${name}`);
