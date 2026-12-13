@@ -21,6 +21,12 @@
   }
 }
 @layer zui.base {
+  /* Las piezas se miden con borde y relleno dentro (como en las páginas donde se prueban). Sin esto, en una página sin
+     reset global, un control con inline-size: 100% mide su relleno y su borde de más y desborda su columna. Solo los
+     elementos de zuix (clase z-*), sin especificidad: cualquier regla de la aplicación manda. */
+  :where([class^="z-"], [class*=" z-"], [class^="z-"]::before, [class*=" z-"]::before, [class^="z-"]::after, [class*=" z-"]::after) {
+    box-sizing: border-box;
+  }
   /* Tira con desplazamiento horizontal: el lado con contenido oculto se difumina (data-scroll-edges lo pone el
      binding al desplazar y al cambiar de tamaño). Sin transparencia o con colores forzados, un canto normal. */
   [data-scroll-edges="start"] {

@@ -247,4 +247,36 @@ export default async function ({ page, test, ok, settle, browserName, note, Unve
       `${small.failing.length} objetivos menores de 24 px sin espacio suficiente: ${small.failing.slice(0, 25).join(" ‖ ")}`,
     );
   });
+
+  // X13: fuera de una página con reset global (`*, *::before, *::after { box-sizing: border-box }`), un control con
+  // `inline-size: 100%`, relleno y borde medía más que su columna. Página nueva con solo los tokens y zui.css: los
+  // ejemplos del contrato de los controles de texto caben en una columna de 300 px.
+  await test("box-sizing: sin reset en la página, los controles caben en su columna", async () => {
+    const contract = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../zui/html.json"), "utf8")).components;
+    const names = ["Input", "Textarea", "Select", "SearchInput", "NumberInput", "Field", "InputGroup", "PasswordInput"].filter(
+      (n) => contract[n],
+    );
+    const blocks = names.map((n) => `<div class="col" data-name="${n}">${contract[n].examples[0].html}</div>`).join("");
+    const origin = new URL(page.url()).origin;
+    const context = await page.context().browser().newContext();
+    const bare = await context.newPage();
+    try {
+      await bare.setContent(
+        `<!doctype html><html lang="en"><head><base href="${origin}/"><link rel="stylesheet" href="/tokens/dist/tokens.css"><link rel="stylesheet" href="/zui/dist/zui.css"><style>.col{inline-size:300px;margin-block-end:16px}</style></head><body>${blocks}</body></html>`,
+        { waitUntil: "load" },
+      );
+      const over = await bare.evaluate(() =>
+        [...document.querySelectorAll(".col")].flatMap((col) => {
+          const limit = col.getBoundingClientRect().right + 0.5;
+          return [...col.querySelectorAll("*")]
+            .filter((el) => el.getBoundingClientRect().right > limit && getComputedStyle(el).position !== "absolute")
+            .slice(0, 1)
+            .map((el) => `${col.dataset.name}: .${[...el.classList].join(".")} ${Math.round(el.getBoundingClientRect().width)} px`);
+        }),
+      );
+      ok(over.length === 0, `desbordan su columna de 300 px: ${over.join(" · ")}`);
+    } finally {
+      await context.close();
+    }
+  });
 }

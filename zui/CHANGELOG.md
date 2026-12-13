@@ -21,6 +21,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `Tabs` con `overflow="menu"` y `variant="underline"` mandaba al menú «Más» todas las pestañas menos la elegida,
   aunque cupieran. La pestaña baja 1 px sobre el borde de la tira, y el observador la contaba como recortada por ese
   píxel. Ahora solo cuenta si cabe de ancho. Igual en React y sin framework.
+- Fuera de una página con un reset global de `box-sizing`, los controles con `inline-size: 100%` (`Input`,
+  `Textarea`, `SearchInput`, `NumberInput`, `PasswordInput` y el campo de `Field`) medían su relleno y su borde de
+  más: 326 px en una columna de 300. Ahora cada elemento de zuix (clase `z-*`) se mide con `box-sizing: border-box`,
+  en la capa base y sin especificidad, como en las páginas donde se prueban. La aplicación ya no necesita el reset.
 
 ## [0.5.2] - 2026-12-09
 
