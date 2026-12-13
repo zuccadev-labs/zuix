@@ -15,6 +15,7 @@ import { ShellPanelContext } from "./shell-panel-context";
 import { inertProp } from "../react-compat";
 import { ResizeHandle } from "./ResizeHandle";
 import { closestOpenPopover } from "../popover";
+import type { PartAttributes } from "./parts";
 
 /** `useLayoutEffect` en el navegador; en el servidor, `useEffect` (React 18 avisa de un efecto de layout en el servidor). */
 const useIsoLayoutEffect = typeof document === "undefined" ? useEffect : useLayoutEffect;
@@ -89,6 +90,13 @@ export interface ShellProps {
    * una visible: un Shell anidado o un segundo Shell en la misma página usa `div` o `section`.
    */
   mainAs?: "main" | "div" | "section";
+  /** Atributos de `.z-shell__body`, p. ej. una zona de arrastre de la ventana en sus márgenes. */
+  bodyProps?: PartAttributes;
+  /**
+   * Atributos del área principal, p. ej. un gancho para devolverle el foco. Su `id` lo pone el Shell (el enlace de
+   * salto apunta a él), igual que `tabIndex` cuando hay `skipLinkLabel`.
+   */
+  mainProps?: PartAttributes;
   className?: string;
 }
 
@@ -214,6 +222,8 @@ export function Shell({
   overlays,
   skipLinkLabel,
   mainAs: Main = "main",
+  bodyProps,
+  mainProps,
   className,
 }: ShellProps) {
   const [ref, width] = useWidth();
@@ -274,7 +284,7 @@ export function Shell({
         </a>
       ) : null}
       {titlebar}
-      <div className="z-shell__body">
+      <div {...bodyProps} className={cx("z-shell__body", bodyProps?.className)}>
         {/* Con un cajón abierto todo lo que queda bajo el velo es inerte: rail, área principal y el panel que siga acoplado. */}
         {/* Estrecho: el rail no ocupa columna; va dentro del cajón de la sidebar cuando está abierto. */}
         {rail && !railToDrawer ? (
@@ -293,9 +303,10 @@ export function Shell({
           />
         ) : null}
         <Main
+          {...mainProps}
           id={mainId}
-          tabIndex={skipLinkLabel ? -1 : undefined}
-          className={cx("z-shell__main", surface === "glass" && "z-liquid", surface === "solid" && "z-solid")}
+          tabIndex={skipLinkLabel ? -1 : mainProps?.tabIndex}
+          className={cx("z-shell__main", surface === "glass" && "z-liquid", surface === "solid" && "z-solid", mainProps?.className)}
           inert={inertProp(drawerOpen)}
         >
           {header ? <header className="z-shell__header">{header}</header> : null}

@@ -106,6 +106,16 @@
       "description": "Elemento del área principal. Solo puede haber un <main> visible por documento: un Shell anidado o un segundo Shell en la misma página usa `div` o `section`."
     },
     {
+      "name": "bodyProps",
+      "type": "PartAttributes",
+      "description": "Atributos de `.z-shell__body`, p. ej. una zona de arrastre en sus márgenes."
+    },
+    {
+      "name": "mainProps",
+      "type": "PartAttributes",
+      "description": "Atributos del área principal. Su `id` lo pone el Shell (lo usa el enlace de salto)."
+    },
+    {
       "name": "titlebar",
       "type": "ReactNode",
       "description": "Barra de título propia, para ventanas sin marco."

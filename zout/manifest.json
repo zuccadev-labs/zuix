@@ -2657,6 +2657,16 @@
      "description": "Elemento del área principal. Solo puede haber un <main> visible por documento: un Shell anidado o un segundo Shell en la misma página usa `div` o `section`."
     },
     {
+     "name": "bodyProps",
+     "type": "PartAttributes",
+     "description": "Atributos de `.z-shell__body`, p. ej. una zona de arrastre en sus márgenes."
+    },
+    {
+     "name": "mainProps",
+     "type": "PartAttributes",
+     "description": "Atributos del área principal. Su `id` lo pone el Shell (lo usa el enlace de salto)."
+    },
+    {
      "name": "titlebar",
      "type": "ReactNode",
      "description": "Barra de título propia, para ventanas sin marco."
@@ -2835,6 +2845,37 @@
      "name": "SidebarSection.grow",
      "type": "boolean",
      "description": "Reparte el alto libre."
+    },
+    {
+     "name": "SidebarSection.icon",
+     "type": "ReactNode",
+     "description": "Icono delante del título."
+    },
+    {
+     "name": "SidebarSection.countWhen",
+     "type": "enum",
+     "values": [
+      "always",
+      "folded"
+     ],
+     "default": "always",
+     "description": "`folded` muestra el contador solo con la sección plegada."
+    },
+    {
+     "name": "SidebarSection.chevron",
+     "type": "ReactNode | (open: boolean) => ReactNode",
+     "description": "Sustituye el chevron de plegado. Una función recibe si la sección está abierta."
+    },
+    {
+     "name": "SidebarSection.foldProps",
+     "type": "PartAttributes",
+     "description": "Atributos del botón de plegar: un `aria-label` o `title` distintos del título, anclas de un recorrido. `aria-expanded` y `aria-controls` los pone la sección."
+    },
+    {
+     "name": "SidebarSection.unmountWhenClosed",
+     "type": "boolean",
+     "default": false,
+     "description": "No monta los hijos mientras la sección está plegada."
     },
     {
      "name": "SidebarItem.label",
@@ -3426,6 +3467,16 @@
      ],
      "default": "header",
      "description": "`header` es la cabecera de la aplicación (región banner). `div` para una barra que no lo es: un Shell anidado o una segunda ventana en la misma página."
+    },
+    {
+     "name": "regionProps",
+     "type": "Partial<Record<TitleBarRegion, PartAttributes>>",
+     "description": "Atributos de cada envoltura de región: `brand`, `center`, `actions` y `window`. La clase se suma a la propia."
+    },
+    {
+     "name": "dragRegion",
+     "type": "`data-${string}`",
+     "description": "Atributo de zona de arrastre (p. ej. `data-tauri-drag-region`). Se pone en la raíz y en cada envoltura de región, para que el relleno y los huecos también muevan la ventana."
     }
    ],
    "tokens": [

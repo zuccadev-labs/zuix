@@ -656,6 +656,15 @@
     font-variant-numeric: tabular-nums;
     color: var(--z-fg-subtle);
   }
+  /* `countWhen="folded"`: el contador solo se ve con la sección plegada. */
+  .z-sidebar__section[data-open] > .z-sidebar__head .z-sidebar__count[data-when="folded"] {
+    display: none;
+  }
+  .z-sidebar__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
   .z-sidebar__actions {
     display: flex;
     flex: 0 0 auto;

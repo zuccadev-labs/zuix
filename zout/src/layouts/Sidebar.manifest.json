@@ -49,6 +49,34 @@
       "description": "Reparte el alto libre."
     },
     {
+      "name": "SidebarSection.icon",
+      "type": "ReactNode",
+      "description": "Icono delante del título."
+    },
+    {
+      "name": "SidebarSection.countWhen",
+      "type": "enum",
+      "values": ["always", "folded"],
+      "default": "always",
+      "description": "`folded` muestra el contador solo con la sección plegada."
+    },
+    {
+      "name": "SidebarSection.chevron",
+      "type": "ReactNode | (open: boolean) => ReactNode",
+      "description": "Sustituye el chevron de plegado. Una función recibe si la sección está abierta."
+    },
+    {
+      "name": "SidebarSection.foldProps",
+      "type": "PartAttributes",
+      "description": "Atributos del botón de plegar: un `aria-label` o `title` distintos del título, anclas de un recorrido. `aria-expanded` y `aria-controls` los pone la sección."
+    },
+    {
+      "name": "SidebarSection.unmountWhenClosed",
+      "type": "boolean",
+      "default": false,
+      "description": "No monta los hijos mientras la sección está plegada."
+    },
+    {
       "name": "SidebarItem.label",
       "type": "string",
       "required": true,
