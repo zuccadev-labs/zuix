@@ -1341,15 +1341,15 @@
   }
   @starting-style {
     :where(.z-modal, .z-popover, .z-tooltip, .z-menu, .z-palette, .z-toast, .z-hovercard, .z-toggletip, .z-tour):where(
-        :not([data-state="closed"])
-      ) {
+      :not([data-state="closed"])
+    ) {
       opacity: 0;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
     :where(.z-modal, .z-popover, .z-tooltip, .z-menu, .z-palette, .z-toast, .z-hovercard, .z-toggletip, .z-tour):where(
-        :not([data-state="closed"])
-      ) {
+      :not([data-state="closed"])
+    ) {
       translate: 0 0;
       scale: 1;
     }
@@ -1418,20 +1418,20 @@
   @media (prefers-reduced-motion: reduce) {
     :is(.z-modal, .z-drawer, .z-palette)::backdrop,
     :is(
-        .z-modal,
-        .z-confirm,
-        .z-drawer,
-        .z-popover,
-        .z-tooltip,
-        .z-menu,
-        .z-palette,
-        .z-toast,
-        .z-listbox,
-        .z-hovercard,
-        .z-toggletip,
-        .z-tour,
-        .z-tour__ring
-      ),
+      .z-modal,
+      .z-confirm,
+      .z-drawer,
+      .z-popover,
+      .z-tooltip,
+      .z-menu,
+      .z-palette,
+      .z-toast,
+      .z-listbox,
+      .z-hovercard,
+      .z-toggletip,
+      .z-tour,
+      .z-tour__ring
+    ),
     :is(
         .z-modal,
         .z-confirm,
