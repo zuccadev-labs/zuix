@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.5.3] - 2026-12-13
+
 ### Añadido
 
 - Marca `zuccadev` (`brands/zuccadev.json`), la marca personal de zuccadev sacada de su letrero de neón: lienzo
