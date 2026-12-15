@@ -20,7 +20,8 @@
 # Se publican los tarballs de `pnpm pack` que probó `pnpm test:pack` (artefacto `tarballs` de ci.yml), nunca una carpeta.
 # `publish` no descarga el repositorio ni instala dependencias: solo los tarballs y npm. Después de publicar,
 # `attest` firma la procedencia de esos mismos tarballs (attestations de GitHub, verificables con
-# `gh attestation verify`) y `release` los adjunta al GitHub Release con sus huellas y su SBOM.
+# `gh attestation verify`) y `release` los adjunta al GitHub Release con sus huellas, su SBOM y el paquete de
+# Sigstore de esa firma (`zuix-X.Y.Z.sigstore.json`).
 #
 # Endurecimiento: acciones fijadas por SHA completo, `permissions: {}` por defecto y permisos por trabajo, sin
 # cachés en ningún trabajo (la verificación se llama con `release: true`), y ninguna expresión `${{ }}` en un `run:`.
@@ -240,6 +241,9 @@ jobs:
         with:
           node-version: 26
           package-manager-cache: false
+          # El registro explícito, como en la guía de publicación de confianza de npm. OpenSSF Scorecard lo usa además
+          # para reconocer este trabajo como publicación de paquetes (comprobación Packaging).
+          registry-url: https://registry.npmjs.org
       - name: npm admite la publicación de confianza
         run: |
           set -euo pipefail
@@ -317,14 +321,31 @@ jobs:
           path: pack
       - run: cd pack && sha256sum --check --strict SHA256SUMS
       - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        id: attest
         with:
           subject-path: pack/*.tgz
+      # El paquete de Sigstore (certificado, firma y entrada del registro de transparencia) también va al Release:
+      # quien descarga un tarball lo verifica sin la API de GitHub, y OpenSSF Scorecard lo cuenta como release firmada.
+      - name: Guardar el paquete de Sigstore
+        env:
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+          VERSION: ${{ needs.detect.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p provenance
+          cp "$BUNDLE" "provenance/zuix-$VERSION.sigstore.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: provenance
+          path: provenance
+          if-no-files-found: error
+          retention-days: 7
 
   # Etiqueta y GitHub Release sobre el commit publicado, con los cinco tarballs, sus huellas y el SBOM de cada
   # paquete. La etiqueta se crea por la API con GITHUB_TOKEN: no dispara workflows, y este solo escucha pushes a main.
   release:
     name: Etiqueta y GitHub Release
-    needs: [detect, publish]
+    needs: [detect, publish, attest]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -342,6 +363,10 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sbom
+          path: ${{ runner.temp }}/assets
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: provenance
           path: ${{ runner.temp }}/assets
       - name: Notas desde los CHANGELOG
         run: |
@@ -391,4 +416,4 @@ jobs:
           prerelease=()
           case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "zuix $VERSION" --notes-file "$NOTES" "${prerelease[@]}" \
-            "$ASSETS"/*.tgz "$ASSETS"/SHA256SUMS "$ASSETS"/*.cdx.json
+            "$ASSETS"/*.tgz "$ASSETS"/SHA256SUMS "$ASSETS"/*.cdx.json "$ASSETS"/*.sigstore.json
