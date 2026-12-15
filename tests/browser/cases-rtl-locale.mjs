@@ -210,5 +210,39 @@ export default function ({ assert, poll }) {
         await poll(async () => (await region(de).getAttribute("aria-label")) === "Seiteninhalt", "en alemán, «Seiteninhalt»");
       },
     },
+    {
+      name: "Idiomas (React) · Tree nombra su campo de renombrar en el idioma de LocaleProvider",
+      async run({ open }) {
+        // Abre el campo (F2) y lo deja abierto: el nombre cambia en sitio cuando llega el paquete del idioma.
+        const rename = async (page) => {
+          const notes = page.locator('[data-testid="c-tree"] [role=treeitem][data-value="notes"]');
+          await notes.focus();
+          await page.keyboard.press("F2");
+          const input = notes.locator(".z-tree__rename");
+          await input.waitFor();
+          return () => input.getAttribute("aria-label");
+        };
+        const en = await rename(await open("content"));
+        assert((await en()) === "Rename", "en inglés, «Rename»");
+        const es = await rename(await open("content", { query: "lang=es" }));
+        await poll(async () => (await es()) === "Renombrar", "en español, «Renombrar»");
+      },
+    },
+    {
+      name: "Idiomas (React) · el velo del cajón del Shell se nombra en el idioma de LocaleProvider",
+      async run({ open }) {
+        // Abre el cajón del inspector (a 1000 px no cabe acoplado) y lee el nombre del velo mientras sigue abierto.
+        const scrim = async (page) => {
+          await page.click('[data-testid="toggle-inspector"]');
+          const el = page.locator(".z-shell__scrim");
+          await el.waitFor();
+          return () => el.getAttribute("aria-label");
+        };
+        const en = await scrim(await open("overview", { width: 1000 }));
+        assert((await en()) === "Close panel", "en inglés, «Close panel»");
+        const es = await scrim(await open("overview", { width: 1000, query: "lang=es" }));
+        await poll(async () => (await es()) === "Cerrar el panel", "en español, «Cerrar el panel»");
+      },
+    },
   ];
 }

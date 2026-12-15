@@ -13,6 +13,7 @@ const messages: LocaleMessages<ZoutMessages> = {
     pager: "Páginas",
   },
   page: { content: "Conteúdo da página" },
+  shell: { closeOverlay: "Fechar o painel" },
 };
 
 const pt: LocalePack<typeof messages> = { id: "pt", messages };

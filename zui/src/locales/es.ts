@@ -1034,6 +1034,10 @@ const messages: LocaleMessages<ZuiMessages> = {
     noMatches: "Sin coincidencias",
     actions: "Mover elementos",
   },
+  tree: {
+    rename: "Renombrar",
+    loadError: "No se pudo cargar esta carpeta",
+  },
   treeDrag: {
     grabbed: "Moviendo {name}. Las flechas eligen el sitio, Intro lo suelta y Escape cancela.",
     before: "Antes de {name}",

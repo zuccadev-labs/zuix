@@ -1033,6 +1033,10 @@ const messages: LocaleMessages<ZuiMessages> = {
     noMatches: "Nenhuma correspondência",
     actions: "Mover itens",
   },
+  tree: {
+    rename: "Renomear",
+    loadError: "Não foi possível carregar esta pasta",
+  },
   treeDrag: {
     grabbed: "Movendo {name}. As setas escolhem o lugar, Enter solta e Esc cancela.",
     before: "Antes de {name}",

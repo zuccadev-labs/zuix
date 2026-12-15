@@ -92,4 +92,41 @@ export default async function ({ page, test, ok }) {
       }, before);
     }
   });
+
+  await test("Tree sin React: el campo de renombrar y el aviso de una carga fallida siguen el lang heredado", async () => {
+    try {
+      await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).loadLocale("es"));
+      // El ejemplo renombrable, con una rama más de carga diferida al final.
+      const lazy =
+        '<li role="treeitem" class="z-tree__item" aria-expanded="false" aria-selected="false" aria-level="1" tabindex="-1" data-value="lazy" data-has-children>' +
+        '<div class="z-tree__row" style="--z-tree-level:0"><span class="z-tree__toggle" data-state="closed" aria-hidden="true"></span>' +
+        '<span class="z-tree__label">Lazy</span></div></li>';
+      const markup = html("Tree", 1);
+      const at = markup.lastIndexOf("</ul>");
+      const box = await inject(`${markup.slice(0, at)}${lazy}${markup.slice(at)}`, "es");
+      const music = box.locator('[data-value="music"]');
+      await music.focus();
+      await page.keyboard.press("F2");
+      const input = music.locator(".z-tree__rename");
+      ok(
+        (await input.getAttribute("aria-label")) === "Renombrar",
+        `campo de renombrar en español: ${await input.getAttribute("aria-label")}`,
+      );
+      await page.keyboard.press("Escape");
+      await page.evaluate(async () => {
+        const tree = document.querySelector("#locale-box [role=tree]");
+        (await import("/zui/dist/zui.dom.js")).setTreeLoader(tree, () => Promise.reject(new Error("offline")));
+      });
+      await box.locator('[data-value="lazy"] > .z-tree__row').click();
+      await until(
+        async () => (await page.evaluate(() => window.__said.join(" | "))).includes("No se pudo cargar esta carpeta"),
+        "anuncia en español que la rama no cargó",
+      );
+    } finally {
+      await page.evaluate(() => {
+        for (const old of document.querySelectorAll("[data-locale-layer]")) old.remove();
+        window.__saidObserver?.disconnect();
+      });
+    }
+  });
 }

@@ -1035,6 +1035,10 @@ const messages: LocaleMessages<ZuiMessages> = {
     noMatches: "Aucune correspondance",
     actions: "Déplacer des éléments",
   },
+  tree: {
+    rename: "Renommer",
+    loadError: "Impossible de charger ce dossier",
+  },
   treeDrag: {
     grabbed: "Déplacement de {name}. Les flèches choisissent l’emplacement, Entrée dépose, Échap annule.",
     before: "Avant {name}",

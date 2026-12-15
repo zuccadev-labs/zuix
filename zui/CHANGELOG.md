@@ -16,6 +16,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   llegar al último evento (con Fin o bajando con el teclado). Al repintar, la pieza con el foco sale del documento un
   instante, WebKit maqueta la lista sin su relleno nuevo y recorta el desplazamiento a 0. El repintado guarda la
   posición antes y la devuelve después.
+- `Tree`: el nombre del campo de renombrar y el aviso de una rama que no carga seguían en inglés con cualquier idioma.
+  Ahora salen del idioma activo (espacio `tree` de `@zuccadev-labs/zuix-zui/locales/<id>`: «Renombrar», «No se pudo
+  cargar esta carpeta»), en React y sin framework. `renameLabel` y `loadErrorLabel` siguen mandando si se pasan.
 
 ## [0.5.3] - 2026-12-13
 

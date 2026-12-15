@@ -94,7 +94,7 @@
       "name": "renameLabel",
       "type": "string",
       "default": "Rename",
-      "description": "Nombre accesible del campo de renombrar."
+      "description": "Nombre accesible del campo de renombrar. Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
       "name": "loadChildren",
@@ -105,7 +105,7 @@
       "name": "loadErrorLabel",
       "type": "string",
       "default": "Couldn't load this folder",
-      "description": "Anuncio si la carga de una rama falla (la rama se vuelve a cerrar)."
+      "description": "Anuncio si la carga de una rama falla (la rama se vuelve a cerrar). Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
       "name": "draggable",

@@ -1,6 +1,6 @@
 "use client";
 // Textos de los layouts de zout en el idioma del LocaleProvider de zui. Los paquetes de zout (`./locales/<id>`) traen
-// los espacios de nombres `chatLayout` y `docsLayout`. Pasados a LocaleProvider (`messages`), salen desde el primer
+// los espacios de nombres `chatLayout`, `docsLayout` y `shell`. Pasados a LocaleProvider (`messages`), salen desde el primer
 // pintado; si no, cada layout los carga al montar.
 import { useEffect, useReducer } from "react";
 import { registerLocale, useLocale, type LocalePack } from "@zuccadev-labs/zuix-zui";

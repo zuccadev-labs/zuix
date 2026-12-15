@@ -13,6 +13,12 @@ export const INSPECTOR_BREAKPOINT = 1180;
 /** Ancho del shell (px) bajo el cual el rail deja de ocupar una columna y pasa al cajón de la sidebar. */
 export const RAIL_BREAKPOINT = 600;
 
+/** Textos del Shell: el nombre del velo que cierra el cajón abierto. */
+export interface ShellLabels {
+  closeOverlay: string;
+}
+export const SHELL_LABELS: ShellLabels = { closeOverlay: "Close panel" };
+
 /**
  * Modo que corresponde a un panel, esté abierto o no. `width` es el ancho medido del shell (`null` sin medir:
  * todo acoplado); `mode` es la preferencia del panel (`auto` o sin valor: decide el ancho).

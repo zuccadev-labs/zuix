@@ -26,6 +26,7 @@ import { announce } from "../core/announcer";
 import { compare, parseNumber } from "../core/compare";
 import {
   TREE_DRAG_LABELS,
+  TREE_LABELS,
   checkStates,
   dropSlots,
   rangeIds,
@@ -408,7 +409,7 @@ function loadTreeChildren(tree: HTMLElement, item: HTMLElement): void {
       restore();
       item.setAttribute("aria-expanded", "false");
       if (toggle) toggle.dataset.state = "closed";
-      announce(tree.dataset.loadErrorLabel ?? "Couldn't load this folder", { source: tree });
+      announce(tree.dataset.loadErrorLabel ?? localize("tree", TREE_LABELS, localeOf(tree)).loadError, { source: tree });
     },
   );
 }
@@ -495,7 +496,7 @@ export function renameTreeItem(item: HTMLElement): void {
   const input = document.createElement("input");
   input.className = "z-tree__rename";
   input.value = text(labelEl);
-  input.setAttribute("aria-label", tree.dataset.renameLabel ?? "Rename");
+  input.setAttribute("aria-label", tree.dataset.renameLabel ?? localize("tree", TREE_LABELS, localeOf(tree)).rename);
   labelEl.hidden = true;
   labelEl.after(input);
   let done = false;
