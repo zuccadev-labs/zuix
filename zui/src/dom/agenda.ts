@@ -173,9 +173,16 @@ function render(el: HTMLElement, moveFocus = false): void {
   // Una pieza con el foco que el parcheo mueve de sitio (la lista con ventana virtual al desplazarse) sale y vuelve
   // a entrar en el documento: el foco se le devuelve, como hace React al reordenar.
   const active = el.ownerDocument.activeElement;
+  // WebKit maqueta a mitad del parcheo al sacar del documento la pieza con el foco: en ese instante la lista aún no
+  // tiene su relleno nuevo, es más corta que su desplazamiento y el navegador lo recorta a 0 (la lista volvía arriba
+  // tras llegar al último evento con Fin). Se guarda antes y se devuelve después; los reinicios a propósito (otra
+  // vista u otro periodo) los hace syncAgenda más abajo.
+  const list = el.querySelector<HTMLElement>(".z-agendalist");
+  const listTop = list?.scrollTop ?? 0;
   patchChildren(el, tree.c ?? [], { event: entry.renderEvent });
   if (active instanceof HTMLElement && active !== el.ownerDocument.activeElement && active.isConnected && el.contains(active))
     active.focus({ preventScroll: true });
+  if (list?.isConnected && listTop > 0 && list.scrollTop !== listTop) list.scrollTop = listTop;
   el.append(...scripts);
   // Rango visible: z:rangechange y, con loadEvents, la carga de sus eventos (cancela la anterior).
   const range = `${entry.state.view}|${model.days[0]}|${model.days[model.days.length - 1]}|${entry.state.timeZone}`;

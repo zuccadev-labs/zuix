@@ -113,6 +113,9 @@ export default async function ({ page, test, ok, card, settle, browserName }) {
     ok((await shown()) === "10", `reposo: ${await shown()}`);
     await toggle.click();
     await settle();
+    // La opacidad cambia con una transición de 200 ms: con la máquina de la CI cargada no siempre acaba en el tiempo
+    // fijo de settle y se leía a medias. Se espera a que terminen las animaciones del propio Swap.
+    await toggle.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {}))));
     ok((await toggle.getAttribute("aria-pressed")) === "true", "Toggle no cambió");
     ok((await shown()) === "01", `activado: ${await shown()}`);
   });

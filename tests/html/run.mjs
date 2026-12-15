@@ -3,6 +3,7 @@
 // @zuccadev-labs/zuix-zui/dom y @zuccadev-labs/zuix-zout/dom. Sale con código ≠ 0 si algo falla. Capturas en tests/html/shots/<navegador>/.
 // Uso: node tests/html/run.mjs [filtro] [--repeat=N]      BROWSER=chromium|firefox|webkit|all (por defecto chromium)   NO_WEBGL=1 sin WebGL
 //   ZUIX_CASE_TIMEOUT=ms corta un caso colgado (por defecto 300000; un caso largo pide más con test(nombre, fn, { timeout })).
+//   El mismo límite vale entre casos: si el código de un archivo fuera de test() no avanza, la pasada se corta y dice tras qué caso.
 //   --repeat=N repite N veces la pasada completa de cada navegador, con una página nueva cada vez (los casos comparten página).
 // Los casos viven en tests/html/cases/*.mjs: cada archivo exporta `default async (ctx)` y registra casos
 // con ctx.test(nombre, fn, { timeout? }). ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable }.
@@ -99,11 +100,18 @@ for (const browserName of wanted) {
   // Un caso colgado (el motor deja de responder) se corta a los CASE_TIMEOUT ms (o su `timeout`) con su nombre, y la pasada termina
   // ahí: la página compartida ya no es fiable. Sin este límite, el job se quedaba mudo hasta el timeout de la CI.
   let hung = false;
+  // Vigilante entre casos: el código de un archivo que va fuera de test() (un page.evaluate de preparación, un goto)
+  // no tiene límite, y si el motor deja de responder ahí el job se quedaba mudo hasta que la CI lo cancelaba (dos
+  // horas y media en WebKit). `deadline` se mueve con cada caso: el límite del que está en marcha o, entre casos,
+  // CASE_TIMEOUT desde que terminó el último. Pasado, la pasada se corta y dice tras qué caso se quedó.
+  let deadline = Date.now() + CASE_TIMEOUT;
+  let lastDone = "(ninguno)";
   async function test(name, fn, { timeout = CASE_TIMEOUT } = {}) {
-    if (filter && !name.toLowerCase().includes(filter)) return;
+    if (filter && !filter.split("|").some((f) => name.toLowerCase().includes(f))) return;
     if (hung) return;
     notes = [];
     const started = Date.now();
+    deadline = started + timeout + 30000;
     let timer;
     try {
       await Promise.race([
@@ -128,15 +136,20 @@ for (const browserName of wanted) {
       await page.screenshot({ path: join(shots, `FAIL-${results.length}.png`) }).catch(() => {});
       results.push([
         false,
+        // Una acción que agota el tiempo (un clic tapado, un elemento que no llega a estar estable) lleva el registro
+        // de Playwright: dice qué esperaba y qué lo impidió. Sale siempre, recortado, porque un fallo que solo ocurre
+        // en la CI no se puede repetir en local para verlo; el resto de errores, en una línea (con DEBUG, enteros).
         `${name} — ${String(error.message)
           .split("\n")
-          .slice(0, process.env.DEBUG ? 30 : 1)
+          .slice(0, process.env.DEBUG ? 30 : /Call log:/.test(String(error.message)) ? 16 : 1)
           .join("\n")}`,
         notes,
       ]);
       await page.keyboard.press("Escape").catch(() => {});
     } finally {
       clearTimeout(timer);
+      deadline = Date.now() + CASE_TIMEOUT;
+      lastDone = name;
       // Progreso en vivo: si algo se cuelga, el registro dice cuál fue el último caso que terminó.
       const last = results.at(-1);
       console.log(`  ${last[0] ? "ok" : last[0] === null ? "n/v" : "FAIL"} ${name} (${Date.now() - started} ms)`);
@@ -151,7 +164,22 @@ for (const browserName of wanted) {
   await page.goto(url);
   await page.waitForFunction(() => customElements.get("z-icon"));
   const ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable };
-  for (const file of caseFiles) await (await import(pathToFileURL(join(here, "cases", file)).href)).default(ctx);
+  let watch;
+  const stalled = new Promise((resolve) => {
+    watch = setInterval(() => {
+      if (Date.now() > deadline) resolve(true);
+    }, 5000);
+  });
+  for (const file of caseFiles) {
+    const run = (async () => (await import(pathToFileURL(join(here, "cases", file)).href)).default(ctx))();
+    if (await Promise.race([run.then(() => false), stalled])) {
+      hung = true;
+      results.push([false, `${file}: se colgó fuera de un caso, después de «${lastDone}»; la pasada se corta aquí`, []]);
+      console.log(`  FAIL ${file}: se colgó fuera de un caso, después de «${lastDone}»`);
+      break;
+    }
+  }
+  clearInterval(watch);
   if (!hung) {
     await page.mouse.move(5, 5);
     await page.screenshot({ path: join(shots, "page-dark.png"), fullPage: true }).catch(() => {});
