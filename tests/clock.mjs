@@ -1,4 +1,4 @@
-// Fecha del navegador en las dos suites (tests/html y tests/browser).
+// Fecha del navegador en las suites de pruebas (tests/html, tests/browser y el rastreo de tests/site).
 //   Un caso que depende del día (un Calendar sin `data-today`, «Hoy», preajustes relativos) puede pasar un día y
 //   fallar al siguiente: la CI corre en UTC y a veces cruza la medianoche. `ZUIX_NOW` reproduce en local otro
 //   día: `TZ=UTC ZUIX_NOW=2026-12-01T01:00:00Z node tests/html/run.mjs Calendar`.
@@ -23,4 +23,24 @@ export async function shiftClock(page) {
     }
     globalThis.Date = ShiftedDate;
   }, now - Date.now());
+}
+
+/**
+ * Adelanta `Date` en todas las páginas de un contexto. El rastreo del sitio lo usa para que el navegador nunca esté
+ * en el día en que se compiló: una página que pinta «hoy» en el servidor sin fijarlo (un `today` que falta) da un
+ * error de hidratación de React. Sin esto, solo se veía cuando la CI cruzaba la medianoche entre el build y el rastreo.
+ */
+export async function shiftContextDays(context, days) {
+  await context.addInitScript((offset) => {
+    const RealDate = Date;
+    class ShiftedDate extends RealDate {
+      constructor(...args) {
+        super(...(args.length ? args : [RealDate.now() + offset]));
+      }
+      static now() {
+        return RealDate.now() + offset;
+      }
+    }
+    globalThis.Date = ShiftedDate;
+  }, days * 86_400_000);
 }
