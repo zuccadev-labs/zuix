@@ -93,6 +93,7 @@ puestos directamente en el `Shell` no desplazan, y lo que no cabe queda cortado 
 | Contenido principal | El `Shell` pinta un `<main>`. Con shells anidados o varios en la página, `mainAs="div"` o `"section"` en los que no son el principal |
 | Saltar al contenido | `skipLinkLabel` añade un enlace que aparece al enfocarlo y lleva al área principal (WCAG 2.4.1). Es opcional: sin la prop no hay enlace |
 | Jerarquía de títulos | `PageHeader` usa `h1` y `PageSection` `h2`; `headingLevel` los cambia cuando la página vive dentro de otra |
+| Títulos de panel | En `PaneHeader` y `PaneLayout` el título es texto y no entra en el esquema de encabezados. Con `headingLevel` (de 2 a 6) es un encabezado de ese nivel y con tamaño de título. Sin React, el mismo marcado: `<h3 class="z-paneheader__title">` |
 
 ## Comportamiento responsive
 
@@ -125,6 +126,25 @@ const [detailsOpen, setDetailsOpen] = useState(true);
   closeWhenOverlay
   sidebar={{ label: "Navigation", open: navOpen, onOpenChange: setNavOpen, content: <Sidebar>…</Sidebar> }}
   inspector={{ label: "Details", open: detailsOpen, onOpenChange: setDetailsOpen, content: <SidePanel title="Details">…</SidePanel> }}
+### Un cajón que empieza cerrado
+
+En React, `open` lo lleva la aplicación: el `Shell` no cierra un panel por pasar a cajón. Para que en un móvil el
+inspector no tape la pantalla al entrar, ciérralo en `onModeChange`, que avisa antes del primer pintado y en cada
+cambio de modo. El panel sigue en `auto`: al volver a caber se acopla y, si quieres, se reabre.
+
+```tsx
+const [inspectorOpen, setInspectorOpen] = useState(true);
+const lastMode = useRef<ShellPanelMode | null>(null);
+
+const onModeChange = useCallback(({ inspector }: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => {
+  if (inspector !== lastMode.current) setInspectorOpen(inspector === "docked");
+  lastMode.current = inspector;
+}, []);
+
+<Shell
+  inspector={{ label: "Inspector", content: <Inspector />, open: inspectorOpen }}
+  onModeChange={onModeChange}
+  onCloseOverlay={() => setInspectorOpen(false)}
 >
   …
 </Shell>
@@ -150,6 +170,8 @@ const onModeChange = (next: { sidebar: ShellPanelMode; inspector: ShellPanelMode
 En el modo sin framework es el comportamiento por defecto y no tiene atributo: un panel que pasa a cajón se
 cierra y recupera su estado al volver a caber, salvo que la aplicación cancele `z:modechange` (ver
 [Eventos](#eventos)).
+Sin framework no hace falta: un panel que pasa a cajón se cierra solo, también al medir por primera vez, y
+recupera cómo estaba al volver a caber. `preventDefault()` en `z:modechange` lo desactiva (ver [Eventos](#eventos)).
 
 Un panel con `adaptive` (ajustes por clase de tamaño) deja de usar los cortes en px: cada clase dice si es
 `docked`, `drawer` o `rail` (acoplado y con la `Sidebar` plegada a iconos), o si se oculta. El `Shell` escribe la

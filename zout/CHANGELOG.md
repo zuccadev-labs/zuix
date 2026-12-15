@@ -16,6 +16,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `ShellPanel.onOpenChange`: el `Shell` pide por ahí abrir o cerrar un panel controlado. Lo llama
   `closeWhenOverlay` al cambiar de modo, y el velo y Escape con `false` al cerrar el cajón (además de
   `onCloseOverlay`). Sin `open`, el panel lo lleva el propio `Shell` cuando hay `closeWhenOverlay`.
+- `PaneHeader` y `PaneLayout`: `headingLevel` (de 2 a 6) pinta el título del panel como encabezado de ese nivel, con
+  tamaño de título. Sin la prop sigue siendo texto, como hasta ahora. Sin React, el marcado es
+  `<h3 class="z-paneheader__title">`.
 
 ### Cambiado
 
@@ -28,6 +31,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `page.content` de `@zuccadev-labs/zuix-zout/locales/<id>`: «Contenido de la página», «Conteúdo da página»,
   «Contenu de la page», «Seiteninhalt»). Antes era siempre «Page content». `Page` pasa a un módulo de cliente; el
   resto de piezas de página (`Container`, `Stack`, `Grid`, `PageHeader`, `PageSection`) sigue sin hooks.
+- `PaneHeader`: el título ya no se corta con puntos suspensivos. Si no cabe, pasa a otra línea y la cabecera crece.
+
+### Corregido
+
+- `Navbar`: plegada, una barra apenas más ancha la pasaba a una fila que no cabía, porque medía la lista en vertical,
+  como está en el cajón. Ahora la mide en horizontal, como quedaría en la fila.
+- `Navbar`: vuelve a medir cuando cambia su contenido sin que cambie su ancho (una fuente que llega tarde, unas
+  acciones que se cargan después). Antes, en fila, eso no se notaba y la barra desbordaba.
 
 ### Corregido
 
@@ -42,6 +53,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `Sidebar` se estira con la tabla más larga) y da el CSS para una app de pantalla completa.
 - La guía de zout dice quién desplaza dentro del `Shell`: el área principal no desplaza y `Page` sí, así que el
   contenido de cada pantalla va dentro de un `Page`.
+- Documentado cómo hacer que el inspector del `Shell` empiece cerrado cuando pasa a cajón (con `onModeChange`), sin
+  quitarle el modo `auto`.
 
 ## [0.5.3] - 2026-12-13
 

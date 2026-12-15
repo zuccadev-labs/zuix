@@ -91,6 +91,8 @@ export interface PaneLayoutProps {
   onMaximizedChange?: (id: string | null) => void;
   /** Nuevo alto del panel acoplado de `id` al redimensionarlo. */
   onDockSizeChange?: (id: string, size: number) => void;
+  /** Nivel de encabezado del título de cada panel (`h2`…`h6`). Sin valor, el título es texto, como en `PaneHeader`. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
 }
 
@@ -114,6 +116,7 @@ export function PaneLayout({
   maximizedId,
   onMaximizedChange,
   onDockSizeChange,
+  headingLevel,
   className,
 }: PaneLayoutProps) {
   const labels = { ...LABELS, ...labelsProp };
@@ -334,6 +337,7 @@ export function PaneLayout({
                   <PaneHeader
                     title={info?.title ?? node.id}
                     titleId={titleId}
+                    headingLevel={headingLevel}
                     icon={info?.icon}
                     subtitle={info?.subtitle}
                     focused={count > 1 ? focused === node.id : undefined}

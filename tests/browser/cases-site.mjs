@@ -11,6 +11,54 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
 
   return [
     {
+      // Una captura de página entera de Chrome cambia el ancho a mitad (sin barra de desplazamiento, a 1440…). Desde el
+      // cajón, cada ensanche vuelve a medir: la fila se mide con la lista en horizontal, no con la del cajón, y nunca
+      // queda en fila desbordando.
+      name: "Navbar: tras ensanchar poco a poco o pasar por 1440 px, en 390 no queda en fila desbordando (React)",
+      async run({ open }) {
+        const page = await screen(open, { width: 390, height: 800 });
+        const nav = `${t("s-navbar")} .z-navbar`;
+        const collapsed = async () => (await page.locator(nav).getAttribute("data-collapsed")) !== null;
+        const overflow = () => page.locator(`${nav} .z-navbar__inner`).evaluate((el) => el.scrollWidth - el.clientWidth);
+        const frames = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+        await poll(collapsed, "plegado en estrecho");
+        for (let width = 400; width <= 700; width += 20) {
+          await page.setViewportSize({ width, height: 800 });
+          await frames();
+          const over = await overflow();
+          assert((await collapsed()) || over <= 1, `en fila a ${width} px y desborda ${over} px`);
+        }
+        for (const settle of [true, false]) {
+          await page.setViewportSize({ width: 1440, height: 800 });
+          if (settle) await poll(async () => !(await collapsed()), "en fila a 1440");
+          await page.setViewportSize({ width: 390, height: 800 });
+          await poll(collapsed, "plegado de nuevo a 390");
+          await frames();
+          assert(await collapsed(), "sigue plegado a 390 tras unos fotogramas");
+        }
+      },
+    },
+    {
+      // En fila, la lista es `display: contents` y no tiene caja que observar: un cambio de contenido sin cambio de ancho
+      // (una fuente que llega tarde, acciones que se cargan después) tiene que volver a medir la barra.
+      name: "Navbar: vuelve a medir cuando el contenido crece o mengua sin cambiar el ancho (React)",
+      async run({ open }) {
+        const page = await screen(open, { width: 1440, height: 800 });
+        const nav = `${t("s-navbar")} .z-navbar`;
+        await poll(async () => (await page.locator(nav).getAttribute("data-collapsed")) === null, "en fila a 1440");
+        await page.locator(`${nav} .z-navbar__actions`).evaluate((el) => {
+          const wide = document.createElement("span");
+          wide.className = "test-wide";
+          wide.style.display = "inline-block";
+          wide.style.inlineSize = "1600px";
+          el.append(wide);
+        });
+        await poll(async () => (await page.locator(nav).getAttribute("data-collapsed")) !== null, "se pliega al crecer el contenido");
+        await page.locator(`${nav} .test-wide`).evaluate((el) => el.remove());
+        await poll(async () => (await page.locator(nav).getAttribute("data-collapsed")) === null, "vuelve a la fila al menguar");
+      },
+    },
+    {
       name: "NavigationMenu: panel popover con aria-expanded, Escape devuelve el foco y salir lo cierra (React)",
       async run({ open }) {
         const page = await screen(open);
