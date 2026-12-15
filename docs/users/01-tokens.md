@@ -92,11 +92,119 @@ identidad declara la suya: `dazlabs` usa DM Sans también en los titulares; `zut
 titulares y Hanken Grotesk en el texto (las cargan `@fontsource-variable/unbounded` y
 `@fontsource-variable/hanken-grotesk`, más `@fontsource-variable/jetbrains-mono` para el código).
 
-Los tokens solo declaran la pila (`font-display`, `font-sans`, `font-mono`), con alternativas del sistema
-detrás: los paquetes no incluyen archivos de fuente. Cargarlas es cosa de la aplicación, por ejemplo con
-`@fontsource-variable/geist` y `@fontsource-variable/geist-mono` o con sus `.woff2` autoalojados; sin ellas,
-el texto cae en `ui-sans-serif`, `system-ui` y `ui-monospace`. El sitio de documentación autoaloja las de su
+Los tokens declaran la pila (`font-display`, `font-sans`, `font-mono`), con alternativas del sistema detrás.
+Sin cargar los archivos de fuente, el texto cae en `ui-sans-serif`, `system-ui` y `ui-monospace`: cómo
+cargarlos está en [Cargar las fuentes](#cargar-las-fuentes). El sitio de documentación autoaloja las de su
 marca (ver [zudocs](./05-zudocs.md#fuentes)).
+
+### Cargar las fuentes
+
+Cada marca tiene una hoja opcional con sus `@font-face`: `@zuccadev-labs/zuix-tokens/fonts/<marca>.css`. Se
+importa junto a los tokens:
+
+```css
+@import "@zuccadev-labs/zuix-tokens/css/dazlabs.css";
+@import "@zuccadev-labs/zuix-tokens/fonts/dazlabs.css";
+```
+
+Por el paraguas es `@zuccadev-labs/zuix/tokens/fonts/<marca>.css`. Sin bundler se enlaza
+`node_modules/@zuccadev-labs/zuix-tokens/dist/fonts/<marca>.css`: los `.woff2` van en `dist/fonts/files/`,
+con rutas relativas a la hoja.
+
+| Marca | Familias | `.woff2`, latin | `.woff2`, latin y latin-ext |
+|---|---|---|---|
+| `dazlabs` | DM Sans (texto y titulares), JetBrains Mono | 77 kB | 111 kB |
+| `zenith` | Geist Variable, Geist Mono Variable | 53 kB | 84 kB |
+| `zuccadev` | Hanken Grotesk Variable, Unbounded Variable (titulares), JetBrains Mono Variable | 126 kB | 279 kB |
+| `zutool` | Plus Jakarta Sans Variable (texto y titulares), JetBrains Mono Variable | 68 kB | 105 kB |
+
+Los pesos son los de los archivos de `@fontsource-variable` 5.3.1.
+
+Qué trae cada hoja:
+
+- Solo la primera familia de cada pila, la que pide la marca. `zutool` nombra Inter Variable detrás de Plus
+  Jakarta Sans como alternativa; no se incluye.
+- Fuentes variables (un archivo cubre todos los pesos), estilo normal. La cursiva la sintetiza el navegador.
+- Dos subconjuntos por familia, `latin` y `latin-ext`, cada uno con su `unicode-range`: el navegador solo
+  descarga el segundo si la página tiene un carácter de ese rango («ą», «ő»). Con texto en español solo baja
+  el primero.
+- `font-display: swap`: el texto se pinta enseguida con la fuente del sistema y cambia cuando llega la de la
+  marca.
+- El nombre de familia de cada `@font-face` es el mismo que usan los tokens (`"DM Sans"`, `"Geist Variable"`):
+  no hay que tocar ningún token.
+
+Los archivos salen de los paquetes `@fontsource-variable/<familia>` de npm al generar los tokens; cada familia
+lleva su licencia SIL OFL 1.1 en `dist/fonts/licenses/`. Una familia que no exista en `@fontsource-variable`
+no entra en la hoja, y `pnpm tokens` lo avisa.
+
+Quien prefiera cargarlas por su cuenta (otro CDN, otros subconjuntos, la cursiva) no importa la hoja y declara
+sus `@font-face` con el mismo nombre de familia que la pila de la marca.
+
+## Acento por aplicación
+
+Varias aplicaciones con la misma marca pueden distinguirse por el color de acento sin salir de ella. La marca
+declara sus acentos con nombre en `accents`, con un color por tema (literal o `{p.primitivo}`):
+
+```json
+{
+  "name": "acme",
+  "accents": {
+    "inventory": { "dark": "#22C55E", "light": "#15803D", "solid": { "dark": "#15803D" } }
+  }
+}
+```
+
+Y la aplicación lo elige con `data-accent`, en `<html>` o en un contenedor:
+
+```html
+<html data-brand="acme" data-accent="inventory">
+<section data-accent="inventory">…</section>
+```
+
+El color del ejemplo es inventado. En un descendiente funciona igual que en `<html>`: un panel puede llevar
+otro acento que el resto de la página.
+
+Poner `--z-accent` a mano no basta: las variables que se calculan a partir de él (`accent-text`,
+`button-primary-bg`, `focus-ring`…) ya están resueltas en `:root` y un descendiente las hereda calculadas.
+Por eso el build genera, para cada acento y tema, un bloque `[data-accent="<nombre>"]` que vuelve a declarar
+todos los tokens que dependen del acento: la familia (`accent`, `accent-hover`, `accent-solid`,
+`accent-solid-hover`, `accent-text`, `accent-soft`, `accent-ring`), `fg-on-accent` y lo que se calcula con
+ellos (`focus-ring`, `button-primary-*`, `button-tonal-*`, `card-hue`, `card-tinted-bg`, `calendar-now`,
+`heatmap-*`…). La lista sale del grafo de referencias del contrato, no de una lista escrita a mano. Los valores
+de la familia de cada acento, con el `fg-on-accent` elegido, están en `tokens.json` (`brands.<marca>.accents`).
+
+Cómo se deriva cada token:
+
+| Token | Valor con un acento con nombre |
+|---|---|
+| `accent` | El color del acento en ese tema |
+| `accent-solid`, `accent-text` | La fórmula de la marca para su acento principal en ese tema; `solid` o `text` del acento la sustituyen |
+| `accent-hover`, `accent-solid-hover`, `accent-soft`, `accent-ring` | La fórmula de la marca o, si la marca les da un valor fijo (un primitivo), la del contrato |
+| `fg-on-accent` | El de la marca, blanco o el `fg` oscuro de la marca: el primero con el que pasa todo el contraste |
+
+El contraste de cada acento se mide en el build con los mismos pares que el acento principal: la matriz de
+texto sobre superficies, los pares declarados (`fg-on-accent` sobre `accent-solid` y sobre los demás
+`-solid`, `accent-text` sobre `accent-soft`), los que usan las hojas de `zui` y `zout`, y los 3:1 de bordes,
+indicadores y anillo de foco. Si un acento no llega, `pnpm tokens` falla con el acento, el tema y los pares:
+
+```
+✗ acme: acento "inventory", tema dark: <n> pares no llegan a su mínimo ni con fg-on-accent blanco ni con el fg oscuro de la marca (el mejor, #ffffff):
+    fg-on-accent sobre accent-solid: <razón> (mín. 4.5)
+    …
+    Ajusta el color del acento en ese tema o declara "solid" o "text" para ese tema.
+```
+
+Un acento claro en el tema oscuro casi siempre necesita su `solid`, igual que el acento principal de las
+marcas incluidas: `fg-on-accent` lo comparten todos los fondos `-solid`, así que pasar a texto oscuro no suele
+ser una salida.
+
+`data-accent` solo acepta los acentos que declara la marca activa; un nombre que la marca no tiene no cambia
+nada. En el [modo compat](./10-compatibilidad.md#modo-compat) los bloques del acento salen con las mezclas
+de color ya calculadas, como el resto de los tokens.
+
+Lo probé en Chromium, Firefox y WebKit con una marca de prueba, en `<html>` y en un descendiente y en los dos
+temas. Ninguna marca incluida declara acentos todavía. El modo compat con acentos solo lo cubren pruebas
+unitarias; no lo he abierto en un navegador antiguo. Un color arbitrario en `--z-accent` no está soportado: no pasa por la validación de contraste.
 
 ## Temas y preferencias del sistema
 
@@ -124,6 +232,7 @@ los tokens ([Accesibilidad](./09-accesibilidad.md)).
 | `docusaurus.css` | `…/docusaurus.css` | Mapa a las variables del tema clásico de Docusaurus |
 | `tokens.json` | `…/tokens.json` | Todo el contrato, para herramientas y agentes |
 | `dtcg/<marca>.<tema>.tokens.json` | `…/dtcg/<archivo>` | Formato Design Tokens (DTCG 2025.10), un archivo autocontenido por marca y tema |
+| `fonts/<marca>.css` | `…/fonts/<marca>.css` | Los `@font-face` de la marca, con sus `.woff2` ([Cargar las fuentes](#cargar-las-fuentes)) |
 | `compat/<proyecto>.css` | `…/compat/<proyecto>.css` | Capa de compatibilidad: variables antiguas de un proyecto como alias de tokens ([Migración](./07-migracion.md)) |
 
 ### Tailwind 4
@@ -158,6 +267,7 @@ otra herramienta que lea el formato; no los he importado en ninguna.
 - un par que usan de verdad las hojas de `zui` y `zout` no llega a su mínimo: 4.5:1 en texto, 3:1 en iconos,
   indicadores y bordes de control. Los pares se leen de las propias hojas;
 - el anillo de foco o el borde de un control no llegan a 3:1 contra lo que los rodea;
+- un acento con nombre no llega a cualquiera de los mínimos anteriores ([Acento por aplicación](#acento-por-aplicación));
 - una capa de compatibilidad deja una variable antigua sin destino.
 
 Las superficies translúcidas se componen sobre el fondo de la aplicación, incluidos los extremos de su

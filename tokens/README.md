@@ -4,7 +4,8 @@ The single source of design values for the zuix suite: color, material, typograp
 elevation, motion, layers and layout measures. Icons, components and layouts read from here. A brand is one
 JSON file; switching brands does not touch any component.
 
-It has no dependencies and no runtime JavaScript: it publishes CSS and JSON.
+It has no dependencies and no runtime JavaScript: it publishes CSS and JSON, plus the font files of each
+brand.
 
 ## Install
 
@@ -55,12 +56,49 @@ Brand and status colors come in three flavors. Mixing them up is the usual way t
 | Colored text and links | `--z-accent-text`, `--z-success-text`, `--z-warning-text`, `--z-danger-text`, `--z-info-text` | 4.5:1 on every surface and on its own `-soft` background |
 | Background with text on top | `--z-accent-solid`, `--z-success-solid`, `--z-warning-solid`, `--z-danger-solid`, `--z-info-solid` | 4.5:1 with `--z-fg-on-accent` in both themes |
 
+## Named accents
+
+A brand can declare named accents, so that each application keeps the brand and gets its own accent color:
+
+```json
+"accents": {
+  "inventory": { "dark": "#22C55E", "light": "#15803D", "solid": { "dark": "#15803D" } }
+}
+```
+
+```html
+<html data-accent="inventory">
+<section data-accent="inventory">…</section>
+```
+
+It works on `<html>` and on any container. For each accent and theme the build emits a
+`[data-accent="<name>"]` block that redeclares every token derived from the accent (`accent-*`,
+`fg-on-accent`, `focus-ring`, `button-primary-*`, `card-hue`…), because variables computed on `:root` are
+not recomputed in a descendant. `accent-solid` and `accent-text` follow the brand's own formula unless the
+accent sets `solid` or `text`; `fg-on-accent` is the brand's, white or the brand's dark `fg`, whichever
+passes. The contrast of every accent is checked with the same pairs as the main accent, and the build fails
+if one falls short. Setting an arbitrary `--z-accent` by hand is not supported.
+
+## Fonts
+
+Each brand has an optional stylesheet with its `@font-face` rules and the variable `.woff2` files inside the
+package (latin and latin-ext subsets, `font-display: swap`, SIL OFL 1.1 licenses in `dist/fonts/licenses/`):
+
+```css
+@import "@zuccadev-labs/zuix-tokens/css/dazlabs.css";
+@import "@zuccadev-labs/zuix-tokens/fonts/dazlabs.css";
+```
+
+The family names match the token stacks, so nothing else changes. Without it, text falls back to the
+system fonts; you can also load the fonts yourself under the same family names.
+
 ## Entry points
 
 | Entry | Contents |
 |---|---|
 | `@zuccadev-labs/zuix-tokens/tokens.css` | All brands: the default one on `:root`, the others under `data-brand` |
 | `@zuccadev-labs/zuix-tokens/css/<brand>.css` | A single brand on `:root` |
+| `@zuccadev-labs/zuix-tokens/fonts/<brand>.css` | The `@font-face` rules of a brand, with its `.woff2` files (optional) |
 | `@zuccadev-labs/zuix-tokens/tailwind.css` | Bridge to Tailwind 4 utilities (`@theme inline`) |
 | `@zuccadev-labs/zuix-tokens/docusaurus.css` | Map to the variables of the Docusaurus classic theme |
 | `@zuccadev-labs/zuix-tokens/tokens.json` | The whole contract, for tools and agents |
@@ -82,9 +120,9 @@ An application reads semantic and component tokens, never primitives.
 ## Brands and validation
 
 `dazlabs` (default), `zutool`, `zenith` and `zuccadev`, each in a dark and a light theme. The build
-validates every brand and theme: the schema, the required tokens, and WCAG 2.2 contrast — every text token on every surface
-(4.5:1), the color pairs the component stylesheets actually use, and control borders and the focus ring
-(3:1). A pair below its minimum fails the build.
+validates every brand, named accent and theme: the schema, the required tokens, and WCAG 2.2 contrast — every
+text token on every surface (4.5:1), the color pairs the component stylesheets actually use, and control
+borders and the focus ring (3:1). A pair below its minimum fails the build.
 
 The tokens also react to system preferences: `pointer: coarse` raises the touch target to 40 px,
 `prefers-contrast: more` makes glass opaque and strengthens borders, and `forced-colors` removes the

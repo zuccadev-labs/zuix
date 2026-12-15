@@ -235,7 +235,7 @@ assert.equal(zui.Button, Button); assert.equal(zout.Stack, Stack); assert.equal(
 const html = renderToStaticMarkup(h(Stack, null, h(Button, { variant: "primary", icon: "plus" }, "New")));
 assert.ok(html.includes("z-btn--primary") && html.includes("<path"), "render con icono a través del paraguas");
 assert.ok(iconSvg("plus").includes("<path")); assert.equal(typeof zuiDom.init, "function"); assert.equal(typeof zoutDom.init, "function");
-for (const f of ["styles.css", "tokens.css", "styles.compat.css", "tokens.compat.css"]) import.meta.resolve("@zuccadev-labs/zuix/" + f);
+for (const f of ["styles.css", "tokens.css", "styles.compat.css", "tokens.compat.css", "tokens/fonts/dazlabs.css"]) import.meta.resolve("@zuccadev-labs/zuix/" + f);
 console.log("ok");
 `,
     },
@@ -333,6 +333,8 @@ const specs = [
   "@zuccadev-labs/zuix-zout", "@zuccadev-labs/zuix-zout/dom", "@zuccadev-labs/zuix-zout/styles.css", "@zuccadev-labs/zuix-zout/manifest.json", "@zuccadev-labs/zuix-zout/html.json", "@zuccadev-labs/zuix-zout/dist/zout.css", "@zuccadev-labs/zuix-zout/dist/zout.dom.js", "@zuccadev-labs/zuix-zout/styles.compat.css", "@zuccadev-labs/zuix-zout/dist/zout.compat.css",
   "@zuccadev-labs/zuix-tokens/tokens.css", "@zuccadev-labs/zuix-tokens/tokens.json", "@zuccadev-labs/zuix-tokens/css/dazlabs.css",
   "@zuccadev-labs/zuix-tokens/tokens.compat.css", "@zuccadev-labs/zuix-tokens/css/zenith.compat.css",
+  "@zuccadev-labs/zuix-tokens/fonts/dazlabs.css", "@zuccadev-labs/zuix-tokens/fonts/files/dm-sans-latin-wght-normal.woff2",
+  "@zuccadev-labs/zuix-tokens/fonts/licenses/dm-sans.txt",
 ];
 for (const s of specs) {
   const file = resolve(s);
