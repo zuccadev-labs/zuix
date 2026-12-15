@@ -1,5 +1,5 @@
 // @zuccadev-labs/zuix-tokens: lectura y composición de color, contraste WCAG, validador de esquemas, lector de
-// reglas CSS, resolución de referencias y determinismo de la generación.
+// reglas CSS, resolución de referencias, acentos con nombre, hojas de fuentes y determinismo de la generación.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -7,9 +7,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { build, expandToken, loadAll } from "../../tokens/src/build.mjs";
+import { accentBlocks, assets, build, expandToken, loadAll, resolveAccents } from "../../tokens/src/build.mjs";
 import { canvasCandidates, contrast, flatten, luminance, over, parseColor, splitTop, toHex } from "../../tokens/src/color.mjs";
 import { mdCode, scan } from "../../tokens/src/compat.mjs";
+import { brandFonts, firstFamily, fontFaces, fontSlug } from "../../tokens/src/fonts.mjs";
 import { parseRules } from "../../tokens/src/pairs.mjs";
 import { validate } from "../../tokens/src/schema.mjs";
 
@@ -290,6 +291,15 @@ describe("generación (build)", () => {
     assert.doesNotMatch(css, /\{[a-z0-9.-]+\}\s*;/i);
     assert.doesNotMatch(css, /undefined|\[object Object\]|NaN/);
   });
+  test("las fuentes copiadas en tokens/dist son las de @fontsource-variable, byte a byte", () => {
+    build();
+    assert.ok(Object.keys(assets).length > 0);
+    for (const [file, from] of Object.entries(assets)) {
+      assert.ok(existsSync(join(tokensDir, file)), `${file} no existe: ejecuta pnpm tokens`);
+      assert.ok(readFileSync(join(tokensDir, file)).equals(readFileSync(from)), `tokens/${file} está desactualizado: ejecuta pnpm tokens`);
+    }
+    for (const b of loadAll().brands) assert.ok(`dist/fonts/${b.name}.css` in build(), b.name);
+  });
   test("tokens.json es JSON válido con todas las marcas", () => {
     const json = JSON.parse(build()["dist/tokens.json"]);
     assert.deepEqual(
@@ -307,6 +317,165 @@ describe("generación (build)", () => {
       env: { ...process.env, ZUIX_COMPAT_OFFLINE: "1" },
     });
     assert.equal(r.status, 0, r.stderr || r.stdout);
+  });
+});
+
+describe("acentos con nombre (accents y data-accent)", () => {
+  const { brands } = loadAll();
+  // Marca de prueba: una marca real con acentos inventados para la prueba (no son los de ninguna aplicación).
+  const withAccents = (name, accents) => ({ ...structuredClone(brands.find((b) => b.name === name)), accents });
+  const green = { dark: "#22C55E", light: "#15803D", solid: { dark: "#15803D" } };
+
+  test("las marcas publicadas resuelven sus acentos sin problemas", () => {
+    for (const brand of brands) assert.deepEqual(resolveAccents(brand).problems, [], brand.name);
+  });
+  test("un acento que cumple: redeclara la familia del acento y lo que depende de ella, nada más", () => {
+    const { accents, problems } = resolveAccents(withAccents("zuccadev", { app: green }));
+    assert.deepEqual(problems, []);
+    assert.equal(accents.length, 1);
+    const { tokens, variants } = accents[0];
+    for (const name of ["accent", "accent-hover", "accent-solid", "accent-solid-hover", "accent-text", "accent-soft", "accent-ring"])
+      assert.ok(tokens.includes(name), name);
+    for (const name of [
+      "fg-on-accent",
+      "focus-ring",
+      "button-primary-bg",
+      "button-primary-fg",
+      "button-tonal-fg",
+      "card-hue",
+      "card-tinted-bg",
+    ])
+      assert.ok(tokens.includes(name), name);
+    for (const name of ["fg", "canvas", "surface", "success", "danger-solid", "control-border", "radius-md"])
+      assert.ok(!tokens.includes(name), name);
+    assert.equal(expandToken("accent", variants.dark, "dark"), "#22C55E");
+    assert.equal(expandToken("accent-solid", variants.dark, "dark"), "#15803D");
+    assert.equal(expandToken("accent", variants.light, "light"), "#15803D");
+  });
+  test("el CSS va en el propio elemento y en un descendiente, en los dos temas y con el tema del sistema", () => {
+    const css = accentBlocks(withAccents("zuccadev", { app: green }), [":root"]);
+    for (const sel of [
+      ':root[data-accent="app"]',
+      ':root [data-accent="app"]',
+      ':root[data-theme="light"][data-accent="app"]',
+      ':root[data-theme="light"] [data-accent="app"]',
+      ':root:not([data-theme])[data-accent="app"]',
+      ':root:not([data-theme]) [data-accent="app"]',
+    ])
+      assert.ok(css.includes(sel), sel);
+    assert.match(css, /@media \(prefers-color-scheme: light\)/);
+    assert.match(css, /--z-accent: #22C55E;/);
+    assert.match(css, /--z-button-primary-bg: var\(--z-accent-solid\);/);
+    assert.match(css, /--z-focus-ring: 0 0 0 2px var\(--z-canvas\), 0 0 0 4px var\(--z-accent-ring\);/);
+    assert.doesNotMatch(css, /\{[a-z0-9.-]+\}\s*;|undefined|NaN/i);
+    assert.doesNotMatch(css, /--z-(fg|canvas|surface|success):/);
+  });
+  test("con varias raíces (la marca por defecto en tokens.css) cada una lleva sus selectores", () => {
+    const css = accentBlocks(withAccents("zuccadev", { app: green }), [":root:not([data-brand])", ':root[data-brand="zuccadev"]']);
+    assert.ok(css.includes(':root:not([data-brand]) [data-accent="app"]'));
+    assert.ok(css.includes(':root[data-brand="zuccadev"][data-theme="light"] [data-accent="app"]'));
+  });
+  test("un valor fijo de la marca para la familia del acento no se hereda: se deriva del acento con nombre", () => {
+    // dazlabs fija accent-solid a un primitivo en el tema oscuro; zenith, accent-hover.
+    const daz = resolveAccents(withAccents("dazlabs", { app: green })).accents[0];
+    assert.equal(expandToken("accent-solid", daz.variants.dark, "dark"), "#15803D");
+    const zen = resolveAccents(withAccents("zenith", { app: { ...green, solid: { dark: "#15803D" } } }));
+    assert.match(expandToken("accent-hover", zen.accents[0].variants.dark, "dark"), /^color-mix\(in srgb, #22C55E 86%, white\)$/);
+    // La fórmula de la marca para accent-text sí se conserva (dazlabs: 54 % con fg en oscuro).
+    assert.match(expandToken("accent-text", daz.variants.dark, "dark"), /#22C55E 54%/);
+  });
+  test("un acento que no llega al contraste da un error claro con el tema y los pares", () => {
+    const { problems } = resolveAccents(withAccents("zuccadev", { app: { dark: "#22C55E", light: "#15803D" } }));
+    assert.equal(problems.length, 1);
+    assert.match(problems[0], /acento "app", tema dark: \d+ pares no llegan a su mínimo/);
+    assert.match(problems[0], /fg-on-accent sobre accent-solid: \d\.\d\d \(mín\. 4\.5\)/);
+    assert.match(problems[0], /declara "solid" o "text"/);
+  });
+  test("solid y text sustituyen a los derivados", () => {
+    const { accents, problems } = resolveAccents(
+      withAccents("zuccadev", { app: { ...green, text: { dark: "#5EE38E", light: "#14532D" } } }),
+    );
+    assert.deepEqual(problems, []);
+    assert.equal(expandToken("accent-text", accents[0].variants.dark, "dark"), "#5EE38E");
+    assert.equal(expandToken("accent-ring", accents[0].variants.light, "light"), "#14532D");
+  });
+  test("un nombre inválido o un color que no se lee son errores", () => {
+    assert.match(resolveAccents(withAccents("zuccadev", { App: green })).problems[0], /el nombre debe cumplir/);
+    const bad = resolveAccents(withAccents("zuccadev", { app: { dark: "verde", light: "#15803D", solid: { light: "{p.no-existe}" } } }));
+    assert.deepEqual(bad.accents, []);
+    assert.match(bad.problems[0], /acento "app", tema dark: "verde" no es un color que el build sepa leer/);
+    assert.match(bad.problems[1], /acento "app"\.solid, tema light: "\{p\.no-existe\}" no es un color/);
+    // Un primitivo de la marca sí vale.
+    assert.deepEqual(resolveAccents(withAccents("zuccadev", { app: { ...green, light: "{p.cyan-700}" } })).problems, []);
+  });
+  test("el esquema de marca admite accents y rechaza claves de más", () => {
+    const schema = JSON.parse(readFileSync(join(tokensDir, "schema/brand.schema.json"), "utf8"));
+    assert.deepEqual(validate(withAccents("zuccadev", { app: green }), schema), []);
+    const errors = validate(withAccents("zuccadev", { app: { dark: "#000", hover: { dark: "#111" } } }), schema);
+    assert.ok(errors.some((e) => /accents\.app: falta "light"/.test(e)));
+    assert.ok(errors.some((e) => /accents\.app\.hover: clave no admitida/.test(e)));
+  });
+});
+
+describe("fuentes por marca (fonts/<marca>.css)", () => {
+  const { brands } = loadAll();
+  const modules = join(tokensDir, "node_modules");
+  test("nombre del paquete y primera familia de una pila", () => {
+    assert.equal(fontSlug("Geist Mono Variable"), "geist-mono");
+    assert.equal(fontSlug("DM Sans"), "dm-sans");
+    assert.equal(firstFamily('"Plus Jakarta Sans Variable", "Inter Variable", system-ui'), "Plus Jakarta Sans Variable");
+    assert.equal(firstFamily("system-ui, sans-serif"), "system-ui");
+  });
+  test("cada marca trae @font-face de latin y latin-ext con el nombre de familia que usan sus tokens", () => {
+    for (const brand of brands) {
+      const fonts = brandFonts(brand, modules);
+      assert.deepEqual(fonts.missing, [], brand.name);
+      const families = new Set(["sans", "display", "mono"].map((r) => firstFamily(brand.fonts[r] ?? brand.fonts.sans)));
+      assert.deepEqual(new Set(fonts.included.map((f) => f.family)), families, brand.name);
+      const faces = [...fonts.css.matchAll(/@font-face \{[^}]*\}/g)].map((m) => m[0]);
+      assert.equal(faces.length, families.size * 2, brand.name);
+      for (const face of faces) {
+        assert.match(face, /font-display: swap;/);
+        assert.match(face, /unicode-range: U\+/);
+        assert.match(face, /src: url\("\.\/files\/[a-z0-9-]+-wght-normal\.woff2"\) format\("woff2"\);/);
+        assert.ok(families.has(/font-family: "([^"]+)";/.exec(face)[1]), face);
+      }
+      for (const [to, from] of Object.entries(fonts.assets)) {
+        assert.ok(existsSync(from), from);
+        assert.match(to, /^dist\/fonts\/(files\/[a-z0-9-]+\.woff2|licenses\/[a-z0-9-]+\.txt)$/);
+      }
+      for (const f of fonts.included)
+        assert.match(readFileSync(fonts.assets[`dist/fonts/licenses/${f.slug}.txt`], "utf8"), /SIL Open Font License/);
+    }
+  });
+  test("dazlabs: DM Sans en texto y titulares, JetBrains Mono en el código", () => {
+    const fonts = brandFonts(
+      brands.find((b) => b.name === "dazlabs"),
+      modules,
+    );
+    assert.deepEqual(
+      fonts.included.map((f) => [f.family, f.roles]),
+      [
+        ["DM Sans", ["texto", "titulares"]],
+        ["JetBrains Mono", ["código"]],
+      ],
+    );
+  });
+  test("una familia sin paquete @fontsource-variable no entra y se lista", () => {
+    const fonts = brandFonts({ name: "x", fonts: { sans: '"Nope Sans", sans-serif', mono: "ui-monospace" } }, modules);
+    assert.deepEqual(fonts.missing, ["Nope Sans", "ui-monospace"]);
+    assert.doesNotMatch(fonts.css, /@font-face/);
+    assert.match(fonts.css, /Sin archivo en @fontsource-variable: Nope Sans, ui-monospace/);
+  });
+  test("fontFaces: null si falta el paquete, la hoja o un subconjunto", () => {
+    assert.equal(fontFaces(join(modules, "@fontsource-variable", "no-existe"), "no-existe"), null);
+    const dir = mkdtempSync(join(tmpdir(), "zuix-fonts-"));
+    try {
+      writeFileSync(join(dir, "wght.css"), "/* f-latin-wght-normal */\n@font-face { font-weight: 100 900; unicode-range: U+0000-00FF; }\n");
+      assert.equal(fontFaces(dir, "f"), null);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

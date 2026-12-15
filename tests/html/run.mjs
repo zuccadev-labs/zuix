@@ -27,7 +27,14 @@ const filter = process.argv
   ?.toLowerCase();
 const CASE_TIMEOUT = Number(process.env.ZUIX_CASE_TIMEOUT) || 300000;
 const repeat = Math.max(1, Number(process.argv.find((a) => a.startsWith("--repeat="))?.slice(9)) || 1);
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".json": "application/json" };
+const TYPES = {
+  ".html": "text/html",
+  ".css": "text/css",
+  ".js": "text/javascript",
+  ".svg": "image/svg+xml",
+  ".json": "application/json",
+  ".woff2": "font/woff2",
+};
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
   // Las imágenes de muestra de los ejemplos (`/img/…`) son las del sitio: viven en zudocs/static/img.

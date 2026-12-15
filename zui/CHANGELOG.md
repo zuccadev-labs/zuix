@@ -19,6 +19,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `ApprovalCard`, `MessageList` (separadores de día), `ActivityFeed` y `ReviewSummary`. Fijaban el nivel de su título
   (`h3`, o `h4` en `ApprovalCard`) y la jerarquía de la página podía saltar niveles. Por defecto, el nivel de siempre.
   Sin React, `data-heading-level` en la raíz de los que generan su título. Tipo `HeadingLevel`.
+- `editor/catalog.json`: el esquema de marca que lleva el catálogo (`tokens.brandSchema`) incluye los acentos con
+  nombre (`accents`) de `@zuccadev-labs/zuix-tokens`.
+
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.
