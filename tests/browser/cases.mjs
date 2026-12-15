@@ -1303,6 +1303,86 @@ export const cases = [
     },
   },
   {
+    name: "Shell con closeWhenOverlay: el panel abierto se cierra al pasar a cajón y vuelve como estaba al caber",
+    async run({ open }) {
+      const page = await open("overview", { width: 1440 });
+      await visible(page, ".z-shell__inspector[data-mode=docked]");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "true", "el inspector empieza abierto");
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await gone(page, ".z-shell__inspector", "al pasar a cajón, el inspector abierto se cierra");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "false", "la aplicación recibe onOpenChange(false)");
+      await expectCount(page, ".z-shell__scrim", 0, "cerrar al estrechar no deja velo");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await visible(page, ".z-shell__inspector[data-mode=docked]", "al volver a caber, el inspector vuelve abierto");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "true", "la aplicación recibe onOpenChange(true)");
+      // Cerrado acoplado, sigue cerrado al volver a caber aunque se haya abierto como cajón entre medias.
+      await page.click(t("toggle-inspector"));
+      await gone(page, ".z-shell__inspector");
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await page.click(t("toggle-inspector"));
+      await visible(page, ".z-shell__inspector.z-shell__drawer[data-mode=overlay]");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await gone(page, ".z-shell__inspector", "al volver a caber recupera el estado acoplado (cerrado)");
+      await visible(page, ".z-shell__side[data-mode=docked]");
+    },
+  },
+  {
+    name: "Shell con closeWhenOverlay y un panel sin open: el Shell lleva su estado al cambiar de modo",
+    async run({ open }) {
+      const page = await open("overview", { width: 1440, query: "inspector=uncontrolled" });
+      await visible(page, ".z-shell__inspector[data-mode=docked]");
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await gone(page, ".z-shell__inspector", "sin open, el inspector se cierra al pasar a cajón");
+      await expectCount(page, ".z-shell__scrim", 0, "cerrar al estrechar no deja velo");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "false", "onOpenChange(false) llega también sin open");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await visible(page, ".z-shell__inspector[data-mode=docked]", "al volver a caber, recupera el estado acoplado (abierto)");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "true", "onOpenChange(true) al volver a caber");
+      // Una carga estrecha también empieza cerrada.
+      const narrow = await open("overview", { width: 1000, query: "inspector=uncontrolled" });
+      await visible(narrow, ".z-shell__side[data-mode=docked]");
+      await expectCount(narrow, ".z-shell__inspector", 0, "a 1000 px el inspector sin open empieza cerrado");
+      await narrow.setViewportSize({ width: 1440, height: 900 });
+      await visible(narrow, ".z-shell__inspector[data-mode=docked]", "al caber se abre: acoplado estaba abierto");
+    },
+  },
+  {
+    name: "Shell sin closeWhenOverlay y un panel sin open: sigue siempre abierto",
+    async run({ open }) {
+      const page = await open("overview", { width: 1440, query: "inspector=uncontrolled&closeWhenOverlay=0" });
+      await visible(page, ".z-shell__inspector[data-mode=docked]");
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await visible(page, ".z-shell__inspector.z-shell__drawer[data-mode=overlay]", "sin la prop, sigue abierto como cajón");
+      await visible(page, ".z-shell__scrim");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await visible(page, ".z-shell__inspector[data-mode=docked]");
+      await expectCount(page, ".z-shell__scrim", 0, "acoplado no hay velo");
+    },
+  },
+  {
+    name: "Shell sin closeWhenOverlay: el panel abierto sigue abierto al pasar a cajón",
+    async run({ open }) {
+      const page = await open("overview", { width: 1440, query: "closeWhenOverlay=0" });
+      await visible(page, ".z-shell__inspector[data-mode=docked]");
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await visible(
+        page,
+        ".z-shell__inspector.z-shell__drawer[data-mode=overlay]",
+        "sin la prop, el inspector abierto pasa a cajón abierto",
+      );
+      await visible(page, ".z-shell__scrim");
+      await expectAttr(page, t("toggle-inspector"), "aria-expanded", "true", "el estado abierto no cambia");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await visible(page, ".z-shell__inspector[data-mode=docked]", "al volver a caber sigue abierto, acoplado");
+      await expectCount(page, ".z-shell__scrim", 0, "acoplado no hay velo");
+      // El velo sigue cerrando el cajón (onOpenChange del panel).
+      await page.setViewportSize({ width: 1000, height: 900 });
+      await visible(page, ".z-shell__scrim");
+      await page.mouse.click(400, 500);
+      await gone(page, ".z-shell__inspector", "el clic en el velo cierra el cajón");
+    },
+  },
+  {
     name: "ResizeHandle: la sidebar acoplada se redimensiona con arrastre, teclado y doble clic",
     async run({ open, shot }) {
       const page = await open("overview");
