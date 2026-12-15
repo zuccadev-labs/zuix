@@ -6,6 +6,7 @@ import {
   Card,
   CardHeader,
   Combobox,
+  DataTable,
   DatePicker,
   DateRangePicker,
   DateTimePicker,
@@ -14,6 +15,7 @@ import {
   MonthPicker,
   NativeSelect,
   Select,
+  StatusDot,
   WeekPicker,
   YearPicker,
   type ComboboxOption,
@@ -51,6 +53,139 @@ const PRIORITIES = [
   { value: "high", label: "High" },
   { value: "blocked", label: "Blocked", disabled: true },
 ];
+
+const PROJECTS: ReadonlyArray<ComboboxOption> = [
+  "Atlas",
+  "Borealis",
+  "Comet",
+  "Delta",
+  "Ember",
+  "Fjord",
+  "Granite",
+  "Harbor",
+  "Ion",
+  "Juniper",
+  "Kelp",
+  "Lumen",
+  "Meridian",
+  "Nimbus",
+  "Orbit",
+  "Prism",
+].map((label, index) => ({ value: `p${index + 1}`, label, icon: "folder" as const }));
+
+/** Búsqueda remota simulada: responde tras 300 ms con los proyectos que contienen la consulta, y respeta la cancelación. */
+const searchProjects = (query: string, signal: AbortSignal) =>
+  new Promise<ComboboxOption[]>((resolve, reject) => {
+    const timer = setTimeout(() => {
+      const q = query.trim().toLowerCase();
+      resolve(PROJECTS.filter((project) => project.label.toLowerCase().includes(q)).slice(0, 6));
+    }, 300);
+    signal.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(signal.reason);
+    });
+  });
+
+type ReleaseStatus = "active" | "paused" | "archived";
+const STATUSES: ReadonlyArray<ComboboxOption> = [
+  { value: "active", label: "Active" },
+  { value: "paused", label: "Paused" },
+  { value: "archived", label: "Archived" },
+];
+const RELEASES: ReadonlyArray<{ id: string; name: string; status: ReleaseStatus }> = [
+  { id: "r1", name: "Atlas 2.0", status: "active" },
+  { id: "r2", name: "Comet beta", status: "paused" },
+  { id: "r3", name: "Delta API", status: "active" },
+  { id: "r4", name: "Ember legacy", status: "archived" },
+  { id: "r5", name: "Nimbus app", status: "paused" },
+];
+const STATUS_TONE = { active: "success", paused: "warning", archived: "neutral" } as const;
+
+/** Combobox con varios valores: proyectos del servidor dentro de un formulario y estados que filtran una tabla. */
+function MultipleValues() {
+  // Formulario de edición: el valor llega guardado con su etiqueta, antes de que haya ninguna búsqueda.
+  const [projectIds, setProjectIds] = useState<string[]>(["p1"]);
+  const [submitted, setSubmitted] = useState("none");
+  const [statuses, setStatuses] = useState<string[]>([]);
+  return (
+    <Grid min={320}>
+      <Card className="app-demo">
+        <CardHeader title="Projects" subtitle="Several values, searched on the server" />
+        <form
+          data-testid="multi-projects-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            const ids = new FormData(event.currentTarget).getAll("projectIds");
+            setSubmitted(ids.length ? ids.join(",") : "none");
+          }}
+        >
+          <Stack gap={3}>
+            <Field label="Projects" hint="Type to search; the list comes from a simulated server.">
+              <div data-testid="multi-projects">
+                <Combobox
+                  multiple
+                  name="projectIds"
+                  placeholder="Search projects"
+                  value={projectIds}
+                  onValueChange={setProjectIds}
+                  selectedOptions={[PROJECTS[0]!]}
+                  loadOptions={(query, { signal }) => searchProjects(query, signal)}
+                  emptyText="No projects"
+                  clearable
+                />
+              </div>
+            </Field>
+            <Button type="submit" data-testid="multi-projects-submit">
+              Save
+            </Button>
+          </Stack>
+        </form>
+        <span className="app-muted">
+          Value: <output data-testid="multi-projects-value">{projectIds.join(",") || "none"}</output> · Sent:{" "}
+          <output data-testid="multi-projects-sent">{submitted}</output>
+        </span>
+      </Card>
+
+      <Card className="app-demo">
+        <CardHeader title="Filter a table" subtitle="The values feed a DataTable list filter" />
+        <Stack gap={3}>
+          <Field label="Status">
+            <div data-testid="multi-status">
+              <Combobox multiple options={STATUSES} value={statuses} onValueChange={setStatuses} placeholder="Any status" />
+            </div>
+          </Field>
+          <div data-testid="multi-status-table">
+            <DataTable
+              caption="Releases"
+              captionHidden
+              density="compact"
+              rows={RELEASES}
+              rowKey={(release) => release.id}
+              filters={{ status: statuses }}
+              columns={[
+                { key: "name", header: "Release", accessor: (release) => release.name },
+                {
+                  key: "status",
+                  header: "Status",
+                  accessor: (release) => release.status,
+                  render: (release) => (
+                    <StatusDot
+                      tone={STATUS_TONE[release.status]}
+                      label={STATUSES.find((s) => s.value === release.status)?.label ?? release.status}
+                    />
+                  ),
+                },
+              ]}
+            />
+          </div>
+        </Stack>
+        <span className="app-muted">
+          Filter: <output data-testid="multi-status-value">{statuses.join(",") || "none"}</output>
+        </span>
+      </Card>
+    </Grid>
+  );
+}
 
 const showRange = (range: DateRange | null) => (range?.from ? `${range.from}/${range.to ?? ""}` : "none");
 
@@ -380,6 +515,9 @@ export function Forms() {
     >
       <PageSection title="On the page">
         <Controls scope="page" />
+      </PageSection>
+      <PageSection title="Multiple values" description="Combobox with several values, server search and a table filter.">
+        <MultipleValues />
       </PageSection>
       <PageSection title="Date family" description="Calendar variants and every date picker.">
         <DateFamily />

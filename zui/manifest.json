@@ -21170,27 +21170,33 @@
   {
    "name": "Combobox",
    "group": "forms",
-   "description": "Campo de texto con lista filtrable para elegir una opción; admite carga asíncrona de opciones.",
+   "description": "Campo de texto con lista filtrable para elegir una opción o varias (`multiple`); admite búsqueda en el servidor.",
    "import": "import { Combobox } from \"@zuccadev-labs/zuix-zui\"",
    "props": [
     {
      "name": "value",
-     "type": "string | null",
-     "description": "Valor controlado; null es sin selección."
+     "type": "string | null | string[]",
+     "description": "Valor controlado; null es sin selección. Con `multiple`, la lista de valores en el orden en que se eligieron."
     },
     {
      "name": "defaultValue",
-     "type": "string | null",
+     "type": "string | null | string[]",
      "default": null
     },
     {
      "name": "onValueChange",
-     "type": "(value: string | null, option: ComboboxOption | null) => void"
+     "type": "(value: string | null, option: ComboboxOption | null) => void | (values: string[], options: ComboboxOption[]) => void",
+     "description": "Con `multiple`, recibe la lista y una opción por valor (la recordada si la búsqueda ya no la muestra)."
+    },
+    {
+     "name": "selectedOptions",
+     "type": "ComboboxOption[]",
+     "description": "Opciones de los valores elegidos que quizá no estén en `options` (búsqueda remota, formulario de edición): dan la etiqueta de las piezas y del campo. Las elegidas desde la lista se recuerdan solas."
     },
     {
      "name": "onInputChange",
      "type": "(text: string) => void",
-     "description": "Texto escrito; para pedir opciones al servidor."
+     "description": "Texto escrito; para pedir opciones al servidor. Con `multiple`, recibe \"\" al elegir una opción, que vacía el campo."
     },
     {
      "name": "filter",
@@ -21283,18 +21289,18 @@
      "name": "multiple",
      "type": "boolean",
      "default": false,
-     "description": "Varias opciones como piezas dentro del campo (`value: string[]`); elegir no cierra la lista y Retroceso con el campo vacío quita la última."
+     "description": "Varias opciones como piezas dentro del campo (`value: string[]`); elegir no cierra la lista y vacía lo escrito, y Retroceso con el campo vacío quita la última. Con `name`, un input oculto por valor."
     },
     {
      "name": "maxSelected",
      "type": "number",
-     "description": "Solo con `multiple`."
+     "description": "Solo con `multiple`: al llegarse, el resto de opciones se deshabilita."
     },
     {
      "name": "removeLabel",
      "type": "(label: string) => string",
      "default": "Remove {label}",
-     "description": "Solo con `multiple`: nombre del botón de cada pieza."
+     "description": "Solo con `multiple`: nombre del botón de cada pieza. Por defecto, el texto del idioma activo."
     },
     {
      "name": "allowCustomValue",
@@ -21441,6 +21447,10 @@
      "code": "<Field label=\"City\" hint=\"Pick a suggestion or type any city.\">\n  <Combobox\n    allowCustomValue\n    icon=\"map-pin\"\n    placeholder=\"Search a city\"\n    options={[\n      { value: \"lisbon\", label: \"Lisbon\" },\n      { value: \"madrid\", label: \"Madrid\" },\n      { value: \"montreal\", label: \"Montreal\" },\n    ]}\n  />\n</Field>"
     },
     {
+     "title": "Varias con búsqueda remota",
+     "code": "function ProjectPicker() {\n  const [projectIds, setProjectIds] = React.useState([\"p1\"]);\n  return (\n    <Field label=\"Projects\">\n      <Combobox\n        multiple\n        name=\"projectIds\"\n        placeholder=\"Search projects\"\n        value={projectIds}\n        onValueChange={setProjectIds}\n        selectedOptions={[{ value: \"p1\", label: \"Atlas\" }]}\n        loadOptions={async (query, { signal }) => {\n          const res = await fetch(`/api/projects?q=${encodeURIComponent(query)}`, { signal });\n          return res.json(); // ComboboxOption[]\n        }}\n      />\n    </Field>\n  );\n}"
+    },
+    {
      "title": "Búsqueda en el servidor con páginas",
      "code": "<Combobox\n  aria-label=\"City\"\n  loadOptions={async (query, { signal, page }) => {\n    const res = await fetch(`/api/cities?q=${query}&page=${page}`, { signal });\n    return res.json(); // { options, hasMore }\n  }}\n/>"
     }
@@ -21463,6 +21473,11 @@
     {
      "title": "Autocompletar (texto libre) con icono",
      "code": "<span class=\"z-input z-combobox\" id=\"city\" data-size=\"md\" data-state=\"closed\" data-custom>\n  <span class=\"z-input__icon\"><z-icon name=\"map-pin\" size=\"16\"></z-icon></span>\n  <input class=\"z-input__control\" type=\"text\" role=\"combobox\" aria-label=\"City\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"city-list\" autocomplete=\"off\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"Search a city\" />\n  <input type=\"hidden\" name=\"city\" value=\"\" />\n  <button type=\"button\" class=\"z-input__action z-combobox__toggle\" aria-label=\"Show options\" aria-expanded=\"false\" aria-controls=\"city-list\" tabindex=\"-1\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</span>\n\n<div popover=\"manual\" class=\"z-liquid z-listbox\" data-size=\"md\" role=\"presentation\">\n  <div class=\"z-listbox__viewport\" id=\"city-list\" role=\"listbox\" aria-label=\"City\">\n    <div class=\"z-listbox__option\" id=\"city-lisbon\" role=\"option\" data-value=\"lisbon\" aria-selected=\"false\" data-state=\"unchecked\">\n      <span class=\"z-listbox__text\">Lisbon</span>\n      <span class=\"z-listbox__check\"><z-icon name=\"check\" size=\"16\"></z-icon></span>\n    </div>\n    <div class=\"z-listbox__option\" id=\"city-madrid\" role=\"option\" data-value=\"madrid\" aria-selected=\"false\" data-state=\"unchecked\">\n      <span class=\"z-listbox__text\">Madrid</span>\n      <span class=\"z-listbox__check\"><z-icon name=\"check\" size=\"16\"></z-icon></span>\n    </div>\n    <div class=\"z-listbox__option\" id=\"city-montreal\" role=\"option\" data-value=\"montreal\" aria-selected=\"false\" data-state=\"unchecked\">\n      <span class=\"z-listbox__text\">Montreal</span>\n      <span class=\"z-listbox__check\"><z-icon name=\"check\" size=\"16\"></z-icon></span>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Varias con búsqueda en el servidor",
+     "code": "<span class=\"z-input z-combobox\" id=\"project-ids\" data-size=\"md\" data-state=\"closed\" data-multiple data-value=\"p1,p3\" data-name=\"projectIds\" data-empty-text=\"No projects\" data-loading-text=\"Searching\">\n  <span class=\"z-tags__tag\" data-value=\"p1\"><span class=\"z-tags__text\">Atlas</span><button type=\"button\" class=\"z-tags__remove\" tabindex=\"-1\" aria-label=\"Remove Atlas\" title=\"Remove Atlas\"><z-icon name=\"x-mark\" size=\"14\"></z-icon></button></span>\n  <span class=\"z-tags__tag\" data-value=\"p3\"><span class=\"z-tags__text\">Comet</span><button type=\"button\" class=\"z-tags__remove\" tabindex=\"-1\" aria-label=\"Remove Comet\" title=\"Remove Comet\"><z-icon name=\"x-mark\" size=\"14\"></z-icon></button></span>\n  <input class=\"z-input__control\" type=\"text\" role=\"combobox\" aria-label=\"Projects\" aria-autocomplete=\"list\" aria-expanded=\"false\" aria-controls=\"project-ids-list\" autocomplete=\"off\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"Search projects\" />\n  <input type=\"hidden\" name=\"projectIds\" value=\"p1\" />\n  <input type=\"hidden\" name=\"projectIds\" value=\"p3\" />\n  <button type=\"button\" class=\"z-input__action z-combobox__toggle\" aria-label=\"Show options\" aria-expanded=\"false\" aria-controls=\"project-ids-list\" tabindex=\"-1\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</span>\n\n<div popover=\"manual\" class=\"z-liquid z-listbox\" data-size=\"md\" role=\"presentation\">\n  <div class=\"z-listbox__viewport\" id=\"project-ids-list\" role=\"listbox\" aria-label=\"Projects\" aria-multiselectable=\"true\"></div>\n</div>",
+     "script": "import { setComboboxLoader } from \"@zuccadev-labs/zuix-zui/dom\";\n\nconst projects = document.querySelector(\"#project-ids\");\nsetComboboxLoader(projects, async (query, { signal }) => {\n  const res = await fetch(`/api/projects?q=${encodeURIComponent(query)}`, { signal });\n  return res.json(); // [{ value, label }]\n});\nprojects.addEventListener(\"z:change\", (event) => console.log(event.detail.value)); // [\"p1\", \"p3\"]"
     }
    ],
    "origin": "Combobox propio; patrón combobox de ARIA APG sobre el aspecto de Input.",

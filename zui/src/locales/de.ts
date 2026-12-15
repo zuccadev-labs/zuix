@@ -375,6 +375,16 @@ const messages: LocaleMessages<ZuiMessages> = {
     cancelled: "Verschieben abgebrochen, {name} wieder an Position {pos}",
   },
   composer,
+  combobox: {
+    remove: "{label} entfernen",
+    clear: "Auswahl löschen",
+    toggle: "Optionen anzeigen",
+    loading: "Wird geladen",
+    empty: "Keine Ergebnisse",
+    error: "Die Optionen konnten nicht geladen werden",
+    retry: "Erneut versuchen",
+    loadingMore: "Weitere werden geladen",
+  },
   conversationList: {
     ...delivery,
     list: "Chats",
