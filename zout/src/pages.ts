@@ -100,6 +100,12 @@ export interface DocsLayoutLabels {
   pager: string;
 }
 
+/** Textos de Page: el nombre accesible de su región desplazable. */
+export interface PageLabels {
+  content: string;
+}
+export const PAGE_LABELS: PageLabels = { content: "Page content" };
+
 export const DOCS_LABELS: DocsLayoutLabels = {
   nav: "Documentation",
   toc: "On this page",

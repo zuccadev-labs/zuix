@@ -18,6 +18,7 @@ const messages: LocaleMessages<ZoutMessages> = {
     next: "Suivant",
     pager: "Pages",
   },
+  page: { content: "Contenu de la page" },
 };
 
 const fr: LocalePack<typeof messages> = { id: "fr", messages, same: ["chatLayout.conversation", "docsLayout.nav", "docsLayout.pager"] };

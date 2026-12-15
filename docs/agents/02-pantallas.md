@@ -63,7 +63,8 @@ export function App() {
 }
 ```
 
-El `Shell` necesita un contenedor con alto definido (por ejemplo `html, body, #root { height: 100% }`).
+El `Shell` necesita un contenedor con alto definido (por ejemplo `html, body, #root { block-size: 100%; margin: 0 }`).
+Sin él, el documento entero se desplaza y la `Sidebar` se estira con el contenido más largo.
 
 ### Espacio de trabajo con paneles
 

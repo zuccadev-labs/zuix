@@ -54,8 +54,22 @@ import { Shell, Sidebar, SidebarSection, Page, PageHeader, Grid } from "@zuccade
 </Shell>
 ```
 
-El `Shell` necesita un contenedor con alto definido. Patrones completos en
-[Montar una pantalla](../agents/02-pantallas.md).
+El `Shell` ocupa el alto de su contenedor (`height: 100%`) y no lo calcula él. Si el contenedor no tiene un alto
+fijado, el `Shell` crece con su contenido: se desplaza el documento entero en lugar del área principal, y la
+`Sidebar` se estira hasta el alto de la tabla más larga. En una app de pantalla completa, da alto a toda la cadena,
+desde `html` hasta la raíz donde montas la app:
+
+```css
+html,
+body,
+#root {
+  block-size: 100%;
+  margin: 0;
+}
+```
+
+Si el `Shell` va dentro de otra pieza (un panel, una demo), dale a esa pieza un alto: fijo, `100dvh` o el que le
+toque en su rejilla. Patrones completos en [Montar una pantalla](../agents/02-pantallas.md).
 
 ## Principios
 
@@ -121,8 +135,8 @@ clase medida en `data-size-class`. Está en [Layouts adaptativos](./13-layouts-a
 
 ## Idiomas
 
-`ChatLayout` y `DocsLayout` tienen sus textos en `@zuccadev-labs/zuix-zout/locales/<id>` (`en`, `es`, `pt`, `fr`,
-`de`). Dentro de un `LocaleProvider` de zui los cargan solos; para que salgan desde el primer pintado, pasa el
+`ChatLayout`, `DocsLayout` y el nombre accesible de `Page` («Page content» si no pasas `label`) tienen sus textos en
+`@zuccadev-labs/zuix-zout/locales/<id>` (`en`, `es`, `pt`, `fr`, `de`). Dentro de un `LocaleProvider` de zui los cargan solos; para que salgan desde el primer pintado, pasa el
 paquete en `messages` junto al de zui. `loadZoutLocale(id)` los carga y registra sin React. Ver
 [Idiomas](./14-idiomas.md).
 
