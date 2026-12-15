@@ -268,11 +268,22 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
   lastWidth = 0;
   measure();
   let ro: ResizeObserver | undefined;
+  let frame = 0;
   if (typeof ResizeObserver !== "undefined") {
     // La barra, y además su contenido: en fila la lista es `display: contents` y no tiene caja, así que una fuente que
     // llega tarde o unas acciones que se cargan después solo se notan en las barras y en la lista de enlaces.
     const content = [menu, nav, ...header.querySelectorAll<HTMLElement>(".z-navbar__bar")].filter((el): el is HTMLElement => !!el);
-    ro = new ResizeObserver((entries) => measure(entries.some((entry) => entry.target !== header)));
+    // Un cambio de la barra se mide en el acto, como siempre. Un cambio del contenido se mide en el siguiente fotograma:
+    // medir cambia el tamaño de esas mismas barras, y hacerlo dentro del aviso encadena otro antes de pintar (WebKit lo
+    // da como error: «ResizeObserver loop completed with undelivered notifications»).
+    ro = new ResizeObserver((entries) => {
+      if (entries.some((entry) => entry.target === header)) measure();
+      if (!entries.some((entry) => entry.target !== header) || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure(true);
+      });
+    });
     ro.observe(header);
     for (const el of content) ro.observe(el);
   }
@@ -297,6 +308,7 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
   return () => {
     abort.abort();
     ro?.disconnect();
+    if (frame) cancelAnimationFrame(frame);
     unwireNav();
   };
 }
