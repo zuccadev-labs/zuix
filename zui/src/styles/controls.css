@@ -1,8 +1,40 @@
 /*
-  Controles del grupo forms: CircularSlider (deslizador en un anillo) y ShortcutInput (captura de
-  atajos). Mismo lenguaje que Slider y que los campos: pista hundida con el radio de la escala, tirador de 24 × 24 con
+  Controles del grupo forms: CircularSlider (deslizador en un anillo), ShortcutInput (captura de
+  atajos) y ThemeSwitch (interruptor de tema con iconos de píxeles). Mismo lenguaje que Slider y que los campos: pista hundida con el radio de la escala, tirador de 24 × 24 con
   el pomo dentro y foco por contorno.
 */
+/* ThemeSwitch: el giro del brillo y los colores que cambian a mitad de la transición se interpolan como valores
+   registrados; sin @property el cambio es directo. */
+@property --z-theme-switch-t {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+@property --z-theme-switch-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 225deg;
+}
+@property --z-theme-switch-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --z-theme-switch-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --z-theme-switch-spot {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --z-theme-switch-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
 @layer zui.forms {
   /* ---------- CircularSlider ---------- */
   .z-circular {
@@ -206,5 +238,222 @@
   .z-shortcut__clear:focus-visible {
     outline: var(--z-focus-width) solid var(--z-accent-ring);
     outline-offset: var(--z-focus-offset);
+  }
+
+  /* ---------- ThemeSwitch ----------
+     Pista con un pulgar cuadrado que lleva un icono de píxeles: luna (oscuro, al inicio) o sol (claro, al final). Los
+     colores son los del tema que representa, no los de la página. Cada píxel es una partícula con su sitio en los dos
+     iconos (--z-mx/--z-my/--z-mo y --z-sx/--z-sy/--z-so); el estado elige cuál. El vuelo entre los dos lo añade el
+     script con Web Animations sobre `translate`, `transform` y `opacity`. Medidas en fracciones del lado del pulgar
+     (--z-theme-switch-thumb), como en la referencia. */
+  .z-theme-switch {
+    --z-theme-switch-thumb: 40px;
+    --z-theme-switch-pad: var(--z-space-0-5);
+    --z-theme-switch-radius: var(--z-control-radius);
+    --z-theme-switch-pitch: calc(var(--z-theme-switch-thumb) * 0.0295);
+    --z-theme-switch-t: var(--z-theme-switch-duration);
+    --z-theme-switch-turn: var(--z-theme-switch-angle);
+    --z-theme-switch-angle: 225deg;
+    --z-theme-switch-glow: var(--z-theme-switch-night-glow);
+    --z-theme-switch-wash: color-mix(in srgb, var(--z-theme-switch-night-glow) 12%, transparent);
+    --z-theme-switch-spot: color-mix(in srgb, var(--z-theme-switch-night-glow) 85%, transparent);
+    --z-theme-switch-ink: var(--z-theme-switch-night-ink);
+    --z-theme-switch-u: calc(var(--z-theme-switch-thumb) / 100);
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    inline-size: calc(var(--z-theme-switch-thumb) * 2 + var(--z-theme-switch-pad) * 2);
+    block-size: calc(var(--z-theme-switch-thumb) + var(--z-theme-switch-pad) * 2);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--z-theme-switch-radius) + var(--z-theme-switch-pad));
+    background-color: var(--z-theme-switch-night-track);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--z-theme-switch-night-ink) 5%, transparent),
+      inset 0 calc(var(--z-theme-switch-u) * 3) calc(var(--z-theme-switch-u) * 8)
+      color-mix(in srgb, var(--z-theme-switch-night-track) 80%, transparent),
+      0 calc(var(--z-theme-switch-u) * 4) calc(var(--z-theme-switch-u) * 10) calc(var(--z-theme-switch-u) * -1)
+      color-mix(in srgb, var(--z-theme-switch-night-track) 40%, transparent);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      box-shadow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      --z-theme-switch-ink calc(var(--z-theme-switch-t) * 0.1) linear calc(var(--z-theme-switch-t) * 0.52),
+      --z-theme-switch-glow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      --z-theme-switch-wash calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      --z-theme-switch-spot calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45);
+  }
+  .z-theme-switch[data-size="sm"] {
+    --z-theme-switch-thumb: 28px;
+    --z-theme-switch-radius: var(--z-radius-xs);
+  }
+  .z-theme-switch[data-size="lg"] {
+    --z-theme-switch-thumb: 64px;
+    --z-theme-switch-pad: var(--z-space-1);
+    --z-theme-switch-radius: var(--z-radius-md);
+  }
+  .z-theme-switch[data-state="light"] {
+    --z-theme-switch-angle: 90deg;
+    --z-theme-switch-glow: var(--z-theme-switch-day-glow);
+    --z-theme-switch-wash: var(--z-theme-switch-day-glow);
+    --z-theme-switch-spot: color-mix(in srgb, var(--z-theme-switch-day-glow) 30%, transparent);
+    --z-theme-switch-ink: var(--z-theme-switch-day-ink);
+    background-color: var(--z-theme-switch-day-track);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--z-theme-switch-day-ink) 5%, transparent),
+      inset 0 calc(var(--z-theme-switch-u) * 3) calc(var(--z-theme-switch-u) * 8)
+      color-mix(in srgb, var(--z-theme-switch-day-ink) 9%, transparent),
+      0 calc(var(--z-theme-switch-u) * 5) calc(var(--z-theme-switch-u) * 10) calc(var(--z-theme-switch-u) * -1)
+      color-mix(in srgb, var(--z-theme-switch-day-ink) 75%, transparent);
+  }
+  /* El brillo se refleja con la dirección: en RTL el oscuro está a la derecha y su brillo abajo a la derecha. */
+  [dir="rtl"] .z-theme-switch {
+    --z-theme-switch-turn: calc(var(--z-theme-switch-angle) * -1);
+  }
+  .z-theme-switch:disabled,
+  .z-theme-switch[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .z-theme-switch:focus-visible {
+    outline: var(--z-focus-width) solid var(--z-accent-ring);
+    outline-offset: var(--z-focus-offset);
+  }
+  .z-theme-switch__thumb {
+    /* Desplazamiento del brillo hacia su lado: (sen, -cos) del ángulo del cónico, en unidades del pulgar. */
+    --z-theme-switch-dx: sin(var(--z-theme-switch-turn));
+    --z-theme-switch-dy: calc(cos(var(--z-theme-switch-turn)) * -1);
+    position: absolute;
+    inset-block-start: var(--z-theme-switch-pad);
+    inset-inline-start: var(--z-theme-switch-pad);
+    inline-size: var(--z-theme-switch-thumb);
+    block-size: var(--z-theme-switch-thumb);
+    border-radius: var(--z-theme-switch-radius);
+    background-color: var(--z-theme-switch-night-thumb);
+    background-image:
+      radial-gradient(
+        circle at calc(50% + var(--z-theme-switch-dx) * 71%) calc(50% + var(--z-theme-switch-dy) * 71%),
+        var(--z-theme-switch-spot),
+        transparent 52%
+      ),
+      linear-gradient(var(--z-theme-switch-turn), transparent 40%, var(--z-theme-switch-wash)),
+      linear-gradient(180deg, color-mix(in srgb, var(--z-theme-switch-night-ink) 5%, transparent), transparent 55%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--z-theme-switch-night-ink) 12%, transparent),
+      calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
+      calc(var(--z-theme-switch-u) * 30) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-glow),
+      calc(var(--z-theme-switch-u) * 5) calc(var(--z-theme-switch-u) * 4) calc(var(--z-theme-switch-u) * 12)
+      color-mix(in srgb, var(--z-theme-switch-night-track) 70%, transparent);
+    transition:
+      translate calc(var(--z-theme-switch-t) * 0.85) cubic-bezier(0.45, 0, 0.85, 1) calc(var(--z-theme-switch-t) * 0.02),
+      background-color calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      box-shadow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      scale var(--z-duration-press) var(--z-ease-out);
+  }
+  .z-theme-switch[data-state="light"] .z-theme-switch__thumb {
+    translate: var(--z-theme-switch-thumb) 0;
+    background-color: var(--z-theme-switch-day-thumb);
+    box-shadow:
+      inset 0 1px 0 var(--z-theme-switch-day-thumb),
+      calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
+      calc(var(--z-theme-switch-u) * 30) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-glow),
+      calc(var(--z-theme-switch-u) * -5) calc(var(--z-theme-switch-u) * 6) calc(var(--z-theme-switch-u) * 12)
+      color-mix(in srgb, var(--z-theme-switch-day-ink) 55%, transparent);
+  }
+  [dir="rtl"] .z-theme-switch[data-state="light"] .z-theme-switch__thumb {
+    translate: calc(var(--z-theme-switch-thumb) * -1) 0;
+  }
+  .z-theme-switch:active:not(:disabled) .z-theme-switch__thumb {
+    scale: 0.97;
+  }
+  /* Halo: una mancha difuminada del color del brillo, centrada en su lado, que baña el cristal (bajo los píxeles y el
+     canto) y se sale del pulgar hacia la pista y el fondo. */
+  .z-theme-switch__thumb::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(
+      circle at calc(50% + var(--z-theme-switch-dx) * 30%) calc(50% + var(--z-theme-switch-dy) * 30%),
+      color-mix(in srgb, var(--z-theme-switch-glow) 85%, transparent) 6%,
+      color-mix(in srgb, var(--z-theme-switch-glow) 40%, transparent) 20%,
+      transparent 34%
+    );
+    filter: blur(calc(var(--z-theme-switch-u) * 5));
+    pointer-events: none;
+  }
+  /* Canto de luz: el borde del pulgar y un aro separado de él, visibles solo alrededor del ángulo del brillo (la
+     máscara usa un color opaco cualquiera: solo cuenta su alfa). */
+  .z-theme-switch__rim {
+    position: absolute;
+    inset: calc(var(--z-theme-switch-u) * -3.2);
+    border-radius: calc(var(--z-theme-switch-radius) + var(--z-theme-switch-u) * 3.2);
+    filter: drop-shadow(0 0 calc(var(--z-theme-switch-u) * 2) var(--z-theme-switch-glow))
+      drop-shadow(0 0 calc(var(--z-theme-switch-u) * 10) var(--z-theme-switch-glow));
+    pointer-events: none;
+  }
+  .z-theme-switch__rim::before,
+  .z-theme-switch__rim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: max(1px, calc(var(--z-theme-switch-u) * 1.5)) solid
+      color-mix(in srgb, var(--z-theme-switch-glow) 35%, var(--z-theme-switch-day-thumb));
+    border-radius: inherit;
+    mask: conic-gradient(
+      from calc(var(--z-theme-switch-turn) - 90deg),
+      transparent 26deg,
+      var(--z-theme-switch-day-thumb) 62deg,
+      var(--z-theme-switch-day-thumb) 118deg,
+      transparent 154deg
+    );
+  }
+  .z-theme-switch__rim::after {
+    inset: calc(var(--z-theme-switch-u) * 3.2);
+    border-radius: var(--z-theme-switch-radius);
+  }
+  .z-theme-switch__icon {
+    position: absolute;
+    inset: 0;
+  }
+  /* Cada píxel se dibuja diez veces mayor y se reduce con `scale`: así no se ajusta a la rejilla de píxeles de la
+     pantalla y mantiene la separación entre celdas a cualquier tamaño. */
+  .z-theme-switch__px {
+    --z-theme-switch-x: var(--z-mx);
+    --z-theme-switch-y: var(--z-my);
+    position: absolute;
+    inset: 0;
+    inline-size: calc(var(--z-theme-switch-pitch) * 8);
+    block-size: calc(var(--z-theme-switch-pitch) * 8);
+    margin: auto;
+    background-color: var(--z-theme-switch-ink);
+    opacity: var(--z-mo);
+    translate: calc(var(--z-theme-switch-x) * var(--z-theme-switch-pitch)) calc(var(--z-theme-switch-y) * var(--z-theme-switch-pitch));
+    transform: scale(0.1);
+  }
+  .z-theme-switch[data-state="light"] .z-theme-switch__px {
+    --z-theme-switch-x: var(--z-sx);
+    --z-theme-switch-y: var(--z-sy);
+    opacity: var(--z-so);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .z-theme-switch {
+      --z-theme-switch-t: var(--z-duration-fast);
+    }
+  }
+  @media (forced-colors: active) {
+    .z-theme-switch {
+      border: 1px solid ButtonText;
+    }
+    .z-theme-switch__thumb {
+      border: 1px solid ButtonText;
+    }
+    .z-theme-switch__px {
+      background-color: ButtonText;
+    }
+    .z-theme-switch__rim {
+      display: none;
+    }
   }
 }

@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { Grid, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
+import { Grid, Inline, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
 import { Icon } from "@zuccadev-labs/zuix-zicon";
 import { ExpressiveSection } from "./Expressive";
 import { LargeListsSection } from "./scale";
+import type { Theme } from "../data";
 import {
   Button,
   ButtonGroup,
@@ -40,6 +41,7 @@ import {
   Swap,
   Switch,
   TagsInput,
+  ThemeSwitch,
   Toggle,
   ToggleGroup,
   TransferList,
@@ -79,7 +81,7 @@ const show = (value: unknown) =>
   Array.isArray(value) ? value.join(",") || "none" : value === null || value === "" ? "none" : String(value);
 
 /** Piezas de formularios y acciones con su valor a la vista, para las pruebas en navegador. */
-export function Inputs() {
+export function Inputs({ theme, onThemeChange }: { theme: Theme; onThemeChange: (theme: Theme) => void }) {
   const [team, setTeam] = useState<string[]>(["chen"]);
   const [seats, setSeats] = useState<number | null>(3);
   const [budget, setBudget] = useState<number | null>(1250);
@@ -322,6 +324,23 @@ export function Inputs() {
               <Switch variant="card" defaultChecked description="Pause notifications after hours.">
                 Focus mode
               </Switch>
+            </Stack>
+          </Card>
+
+          <Card className="app-demo">
+            <CardHeader title="ThemeSwitch" subtitle="Pixel moon and sun; the app applies the theme" />
+            <Stack gap={3}>
+              <Inline gap={3}>
+                <ThemeSwitch size="lg" value={theme} onValueChange={onThemeChange} data-testid="i-theme-switch" />
+                <span className="app-muted">
+                  Theme: <output data-testid="i-theme-value">{theme}</output>
+                </span>
+              </Inline>
+              <Inline gap={3}>
+                <ThemeSwitch defaultValue="light" data-testid="i-theme-switch-own" />
+                <ThemeSwitch size="sm" />
+                <ThemeSwitch size="sm" defaultValue="light" disabled />
+              </Inline>
             </Stack>
           </Card>
 

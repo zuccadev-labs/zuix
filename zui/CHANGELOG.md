@@ -10,6 +10,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.
+- `ThemeSwitch`, interruptor de tema claro y oscuro con iconos de píxeles: luna al inicio en oscuro, sol al final en
+  claro. Al cambiar, los píxeles se dispersan y se reagrupan en el otro icono mientras el pulgar se desliza y el brillo
+  del canto gira y cambia de color (índigo a ámbar). `value`, `defaultValue` y `onValueChange` con `"light" | "dark"`,
+  `label` (por defecto «Dark theme» en el idioma activo; `aria-checked="true"` es el oscuro), `size` (`sm`, `md`,
+  `lg`) y `disabled`. Es un `<button role="switch">`, no cambia el tema de la página y muestra los colores del tema que
+  representa. Sin React, en `/dom/forms`: dibuja los píxeles si el botón llega vacío, emite `z:change { value, checked }`
+  y `setThemeSwitchValue(el, valor)` lo mueve sin evento. Con movimiento reducido, sin vuelo de partículas.
 
 ### Corregido
 

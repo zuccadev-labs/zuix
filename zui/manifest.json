@@ -1,6 +1,6 @@
 {
  "name": "@zuccadev-labs/zuix-zui",
- "count": 274,
+ "count": 275,
  "groups": {
   "actions": [
    "Button",
@@ -226,6 +226,7 @@
    "Switch",
    "TagsInput",
    "Textarea",
+   "ThemeSwitch",
    "TimeField",
    "TimePicker",
    "TimeRangePicker",
@@ -26235,6 +26236,115 @@
    ],
    "origin": "Textarea de zutool.",
    "file": "zui/src/components/forms/Textarea.manifest.json"
+  },
+  {
+   "name": "ThemeSwitch",
+   "group": "forms",
+   "description": "Interruptor de tema claro y oscuro con iconos de píxeles: luna al inicio, sol al final. Al cambiar, los píxeles se dispersan y se reagrupan en el otro icono mientras el pulgar se desliza y el brillo gira. Decisiones del contrato: dibuja los colores del tema que representa (tokens theme-switch-night-* y theme-switch-day-*), no los de la página; no cambia el tema por sí mismo, avisa y la aplicación decide; activado (aria-checked=\"true\") es el oscuro, con el pulgar al inicio; empieza en oscuro si no se le da valor; y tiene un tamaño lg, que Switch no tiene, porque los píxeles necesitan sitio.",
+   "import": "import { ThemeSwitch } from \"@zuccadev-labs/zuix-zui\"",
+   "props": [
+    {
+     "name": "value",
+     "type": "enum",
+     "values": [
+      "light",
+      "dark"
+     ],
+     "description": "Tema mostrado (controlado). Sin él, el interruptor guarda su propio estado."
+    },
+    {
+     "name": "defaultValue",
+     "type": "enum",
+     "values": [
+      "light",
+      "dark"
+     ],
+     "default": "dark",
+     "description": "Tema inicial cuando no se controla. Oscuro por defecto, como el tema por defecto de zuix."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: \"light\" | \"dark\") => void",
+     "description": "Avisa del tema elegido. Aplicarlo a la página es cosa de la aplicación."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "default": "Dark theme",
+     "description": "Nombre accesible; describe el estado activado (el tema oscuro). Por defecto, el texto del idioma activo."
+    },
+    {
+     "name": "size",
+     "type": "enum",
+     "values": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "default": "md",
+     "description": "Lado del pulgar: 28, 40 o 64 px. Los píxeles escalan con él; en lg se leen con nitidez en cualquier pantalla."
+    },
+    {
+     "name": "disabled",
+     "type": "boolean",
+     "default": false
+    }
+   ],
+   "states": [
+    "rest",
+    "hover",
+    "focus",
+    "active",
+    "checked",
+    "disabled"
+   ],
+   "tokens": [
+    "theme-switch-duration",
+    "theme-switch-night-track",
+    "theme-switch-night-thumb",
+    "theme-switch-night-ink",
+    "theme-switch-night-glow",
+    "theme-switch-day-track",
+    "theme-switch-day-thumb",
+    "theme-switch-day-ink",
+    "theme-switch-day-glow",
+    "space-0-5",
+    "space-1",
+    "control-radius",
+    "radius-xs",
+    "radius-md",
+    "duration-fast",
+    "duration-press",
+    "ease-out",
+    "focus-width",
+    "focus-offset",
+    "accent-ring"
+   ],
+   "classes": [
+    "z-theme-switch",
+    "z-theme-switch__thumb",
+    "z-theme-switch__rim",
+    "z-theme-switch__icon",
+    "z-theme-switch__px"
+   ],
+   "a11y": "Patrón APG «switch» sobre un `<button role=\"switch\">`: Espacio e Intro lo alternan (el botón los convierte en clic) y conserva el foco. `aria-checked=\"true\"` es el tema oscuro, y el nombre accesible lo describe («Dark theme» o el texto del idioma activo). El pulgar y los píxeles son decorativos (`aria-hidden`). Con movimiento reducido no hay vuelo de partículas ni giro del brillo: el pulgar se desplaza y el icono cambia con un fundido corto. En colores forzados, pista y pulgar con borde del sistema. Sin React (familia /dom/forms, no /dom/core: con solo el núcleo cargado no responde): button.z-theme-switch con data-state y aria-checked; dibuja los píxeles si faltan y emite z:change { value, checked }; setThemeSwitchValue(el, valor) lo mueve sin evento.",
+   "behavior": "dom",
+   "examples": [
+    {
+     "title": "Controlado por la aplicación",
+     "code": "<ThemeSwitch value={theme} onValueChange={setTheme} />"
+    },
+    {
+     "title": "Claro, grande",
+     "code": "<ThemeSwitch size=\"lg\" defaultValue=\"light\" />"
+    },
+    {
+     "title": "Pequeño, desactivado",
+     "code": "<ThemeSwitch size=\"sm\" disabled />"
+    }
+   ],
+   "origin": "Nuevo. Diseño de una referencia en vídeo (interruptor con luna y sol de píxeles que se dispersan en partículas); implementación propia sobre Web Animations.",
+   "file": "zui/src/components/forms/ThemeSwitch.manifest.json"
   },
   {
    "name": "TimeField",

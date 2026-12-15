@@ -208,7 +208,7 @@ init(datesModule, chartsModule);
 |---|---|---|
 | `/dom/core` | Diálogos, popovers, menús y submenús, tooltip, `toast`, `confirm`, pestañas, acordeón, casillas, interruptores, radios, Rating, acciones (Toolbar, CopyButton…), navegación (Menubar, Collapsible), capas (Drawer, HoverCard, Toggletip, Tour, ActionBar, Banner) y lo básico de formularios: Select, Combobox, Slider, OTPInput, FileUpload, NumberInput, PasswordInput, Field, Listbox y TagsInput | `init`, `use`, `hydrate`, `destroy`, `download`, utilidades de atajos |
 | `/dom/dates` | Calendar, DatePicker y sus variantes, DateField, TimeField, TimePicker, DateTimePicker, TimeRangePicker, DateTimeRangePicker, QuarterPicker | `datesModule`, `setCalendarOptions`… |
-| `/dom/forms` | Cascader, TreeSelect, MaskedInput, Mentions | `formsModule`, `setMask`, `setMaskedValue`, `setMentionsLoader`, `setWidgetProps`… |
+| `/dom/forms` | Cascader, TreeSelect, MaskedInput, Mentions, ThemeSwitch | `formsModule`, `setMask`, `setMaskedValue`, `setMentionsLoader`, `setThemeSwitchValue`, `setWidgetProps`… |
 | `/dom/data` | Tree, CommandPalette, orden de Table, Pagination, DataTable, TransferList, NotificationCenter, FilterBar y ReviewCard | `dataModule`, `sortTable`, `setReviewExpanded`, `formatMoney`, `summarizePrice`… |
 | `/dom/content` | FormatNumber, FormatByte, FormatDate, Highlight, Marquee, JsonTree, Stepper con paneles, Timer, RelativeTime | `contentModule`, `setJsonTreeValue`… |
 | `/dom/agenda` | EventCalendar, TimelineView, PerpetualYear, FreeBusy, SlotPicker, CalendarHeatmap, HabitCalendar (trae `/dom/dates`) | `agendaModule`, `setAgendaEvents`… |
@@ -444,6 +444,7 @@ las declaraciones de tipos del paquete. `@zuccadev-labs/zuix-zui/dom` lo reexpor
 | `/dom/forms` | Máscaras | `setMask`, `setMaskedValue`, `applyMask`, `extractRaw`, `maskTemplate`, `MASK_PRESETS` |
 | | Árboles | `searchPaths`, `filterTree`, `strategyValue` |
 | | Menciones | `setMentionsLoader`, `setMentionsItems` |
+| | Tema | `setThemeSwitchValue` |
 | `/dom/data` | Árbol y paleta | `toggleTreeItem`, `selectTreeItem`, `checkTreeItem`, `renameTreeItem`, `moveTreeItem`, `setTreeLoader`, `moveNode`, `TREE_DRAG_LABELS`, `openPalette` |
 | | Tablas | `sortTable`, `setPage`, `setDataTablePage`, `setDataTableSelection`, `dataTableSelection`, `setDataTableFilters`, `dataTableFilters`, `dataTableCSVFromDom`, `setDataTableExpanded`, `setDataTableDetail` |
 | | Avisos | `badgeText`, `groupByDay`, `unreadCount` |

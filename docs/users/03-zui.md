@@ -1,6 +1,6 @@
 # Zui
 
-`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 274 componentes en 19 grupos. Cada
+`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 275 componentes en 19 grupos. Cada
 componente es un contrato de HTML y CSS que solo lee tokens, así que una marca nueva no modifica componentes
 y el mismo marcado sirve en cualquier framework. El paquete trae dos formas de darle vida: el binding de
 React y `@zuccadev-labs/zuix-zui/dom`, sin framework ([Frameworks](./06-frameworks.md)). Sin framework se puede
@@ -17,7 +17,7 @@ El catálogo en vivo, con el código de cada ejemplo, está en [Componentes](/co
 | Grupo | Componentes |
 |---|---|
 | Acciones | Button, ButtonGroup, CopyButton, DownloadTrigger, Fab, FabMenu, IconButton, Link, SegmentedControl, SplitButton, Swap, Toggle, ToggleGroup, Toolbar |
-| Formularios | Calendar, Cascader, Checkbox, CheckboxGroup, CircularSlider, ColorArea, ColorField, ColorPicker, ColorPickerTrigger, ColorSlider, ColorSwatchPicker, Combobox, DateField, DateInput, DatePicker, DateRangePicker, DateTimePicker, DateTimeRangePicker, Editable, Field, Fieldset, FileUpload, Form, Input, InputGroup, Listbox, MaskedInput, Mentions, MonthPicker, NativeSelect, NumberInput, OTPInput, PasswordInput, QuarterPicker, Radio, RadioGroup, SearchInput, Select, ShortcutInput, Slider, Switch, TagsInput, Textarea, TimeField, TimePicker, TimeRangePicker, TransferList, TreeSelect, WeekPicker, YearPicker |
+| Formularios | Calendar, Cascader, Checkbox, CheckboxGroup, CircularSlider, ColorArea, ColorField, ColorPicker, ColorPickerTrigger, ColorSlider, ColorSwatchPicker, Combobox, DateField, DateInput, DatePicker, DateRangePicker, DateTimePicker, DateTimeRangePicker, Editable, Field, Fieldset, FileUpload, Form, Input, InputGroup, Listbox, MaskedInput, Mentions, MonthPicker, NativeSelect, NumberInput, OTPInput, PasswordInput, QuarterPicker, Radio, RadioGroup, SearchInput, Select, ShortcutInput, Slider, Switch, TagsInput, Textarea, ThemeSwitch, TimeField, TimePicker, TimeRangePicker, TransferList, TreeSelect, WeekPicker, YearPicker |
 | Agenda | CalendarHeatmap, EventCalendar, FreeBusy, HabitCalendar, PerpetualYear, SlotPicker, TimelineView |
 | Datos | Avatar, AvatarGroup, Badge, Chip, CircularProgress, DataTable, DataView, DescriptionList, FilterBar, Item, Kbd, Meter, OverflowList, PriceBreakdown, PriceTag, Progress, RangeHistogram, Rating, ReviewCard, ReviewSummary, StatGroup, StatTile, StatusDot, SummaryList, Table, Timeline |
 | Gráficos | AnimatedNumber, AreaChart, BarChart, BulletChart, CategoryBar, ComboChart, DonutChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, Sparkline |
@@ -42,7 +42,7 @@ Cada componente declara en el contrato qué necesita para funcionar:
 | `behavior` | Significado | Cuántos |
 |---|---|---|
 | `none` | Solo CSS. Basta el marcado | 90 |
-| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 183 |
+| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 184 |
 | `react` | Solo funciona con el binding de React. Hoy ninguno | 0 |
 
 `ErrorBoundary` es el único que solo existe en React: es un límite de errores de React, no un marcado.
@@ -113,6 +113,43 @@ escribir `dialog.z-modal`, no `.z-modal[role=dialog]`.
   `Select required` y `DatePicker required` usan además la validación nativa: el formulario no se envía vacío.
 - `Slider` con varios tiradores envía un campo por tirador con el mismo `name`.
 - `FileUpload` con `name` conserva los archivos aceptados en el campo y el formulario los envía.
+
+### ThemeSwitch
+
+Interruptor de tema con dos iconos de píxeles: luna en oscuro, con el pulgar al inicio, y sol en claro, al final. Al
+cambiar, los píxeles de un icono se dispersan en una nube y se reagrupan en el otro mientras el pulgar se desliza; el
+brillo del canto gira siempre en el mismo sentido y cambia de color a mitad de camino. Es un `role="switch"` sobre un
+`<button>`: Espacio e Intro lo alternan y `aria-checked="true"` es el tema oscuro, que es lo que dice el nombre
+accesible («Dark theme» o el texto del idioma activo, cambiable con `label`).
+
+No cambia el tema de la página. Avisa con `onValueChange` (o `z:change { value, checked }` sin React) y la aplicación
+lo aplica cuando quiera. Por eso dibuja los colores del tema que representa, no los de la página: en oscuro, pista
+negra con brillo índigo; en claro, pista clara con brillo ámbar, aunque la página siga en el otro tema mientras la
+aplicación decide. Esos colores son los tokens `--z-theme-switch-night-*` y `--z-theme-switch-day-*`, y una marca
+los cambia en su archivo.
+
+```tsx
+<ThemeSwitch value={theme} onValueChange={setTheme} />
+<ThemeSwitch size="lg" defaultValue="light" />
+```
+
+```html
+<button type="button" class="z-theme-switch" role="switch" aria-checked="true" data-state="dark" data-size="md"></button>
+```
+
+Elegí que activado sea el oscuro, con el pulgar al inicio, porque el nombre accesible nombra el tema oscuro y así
+`aria-checked` dice lo que se ve; un interruptor normal lleva el activado al final. Sin valor empieza en oscuro, el tema
+por defecto de zuix. Además de `sm` y `md` tiene `lg`: los píxeles miden una fracción del pulgar (el paso de la rejilla
+es el 3 % de su lado), y por debajo de `lg` solo se leen nítidos en pantallas de alta densidad.
+
+El comportamiento sin React está en la familia `/dom/forms`, no en `/dom/core`: con solo el núcleo cargado el botón no
+responde. Sin React el botón puede llegar vacío: `/dom/forms` dibuja el pulgar y los 117 píxeles y le pone el nombre del idioma.
+`setThemeSwitchValue(el, "light")` lo mueve sin emitir evento, para seguir al tema del sistema o a otro control.
+
+Los iconos son datos de una rejilla de 17 × 17 en `core/theme-switch.ts`, no iconos de zicon: cada píxel es una
+partícula que sabe dónde está en la luna y dónde en el sol, y el CSS la coloca según `data-state`. El vuelo entre los
+dos sitios es de Web Animations sobre `translate` y `opacity`, así que va en el compositor. Con movimiento reducido no
+hay vuelo ni giro: el pulgar se mueve y el icono aparece con un fundido corto.
 
 ## Formularios de la 0.5
 

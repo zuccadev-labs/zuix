@@ -11,6 +11,51 @@ export default function ({ t, assert, poll, visible, gone, settled, focusOn, exp
 
   return [
     {
+      name: "ThemeSwitch: controlado por la aplicación (que aplica el tema), propio sin controlar, teclado y vuelo de los píxeles",
+      async run({ open }) {
+        const page = await screen(open);
+        const app = t("i-theme-switch");
+        const own = t("i-theme-switch-own");
+        await expectText(page, t("i-theme-value"), "dark");
+        await expectAttr(page, app, "role", "switch");
+        await expectAttr(page, app, "aria-checked", "true");
+        await expectAttr(page, app, "aria-label", "Dark theme");
+        const pixels = await page.locator(`${app} .z-theme-switch__px`).count();
+        assert(pixels === 117, `117 partículas: ${pixels}`);
+        await page.click(app);
+        // El vuelo: una animación de Web Animations por píxel, justo tras el clic.
+        const flying = await page
+          .locator(`${app} .z-theme-switch__px`)
+          .evaluateAll((list) => list.filter((el) => el.getAnimations().some((a) => !(a instanceof CSSTransition))).length);
+        assert(flying === 117, `cada píxel vuela: ${flying}`);
+        await expectText(page, t("i-theme-value"), "light");
+        await expectAttr(page, app, "aria-checked", "false");
+        await expectAttr(page, app, "data-state", "light");
+        await poll(() => page.evaluate(() => document.documentElement.dataset.theme === "light"), "la aplicación aplica el tema");
+        await page.focus(app);
+        await press(page, " ");
+        await expectText(page, t("i-theme-value"), "dark", "Espacio");
+        await press(page, "Enter");
+        await expectText(page, t("i-theme-value"), "light", "Intro");
+        // El propio no está controlado y no toca el tema de la aplicación.
+        await expectAttr(page, own, "data-state", "light");
+        await page.click(own);
+        await expectAttr(page, own, "data-state", "dark");
+        await expectAttr(page, own, "aria-checked", "true");
+        await expectText(page, t("i-theme-value"), "light", "el propio no cambia el tema");
+        await page.click(app);
+        await expectText(page, t("i-theme-value"), "dark");
+        await poll(() => page.locator(app).evaluate((el) => el.getAnimations({ subtree: true }).length === 0), "las animaciones terminan");
+        const side = await page.locator(app).evaluate((el) => {
+          const thumb = el.querySelector(".z-theme-switch__thumb").getBoundingClientRect();
+          const box = el.getBoundingClientRect();
+          return thumb.left + thumb.width / 2 < box.left + box.width / 2;
+        });
+        assert(side, "en oscuro el pulgar queda al inicio");
+        await settled(page);
+      },
+    },
+    {
       name: "ToggleGroup y SegmentedControl subrayado: una parada de Tab, flechas y estado",
       async run({ open }) {
         const page = await screen(open);
