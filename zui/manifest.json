@@ -2948,9 +2948,14 @@
      "default": "idle"
     },
     {
+     "name": "tool",
+     "type": "string",
+     "description": "Herramienta en uso, en el estado `tool`: la etiqueta es «Using {tool}» y `detail` (una frase) va aparte. Sin ella, el estado `tool` pone `detail` en la etiqueta."
+    },
+    {
      "name": "detail",
      "type": "string",
-     "description": "Herramienta en uso o detalle."
+     "description": "Detalle del estado. En `tool` sin `tool`, el nombre de la herramienta («Using {detail}»); en los demás casos, una línea aparte."
     },
     {
      "name": "since",

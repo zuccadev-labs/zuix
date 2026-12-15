@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
+  un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
+  poniendo `detail` en la etiqueta.
+
 ### Corregido
 
 - `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
