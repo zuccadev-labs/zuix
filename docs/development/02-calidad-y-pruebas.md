@@ -228,6 +228,10 @@ Cuando una acción agota el tiempo (un clic que algo tapa, un elemento que no ll
 las primeras líneas del registro de Playwright, que dicen qué esperaba y qué lo impidió. Salen siempre, también en
 la CI, porque un fallo que solo ocurre allí no se puede repetir en local para verlo. `DEBUG=1` da el error entero.
 
+Un motor que deja de responder no deja el job mudo hasta que la CI lo cancela. `ZUIX_CASE_TIMEOUT` (cinco minutos
+por defecto) corta un caso colgado, y también el código de un archivo que va fuera de `test()`, como un
+`page.evaluate` de preparación. El fallo dice tras qué caso se quedó parado.
+
 Un caso que mide algo que entra con una transición o una animación espera a que termine (`el.getAnimations()` y su
 `finished`), no a un tiempo fijo: con la máquina de la CI cargada, `settle` no siempre basta y se mide a medias.
 Así fallaban de vez en cuando `Swap` en WebKit y el cajón de `Shell` en RTL en Firefox.
