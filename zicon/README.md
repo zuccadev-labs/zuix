@@ -62,8 +62,33 @@ export function Toolbar() {
 | `variant` | `outline`, `solid` | `outline` |
 | `size` | Number (px) or CSS length | `16` |
 | `label` | Accessible name. Without it the icon is decorative | — |
+| `effect` | `flat`, `glass` | `flat` |
+| `tone` | `accent`, `success`, `warning`, `danger`, `info` (only with `effect="glass"`) | `accent` |
 
 The color is inherited from the surrounding text.
+
+## Glass finish
+
+`effect="glass"` draws any icon as two layers: the icon silhouette with a gradient in the chosen tone behind, and
+the same silhouette as frosted glass in front, with a white inner shadow, a light rim and the inner drawing on top.
+The gradient comes from the `--z-icon-glass-*` tokens, so it follows the brand and the light or dark theme.
+
+```tsx
+<Icon name="calendar" size={48} effect="glass" tone="info" />
+```
+
+```html
+<z-icon name="calendar" size="48" effect="glass" tone="info"></z-icon>
+
+<!-- Every <z-icon> inside without its own effect -->
+<section style="--z-icon-effect: glass">
+  <z-icon name="clock" size="48"></z-icon>
+</section>
+```
+
+`flat` keeps the exact markup it had before. Glass is pure SVG (no `backdrop-filter`, no inline styles), uses
+unique ids per instance, drops the blur at 20 px or less, and turns back into the flat icon under
+`forced-colors: active`. `--z-icon-effect` is read by `<z-icon>` only; in React pass `effect` to each `<Icon>`.
 
 ## Shipping only some icons
 

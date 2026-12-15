@@ -1,5 +1,5 @@
 // Binding de React (pantalla `?screen=content` de examples/app): Tree con selección múltiple, casillas y
-// renombrar, y las piezas de contenido. Exporta una función que recibe los ayudantes de cases.mjs.
+// renombrar, las piezas de contenido y el acabado de cristal de los iconos. Exporta una función que recibe los ayudantes de cases.mjs.
 export default function ({ t, assert, poll, expectAttr, expectText }) {
   const screen = (open) => open("content");
   const press = async (page, ...keys) => {
@@ -116,6 +116,60 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
           "salta la deshabilitada",
         );
         assert(await page.locator(trigger(2)).isDisabled(), "item deshabilitado");
+      },
+    },
+    {
+      name: "Icon effect=glass: capas, tono, ids únicos y vuelta a plano (React)",
+      async run({ open }) {
+        const page = await screen(open);
+        const card = t("c-icons");
+        const pick = (text) => page.locator(`${card} .z-segmented__item`, { hasText: new RegExp(`^\\s*${text}\\s*$`) }).click();
+        const state = () =>
+          page.evaluate((sel) => {
+            const svgs = [...document.querySelectorAll(`${sel} svg.z-icon[data-icon]`)].filter((s) => !s.closest(".z-segmented"));
+            const ids = svgs.flatMap((s) => [...s.querySelectorAll("[id]")].map((el) => el.id));
+            const foreign = svgs.flatMap((s) => {
+              const own = new Set([...s.querySelectorAll("[id]")].map((el) => el.id));
+              return [...s.querySelectorAll("use, [fill^='url'], [clip-path], [mask], [filter]")]
+                .flatMap((el) => [
+                  el.getAttribute("href"),
+                  el.getAttribute("fill"),
+                  el.getAttribute("clip-path"),
+                  el.getAttribute("mask"),
+                  el.getAttribute("filter"),
+                ])
+                .map((v) => v?.match(/^#(.+)$|^url\(#(.+)\)$/))
+                .filter(Boolean)
+                .map((m) => m[1] ?? m[2])
+                .filter((id) => !own.has(id));
+            });
+            return {
+              count: svgs.length,
+              glass: svgs.filter((s) => s.dataset.effect === "glass").length,
+              tones: [...new Set(svgs.map((s) => s.dataset.tone ?? "none"))],
+              ids: ids.length,
+              unique: new Set(ids).size,
+              foreign,
+              named: svgs.every((s) => s.getAttribute("role") === "img" && s.getAttribute("aria-label")),
+            };
+          }, card);
+        const glass = await state();
+        assert(glass.count === 30 && glass.glass === 30, `30 iconos de cristal: ${JSON.stringify(glass)}`);
+        assert(glass.ids > 0 && glass.ids === glass.unique, `ids únicos: ${glass.unique} de ${glass.ids}`);
+        assert(!glass.foreign.length, `referencias fuera de su SVG: ${glass.foreign.slice(0, 3)}`);
+        assert(glass.named, "las capas no quitan el nombre accesible");
+        await pick("Danger");
+        await poll(async () => (await state()).tones.join() === "danger", "el tono pasa a danger");
+        await pick("Solid");
+        await poll(
+          () => page.evaluate((sel) => document.querySelector(`${sel} svg[data-icon="calendar"]`)?.dataset.variant === "solid", card),
+          "variante solid",
+        );
+        await pick("Flat");
+        await poll(async () => {
+          const s = await state();
+          return s.glass === 0 && s.ids === 0 && s.tones.join() === "none";
+        }, "vuelve a plano, sin capas ni ids");
       },
     },
   ];

@@ -7,6 +7,17 @@
   "outline",
   "solid"
  ],
+ "effects": [
+  "flat",
+  "glass"
+ ],
+ "tones": [
+  "accent",
+  "success",
+  "warning",
+  "danger",
+  "info"
+ ],
  "usage": "import { Icon } from \"@zuccadev-labs/zuix-zicon\"; <Icon name=\"magnifying-glass\" size={16} />",
  "categories": {
   "arrows": {

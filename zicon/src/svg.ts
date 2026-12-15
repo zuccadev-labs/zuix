@@ -1,6 +1,7 @@
 // Iconos sin framework: el mismo dibujo que <Icon>, como cadena SVG. No depende de React.
 import { getIcon } from "./registry";
 import { safeImageUrl, safePaint } from "./custom";
+import { type GlassNode, glassNodes, type IconEffect, type IconTone, iconEffect, iconTone, isCompact, nextGlassId } from "./glass";
 import type { IconPath, IconVariant } from "./types";
 
 export interface IconSvgOptions {
@@ -12,6 +13,10 @@ export interface IconSvgOptions {
   label?: string;
   /** Clases extra además de `z-icon`. */
   className?: string;
+  /** `flat` por defecto (el icono de siempre); `glass`, el acabado de cristal. */
+  effect?: IconEffect;
+  /** Tono del degradado del cristal. `accent` por defecto. Solo cuenta con `effect: "glass"`. */
+  tone?: IconTone;
 }
 
 /**
@@ -85,8 +90,29 @@ const partAttrs = (p: IconPart): Record<string, string> => {
   return a;
 };
 
+const nodeString = (n: GlassNode): string => {
+  const attrs = Object.entries(n.attrs)
+    .map(([k, v]) => ` ${k}="${esc(v)}"`)
+    .join("");
+  return n.children?.length ? `<${n.tag}${attrs}>${n.children.map(nodeString).join("")}</${n.tag}>` : `<${n.tag}${attrs}/>`;
+};
+
+/** Capas del cristal de un icono registrado. `uid` es el prefijo de sus ids, único por instancia. */
+export function iconGlassNodes(
+  name: string,
+  { variant = "outline", tone, size = 16, uid }: { variant?: IconVariant; tone?: IconTone; size?: number | string; uid: string },
+): GlassNode[] {
+  return glassNodes(iconParts(name, "solid"), iconParts(name, "outline"), {
+    uid,
+    tone: iconTone(tone),
+    variant: variant === "solid" ? "solid" : "outline",
+    compact: isCompact(size),
+    viewBox: iconFrame(name).viewBox,
+  });
+}
+
 /** Marcado SVG de un icono registrado. Mismo contrato que el componente: clase `z-icon`, color heredado. */
-export function iconSvg(name: string, { variant = "outline", size = 16, label, className }: IconSvgOptions = {}): string {
+export function iconSvg(name: string, { variant = "outline", size = 16, label, className, effect, tone }: IconSvgOptions = {}): string {
   // Los valores llegan también desde JavaScript sin tipos y desde atributos del DOM: todo lo que se interpola
   // en el marcado se escapa, y la variante se reduce a los dos valores del contrato.
   variant = variant === "solid" ? "solid" : "outline";
@@ -94,19 +120,22 @@ export function iconSvg(name: string, { variant = "outline", size = 16, label, c
   const image = frame.image
     ? `<image href="${esc(frame.image)}" x="${esc(frameX(frame.viewBox))}" y="${esc(frameY(frame.viewBox))}" width="${esc(frame.width)}" height="${esc(frame.height)}" preserveAspectRatio="xMidYMid meet"/>`
     : "";
-  const body = iconParts(name, variant)
-    .map(
-      (p) =>
-        `<path ${Object.entries(partAttrs(p))
-          .map(([k, v]) => `${k}="${esc(v)}"`)
-          .join(" ")}/>`,
-    )
-    .join("");
+  const glass = iconEffect(effect) === "glass";
+  const body = glass
+    ? iconGlassNodes(name, { variant, tone, size, uid: nextGlassId() }).map(nodeString).join("")
+    : iconParts(name, variant)
+        .map(
+          (p) =>
+            `<path ${Object.entries(partAttrs(p))
+              .map(([k, v]) => `${k}="${esc(v)}"`)
+              .join(" ")}/>`,
+        )
+        .join("");
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`;
   const cls = className ? `z-icon ${esc(className)}` : "z-icon";
   // El lado ya está validado; se escapa igualmente, como todo lo demás, para que la regla no tenga excepciones.
   const px = esc(side(size));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${esc(frame.viewBox)}" width="${px}" height="${px}" fill="currentColor" focusable="false" ${a11y} data-icon="${esc(name)}" data-variant="${variant}" class="${cls}">${image}${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${esc(frame.viewBox)}" width="${px}" height="${px}" fill="currentColor" focusable="false" ${a11y} data-icon="${esc(name)}" data-variant="${variant}"${glass ? ` data-effect="glass" data-tone="${iconTone(tone)}"` : ""} class="${cls}">${image}${body}</svg>`;
 }
 
 const frameX = (viewBox: string) => viewBox.split(/[\s,]+/)[0] ?? "0";
@@ -119,7 +148,10 @@ const SVG_NS = "http://www.w3.org/2000/svg";
  * Trusted Types (`require-trusted-types-for 'script'`), donde asignar una cadena de marcado está bloqueado.
  * Solo en el navegador.
  */
-export function iconElement(name: string, { variant = "outline", size = 16, label, className }: IconSvgOptions = {}): SVGSVGElement {
+export function iconElement(
+  name: string,
+  { variant = "outline", size = 16, label, className, effect, tone }: IconSvgOptions = {},
+): SVGSVGElement {
   variant = variant === "solid" ? "solid" : "outline";
   const frame = iconFrame(name);
   const svg = document.createElementNS(SVG_NS, "svg");
@@ -132,6 +164,7 @@ export function iconElement(name: string, { variant = "outline", size = 16, labe
     ...(label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" }),
     "data-icon": name,
     "data-variant": variant,
+    ...(iconEffect(effect) === "glass" ? { "data-effect": "glass", "data-tone": iconTone(tone) } : {}),
     class: className ? `z-icon ${className}` : "z-icon",
   };
   for (const [key, value] of Object.entries(attrs)) svg.setAttribute(key, value);
@@ -145,6 +178,10 @@ export function iconElement(name: string, { variant = "outline", size = 16, labe
     image.setAttribute("preserveAspectRatio", "xMidYMid meet");
     svg.append(image);
   }
+  if (iconEffect(effect) === "glass") {
+    for (const node of iconGlassNodes(name, { variant, tone, size, uid: nextGlassId() })) svg.append(nodeElement(node));
+    return svg;
+  }
   for (const p of iconParts(name, variant)) {
     const path = document.createElementNS(SVG_NS, "path");
     for (const [key, value] of Object.entries(partAttrs(p))) path.setAttribute(key, value);
@@ -152,3 +189,10 @@ export function iconElement(name: string, { variant = "outline", size = 16, labe
   }
   return svg;
 }
+
+const nodeElement = (n: GlassNode): SVGElement => {
+  const el = document.createElementNS(SVG_NS, n.tag);
+  for (const [key, value] of Object.entries(n.attrs)) el.setAttribute(key, value);
+  for (const child of n.children ?? []) el.append(nodeElement(child));
+  return el;
+};

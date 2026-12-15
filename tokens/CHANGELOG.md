@@ -15,6 +15,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `otp-matrix-cell-border-active`, `otp-matrix-glow`, `otp-matrix-dot`, `otp-matrix-dot-mid`, `otp-matrix-dot-on` y
   `otp-matrix-success`. Todos salen de `fg`, `inset` y `success`; con más contraste, el borde y los puntos apagados
   se refuerzan.
+- Tokens del acabado de cristal de los iconos (nivel componente): `--z-icon-glass-<tono>-from` y
+  `--z-icon-glass-<tono>-to` para `accent`, `success`, `warning`, `danger` e `info` (el degradado de la capa de
+  atrás, a partir del color del tono), `--z-icon-glass-shade`, `-through`, `-frost`, `-rim`, `-edge` y `-glyph`
+  (cristal, sombra interior, borde de luz y dibujo), `--z-icon-glass-light`, y `--z-icon-glass-on` y
+  `--z-icon-glass-flat`, que con colores forzados apagan el cristal y encienden el icono plano.
 
 ## [0.5.3] - 2026-12-13
 

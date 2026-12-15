@@ -30,7 +30,7 @@ comprueba.
 | Movimiento | `duration-press`, `fast`, `normal`, `slow`; `ease-standard`, `out`, `emphasized`, `exit`, `spring` |
 | Capas | `layer-sticky`, `overlay`, `menu`, `dialog`, `popover`, `tooltip`, `toast`, `top`; y `layer-below` y `layer-raised` para el apilamiento dentro de un componente |
 | Layout | `rail-width`, `sidebar-width`, `inspector-width`, `header-height`, `shell-gap`, `stage-pad-x`, `stage-pad-y`, `content-max`, `prose-max`, `touch-target`; y los del sitio de documentación, `docs-*` |
-| Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*` |
+| Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*`, `icon-glass-*` (el acabado de cristal de los iconos, [Zicon](./02-zicon.md#acabado-de-cristal)) |
 
 La lista completa, con su valor por marca y tema, está en `tokens.json` y en la página [Tokens](/tokens).
 
@@ -106,7 +106,7 @@ sigue `prefers-color-scheme`.
 |---|---|
 | `pointer: coarse` | `touch-target` pasa a 40 px |
 | `prefers-contrast: more` | `fg-muted` pasa a `fg`, líneas y bordes de control se refuerzan, y el cristal y el degradado del fondo se vuelven opacos |
-| `forced-colors: active` | Se retiran el degradado del fondo y el destello del cristal, que el sistema no fuerza |
+| `forced-colors: active` | Se retiran el degradado del fondo y el destello del cristal, que el sistema no fuerza, y los iconos de cristal vuelven a ser planos (`icon-glass-on` a 0, `icon-glass-flat` a 1) |
 
 `prefers-reduced-motion` y `prefers-reduced-transparency` se atienden en las hojas de `zui` y `zout`, no en
 los tokens ([Accesibilidad](./09-accesibilidad.md)).

@@ -45,6 +45,7 @@ const COVERED = [
   "zui/src/core/edges.ts",
   "zicon/src/svg.ts",
   "zicon/src/registry.ts",
+  "zicon/src/glass.ts",
   "zui/src/components/carousel/lens.ts",
   "zui/src/components/carousel/engine.ts",
   "zui/src/components/navigation/Pagination.tsx",
