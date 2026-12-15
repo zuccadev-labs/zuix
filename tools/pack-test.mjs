@@ -7,6 +7,8 @@
 //      tarballs, con React 19 y con React 18 (y sus @types/react). Renderizan con react-dom/server y en un DOM de happy-dom
 //      (refs, `inert`, `popovertarget`, sin avisos de React en la consola), compilan con Vite y pasan `tsc --noEmit` con
 //      skipLibCheck: false (bundler y nodenext), con TypeScript 5.9, 6 (solo React 19) y 7.
+//      El de React 19 compila además una página que carga solo las hojas por componente de lo que pinta
+//      (`styles/components/*`), y comprueba que cada hoja se resuelve y sus @import existen.
 //   4. .tmp/consumer/dom: lo mismo sin React instalado; importa los módulos `dom` en Node y comprueba con esbuild que
 //      las entradas por familia de zui/dom se descartan en un bundle (toast() solo no trae agenda, gráficos ni color).
 //   5. Con --next, .tmp/consumer/next: Next.js (última estable, App Router) instalado desde los tarballs. `next build`,
@@ -338,6 +340,25 @@ for (const s of specs) {
   assert.ok(file.includes("/.tmp/consumer/") && !file.includes("/src/"), s + " debe resolver al paquete instalado, no al workspace");
 }
 assert.ok(JSON.parse(readFileSync(resolve("@zuccadev-labs/zuix-zui/manifest.json"), "utf8")).count > 0);
+// Hojas por componente: una por manifiesto, cada una se resuelve por su subruta y sus @import apuntan a hojas publicadas.
+{
+  const { components } = JSON.parse(readFileSync(resolve("@zuccadev-labs/zuix-zui/manifest.json"), "utf8"));
+  const kebab = (n) => n.replace(/([A-Z]+)([A-Z][a-z])/g, "$1-$2").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  const dir = resolve("@zuccadev-labs/zuix-zui/styles/components/base.css").replace(/base\\.css$/, "");
+  assert.ok(dir.includes("/.tmp/consumer/") && dir.endsWith("/dist/styles/components/"), "las hojas por componente salen de dist/ del paquete instalado");
+  assert.match(readFileSync(dir + "base.css", "utf8"), /^@layer zui\\.material, zui\\.base, zui\\.native, /m, "base.css fija el orden de las capas");
+  for (const c of components) {
+    const spec = "@zuccadev-labs/zuix-zui/styles/components/" + kebab(c.name) + ".css";
+    const css = readFileSync(resolve(spec), "utf8");
+    const imports = [...css.matchAll(/@import\\s+"([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(imports[0], "./base.css", spec + " importa base.css primero");
+    for (const i of imports) {
+      assert.match(i, /^\\.\\/[a-z0-9-]+\\.css$/, spec + ": @import relativo a una hoja hermana");
+      assert.ok(readFileSync(dir + i.slice(2)).length > 0, spec + ": " + i + " existe");
+    }
+  }
+  console.log("subpaths: " + components.length + " hojas por componente resuelven y sus @import existen");
+}
 // "use client" llega a la salida compilada de un componente con estado, y no a uno estático.
 const zui = resolve("@zuccadev-labs/zuix-zui").replace(/index\\.js$/, "");
 assert.match(readFileSync(zui + "components/overlay/Modal.js", "utf8"), /^"use client";/);
@@ -425,6 +446,24 @@ process.exit(0);
       // El mismo uso a través del paraguas: tipos en Bundler y NodeNext, y CSS con @import de paquetes en Vite.
       "umbrella.html": `<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>umbrella</title></head><body class="z-root z-canvas"><div id="root"></div><script type="module" src="/src/umbrella.tsx"></script></body></html>\n`,
       "vite.umbrella.config.mjs": `import { defineConfig } from "vite";\nexport default defineConfig({ oxc: { jsx: { runtime: "automatic" } }, logLevel: "warn", build: { outDir: "out-umbrella", rolldownOptions: { input: "umbrella.html" } } });\n`,
+      // Hojas por componente: solo las de los componentes que se pintan, con sus dependencias por @import.
+      "components.html": `<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>components</title></head><body class="z-root z-canvas"><div id="root"></div><script type="module" src="/src/components.tsx"></script></body></html>\n`,
+      "vite.components.config.mjs": `import { defineConfig } from "vite";\nexport default defineConfig({ oxc: { jsx: { runtime: "automatic" } }, logLevel: "warn", build: { outDir: "out-components", rolldownOptions: { input: "components.html" } } });\n`,
+      "src/components.tsx": `import "@zuccadev-labs/zuix-tokens/tokens.css";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";
+import "@zuccadev-labs/zuix-zui/styles/components/badge.css";
+import { createRoot } from "react-dom/client";
+import { Badge, Button, DatePicker } from "@zuccadev-labs/zuix-zui";
+
+createRoot(document.getElementById("root")!).render(
+  <div>
+    <Button variant="primary">Save</Button>
+    <Badge tone="success">Live</Badge>
+    <DatePicker aria-label="Date" />
+  </div>,
+);
+`,
       // Modo compat por el paraguas: una sola hoja con tokens, zui y zout ya bajados (docs/users/10-compatibilidad.md).
       "compat.html": `<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>compat</title></head><body class="z-root z-canvas"><button class="z-btn z-btn--primary">Ok</button><script type="module" src="/src/compat.ts"></script></body></html>\n`,
       "vite.compat.config.mjs": `import { defineConfig } from "vite";\nexport default defineConfig({ logLevel: "warn", build: { outDir: "out-compat", rolldownOptions: { input: "compat.html" } } });\n`,
@@ -565,6 +604,33 @@ initLayouts();
           `${name} vite (paraguas): styles.css resuelve sus @import (CSS ${(css.length / 1024).toFixed(0)} kB) · JS ${(js.length / 1024).toFixed(0)} kB con ${iconsIn(js).found} de ${iconsIn(js).total} iconos`,
         );
     }
+  }
+  // Las hojas por componente no dependen de la versión de React: basta con un consumidor.
+  if (
+    major === 19 &&
+    step(
+      "react: vite build con hojas por componente",
+      "pnpm",
+      ["exec", "vite", "build", "--config", "vite.components.config.mjs"],
+      reactDir,
+    ).ok
+  ) {
+    const css = walk(join(reactDir, "out-components"))
+      .filter((f) => f.endsWith(".css"))
+      .map((f) => readFileSync(f, "utf8"))
+      .join("");
+    // Lo pedido y sus dependencias (DatePicker trae Calendar y Popover), sin @import sueltos, y nada de otras familias.
+    const wanted = [".z-btn", ".z-badge", ".z-datepicker", ".z-calendar", ".z-popover", ".z-liquid", "--z-"];
+    const missing = wanted.filter((w) => !css.includes(w));
+    const extra = [".z-chart", ".z-agenda", ".z-terminal", ".z-carousel"].filter((w) => css.includes(w));
+    if (missing.length || extra.length || css.includes("@import"))
+      bad(
+        `vite (por componente): ${missing.length ? `falta ${missing.join(", ")}` : ""}${extra.length ? ` sobra ${extra.join(", ")}` : ""}${css.includes("@import") ? " quedan @import" : ""}`,
+      );
+    else
+      ok(
+        `vite (por componente): Button, Badge y DatePicker con sus dependencias resueltas por @import (CSS ${(css.length / 1024).toFixed(0)} kB)`,
+      );
   }
   // La hoja compat no depende de la versión de React: basta con un consumidor.
   if (

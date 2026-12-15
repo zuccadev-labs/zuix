@@ -7,6 +7,15 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- Hojas por componente: `@zuccadev-labs/zuix-zui/styles/components/<componente>.css`, con el nombre del componente en
+  kebab-case (`button.css`, `date-picker.css`, `data-table.css`). Cada una importa `base.css` (reset, material, `z-root`,
+  el orden de las capas) y las hojas de lo que dibuja: `date-picker.css` trae Calendar, Popover, Select, Button y
+  Drawer. Se generan de las hojas por familia al empaquetar, así que se ven igual que con `styles.css`. Con nueve
+  componentes comunes y los tokens, el CSS de una aplicación con Vite baja de 838 kB (117 kB con gzip) a 233 kB
+  (21 kB). `styles.css` y las hojas por familia (`styles/*`) no cambian. La guía de Zicon explica además cómo
+  registrar solo los iconos que se dibujan, que es lo que más pesa en el JS: con esos nueve componentes, de 997 kB
+  a 404 kB, React incluido.
+
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.

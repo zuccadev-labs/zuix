@@ -157,6 +157,31 @@ decide: `import "@zuccadev-labs/zuix-zicon/all"` una vez, o un registro parcial.
 incluir también los iconos que dibujan los propios componentes (`x-mark`, `chevron-down`, `check`…): un
 icono sin registrar sale vacío y la consola lo avisa.
 
+Para saber cuáles son, registro los de la aplicación, abro cada pantalla con sus menús, listas y diálogos
+desplegados y añado los que la consola nombra en `[zicon] "…" no está registrado`. Con Button, Badge, Input,
+Select, Combobox, DatePicker, DataTable, Tabs y Modal, los de los componentes son nueve:
+
+```ts
+import { registerIcons } from "@zuccadev-labs/zuix-zicon/core";
+import { arrowDown } from "@zuccadev-labs/zuix-zicon/icons/arrow-down";
+import { arrowUp } from "@zuccadev-labs/zuix-zicon/icons/arrow-up";
+import { calendar } from "@zuccadev-labs/zuix-zicon/icons/calendar";
+import { check } from "@zuccadev-labs/zuix-zicon/icons/check";
+import { chevronDown } from "@zuccadev-labs/zuix-zicon/icons/chevron-down";
+import { chevronLeft } from "@zuccadev-labs/zuix-zicon/icons/chevron-left";
+import { chevronRight } from "@zuccadev-labs/zuix-zicon/icons/chevron-right";
+import { chevronUpDown } from "@zuccadev-labs/zuix-zicon/icons/chevron-up-down";
+import { xMark } from "@zuccadev-labs/zuix-zicon/icons/x-mark";
+
+registerIcons([arrowDown, arrowUp, calendar, check, chevronDown, chevronLeft, chevronRight, chevronUpDown, xMark]);
+```
+
+En esa aplicación de prueba, con React y las hojas por componente, el JS pasa de 997 kB (277 kB con gzip) con
+`/all` a 404 kB (127 kB con gzip) con estos iconos y los de la aplicación
+([medidas](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)). Sin React no hace falta:
+cada familia de `@zuccadev-labs/zuix-zui/dom` registra los iconos que dibuja, y la aplicación solo registra los de
+su marcado.
+
 `onIconsRegistered(fn)` avisa cada vez que se registran iconos, por si una aplicación los carga bajo demanda.
 
 | Función | Entrada | Qué hace |

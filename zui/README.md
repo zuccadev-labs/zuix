@@ -123,6 +123,7 @@ markup (`Button`, `Badge`, `Card`…) do not, so they render as Server Component
 | `@zuccadev-labs/zuix-zui/styles.css` | All the styles |
 | `@zuccadev-labs/zuix-zui/styles.compat.css` | The same styles for Chromium 109, Firefox 115 and Safari 15.4, with `tokens.compat.css` ([compat mode](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/10-compatibilidad.md#modo-compat)) |
 | `@zuccadev-labs/zuix-zui/styles/*` | Single stylesheets per group |
+| `@zuccadev-labs/zuix-zui/styles/components/*` | One stylesheet per component, kebab-case (`button.css`, `date-picker.css`), with what it draws through `@import` |
 | `@zuccadev-labs/zuix-zui/manifest.json` | Components, props, classes and examples, for tools and agents |
 | `@zuccadev-labs/zuix-zui/html.json` | The markup of every example |
 | `@zuccadev-labs/zuix-zui/dist/zui.css`, `@zuccadev-labs/zuix-zui/dist/zui.dom.js` | Bundles to link without a bundler |
