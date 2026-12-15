@@ -70,7 +70,10 @@ import {
   containsPoint,
   containsRect,
   expandRect,
+  FIT_MAX_ZOOM,
+  FIT_MIN_ZOOM,
   fitRect,
+  fitZoomRange,
   intersects,
   panBy,
   pinchViewport,
@@ -182,6 +185,41 @@ describe("viewport", () => {
     assert.equal(vp.zoom, 0.8);
     assert.ok(close(toScreen(vp, { x: 100, y: 200 }).y, 40, 1e-9), "arriba con el margen");
     assert.ok(close(toScreen(vp, { x: 250, y: 0 }).x, 400, 1e-9), "centrada en el eje que cabe");
+  });
+  test("fitZoomRange: 0,8 a 1 por defecto, dentro de minZoom y maxZoom y en orden", () => {
+    assert.deepEqual(fitZoomRange(), { min: FIT_MIN_ZOOM, max: FIT_MAX_ZOOM });
+    assert.deepEqual(fitZoomRange({ fitMinZoom: 0.5, fitMaxZoom: 2 }), { min: 0.5, max: 2 });
+    // minZoom por encima del mínimo de encuadre y maxZoom por debajo del máximo: mandan los del lienzo.
+    assert.deepEqual(fitZoomRange({ minZoom: 0.9, maxZoom: 0.95 }), { min: 0.9, max: 0.95 });
+    assert.deepEqual(fitZoomRange({ fitMinZoom: 0.1, minZoom: 0.3 }), { min: 0.3, max: 1 });
+    assert.deepEqual(fitZoomRange({ fitMinZoom: 1.5, fitMaxZoom: 0.5 }), { min: 0.5, max: 1.5 }, "en orden");
+    assert.deepEqual(fitZoomRange({ fitMinZoom: Number.NaN, fitMaxZoom: -1 }), { min: FIT_MIN_ZOOM, max: FIT_MAX_ZOOM }, "inválidos");
+    fc.assert(
+      fc.property(
+        fc.double({ min: 0.01, max: 8, noNaN: true }),
+        fc.double({ min: 0.01, max: 8, noNaN: true }),
+        fc.double({ min: 0.01, max: 8, noNaN: true }),
+        fc.double({ min: 0.01, max: 8, noNaN: true }),
+        (a, b, fitMinZoom, fitMaxZoom) => {
+          const minZoom = Math.min(a, b);
+          const maxZoom = Math.max(a, b);
+          const r = fitZoomRange({ minZoom, maxZoom, fitMinZoom, fitMaxZoom });
+          return r.min <= r.max && r.min >= minZoom - 1e-9 && r.max <= maxZoom + 1e-9;
+        },
+      ),
+    );
+  });
+  test("encuadrar con fitZoomRange: dos nodos no pasan de 1 y muchos no bajan de 0,8", () => {
+    const size = { width: 800, height: 460 };
+    const range = fitZoomRange({ minZoom: 0.1, maxZoom: 4 });
+    const two = fitRect({ x: 0, y: 40, width: 540, height: 80 }, size, { padding: 48, ...range });
+    assert.equal(two.zoom, 1, "dos nodos al 100 %, no al 125 %");
+    const many = fitRect({ x: 0, y: 0, width: 3200, height: 2000 }, size, { padding: 48, ...range });
+    assert.equal(many.zoom, 0.8, "cien nodos al 80 %, no al 12 %");
+    assert.ok(
+      close(toScreen(many, { x: 0, y: 0 }).x, 48, 1e-9) && close(toScreen(many, { x: 0, y: 0 }).y, 48, 1e-9),
+      "empieza por su principio",
+    );
   });
   test("visibleRect y revealRect", () => {
     const vp: Viewport = { x: 100, y: 50, zoom: 2 };

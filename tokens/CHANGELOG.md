@@ -15,6 +15,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `otp-matrix-cell-border-active`, `otp-matrix-glow`, `otp-matrix-dot`, `otp-matrix-dot-mid`, `otp-matrix-dot-on` y
   `otp-matrix-success`. Todos salen de `fg`, `inset` y `success`; con más contraste, el borde y los puntos apagados
   se refuerzan.
+- `node-canvas-min-height` (nivel componente, 320 px): altura mínima de `NodeCanvas` cuando su contenedor no tiene
+  altura definida.
 
 ## [0.5.3] - 2026-12-13
 

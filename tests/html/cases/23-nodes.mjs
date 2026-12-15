@@ -156,6 +156,113 @@ export default async function ({ page, test, ok, note }) {
     ok(violations.length === 0, `axe: ${violations.join(", ")}`);
   });
 
+  await test("Nodos sin React · llena su caja (flex, grid, height: 100 %); al montar encuadra entre 0,8 y 1 y el botón enseña el grafo entero", async () => {
+    const grid = (n) => {
+      const cols = Math.ceil(Math.sqrt(n));
+      return {
+        nodes: Array.from({ length: n }, (_, i) => ({
+          id: `n${i}`,
+          position: { x: (i % cols) * 320, y: Math.floor(i / cols) * 200 },
+          data: { label: `Node ${i}` },
+        })),
+        edges: [],
+      };
+    };
+    const hosts = {
+      flex: '<div data-host style="display:flex;flex-direction:column;block-size:480px"><div style="block-size:40px;flex:none"></div>{c}</div>',
+      percent: '<div style="block-size:480px"><div data-host style="height:100%">{c}</div></div>',
+      grid: '<div data-host style="display:grid;grid-template-rows:auto 1fr;block-size:480px"><div style="block-size:40px"></div>{c}</div>',
+      auto: "<div data-host>{c}</div>",
+    };
+    for (const [kind, host] of Object.entries(hosts))
+      for (const n of [2, 100]) {
+        const markup = `<div class="z-node-canvas" data-z-node-canvas data-minimap="false" aria-label="Fill ${kind}"><script type="application/json" data-graph>${JSON.stringify(grid(n))}</script></div>`;
+        const r = await page.evaluate(
+          async ([html]) => {
+            for (const old of document.querySelectorAll("[data-nd-layer]")) old.remove();
+            const box = document.createElement("div");
+            box.setAttribute("data-z-dom", "");
+            box.setAttribute("data-nd-layer", "");
+            Object.assign(box.style, {
+              position: "fixed",
+              insetBlockStart: "0",
+              insetInlineStart: "0",
+              inlineSize: "800px",
+              zIndex: "2147483000",
+              background: "Canvas",
+            });
+            box.innerHTML = html;
+            document.querySelector(".page__main").append(box);
+            (await import("/zui/dist/zui.dom.js")).hydrate(box);
+            const frame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+            await frame();
+            const canvas = box.querySelector(".z-node-canvas");
+            const host = box.querySelector("[data-host]");
+            const flexRow = host.style.flexDirection === "column" || host.style.display === "grid";
+            const room = host.getBoundingClientRect().height - (flexRow ? 40 : 0);
+            const mount = Number(canvas.dataset.zoom) / 100;
+            canvas.querySelector('[data-node-action="fit"]').click();
+            await frame();
+            const fit = Number(canvas.dataset.zoom) / 100;
+            const c = canvas.getBoundingClientRect();
+            const all = [...canvas.querySelectorAll(".z-node-canvas__nodes > .z-node")];
+            const inside =
+              all.length > 0 &&
+              all.every((n) => {
+                const r = n.getBoundingClientRect();
+                return r.left >= c.left - 1 && r.top >= c.top - 1 && r.right <= c.right + 1 && r.bottom <= c.bottom + 1;
+              });
+            const min = Number.parseFloat(getComputedStyle(canvas).getPropertyValue("--z-node-canvas-min-height"));
+            return { width: c.width, height: c.height, room, mount, fit, inside, min };
+          },
+          [host.replace("{c}", markup)],
+        );
+        const label = `${kind}, ${n} nodos`;
+        ok(Math.abs(r.width - 800) < 1, `${label}: el lienzo mide el ancho de su caja (${r.width})`);
+        if (kind === "auto")
+          ok(Math.abs(r.height - r.min) < 1, `${label}: sin altura, la mínima del token (${r.height} frente a ${r.min})`);
+        else ok(Math.abs(r.height - r.room) < 1, `${label}: el lienzo mide el alto de su caja (${r.height} frente a ${r.room})`);
+        ok(r.mount >= 0.8 - 1e-9 && r.mount <= 1 + 1e-9, `${label}: zoom al montar entre 0,8 y 1 (${r.mount})`);
+        if (n === 2) ok(r.mount === 1, `${label}: dos nodos al montar al 100 % (${r.mount})`);
+        else {
+          ok(r.fit < 0.8, `${label}: el botón encuadra el grafo entero, por debajo del 80 % (${r.fit})`);
+          ok(r.inside, `${label}: tras el botón se ven todos los nodos`);
+        }
+      }
+    // Encuadrado y sin tocar, sigue encuadrado si la caja cambia: dos nodos (540 px de ancho) en 400 px bajan al 80 %.
+    const markup = `<div class="z-node-canvas" data-z-node-canvas data-minimap="false" aria-label="Resize"><script type="application/json" data-graph>${JSON.stringify(grid(2))}</script></div>`;
+    const after = await page.evaluate(
+      async ([html]) => {
+        for (const old of document.querySelectorAll("[data-nd-layer]")) old.remove();
+        const box = document.createElement("div");
+        box.setAttribute("data-z-dom", "");
+        box.setAttribute("data-nd-layer", "");
+        Object.assign(box.style, {
+          position: "fixed",
+          insetBlockStart: "0",
+          insetInlineStart: "0",
+          inlineSize: "800px",
+          zIndex: "2147483000",
+          background: "Canvas",
+        });
+        box.innerHTML = html;
+        document.querySelector(".page__main").append(box);
+        (await import("/zui/dist/zui.dom.js")).hydrate(box);
+        const canvas = box.querySelector(".z-node-canvas");
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+        const before = Number(canvas.dataset.zoom);
+        box.style.inlineSize = "400px";
+        for (let i = 0; i < 30 && Number(canvas.dataset.zoom) === before; i++) await new Promise((done) => requestAnimationFrame(done));
+        return [before, Number(canvas.dataset.zoom), canvas.getBoundingClientRect().width];
+      },
+      [markup],
+    );
+    ok(after[0] === 100, `dos nodos en 800 px, al 100 %: ${after[0]}`);
+    ok(after[2] === 400, `el lienzo sigue a su caja: ${after[2]}`);
+    ok(after[1] === 80, `vuelve a encuadrar al cambiar de tamaño: ${after[1]}`);
+    await page.evaluate(() => document.querySelector("[data-nd-layer]")?.remove());
+  });
+
   await test("Nodos sin React · 500 nodos y 800 aristas: solo se pinta lo visible y el script por fotograma (medida)", async () => {
     const box = await inject(
       '<div class="z-node-canvas" data-z-node-canvas data-edge-type="smoothstep" aria-label="Large graph" id="big"></div>',

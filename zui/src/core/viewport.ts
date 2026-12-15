@@ -83,6 +83,30 @@ export function fitRect(rect: Rect | null, size: Size, o: { padding?: number; mi
   return { zoom, x: axis(rect.x, rect.width, aw, size.width), y: axis(rect.y, rect.height, ah, size.height) };
 }
 
+/**
+ * Zoom más bajo al que se encuadra: el texto más pequeño de un nodo (12 px) queda por encima de 9 px en pantalla. Por
+ * debajo se llega con el zoom manual, no encuadrando.
+ */
+export const FIT_MIN_ZOOM = 0.8;
+/** Zoom más alto al que se encuadra: dos nodos no se ven más grandes que a su tamaño real. */
+export const FIT_MAX_ZOOM = 1;
+
+/**
+ * Límites del zoom al encuadrar: `fitMinZoom` y `fitMaxZoom` (por defecto FIT_MIN_ZOOM y FIT_MAX_ZOOM), dentro de los
+ * límites del lienzo (`minZoom`, `maxZoom`) y en orden. Sin valor válido se usa el de por defecto.
+ */
+export function fitZoomRange(o: { minZoom?: number; maxZoom?: number; fitMinZoom?: number; fitMaxZoom?: number } = {}): {
+  min: number;
+  max: number;
+} {
+  const valid = (n: number | undefined, fallback: number) => (n !== undefined && Number.isFinite(n) && n > 0 ? n : fallback);
+  const lo = valid(o.minZoom, MIN_ZOOM);
+  const hi = valid(o.maxZoom, MAX_ZOOM);
+  const a = clampZoom(valid(o.fitMinZoom, FIT_MIN_ZOOM), lo, hi);
+  const b = clampZoom(valid(o.fitMaxZoom, FIT_MAX_ZOOM), lo, hi);
+  return { min: Math.min(a, b), max: Math.max(a, b) };
+}
+
 /** Vista que centra el punto del mundo `p` sin cambiar el zoom. */
 export const centerOn = (vp: Viewport, p: Point, size: Size): Viewport => ({
   ...vp,

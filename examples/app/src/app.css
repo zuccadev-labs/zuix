@@ -808,6 +808,13 @@ body {
 .app-flow-bar {
   flex-wrap: wrap;
 }
+/* Columna de altura fija: el lienzo, sin altura propia, ocupa lo que deja el texto de arriba. */
+.app-flow-fill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-2);
+  block-size: 360px;
+}
 
 /* Infraestructura: el diagrama ocupa casi toda la altura; el servidor reparte hardware y almacenamiento. */
 .app-infra {

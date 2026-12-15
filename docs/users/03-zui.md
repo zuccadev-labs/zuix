@@ -535,7 +535,7 @@ export function Flow() {
 ```
 
 ```html
-<div class="z-node-canvas" data-z-node-canvas aria-label="Order flow" style="height: 320px">
+<div class="z-node-canvas" data-z-node-canvas aria-label="Order flow">
   <div class="z-node" data-id="hook" role="group" aria-roledescription="node" aria-label="Webhook" data-x="0" data-y="40">
     <div class="z-node__header"><span class="z-node__title">Webhook</span></div>
     <button type="button" class="z-node-port" data-port="out" data-kind="source" data-side="right" aria-label="Output out"></button>
@@ -550,6 +550,31 @@ export function Flow() {
 
 El lienzo es una sola parada de Tab: las flechas van al nodo más cercano, Alt y flechas lo mueven e Intro entra en
 él. Cada nodo se describe con sus puertos y conexiones. `setNodeGraph(el, graph)` cambia el grafo; `serializeGraph` y `parseGraph` lo guardan.
+
+El lienzo llena la caja que le da la aplicación, en ancho y en alto: dentro de un panel de `PaneLayout`, de la
+región principal de un `Shell` o de un contenedor flex o grid con altura definida no hace falta darle una altura.
+En una columna flex crece y cede como un hijo más. Si el contenedor no tiene altura definida, el lienzo mide la
+mínima del token `--z-node-canvas-min-height` (320 px); se cambia con ese token o con `block-size` en el propio
+lienzo.
+
+```tsx
+<div style={{ display: "flex", flexDirection: "column", blockSize: "100dvh" }}>
+  <header>Orders</header>
+  <NodeCanvas aria-label="Order flow" defaultNodes={nodes} defaultEdges={edges} />
+</div>
+```
+
+Hay dos encuadres. El automático, al montar (`fitOnMount`), deja el zoom en un rango legible; mientras nadie mueva
+la vista ni edite el grafo, el lienzo vuelve a encuadrar así cuando cambia su tamaño (un panel que se redimensiona,
+una pestaña que se muestra). El que pide el usuario, con el botón de los controles, con F, tras ordenar o con
+`handle.fitView()`, enseña el grafo entero, hasta `minZoom`.
+
+| Prop | Atributo sin React | Por defecto | Qué hace |
+|---|---|---|---|
+| `fitMinZoom` | `data-fit-min-zoom` | `0.8` | Zoom más bajo del encuadre automático: el texto de los nodos sigue legible. Si a ese zoom el grafo no cabe, se ve su principio y el resto se alcanza desplazando, con el minimapa o con el botón de encuadrar |
+| `fitMaxZoom` | `data-fit-max-zoom` | `1` | Zoom más alto del encuadre automático: dos nodos no se ven más grandes que a su tamaño real |
+
+Los dos quedan dentro de `minZoom` y `maxZoom`, que siguen limitando el zoom manual.
 
 ### Diagramas de infraestructura
 
