@@ -69,7 +69,11 @@ body,
 ```
 
 Si el `Shell` va dentro de otra pieza (un panel, una demo), dale a esa pieza un alto: fijo, `100dvh` o el que le
-toque en su rejilla. Patrones completos en [Montar una pantalla](../agents/02-pantallas.md).
+toque en su rejilla.
+
+Dentro del `Shell`, el área principal (`.z-shell__main`) no desplaza (`overflow: hidden`): lo que desplaza es `Page`
+(`.z-page`, `overflow-y: auto`). Pon el contenido de cada pantalla dentro de un `Page`. Un `Container` o un `div`
+puestos directamente en el `Shell` no desplazan, y lo que no cabe queda cortado por debajo. Patrones completos en [Montar una pantalla](../agents/02-pantallas.md).
 
 ## Principios
 
