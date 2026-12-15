@@ -232,6 +232,13 @@ Un motor que deja de responder no deja el job mudo hasta que la CI lo cancela. `
 por defecto) corta un caso colgado, y también el código de un archivo que va fuera de `test()`, como un
 `page.evaluate` de preparación. El fallo dice tras qué caso se quedó parado.
 
+En la CI, WebKit se cuelga de vez en cuando después de los casos de diagramas, y a veces arrastra a la máquina entera
+(el proceso del runner se queda parado minutos). Por eso, cuando un archivo de casos se cuelga, o falla fuera de un
+caso (un `page.goto` de preparación que agota el tiempo con la máquina cargada), el runner deja un
+diagnóstico (cuánto se retrasó su propio temporizador, la memoria y los procesos con más CPU), relanza el navegador
+y repite ese archivo una vez. Si pasa, la ejecución sigue en verde con un aviso en el job («Cuelgue de webkit
+(repetido)»); si se cuelga otra vez, falla. Un caso que falla sin colgarse no se repite nunca.
+
 Un caso que mide algo que entra con una transición o una animación espera a que termine (`el.getAnimations()` y su
 `finished`), no a un tiempo fijo: con la máquina de la CI cargada, `settle` no siempre basta y se mide a medias.
 Así fallaban de vez en cuando `Swap` en WebKit y el cajón de `Shell` en RTL en Firefox.

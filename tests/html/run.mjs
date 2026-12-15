@@ -3,12 +3,14 @@
 // @zuccadev-labs/zuix-zui/dom y @zuccadev-labs/zuix-zout/dom. Sale con código ≠ 0 si algo falla. Capturas en tests/html/shots/<navegador>/.
 // Uso: node tests/html/run.mjs [filtro] [--repeat=N]      BROWSER=chromium|firefox|webkit|all (por defecto chromium)   NO_WEBGL=1 sin WebGL
 //   ZUIX_CASE_TIMEOUT=ms corta un caso colgado (por defecto 300000; un caso largo pide más con test(nombre, fn, { timeout })).
-//   El mismo límite vale entre casos: si el código de un archivo fuera de test() no avanza, la pasada se corta y dice tras qué caso.
+//   El mismo límite vale entre casos (código de un archivo fuera de test()). Un archivo colgado se diagnostica (memoria,
+//   procesos) y se repite una vez con el navegador relanzado, con aviso; si se cuelga otra vez, la pasada se corta.
 //   --repeat=N repite N veces la pasada completa de cada navegador, con una página nueva cada vez (los casos comparten página).
 // Los casos viven en tests/html/cases/*.mjs: cada archivo exporta `default async (ctx)` y registra casos
 // con ctx.test(nombre, fn, { timeout? }). ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable }.
 // `throw new Unverifiable(motivo)` marca el caso como no verificable en ese motor (no cuenta como fallo);
 // `note(texto)` deja una observación bajo el caso en curso.
+import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, normalize, sep } from "node:path";
@@ -71,45 +73,92 @@ for (const browserName of wanted) {
     failedTotal += 1;
     continue;
   }
-  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  page.setDefaultTimeout(15000);
-  await shiftClock(page);
   const problems = [];
-  page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
-  page.on("console", (m) => {
-    if (m.type() === "error" && !m.text().includes("Failed to load resource")) problems.push(`console: ${m.text()}`);
-  });
-  page.on("requestfailed", (r) => {
-    // WebKit pide un audio, cancela esa petición y lo vuelve a pedir por rangos: no es un fallo de red.
-    // Playwright no siempre la clasifica como `media`: se reconoce por la extensión del archivo de audio.
-    const audio = r.resourceType() === "media" || /\.(wav|mp3|ogg|oga|webm|m4a)(\?|$)/i.test(r.url());
-    if (audio && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
-    // Un iframe que se retira o cambia de dirección mientras carga cancela su petición (WebPreview navega y se quita
-    // enseguida): no es un fallo de red. Solo peticiones de documento de un marco que no es la página.
-    if (r.resourceType() === "document" && r.frame() !== page.mainFrame() && /cancel|abort|interrupt/i.test(r.failure()?.errorText ?? ""))
-      return;
-    problems.push(`request: ${r.url()}`);
-  });
-  page.on("response", (r) => {
-    if (r.status() >= 400) problems.push(`${r.status()}: ${r.url()}`);
-  });
+  let page;
+  // La página compartida, con sus vigías de errores. Es una función porque, tras un cuelgue del motor, el navegador se
+  // relanza y la página se abre de nuevo.
+  async function openPage() {
+    const p = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+    p.setDefaultTimeout(15000);
+    await shiftClock(p);
+    p.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
+    p.on("console", (m) => {
+      if (m.type() === "error" && !m.text().includes("Failed to load resource")) problems.push(`console: ${m.text()}`);
+    });
+    p.on("requestfailed", (r) => {
+      // WebKit pide un audio, cancela esa petición y lo vuelve a pedir por rangos: no es un fallo de red.
+      // Playwright no siempre la clasifica como `media`: se reconoce por la extensión del archivo de audio.
+      const audio = r.resourceType() === "media" || /\.(wav|mp3|ogg|oga|webm|m4a)(\?|$)/i.test(r.url());
+      if (audio && /cancel|abort/i.test(r.failure()?.errorText ?? "")) return;
+      // Un iframe que se retira o cambia de dirección mientras carga cancela su petición (WebPreview navega y se quita
+      // enseguida): no es un fallo de red. Solo peticiones de documento de un marco que no es la página.
+      if (r.resourceType() === "document" && r.frame() !== p.mainFrame() && /cancel|abort|interrupt/i.test(r.failure()?.errorText ?? ""))
+        return;
+      problems.push(`request: ${r.url()}`);
+    });
+    p.on("response", (r) => {
+      if (r.status() >= 400) problems.push(`${r.status()}: ${r.url()}`);
+    });
+    // La página de ejemplos es grande (cientos de tarjetas): su carga no usa el límite de 15 s de las acciones.
+    await p.goto(url, { timeout: 60000 });
+    await p.waitForFunction(() => customElements.get("z-icon"));
+    page = p;
+  }
+  await openPage();
 
   const results = [];
   let notes = [];
   const note = (text) => notes.push(text);
-  // Un caso colgado (el motor deja de responder) se corta a los CASE_TIMEOUT ms (o su `timeout`) con su nombre, y la pasada termina
-  // ahí: la página compartida ya no es fiable. Sin este límite, el job se quedaba mudo hasta el timeout de la CI.
+  // Un caso colgado (el motor deja de responder) se corta a los CASE_TIMEOUT ms (o su `timeout`) con su nombre, y el resto
+  // del archivo no corre: la página compartida ya no es fiable. Sin este límite, el job se quedaba mudo hasta el timeout de la CI.
   let hung = false;
   // Vigilante entre casos: el código de un archivo que va fuera de test() (un page.evaluate de preparación, un goto)
   // no tiene límite, y si el motor deja de responder ahí el job se quedaba mudo hasta que la CI lo cancelaba (dos
   // horas y media en WebKit). `deadline` se mueve con cada caso: el límite del que está en marcha o, entre casos,
-  // CASE_TIMEOUT desde que terminó el último. Pasado, la pasada se corta y dice tras qué caso se quedó.
+  // CASE_TIMEOUT desde que terminó el último. Pasado, el archivo se da por colgado y dice tras qué caso se quedó.
   let deadline = Date.now() + CASE_TIMEOUT;
   let lastDone = "(ninguno)";
+  let current = "";
+  // Vigilante de un intento: avisa cuando pasa `deadline` y mide cuánto se retrasa su propio temporizador. Un retraso
+  // grande dice que el proceso de Node estuvo parado, no solo la página (la máquina sin CPU o sin memoria).
+  function stallWatch() {
+    let resolveStall;
+    const stalled = new Promise((resolve) => {
+      resolveStall = resolve;
+    });
+    let last = Date.now();
+    let lag = 0;
+    const timer = setInterval(() => {
+      const now = Date.now();
+      lag = Math.max(lag, now - last - 5000);
+      last = now;
+      if (now > deadline) resolveStall(true);
+    }, 5000);
+    return { stalled, stop: () => clearInterval(timer), lag: () => lag };
+  }
+  // Lo que hacía la máquina al colgarse: memoria y procesos con más CPU. Solo en Linux (la CI) y sin romper nada si falla.
+  function diagnose(lag) {
+    console.log(`  diagnóstico: el temporizador del runner llegó a retrasarse ${Math.round(lag / 1000)} s`);
+    if (process.platform !== "linux") return;
+    try {
+      const run = (cmd, args) => execFileSync(cmd, args, { encoding: "utf8", timeout: 5000 }).trimEnd().split("\n");
+      const lines = [...run("free", ["-m"]), ...run("ps", ["-eo", "pid,pcpu,pmem,rss,etime,comm", "--sort=-pcpu"]).slice(0, 8)];
+      for (const line of lines) console.log(`      ${line}`);
+    } catch (error) {
+      console.log(`      (sin diagnóstico: ${String(error.message).split("\n")[0]})`);
+    }
+  }
+  // Cierra el navegador colgado (close() puede no volver nunca) y abre otro con la página de nuevo.
+  async function relaunch() {
+    await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
+    browser = applyNoWebgl(await ENGINES[browserName](), browserName);
+    await openPage();
+  }
   async function test(name, fn, { timeout = CASE_TIMEOUT } = {}) {
     if (filter && !filter.split("|").some((f) => name.toLowerCase().includes(f))) return;
     if (hung) return;
     notes = [];
+    current = name;
     const started = Date.now();
     deadline = started + timeout + 30000;
     let timer;
@@ -119,7 +168,7 @@ for (const browserName of wanted) {
         new Promise((_, reject) => {
           timer = setTimeout(() => {
             hung = true;
-            reject(new Error(`se colgó: más de ${timeout / 1000} s sin terminar; la pasada se corta aquí`));
+            reject(new Error(`se colgó: más de ${timeout / 1000} s sin terminar`));
           }, timeout);
         }),
       ]);
@@ -161,25 +210,62 @@ for (const browserName of wanted) {
   const card = (name) => page.locator(`[data-component="${name}"]`);
   const settle = () => page.waitForTimeout(350);
 
-  await page.goto(url);
-  await page.waitForFunction(() => customElements.get("z-icon"));
-  const ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable };
-  let watch;
-  const stalled = new Promise((resolve) => {
-    watch = setInterval(() => {
-      if (Date.now() > deadline) resolve(true);
-    }, 5000);
-  });
-  for (const file of caseFiles) {
-    const run = (async () => (await import(pathToFileURL(join(here, "cases", file)).href)).default(ctx))();
-    if (await Promise.race([run.then(() => false), stalled])) {
+  // Un archivo de casos que se cuelga o falla fuera de un caso (el motor deja de responder y a veces arrastra al proceso entero: en la CI, WebKit
+  // ha parado la máquina minutos) se diagnostica, el navegador se relanza y el archivo se repite una vez, con aviso.
+  // Si se cuelga otra vez, falla y la pasada se corta. Un caso que falla sin colgarse no se repite nunca.
+  const retried = [];
+  let attempt = 0;
+  files: for (const file of caseFiles) {
+    for (let tries = 1; ; tries++) {
+      attempt += 1;
+      const mine = attempt;
+      const before = results.length;
+      hung = false;
+      current = "";
+      deadline = Date.now() + CASE_TIMEOUT;
+      // Lo que quede de un intento colgado no vuelve a correr casos: su `test` ya no es el vigente.
+      const ctx = {
+        page,
+        test: (name, fn, options) => (mine === attempt ? test(name, fn, options) : Promise.resolve()),
+        ok,
+        card,
+        settle,
+        shots,
+        browserName,
+        note,
+        Unverifiable,
+      };
+      const watch = stallWatch();
+      const run = (async () => (await import(pathToFileURL(join(here, "cases", file)).href)).default(ctx))();
+      // Un error fuera de test() (un goto de preparación que agota el tiempo con la máquina cargada) no tumba el runner:
+      // se trata como un cuelgue, porque la página compartida queda en un estado desconocido.
+      let thrown = null;
+      const stalled = await Promise.race([run.then(() => false), watch.stalled])
+        .catch((error) => {
+          thrown = error;
+          return false;
+        })
+        .finally(watch.stop);
+      if (!stalled && !hung && !thrown) break;
+      const where = thrown
+        ? `falló fuera de un caso, después de «${lastDone}»: ${String(thrown.message).split("\n")[0]}`
+        : stalled
+          ? `se colgó fuera de un caso, después de «${lastDone}»`
+          : `se colgó en «${current}»`;
+      diagnose(watch.lag());
+      if (tries === 1) {
+        console.log(`  ${file}: ${where}; se relanza ${browserName} y el archivo se repite una vez`);
+        retried.push(`${file}: ${where}`);
+        results.length = before;
+        await relaunch();
+        continue;
+      }
       hung = true;
-      results.push([false, `${file}: se colgó fuera de un caso, después de «${lastDone}»; la pasada se corta aquí`, []]);
-      console.log(`  FAIL ${file}: se colgó fuera de un caso, después de «${lastDone}»`);
-      break;
+      results.push([false, `${file}: ${where}, también al repetirlo; la pasada se corta aquí`, []]);
+      console.log(`  FAIL ${file}: ${where}, también al repetirlo`);
+      break files;
     }
   }
-  clearInterval(watch);
   if (!hung) {
     await page.mouse.move(5, 5);
     await page.screenshot({ path: join(shots, "page-dark.png"), fullPage: true }).catch(() => {});
@@ -188,6 +274,11 @@ for (const browserName of wanted) {
   // Con el motor colgado, close() puede no volver nunca.
   await Promise.race([browser.close().catch(() => {}), new Promise((r) => setTimeout(r, 10000))]);
 
+  // Un archivo repetido tras un cuelgue pasa, pero se avisa: en la CI, como anotación del job.
+  for (const line of retried) {
+    console.log(`! [${browserName}] repetido tras un cuelgue del motor: ${line}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Cuelgue de ${browserName} (repetido)::${line}`);
+  }
   for (const [pass, name, extra = []] of results) {
     console.log(`${pass ? "✓" : pass === null ? "–" : "✗"} [${browserName}] ${name}`);
     for (const line of extra) console.log(`      · ${line}`);
