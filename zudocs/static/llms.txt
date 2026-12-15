@@ -113,7 +113,7 @@
 - [MonthPicker](https://zuccadev-labs.github.io/zuix/components/forms/month-picker.md): Selector de mes: DatePicker en la vista de meses (rejilla 3 × 4).
 - [NativeSelect](https://zuccadev-labs.github.io/zuix/components/forms/native-select.md): Lista desplegable sobre el `<select>` nativo (lista del sistema) con el aspecto del resto de controles.
 - [NumberInput](https://zuccadev-labs.github.io/zuix/components/forms/number-input.md): Campo numérico con pasos, mínimo y máximo, botones que repiten al mantenerlos, rueda opcional y formato del locale con Intl.NumberFormat.
-- [OTPInput](https://zuccadev-labs.github.io/zuix/components/forms/otp-input.md): Código de un solo uso repartido en casillas.
+- [OTPInput](https://zuccadev-labs.github.io/zuix/components/forms/otp-input.md): Código de un solo uso repartido en casillas, con estado de verificación y una variante de matriz de puntos.
 - [PasswordInput](https://zuccadev-labs.github.io/zuix/components/forms/password-input.md): Campo de contraseña con botón de mostrar u ocultar y medidor de fortaleza opcional.
 - [QuarterPicker](https://zuccadev-labs.github.io/zuix/components/forms/quarter-picker.md): Selector de trimestre (Q1–Q4 de cada año) con el mismo patrón que MonthPicker y YearPicker: botón con el valor y un panel con la rejilla del calendario, aquí de 2 × 2, con los meses de cada trimestre.
 - [Radio](https://zuccadev-labs.github.io/zuix/components/forms/radio.md): Opción de un `RadioGroup`, con etiqueta y descripción.

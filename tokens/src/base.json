@@ -288,7 +288,16 @@
     "theme-switch-day-thumb": "#FBF9FA",
     "theme-switch-day-ink": "#3C373A",
     "theme-switch-day-glow": "#FAB449",
-    "theme-switch-day-track": "color-mix(in srgb, {theme-switch-day-ink} 10%, {theme-switch-day-thumb})"
+    "theme-switch-day-track": "color-mix(in srgb, {theme-switch-day-ink} 10%, {theme-switch-day-thumb})",
+
+    "otp-matrix-cell-bg": "color-mix(in srgb, {inset} 40%, transparent)",
+    "otp-matrix-cell-border": "color-mix(in srgb, {fg} 5%, transparent)",
+    "otp-matrix-cell-border-active": "color-mix(in srgb, {fg} 26%, transparent)",
+    "otp-matrix-glow": "0 0 6px color-mix(in srgb, {fg} 14%, transparent)",
+    "otp-matrix-dot": "color-mix(in srgb, {fg} 9%, transparent)",
+    "otp-matrix-dot-mid": "color-mix(in srgb, {fg} 48%, transparent)",
+    "otp-matrix-dot-on": "{fg}",
+    "otp-matrix-success": "{success}"
   },
   "required": [
     "accent",
@@ -337,7 +346,9 @@
     "reading-bg": "{surface-solid}",
     "canvas-gradient": "none",
     "control-border": "{fg}",
-    "control-border-hover": "{fg}"
+    "control-border-hover": "{fg}",
+    "otp-matrix-cell-border": "{line-strong}",
+    "otp-matrix-dot": "color-mix(in srgb, {fg} 22%, transparent)"
   },
   "forcedColors": {
     "canvas-gradient": "none",

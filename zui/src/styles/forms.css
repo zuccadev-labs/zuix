@@ -1624,6 +1624,393 @@
     cursor: not-allowed;
   }
 
+  /* ---- OTPInput: estado de verificación (las dos variantes) ---- */
+  /* El aviso va por la región viva del documento; `.z-otp__label` es la palabra visible de `matrix`. */
+  .z-otp__label {
+    display: none;
+  }
+  .z-otp[data-status="error"] .z-otp__cell {
+    border-color: var(--z-danger);
+  }
+  .z-otp[data-status="verified"]:not([data-variant="matrix"]) .z-otp__cell {
+    border-color: var(--z-success);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Verificando: un pulso que recorre las casillas en el orden del código. */
+    .z-otp[data-status="verifying"]:not([data-variant="matrix"]) .z-otp__cell {
+      animation: z-otp-wait 1.2s var(--z-ease-standard) infinite;
+    }
+    .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(2) {
+      animation-delay: 0.1s;
+    }
+    .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(3) {
+      animation-delay: 0.2s;
+    }
+    .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(4) {
+      animation-delay: 0.3s;
+    }
+    .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(5) {
+      animation-delay: 0.4s;
+    }
+    .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(n + 6) {
+      animation-delay: 0.5s;
+    }
+    /* Error: una sacudida corta de todo el código. */
+    .z-otp[data-status="error"] {
+      animation: z-otp-shake 0.42s var(--z-ease-standard);
+    }
+  }
+  @keyframes z-otp-wait {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes z-otp-shake {
+    0%,
+    100% {
+      translate: 0;
+    }
+    15% {
+      translate: calc(var(--z-space-2) * -1);
+    }
+    35% {
+      translate: var(--z-space-1-5);
+    }
+    55% {
+      translate: calc(var(--z-space-1) * -1);
+    }
+    75% {
+      translate: var(--z-space-0-5);
+    }
+  }
+
+  /* ---- OTPInput matrix: cada casilla es una matriz de 5×7 puntos ----
+     El <input> real cubre la casilla (teclado, autocompletado, lector de pantalla) con el texto transparente; los
+     puntos son decoración. La rejilla apagada y el cursor (la fila de abajo) son fondos; los puntos encendidos,
+     elementos colocados por columna y fila (--z-otp-x, --z-otp-y) que se encienden en orden de trazo (--z-otp-i). */
+  .z-otp[data-variant="matrix"] {
+    --z-otp-dot: 4.5px;
+    --z-otp-pitch: 6px;
+    /* El punto encendido es un poco menor que el hueco de la rejilla: el apagado es un degradado de borde suave. */
+    --z-otp-dot-lit: calc(var(--z-otp-dot) - 0.5px);
+    position: relative;
+  }
+  .z-otp[data-variant="matrix"][data-size="lg"] {
+    --z-otp-dot: 5.5px;
+    --z-otp-pitch: 7.5px;
+  }
+  .z-otp[data-variant="matrix"] .z-otp__separator {
+    width: var(--z-space-1-5);
+    height: 1px;
+    background: var(--z-line-strong);
+    transition: opacity var(--z-duration-fast) var(--z-ease-standard);
+  }
+  .z-otp__slot {
+    position: relative;
+    flex: none;
+    width: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot) + var(--z-space-3-5));
+    height: calc(var(--z-otp-pitch) * 6 + var(--z-otp-dot) + var(--z-space-5));
+    border: 1px solid var(--z-otp-matrix-cell-border);
+    border-radius: var(--z-control-radius-sm);
+    background: var(--z-otp-matrix-cell-bg);
+    transition:
+      border-color var(--z-duration-fast) var(--z-ease-standard),
+      box-shadow var(--z-duration-fast) var(--z-ease-standard),
+      opacity var(--z-duration-fast) var(--z-ease-standard);
+  }
+  .z-otp__slot:focus-within {
+    border-color: var(--z-otp-matrix-cell-border-active);
+    box-shadow: var(--z-otp-matrix-glow);
+  }
+  .z-otp[data-variant="matrix"] .z-otp__cell {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-layer-raised);
+    width: 100%;
+    min-inline-size: 0;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    outline: none;
+    cursor: text;
+  }
+  .z-otp[data-variant="matrix"] .z-otp__cell::selection {
+    background: transparent;
+  }
+  .z-otp[data-variant="matrix"] .z-otp__cell::placeholder {
+    color: transparent;
+  }
+  .z-otp__dots {
+    position: absolute;
+    inset: 0;
+    width: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot));
+    height: calc(var(--z-otp-pitch) * 6 + var(--z-otp-dot));
+    margin: auto;
+    pointer-events: none;
+  }
+  /* La rejilla apagada y el cursor (la fila de abajo, encendida en la casilla activa vacía): un punto de degradado
+     por cada celda de --z-otp-pitch, centrado donde va el punto. */
+  .z-otp__dots::before,
+  .z-otp__dots::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    background-image: radial-gradient(circle calc(var(--z-otp-dot) / 2), var(--z-otp-dot-fill) calc(100% - 0.6px), transparent 100%);
+    background-position: calc((var(--z-otp-dot) - var(--z-otp-pitch)) / 2) calc((var(--z-otp-dot) - var(--z-otp-pitch)) / 2);
+    background-size: var(--z-otp-pitch) var(--z-otp-pitch);
+    transition: opacity var(--z-duration-fast) var(--z-ease-standard);
+  }
+  .z-otp__dots::before {
+    --z-otp-dot-fill: var(--z-otp-matrix-dot);
+    inset-block: 0;
+  }
+  .z-otp__dots::after {
+    --z-otp-dot-fill: var(--z-otp-matrix-dot-on);
+    inset-block-end: 0;
+    height: var(--z-otp-dot);
+    background-position: calc((var(--z-otp-dot) - var(--z-otp-pitch)) / 2) 0;
+    background-size: var(--z-otp-pitch) var(--z-otp-dot);
+    opacity: 0;
+  }
+  .z-otp__slot:not([data-filled]):focus-within .z-otp__dots::after {
+    opacity: 1;
+  }
+  .z-otp__lit {
+    position: absolute;
+    inset-block-start: calc((var(--z-otp-dot) - var(--z-otp-dot-lit)) / 2);
+    inset-inline-start: calc((var(--z-otp-dot) - var(--z-otp-dot-lit)) / 2);
+    width: var(--z-otp-dot-lit);
+    height: var(--z-otp-dot-lit);
+    border-radius: var(--z-radius-full);
+    background: var(--z-otp-matrix-dot-on);
+    translate: calc(var(--z-otp-x) * var(--z-otp-pitch)) calc(var(--z-otp-y) * var(--z-otp-pitch));
+  }
+  /* Error: puntos y bordes en el tono de peligro. */
+  .z-otp[data-variant="matrix"]:is([data-status="error"], [data-invalid]) .z-otp__slot {
+    border-color: color-mix(in srgb, var(--z-danger) 55%, transparent);
+  }
+  .z-otp[data-variant="matrix"]:is([data-status="error"], [data-invalid]) .z-otp__lit {
+    background: var(--z-danger);
+  }
+  .z-otp[data-variant="matrix"]:is([data-status="error"], [data-invalid]) .z-otp__dots::after {
+    --z-otp-dot-fill: var(--z-danger);
+  }
+  .z-otp[data-variant="matrix"] .z-otp__cell:disabled {
+    opacity: 0;
+  }
+  .z-otp[data-variant="matrix"]:has(.z-otp__cell:disabled) .z-otp__slot {
+    opacity: 0.5;
+  }
+
+  /* Verificado: el sello. Casillas, rejilla y separador se apagan; los puntos de los dígitos vuelan al check
+     (core/otp-seal los crea en .z-otp__seal y marca el grupo con data-seal), lo recorre un brillo, el check encoge
+     y aparece la palabra. Los tiempos son los del vídeo de referencia. */
+  .z-otp[data-variant="matrix"] {
+    --z-otp-fly-start: 40ms;
+    --z-otp-fly-spread: 330ms;
+    --z-otp-fly-time: 210ms;
+    --z-otp-shine-start: 740ms;
+    --z-otp-shine-spread: 650ms;
+    --z-otp-settle-start: 1870ms;
+    --z-otp-label-start: 1950ms;
+    --z-otp-sweep-start: 2230ms;
+  }
+  .z-otp[data-variant="matrix"][data-status="verified"] :is(.z-otp__slot, .z-otp__separator) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  .z-otp[data-variant="matrix"][data-status="verified"] .z-otp__separator,
+  .z-otp[data-variant="matrix"][data-status="verified"] .z-otp__dots::before,
+  .z-otp[data-variant="matrix"][data-status="verified"] .z-otp__dots::after {
+    opacity: 0;
+  }
+  .z-otp[data-seal] .z-otp__lit {
+    visibility: hidden;
+  }
+  .z-otp__seal {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .z-otp__mark {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform-origin: calc(var(--z-otp-check-w, 0px) / -2) 0;
+  }
+  .z-otp__fly {
+    /* Turno de vuelo, turno del brillo y origen del vuelo: los fija core/otp-seal en cada punto. */
+    --z-otp-order: 0;
+    --z-otp-path: 0;
+    --z-otp-from-x: 0px;
+    --z-otp-from-y: 0px;
+    position: absolute;
+    inset-block-start: calc(var(--z-otp-dot-lit) / -2);
+    inset-inline-start: calc(var(--z-otp-dot-lit) / -2);
+    width: var(--z-otp-dot-lit);
+    height: var(--z-otp-dot-lit);
+    border-radius: var(--z-radius-full);
+    background: var(--z-otp-matrix-success);
+    translate: calc(var(--z-otp-x) * var(--z-otp-pitch)) calc(var(--z-otp-y) * var(--z-otp-pitch));
+  }
+  /* El brillo: un punto claro encima que se enciende y se apaga en el orden del trazo. */
+  .z-otp__fly::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--z-otp-matrix-dot-on);
+    opacity: 0;
+  }
+  .z-otp[data-variant="matrix"][data-status="verified"] .z-otp__label {
+    display: block;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    margin-inline-start: var(--z-space-2);
+    translate: var(--z-otp-label-x, 0px) -50%;
+    background-image: linear-gradient(90deg, var(--z-otp-matrix-dot-on) 40%, var(--z-otp-matrix-dot-on) 50%, var(--z-fg-muted) 60%);
+    background-size: 250% 100%;
+    background-position: 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: var(--z-text-heading-lg);
+    font-weight: var(--z-weight-semibold);
+    line-height: var(--z-leading-tight);
+    letter-spacing: var(--z-tracking-snug);
+    white-space: nowrap;
+    unicode-bidi: plaintext;
+  }
+  .z-otp[data-seal] .z-otp__mark {
+    transform: translateX(var(--z-otp-shift, 0px)) scale(var(--z-otp-settled, 0.385));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .z-otp[data-variant="matrix"] .z-otp__lit {
+      animation: z-otp-light 150ms var(--z-ease-out) calc(var(--z-otp-i) * 18ms) backwards;
+    }
+    /* Verificando: un barrido de brillo que recorre los puntos encendidos de izquierda a derecha. */
+    .z-otp[data-variant="matrix"][data-status="verifying"] .z-otp__lit {
+      animation: z-otp-scan 1.2s var(--z-ease-standard) calc((var(--z-otp-k) * 5 + var(--z-otp-x)) * 28ms) infinite;
+    }
+    .z-otp[data-seal] .z-otp__fly {
+      animation:
+        z-otp-fly var(--z-otp-fly-time) var(--z-ease-standard) calc(var(--z-otp-fly-start) + var(--z-otp-order) * var(--z-otp-fly-spread))
+        backwards,
+        z-otp-tint 220ms var(--z-ease-standard)
+        calc(var(--z-otp-fly-start) + var(--z-otp-order) * var(--z-otp-fly-spread) + var(--z-otp-fly-time) * 0.75) backwards;
+    }
+    .z-otp[data-seal] .z-otp__fly::after {
+      animation: z-otp-shine 300ms var(--z-ease-standard) calc(var(--z-otp-shine-start) + var(--z-otp-path) * var(--z-otp-shine-spread));
+    }
+    .z-otp[data-seal] .z-otp__mark {
+      animation: z-otp-settle var(--z-duration-normal) var(--z-ease-emphasized) var(--z-otp-settle-start) backwards;
+    }
+    .z-otp[data-seal] .z-otp__label {
+      animation:
+        z-otp-label-in 300ms var(--z-ease-out) var(--z-otp-label-start) backwards,
+        z-otp-sweep 480ms var(--z-ease-standard) var(--z-otp-sweep-start) backwards;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Sin vuelo: el check y la palabra aparecen ya en su sitio con un fundido corto. */
+    .z-otp[data-seal] :is(.z-otp__mark, .z-otp__label) {
+      animation: z-otp-fade var(--z-duration-normal) var(--z-ease-standard) backwards;
+    }
+  }
+  .z-otp[data-variant="matrix"]:not([data-seal]) .z-otp__label {
+    visibility: hidden;
+  }
+  @keyframes z-otp-light {
+    0% {
+      background-color: var(--z-otp-matrix-dot);
+    }
+    45% {
+      background-color: var(--z-otp-matrix-dot-mid);
+    }
+  }
+  @keyframes z-otp-scan {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    18% {
+      opacity: 0.3;
+    }
+  }
+  @keyframes z-otp-fly {
+    0% {
+      transform: translate(var(--z-otp-from-x), var(--z-otp-from-y));
+    }
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes z-otp-tint {
+    0% {
+      background-color: var(--z-otp-matrix-dot-on);
+    }
+  }
+  @keyframes z-otp-shine {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    40% {
+      opacity: 0.85;
+    }
+  }
+  @keyframes z-otp-settle {
+    0% {
+      transform: none;
+    }
+  }
+  @keyframes z-otp-label-in {
+    0% {
+      opacity: 0;
+      filter: blur(var(--z-space-2));
+    }
+  }
+  @keyframes z-otp-sweep {
+    0% {
+      background-position: 100% 0;
+    }
+  }
+  @keyframes z-otp-fade {
+    0% {
+      opacity: 0;
+    }
+  }
+  @media (forced-colors: active) {
+    /* Sin colores propios los puntos se pierden: se ve el carácter del campo, como en la variante por defecto. */
+    .z-otp[data-variant="matrix"] .z-otp__cell {
+      color: CanvasText;
+      text-align: center;
+      font-size: var(--z-text-heading-lg);
+    }
+    .z-otp__dots,
+    .z-otp__seal {
+      display: none;
+    }
+    .z-otp__slot:focus-within {
+      outline: var(--z-focus-width) solid Highlight;
+    }
+    .z-otp[data-status="verified"] .z-otp__label {
+      position: static;
+      translate: none;
+      color: CanvasText;
+      background: none;
+    }
+  }
+
   /* ---- FileUpload ---- */
   .z-upload {
     display: flex;

@@ -6,6 +6,8 @@ import { announce } from "../core/announcer";
 import { isRtl } from "../core/dir";
 import { columnsOf, gridTarget, moveItem, nearestIndex, REORDER_LABELS, type ReorderLabels } from "../core/reorder";
 import { drawThumbnail } from "../core/thumbnail";
+import { isOtpStatus, matrixGlyph, OTP_LABELS, type OtpLabels, type OtpStatus } from "../core/otp-matrix";
+import { playOtpSeal } from "../core/otp-seal";
 import { fill } from "../core/vnode";
 import { closestThumb, keyValue, moveThumb as nextValues, percent as percentOf, snap, valueAt } from "../core/slider";
 import { iconSvg, registerIcons } from "@zuccadev-labs/zuix-zicon/dom";
@@ -213,10 +215,103 @@ function writeOtp(otp: HTMLElement, value: string): void {
   otp.dataset.value = next;
   cells.forEach((cell, i) => {
     cell.value = next[i] ?? "";
+    paintSlot(cell, i, next[i]);
   });
   const hidden = otp.querySelector<HTMLInputElement>('input[type="hidden"]');
   if (hidden) hidden.value = next;
 }
+
+/* ---------- OTPInput matrix y estado de verificación ---------- */
+
+/** Carácter que dibuja cada casilla de `matrix`: solo se repinta (y se repite la cascada) si cambia. */
+const drawn = new WeakMap<HTMLElement, string>();
+
+/** Matriz de puntos de una casilla `matrix` (`.z-otp__slot`): la crea si falta y enciende el glifo del carácter. */
+function paintSlot(cell: HTMLInputElement, index: number, char: string | undefined): void {
+  const slot = cell.parentElement?.matches(".z-otp__slot") ? cell.parentElement : null;
+  if (!slot) return;
+  slot.style.setProperty("--z-otp-k", String(index));
+  flag(slot, "data-filled", Boolean(char));
+  let dots = slot.querySelector<HTMLElement>(".z-otp__dots");
+  if (!dots) {
+    dots = document.createElement("span");
+    dots.className = "z-otp__dots";
+    dots.setAttribute("aria-hidden", "true");
+    slot.append(dots);
+  }
+  const glyph = `${char ?? ""}${cell.type === "password" ? "*" : ""}`;
+  if (drawn.get(slot) === glyph && dots.childElementCount === matrixGlyph(char, cell.type === "password").length) return;
+  drawn.set(slot, glyph);
+  dots.replaceChildren(
+    ...matrixGlyph(char, cell.type === "password").map((dot) => {
+      const lit = document.createElement("i");
+      lit.className = "z-otp__lit";
+      lit.style.setProperty("--z-otp-x", String(dot.x));
+      lit.style.setProperty("--z-otp-y", String(dot.y));
+      lit.style.setProperty("--z-otp-i", String(dot.i));
+      return lit;
+    }),
+  );
+}
+
+const otpStatus = (otp: HTMLElement): OtpStatus => (isOtpStatus(otp.dataset.status) ? otp.dataset.status : "idle");
+/** Verificando o verificado: el código no se edita. */
+const otpSettled = (otp: HTMLElement) => ["verifying", "verified"].includes(otpStatus(otp));
+
+function otpLabels(otp: HTMLElement): OtpLabels {
+  const base = localize("otp", OTP_LABELS, localeOf(otp));
+  try {
+    return { ...base, ...(JSON.parse(otp.dataset.labels ?? "{}") as Partial<OtpLabels>) };
+  } catch {
+    return base;
+  }
+}
+
+/** Último estado pintado de cada grupo y el sello en curso (su función de retirada). */
+const painted = new WeakMap<HTMLElement, OtpStatus>();
+const seals = new WeakMap<HTMLElement, () => void>();
+
+/**
+ * Aplica `data-status`: solo lectura al verificar, aria-busy, aria-invalid en error, el aviso al empezar a verificar y
+ * al quedar verificado (`speak`), y en `matrix` el sello del estado verificado.
+ */
+function paintOtpStatus(otp: HTMLElement, speak: boolean): void {
+  const status = otpStatus(otp);
+  const before = painted.get(otp);
+  painted.set(otp, status);
+  const matrix = otp.dataset.variant === "matrix";
+  const labels = otpLabels(otp);
+  const wrong = status === "error" || otp.hasAttribute("data-invalid");
+  for (const cell of otpCells(otp)) {
+    cell.readOnly = otpSettled(otp);
+    flag(cell, "aria-invalid", wrong, "true");
+  }
+  flag(otp, "aria-busy", status === "verifying", "true");
+  if (matrix) {
+    let seal = otp.querySelector<HTMLElement>(".z-otp__seal");
+    if (!seal) {
+      seal = document.createElement("span");
+      seal.className = "z-otp__seal";
+      seal.setAttribute("aria-hidden", "true");
+      otp.append(seal);
+    }
+    let label = otp.querySelector<HTMLElement>(".z-otp__label");
+    if (!label) {
+      label = document.createElement("span");
+      label.className = "z-otp__label";
+      otp.append(label);
+    }
+    if (label.textContent !== labels.verified) label.textContent = labels.verified;
+    if (status !== "verified") {
+      seals.get(otp)?.();
+      seals.delete(otp);
+    } else if (!seals.has(otp)) seals.set(otp, playOtpSeal(otp));
+  }
+  if (speak && status !== before && (status === "verifying" || status === "verified")) announce(labels[status], { source: otp });
+}
+
+/** Cambios de `data-status` hechos por la aplicación (o por su framework) sobre el marcado. */
+let statusWatch: MutationObserver | undefined;
 
 function commitOtp(otp: HTMLElement, value: string): void {
   const before = otpValue(otp);
@@ -238,6 +333,7 @@ export function setOtpValue(otp: HTMLElement, value: string): void {
 }
 
 function onOtpInput(otp: HTMLElement, cell: HTMLInputElement): void {
+  if (otpSettled(otp)) return;
   const cells = otpCells(otp);
   const index = cells.indexOf(cell);
   const current = otpValue(otp);
@@ -255,6 +351,7 @@ function onOtpInput(otp: HTMLElement, cell: HTMLInputElement): void {
 function onOtpKey(otp: HTMLElement, cell: HTMLInputElement, event: KeyboardEvent): void {
   const index = otpCells(otp).indexOf(cell);
   const current = otpValue(otp);
+  if ((event.key === "Backspace" || event.key === "Delete") && otpSettled(otp)) return;
   if (event.key === "Backspace") {
     event.preventDefault();
     if (current[index]) commitOtp(otp, current.slice(0, index) + current.slice(index + 1));
@@ -648,6 +745,14 @@ const uploadOff = (zone: HTMLElement) =>
 /* ---------- Delegación ---------- */
 
 export function setup(on: Listen): void {
+  statusWatch?.disconnect();
+  statusWatch = new MutationObserver((records) => {
+    for (const record of records) {
+      const otp = record.target as HTMLElement;
+      if (otp.matches?.(".z-otp") && inDom(otp)) paintOtpStatus(otp, true);
+    }
+  });
+  statusWatch.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["data-status"] });
   on(document, "pointerdown", onSliderDown);
   on(document, "pointermove", (event) => {
     if (drag && event.pointerId === drag.pointer) moveThumb(drag.slider, drag.index, valueAtPointer(drag.slider, event));
@@ -680,6 +785,7 @@ export function setup(on: Listen): void {
     const otp = cell.matches?.(".z-otp__cell") ? cell.closest<HTMLElement>(".z-otp") : null;
     if (!otp || !inDom(otp)) return;
     event.preventDefault();
+    if (otpSettled(otp)) return;
     const pasted = otpClean(otp, event.clipboardData?.getData("text") ?? "");
     if (!pasted) return;
     commitOtp(otp, pasted);
@@ -762,5 +868,13 @@ export function setup(on: Listen): void {
 
 export function hydrate(root: ParentNode): void {
   for (const slider of all(root, ".z-slider")) paintSlider(slider, sliderConfig(slider).values);
-  for (const otp of all(root, ".z-otp")) writeOtp(otp, otpClean(otp, otpValue(otp)));
+  for (const otp of all(root, ".z-otp")) {
+    writeOtp(otp, otpClean(otp, otpValue(otp)));
+    paintOtpStatus(otp, false);
+  }
+}
+
+export function teardown(): void {
+  statusWatch?.disconnect();
+  statusWatch = undefined;
 }

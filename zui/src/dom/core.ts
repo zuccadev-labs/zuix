@@ -124,7 +124,7 @@ const coreModule = (): DomModule => ({
     { rank: 12, setup: skeleton.setup, hydrate: skeleton.hydrate },
     { rank: 20, setup: popup.setup, hydrate: () => {} },
     { rank: 21, setup: listbox.setup, hydrate: listbox.hydrate },
-    { rank: 23, setup: controls.setup, hydrate: controls.hydrate },
+    { rank: 23, setup: controls.setup, hydrate: controls.hydrate, teardown: controls.teardown },
     { rank: 26, setup: fields.setup, hydrate: fields.hydrate },
     { rank: 27, setup: choice.setup, hydrate: choice.hydrate },
     { rank: 60, setup: navigation.setup, hydrate: navigation.hydrate },

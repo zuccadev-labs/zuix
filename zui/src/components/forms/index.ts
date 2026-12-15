@@ -38,7 +38,7 @@ export {
 export { MonthPicker, type MonthPickerProps } from "./MonthPicker";
 export { YearPicker, type YearPickerProps } from "./YearPicker";
 export { WeekPicker, type WeekPickerProps, type WeekPickerRangeProps, type WeekPickerSingleProps, type WeekRange } from "./WeekPicker";
-export { OTPInput, type OTPInputProps } from "./OTPInput";
+export { OTPInput, type OTPInputProps, type OtpLabels, type OtpStatus } from "./OTPInput";
 export { FileUpload, type FileUploadProps, type ReorderLabels } from "./FileUpload";
 export { SearchInput, type SearchInputProps } from "./SearchInput";
 export { DateField, type DateFieldProps } from "./DateField";

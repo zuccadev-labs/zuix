@@ -17,6 +17,16 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `lg`) y `disabled`. Es un `<button role="switch">`, no cambia el tema de la página y muestra los colores del tema que
   representa. Sin React, en `/dom/forms`: dibuja los píxeles si el botón llega vacío, emite `z:change { value, checked }`
   y `setThemeSwitchValue(el, valor)` lo mueve sin evento. Con movimiento reducido, sin vuelo de partículas.
+- `OTPInput`: `status` (`idle`, `verifying`, `verified`, `error`) para que la aplicación cuente en qué punto está la
+  verificación del código. Verificando y verificado dejan las casillas de solo lectura y se anuncian por la región
+  viva («Verifying code», «Verified», del idioma activo o de `labels`); verificando pone `aria-busy` en el grupo y
+  error, `aria-invalid` en las casillas y una sacudida corta. Sin React, el atributo `data-status`. Tipos
+  `OtpStatus` y `OtpLabels`. El foco tras verificar lo decide la aplicación.
+- `OTPInput variant="matrix"`: cada casilla es una matriz de 5×7 puntos. El carácter se enciende siguiendo su trazo,
+  la casilla activa lleva el cursor en la fila de abajo y `status="verified"` reúne los puntos de los dígitos en un
+  check que se encoge junto a la palabra «Verified». Verificando, los puntos hacen un barrido de brillo; en error se
+  tiñen del tono de peligro. Teclado, pegado, `one-time-code`, `name`, `groups`, `mask` y `Field` siguen igual. Sin
+  React, `data-variant="matrix"` con cada campo en un `span.z-otp__slot`.
 
 ### Corregido
 

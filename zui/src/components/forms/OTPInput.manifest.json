@@ -1,7 +1,7 @@
 {
   "name": "OTPInput",
   "group": "forms",
-  "description": "Código de un solo uso repartido en casillas.",
+  "description": "Código de un solo uso repartido en casillas, con estado de verificación y una variante de matriz de puntos.",
   "import": "import { OTPInput } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
     {
@@ -85,9 +85,28 @@
       "name": "placeholder",
       "type": "string",
       "description": "Carácter de las casillas vacías, p. ej. «·»."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["default", "matrix"],
+      "default": "default",
+      "description": "`matrix`: cada casilla es una matriz de 5×7 puntos; el carácter se enciende siguiendo su trazo y `verified` reúne los puntos en un check."
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "values": ["idle", "verifying", "verified", "error"],
+      "default": "idle",
+      "description": "Estado de verificación que fija la aplicación. `verifying`: casillas de solo lectura, aria-busy y un barrido de brillo (`matrix`) o un pulso (por defecto). `verified`: solo lectura, borde de éxito o, en `matrix`, el check de puntos y la palabra «Verified». `error`: aria-invalid, tono de peligro y una sacudida corta. Verificando y verificado se anuncian."
+    },
+    {
+      "name": "labels",
+      "type": "{ verifying?: string; verified?: string }",
+      "description": "Aviso al empezar a verificar y palabra del estado verificado. Por defecto, los del idioma activo (espacio `otp`)."
     }
   ],
-  "states": ["rest", "hover", "focus", "active", "disabled", "invalid"],
+  "states": ["rest", "hover", "focus", "active", "disabled", "invalid", "verifying", "verified", "error"],
   "tokens": [
     "control-height-lg",
     "space-2",
@@ -113,10 +132,32 @@
     "space-2-5",
     "radius-xs",
     "line-strong",
-    "fg-subtle"
+    "fg-subtle",
+    "otp-matrix-cell-bg",
+    "otp-matrix-cell-border",
+    "otp-matrix-cell-border-active",
+    "otp-matrix-glow",
+    "otp-matrix-dot",
+    "otp-matrix-dot-mid",
+    "otp-matrix-dot-on",
+    "otp-matrix-success",
+    "success",
+    "control-radius-sm",
+    "radius-full",
+    "space-0-5",
+    "space-1-5",
+    "space-3-5",
+    "space-5",
+    "layer-raised",
+    "duration-normal",
+    "duration-slow",
+    "ease-out",
+    "ease-emphasized",
+    "leading-tight",
+    "tracking-snug"
   ],
   "classes": ["z-otp"],
-  "a11y": "role group con nombre; cada casilla tiene su aria-label. Avance automático, Retroceso, Supr, flechas y pegado del código completo; autocomplete one-time-code. Sin React (`@zuccadev-labs/zuix-zui/dom`): el role=group con su nombre y el aria-label de cada casilla van en el marcado; el módulo aporta el avance automático, Retroceso, flechas y el pegado del código completo, y emite `z:change` con `detail.complete`. El separador es decorativo (aria-hidden).",
+  "a11y": "role group con nombre; cada casilla tiene su aria-label. Avance automático, Retroceso, Supr, flechas y pegado del código completo; autocomplete one-time-code. Sin React (`@zuccadev-labs/zuix-zui/dom`): el role=group con su nombre y el aria-label de cada casilla van en el marcado; el módulo aporta el avance automático, Retroceso, flechas y el pegado del código completo, y emite `z:change` con `detail.complete`. El separador es decorativo (aria-hidden). `status`: `verifying` pone aria-busy en el grupo y deja las casillas de solo lectura; `error` pone aria-invalid en cada casilla; al pasar a `verifying` y a `verified` se anuncia el texto de `labels` por la región viva del documento. En `matrix` el input real sigue en cada casilla (teclado, autocompletado one-time-code, lector de pantalla) con el texto transparente; los puntos y el check son decoración (aria-hidden) y la palabra «Verified» es texto visible del grupo. Con colores forzados se ve el carácter del campo en lugar de los puntos; con movimiento reducido no hay vuelo: el check y la palabra aparecen con un fundido.",
   "behavior": "dom",
   "examples": [
     {
@@ -130,6 +171,10 @@
     {
       "title": "Con separador",
       "code": "<OTPInput length={6} groups={[3, 3]} placeholder=\"·\" label=\"Authenticator code\" />"
+    },
+    {
+      "title": "Matriz de puntos con verificación",
+      "code": "<OTPInput variant=\"matrix\" groups={[3, 3]} status={status} onComplete={(code) => verify(code)} label=\"Code we sent to your phone\" />"
     }
   ],
   "html": [
@@ -145,6 +190,11 @@
     {
       "title": "Con separador",
       "code": "<div role=\"group\" aria-label=\"Authenticator code\" class=\"z-otp\" id=\"totp\" data-size=\"md\" data-mode=\"numeric\">\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Character 1 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 2 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 3 of 6\" placeholder=\"·\" />\n  <span class=\"z-otp__separator\" aria-hidden=\"true\"></span>\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 4 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 5 of 6\" placeholder=\"·\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 6 of 6\" placeholder=\"·\" />\n</div>"
+    },
+    {
+      "title": "Matriz de puntos con verificación",
+      "code": "<div role=\"group\" aria-label=\"Code we sent to your phone\" class=\"z-otp\" id=\"otp-matrix\" data-variant=\"matrix\" data-status=\"idle\" data-size=\"md\" data-mode=\"numeric\">\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Character 1 of 6\" /></span>\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 2 of 6\" /></span>\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 3 of 6\" /></span>\n  <span class=\"z-otp__separator\" aria-hidden=\"true\"></span>\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 4 of 6\" /></span>\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 5 of 6\" /></span>\n  <span class=\"z-otp__slot\"><input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 6 of 6\" /></span>\n  <input type=\"hidden\" name=\"code\" value=\"\" />\n  <span class=\"z-otp__seal\" aria-hidden=\"true\"></span>\n  <span class=\"z-otp__label\">Verified</span>\n</div>",
+      "script": "const otp = document.querySelector(\"#otp-matrix\");\n// Respuesta del servidor simulada: 000000 es un código incorrecto.\notp.addEventListener(\"z:change\", (event) => {\n  if (!event.detail.complete) return otp.setAttribute(\"data-status\", \"idle\");\n  otp.setAttribute(\"data-status\", \"verifying\");\n  setTimeout(() => otp.setAttribute(\"data-status\", event.detail.value === \"000000\" ? \"error\" : \"verified\"), 900);\n});"
     }
   ],
   "origin": "Nuevo."
