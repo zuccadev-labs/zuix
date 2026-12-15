@@ -19,8 +19,8 @@
     {
       "name": "label",
       "type": "string",
-      "default": "Page content",
-      "description": "Nombre accesible de la región desplazable. La página es enfocable con teclado (tabindex=\"0\", role=\"region\") para poder desplazarla sin controles dentro."
+      "default": "page.content del idioma vigente («Page content» en inglés)",
+      "description": "Nombre accesible de la región desplazable. Sin él, sale del LocaleProvider (`@zuccadev-labs/zuix-zout/locales/<id>`). La página es enfocable con teclado (tabindex=\"0\", role=\"region\") para poder desplazarla sin controles dentro."
     },
     {
       "name": "PageHeader.title",

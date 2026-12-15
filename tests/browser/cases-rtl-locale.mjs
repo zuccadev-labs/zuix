@@ -194,5 +194,21 @@ export default function ({ assert, poll }) {
         );
       },
     },
+    {
+      name: "Idiomas (React) · Page sin label nombra su región en el idioma de LocaleProvider",
+      async run({ open }) {
+        // La pantalla de carruseles monta un <Page> sin label.
+        const region = (p) => p.locator(".z-shell__main .z-page").first();
+        const en = await open("carousels");
+        assert((await region(en).getAttribute("aria-label")) === "Page content", "en inglés, «Page content»");
+        const es = await open("carousels", { query: "lang=es" });
+        await poll(
+          async () => (await region(es).getAttribute("aria-label")) === "Contenido de la página",
+          "en español, «Contenido de la página»",
+        );
+        const de = await open("carousels", { query: "lang=de" });
+        await poll(async () => (await region(de).getAttribute("aria-label")) === "Seiteninhalt", "en alemán, «Seiteninhalt»");
+      },
+    },
   ];
 }

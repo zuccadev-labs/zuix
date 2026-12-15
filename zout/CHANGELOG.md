@@ -5,6 +5,20 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Cambiado
+
+- `Page`: sin `label`, el nombre accesible de su región desplazable sigue el idioma de `LocaleProvider` (clave
+  `page.content` de `@zuccadev-labs/zuix-zout/locales/<id>`: «Contenido de la página», «Conteúdo da página»,
+  «Contenu de la page», «Seiteninhalt»). Antes era siempre «Page content». `Page` pasa a un módulo de cliente; el
+  resto de piezas de página (`Container`, `Stack`, `Grid`, `PageHeader`, `PageSection`) sigue sin hooks.
+
+### Documentación
+
+- La guía de zout explica qué pasa si el contenedor del `Shell` no tiene alto (el documento entero se desplaza y la
+  `Sidebar` se estira con la tabla más larga) y da el CSS para una app de pantalla completa.
+- La guía de zout dice quién desplaza dentro del `Shell`: el área principal no desplaza y `Page` sí, así que el
+  contenido de cada pantalla va dentro de un `Page`.
+
 ## [0.5.3] - 2026-12-13
 
 ### Añadido

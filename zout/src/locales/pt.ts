@@ -12,6 +12,7 @@ const messages: LocaleMessages<ZoutMessages> = {
     next: "Próxima",
     pager: "Páginas",
   },
+  page: { content: "Conteúdo da página" },
 };
 
 const pt: LocalePack<typeof messages> = { id: "pt", messages };
