@@ -7,6 +7,12 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Corregido
+
+- La página de `CalendarHeatmap` daba un error de hidratación de React (#418) cualquier día distinto del de su
+  compilación: el ejemplo no fijaba `today` y el componente tomaba la fecha del día, en el servidor y en el
+  navegador. El ejemplo fija `today="2026-11-19"`, como el del modo sin framework.
+
 ## [0.5.3] - 2026-12-13
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

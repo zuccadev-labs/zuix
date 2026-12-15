@@ -173,6 +173,7 @@ export const content: Record<string, ExampleDemos> = {
           locale="en-US"
           values={CONTRIBUTIONS}
           range={{ from: "2026-01-01", to: "2026-12-31" }}
+          today="2026-11-19"
         />
       );
     },

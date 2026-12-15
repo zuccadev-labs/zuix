@@ -1974,7 +1974,7 @@
    "examples": [
     {
      "title": "Contribuciones del año",
-     "code": "<CalendarHeatmap title=\"1,470 contributions in 2026\" values={values} range={{ from: \"2026-01-01\", to: \"2026-12-31\" }} />"
+     "code": "<CalendarHeatmap title=\"1,470 contributions in 2026\" values={values} range={{ from: \"2026-01-01\", to: \"2026-12-31\" }} today=\"2026-11-19\" />"
     }
    ],
    "html": [

@@ -30,6 +30,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 import { loadZudocs } from "../../zudocs/scripts/config.mjs";
 import { describeLeaks, findLocalPaths, localRoots } from "../../zudocs/scripts/leaks.mjs";
 import { externalProject } from "./external.mjs";
+import { shiftContextDays } from "../clock.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const argv = process.argv.slice(2);
@@ -331,6 +332,8 @@ for (const browserName of wanted) {
     for (const width of WIDTHS) {
       await test(`rastreo ${theme} ${width}px: ${pages.length} páginas sin errores, desbordamiento ni fallos de accesibilidad`, async () => {
         const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, locale: "es-ES" });
+        // El navegador va dos días por delante del build: lo que dependa de «hoy» se pinta distinto y React lo avisa.
+        await shiftContextDays(context, 2);
         const failures = [];
         const queue = [...pages];
         const worker = async () => {

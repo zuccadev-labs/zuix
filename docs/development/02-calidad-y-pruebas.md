@@ -211,6 +211,11 @@ node tests/site/run.mjs teclado --repeat=25
 
 El objetivo es N de N. Un caso que falla una de cada veinticinco bloquea igual una publicación.
 
+El rastreo de `tests/site` abre las páginas con el reloj del navegador dos días por delante del build
+(`shiftContextDays` de `tests/clock.mjs`). Un ejemplo que pinta «hoy» en el servidor sin fijarlo se pinta distinto
+al hidratar, y React avisa con su error #418. Antes solo se veía cuando la CI cruzaba la medianoche entre el build y
+el rastreo.
+
 `tests/browser/run.mjs` arranca el servidor de Vite de `examples/app` con `ZUIX_TEST_SERVER=1`: sin
 vigilancia de archivos ni HMR. Sin eso, un archivo que cambia a mitad de una ejecución (un editor, `pnpm
 check` regenerando fuentes) recarga la página que se está probando y el caso falla sin que haya ningún
