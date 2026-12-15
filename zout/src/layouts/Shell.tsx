@@ -24,12 +24,20 @@ const useIsoLayoutEffect = typeof document === "undefined" ? useEffect : useLayo
 
 export type ShellPanelMode = "docked" | "overlay";
 
+type ShellSide = "sidebar" | "inspector";
+const SIDES: readonly ShellSide[] = ["sidebar", "inspector"];
+
 export interface ShellPanel {
   content: ReactNode;
   /** Nombre accesible del panel. */
   label: string;
-  /** Si está abierto. Por defecto, true. */
+  /** Si está abierto. Sin valor, abierto (y con `closeWhenOverlay` en el Shell, lo lleva el propio Shell). */
   open?: boolean;
+  /**
+   * Petición del Shell para abrir o cerrar el panel: con `closeWhenOverlay`, al pasar a cajón y al volver a caber; y
+   * el velo o Escape al cerrar el cajón. Con `open` controlado, la aplicación decide si la atiende.
+   */
+  onOpenChange?: (open: boolean) => void;
   /** `auto` (por defecto) acopla el panel si cabe y lo pasa a cajón si no. */
   mode?: ShellPanelMode | "auto";
   /** Ancho en px. Sin valor usa el token de medida (`sidebar-width` o `inspector-width`). */
@@ -72,13 +80,19 @@ export interface ShellProps {
    * sidebar es un cajón). Por defecto, 600.
    */
   railBreakpoint?: number;
-  /** Cierra el cajón abierto (clic en el velo o Escape). */
+  /** Cierra el cajón abierto (clic en el velo o Escape). El panel en cajón recibe además `onOpenChange(false)`. */
   onCloseOverlay?: () => void;
   /**
    * Avisa del modo que corresponde a cada panel según el ancho medido (con independencia de si está abierto).
-   * Sirve para cerrar los paneles cuando pasan a cajón o para adaptar los botones que los abren.
+   * Sirve para adaptar los botones que abren los paneles; para cerrarlos al pasar a cajón está `closeWhenOverlay`.
    */
   onModeChange?: (modes: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => void;
+  /**
+   * Un panel que pasa a cajón se cierra y, al volver a caber, recupera si estaba abierto acoplado (lo que hace el modo
+   * sin framework). Vale para los dos paneles. Con `open` controlado, el Shell lo pide con `onOpenChange` del panel;
+   * sin `open`, lo lleva él. Por defecto, false.
+   */
+  closeWhenOverlay?: boolean;
   /** Nombre accesible del velo que cierra el cajón. Por defecto, el del idioma activo (LocaleProvider). */
   closeOverlayLabel?: string;
   /** Capas flotantes hermanas del cuerpo (diálogos propios, avisos). */
@@ -221,6 +235,7 @@ export function Shell({
   railBreakpoint = RAIL_BREAKPOINT,
   onCloseOverlay,
   onModeChange,
+  closeWhenOverlay = false,
   closeOverlayLabel: ownCloseOverlayLabel,
   overlays,
   skipLinkLabel,
@@ -233,19 +248,20 @@ export function Shell({
   const mainId = useId();
   const texts = useZoutLocale().messages("shell", SHELL_LABELS);
   const closeOverlayLabel = ownCloseOverlayLabel ?? texts.closeOverlay;
+  // Estado propio de un panel sin `open`: solo cambia con `closeWhenOverlay`; sin la prop sigue siempre abierto.
+  const [ownOpen, setOwnOpen] = useState<Record<ShellSide, boolean>>({ sidebar: true, inspector: true });
+  const panels: Record<ShellSide, ShellPanel | undefined> = { sidebar, inspector };
+  const isOpen = (side: ShellSide) => panels[side]?.open ?? ownOpen[side];
   // Con ajustes por clase, el panel se resuelve con la clase de tamaño del shell; sin ellos, con su corte en px.
   const sidebarState = sidebar?.adaptive ? adaptivePanel(width, sidebar.adaptive) : null;
   const inspectorState = inspector?.adaptive ? adaptivePanel(width, inspector.adaptive) : null;
-  const resolve = (
-    panel: ShellPanel | undefined,
-    breakpoint: number,
-    state: ReturnType<typeof adaptivePanel> | null,
-  ): ShellPanelMode | null => {
-    if (!panel || panel.open === false || state?.hidden) return null;
+  const resolve = (side: ShellSide, breakpoint: number, state: ReturnType<typeof adaptivePanel> | null): ShellPanelMode | null => {
+    const panel = panels[side];
+    if (!panel || !isOpen(side) || state?.hidden) return null;
     return state ? state.mode : panelMode(width, breakpoint, panel.mode);
   };
-  const sideMode = resolve(sidebar, sidebarBreakpoint, sidebarState);
-  const inspectorMode = resolve(inspector, inspectorBreakpoint, inspectorState);
+  const sideMode = resolve("sidebar", sidebarBreakpoint, sidebarState);
+  const inspectorMode = resolve("inspector", inspectorBreakpoint, inspectorState);
   const drawerOpen = sideMode === "overlay" || inspectorMode === "overlay";
 
   const auto = (panel: ShellPanel | undefined, breakpoint: number, state: ReturnType<typeof adaptivePanel> | null): ShellPanelMode =>
@@ -258,21 +274,58 @@ export function Shell({
   // Antes del pintado: si la aplicación cierra un panel al pasar a cajón, no llega a verse abierto.
   // Solo importa si el ancho ya se midió, no su valor: el aviso depende de los modos resueltos.
   const measured = width !== null;
+
+  // Lo que el Shell pide a un panel llega a la aplicación por `onOpenChange`; si el panel no lleva `open` y está
+  // `closeWhenOverlay`, cambia además su estado propio.
+  const requestOpen = (side: ShellSide, open: boolean) => {
+    const panel = panels[side];
+    if (!panel) return;
+    if (panel.open === undefined && closeWhenOverlay) setOwnOpen((own) => (own[side] === open ? own : { ...own, [side]: open }));
+    panel.onOpenChange?.(open);
+  };
+  // Velo y Escape: `onCloseOverlay` y el cierre de cada panel que esté abierto como cajón.
+  const closeOverlay = () => {
+    onCloseOverlay?.();
+    if (sideMode === "overlay") requestOpen("sidebar", false);
+    if (inspectorMode === "overlay") requestOpen("inspector", false);
+  };
+  const latest = useRef({ isOpen, requestOpen, closeOverlay, closeWhenOverlay });
+  latest.current = { isOpen, requestOpen, closeOverlay, closeWhenOverlay };
+  // Modos del último aviso y si cada panel estaba abierto la última vez que estuvo acoplado.
+  const memory = useRef<{ modes: Record<ShellSide, ShellPanelMode> | null; dockedOpen: Record<ShellSide, boolean> }>({
+    modes: null,
+    dockedOpen: { sidebar: true, inspector: true },
+  });
   useIsoLayoutEffect(() => {
-    if (measured) modeChange.current?.({ sidebar: sidebarAuto, inspector: inspectorAuto });
+    if (!measured) return;
+    const next = { sidebar: sidebarAuto, inspector: inspectorAuto };
+    const prev = memory.current.modes;
+    memory.current.modes = next;
+    modeChange.current?.(next);
+    const { isOpen, requestOpen, closeWhenOverlay } = latest.current;
+    if (!closeWhenOverlay) return;
+    // Como el modo sin framework: al pasar a cajón (también al medir por primera vez) se pide cerrarlo y se recuerda
+    // cómo estaba; al volver a caber, se pide ese estado. La petición se hace aunque `open` ya valga eso: un `open`
+    // derivado (abierto y además otra condición) puede ocultar a la aplicación un estado que sí conviene cerrar.
+    for (const side of SIDES) {
+      if (next[side] === "overlay" && prev?.[side] !== "overlay") {
+        memory.current.dockedOpen[side] = isOpen(side);
+        requestOpen(side, false);
+      } else if (next[side] === "docked" && prev?.[side] === "overlay") requestOpen(side, memory.current.dockedOpen[side]);
+    }
   }, [measured, sidebarAuto, inspectorAuto]);
 
   useEffect(() => {
-    if (!drawerOpen || !onCloseOverlay) return;
+    if (!drawerOpen) return;
     // Escape cierra el cajón salvo que lo gestione una capa por encima (un diálogo, un menú o un popover abiertos).
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented) return;
       if (e.target instanceof Element && (e.target.closest("dialog[open]") || closestOpenPopover(e.target))) return;
-      onCloseOverlay();
+      latest.current.closeOverlay();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [drawerOpen, onCloseOverlay]);
+  }, [drawerOpen]);
 
   return (
     // `data-measured`: hasta que se mide el ancho (servidor, antes de hidratar) la hoja oculta con una consulta de
@@ -326,7 +379,7 @@ export function Shell({
             railVariant={inspectorMode === "docked" && inspectorState?.rail === true}
           />
         ) : null}
-        {drawerOpen ? <button type="button" className="z-shell__scrim" aria-label={closeOverlayLabel} onClick={onCloseOverlay} /> : null}
+        {drawerOpen ? <button type="button" className="z-shell__scrim" aria-label={closeOverlayLabel} onClick={closeOverlay} /> : null}
       </div>
       {overlays}
     </div>

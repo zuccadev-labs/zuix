@@ -10,6 +10,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `AuthLayout`: prop `mainAs` (`main`, `div` o `section`; por defecto `main`), como la de `Shell`. La página de acceso
   era siempre un `<main>`, y dentro de un `Shell`, que ya tiene el suyo, el documento quedaba con dos regiones
   principales anidadas.
+- `Shell`: `closeWhenOverlay` (por defecto `false`). Un panel que pasa a cajón se cierra, también al medir por
+  primera vez, y al volver a caber recupera cómo estaba acoplado, como ya hacía el modo sin framework. Vale para la
+  sidebar y el inspector. Lo que antes se hacía a mano con `onModeChange`.
+- `ShellPanel.onOpenChange`: el `Shell` pide por ahí abrir o cerrar un panel controlado. Lo llama
+  `closeWhenOverlay` al cambiar de modo, y el velo y Escape con `false` al cerrar el cajón (además de
+  `onCloseOverlay`). Sin `open`, el panel lo lleva el propio `Shell` cuando hay `closeWhenOverlay`.
 
 ### Cambiado
 

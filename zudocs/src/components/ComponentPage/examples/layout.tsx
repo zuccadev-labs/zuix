@@ -210,6 +210,7 @@ export const layout: Record<string, ExampleDemos> = {
             sidebar={{
               label: "Navigation",
               open: sidebarOpen,
+              onOpenChange: setSidebarOpen,
               content: (
                 <Sidebar>
                   <SidebarSection title="Projects" count={PROJECTS.length}>
@@ -223,6 +224,7 @@ export const layout: Record<string, ExampleDemos> = {
             inspector={{
               label: "Details",
               open: detailsOpen,
+              onOpenChange: setDetailsOpen,
               content: (
                 <SidePanel title="Details">
                   <p>
@@ -231,19 +233,13 @@ export const layout: Record<string, ExampleDemos> = {
                 </SidePanel>
               ),
             }}
-            onCloseOverlay={() => {
-              setSidebarOpen(false);
-              setDetailsOpen(false);
-            }}
             mainAs="div"
             // Medido contra el marco de la demo, no contra la ventana: el rail siempre a la vista, la sidebar
             // acoplada desde 480 px y el inspector como cajón salvo en un marco muy ancho.
             railBreakpoint={0}
             sidebarBreakpoint={480}
             inspectorBreakpoint={960}
-            onModeChange={(modes) => {
-              if (modes.sidebar === "overlay") setSidebarOpen(false);
-            }}
+            closeWhenOverlay
           >
             <Page header={<PageHeader title={project} />}>
               <p>Home in the rail shows or hides the projects; Settings opens the details panel.</p>

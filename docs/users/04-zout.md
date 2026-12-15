@@ -111,6 +111,46 @@ popover abierto por encima: lo gestiona esa capa.
 Antes de medirse (HTML de servidor, o antes de `init()`), un panel `auto` que no cabe no se muestra: una
 ventana estrecha no enseña un instante los paneles acoplados.
 
+### Cerrar los paneles al pasar a cajón
+
+Con `closeWhenOverlay`, un panel abierto que pasa a cajón se cierra, y al volver a caber recupera cómo estaba
+acoplado. Vale para la sidebar y el inspector, y cuenta también la primera medida: un inspector que en una ventana
+estrecha nace como cajón empieza cerrado. Por defecto está desactivado y el `Shell` no toca `open`.
+
+```tsx
+const [navOpen, setNavOpen] = useState(true);
+const [detailsOpen, setDetailsOpen] = useState(true);
+
+<Shell
+  closeWhenOverlay
+  sidebar={{ label: "Navigation", open: navOpen, onOpenChange: setNavOpen, content: <Sidebar>…</Sidebar> }}
+  inspector={{ label: "Details", open: detailsOpen, onOpenChange: setDetailsOpen, content: <SidePanel title="Details">…</SidePanel> }}
+>
+  …
+</Shell>
+```
+
+Si el panel lleva `open`, manda la aplicación: el `Shell` no puede cambiarlo y lo pide con `onOpenChange` del
+panel, `false` al pasar a cajón y el estado que tenía acoplado al volver a caber. Lo pide aunque `open` ya valga
+eso, para que un `open` derivado (`detailsOpen && !fullWidth`) no esconda un estado que también hay que cerrar.
+Sin `onOpenChange`, un panel controlado no cambia. Sin `open`, el `Shell` lleva el estado él mismo.
+
+`onOpenChange` también recibe `false` cuando el velo o Escape cierran el cajón, así que con él no hace falta
+`onCloseOverlay`; si se pasan los dos, se llaman los dos.
+
+Antes de esta prop se hacía a mano con `onModeChange`, que sigue disponible para adaptar los botones que abren
+los paneles:
+
+```tsx
+const onModeChange = (next: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => {
+  if (next.inspector === "overlay") setDetailsOpen(false);
+};
+```
+
+En el modo sin framework es el comportamiento por defecto y no tiene atributo: un panel que pasa a cajón se
+cierra y recupera su estado al volver a caber, salvo que la aplicación cancele `z:modechange` (ver
+[Eventos](#eventos)).
+
 Un panel con `adaptive` (ajustes por clase de tamaño) deja de usar los cortes en px: cada clase dice si es
 `docked`, `drawer` o `rail` (acoplado y con la `Sidebar` plegada a iconos), o si se oculta. El `Shell` escribe la
 clase medida en `data-size-class`. Está en [Layouts adaptativos](./13-layouts-adaptativos.md#las-que-vienen-hechas).
@@ -194,7 +234,8 @@ El módulo escribe el mismo estado que React: `data-mode`, clase `z-shell__drawe
 `flex-grow` y `aria-valuenow`, `data-selected` y `aria-selected`. La diferencia: un panel cerrado no se
 retira del documento, queda con `hidden`.
 
-Un panel que pasa a cajón se cierra, y al volver a caber recupera cómo estaba acoplado. Abrir un panel
+Un panel que pasa a cajón se cierra, y al volver a caber recupera cómo estaba acoplado: es lo que en React
+hace `closeWhenOverlay`, aquí sin atributo y siempre activo salvo que se cancele `z:modechange`. Abrir un panel
 cierra el otro si está en cajón. Escape, el velo y `data-z-close` cierran el cajón; el foco entra en él
 al abrirse y vuelve al botón que lo abrió.
 
