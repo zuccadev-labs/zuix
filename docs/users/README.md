@@ -30,6 +30,7 @@ visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formular
 | 13 | [Layouts adaptativos](./13-layouts-adaptativos.md) | Cómo elegir un layout distinto por clase de tamaño, en vez de estirar el mismo |
 | 14 | [Idiomas](./14-idiomas.md) | Cómo poner en otro idioma los textos de los componentes, con React y sin él |
 | 15 | [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md) | Cómo se dibuja una red o un homelab desde un inventario, se exporta a SVG o PNG y se enmascaran los datos |
+| 16 | [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md) | Cómo se monta la conversación de un ticket con `MessageList`, `Composer` y `ChatHeader`, con React y sin framework, y qué no cubren |
 
 ## Paquetes
 

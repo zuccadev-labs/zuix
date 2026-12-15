@@ -50,6 +50,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   Ahora salen del idioma activo (espacio `tree` de `@zuccadev-labs/zuix-zui/locales/<id>`: «Renombrar», «No se pudo
   cargar esta carpeta»), en React y sin framework. `renameLabel` y `loadErrorLabel` siguen mandando si se pasan.
 
+### Documentación
+
+- Guía «Cómo montar el hilo de un ticket de soporte» (`docs/users/16-hilo-de-un-ticket.md`): `MessageList`,
+  `Composer` con `sendOn="mod-enter"` y `ChatHeader` para un ticket, con avisos del sistema, adjuntos, envío fallido
+  y reintento, carga de anteriores, accesibilidad y RTL, el mismo ejemplo en React y sin framework, y lo que las
+  piezas no cubren (notas internas con estilo propio, lado por papel). Un caso de `tests/html` ejecuta el ejemplo
+  sin framework de la guía.
+
 ## [0.5.3] - 2026-12-13
 
 ### Añadido
