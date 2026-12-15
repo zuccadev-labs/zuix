@@ -24,7 +24,8 @@ const COLUMNS: KanbanColumn[] = [
         description: "Shift and arrows change the size; announce rows and columns.",
         labels: [{ text: "A11y", tone: "success" }],
         priority: "urgent",
-        assignees: [{ name: "Ana López" }, { name: "Marco Rossi" }],
+        status: { text: "Agent running", tone: "accent", busy: true },
+        assignees: [{ name: "Ana López" }, { name: "Review bot", kind: "agent" }],
         due: "Nov 24",
       },
       { id: "k5", title: "Profile editor validation", assignees: [{ name: "Yuki Tanaka" }], priority: "high" },
@@ -35,7 +36,13 @@ const COLUMNS: KanbanColumn[] = [
     title: "Review",
     tone: "warning",
     cards: [
-      { id: "k6", title: "Kanban pointer drag in Safari", labels: [{ text: "Bug", tone: "danger" }], assignees: [{ name: "Lea Martin" }] },
+      {
+        id: "k6",
+        title: "Kanban pointer drag in Safari",
+        labels: [{ text: "Bug", tone: "danger" }],
+        status: { text: "Needs review", tone: "warning", icon: "eye" },
+        assignees: [{ name: "Lea Martin" }],
+      },
     ],
   },
   {
@@ -76,6 +83,8 @@ export function KanbanScreen() {
           <KanbanBoard
             label="Sprint 14"
             addable
+            columnsMovable
+            columnsRenamable
             columns={columns}
             onMove={(move) => {
               setColumns(move.columns);
@@ -83,6 +92,14 @@ export function KanbanScreen() {
             }}
             onOpen={({ cardId }) => setLast(`Opened ${cardId}`)}
             onAdd={({ columnId }) => setLast(`Add to ${columnId}`)}
+            onColumnMove={(move) => {
+              setColumns(move.columns);
+              setLast(`Column ${move.columnId} → #${move.index + 1}`);
+            }}
+            onColumnRename={({ columnId, title }) => {
+              setColumns((cols) => cols.map((col) => (col.id === columnId ? { ...col, title } : col)));
+              setLast(`Renamed ${columnId}: ${title}`);
+            }}
           />
         </div>
         <p className="app-muted" data-testid="kb-last">

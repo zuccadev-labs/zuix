@@ -580,6 +580,14 @@ const messages: LocaleMessages<ZuiMessages> = {
     urgent: "Dringend",
     due: "Fällig am {date}",
     assigned: "Zugewiesen an {names}",
+    agent: "{name} (Agent)",
+    moveColumn: "Spalte {column} verschieben",
+    columnGrabbed:
+      "{column} aufgenommen, Position {position} von {total}. Pfeiltasten verschieben, Eingabe oder Leertaste legen ab, Escape bricht ab.",
+    columnMoved: "{column} an Position {position} von {total} verschoben",
+    columnCancelled: "{column} zurück an Position {position}",
+    renameColumn: "Spalte {column} umbenennen",
+    columnName: "Spaltenname",
   },
   lightbox: {
     dialog: "Bildbetrachter",

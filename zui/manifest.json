@@ -12692,7 +12692,8 @@
     {
      "name": "columns",
      "type": "{ id, title, cards: KanbanCard[], limit?, tone? }[]",
-     "required": true
+     "required": true,
+     "description": "KanbanCard: { id, title, description?, labels?, assignees?: { name, avatar?, kind?: \"person\" | \"agent\" }[], due?, dueISO?, priority?, status?: { text, tone?, icon?, busy? } }. `status` es una insignia arriba de la tarjeta; `kind: \"agent\"` pinta al asignado como agente."
     },
     {
      "name": "label",
@@ -12705,6 +12706,18 @@
      "default": false
     },
     {
+     "name": "columnsMovable",
+     "type": "boolean",
+     "default": false,
+     "description": "Las columnas se reordenan: arrastrando la cabecera, o con su asa (Espacio coge, flechas mueven, Intro o Espacio sueltan, Escape cancela)."
+    },
+    {
+     "name": "columnsRenamable",
+     "type": "boolean",
+     "default": false,
+     "description": "El título de cada columna se edita en sitio: doble clic, F2 o Intro sobre él; Intro guarda, Escape cancela y salir del campo guarda."
+    },
+    {
      "name": "onMove",
      "type": "(move: { cardId, fromColumn, toColumn, index, columns }) => void",
      "description": "Tras soltar en otro sitio: guarda `columns`."
@@ -12712,16 +12725,26 @@
     {
      "name": "onOpen",
      "type": "(detail: { cardId }) => void",
-     "description": "Intro sobre una tarjeta."
+     "description": "Clic sin arrastre o Intro sobre una tarjeta."
     },
     {
      "name": "onAdd",
      "type": "(detail: { columnId }) => void"
     },
     {
+     "name": "onColumnMove",
+     "type": "(move: { columnId, index, columns }) => void",
+     "description": "Tras soltar una columna en otra posición: guarda `columns`."
+    },
+    {
+     "name": "onColumnRename",
+     "type": "(rename: { columnId, title }) => void",
+     "description": "Tras cambiar el título de una columna (sin espacios a los lados, nunca vacío)."
+    },
+    {
      "name": "labels",
      "type": "Partial<KanbanLabels>",
-     "description": "moved, grabbed, cancelled, instructions, count, countLimit, overLimit, add, empty, prioridades, due, assigned."
+     "description": "moved, grabbed, cancelled, instructions, count, countLimit, overLimit, add, empty, prioridades, due, assigned, agent, moveColumn, columnGrabbed, columnMoved, columnCancelled, renameColumn, columnName."
     },
     {
      "name": "headingLevel",
@@ -12735,7 +12758,9 @@
     "focus",
     "grabbed",
     "dragging",
-    "over-limit"
+    "over-limit",
+    "column-grabbed",
+    "renaming"
    ],
    "tokens": [
     "surface",
@@ -12785,20 +12810,32 @@
     "z-kanban__due",
     "z-kanban__people",
     "z-kanban__placeholder",
-    "z-kanban__empty"
+    "z-kanban__empty",
+    "z-kanban__status",
+    "z-kanban__column-handle",
+    "z-kanban__column-rename",
+    "z-kanban__column-input"
    ],
-   "a11y": "region con nombre; cada columna es una section con su encabezado y una lista ordenada. Una sola parada de tabulación para todo el tablero: las flechas van de tarjeta en tarjeta (se saltan columnas vacías). Espacio coge la tarjeta; arriba y abajo la mueven en su columna, izquierda y derecha a la columna vecina; Intro o Espacio la sueltan, Escape la devuelve y salir de ella la suelta. Intro sin coger abre la tarjeta. Cada paso se anuncia en la región viva central con la columna y la posición. La prioridad lleva icono y texto; las personas, su nombre para el lector. Con el puntero, umbral de 4 px, captura y un hueco discontinuo en el destino. Sin React: .z-kanban con data-label, data-addable y las columnas en <script type=\"application/json\" data-props>; emite z:move, z:open y z:add.",
+   "a11y": "region con nombre; cada columna es una section con su encabezado y una lista ordenada. Una sola parada de tabulación para todo el tablero: las flechas van de tarjeta en tarjeta (se saltan columnas vacías). Espacio coge la tarjeta; arriba y abajo la mueven en su columna, izquierda y derecha a la columna vecina; Intro o Espacio la sueltan, Escape la devuelve y salir de ella la suelta. Intro sin coger, o un clic sin arrastre, abre la tarjeta. Cada paso se anuncia en la región viva central con la columna y la posición. La prioridad lleva icono y texto; el estado, texto (y un icono o un indicador de actividad); las personas, su nombre para el lector, y un agente se dice como tal. Con columnsMovable cada cabecera lleva un asa (botón con aria-pressed): Espacio o Intro coge la columna, izquierda y derecha (o Inicio y Fin) la mueven, Intro o Espacio la sueltan y Escape la devuelve; cada paso se anuncia. Con columnsRenamable el título es un botón descrito como «Renombrar la columna»; el campo de edición lleva nombre propio. Con el puntero, umbral de 4 px, captura y un hueco discontinuo en el destino. Sin React: .z-kanban con data-label, data-addable, data-columns-movable, data-columns-renamable y las columnas en <script type=\"application/json\" data-props>; emite z:move, z:open, z:add, z:columnmove y z:columnrename.",
    "behavior": "dom",
    "examples": [
     {
      "title": "Tres columnas",
      "code": "<KanbanBoard label=\"Sprint 14\" addable columns={[{ id: \"todo\", title: \"To do\", cards: [{ id: \"c1\", title: \"Audit color contrast\", labels: [{ text: \"Design\", tone: \"info\" }], priority: \"high\", due: \"Nov 28\" }, { id: \"c2\", title: \"Write release notes\" }] }, { id: \"doing\", title: \"In progress\", limit: 3, tone: \"accent\", cards: [{ id: \"c3\", title: \"Dashboard grid keyboard\", assignees: [{ name: \"Ana López\" }], priority: \"urgent\" }] }, { id: \"done\", title: \"Done\", tone: \"success\", cards: [] }]} />"
+    },
+    {
+     "title": "Columnas que se ordenan y renombran, estado y agente",
+     "code": "<KanbanBoard label=\"Agents\" columnsMovable columnsRenamable onColumnMove={({ columns }) => save(columns)} onColumnRename={({ columnId, title }) => rename(columnId, title)} columns={[{ id: \"queue\", title: \"Queue\", cards: [{ id: \"t1\", title: \"Triage new tickets\", assignees: [{ name: \"Triage bot\", kind: \"agent\" }] }] }, { id: \"running\", title: \"Running\", tone: \"accent\", cards: [{ id: \"t2\", title: \"Summarize the incident\", status: { text: \"Running\", tone: \"accent\", busy: true }, assignees: [{ name: \"Writer bot\", kind: \"agent\" }, { name: \"Ana López\" }] }] }, { id: \"review\", title: \"Review\", cards: [{ id: \"t3\", title: \"Update the runbook\", status: { text: \"Needs review\", tone: \"warning\", icon: \"eye\" } }] }]} />"
     }
    ],
    "html": [
     {
      "title": "Tres columnas",
      "code": "<div class=\"z-kanban\" data-label=\"Sprint 14\" data-addable>\n  <script type=\"application/json\" data-props>{\"columns\":[{\"id\":\"todo\",\"title\":\"To do\",\"cards\":[{\"id\":\"c1\",\"title\":\"Audit color contrast\",\"priority\":\"high\",\"due\":\"Nov 28\"},{\"id\":\"c2\",\"title\":\"Write release notes\"}]},{\"id\":\"doing\",\"title\":\"In progress\",\"limit\":3,\"tone\":\"accent\",\"cards\":[{\"id\":\"c3\",\"title\":\"Dashboard grid keyboard\",\"assignees\":[{\"name\":\"Ana López\"}]}]},{\"id\":\"done\",\"title\":\"Done\",\"tone\":\"success\",\"cards\":[]}]}</script>\n</div>"
+    },
+    {
+     "title": "Columnas que se ordenan y renombran, estado y agente",
+     "code": "<div class=\"z-kanban\" data-label=\"Agents\" data-columns-movable data-columns-renamable>\n  <script type=\"application/json\" data-props>{\"columns\":[{\"id\":\"queue\",\"title\":\"Queue\",\"cards\":[{\"id\":\"t1\",\"title\":\"Triage new tickets\",\"assignees\":[{\"name\":\"Triage bot\",\"kind\":\"agent\"}]}]},{\"id\":\"running\",\"title\":\"Running\",\"tone\":\"accent\",\"cards\":[{\"id\":\"t2\",\"title\":\"Summarize the incident\",\"status\":{\"text\":\"Running\",\"tone\":\"accent\",\"busy\":true},\"assignees\":[{\"name\":\"Writer bot\",\"kind\":\"agent\"},{\"name\":\"Ana López\"}]}]},{\"id\":\"review\",\"title\":\"Review\",\"cards\":[{\"id\":\"t3\",\"title\":\"Update the runbook\",\"status\":{\"text\":\"Needs review\",\"tone\":\"warning\",\"icon\":\"eye\"}}]}]}</script>\n</div>"
     }
    ],
    "origin": "Tableros de Ant Design Pro y de los bloques de shadcn; agarre con teclado como en el patrón de arrastre accesible de Atlassian.",
