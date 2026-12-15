@@ -239,6 +239,51 @@ export const forms: Record<string, ExampleDemos> = {
         </div>
       );
     },
+    "Cristal con verificación": () => {
+      const [code, setCode] = useState("");
+      const [status, setStatus] = useState<"idle" | "verifying" | "verified" | "error">("idle");
+      const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+      useEffect(() => () => clearTimeout(timer.current), []);
+      return (
+        <div className="zd-demo-stack zd-demo-stack--center">
+          <OTPInput
+            variant="glass"
+            size="lg"
+            groups={[3, 3]}
+            label="Authenticator code"
+            value={code}
+            status={status}
+            onChange={(next) => {
+              setCode(next);
+              if (status === "error") setStatus("idle");
+            }}
+            onComplete={(next) => {
+              setStatus("verifying");
+              timer.current = setTimeout(() => setStatus(next === "123456" ? "verified" : "error"), 900);
+            }}
+          />
+          <p className="zd-demo-hint">
+            {status === "verified"
+              ? "Code accepted."
+              : status === "error"
+                ? "Wrong code. Try 123456."
+                : status === "verifying"
+                  ? "Checking the code…"
+                  : "Type or paste 123456."}
+          </p>
+        </div>
+      );
+    },
+    "PIN de cristal oculto": () => (
+      <div className="zd-demo-stack zd-demo-stack--center">
+        <OTPInput variant="glass" length={4} mask label="PIN" />
+      </div>
+    ),
+    "Token alfanumérico de cristal": () => (
+      <div className="zd-demo-stack zd-demo-stack--center">
+        <OTPInput variant="glass" length={8} mode="text" groups={[4, 4]} label="Recovery code" />
+      </div>
+    ),
   },
   Select: {
     "Búsqueda y grupos": () => (

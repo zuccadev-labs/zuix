@@ -6,6 +6,7 @@ import { announce } from "../core/announcer";
 import { isRtl } from "../core/dir";
 import { columnsOf, gridTarget, moveItem, nearestIndex, REORDER_LABELS, type ReorderLabels } from "../core/reorder";
 import { drawThumbnail } from "../core/thumbnail";
+import { otpClean as cleanCode, placeOtpGlow, popOtpEntries } from "../core/otp";
 import { isOtpStatus, matrixGlyph, OTP_LABELS, type OtpLabels, type OtpStatus } from "../core/otp-matrix";
 import { playOtpSeal } from "../core/otp-seal";
 import { fill } from "../core/vnode";
@@ -199,10 +200,11 @@ function onSliderKey(thumb: HTMLElement, event: KeyboardEvent): void {
 
 const otpCells = (otp: Element) => [...otp.querySelectorAll<HTMLInputElement>(".z-otp__cell")];
 const otpClean = (otp: HTMLElement, text: string) =>
-  text.replace(
-    (otp.dataset.mode ?? (otpCells(otp)[0]?.inputMode === "numeric" ? "numeric" : "text")) === "numeric" ? /\D/g : /[^a-zA-Z0-9]/g,
-    "",
+  cleanCode(
+    text,
+    (otp.dataset.mode ?? (otpCells(otp)[0]?.inputMode === "numeric" ? "numeric" : "text")) === "numeric" ? "numeric" : "text",
   );
+const otpGlass = (otp: HTMLElement) => otp.dataset.variant === "glass";
 const otpValue = (otp: HTMLElement) =>
   otp.dataset.value ??
   otpCells(otp)
@@ -212,11 +214,14 @@ const otpValue = (otp: HTMLElement) =>
 function writeOtp(otp: HTMLElement, value: string): void {
   const cells = otpCells(otp);
   const next = value.slice(0, cells.length);
+  const glass = otpGlass(otp);
   otp.dataset.value = next;
   cells.forEach((cell, i) => {
     cell.value = next[i] ?? "";
     paintSlot(cell, i, next[i]);
+    if (glass) flag(cell, "data-filled", Boolean(next[i]));
   });
+  if (glass) flag(otp, "data-complete", cells.length > 0 && next.length === cells.length);
   const hidden = otp.querySelector<HTMLInputElement>('input[type="hidden"]');
   if (hidden) hidden.value = next;
 }
@@ -317,6 +322,7 @@ function commitOtp(otp: HTMLElement, value: string): void {
   const before = otpValue(otp);
   writeOtp(otp, value);
   const next = otpValue(otp);
+  if (otpGlass(otp)) popOtpEntries(otpCells(otp), before, next);
   if (next !== before) emit(otp, "change", { value: next, complete: next.length === otpCells(otp).length });
 }
 
@@ -793,7 +799,10 @@ export function setup(on: Listen): void {
   });
   on(document, "focusin", (event) => {
     const cell = event.target as HTMLElement;
-    if (cell.matches?.(".z-otp__cell") && inDom(cell)) (cell as HTMLInputElement).select();
+    if (!cell.matches?.(".z-otp__cell") || !inDom(cell)) return;
+    (cell as HTMLInputElement).select();
+    const otp = cell.closest<HTMLElement>(".z-otp");
+    if (otp && otpGlass(otp)) placeOtpGlow(otp, cell);
   });
 
   on(document, "dragover", (event) => {
@@ -871,10 +880,32 @@ export function hydrate(root: ParentNode): void {
   for (const otp of all(root, ".z-otp")) {
     writeOtp(otp, otpClean(otp, otpValue(otp)));
     paintOtpStatus(otp, false);
+    if (otpGlass(otp)) hydrateGlass(otp);
   }
+}
+
+/** Cristal: el halo que sigue al foco, si el marcado no lo trae, y la posición de cada casilla para la entrada en cascada. */
+let glowSizes: ResizeObserver | undefined;
+function hydrateGlass(otp: HTMLElement): void {
+  otpCells(otp).forEach((cell, i) => {
+    cell.style.setProperty("--z-otp-i", String(i));
+  });
+  if (!otp.querySelector(":scope > .z-otp__glow")) {
+    const glow = document.createElement("span");
+    glow.className = "z-otp__glow";
+    glow.setAttribute("aria-hidden", "true");
+    otp.append(glow);
+  }
+  if (typeof ResizeObserver === "undefined") return;
+  glowSizes ??= new ResizeObserver((entries) => {
+    for (const entry of entries) placeOtpGlow(entry.target as HTMLElement);
+  });
+  glowSizes.observe(otp);
 }
 
 export function teardown(): void {
   statusWatch?.disconnect();
   statusWatch = undefined;
+  glowSizes?.disconnect();
+  glowSizes = undefined;
 }

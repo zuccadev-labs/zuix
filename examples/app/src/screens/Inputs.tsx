@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Grid, Inline, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
 import { Icon } from "@zuccadev-labs/zuix-zicon";
 import { ExpressiveSection } from "./Expressive";
@@ -32,6 +32,7 @@ import {
   NativeSelect,
   NumberInput,
   OTPInput,
+  type OTPInputProps,
   PasswordInput,
   Radio,
   RadioGroup,
@@ -80,6 +81,45 @@ const CITIES = [
 
 const show = (value: unknown) =>
   Array.isArray(value) ? value.join(",") || "none" : value === null || value === "" ? "none" : String(value);
+
+/**
+ * Código de dos pasos sobre cristal con su verificación simulada: tras 600 ms, 123456 se acepta y otro código completo
+ * se rechaza. Debajo, un PIN oculto y un código alfanumérico, también de cristal.
+ */
+function GlassCodes() {
+  const [code, setCode] = useState("");
+  const [status, setStatus] = useState<NonNullable<OTPInputProps["status"]>>("idle");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  return (
+    <Stack gap={3}>
+      <div data-testid="i-otp-glass">
+        <OTPInput
+          variant="glass"
+          size="lg"
+          length={6}
+          groups={[3, 3]}
+          label="Two-factor code"
+          value={code}
+          status={status}
+          onChange={(next) => {
+            setCode(next);
+            if (status === "error") setStatus("idle");
+          }}
+          onComplete={(next) => {
+            setStatus("verifying");
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => setStatus(next === "123456" ? "verified" : "error"), 600);
+          }}
+        />
+      </div>
+      <span className="app-muted">
+        Status: <output data-testid="i-otp-glass-status">{status}</output>
+      </span>
+      <OTPInput variant="glass" length={4} mask label="PIN" />
+      <OTPInput variant="glass" length={8} mode="text" groups={[4, 4]} label="Recovery code" />
+    </Stack>
+  );
+}
 
 /** Piezas de formularios y acciones con su valor a la vista, para las pruebas en navegador. */
 export function Inputs({ theme, onThemeChange }: { theme: Theme; onThemeChange: (theme: Theme) => void }) {
@@ -416,6 +456,7 @@ export function Inputs({ theme, onThemeChange }: { theme: Theme; onThemeChange: 
                 Value: <output data-testid="i-rating-value">{stars}</output>
               </span>
               <OTPInput length={6} groups={[3, 3]} placeholder="·" label="Authenticator code" />
+              <GlassCodes />
               <FileUpload multiple showFiles onFiles={() => {}} hint="Images or PDF." accept="image/*,.pdf" />
             </Stack>
           </Card>

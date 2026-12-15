@@ -25,6 +25,8 @@
 //             verified|error" (lo fija la aplicación; se vigila el atributo): solo lectura y aviso al verificar.
 //             data-variant="matrix": cada input.z-otp__cell en un span.z-otp__slot; los puntos, el sello y la palabra
 //             (.z-otp__label, textos de core/otp-matrix o data-labels en JSON) los pone el módulo.
+//             data-variant="glass": hydrate añade el halo (.z-otp__glow) y la posición de cada casilla; el módulo
+//             pone data-filled en cada casilla con carácter y data-complete en el grupo.
 // FileUpload  .z-upload: data-max-size (bytes); accept y multiple, en el input. Lista opcional: ul.z-upload__files.
 //             z:change { files, rejected }. Rejilla: data-layout="grid" (con multiple, lo elegido se suma), data-sortable
 //             (asa para reordenar con puntero y teclado; z:reorder { files, from, to }), data-cover (la primera es la

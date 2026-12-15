@@ -239,6 +239,44 @@ export default function ({ t, assert, poll, visible, gone, settled, focusOn, exp
       },
     },
     {
+      name: "OTPInput de cristal: halo, entrada de cada carácter, error con sacudida, pegar el código bueno y verificado",
+      async run({ open }) {
+        const page = await screen(open);
+        const group = `${t("i-otp-glass")} .z-otp`;
+        const cells = page.locator(`${group} .z-otp__cell`);
+        await expectAttr(page, group, "data-variant", "glass");
+        await cells.nth(0).click();
+        await poll(
+          () => page.locator(`${group} .z-otp__glow`).evaluate((el) => el.hasAttribute("data-placed")),
+          "el halo aparece en la casilla",
+        );
+        await page.keyboard.type("111111");
+        await expectAttr(page, group, "data-complete", "");
+        const pops = await cells.evaluateAll((list) => list.filter((el) => el.hasAttribute("data-pop")).length);
+        assert(pops === 6, `cada carácter entra con su animación: ${pops}`);
+        await expectText(page, t("i-otp-glass-status"), "error");
+        await expectAttr(page, group, "data-status", "error");
+        await expectAttr(page, `${group} .z-otp__cell`, "aria-invalid", "true");
+        await press(page, "Backspace");
+        await expectText(page, t("i-otp-glass-status"), "idle", "corregir quita el error");
+        await cells.nth(0).evaluate((el) => {
+          const data = new DataTransfer();
+          data.setData("text", "123 456");
+          el.dispatchEvent(
+            new ClipboardEvent("paste", { clipboardData: data, dataType: "text/plain", data: "123 456", bubbles: true, cancelable: true }),
+          );
+        });
+        await expectText(page, t("i-otp-glass-status"), "verifying");
+        await expectAttr(page, group, "aria-busy", "true");
+        await expectText(page, t("i-otp-glass-status"), "verified");
+        await expectAttr(page, group, "data-status", "verified");
+        assert(await cells.evaluateAll((list) => list.every((c) => c.readOnly)), "verificado: solo lectura");
+        const delays = await cells.evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-delay")));
+        assert(delays.at(-1) !== "0ms", `el pegado entra en cascada: ${delays}`);
+        await settled(page);
+      },
+    },
+    {
       name: "OTPInput matrix: puntos al escribir, verificando, verificado con el check y error",
       async run({ open }) {
         const page = await screen(open);

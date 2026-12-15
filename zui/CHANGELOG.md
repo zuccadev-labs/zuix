@@ -27,6 +27,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   check que se encoge junto a la palabra «Verified». Verificando, los puntos hacen un barrido de brillo; en error se
   tiñen del tono de peligro. Teclado, pegado, `one-time-code`, `name`, `groups`, `mask` y `Field` siguen igual. Sin
   React, `data-variant="matrix"` con cada campo en un `span.z-otp__slot`.
+- `OTPInput variant="glass"`: casillas translúcidas con desenfoque y movimiento. Entran en cascada, un halo con su
+  propio cursor se desliza hasta la casilla con foco, cada carácter entra con escala y fundido (en cascada al pegar) y
+  una banda de luz recorre las casillas al completar el código. Con `status`, `verifying` repite la banda en bucle,
+  `verified` da tinte y pulso de éxito y `error` (o `invalid`), tinte de peligro y sacudida. Con movimiento reducido se
+  ven los mismos estados sin animación; con transparencia reducida, la casilla es opaca. Sin React,
+  `data-variant="glass"`: el módulo añade el halo (`.z-otp__glow`), `data-filled` en cada casilla y `data-complete` en
+  el grupo.
 
 ### Corregido
 
