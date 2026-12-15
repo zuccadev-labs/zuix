@@ -4,6 +4,7 @@ import { Icon } from "@zuccadev-labs/zuix-zicon";
 import { ExpressiveSection } from "./Expressive";
 import { LargeListsSection } from "./scale";
 import type { Theme } from "../data";
+import { OtpVerification } from "./OtpVerification";
 import {
   Button,
   ButtonGroup,
@@ -418,6 +419,8 @@ export function Inputs({ theme, onThemeChange }: { theme: Theme; onThemeChange: 
               <FileUpload multiple showFiles onFiles={() => {}} hint="Images or PDF." accept="image/*,.pdf" />
             </Stack>
           </Card>
+
+          <OtpVerification />
         </Grid>
       </PageSection>
 

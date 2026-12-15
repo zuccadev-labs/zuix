@@ -150,6 +150,48 @@ Los iconos son datos de una rejilla de 17 × 17 en `core/theme-switch.ts`, no ic
 partícula que sabe dónde está en la luna y dónde en el sol, y el CSS la coloca según `data-state`. El vuelo entre los
 dos sitios es de Web Animations sobre `translate` y `opacity`, así que va en el compositor. Con movimiento reducido no
 hay vuelo ni giro: el pulgar se mueve y el icono aparece con un fundido corto.
+### Verificación de un código (OTPInput)
+
+`OTPInput` no sabe si un código es bueno: lo sabe el servidor. La aplicación le cuenta en qué punto está con
+`status` y el componente lo enseña.
+
+| `status` | Qué hace |
+|---|---|
+| `idle` | Estado de partida: se escribe, se borra y se pega |
+| `verifying` | Casillas de solo lectura, `aria-busy` en el grupo y el aviso «Verifying code». Se ve un pulso que recorre las casillas |
+| `verified` | Solo lectura y el aviso «Verified». Borde de éxito; en `matrix`, el check de puntos y la palabra |
+| `error` | `aria-invalid` en cada casilla, tono de peligro y una sacudida corta. Se puede corregir; la aplicación vuelve a `idle` |
+
+```tsx
+const [status, setStatus] = useState<"idle" | "verifying" | "verified" | "error">("idle");
+
+<OTPInput
+  variant="matrix"
+  groups={[3, 3]}
+  status={status}
+  onChange={() => status === "error" && setStatus("idle")}
+  onComplete={async (code) => {
+    setStatus("verifying");
+    setStatus((await api.verify(code)) ? "verified" : "error");
+  }}
+/>
+```
+
+`variant="matrix"` dibuja cada casilla como una matriz de 5×7 puntos. El carácter se enciende siguiendo su trazo,
+la casilla activa lleva el cursor en la fila de abajo y, al verificar, los puntos de los dígitos vuelan de
+izquierda a derecha hasta formar un check, que se encoge para dejar sitio a la palabra. Al verificar, los puntos
+encendidos hacen un barrido de brillo; en error se tiñen del tono de peligro. El `<input>` de cada casilla sigue
+ahí: teclado, pegado, autocompletado del código por SMS (`one-time-code`), `name` y `Field` funcionan igual que en
+la variante por defecto. Los puntos son decoración.
+
+Decisiones que tomé:
+
+- El código se lee de izquierda a derecha también en una página RTL, como en la variante por defecto. El check no
+  se refleja (es un signo, no una flecha) y la palabra va a su derecha.
+- Con `prefers-reduced-motion: reduce` no hay cascada, vuelo ni sacudida: el check y la palabra aparecen con un
+  fundido. Con colores forzados se ven los caracteres del campo en lugar de los puntos.
+- Los textos salen del idioma activo (espacio `otp`); `labels` los sustituye. Sin React, `data-labels` con un JSON.
+- Sin React, el estado es el atributo `data-status` del grupo. El módulo vigila el atributo: basta con cambiarlo.
 
 ## Formularios de la 0.5
 

@@ -706,6 +706,7 @@ const messages: LocaleMessages<ZuiMessages> = {
     allRead: "Todas las notificaciones se marcaron como leídas",
     viewAll: "Ver todas",
   },
+  otp: { verifying: "Verificando el código", verified: "Verificado" },
   password: {
     toggle: "Mostrar contraseña",
     toggleHint: "Muestra la contraseña en pantalla",

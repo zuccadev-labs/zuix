@@ -1055,3 +1055,31 @@ body {
   display: flex;
   justify-content: flex-start;
 }
+
+/* Verificación por SMS con OTPInput matrix (?screen=inputs): título y subtítulo de la pantalla, centrados como en la
+   referencia; el código deja aire arriba y abajo para el check, que es más alto que las casillas. */
+.app-otp-verify {
+  align-items: center;
+  gap: var(--z-space-6);
+  text-align: center;
+}
+.app-otp-verify__head {
+  display: grid;
+  gap: var(--z-space-1-5);
+}
+.app-otp-verify__title {
+  margin: 0;
+  color: var(--z-fg);
+  font-size: var(--z-text-heading-lg);
+  font-weight: var(--z-weight-semibold);
+}
+.app-otp-verify__phone {
+  color: var(--z-fg);
+  font-family: var(--z-font-mono);
+}
+.app-otp-verify .z-otp {
+  margin-block: var(--z-space-4);
+}
+.app-demo.app-otp-verify > .z-btn {
+  align-self: center;
+}

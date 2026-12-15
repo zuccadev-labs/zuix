@@ -238,5 +238,57 @@ export default function ({ t, assert, poll, visible, gone, settled, focusOn, exp
         await settled(page);
       },
     },
+    {
+      name: "OTPInput matrix: puntos al escribir, verificando, verificado con el check y error",
+      async run({ open }) {
+        const page = await screen(open);
+        const root = `${t("i-otp-verify")} .z-otp`;
+        await expectAttr(page, root, "data-variant", "matrix");
+        const cells = page.locator(`${root} .z-otp__cell`);
+        assert((await page.locator(`${root} .z-otp__slot`).count()) === 6, "seis casillas");
+        assert((await page.locator(`${root} .z-otp__separator`).count()) === 1, "separador entre grupos");
+        await cells.first().click();
+        await page.keyboard.type("343");
+        await poll(
+          async () =>
+            JSON.stringify(
+              await page.locator(`${root} .z-otp__slot`).evaluateAll((list) => list.map((s) => s.querySelectorAll(".z-otp__lit").length)),
+            ) === "[14,14,14,0,0,0]",
+          "el glifo de cada dígito",
+        );
+        await page.keyboard.type("434");
+        await expectText(page, t("i-otp-verify-status"), "verifying");
+        await expectAttr(page, root, "aria-busy", "true");
+        await expectAttr(page, root, "data-status", "verifying");
+        assert(await cells.evaluateAll((list) => list.every((c) => c.readOnly)), "solo lectura al verificar");
+        await expectText(page, t("i-otp-verify-status"), "verified");
+        await expectAttr(page, root, "data-seal", "");
+        assert((await page.locator(`${root} .z-otp__fly`).count()) === 84, "un punto en vuelo por cada punto de los dígitos");
+        assert((await page.locator(`${root} input[type=hidden]`).inputValue()) === "343434", "campo oculto");
+        await poll(async () => page.locator(`${root} .z-otp__label`).isVisible(), "la palabra se ve");
+        assert((await page.locator(`${root} .z-otp__label`).textContent()) === "Verified", "palabra del idioma activo");
+        await poll(
+          async () => (await page.textContent(t("i-otp-verify"))).includes("Your number has been verified"),
+          "subtítulo de la pantalla",
+        );
+        await poll(
+          async () => (await page.locator("[data-z-announcer] [role=status]").allTextContents()).some((text) => text.includes("Verified")),
+          "aviso al quedar verificado",
+        );
+
+        await page.click(t("i-otp-verify-reset"));
+        await expectText(page, t("i-otp-verify-status"), "idle");
+        await poll(async () => (await page.locator(root).getAttribute("data-seal")) === null, "sin sello en reposo");
+        assert((await page.locator(`${root} .z-otp__fly`).count()) === 0, "el sello se retira");
+        await cells.first().click();
+        await page.keyboard.type("000000");
+        await expectText(page, t("i-otp-verify-status"), "error");
+        await expectAttr(page, `${root} .z-otp__cell`, "aria-invalid", "true");
+        await press(page, "Backspace");
+        await expectText(page, t("i-otp-verify-status"), "idle", "corregir vuelve a idle");
+        await poll(async () => (await cells.first().getAttribute("aria-invalid")) === null, "sin aria-invalid al corregir");
+        await settled(page);
+      },
+    },
   ];
 }

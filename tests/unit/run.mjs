@@ -162,6 +162,7 @@ const COVERED = [
   "zui/src/core/history.ts",
   "zui/src/core/log-filter.ts",
   "zui/src/core/dotmatrix.ts",
+  "zui/src/core/otp-matrix.ts",
   "zui/src/core/effects.ts",
   "zui/src/core/visibility.ts",
   "zui/src/core/chat-group.ts",

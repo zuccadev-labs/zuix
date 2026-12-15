@@ -21,7 +21,10 @@
 //             data-close-on-select y data-count-label. z:change { value }.
 // Slider      .z-slider: data-min, data-max, data-step, data-value ("60" o "20,80"), data-orientation, data-disabled.
 //             z:change { value, index }.
-// OTPInput    .z-otp: data-mode="numeric|text", data-value. z:change { value, complete }.
+// OTPInput    .z-otp: data-mode="numeric|text", data-value. z:change { value, complete }. data-status="idle|verifying|
+//             verified|error" (lo fija la aplicación; se vigila el atributo): solo lectura y aviso al verificar.
+//             data-variant="matrix": cada input.z-otp__cell en un span.z-otp__slot; los puntos, el sello y la palabra
+//             (.z-otp__label, textos de core/otp-matrix o data-labels en JSON) los pone el módulo.
 // FileUpload  .z-upload: data-max-size (bytes); accept y multiple, en el input. Lista opcional: ul.z-upload__files.
 //             z:change { files, rejected }. Rejilla: data-layout="grid" (con multiple, lo elegido se suma), data-sortable
 //             (asa para reordenar con puntero y teclado; z:reorder { files, from, to }), data-cover (la primera es la

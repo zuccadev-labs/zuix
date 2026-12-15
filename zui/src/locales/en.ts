@@ -78,6 +78,7 @@ import { SPARKLINE_LABELS } from "../core/sparkline";
 import { STORIES_LABELS } from "../core/stories";
 import { TERMINAL_LABELS } from "../core/terminal-widget";
 import { TIME_RANGE_LABELS } from "../core/time-range";
+import { OTP_LABELS } from "../core/otp-matrix";
 import { PASSWORD_LABELS } from "../core/password";
 import { TIMELINE_LABELS } from "../core/timeline-view";
 import { TRACKER_LABELS } from "../core/tracker";
@@ -133,6 +134,7 @@ export const messages = {
   metricCard: METRIC_CARD_LABELS,
   nodeCanvas: NODE_CANVAS_LABELS,
   notificationCenter: NOTIFICATION_CENTER_LABELS,
+  otp: OTP_LABELS,
   password: PASSWORD_LABELS,
   perpetual: PERPETUAL_LABELS,
   pinnedBar: PINNED_BAR_LABELS,
