@@ -15,7 +15,7 @@
 // y los componentes que importa. Con @import el navegador y el bundler cargan cada hoja una vez aunque la pidan dos.
 // base.css fija el orden de las capas, así que entre familias la cascada es la de styles.css cargue la aplicación las
 // hojas en el orden que las cargue; dentro de una familia, las reglas de cada componente conservan su orden.
-import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -235,7 +235,7 @@ function components() {
 function readSource(path) {
   for (const file of [path, `${path}.tsx`, `${path}.ts`, join(path, "index.ts")]) {
     try {
-      if (statSync(file).isFile()) return { file, text: readFileSync(file, "utf8") };
+      return { file, text: readFileSync(file, "utf8") };
     } catch {}
   }
   return null;

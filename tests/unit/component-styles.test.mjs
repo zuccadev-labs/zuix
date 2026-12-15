@@ -89,7 +89,12 @@ describe("hojas de zui", () => {
     for (const f of families)
       for (const m of stripComments(readFileSync(join(root, "zui/src/styles", f), "utf8")).matchAll(/@layer\s+([\w.-]+)\s*\{/g))
         if (!order.includes(m[1])) order.push(m[1]);
-    assert.match(sheets.get("base.css"), new RegExp(`^@layer ${order.join(", ").replace(/\./g, "\\.")};$`, "m"));
+    assert.ok(
+      sheets
+        .get("base.css")
+        .split("\n")
+        .includes(`@layer ${order.join(", ")};`),
+    );
   });
 
   test("no se pierde ningún selector de las hojas por familia", () => {
