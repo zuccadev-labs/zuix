@@ -95,13 +95,13 @@
      contenido que desplazar no hay fundido. Mejora progresiva: sin animaciones de desplazamiento, un canto normal. */
   @supports (animation-timeline: scroll()) {
     :is(
-        .z-listbox__viewport,
-        .z-transfer__options,
-        .z-palette__list,
-        .z-tree[data-virtual],
-        .z-member-list__scroll,
-        .z-conversation-list__items[data-virtual]
-      ) {
+      .z-listbox__viewport,
+      .z-transfer__options,
+      .z-palette__list,
+      .z-tree[data-virtual],
+      .z-member-list__scroll,
+      .z-conversation-list__items[data-virtual]
+    ) {
       --z-fade-size: var(--z-space-6);
       -webkit-mask:
         linear-gradient(var(--z-fg), var(--z-fg)) no-clip subtract,
@@ -123,13 +123,13 @@
   }
   @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
     :is(
-        .z-listbox__viewport,
-        .z-transfer__options,
-        .z-palette__list,
-        .z-tree[data-virtual],
-        .z-member-list__scroll,
-        .z-conversation-list__items[data-virtual]
-      ) {
+      .z-listbox__viewport,
+      .z-transfer__options,
+      .z-palette__list,
+      .z-tree[data-virtual],
+      .z-member-list__scroll,
+      .z-conversation-list__items[data-virtual]
+    ) {
       -webkit-mask: none;
       mask: none;
     }
