@@ -193,6 +193,43 @@ Decisiones que tomé:
 - Los textos salen del idioma activo (espacio `otp`); `labels` los sustituye. Sin React, `data-labels` con un JSON.
 - Sin React, el estado es el atributo `data-status` del grupo. El módulo vigila el atributo: basta con cambiarlo.
 
+#### Variante de cristal
+
+`variant="glass"` pinta las casillas de cristal: fondo translúcido con desenfoque, sacado de los tokens `glass-*`. El
+borde de cada casilla sigue siendo `control-border`, que llega a 3:1 frente al fondo. Es para pantallas cuyo único fin
+es escribir un código: el segundo paso de un inicio de sesión, un PIN o un código de recuperación. Usa el mismo
+`status` que las otras dos variantes.
+
+```tsx
+<OTPInput
+  variant="glass"
+  size="lg"
+  groups={[3, 3]}
+  autoFocus
+  label="Authenticator code"
+  status={status}
+  onChange={() => status === "error" && setStatus("idle")}
+  onComplete={(code) => verify(code)}
+/>
+```
+
+| Momento | Qué se ve |
+|---|---|
+| Al montarse | Las casillas entran en cascada, de izquierda a derecha |
+| Foco | Un halo de acento se desliza hasta la casilla. Si la casilla está vacía, lleva un cursor que parpadea |
+| Cada carácter | Entra con escala, fundido y desenfoque. Al pegar o autocompletar, las casillas se llenan en cascada |
+| Código completo | Una banda de luz recorre las casillas y el separador pasa a acento |
+| `verifying` | La misma banda, más lenta, vuelve una y otra vez hasta que cambia el estado |
+| `verified` | Borde y tinte de éxito, con un pulso que recorre las casillas |
+| `error` o `invalid` | Borde y tinte de peligro, con la sacudida corta de la variante por defecto |
+
+Con `prefers-reduced-motion: reduce` se ven los mismos estados, sin animación. Con
+`prefers-reduced-transparency: reduce` la casilla es opaca. Con colores forzados el halo desaparece y queda el contorno
+de foco del sistema. `mask` (PIN) y `mode="text"` (códigos alfanuméricos) funcionan igual.
+
+Sin React, el grupo lleva `data-variant="glass"`. `hydrate` añade el halo (`.z-otp__glow`) si el marcado no lo trae; el
+módulo pone `data-filled` en cada casilla con carácter y `data-complete` en el grupo cuando el código está entero.
+
 ## Formularios de la 0.5
 
 Seis selectores nuevos para formularios. Todos envían su valor con `name` (en un campo nativo oculto que da también

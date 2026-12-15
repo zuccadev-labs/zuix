@@ -1,11 +1,13 @@
-// OTPInput sin framework: estado de verificación (data-status) en las dos variantes y la variante matrix (matriz de
-// puntos, sello del estado verificado). Sobre los ejemplos de zui/html.json.
+// OTPInput sin framework: estado de verificación (data-status) en las tres variantes, la variante matrix (matriz de
+// puntos, sello del estado verificado) y la de cristal (halo, entrada de cada carácter, barrido). Sobre los ejemplos de
+// zui/html.json.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const contract = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../zui/html.json"), "utf8")).components;
 const MATRIX = contract.OTPInput.examples.findIndex((ex) => ex.html.includes('data-variant="matrix"'));
+const GLASS = contract.OTPInput.examples.findIndex((ex) => ex.html.includes('data-variant="glass"'));
 
 export default async function ({ page, test, ok, shots }) {
   /** Copia un ejemplo del contrato en una caja propia (con `attrs` en la caja) y lo activa con hydrate(). */
@@ -262,5 +264,141 @@ export default async function ({ page, test, ok, shots }) {
     } finally {
       await page.emulateMedia({ reducedMotion: null });
     }
+  });
+
+  await test("OTPInput de cristal: halo que sigue al foco, entrada de cada carácter, cascada al pegar y barrido", async () => {
+    ok(GLASS > 0, "ejemplo de cristal en el contrato");
+    let otp = await mount(GLASS);
+    const cells = () => otp.locator(".z-otp__cell");
+    const glow = () => otp.locator(".z-otp__glow");
+    ok(
+      JSON.stringify(await cells().evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-i")))) ===
+        '["0","1","2","3","4","5"]',
+      "hydrate da a cada casilla su posición",
+    );
+    // Sin el halo en el marcado, hydrate lo añade, decorativo.
+    await glow().evaluate((el) => el.remove());
+    await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).hydrate(document.querySelector("#otp-lab")));
+    ok((await glow().count()) === 1 && (await glow().getAttribute("aria-hidden")) === "true", "halo añadido");
+
+    await cells().nth(0).focus();
+    await until(async () => glow().evaluate((el) => el.hasAttribute("data-placed") && !el.hasAttribute("data-instant")), "halo colocado");
+    const placed = () =>
+      glow().evaluate((el) => ({ x: el.style.getPropertyValue("--z-otp-glow-x"), w: el.style.getPropertyValue("--z-otp-glow-w") }));
+    const at = (i) =>
+      cells()
+        .nth(i)
+        .evaluate((el) => ({ x: `${el.offsetLeft}px`, w: `${el.offsetWidth}px` }));
+    let seen = await placed();
+    let want = await at(0);
+    ok(seen.x === want.x && seen.w === want.w, `halo en la primera casilla: ${JSON.stringify(seen)} ${JSON.stringify(want)}`);
+    ok(
+      (await cells()
+        .first()
+        .evaluate((el) => getComputedStyle(el).caretColor)) === "rgba(0, 0, 0, 0)",
+      "el cursor del sistema se oculta: dibuja el suyo el halo",
+    );
+
+    await page.keyboard.type("12");
+    seen = await placed();
+    want = await at(2);
+    ok(seen.x === want.x, `el halo sigue al foco: ${seen.x} frente a ${want.x}`);
+    const state = () =>
+      cells().evaluateAll((list) =>
+        list.map((el) => `${el.hasAttribute("data-filled") ? "f" : "_"}${el.hasAttribute("data-pop") ? "p" : "_"}`).join(" "),
+      );
+    ok((await state()) === "fp fp __ __ __ __", `cada carácter entra: ${await state()}`);
+
+    await cells()
+      .nth(2)
+      .evaluate((el) => {
+        const data = new DataTransfer();
+        data.setData("text", "345678");
+        el.dispatchEvent(
+          new ClipboardEvent("paste", { clipboardData: data, dataType: "text/plain", data: "345678", bubbles: true, cancelable: true }),
+        );
+      });
+    // Pegar sustituye el código entero: entran en cascada las casillas que cambian.
+    const delays = await cells().evaluateAll((list) => list.map((el) => el.style.getPropertyValue("--z-otp-delay")));
+    ok(JSON.stringify(delays) === '["0ms","45ms","90ms","135ms","180ms","225ms"]', `cascada: ${JSON.stringify(delays)}`);
+    ok((await otp.getAttribute("data-complete")) === "", "completo");
+    const names = () =>
+      cells()
+        .nth(0)
+        .evaluate((el) => getComputedStyle(el).animationName);
+    ok((await names()).includes("z-otp-glass-sweep"), `barrido al completar: ${await names()}`);
+    await unmount();
+
+    // La variante por defecto no lleva el halo ni los atributos de cristal.
+    otp = await mount(0);
+    await cells().first().click();
+    await page.keyboard.type("123456");
+    ok(
+      (await otp.locator(".z-otp__glow").count()) === 0 &&
+        (await otp.getAttribute("data-complete")) === null &&
+        (await otp.locator(".z-otp__cell[data-filled]").count()) === 0,
+      "sin halo ni data-complete fuera del cristal",
+    );
+    await unmount();
+  });
+
+  await test("OTPInput de cristal: verifying repite el barrido, verified da el pulso de éxito y error sacude", async () => {
+    const otp = await mount(GLASS);
+    const cells = otp.locator(".z-otp__cell");
+    const name = (sel) => otp.evaluate((el, s) => getComputedStyle(s ? el.querySelector(s) : el).animationName, sel);
+    const tone = (token) =>
+      otp.evaluate((el, t) => {
+        const probe = document.createElement("i");
+        probe.style.color = `var(${t})`;
+        el.append(probe);
+        const color = getComputedStyle(probe).color;
+        probe.remove();
+        return color;
+      }, token);
+    await cells.first().click();
+    await page.keyboard.type("123456");
+    await status(otp, "verifying");
+    await until(async () => (await otp.getAttribute("aria-busy")) === "true", "aria-busy al verificar");
+    ok((await name(".z-otp__cell")) === "z-otp-glass-scan", `barrido en bucle: ${await name(".z-otp__cell")}`);
+    ok(
+      (await cells.first().evaluate((el) => getComputedStyle(el).animationIterationCount)) === "infinite",
+      "el barrido de verifying se repite",
+    );
+    ok(await cells.evaluateAll((list) => list.every((c) => c.readOnly)), "solo lectura al verificar");
+    await status(otp, "verified");
+    await until(async () => (await said()).includes("Verified"), `aviso: ${await said()}`);
+    ok((await name(".z-otp__cell")) === "z-otp-glass-success", `pulso de éxito: ${await name(".z-otp__cell")}`);
+    const success = await tone("--z-success");
+    // El borde cambia con una transición: se espera a que llegue.
+    const border = () => cells.first().evaluate((el) => getComputedStyle(el).borderTopColor);
+    await until(async () => (await border()) === success, `borde de éxito: ${await border()} frente a ${success}`);
+    ok((await otp.locator(".z-otp__seal, .z-otp__label").count()) === 0, "el cristal no tiene sello");
+    await status(otp, "error");
+    await until(async () => (await cells.first().getAttribute("aria-invalid")) === "true", "aria-invalid en error");
+    ok((await name()) === "z-otp-shake", `sacudida en error: ${await name()}`);
+    const danger = await tone("--z-danger");
+    await until(async () => (await border()) === danger, `borde de peligro: ${await border()} frente a ${danger}`);
+    await status(otp, "idle");
+    await otp.evaluate((el) => el.setAttribute("data-invalid", ""));
+    ok((await name()) === "z-otp-shake", `sacudida con data-invalid: ${await name()}`);
+    await otp.evaluate((el) => el.removeAttribute("data-invalid"));
+
+    // Movimiento reducido: los mismos estados, sin animación ni deslizamiento.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    try {
+      await status(otp, "verified");
+      await until(async () => (await cells.first().evaluate((c) => c.readOnly)) === true, "verificado");
+      ok(
+        (await name(".z-otp__cell")) === "none" &&
+          Number.parseFloat(await otp.locator(".z-otp__glow").evaluate((el) => getComputedStyle(el).transitionDuration)) < 0.001,
+        `sin animaciones con movimiento reducido: ${await name(".z-otp__cell")}`,
+      );
+      await until(async () => (await border()) === success, "el estado de éxito se sigue viendo");
+    } finally {
+      await page.emulateMedia({ reducedMotion: null });
+    }
+    await status(otp, "idle");
+    await otp.screenshot({ path: join(shots, "otp-glass.png") });
+    await unmount();
   });
 }

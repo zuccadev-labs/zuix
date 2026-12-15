@@ -1637,7 +1637,7 @@
   }
   @media (prefers-reduced-motion: no-preference) {
     /* Verificando: un pulso que recorre las casillas en el orden del código. */
-    .z-otp[data-status="verifying"]:not([data-variant="matrix"]) .z-otp__cell {
+    .z-otp[data-status="verifying"]:not([data-variant="matrix"], [data-variant="glass"]) .z-otp__cell {
       animation: z-otp-wait 1.2s var(--z-ease-standard) infinite;
     }
     .z-otp[data-status="verifying"] .z-otp__cell:nth-of-type(2) {
@@ -2008,6 +2008,293 @@
       translate: none;
       color: CanvasText;
       background: none;
+    }
+  }
+
+  /*
+    ---- OTPInput de cristal (data-variant="glass") ----
+    Casillas translúcidas con desenfoque sobre lo que hay detrás. El movimiento cuenta lo que pasa:
+    - entrada en cascada al montarse (`--z-otp-i`, la posición de la casilla);
+    - un halo (`.z-otp__glow`) que se desliza hasta la casilla con foco, con un cursor que parpadea si está vacía;
+    - cada carácter entra con escala, fundido y desenfoque (`data-pop`, que el script vuelve a poner en cada
+      carácter nuevo; `--z-otp-delay` lo escalona al pegar);
+    - completo: un barrido de luz recorre las casillas una vez; `verifying`, el mismo barrido en bucle, más suave;
+      `verified`, tinte y pulso de éxito; `error` (o `data-invalid`), una sacudida corta con tinte de peligro.
+    Con movimiento reducido son los mismos estados, sin animación. El límite de cada casilla sigue siendo
+    `control-border` (3:1 frente al fondo).
+  */
+  .z-otp[data-variant="glass"] {
+    position: relative;
+    isolation: isolate;
+  }
+  .z-otp[data-variant="glass"] .z-otp__cell {
+    border-color: var(--z-control-border);
+    background-color: var(--z-glass-bg);
+    /* Destello superior del cristal y, fuera de la casilla hasta que se completa el código, la banda del barrido. */
+    background-image:
+      linear-gradient(105deg, transparent 38%, var(--z-glass-highlight) 50%, transparent 62%),
+      linear-gradient(180deg, var(--z-glass-specular), transparent 58%);
+    background-size:
+      300% 100%,
+      100% 100%;
+    background-position:
+      100% 0,
+      0 0;
+    background-repeat: no-repeat;
+    -webkit-backdrop-filter: blur(var(--z-glass-blur)) saturate(var(--z-glass-saturate));
+    backdrop-filter: blur(var(--z-glass-blur)) saturate(var(--z-glass-saturate));
+    box-shadow:
+      inset 0 1px 0 var(--z-glass-highlight),
+      var(--z-shadow-sm);
+    transition:
+      border-color var(--z-duration-normal) var(--z-ease-standard),
+      background-color var(--z-duration-normal) var(--z-ease-standard),
+      box-shadow var(--z-duration-normal) var(--z-ease-standard),
+      scale var(--z-duration-fast) var(--z-ease-spring);
+    animation: z-otp-enter calc(var(--z-duration-slow) * 1.6) var(--z-ease-emphasized) calc(var(--z-otp-i, 0) * var(--z-duration-press) / 2)
+      backwards;
+  }
+  .z-otp[data-variant="glass"] .z-otp__separator {
+    background: var(--z-control-border);
+    transition: background var(--z-duration-slow) var(--z-ease-standard);
+    animation: z-otp-fade calc(var(--z-duration-slow) * 1.6) var(--z-ease-emphasized) var(--z-duration-normal) backwards;
+  }
+  .z-otp[data-variant="glass"]:is([data-complete], [data-status="verifying"]) .z-otp__separator {
+    background: var(--z-accent);
+  }
+  /* El paso del puntero no tapa el color de un estado (verificando, verificado, error). */
+  @media (hover: hover) {
+    .z-otp[data-variant="glass"]:not([data-status="verifying"], [data-status="verified"], [data-status="error"], [data-invalid])
+      .z-otp__cell:hover:not(:disabled, :focus) {
+      border-color: var(--z-control-border-hover);
+      background-color: color-mix(in srgb, var(--z-fg) 6%, var(--z-glass-bg));
+      scale: 1.03;
+    }
+  }
+  .z-otp[data-variant="glass"] .z-otp__cell:focus {
+    border-color: var(--z-accent);
+    background-color: color-mix(in srgb, var(--z-accent) 8%, var(--z-glass-bg));
+  }
+  .z-otp[data-variant="glass"] .z-otp__cell:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--z-accent) 8%, var(--z-glass-bg));
+  }
+  /* Con el halo en su sitio, él dibuja el anillo y el cursor. El contorno queda transparente: con colores forzados
+     el sistema lo vuelve visible. */
+  .z-otp[data-variant="glass"]:has(> .z-otp__glow[data-placed]) .z-otp__cell {
+    caret-color: transparent;
+  }
+  .z-otp[data-variant="glass"]:has(> .z-otp__glow[data-placed]) .z-otp__cell:focus-visible {
+    outline-color: transparent;
+  }
+  .z-otp[data-variant="glass"] .z-otp__cell[data-pop] {
+    animation: z-otp-pop calc(var(--z-duration-slow) * 1.5) var(--z-ease-spring) var(--z-otp-delay, 0ms) backwards;
+  }
+  /* Completo, sin error y antes de verificar: la banda de luz recorre las casillas una tras otra, con un anillo que
+     se abre. */
+  .z-otp[data-variant="glass"][data-complete]:not([data-invalid], [data-status]) .z-otp__cell,
+  .z-otp[data-variant="glass"][data-complete][data-status="idle"]:not([data-invalid]) .z-otp__cell {
+    border-color: color-mix(in srgb, var(--z-accent) 70%, var(--z-control-border));
+    animation: z-otp-glass-sweep calc(var(--z-duration-slow) * 2.4) var(--z-ease-standard)
+      calc(var(--z-duration-normal) + var(--z-otp-i, 0) * var(--z-duration-press) / 1.5) backwards;
+  }
+  .z-otp[data-variant="glass"][data-complete]:not([data-invalid], [data-status]) .z-otp__cell[data-pop],
+  .z-otp[data-variant="glass"][data-complete][data-status="idle"]:not([data-invalid]) .z-otp__cell[data-pop] {
+    animation:
+      z-otp-pop calc(var(--z-duration-slow) * 1.5) var(--z-ease-spring) var(--z-otp-delay, 0ms) backwards,
+      z-otp-glass-sweep calc(var(--z-duration-slow) * 2.4) var(--z-ease-standard)
+      calc(var(--z-duration-normal) + var(--z-otp-i, 0) * var(--z-duration-press) / 1.5) backwards;
+  }
+  /* Verificando: el barrido vuelve una y otra vez, más lento y sin anillo, en el orden del código. */
+  .z-otp[data-variant="glass"][data-status="verifying"] .z-otp__cell {
+    border-color: color-mix(in srgb, var(--z-accent) 70%, var(--z-control-border));
+    animation: z-otp-glass-scan calc(var(--z-duration-slow) * 5) var(--z-ease-standard)
+      calc(var(--z-otp-i, 0) * var(--z-duration-press) / 1.5) infinite;
+  }
+  /* Verificado: tinte de éxito y un pulso que recorre las casillas. */
+  .z-otp[data-variant="glass"][data-status="verified"] .z-otp__cell {
+    border-color: var(--z-success);
+    background-color: color-mix(in srgb, var(--z-success) 12%, var(--z-glass-bg));
+    animation: z-otp-glass-success calc(var(--z-duration-slow) * 2.2) var(--z-ease-out)
+      calc(var(--z-otp-i, 0) * var(--z-duration-press) / 1.5) backwards;
+  }
+  .z-otp[data-variant="glass"][data-status="verified"] .z-otp__separator {
+    background: var(--z-success);
+  }
+  /* Error: tinte de peligro y la sacudida de todo el código (la misma de la variante por defecto). */
+  .z-otp[data-variant="glass"]:is([data-status="error"], [data-invalid]) {
+    animation: z-otp-shake 0.42s var(--z-ease-standard);
+  }
+  .z-otp[data-variant="glass"]:is([data-status="error"], [data-invalid]) .z-otp__cell {
+    border-color: var(--z-danger);
+    background-color: color-mix(in srgb, var(--z-danger) 12%, var(--z-glass-bg));
+  }
+  .z-otp[data-variant="glass"]:is([data-status="error"], [data-invalid]) .z-otp__separator {
+    background: var(--z-danger);
+  }
+
+  /* Halo de foco: lo coloca el script sobre la casilla (`--z-otp-glow-*`) y se desliza con un muelle. */
+  .z-otp__glow {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--z-otp-glow-w, 0);
+    block-size: var(--z-otp-glow-h, 0);
+    translate: var(--z-otp-glow-x, 0) var(--z-otp-glow-y, 0);
+    border: var(--z-focus-width) solid var(--z-accent-ring);
+    border-radius: var(--z-control-radius-lg);
+    box-shadow:
+      0 0 0 var(--z-space-1) var(--z-accent-soft),
+      0 0 var(--z-space-6) var(--z-space-0-5) color-mix(in srgb, var(--z-accent) 32%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.9;
+    transition:
+      translate var(--z-duration-slow) var(--z-ease-spring),
+      inline-size var(--z-duration-slow) var(--z-ease-spring),
+      block-size var(--z-duration-slow) var(--z-ease-spring),
+      opacity var(--z-duration-normal) var(--z-ease-standard),
+      scale var(--z-duration-slow) var(--z-ease-spring),
+      border-color var(--z-duration-normal) var(--z-ease-standard),
+      box-shadow var(--z-duration-normal) var(--z-ease-standard);
+  }
+  /* La primera vez que aparece no viaja desde la primera casilla. */
+  .z-otp__glow[data-instant] {
+    transition-property: opacity, scale;
+  }
+  .z-otp:focus-within > .z-otp__glow[data-placed] {
+    opacity: 1;
+    scale: 1;
+  }
+  .z-otp:is([data-status="error"], [data-invalid]) > .z-otp__glow {
+    border-color: var(--z-danger-text);
+    box-shadow:
+      0 0 0 var(--z-space-1) var(--z-danger-soft),
+      0 0 var(--z-space-6) var(--z-space-0-5) color-mix(in srgb, var(--z-danger) 32%, transparent);
+  }
+  .z-otp[data-status="verified"] > .z-otp__glow {
+    border-color: var(--z-success-text);
+    box-shadow:
+      0 0 0 var(--z-space-1) var(--z-success-soft),
+      0 0 var(--z-space-6) var(--z-space-0-5) color-mix(in srgb, var(--z-success) 32%, transparent);
+  }
+  /* Cursor propio: solo en la casilla vacía con foco que se puede escribir. */
+  .z-otp__glow::after {
+    content: "";
+    position: absolute;
+    inset-block: 26%;
+    inset-inline-start: calc(50% - var(--z-space-0-5) / 2);
+    inline-size: var(--z-space-0-5);
+    border-radius: var(--z-radius-xs);
+    background: var(--z-accent-ring);
+    opacity: 0;
+  }
+  .z-otp:has(.z-otp__cell:focus:not([data-filled], [readonly])) > .z-otp__glow::after {
+    opacity: 1;
+    animation: z-otp-caret calc(var(--z-duration-slow) * 3.4) var(--z-ease-standard) infinite;
+  }
+
+  @keyframes z-otp-enter {
+    from {
+      opacity: 0;
+      translate: 0 var(--z-space-3);
+      scale: 0.86;
+      filter: blur(var(--z-space-1));
+    }
+  }
+  @keyframes z-otp-pop {
+    from {
+      scale: 0.82;
+      color: transparent;
+      text-shadow: 0 0 var(--z-space-2) var(--z-fg);
+      box-shadow:
+        inset 0 1px 0 var(--z-glass-highlight),
+        0 0 var(--z-space-4) var(--z-space-0-5) var(--z-accent-soft);
+    }
+  }
+  @keyframes z-otp-glass-sweep {
+    from {
+      background-position:
+        100% 0,
+        0 0;
+      box-shadow:
+        inset 0 1px 0 var(--z-glass-highlight),
+        0 0 0 0 color-mix(in srgb, var(--z-accent) 45%, transparent);
+    }
+    to {
+      background-position:
+        0% 0,
+        0 0;
+      box-shadow:
+        inset 0 1px 0 var(--z-glass-highlight),
+        0 0 0 var(--z-space-2) transparent;
+    }
+  }
+  @keyframes z-otp-glass-scan {
+    0% {
+      background-position:
+        100% 0,
+        0 0;
+    }
+    55%,
+    100% {
+      background-position:
+        0% 0,
+        0 0;
+    }
+  }
+  @keyframes z-otp-glass-success {
+    from {
+      scale: 0.94;
+      box-shadow:
+        inset 0 1px 0 var(--z-glass-highlight),
+        0 0 0 0 color-mix(in srgb, var(--z-success) 50%, transparent);
+    }
+    40% {
+      scale: 1.05;
+    }
+    to {
+      box-shadow:
+        inset 0 1px 0 var(--z-glass-highlight),
+        0 0 0 var(--z-space-3) transparent;
+    }
+  }
+  @keyframes z-otp-caret {
+    0%,
+    45% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Movimiento reducido: los mismos estados, sin animaciones ni deslizamientos. `!important`: las animaciones de
+     estado (entrada, barrido, éxito, sacudida) se declaran con más especificidad y la preferencia de la persona manda. */
+  @media (prefers-reduced-motion: reduce) {
+    .z-otp[data-variant="glass"],
+    .z-otp[data-variant="glass"] .z-otp__cell,
+    .z-otp[data-variant="glass"] .z-otp__separator,
+    .z-otp__glow,
+    .z-otp__glow::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .z-otp[data-variant="glass"] .z-otp__cell {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: var(--z-surface-solid);
+    }
+  }
+  /* Colores forzados: sin halo ni cursor propio; vuelven el contorno de foco y el cursor del sistema. */
+  @media (forced-colors: active) {
+    .z-otp__glow {
+      display: none;
+    }
+    .z-otp[data-variant="glass"]:has(> .z-otp__glow[data-placed]) .z-otp__cell {
+      caret-color: auto;
     }
   }
 

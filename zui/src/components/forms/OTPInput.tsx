@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from "react";
 import { announce } from "../../core/announcer";
+import { otpBreaks, otpClean, placeOtpGlow, popOtpEntries } from "../../core/otp";
 import { matrixGlyph, OTP_LABELS, type OtpLabels, type OtpStatus } from "../../core/otp-matrix";
 import { playOtpSeal } from "../../core/otp-seal";
 import { cx } from "../../cx";
@@ -36,8 +37,13 @@ export interface OTPInputProps {
   groups?: ReadonlyArray<number>;
   /** Carácter que se ve en las casillas vacías (por ejemplo «·»). */
   placeholder?: string;
-  /** `matrix`: cada casilla es una matriz de 5×7 puntos y `verified` dibuja un check de puntos. */
-  variant?: "default" | "matrix";
+  /**
+   * `matrix`: cada casilla es una matriz de 5×7 puntos y `verified` dibuja un check de puntos. `glass`: casillas de
+   * cristal con movimiento (halo que sigue al foco, entrada de cada carácter, barrido al completar); `verifying`
+   * repite el barrido, `verified` da un pulso de éxito y `error` una sacudida. Con movimiento reducido, los mismos
+   * estados sin animación.
+   */
+  variant?: "default" | "matrix" | "glass";
   /** Estado de verificación que fija la aplicación: `verified` cuando su servidor confirma el código. */
   status?: OtpStatus;
   /** Textos del aviso al verificar y de la palabra del estado verificado; por defecto, los del idioma activo. */
@@ -45,7 +51,7 @@ export interface OTPInputProps {
   className?: string;
 }
 
-/** Código de un solo uso en casillas: avance automático, retroceso, flechas y pegado; estado de verificación y variante `matrix`. */
+/** Código de un solo uso en casillas: avance automático, retroceso, flechas y pegado; estado de verificación y variantes `matrix` y `glass`. */
 export function OTPInput({
   length = 6,
   value,
@@ -69,18 +75,12 @@ export function OTPInput({
   className,
 }: OTPInputProps) {
   const matrix = variant === "matrix";
+  const glass = variant === "glass";
   const labels = { ...useLocale().messages("otp", OTP_LABELS), ...ownLabels };
   const root = useRef<HTMLDivElement>(null);
   const settled = status === "verifying" || status === "verified";
   // Posiciones tras las que va un separador (fin de cada grupo salvo el último).
-  const breaks = new Set<number>();
-  if (groups?.length) {
-    let at = 0;
-    for (const size of groups.slice(0, -1)) {
-      at += size;
-      if (at > 0 && at < length) breaks.add(at);
-    }
-  }
+  const breaks = otpBreaks(length, groups);
   const { invalid: isInvalid, "aria-describedby": describedBy } = useFieldControl({ invalid });
   // `error` marca las casillas como no válidas; `data-invalid` queda para `invalid` (o el del Field), como en el modo DOM.
   const wrong = isInvalid || status === "error";
@@ -90,7 +90,22 @@ export function OTPInput({
   const [inner, setInner] = useState(defaultValue);
   const cells = useRef<Array<HTMLInputElement | null>>([]);
   const current = (value ?? inner).slice(0, length);
-  const clean = (text: string) => text.replace(mode === "numeric" ? /\D/g : /[^a-zA-Z0-9]/g, "");
+  const clean = (text: string) => otpClean(text, mode);
+
+  // Cristal: cada carácter nuevo entra con su animación, también si el valor llega de fuera (controlado).
+  const shown = useRef(current);
+  useIsoLayoutEffect(() => {
+    if (glass) popOtpEntries(cells.current, shown.current, current);
+    shown.current = current;
+  }, [current, glass]);
+  // El halo sigue a la casilla con foco aunque cambie el ancho del grupo (columna estrecha, fuente que carga).
+  useEffect(() => {
+    const node = root.current;
+    if (!glass || !node || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => placeOtpGlow(node));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [glass]);
 
   const commit = (next: string) => {
     // Verificando o verificado, el código no cambia (las casillas son de solo lectura).
@@ -163,6 +178,9 @@ export function OTPInput({
         cells.current[index] = node;
       }}
       className="z-otp__cell"
+      // Cristal: la posición de la casilla retrasa su entrada en cascada al montarse.
+      style={glass ? ({ "--z-otp-i": index } as CSSProperties) : undefined}
+      data-filled={glass && current[index] ? "" : undefined}
       type={mask ? "password" : "text"}
       inputMode={mode === "numeric" ? "numeric" : "text"}
       autoComplete={index === 0 ? "one-time-code" : "off"}
@@ -177,7 +195,10 @@ export function OTPInput({
       onChange={(event) => handleInput(index, event.target.value)}
       onKeyDown={(event) => handleKeyDown(index, event)}
       onPaste={handlePaste}
-      onFocus={(event) => event.target.select()}
+      onFocus={(event) => {
+        event.target.select();
+        if (glass && root.current) placeOtpGlow(root.current, event.target);
+      }}
       placeholder={placeholder}
     />
   );
@@ -208,16 +229,18 @@ export function OTPInput({
       aria-describedby={describedBy}
       aria-busy={status === "verifying" || undefined}
       className={cx("z-otp", className)}
-      data-variant={matrix ? "matrix" : undefined}
+      data-variant={variant === "default" ? undefined : variant}
       data-size={size}
       data-status={status === "idle" ? undefined : status}
       data-invalid={isInvalid || undefined}
+      data-complete={glass && current.length === length ? "" : undefined}
     >
       {Array.from({ length }, (_, index) => [
         // biome-ignore lint/suspicious/noArrayIndexKey: el separador va tras una posición fija del código.
         breaks.has(index) ? <span key={`separator-${index}`} className="z-otp__separator" aria-hidden="true" /> : null,
         matrix ? slot(index) : cell(index),
       ])}
+      {glass ? <span className="z-otp__glow" aria-hidden="true" /> : null}
       {name ? <input type="hidden" name={name} value={current} /> : null}
       {matrix ? <span className="z-otp__seal" aria-hidden="true" /> : null}
       {matrix ? <span className="z-otp__label">{labels.verified}</span> : null}
