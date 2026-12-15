@@ -12,6 +12,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo
   el puntero se sustituía antes de soltar, así que el navegador no emitía el clic. Ahora cada calendario solo se rehace
   con sus propias opciones.
+- `EventCalendar` sin framework, en Safari: en la vista de lista con ventana virtual, la lista podía volver arriba al
+  llegar al último evento (con Fin o bajando con el teclado). Al repintar, la pieza con el foco sale del documento un
+  instante, WebKit maqueta la lista sin su relleno nuevo y recorta el desplazamiento a 0. El repintado guarda la
+  posición antes y la devuelve después.
 
 ## [0.5.3] - 2026-12-13
 

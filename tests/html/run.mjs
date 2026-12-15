@@ -100,7 +100,7 @@ for (const browserName of wanted) {
   // ahí: la página compartida ya no es fiable. Sin este límite, el job se quedaba mudo hasta el timeout de la CI.
   let hung = false;
   async function test(name, fn, { timeout = CASE_TIMEOUT } = {}) {
-    if (filter && !name.toLowerCase().includes(filter)) return;
+    if (filter && !filter.split("|").some((f) => name.toLowerCase().includes(f))) return;
     if (hung) return;
     notes = [];
     const started = Date.now();
@@ -128,9 +128,12 @@ for (const browserName of wanted) {
       await page.screenshot({ path: join(shots, `FAIL-${results.length}.png`) }).catch(() => {});
       results.push([
         false,
+        // Una acción que agota el tiempo (un clic tapado, un elemento que no llega a estar estable) lleva el registro
+        // de Playwright: dice qué esperaba y qué lo impidió. Sale siempre, recortado, porque un fallo que solo ocurre
+        // en la CI no se puede repetir en local para verlo; el resto de errores, en una línea (con DEBUG, enteros).
         `${name} — ${String(error.message)
           .split("\n")
-          .slice(0, process.env.DEBUG ? 30 : 1)
+          .slice(0, process.env.DEBUG ? 30 : /Call log:/.test(String(error.message)) ? 16 : 1)
           .join("\n")}`,
         notes,
       ]);

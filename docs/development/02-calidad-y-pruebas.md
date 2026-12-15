@@ -216,6 +216,22 @@ El rastreo de `tests/site` abre las páginas con el reloj del navegador dos día
 al hidratar, y React avisa con su error #418. Antes solo se veía cuando la CI cruzaba la medianoche entre el build y
 el rastreo.
 
+En `tests/html/run.mjs` el filtro admite varias partes separadas por `|`: corre los casos que contengan cualquiera
+de ellas, en su orden de la suite. Sirve cuando un caso solo falla después de otro, que deja la página compartida en
+otro estado:
+
+```
+node tests/html/run.mjs "menubar|popover: ancla distinta" --repeat=10
+```
+
+Cuando una acción agota el tiempo (un clic que algo tapa, un elemento que no llega a estar quieto), el fallo trae
+las primeras líneas del registro de Playwright, que dicen qué esperaba y qué lo impidió. Salen siempre, también en
+la CI, porque un fallo que solo ocurre allí no se puede repetir en local para verlo. `DEBUG=1` da el error entero.
+
+Un caso que mide algo que entra con una transición o una animación espera a que termine (`el.getAnimations()` y su
+`finished`), no a un tiempo fijo: con la máquina de la CI cargada, `settle` no siempre basta y se mide a medias.
+Así fallaban de vez en cuando `Swap` en WebKit y el cajón de `Shell` en RTL en Firefox.
+
 `tests/browser/run.mjs` arranca el servidor de Vite de `examples/app` con `ZUIX_TEST_SERVER=1`: sin
 vigilancia de archivos ni HMR. Sin eso, un archivo que cambia a mitad de una ejecución (un editor, `pnpm
 check` regenerando fuentes) recarga la página que se está probando y el caso falla sin que haya ningún

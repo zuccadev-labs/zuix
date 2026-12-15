@@ -528,6 +528,9 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
         await until(() => document.querySelector(".z-shell__side").hidden, "no pasó a cajón");
         await page.locator("#toggle-sidebar").click();
         await settle();
+        // El cajón entra con una animación (z-drawer-in): en Firefox a veces sigue en marcha tras el tiempo fijo de
+        // settle y se medía a 3 o 4 px de su sitio. Se espera a que termine.
+        await page.locator(".z-shell__side").evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished.catch(() => {}))));
         const drawer = await box(".z-shell__side");
         ok(Math.abs(drawer.x + drawer.width - (700 - 12)) < 2, `el cajón de la sidebar no está a la derecha: ${JSON.stringify(drawer)}`);
         await page.keyboard.press("Escape");
