@@ -263,6 +263,12 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
       header.removeAttribute("data-measuring");
     }
   };
+  // El botón y `data-open` siguen al cajón. No basta el evento `toggle`: medir quita y repone el atributo `popover`, y
+  // si coincide con un cierre, Firefox puede perder ese evento y el botón se quedaría en «abierto».
+  const syncOpen = (open = !!menu && isOpen(menu)) => {
+    toggle?.setAttribute("aria-expanded", String(open));
+    header.toggleAttribute("data-open", open);
+  };
   // Primera medida: de cajón (el marcado sin JavaScript) a fila si cabe.
   applyNavbar(header, header.hasAttribute("data-collapsed"));
   lastWidth = 0;
@@ -282,6 +288,7 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
       frame = requestAnimationFrame(() => {
         frame = 0;
         measure(true);
+        syncOpen();
       });
     });
     ro.observe(header);
@@ -291,9 +298,7 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
     "toggle",
     (event) => {
       if (event.target !== menu) return;
-      const open = (event as ToggleEvent).newState === "open";
-      toggle?.setAttribute("aria-expanded", String(open));
-      header.toggleAttribute("data-open", open);
+      syncOpen((event as ToggleEvent).newState === "open");
     },
     { signal },
   );
@@ -301,7 +306,9 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
     "click",
     (event) => {
       if (!header.hasAttribute("data-collapsed") || !menu || !isOpen(menu)) return;
-      if ((event.target as Element).closest("a[href]")) menu.hidePopover();
+      if (!(event.target as Element).closest("a[href]")) return;
+      menu.hidePopover();
+      syncOpen(false);
     },
     { signal },
   );
