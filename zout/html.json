@@ -472,6 +472,11 @@
      "title": "Solo título (panel sin foco)",
      "html": "<div style=\"width:320px\">\n  <div class=\"z-paneheader\" data-focused=\"false\">\n    <span class=\"z-paneheader__icon\">\n      <z-icon name=\"command-line\" size=\"14\"></z-icon>\n    </span>\n    <div class=\"z-paneheader__titles\">\n      <span class=\"z-paneheader__title\">Terminal</span>\n      <span class=\"z-paneheader__subtitle\">zsh</span>\n    </div>\n  </div>\n</div>",
      "source": "generated"
+    },
+    {
+     "title": "Título como encabezado en un panel estrecho",
+     "html": "<div style=\"width:180px\">\n  <div class=\"z-paneheader\">\n    <span class=\"z-paneheader__icon\">\n      <z-icon name=\"lock-closed\" size=\"14\"></z-icon>\n    </span>\n    <div class=\"z-paneheader__titles\">\n      <h3 class=\"z-paneheader__title\">Access control</h3>\n    </div>\n    <div role=\"toolbar\" aria-label=\"Access actions\" aria-orientation=\"horizontal\" class=\"z-toolbar z-paneheader__actions\" data-variant=\"plain\" data-size=\"sm\">\n      <button type=\"button\" title=\"Add rule\" aria-label=\"Add rule\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\">\n        <z-icon name=\"plus\" size=\"14\"></z-icon>\n      </button>\n      <button type=\"button\" title=\"More actions\" aria-label=\"More actions\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\">\n        <z-icon name=\"ellipsis-horizontal\" size=\"14\"></z-icon>\n      </button>\n    </div>\n  </div>\n</div>",
+     "source": "generated"
     }
    ]
   },

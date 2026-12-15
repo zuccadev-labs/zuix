@@ -171,6 +171,7 @@ export function Workspace() {
                     icon={<Icon name="code-bracket" size={14} />}
                     title="Button.tsx"
                     subtitle="zui/src/components"
+                    headingLevel={3}
                     focused
                     actionsLabel="Editor actions"
                     actions={

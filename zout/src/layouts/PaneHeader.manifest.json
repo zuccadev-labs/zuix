@@ -12,7 +12,12 @@
     { "name": "menu", "type": "ReactNode", "description": "Disparador de menú al final de la barra." },
     { "name": "actionsLabel", "type": "string", "default": "Pane actions", "description": "Nombre accesible de la barra." },
     { "name": "focused", "type": "boolean", "description": "Resalta el título y el icono del panel con foco." },
-    { "name": "titleId", "type": "string", "description": "Id del título para nombrar el panel (aria-labelledby)." }
+    { "name": "titleId", "type": "string", "description": "Id del título para nombrar el panel (aria-labelledby)." },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "description": "Pinta el título como encabezado de ese nivel, con tamaño de título. Sin valor, el título es texto."
+    }
   ],
   "states": ["rest", "focused", "unfocused"],
   "tokens": [
@@ -26,10 +31,13 @@
     "space-3",
     "text-small",
     "text-caption",
-    "weight-medium"
+    "text-title",
+    "leading-snug",
+    "weight-medium",
+    "weight-semibold"
   ],
   "classes": ["z-paneheader", "z-paneheader__icon", "z-paneheader__title", "z-paneheader__subtitle", "z-paneheader__actions"],
-  "a11y": "El título es texto: para nombrar el panel, `titleId` y `aria-labelledby` en el contenedor. Las acciones van en una Toolbar (`role=\"toolbar\"` con nombre): una sola parada de Tab, las flechas recorren los botones y el menú, Inicio y Fin van a los extremos. Los botones de solo icono llevan nombre accesible.",
+  "a11y": "Sin `headingLevel` el título es texto y no entra en el esquema de encabezados; con él, es un `h2`…`h6` del nivel que toca en la página. Para nombrar el panel, `titleId` y `aria-labelledby` en el contenedor. El título no se corta: si no cabe, pasa a otra línea. Las acciones van en una Toolbar (`role=\"toolbar\"` con nombre): una sola parada de Tab, las flechas recorren los botones y el menú, Inicio y Fin van a los extremos. Los botones de solo icono llevan nombre accesible.",
   "examples": [
     {
       "title": "Panel de editor con acciones y menú",
@@ -38,6 +46,10 @@
     {
       "title": "Solo título (panel sin foco)",
       "code": "<div style={{ width: 320 }}>\n  <PaneHeader icon={<Icon name=\"command-line\" size={14} />} title=\"Terminal\" subtitle=\"zsh\" focused={false} />\n</div>"
+    },
+    {
+      "title": "Título como encabezado en un panel estrecho",
+      "code": "<div style={{ width: 180 }}>\n  <PaneHeader\n    icon={<Icon name=\"lock-closed\" size={14} />}\n    title=\"Access control\"\n    headingLevel={3}\n    actionsLabel=\"Access actions\"\n    actions={<IconButton icon=\"plus\" label=\"Add rule\" size=\"sm\" />}\n    menu={<IconButton icon=\"ellipsis-horizontal\" label=\"More actions\" size=\"sm\" />}\n  />\n</div>"
     }
   ],
   "origin": "`PaneHeaderButtons` y `PaneMark` de zutool."

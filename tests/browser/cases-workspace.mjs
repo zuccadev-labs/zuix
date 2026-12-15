@@ -136,6 +136,38 @@ export default function ({ t, assert, poll, visible, gone, focusOn, expectAttr, 
       },
     },
     {
+      name: "PaneHeader: headingLevel pinta un encabezado con tamaño de título que no se corta en 390 px",
+      async run({ open }) {
+        const page = await open("workspace", { width: 390, height: 800 });
+        const title = `${t("ws-paneheader")} .z-paneheader__title`;
+        await page.locator(title).scrollIntoViewIfNeeded();
+        const info = await page.locator(title).evaluate((el) => {
+          const probe = document.createElement("span");
+          probe.style.fontSize = "var(--z-text-title)";
+          el.parentElement.append(probe);
+          const expected = getComputedStyle(probe).fontSize;
+          probe.remove();
+          return { tag: el.tagName, size: getComputedStyle(el).fontSize, expected };
+        });
+        assert(info.tag === "H3", `el título es ${info.tag}, se pidió h3`);
+        assert(info.size === info.expected, `tamaño ${info.size}, se esperaba el de título ${info.expected}`);
+        const heading = page.getByRole("heading", { level: 3, name: "Button.tsx" });
+        assert((await heading.count()) === 1, "el encabezado h3 está en el árbol accesible con su nombre");
+        // Un panel estrecho: el título pasa a otra línea en vez de cortarse con elipsis.
+        await page.locator(t("ws-paneheader")).evaluate((el) => {
+          el.style.inlineSize = "200px";
+        });
+        const clip = await page.locator(title).evaluate((el) => ({ over: el.scrollWidth - el.clientWidth }));
+        assert(clip.over <= 1, `el título se corta ${clip.over} px`);
+        const box = await page.locator(title).boundingBox();
+        const pane = await page.locator(`${t("ws-paneheader")} .z-pane`).boundingBox();
+        assert(
+          box.x >= pane.x - 0.5 && box.x + box.width <= pane.x + pane.width + 0.5,
+          `el título se sale del panel: ${JSON.stringify(box)}`,
+        );
+      },
+    },
+    {
       name: "PaneLayout: menú (dividir, mover, cerrar), arrastre al borde con zona de soltar y foco",
       async run({ open }) {
         const page = await screen(open);

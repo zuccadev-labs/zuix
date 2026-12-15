@@ -61,6 +61,11 @@
       "name": "onDockSizeChange",
       "type": "(id: string, size: number) => void",
       "description": "Nuevo alto del panel acoplado. Con él y `dockSize`, el alto es controlado."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "description": "El título de cada panel es un encabezado de ese nivel (ver `PaneHeader`). Sin valor, es texto."
     }
   ],
   "states": ["rest", "focused", "dragging", "drop", "maximized"],
@@ -77,7 +82,7 @@
     "z-panelayout__content",
     "z-panelayout__dock"
   ],
-  "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby). Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido. Con un panel maximizado, los demás quedan inertes y ocultos, sin desmontarse. Un panel sin cabecera (`header: false`) se nombra con `aria-label` a partir de su título. El tirador del panel acoplado es un separador con flechas, Inicio y doble clic.",
+  "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby); con `headingLevel`, ese título es además un encabezado. Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido. Con un panel maximizado, los demás quedan inertes y ocultos, sin desmontarse. Un panel sin cabecera (`header: false`) se nombra con `aria-label` a partir de su título. El tirador del panel acoplado es un separador con flechas, Inicio y doble clic.",
   "examples": [
     {
       "title": "Editor, vista previa y terminal",
