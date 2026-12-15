@@ -137,7 +137,13 @@ los cambia en su archivo.
 <button type="button" class="z-theme-switch" role="switch" aria-checked="true" data-state="dark" data-size="md"></button>
 ```
 
-Sin React el botón puede llegar vacío: `/dom/forms` dibuja el pulgar y los 117 píxeles y le pone el nombre del idioma.
+Elegí que activado sea el oscuro, con el pulgar al inicio, porque el nombre accesible nombra el tema oscuro y así
+`aria-checked` dice lo que se ve; un interruptor normal lleva el activado al final. Sin valor empieza en oscuro, el tema
+por defecto de zuix. Además de `sm` y `md` tiene `lg`: los píxeles miden una fracción del pulgar (el paso de la rejilla
+es el 3 % de su lado), y por debajo de `lg` solo se leen nítidos en pantallas de alta densidad.
+
+El comportamiento sin React está en la familia `/dom/forms`, no en `/dom/core`: con solo el núcleo cargado el botón no
+responde. Sin React el botón puede llegar vacío: `/dom/forms` dibuja el pulgar y los 117 píxeles y le pone el nombre del idioma.
 `setThemeSwitchValue(el, "light")` lo mueve sin emitir evento, para seguir al tema del sistema o a otro control.
 
 Los iconos son datos de una rejilla de 17 × 17 en `core/theme-switch.ts`, no iconos de zicon: cada píxel es una

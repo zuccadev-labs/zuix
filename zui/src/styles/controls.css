@@ -347,7 +347,7 @@
       calc(var(--z-theme-switch-u) * 5) calc(var(--z-theme-switch-u) * 4) calc(var(--z-theme-switch-u) * 12)
       color-mix(in srgb, var(--z-theme-switch-night-track) 70%, transparent);
     transition:
-      translate calc(var(--z-theme-switch-t) * 0.8) cubic-bezier(0.6, 0, 0.35, 1) calc(var(--z-theme-switch-t) * 0.1),
+      translate calc(var(--z-theme-switch-t) * 0.85) cubic-bezier(0.45, 0, 0.85, 1) calc(var(--z-theme-switch-t) * 0.02),
       background-color calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       box-shadow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       scale var(--z-duration-press) var(--z-ease-out);
@@ -368,6 +368,21 @@
   .z-theme-switch:active:not(:disabled) .z-theme-switch__thumb {
     scale: 0.97;
   }
+  /* Halo: una mancha difuminada del color del brillo, centrada en su lado, que baña el cristal (bajo los píxeles y el
+     canto) y se sale del pulgar hacia la pista y el fondo. */
+  .z-theme-switch__thumb::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: radial-gradient(
+      circle at calc(50% + var(--z-theme-switch-dx) * 30%) calc(50% + var(--z-theme-switch-dy) * 30%),
+      color-mix(in srgb, var(--z-theme-switch-glow) 85%, transparent) 6%,
+      color-mix(in srgb, var(--z-theme-switch-glow) 40%, transparent) 20%,
+      transparent 34%
+    );
+    filter: blur(calc(var(--z-theme-switch-u) * 5));
+    pointer-events: none;
+  }
   /* Canto de luz: el borde del pulgar y un aro separado de él, visibles solo alrededor del ángulo del brillo (la
      máscara usa un color opaco cualquiera: solo cuenta su alfa). */
   .z-theme-switch__rim {
@@ -384,7 +399,7 @@
     position: absolute;
     inset: 0;
     border: max(1px, calc(var(--z-theme-switch-u) * 1.5)) solid
-      color-mix(in srgb, var(--z-theme-switch-glow) 55%, var(--z-theme-switch-day-thumb));
+      color-mix(in srgb, var(--z-theme-switch-glow) 35%, var(--z-theme-switch-day-thumb));
     border-radius: inherit;
     mask: conic-gradient(
       from calc(var(--z-theme-switch-turn) - 90deg),

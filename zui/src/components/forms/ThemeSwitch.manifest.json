@@ -1,7 +1,7 @@
 {
   "name": "ThemeSwitch",
   "group": "forms",
-  "description": "Interruptor de tema claro y oscuro con iconos de píxeles: luna al inicio, sol al final. Al cambiar, los píxeles se dispersan y se reagrupan en el otro icono mientras el pulgar se desliza y el brillo gira. Muestra los colores del tema que representa, no los de la página, y no cambia el tema por sí mismo: avisa y la aplicación decide.",
+  "description": "Interruptor de tema claro y oscuro con iconos de píxeles: luna al inicio, sol al final. Al cambiar, los píxeles se dispersan y se reagrupan en el otro icono mientras el pulgar se desliza y el brillo gira. Decisiones del contrato: dibuja los colores del tema que representa (tokens theme-switch-night-* y theme-switch-day-*), no los de la página; no cambia el tema por sí mismo, avisa y la aplicación decide; activado (aria-checked=\"true\") es el oscuro, con el pulgar al inicio; empieza en oscuro si no se le da valor; y tiene un tamaño lg, que Switch no tiene, porque los píxeles necesitan sitio.",
   "import": "import { ThemeSwitch } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
     {
@@ -15,7 +15,7 @@
       "type": "enum",
       "values": ["light", "dark"],
       "default": "dark",
-      "description": "Tema inicial cuando no se controla."
+      "description": "Tema inicial cuando no se controla. Oscuro por defecto, como el tema por defecto de zuix."
     },
     {
       "name": "onValueChange",
@@ -33,7 +33,7 @@
       "type": "enum",
       "values": ["sm", "md", "lg"],
       "default": "md",
-      "description": "Lado del pulgar: 28, 40 o 64 px. Los píxeles escalan con él."
+      "description": "Lado del pulgar: 28, 40 o 64 px. Los píxeles escalan con él; en lg se leen con nitidez en cualquier pantalla."
     },
     {
       "name": "disabled",
@@ -65,7 +65,7 @@
     "accent-ring"
   ],
   "classes": ["z-theme-switch", "z-theme-switch__thumb", "z-theme-switch__rim", "z-theme-switch__icon", "z-theme-switch__px"],
-  "a11y": "Patrón APG «switch» sobre un `<button role=\"switch\">`: Espacio e Intro lo alternan (el botón los convierte en clic) y conserva el foco. `aria-checked=\"true\"` es el tema oscuro, y el nombre accesible lo describe («Dark theme» o el texto del idioma activo). El pulgar y los píxeles son decorativos (`aria-hidden`). Con movimiento reducido no hay vuelo de partículas ni giro del brillo: el pulgar se desplaza y el icono cambia con un fundido corto. En colores forzados, pista y pulgar con borde del sistema. Sin React: button.z-theme-switch con data-state y aria-checked; dibuja los píxeles si faltan y emite z:change { value, checked }; setThemeSwitchValue(el, valor) lo mueve sin evento.",
+  "a11y": "Patrón APG «switch» sobre un `<button role=\"switch\">`: Espacio e Intro lo alternan (el botón los convierte en clic) y conserva el foco. `aria-checked=\"true\"` es el tema oscuro, y el nombre accesible lo describe («Dark theme» o el texto del idioma activo). El pulgar y los píxeles son decorativos (`aria-hidden`). Con movimiento reducido no hay vuelo de partículas ni giro del brillo: el pulgar se desplaza y el icono cambia con un fundido corto. En colores forzados, pista y pulgar con borde del sistema. Sin React (familia /dom/forms, no /dom/core: con solo el núcleo cargado no responde): button.z-theme-switch con data-state y aria-checked; dibuja los píxeles si faltan y emite z:change { value, checked }; setThemeSwitchValue(el, valor) lo mueve sin evento.",
   "behavior": "dom",
   "examples": [
     {
