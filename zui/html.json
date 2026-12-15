@@ -2313,13 +2313,22 @@
     "z-kanban__due",
     "z-kanban__people",
     "z-kanban__placeholder",
-    "z-kanban__empty"
+    "z-kanban__empty",
+    "z-kanban__status",
+    "z-kanban__column-handle",
+    "z-kanban__column-rename",
+    "z-kanban__column-input"
    ],
    "behavior": "dom",
    "examples": [
     {
      "title": "Tres columnas",
      "html": "<div class=\"z-kanban\" data-label=\"Sprint 14\" data-addable>\n  <script type=\"application/json\" data-props>{\"columns\":[{\"id\":\"todo\",\"title\":\"To do\",\"cards\":[{\"id\":\"c1\",\"title\":\"Audit color contrast\",\"priority\":\"high\",\"due\":\"Nov 28\"},{\"id\":\"c2\",\"title\":\"Write release notes\"}]},{\"id\":\"doing\",\"title\":\"In progress\",\"limit\":3,\"tone\":\"accent\",\"cards\":[{\"id\":\"c3\",\"title\":\"Dashboard grid keyboard\",\"assignees\":[{\"name\":\"Ana López\"}]}]},{\"id\":\"done\",\"title\":\"Done\",\"tone\":\"success\",\"cards\":[]}]}</script>\n</div>",
+     "source": "manual"
+    },
+    {
+     "title": "Columnas que se ordenan y renombran, estado y agente",
+     "html": "<div class=\"z-kanban\" data-label=\"Agents\" data-columns-movable data-columns-renamable>\n  <script type=\"application/json\" data-props>{\"columns\":[{\"id\":\"queue\",\"title\":\"Queue\",\"cards\":[{\"id\":\"t1\",\"title\":\"Triage new tickets\",\"assignees\":[{\"name\":\"Triage bot\",\"kind\":\"agent\"}]}]},{\"id\":\"running\",\"title\":\"Running\",\"tone\":\"accent\",\"cards\":[{\"id\":\"t2\",\"title\":\"Summarize the incident\",\"status\":{\"text\":\"Running\",\"tone\":\"accent\",\"busy\":true},\"assignees\":[{\"name\":\"Writer bot\",\"kind\":\"agent\"},{\"name\":\"Ana López\"}]}]},{\"id\":\"review\",\"title\":\"Review\",\"cards\":[{\"id\":\"t3\",\"title\":\"Update the runbook\",\"status\":{\"text\":\"Needs review\",\"tone\":\"warning\",\"icon\":\"eye\"}}]}]}</script>\n</div>",
      "source": "manual"
     }
    ]

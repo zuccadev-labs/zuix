@@ -50,13 +50,17 @@ import {
 } from "../../zui/src/core/grid-layout.ts";
 import { AVATAR_HUES, graphemes, hueOf, initialsOf } from "../../zui/src/core/initials.ts";
 import {
+  columnKeyTarget,
+  columnPlaceText,
   dropIndexAt,
   keyTarget,
   KANBAN_LABELS,
   locateCard,
   moveCard,
+  moveColumn,
   neighborCard,
   placeText,
+  renameColumn,
   type KanbanColumn,
 } from "../../zui/src/core/kanban.ts";
 import {
@@ -529,6 +533,59 @@ describe("grid-layout", () => {
 });
 
 describe("kanban", () => {
+  const board: KanbanColumn[] = [
+    { id: "a", title: "To do", cards: [{ id: "1", title: "One" }] },
+    { id: "b", title: "Doing", cards: [] },
+    { id: "c", title: "Done", cards: [] },
+  ];
+  const order = (cols: readonly KanbanColumn[]) => cols.map((c) => c.id).join("");
+  test("moveColumn: lleva una columna a otra posición, acotada, sin mutar y con sus tarjetas", () => {
+    assert.equal(order(moveColumn(board, "a", 2)), "bca");
+    assert.equal(order(moveColumn(board, "c", 0)), "cab");
+    assert.equal(order(moveColumn(board, "b", 99)), "acb");
+    assert.equal(order(moveColumn(board, "b", -3)), "bac");
+    assert.equal(order(moveColumn(board, "nope", 0)), "abc");
+    assert.equal(moveColumn(board, "a", 2)[2]!.cards[0]!.id, "1");
+    assert.equal(order(board), "abc");
+    fc.assert(
+      fc.property(fc.constantFrom("a", "b", "c"), fc.integer({ min: -5, max: 8 }), (id, index) => {
+        const next = moveColumn(board, id, index);
+        assert.equal(next.length, 3);
+        assert.deepEqual([...next.map((c) => c.id)].sort(), ["a", "b", "c"]);
+        assert.equal(
+          next.findIndex((c) => c.id === id),
+          Math.max(0, Math.min(2, index)),
+        );
+      }),
+    );
+  });
+  test("columnKeyTarget: flechas de una en una (invertidas en RTL), Inicio y Fin; null en el borde", () => {
+    assert.equal(columnKeyTarget(board, "b", "ArrowRight"), 2);
+    assert.equal(columnKeyTarget(board, "b", "ArrowLeft"), 0);
+    assert.equal(columnKeyTarget(board, "b", "ArrowRight", true), 0);
+    assert.equal(columnKeyTarget(board, "a", "ArrowLeft"), null);
+    assert.equal(columnKeyTarget(board, "c", "ArrowRight"), null);
+    assert.equal(columnKeyTarget(board, "c", "Home"), 0);
+    assert.equal(columnKeyTarget(board, "a", "End"), 2);
+    assert.equal(columnKeyTarget(board, "a", "Home"), null);
+    assert.equal(columnKeyTarget(board, "a", "ArrowDown"), null);
+    assert.equal(columnKeyTarget(board, "nope", "ArrowRight"), null);
+  });
+  test("renameColumn: recorta espacios y no deja un título vacío", () => {
+    assert.equal(renameColumn(board, "b", "  In review ")[1]!.title, "In review");
+    assert.equal(renameColumn(board, "b", "   ")[1]!.title, "Doing");
+    assert.equal(
+      renameColumn(board, "nope", "X")
+        .map((c) => c.title)
+        .join(),
+      "To do,Doing,Done",
+    );
+    assert.equal(board[1]!.title, "Doing");
+  });
+  test("columnPlaceText: columna, posición y total", () => {
+    assert.equal(columnPlaceText(board, "b", KANBAN_LABELS.columnMoved), "Doing moved to position 2 of 3");
+    assert.equal(columnPlaceText(board, "nope", KANBAN_LABELS.columnMoved), "");
+  });
   const cols: KanbanColumn[] = [
     {
       id: "a",

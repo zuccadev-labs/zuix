@@ -10,6 +10,24 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.
+- `KanbanBoard`: columnas que se reordenan y se renombran.
+  - Con `columnsMovable` (`data-columns-movable` sin framework), cada cabecera lleva un asa. La columna se arrastra por
+    la cabecera o se mueve con el teclado: Espacio o Intro la coge, las flechas (o Inicio y Fin) la llevan, Intro o
+    Espacio la sueltan y Escape la devuelve. Cada paso se anuncia. Al soltarla emite `columnmove`
+    (`onColumnMove`, `z:columnmove`) con `{ columnId, index, columns }`.
+  - Con `columnsRenamable` (`data-columns-renamable`), el título se edita en sitio con doble clic, F2 o Intro. Intro
+    guarda, Escape cancela y salir del campo guarda. Emite `columnrename` (`onColumnRename`, `z:columnrename`) con
+    `{ columnId, title }`; un título vacío no se guarda.
+- `KanbanBoard`: `status` en una tarjeta (`{ text, tone?, icon?, busy? }`). Es una insignia arriba de la tarjeta,
+  distinta de las etiquetas, y con `busy` lleva un indicador de actividad en lugar del icono, para un agente que está
+  trabajando.
+- `KanbanBoard`: `kind: "agent"` en una persona asignada. Se pinta con avatar de esquinas redondeadas y su icono, y el
+  lector de pantalla la nombra como agente («Writer bot (agent)»).
+
+### Cambiado
+
+- `KanbanBoard`: un clic en una tarjeta, sin arrastrarla, la abre (`open`), igual que Intro. Antes solo la abría
+  Intro. Un arrastre no la abre al soltar.
 
 ### Corregido
 

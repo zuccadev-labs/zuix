@@ -569,6 +569,14 @@ const messages: LocaleMessages<ZuiMessages> = {
     urgent: "Urgente",
     due: "Vence el {date}",
     assigned: "Asignada a {names}",
+    agent: "{name} (agente)",
+    moveColumn: "Mover la columna {column}",
+    columnGrabbed:
+      "{column} seleccionada, posición {position} de {total}. Las flechas la mueven, Intro o Espacio la sueltan y Escape cancela.",
+    columnMoved: "{column} movida a la posición {position} de {total}",
+    columnCancelled: "{column} vuelve a la posición {position}",
+    renameColumn: "Renombrar la columna {column}",
+    columnName: "Nombre de la columna",
   },
   lightbox: {
     dialog: "Visor de imágenes",

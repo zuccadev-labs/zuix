@@ -130,6 +130,36 @@ export default function ({ t, assert, poll }) {
       },
     },
     {
+      name: "KanbanBoard (React): un clic abre la tarjeta; las columnas se mueven con el asa y se renombran en sitio",
+      async run({ open }) {
+        const page = await open("kanban");
+        const board = page.locator(t("kb-board"));
+        await board.locator('.z-kanban__card[data-id="k2"] .z-kanban__title').click();
+        await poll(async () => (await text(page, "kb-last")) === "Opened k2", "un clic sin arrastre abre la tarjeta");
+        const order = () => board.locator(".z-kanban__column").evaluateAll((cols) => cols.map((c) => c.dataset.column).join(","));
+        await board.locator('[data-handle="backlog"]').focus();
+        await page.keyboard.press("Space");
+        await page.keyboard.press("ArrowRight");
+        await page.keyboard.press("Enter");
+        await poll(async () => (await text(page, "kb-last")) === "Column backlog → #2", "onColumnMove");
+        assert((await order()) === "doing,backlog,review,done", `orden nuevo: ${await order()}`);
+        await poll(
+          () => page.evaluate(() => document.activeElement?.getAttribute("data-handle") === "backlog"),
+          "el foco sigue en el asa tras pintar la aplicación",
+        );
+        await board.locator('[data-rename="review"]').dblclick();
+        const input = board.locator('[data-rename-input="review"]');
+        await poll(() => input.evaluate((el) => el === document.activeElement), "doble clic abre el campo");
+        await input.fill("QA");
+        await page.keyboard.press("Enter");
+        await poll(async () => (await text(page, "kb-last")) === "Renamed review: QA", "onColumnRename");
+        await poll(async () => ((await board.locator('[data-rename="review"]').textContent()) ?? "").trim() === "QA", "el título nuevo");
+        const k4 = board.locator('.z-kanban__card[data-id="k4"]');
+        assert((await k4.locator(".z-kanban__status[data-busy] .z-spinner").count()) === 1, "estado en marcha");
+        assert((await k4.locator('.z-avatar[data-kind="agent"]').count()) === 1, "el agente, con su avatar");
+      },
+    },
+    {
       name: "MemberList (React): buscar, cambiar de rol y quitar avisan a la aplicación",
       async run({ open }) {
         const page = await open("profile");

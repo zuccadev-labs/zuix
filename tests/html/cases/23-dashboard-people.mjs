@@ -44,7 +44,18 @@ export default async function ({ page, test, ok }) {
         });
         document.querySelector(".page__main").append(box);
         window.__dp = [];
-        for (const type of ["z:layoutchange", "z:move", "z:open", "z:add", "z:rolechange", "z:remove", "z:invite", "z:submit"])
+        for (const type of [
+          "z:layoutchange",
+          "z:move",
+          "z:open",
+          "z:add",
+          "z:columnmove",
+          "z:columnrename",
+          "z:rolechange",
+          "z:remove",
+          "z:invite",
+          "z:submit",
+        ])
           box.addEventListener(type, (event) => window.__dp.push([type, JSON.parse(JSON.stringify(event.detail ?? null))]));
         (await import("/zui/dist/zui.dom.js")).hydrate(box);
         (await import("/zout/dist/zout.dom.js")).hydrate(box);
@@ -187,6 +198,122 @@ export default async function ({ page, test, ok }) {
     const move = (await events()).find(([t]) => t === "z:move");
     ok(move && move[1].toColumn === "done" && move[1].index === 0, `z:move: ${JSON.stringify(move?.[1] ?? null).slice(0, 120)}`);
     ok((await box.locator('[data-column="done"] .z-kanban__card[data-id="c2"]').count()) === 1, "la tarjeta está en Done");
+  });
+
+  await test("Kanban · Sin React: un clic sin arrastre abre la tarjeta y un arrastre no", async () => {
+    const box = await inject(ui("KanbanBoard"), "1200px");
+    await box.locator('.z-kanban__card[data-id="c1"] .z-kanban__title').click();
+    const open = (await events()).filter(([t]) => t === "z:open");
+    ok(open.length === 1 && open[0][1].cardId === "c1", `z:open con el clic: ${JSON.stringify(open)}`);
+    const card = box.locator('.z-kanban__card[data-id="c2"]');
+    const done = box.locator('.z-kanban__column[data-column="done"]');
+    const a = await card.boundingBox();
+    const b = await done.boundingBox();
+    await page.mouse.move(a.x + 20, a.y + 10);
+    await page.mouse.down();
+    await page.mouse.move(a.x + 40, a.y + 20, { steps: 3 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 10 });
+    await page.mouse.up();
+    const after = await events();
+    ok(
+      after.some(([t]) => t === "z:move"),
+      "el arrastre mueve",
+    );
+    ok(!after.some(([t]) => t === "z:open"), `el arrastre no abre: ${JSON.stringify(after.map(([t]) => t))}`);
+  });
+
+  await test("Kanban · Sin React: estado de la tarjeta (con actividad) y agente entre los asignados", async () => {
+    const box = await inject(ui("KanbanBoard", 1), "1200px");
+    const running = box.locator('.z-kanban__card[data-id="t2"]');
+    ok(
+      (await running.locator(".z-kanban__status[data-tone='accent'][data-busy] .z-spinner").count()) === 1,
+      "estado en marcha con indicador",
+    );
+    ok((await running.locator(".z-kanban__status").textContent()).trim() === "Running", "texto del estado");
+    ok((await box.locator('.z-kanban__card[data-id="t3"] .z-kanban__status svg').count()) === 1, "estado con icono");
+    ok((await running.locator('.z-avatar[data-kind="agent"][data-shape="rounded"]').count()) === 1, "el agente, con avatar propio");
+    ok((await running.locator('.z-avatar:not([data-kind])[data-shape="circle"]').count()) === 1, "la persona, con avatar redondo");
+    const said = (await running.locator(".z-kanban__people .z-sr-only").textContent()) ?? "";
+    ok(said.includes("Writer bot (agent)") && said.includes("Ana López") && !said.includes("Ana López (agent)"), `lector: ${said}`);
+  });
+
+  await test("Kanban · Sin React: columnas que se mueven con el asa y el teclado (Escape devuelve)", async () => {
+    const box = await inject(ui("KanbanBoard", 1), "1200px");
+    const order = () => box.locator(".z-kanban__column").evaluateAll((cols) => cols.map((c) => c.dataset.column).join(","));
+    const handle = box.locator('[data-handle="queue"]');
+    ok((await order()) === "queue,running,review", `orden inicial: ${await order()}`);
+    await handle.focus();
+    await page.keyboard.press("Space");
+    await until(async () => (await handle.getAttribute("aria-pressed")) === "true", "Espacio coge la columna");
+    await page.keyboard.press("ArrowRight");
+    await until(async () => (await order()) === "running,queue,review", "flecha derecha la mueve");
+    ok(await page.evaluate(() => document.activeElement?.getAttribute("data-handle") === "queue"), "el foco sigue en el asa");
+    ok(!(await events()).some(([t]) => t === "z:columnmove"), "sin aviso hasta soltar");
+    await page.keyboard.press("Enter");
+    await until(async () => (await handle.getAttribute("aria-pressed")) === "false", "Intro la suelta");
+    const move = (await events()).find(([t]) => t === "z:columnmove");
+    ok(
+      move && move[1].columnId === "queue" && move[1].index === 1 && move[1].columns.map((c) => c.id).join() === "running,queue,review",
+      `z:columnmove: ${JSON.stringify(move?.[1] ?? null).slice(0, 160)}`,
+    );
+    await page.keyboard.press("Space");
+    await page.keyboard.press("End");
+    await until(async () => (await order()) === "running,review,queue", "Fin la lleva al final");
+    await page.keyboard.press("Escape");
+    await until(async () => (await order()) === "running,queue,review", "Escape la devuelve");
+    ok(!(await events()).some(([t]) => t === "z:columnmove"), "cancelar no emite");
+  });
+
+  await test("Kanban · Sin React: arrastrar una columna por su cabecera", async () => {
+    const box = await inject(ui("KanbanBoard", 1), "1200px");
+    const order = () => box.locator(".z-kanban__column").evaluateAll((cols) => cols.map((c) => c.dataset.column).join(","));
+    const head = await box.locator('.z-kanban__column[data-column="review"] .z-kanban__count').boundingBox();
+    const first = await box.locator('.z-kanban__column[data-column="queue"]').boundingBox();
+    await page.mouse.move(head.x + 4, head.y + 4);
+    await page.mouse.down();
+    await page.mouse.move(head.x - 20, head.y + 4, { steps: 3 });
+    await page.mouse.move(first.x + 10, head.y + 4, { steps: 12 });
+    await until(async () => (await order()) === "review,queue,running", `se reordena en vivo: ${await order()}`);
+    await page.mouse.up();
+    const move = (await events()).find(([t]) => t === "z:columnmove");
+    ok(move && move[1].columnId === "review" && move[1].index === 0, `z:columnmove: ${JSON.stringify(move?.[1] ?? null).slice(0, 120)}`);
+  });
+
+  await test("Kanban · Sin React: renombrar una columna en sitio (doble clic, F2, Intro y Escape)", async () => {
+    const box = await inject(ui("KanbanBoard", 1), "1200px");
+    const name = box.locator('[data-rename="queue"]');
+    const input = box.locator('[data-rename-input="queue"]');
+    await name.dblclick();
+    await until(() => input.evaluate((el) => el === document.activeElement), "doble clic abre el campo con el foco");
+    ok((await input.inputValue()) === "Queue", "el campo trae el título");
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type("  Backlog ");
+    await page.keyboard.press("Enter");
+    await until(async () => ((await name.textContent()) ?? "").trim() === "Backlog", "Intro guarda el título");
+    ok(await name.evaluate((el) => el === document.activeElement), "el foco vuelve al título");
+    const rename = (await events()).filter(([t]) => t === "z:columnrename");
+    ok(
+      rename.length === 1 && rename[0][1].columnId === "queue" && rename[0][1].title === "Backlog",
+      `z:columnrename: ${JSON.stringify(rename)}`,
+    );
+    ok(
+      (await box.locator('.z-kanban__column[data-column="queue"]').getAttribute("aria-labelledby")) !== null &&
+        (await box.locator('.z-kanban__column[data-column="queue"] h3').textContent()).trim() === "Backlog",
+      "el encabezado de la columna dice el título nuevo",
+    );
+    await page.keyboard.press("F2");
+    await until(() => input.evaluate((el) => el === document.activeElement), "F2 abre el campo");
+    await page.keyboard.type("Nope");
+    await page.keyboard.press("Escape");
+    await until(async () => (await input.count()) === 0, "Escape cierra el campo");
+    ok(((await name.textContent()) ?? "").trim() === "Backlog", "Escape no cambia el título");
+    await page.keyboard.press("Enter");
+    await until(() => input.evaluate((el) => el === document.activeElement), "Intro abre el campo");
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.press("Backspace");
+    await page.keyboard.press("Enter");
+    ok(((await name.textContent()) ?? "").trim() === "Backlog", "un título vacío no se guarda");
+    ok(!(await events()).some(([t]) => t === "z:columnrename"), "ni Escape ni un título vacío emiten");
   });
 
   await test("Usuarios · MemberList sin React: búsqueda que anuncia, cambio de rol y quitar con el foco en la siguiente", async () => {

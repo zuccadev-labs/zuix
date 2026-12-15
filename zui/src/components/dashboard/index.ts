@@ -19,8 +19,11 @@ export {
   type KanbanColumn,
   type KanbanLabel,
   type KanbanLabels,
+  type KanbanColumnMove,
+  type KanbanColumnRename,
   type KanbanMove,
   type KanbanPerson,
+  type KanbanStatus,
 } from "./KanbanBoard";
 export { Leaderboard, type LeaderboardEntry, type LeaderboardProps } from "./Leaderboard";
 export { MetricCard, type MetricCardLabels, type MetricCardProps } from "./MetricCard";
