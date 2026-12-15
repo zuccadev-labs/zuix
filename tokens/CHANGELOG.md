@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Tokens de `ThemeSwitch` (nivel componente): `theme-switch-duration` (dos veces `duration-slow`) y los colores de
+  cada tema que dibuja el interruptor, fijos con independencia del tema de la página: `theme-switch-night-track`,
+  `-night-thumb`, `-night-ink`, `-night-glow` (índigo) y `theme-switch-day-track`, `-day-thumb`, `-day-ink`,
+  `-day-glow` (ámbar). Una marca los cambia desde su archivo.
+
 ## [0.5.3] - 2026-12-13
 
 ### Añadido

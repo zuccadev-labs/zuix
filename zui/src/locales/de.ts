@@ -979,6 +979,7 @@ const messages: LocaleMessages<ZuiMessages> = {
     running: "Läuft",
     completions: "{n, plural, one {# Vervollständigung} other {# Vervollständigungen}}: {list}",
   },
+  themeSwitch: { label: "Dunkles Design" },
   timeRange: {
     start: "Startzeit",
     end: "Endzeit",

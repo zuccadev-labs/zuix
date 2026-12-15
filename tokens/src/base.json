@@ -279,7 +279,16 @@
     "chart-line-width": "2px",
     "diagram-trunk-core": "{surface-solid}",
     "port-jack-bg": "color-mix(in srgb, {fg} 7%, {surface-solid})",
-    "port-socket": "color-mix(in srgb, {canvas} 94%, {fg})"
+    "port-socket": "color-mix(in srgb, {canvas} 94%, {fg})",
+    "theme-switch-duration": "calc({duration-slow} * 2)",
+    "theme-switch-night-track": "#050408",
+    "theme-switch-night-ink": "#FFFFFF",
+    "theme-switch-night-glow": "#8695F6",
+    "theme-switch-night-thumb": "color-mix(in srgb, {theme-switch-night-ink} 17%, {theme-switch-night-track})",
+    "theme-switch-day-thumb": "#FBF9FA",
+    "theme-switch-day-ink": "#3C373A",
+    "theme-switch-day-glow": "#FAB449",
+    "theme-switch-day-track": "color-mix(in srgb, {theme-switch-day-ink} 10%, {theme-switch-day-thumb})"
   },
   "required": [
     "accent",

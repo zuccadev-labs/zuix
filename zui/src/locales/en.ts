@@ -19,6 +19,7 @@ import { CHAT_SEARCH_LABELS } from "../core/chat-search-widget";
 import { MENTIONS_LABELS } from "../core/mentions-widget";
 import { STACK_TRACE_LABELS } from "../core/stack-trace-widget";
 import { TOC_LABELS } from "../core/toc-widget";
+import { THEME_SWITCH_LABELS } from "../core/theme-switch";
 import { TOP_PROGRESS_LABELS } from "../core/top-progress";
 import { VOICE_INPUT_LABELS } from "../core/voice-input-widget";
 import { WEB_PREVIEW_LABELS } from "../core/web-preview-widget";
@@ -167,6 +168,7 @@ export const messages = {
   voiceInput: VOICE_INPUT_LABELS,
   webPreview: WEB_PREVIEW_LABELS,
   terminal: TERMINAL_LABELS,
+  themeSwitch: THEME_SWITCH_LABELS,
   timeRange: TIME_RANGE_LABELS,
   timeline: TIMELINE_LABELS,
   tracker: TRACKER_LABELS,

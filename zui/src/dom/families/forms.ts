@@ -1,4 +1,4 @@
-// @zuccadev-labs/zuix-zui/dom/forms — Cascader, TreeSelect, MaskedInput y Mentions sin framework. Registro: init(formsModule) o
+// @zuccadev-labs/zuix-zui/dom/forms — Cascader, TreeSelect, MaskedInput, Mentions y ThemeSwitch sin framework. Registro: init(formsModule) o
 // use(formsModule) junto a @zuccadev-labs/zuix-zui/dom/core.
 //
 // Cascader    .z-cascader con data-name, data-multiple, data-searchable, data-change-on-select, data-clearable,
@@ -12,6 +12,8 @@
 // MaskedInput ver ../forms-masked.
 // Mentions    .z-mentions con el campo dentro y `{ "sources": [{ "trigger": "@", "items": […], "label" }] }` en data-props.
 //             Carga asíncrona: setMentionsLoader(el, "#", load). z:mention { item }.
+// ThemeSwitch button.z-theme-switch[role="switch"] con data-state="dark|light" y aria-checked (true en oscuro). Si el
+//             pulgar llega vacío, dibuja los píxeles. z:change { value, checked }. setThemeSwitchValue(el, valor).
 import { registerIcons } from "@zuccadev-labs/zuix-zicon/dom";
 import { check } from "@zuccadev-labs/zuix-zicon/icons/check";
 import { chevronDown } from "@zuccadev-labs/zuix-zicon/icons/chevron-down";
@@ -21,11 +23,13 @@ import { xMark } from "@zuccadev-labs/zuix-zicon/icons/x-mark";
 import { cascaderWidget } from "../../core/cascader-widget";
 import { treeSelectWidget } from "../../core/tree-select-widget";
 import { maskedPart } from "../forms-masked";
+import * as theme from "../forms-theme";
 import type { DomModule } from "../shared";
 import { widgetPart } from "../widgets";
 import { mentionsPart } from "../widgets-domain";
 
 export { setMask, setMaskedValue } from "../forms-masked";
+export { setThemeSwitchValue } from "../forms-theme";
 export { setMentionsItems, setMentionsLoader } from "../widgets-domain";
 export { destroyWidget, setWidgetProps } from "../widgets";
 export { applyMask, extractRaw, maskTemplate, MASK_PRESETS, type MaskPreset, type MaskSpec } from "../../core/mask";
@@ -36,5 +40,10 @@ registerIcons([check, chevronDown, chevronLeft, chevronRight, xMark]);
 
 export const formsModule: DomModule = {
   name: "forms",
-  parts: [widgetPart(45.1, [cascaderWidget, treeSelectWidget]), maskedPart, mentionsPart],
+  parts: [
+    widgetPart(45.1, [cascaderWidget, treeSelectWidget]),
+    maskedPart,
+    mentionsPart,
+    { rank: 45.4, setup: theme.setup, hydrate: theme.hydrate },
+  ],
 };

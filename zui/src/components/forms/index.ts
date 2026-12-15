@@ -8,6 +8,7 @@ export { Checkbox, type CheckboxProps, type CheckedState } from "./Checkbox";
 export { RadioGroup, type RadioGroupProps } from "./RadioGroup";
 export { Radio, type RadioProps } from "./Radio";
 export { Switch, type SwitchProps } from "./Switch";
+export { ThemeSwitch, type ThemeSwitchProps } from "./ThemeSwitch";
 export { Slider, type SliderProps } from "./Slider";
 export { DateInput, type DateInputProps } from "./DateInput";
 export {

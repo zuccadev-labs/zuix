@@ -980,6 +980,7 @@ const messages: LocaleMessages<ZuiMessages> = {
     running: "En cours",
     completions: "{n, plural, one {# complétion} other {# complétions}} : {list}",
   },
+  themeSwitch: { label: "Thème sombre" },
   timeRange: {
     start: "Heure de début",
     end: "Heure de fin",

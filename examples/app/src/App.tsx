@@ -211,7 +211,7 @@ export function App() {
     ) : active === "forms" ? (
       <Forms />
     ) : active === "inputs" ? (
-      <Inputs />
+      <Inputs theme={theme} onThemeChange={setTheme} />
     ) : active === "commands" ? (
       <Commands />
     ) : active === "overlays" ? (

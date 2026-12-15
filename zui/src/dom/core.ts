@@ -1105,7 +1105,7 @@ export function hydrate(root: ParentNode = document): void {
   }
   // Un interruptor, casilla o radio sin `aria-checked` no tiene estado para las tecnologías de apoyo: sale de `data-state`.
   for (const el of root.querySelectorAll<HTMLElement>(
-    '[data-z-dom] :is([role="switch"], [role="checkbox"], [role="radio"]):not([aria-checked])',
+    '[data-z-dom] :is([role="switch"]:not(.z-theme-switch), [role="checkbox"], [role="radio"]):not([aria-checked])',
   )) {
     el.setAttribute("aria-checked", el.dataset.state === "indeterminate" ? "mixed" : String(isChecked(el)));
   }
@@ -1206,7 +1206,8 @@ function onClick(event: MouseEvent): void {
     return;
   }
 
-  const check = target.closest<HTMLElement>('[role="switch"], [role="checkbox"]');
+  // ThemeSwitch lleva su propio estado (`data-state` light | dark): lo atiende la familia forms.
+  const check = target.closest<HTMLElement>('[role="switch"]:not(.z-theme-switch), [role="checkbox"]');
   if (check) {
     toggleChecked(check);
     return;
