@@ -26,6 +26,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `lg`) y `disabled`. Es un `<button role="switch">`, no cambia el tema de la página y muestra los colores del tema que
   representa. Sin React, en `/dom/forms`: dibuja los píxeles si el botón llega vacío, emite `z:change { value, checked }`
   y `setThemeSwitchValue(el, valor)` lo mueve sin evento. Con movimiento reducido, sin vuelo de partículas.
+- `ThemeSwitch`: brillo regulable por CSS con `--z-theme-switch-glow` (intensidad) y `--z-theme-switch-glow-spread`
+  (difusión), los dos a 1, que dejan el dibujo igual que antes. Con `glow` a 0 no queda halo, canto ni reflejo; por
+  encima de 1 el halo se vuelve más denso y se suma una segunda sombra de color. Valen en un contenedor, en `:root` o
+  en una marca, para los dos temas. Con colores forzados no hay brillo.
 - `OTPInput`: `status` (`idle`, `verifying`, `verified`, `error`) para que la aplicación cuente en qué punto está la
   verificación del código. Verificando y verificado dejan las casillas de solo lectura y se anuncian por la región
   viva («Verifying code», «Verified», del idioma activo o de `labels`); verificando pone `aria-busy` en el grupo y

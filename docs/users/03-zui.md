@@ -142,6 +142,27 @@ los cambia en su archivo.
 <button type="button" class="z-theme-switch" role="switch" aria-checked="true" data-state="dark" data-size="md"></button>
 ```
 
+La fuerza del brillo también es un token. `--z-theme-switch-glow` multiplica su intensidad y
+`--z-theme-switch-glow-spread`, su difusión (los radios de desenfoque); los dos valen 1, que es el aspecto de
+referencia. Con `glow` entre 0 y 1 el halo, el canto y los reflejos del pulgar se atenúan, y con 0 desaparecen: queda
+el interruptor limpio, sin halo. Por encima de 1 el halo se vuelve más denso y una segunda sombra de color refuerza la
+primera; pasado 2 ya no cambia nada. Se cambian en un contenedor, en `:root` o en el archivo de una marca, en los dos temas a la vez:
+
+```css
+/* More glow, a bit wider */
+.app-header {
+  --z-theme-switch-glow: 1.6;
+  --z-theme-switch-glow-spread: 1.3;
+}
+
+/* No glow */
+.settings-panel {
+  --z-theme-switch-glow: 0;
+}
+```
+
+Con colores forzados no hay brillo, valga lo que valga `--z-theme-switch-glow`.
+
 Elegí que activado sea el oscuro, con el pulgar al inicio, porque el nombre accesible nombra el tema oscuro y así
 `aria-checked` dice lo que se ve; un interruptor normal lleva el activado al final. Sin valor empieza en oscuro, el tema
 por defecto de zuix. Además de `sm` y `md` tiene `lg`: los píxeles miden una fracción del pulgar (el paso de la rejilla

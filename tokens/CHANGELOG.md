@@ -11,6 +11,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   cada tema que dibuja el interruptor, fijos con independencia del tema de la página: `theme-switch-night-track`,
   `-night-thumb`, `-night-ink`, `-night-glow` (índigo) y `theme-switch-day-track`, `-day-thumb`, `-day-ink`,
   `-day-glow` (ámbar). Una marca los cambia desde su archivo.
+- Tokens del brillo de `ThemeSwitch`: `theme-switch-glow` (intensidad, 1) y `theme-switch-glow-spread` (difusión de
+  los desenfoques, 1). Son multiplicadores: 0 quita el brillo y por encima de 1 lo refuerza.
 - Tokens de componente de `OTPInput variant="matrix"`: `otp-matrix-cell-bg`, `otp-matrix-cell-border`,
   `otp-matrix-cell-border-active`, `otp-matrix-glow`, `otp-matrix-dot`, `otp-matrix-dot-mid`, `otp-matrix-dot-on` y
   `otp-matrix-success`. Todos salen de `fg`, `inset` y `success`; con más contraste, el borde y los puntos apagados

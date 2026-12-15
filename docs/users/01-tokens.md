@@ -31,6 +31,7 @@ comprueba.
 | Capas | `layer-sticky`, `overlay`, `menu`, `dialog`, `popover`, `tooltip`, `toast`, `top`; y `layer-below` y `layer-raised` para el apilamiento dentro de un componente |
 | Layout | `rail-width`, `sidebar-width`, `inspector-width`, `header-height`, `shell-gap`, `stage-pad-x`, `stage-pad-y`, `content-max`, `prose-max`, `touch-target`; y los del sitio de documentación, `docs-*` |
 | Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*`, `icon-glass-*` (el acabado de cristal de los iconos, [Zicon](./02-zicon.md#acabado-de-cristal)) |
+| Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*`, `theme-switch-*` |
 
 La lista completa, con su valor por marca y tema, está en `tokens.json` y en la página [Tokens](/tokens).
 
