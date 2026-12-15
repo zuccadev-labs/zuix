@@ -91,7 +91,8 @@
     {
       "name": "closeOverlayLabel",
       "type": "string",
-      "default": "Close panel"
+      "default": "Close panel",
+      "description": "Nombre accesible del velo que cierra el cajón. Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
       "name": "skipLinkLabel",

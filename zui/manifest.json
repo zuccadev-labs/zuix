@@ -2948,9 +2948,14 @@
      "default": "idle"
     },
     {
+     "name": "tool",
+     "type": "string",
+     "description": "Herramienta en uso, en el estado `tool`: la etiqueta es «Using {tool}» y `detail` (una frase) va aparte. Sin ella, el estado `tool` pone `detail` en la etiqueta."
+    },
+    {
      "name": "detail",
      "type": "string",
-     "description": "Herramienta en uso o detalle."
+     "description": "Detalle del estado. En `tool` sin `tool`, el nombre de la herramienta («Using {detail}»); en los demás casos, una línea aparte."
     },
     {
      "name": "since",
@@ -29745,7 +29750,7 @@
      "name": "renameLabel",
      "type": "string",
      "default": "Rename",
-     "description": "Nombre accesible del campo de renombrar."
+     "description": "Nombre accesible del campo de renombrar. Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
      "name": "loadChildren",
@@ -29756,7 +29761,7 @@
      "name": "loadErrorLabel",
      "type": "string",
      "default": "Couldn't load this folder",
-     "description": "Anuncio si la carga de una rama falla (la rama se vuelve a cerrar)."
+     "description": "Anuncio si la carga de una rama falla (la rama se vuelve a cerrar). Por defecto, el del idioma activo (LocaleProvider)."
     },
     {
      "name": "draggable",

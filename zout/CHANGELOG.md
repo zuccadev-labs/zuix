@@ -12,6 +12,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   «Contenu de la page», «Seiteninhalt»). Antes era siempre «Page content». `Page` pasa a un módulo de cliente; el
   resto de piezas de página (`Container`, `Stack`, `Grid`, `PageHeader`, `PageSection`) sigue sin hooks.
 
+### Corregido
+
+- `Shell`: el nombre del velo que cierra el cajón era siempre «Close panel». Ahora sale del idioma de
+  `LocaleProvider` (espacio `shell` de `@zuccadev-labs/zuix-zout/locales/<id>`: «Cerrar el panel», «Fechar o painel»,
+  «Fermer le panneau», «Bereich schließen»). `closeOverlayLabel` sigue mandando si se pasa. Sin framework no cambia:
+  el velo usa `data-close-label` o «Close panel».
+
 ### Documentación
 
 - La guía de zout explica qué pasa si el contenedor del `Shell` no tiene alto (el documento entero se desplaza y la

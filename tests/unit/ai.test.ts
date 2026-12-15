@@ -456,6 +456,19 @@ describe("árboles de IA", () => {
       /role="status".*Using search.*5s/,
     );
     assert.match(toHTML(agentStatusNode({})), /data-state="idle".*Idle/);
+    // Con `tool`, la herramienta va en la etiqueta y el detalle en frase queda aparte (no «Using Reading the context»).
+    const withTool = toHTML(agentStatusNode({ state: "tool", tool: "web_search", detail: "Reading the context", locale: "en" }));
+    assert.match(withTool, /z-agent-status__label">Using web_search<.*z-agent-status__detail">Reading the context</);
+    assert.doesNotMatch(withTool, /Using Reading/);
+    // Sin `tool`, como hasta ahora: el detalle es la herramienta y no se repite aparte.
+    const legacy = toHTML(agentStatusNode({ state: "tool", detail: "search", locale: "en" }));
+    assert.match(legacy, /z-agent-status__label">Using search</);
+    assert.doesNotMatch(legacy, /z-agent-status__detail/);
+    // En otros estados, `tool` no cambia nada y el detalle sigue aparte.
+    assert.match(
+      toHTML(agentStatusNode({ state: "thinking", tool: "x", detail: "Planning", locale: "en" })),
+      /Thinking<.*__detail">Planning</,
+    );
     const usage = toHTML(
       usageMeterNode({
         used: 192_000,

@@ -100,6 +100,17 @@ export function idsToDepth(nodes: ReadonlyArray<TreeShape>, depth: number, level
   return out;
 }
 
+/** Textos fijos del árbol: el nombre del campo de renombrar y el aviso si falla la carga de una rama. */
+export interface TreeLabels {
+  rename: string;
+  loadError: string;
+}
+
+export const TREE_LABELS: TreeLabels = {
+  rename: "Rename",
+  loadError: "Couldn't load this folder",
+};
+
 /* ---------- Arrastrar y soltar (puntero y teclado) ---------- */
 
 export type DropPosition = "before" | "inside" | "after";

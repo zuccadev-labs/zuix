@@ -1034,6 +1034,10 @@ const messages: LocaleMessages<ZuiMessages> = {
     noMatches: "Keine Treffer",
     actions: "Elemente verschieben",
   },
+  tree: {
+    rename: "Umbenennen",
+    loadError: "Dieser Ordner konnte nicht geladen werden",
+  },
   treeDrag: {
     grabbed: "{name} wird verschoben. Pfeiltasten wählen die Stelle, Eingabe legt ab, Escape bricht ab.",
     before: "Vor {name}",

@@ -82,7 +82,7 @@ import { TIMELINE_LABELS } from "../core/timeline-view";
 import { TRACKER_LABELS } from "../core/tracker";
 import { TRANSFER_LABELS } from "../core/transfer-widget";
 import { TREE_SELECT_LABELS } from "../core/tree-select-widget";
-import { TREE_DRAG_LABELS } from "../core/tree";
+import { TREE_DRAG_LABELS, TREE_LABELS } from "../core/tree";
 import { PRESENCE_LABELS } from "../core/user-presence";
 
 export const messages = {
@@ -171,6 +171,7 @@ export const messages = {
   timeline: TIMELINE_LABELS,
   tracker: TRACKER_LABELS,
   transfer: TRANSFER_LABELS,
+  tree: TREE_LABELS,
   treeDrag: TREE_DRAG_LABELS,
   treeSelect: TREE_SELECT_LABELS,
   typing: TYPING_LABELS,

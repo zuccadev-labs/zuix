@@ -5,6 +5,7 @@ import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import { announce } from "../../core/announcer";
 import {
   TREE_DRAG_LABELS,
+  TREE_LABELS,
   checkStates,
   dropSlots,
   moveNode,
@@ -64,14 +65,14 @@ export interface TreeProps {
   /** F2 o doble clic sobre la etiqueta: campo para renombrar (Intro confirma, Escape cancela). */
   renamable?: boolean;
   onRename?: (id: string, label: string, node: TreeNode) => void;
-  /** Nombre accesible del campo de renombrar. */
+  /** Nombre accesible del campo de renombrar. Por defecto, el del idioma activo (LocaleProvider). */
   renameLabel?: string;
   /**
    * Carga diferida: hijos de una rama con `hasChildren` al expandirla por primera vez. El árbol guarda lo cargado;
    * mientras llega, el nodo lleva aria-busy.
    */
   loadChildren?: (node: TreeNode) => Promise<TreeNode[]>;
-  /** Texto si la carga de una rama falla (se anuncia y la rama se vuelve a cerrar). */
+  /** Texto si la carga de una rama falla (se anuncia y la rama se vuelve a cerrar). Por defecto, el del idioma activo. */
   loadErrorLabel?: string;
   /**
    * Mover nodos: arrastrar con el puntero, o con el teclado Ctrl/⌘+X para cogerlo, ↑/↓ para elegir el sitio, Intro
@@ -129,9 +130,9 @@ export function Tree({
   onCheckedChange,
   renamable,
   onRename,
-  renameLabel = "Rename",
+  renameLabel: ownRenameLabel,
   loadChildren,
-  loadErrorLabel = "Couldn't load this folder",
+  loadErrorLabel: ownLoadErrorLabel,
   draggable,
   onMove,
   canDrop,
@@ -140,7 +141,11 @@ export function Tree({
   className,
 }: TreeProps) {
   const multiple = selectionMode === "multiple";
-  const labels = { ...useLocale().messages("treeDrag", TREE_DRAG_LABELS), ...dragLabels };
+  const { messages } = useLocale();
+  const labels = { ...messages("treeDrag", TREE_DRAG_LABELS), ...dragLabels };
+  const texts = messages("tree", TREE_LABELS);
+  const renameLabel = ownRenameLabel ?? texts.rename;
+  const loadErrorLabel = ownLoadErrorLabel ?? texts.loadError;
   const [ownExpanded, setOwnExpanded] = useState<string[]>(defaultExpanded ?? []);
   const [ownSelected, setOwnSelected] = useState<string | null>(defaultSelected);
   const [ownSelectedIds, setOwnSelectedIds] = useState<string[]>(defaultSelectedIds ?? []);

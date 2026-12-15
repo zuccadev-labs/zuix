@@ -1365,7 +1365,12 @@ export type AgentState = "idle" | "thinking" | "tool" | "waiting" | "error" | "d
 
 export interface AgentStatusProps {
   state?: AgentState;
-  /** Herramienta en uso o detalle. */
+  /**
+   * Nombre de la herramienta en uso, en el estado `tool`: la etiqueta es «Using {tool}» y `detail` va aparte, debajo.
+   * Sin `tool`, el estado `tool` pone `detail` en la etiqueta, como hasta ahora.
+   */
+  tool?: string;
+  /** Detalle del estado: en `tool` sin `tool`, el nombre de la herramienta; si no, una línea aparte. */
   detail?: string;
   /** Desde cuándo (ISO o ms): se muestra la duración. */
   since?: number | string;
@@ -1379,7 +1384,10 @@ export function agentStatusNode(p: AgentStatusProps): VEl {
   const labels = { ...localize("agentStatus", AGENT_STATUS_LABELS), ...p.labels };
   const state = p.state ?? "idle";
   const since = toInstant(p.since ?? null);
-  const text = state === "tool" ? fill(labels.tool, { tool: p.detail ?? "" }) : labels[state];
+  // Con `tool`, la herramienta va en la etiqueta y el detalle (una frase: «Leyendo el contexto») queda aparte.
+  const toolName = p.tool ?? p.detail ?? "";
+  const text = state === "tool" ? fill(labels.tool, { tool: toolName }) : labels[state];
+  const detailApart = p.detail && (state !== "tool" || p.tool !== undefined);
   const active = state === "thinking" || state === "tool";
   return h(
     "span",
@@ -1395,7 +1403,7 @@ export function agentStatusNode(p: AgentStatusProps): VEl {
           ),
     ),
     h("span", { class: "z-agent-status__label" }, text),
-    state !== "tool" && p.detail ? h("span", { class: "z-agent-status__detail" }, p.detail) : null,
+    detailApart ? h("span", { class: "z-agent-status__detail" }, p.detail) : null,
     since !== null && active ? h("span", { class: "z-agent-status__time" }, durationText((p.now ?? Date.now()) - since, p.locale)) : null,
   );
 }

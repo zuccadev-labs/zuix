@@ -4,6 +4,7 @@ import { cx } from "../cx";
 import {
   INSPECTOR_BREAKPOINT,
   RAIL_BREAKPOINT,
+  SHELL_LABELS,
   SIDEBAR_BREAKPOINT,
   adaptivePanel,
   adaptivePanelClasses,
@@ -15,6 +16,7 @@ import { ShellPanelContext } from "./shell-panel-context";
 import { inertProp } from "../react-compat";
 import { ResizeHandle } from "./ResizeHandle";
 import { closestOpenPopover } from "../popover";
+import { useZoutLocale } from "../locale";
 import type { PartAttributes } from "./parts";
 
 /** `useLayoutEffect` en el navegador; en el servidor, `useEffect` (React 18 avisa de un efecto de layout en el servidor). */
@@ -77,6 +79,7 @@ export interface ShellProps {
    * Sirve para cerrar los paneles cuando pasan a cajón o para adaptar los botones que los abren.
    */
   onModeChange?: (modes: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => void;
+  /** Nombre accesible del velo que cierra el cajón. Por defecto, el del idioma activo (LocaleProvider). */
   closeOverlayLabel?: string;
   /** Capas flotantes hermanas del cuerpo (diálogos propios, avisos). */
   overlays?: ReactNode;
@@ -218,7 +221,7 @@ export function Shell({
   railBreakpoint = RAIL_BREAKPOINT,
   onCloseOverlay,
   onModeChange,
-  closeOverlayLabel = "Close panel",
+  closeOverlayLabel: ownCloseOverlayLabel,
   overlays,
   skipLinkLabel,
   mainAs: Main = "main",
@@ -228,6 +231,8 @@ export function Shell({
 }: ShellProps) {
   const [ref, width] = useWidth();
   const mainId = useId();
+  const texts = useZoutLocale().messages("shell", SHELL_LABELS);
+  const closeOverlayLabel = ownCloseOverlayLabel ?? texts.closeOverlay;
   // Con ajustes por clase, el panel se resuelve con la clase de tamaño del shell; sin ellos, con su corte en px.
   const sidebarState = sidebar?.adaptive ? adaptivePanel(width, sidebar.adaptive) : null;
   const inspectorState = inspector?.adaptive ? adaptivePanel(width, inspector.adaptive) : null;
