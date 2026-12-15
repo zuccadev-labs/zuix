@@ -49,6 +49,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `Tree`: el nombre del campo de renombrar y el aviso de una rama que no carga seguían en inglés con cualquier idioma.
   Ahora salen del idioma activo (espacio `tree` de `@zuccadev-labs/zuix-zui/locales/<id>`: «Renombrar», «No se pudo
   cargar esta carpeta»), en React y sin framework. `renameLabel` y `loadErrorLabel` siguen mandando si se pasan.
+- `Gauge` de 240° con aguja: la cifra quedaba centrada sobre el cubo y la aguja la tachaba. Ahora va en el hueco de
+  abajo, entre los dos extremos del arco, por donde la aguja no pasa. En React y sin framework (es la misma hoja).
+- `Terminal`: el foco del campo de órdenes se dibujaba como una caja de esquinas rectas alrededor de la fila del
+  prompt, recortada por el radio de la terminal. Ahora el anillo rodea la terminal entera, separado como el de
+  cualquier campo, y sigue su radio.
 
 ### Documentación
 

@@ -1458,9 +1458,14 @@ a[class*="skipToContent"]:focus {
 /* Dentro de una vista previa manda el CSS de zui. Infima va en la capa `docusaurus.infima`, anterior a las de
    zui: lo que zui no declara (bordes y relleno de tablas, márgenes de listas y títulos…) lo seguiría poniendo
    Infima. Esta subcapa de `docusaurus`, posterior a Infima y anterior a zui, devuelve esos elementos a los
-   valores del navegador; zui sigue ganando en lo que sí declara. */
+   valores del navegador; zui sigue ganando en lo que sí declara.
+   Lo que un ejemplo abre fuera del escenario también es de zui: los popovers, menús, diálogos, cajones, avisos y
+   tooltips del binding de React se montan en `<body>` (o en el `<dialog>` que los contiene), y el modo sin
+   framework lleva a `<body>` sus diálogos de confirmación, sus tooltips y la visita guiada. Esas raíces llevan
+   una clase `z-*`; las del propio sitio (cajón de navegación, paleta de búsqueda) llevan además una `zd-*` y se
+   quedan fuera, porque dentro llevan el menú de Docusaurus, que sí usa Infima. */
 @layer docusaurus.zudocs-preview {
-  :is(.zd-preview__stage, .zd-showcase)
+  :is(.zd-preview__stage, .zd-showcase, body > :is([class^="z-"], [class*=" z-"]):not([class*="zd-"]))
     :is(
       table,
       thead,
