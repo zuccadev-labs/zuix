@@ -18,6 +18,8 @@
 //     a [dir="rtl"]; cada @property deja su valor inicial en una regla normal (Firefox 115 y Safari 15.4 no lo
 //     registran).
 //   - Sin :has() (Firefox 115), los anillos de foco que dependen de él se dibujan con :focus-within.
+//   - Un acento con nombre (`[data-accent]`, en :root o en un descendiente) lleva sus mezclas ya calculadas para
+//     cada marca, tema y preferencia, igual que la raíz.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -239,8 +241,17 @@ export function matchRoot(selector, attrs) {
 export const rootSpecificity = (selector) => (selector.match(/:root|\[[^\]]+\]/g) ?? []).length;
 
 /**
+ * Un acento con nombre se declara en :root y en un descendiente (`:root… [data-accent="x"]`). Los dos llevan los
+ * mismos valores: para calcularlos, el descendiente se lee como si el atributo estuviera en :root.
+ */
+const ACCENT_DESCENDANT = /\s+(\[data-accent="[^"]+"\])$/;
+const asRoot = (selector) => selector.replace(ACCENT_DESCENDANT, "$1");
+
+/**
  * Versión compat de una hoja de tokens. `extra` son variables más que definir en :root (las mezclas de los
  * componentes), como { nombre: valor }. Devuelve el CSS.
+ * Con acentos con nombre (`[data-accent]`), cada mezcla que cambia con el acento se escribe también en
+ * `[data-accent="x"]`, en :root y en un descendiente: allí no se hereda calculada, se vuelve a declarar.
  */
 export function compatTokens(css, extra = {}) {
   const rules = parseTokens(css);
@@ -248,20 +259,28 @@ export function compatTokens(css, extra = {}) {
   for (const [r, rule] of rules.entries()) for (const d of rule.decls) decls.push({ ...d, rule: r, order: decls.length });
   const brands = [...new Set([...css.matchAll(/\[data-brand="([^"]+)"\]/g)].map((m) => m[1]))];
   const themes = [...new Set([...css.matchAll(/\[data-theme="([^"]+)"\]/g)].map((m) => m[1]))];
+  const accents = [...new Set([...css.matchAll(/\[data-accent="([^"]+)"\]/g)].map((m) => m[1]))];
   const flags = [...new Set(rules.map((r) => r.media).filter(Boolean))];
   for (const f of flags) if (!/^\([\w-]+:\s*[\w-]+\)$/.test(f)) fail(`condición @media compuesta: ${f}`);
   const OTHER = "zz-compat";
 
   // Contexto: atributos de :root y condiciones @media que se cumplen. Ganador por propiedad: especificidad y orden.
-  const winners = (brand, theme, on) => {
+  const winners = (brand, theme, on, accent) => {
     const attrs = {};
     if (brand) attrs["data-brand"] = brand;
     if (theme) attrs["data-theme"] = theme;
+    if (accent) attrs["data-accent"] = accent;
     const win = new Map();
     for (const d of decls) {
       const rule = rules[d.rule];
       if (rule.media && !on.has(rule.media)) continue;
-      const spec = Math.max(-1, ...rule.selectors.filter((s) => matchRoot(s, attrs)).map(rootSpecificity));
+      const spec = Math.max(
+        -1,
+        ...rule.selectors
+          .map(asRoot)
+          .filter((s) => matchRoot(s, attrs))
+          .map(rootSpecificity),
+      );
       if (spec < 0) continue;
       const prev = win.get(d.prop);
       if (!prev || spec > prev.spec || (spec === prev.spec && d.order > prev.order)) win.set(d.prop, { ...d, spec });
@@ -271,8 +290,8 @@ export function compatTokens(css, extra = {}) {
   };
   const mixed = new Set([...decls.filter((d) => /color-mix\(/i.test(d.value)).map((d) => d.prop), ...Object.keys(extra)]);
   /** Valor de cada propiedad afectada en un contexto: la mezcla calculada, o el valor declarado si no es una mezcla. */
-  const resolveAll = (brand, theme, on) => {
-    const win = winners(brand, theme, on);
+  const resolveAll = (brand, theme, on, accent) => {
+    const win = winners(brand, theme, on, accent);
     const lookup = (name) => win.get(name)?.value;
     const out = new Map();
     for (const prop of mixed) {
@@ -297,20 +316,31 @@ export function compatTokens(css, extra = {}) {
         ? `[data-theme]${themes.map((x) => `:not([data-theme="${x}"])`).join("")}`
         : `[data-theme="${t}"]`;
   const selectors = [];
-  for (const b of brandList) for (const t of themeList) selectors.push({ b, t, sel: `:root${brandSel(b)}${themeSel(t)}` });
-  const top = Math.max(...selectors.map((s) => rootSpecificity(s.sel)), ...rules.flatMap((r) => r.selectors.map(rootSpecificity)));
-  for (const s of selectors) s.sel += ":root".repeat(top - rootSpecificity(s.sel));
+  for (const a of [undefined, ...accents])
+    for (const b of brandList) for (const t of themeList) selectors.push({ b, t, a, sel: `:root${brandSel(b)}${themeSel(t)}` });
+  const top = Math.max(
+    ...selectors.map((s) => rootSpecificity(s.sel)),
+    ...rules.flatMap((r) => r.selectors.map((x) => rootSpecificity(asRoot(x)))),
+  );
+  // Todas las raíces pesan lo mismo; las de un acento llevan además el atributo, así que ganan a las demás.
+  for (const s of selectors) {
+    s.sel += ":root".repeat(top - rootSpecificity(s.sel));
+    if (s.a) s.sel = [`${s.sel}[data-accent="${s.a}"]`, `${s.sel} [data-accent="${s.a}"]`].join(",\n");
+  }
 
   // Reglas añadidas, de menos a más condiciones: cada una escribe solo lo que no daban ya las anteriores que le aplican.
+  // Para un acento se parte de lo que da :root sin él (es lo que hereda un descendiente).
   const emitted = [];
   for (const combo of combos) {
-    for (const { b, t, sel } of selectors) {
-      const target = resolveAll(b, t, new Set(combo));
-      const current = new Map();
+    for (const { b, t, a, sel } of selectors) {
+      const on = new Set(combo);
+      const target = resolveAll(b, t, on, a);
+      const current = a ? resolveAll(b, t, on) : new Map();
       for (const e of emitted)
-        if (e.b === b && e.t === t && e.combo.every((f) => combo.includes(f))) for (const [k, v] of e.values) current.set(k, v);
+        if (e.b === b && e.t === t && e.a === a && e.combo.every((f) => combo.includes(f)))
+          for (const [k, v] of e.values) current.set(k, v);
       const values = new Map([...target].filter(([k, v]) => current.get(k) !== v));
-      if (values.size) emitted.push({ b, t, combo, sel, values });
+      if (values.size) emitted.push({ b, t, a, combo, sel, values });
     }
   }
 

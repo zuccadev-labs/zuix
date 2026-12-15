@@ -7,6 +7,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- `editor/catalog.json`: el esquema de marca que lleva el catálogo (`tokens.brandSchema`) incluye los acentos con
+  nombre (`accents`) de `@zuccadev-labs/zuix-tokens`.
+
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.

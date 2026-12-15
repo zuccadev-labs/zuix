@@ -45,6 +45,11 @@
     "./css/zutool.compat.css": "./dist/brands/zutool.compat.css",
     "./css/zuccadev.compat.css": "./dist/brands/zuccadev.compat.css",
     "./css/*": "./dist/brands/*",
+    "./fonts/dazlabs.css": "./dist/fonts/dazlabs.css",
+    "./fonts/zenith.css": "./dist/fonts/zenith.css",
+    "./fonts/zutool.css": "./dist/fonts/zutool.css",
+    "./fonts/zuccadev.css": "./dist/fonts/zuccadev.css",
+    "./fonts/*": "./dist/fonts/*",
     "./compat/*": "./dist/compat/*"
   },
   "scripts": {
@@ -68,5 +73,14 @@
   },
   "sideEffects": [
     "**/*.css"
-  ]
+  ],
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1"
+  }
 }

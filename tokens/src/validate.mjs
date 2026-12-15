@@ -1,131 +1,44 @@
-// Verifica el contraste de cada marca y tema (WCAG 2.2). Código de salida 1 si algo no llega a su mínimo.
-//   1. Matriz del contrato: cada token de texto sobre cada superficie (1.4.3, 4.5:1) y el texto de `canvas`.
-//   2. Pares declarados en src/base.json (`contrast.pairs`).
-//   3. Pares reales: los que usan las hojas de zui y zout (se leen de ../zui y ../zout si están; fuera del
-//      monorepo este paso se omite). Texto 4.5:1; gráficos (iconos, indicadores) 3:1 (1.4.11).
-//   4. No texto (1.4.11, 3:1): bordes de control e indicador de foco frente a la superficie que los rodea.
-// Las superficies translúcidas se componen sobre el fondo de aplicación, incluidos los extremos de su degradado
-// (cota conservadora). Un par que falla y depende de otra hoja se anota en src/contrast-baseline.json con su
-// motivo: no rompe la generación y se lista como pendiente; cuando deja de fallar, un aviso pide quitarlo de ahí.
+// Verifica el contraste de cada marca y tema (WCAG 2.2), y de cada acento con nombre de una marca. Código de
+// salida 1 si algo no llega a su mínimo. Qué se mide y cómo: src/contrast.mjs. Un par que falla y depende de
+// otra hoja se anota en src/contrast-baseline.json con su motivo: no rompe la generación y se lista como
+// pendiente; cuando deja de fallar, un aviso pide quitarlo de ahí.
 // Uso: node src/validate.mjs [--verbose] [--json]
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAll, expandToken } from "./build.mjs";
-import { canvasCandidates, contrast, flatten, over, parseColor, toHex } from "./color.mjs";
-import { extractUses, parseRules } from "./pairs.mjs";
+import { toHex } from "./color.mjs";
+import { loadUses, measure } from "./contrast.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const verbose = process.argv.includes("--verbose");
 const asJson = process.argv.includes("--json");
-const { base, brands } = loadAll();
+const { base, brands, accents } = loadAll();
 const spec = base.contrast;
 const baselineFile = join(root, "src/contrast-baseline.json");
 const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, "utf8")).pending : [];
 const THEMES = ["dark", "light"];
 
-// Hojas de los componentes y del tema del sitio de documentación, si este paquete está dentro del monorepo.
-const sheets = [];
-for (const [pkg, dir] of [
-  ["zui", "zui/src/styles"],
-  ["zout", "zout/src/styles"],
-  ["zudocs", "zudocs/src/css"],
-]) {
-  const abs = join(root, "..", dir);
-  if (!existsSync(abs)) continue;
-  for (const f of readdirSync(abs)
-    .filter((f) => f.endsWith(".css"))
-    .sort())
-    sheets.push({ pkg, file: `${dir}/${f}`, css: readFileSync(join(abs, f), "utf8") });
-}
-const rules = sheets.flatMap((s) => parseRules(s.css, s.file));
 const isToken = (name) => brands.some((b) => THEMES.some((t) => expandToken(name, b, t) != null));
-const uses = extractUses(rules, isToken);
-const ignored = (u) => spec.ignore.find((i) => u.selector.includes(i.selector) && (!i.fg || i.fg === u.fg));
+const { sheets, uses } = loadUses(root, isToken);
 
 const failures = []; // { where, what, ratio, min, key? }
 const report = []; // filas para --verbose / --json
 let checked = 0;
 
-for (const brand of brands) {
-  for (const theme of THEMES) {
-    const where = `${brand.name}/${theme}`;
-    const color = (name) => {
-      const v = expandToken(name, brand, theme);
-      return v == null ? null : parseColor(v);
-    };
-    const need = (name) => {
-      const c = color(name);
-      if (!c) throw new Error(`${where}: "${name}" no se resuelve a un color (${expandToken(name, brand, theme)})`);
-      return c;
-    };
-    const canvas = canvasCandidates(need("canvas"), expandToken("canvas-gradient", brand, theme));
-    // Cada superficie: lista de colores opacos posibles (uno por candidato de fondo de aplicación).
-    const surfaces = {};
-    for (const [name, s] of Object.entries(spec.surfaces)) {
-      const bottoms = s.over === "canvas" ? canvas : [null];
-      surfaces[name] = bottoms.map((b) => flatten([...(b ? [b] : []), ...s.layers.map(need)]));
-    }
-    /** Peor contraste de `fg` (y su fondo propio opcional) sobre una lista de fondos opacos. */
-    const worst = (fg, own, backs) => {
-      let min = Infinity,
-        at = null;
-      for (const back of backs) {
-        const bg = own ? over(own, back) : back;
-        const r = contrast(over(fg, bg), bg);
-        if (r < min) {
-          min = r;
-          at = bg;
-        }
-      }
-      return { ratio: min, bg: at };
-    };
-    const check = (what, ratio, min, extra = {}) => {
-      checked += 1;
-      const row = { where, what, ratio: Math.round(ratio * 100) / 100, min, ...extra };
-      report.push(row);
-      if (ratio < min) failures.push(row);
-    };
-
-    // 1. Matriz del contrato.
-    for (const token of spec.text)
-      for (const [name, backs] of Object.entries(surfaces)) check(`${token} sobre ${name}`, worst(need(token), null, backs).ratio, 4.5);
-    for (const token of spec.canvasText) check(`${token} sobre canvas`, worst(need(token), null, canvas).ratio, 4.5);
-    // 2. Pares declarados.
-    for (const pair of spec.pairs) {
-      const bg = need(pair.bg);
-      const backs = bg[3] < 1 ? Object.values(surfaces).flat() : [bg];
-      check(`${pair.fg} sobre ${pair.bg}`, worst(need(pair.fg), bg[3] < 1 ? bg : null, backs).ratio, pair.min);
-    }
-    // 3. Pares reales de las hojas.
-    const allSurfaces = Object.values(surfaces).flat();
-    for (const u of uses.text) {
-      if (ignored(u)) continue;
-      const fg = color(u.fg),
-        own = u.bg ? color(u.bg) : null;
-      if (!fg || (u.bg && !own)) continue; // no es un color (p. ej. un degradado): fuera de esta medida
-      const onCanvas = spec.canvasText.includes(u.fg);
-      if (!u.bg && !onCanvas && spec.text.includes(u.fg)) continue; // ya medido en la matriz
-      const backs = own && own[3] === 1 ? [own] : onCanvas ? canvas : allSurfaces;
-      const pkg = u.file.split("/")[0];
-      check(
-        `${u.fg} sobre ${u.bg ?? "la superficie"} · ${u.selector}`,
-        worst(fg, own && own[3] < 1 ? own : null, backs).ratio,
-        u.graphic ? 3 : 4.5,
-        { key: `${pkg}:${u.fg}/${u.bg ?? "*"}`, file: u.file },
-      );
-    }
-    // 4. No texto: bordes de control e indicador de foco, frente a la superficie que los rodea.
-    for (const token of spec.nonText) check(`${token} (no texto) frente a la superficie`, worst(need(token), null, allSurfaces).ratio, 3);
-    for (const u of uses.borders) {
-      if (spec.nonText.includes(u.border)) continue;
-      check(`${u.border} (borde) · ${u.selector}`, worst(need(u.border), null, allSurfaces).ratio, 3, {
-        key: `${u.file.split("/")[0]}:${u.border}/border`,
-        file: u.file,
-      });
-    }
-    if (verbose && !asJson) console.log(`${where}: canvas ${canvas.map(toHex).join(" ")}`);
+// Cada marca en cada tema y, con ella, cada acento con nombre que declara (la marca con ese acento aplicado).
+const targets = [
+  ...brands.flatMap((brand) => THEMES.map((theme) => ({ brand, theme, where: `${brand.name}/${theme}` }))),
+  ...accents.flatMap((a) => THEMES.map((theme) => ({ brand: a.variants[theme], theme, where: `${a.brand.name}·${a.name}/${theme}` }))),
+];
+for (const { brand, theme, where } of targets) {
+  const { rows, canvas } = measure({ spec, expand: (name) => expandToken(name, brand, theme), uses, where });
+  for (const row of rows) {
+    checked += 1;
+    report.push(row);
+    if (row.ratio < row.min) failures.push(row);
   }
+  if (verbose && !asJson) console.log(`${where}: canvas ${canvas.map(toHex).join(" ")}`);
 }
 
 // Pendientes conocidos (otra hoja tiene que cambiar) frente a fallos nuevos.
@@ -155,7 +68,7 @@ if (asJson) {
     return [...by].map(([what, e]) => `  ${what} (mín. ${e.min}): ${e.rows.join(" · ")}`).join("\n");
   };
   console.log(
-    `contraste: ${checked} comprobaciones en ${brands.length} marcas × ${THEMES.length} temas · ${uses.text.length} usos de texto y ${uses.borders.length} bordes de control leídos de ${sheets.length} hojas${sheets.length ? "" : " (fuera del monorepo: solo el contrato de tokens)"}`,
+    `contraste: ${checked} comprobaciones en ${brands.length} marcas${accents.length ? ` y ${accents.length} acentos con nombre` : ""} × ${THEMES.length} temas · ${uses.text.length} usos de texto y ${uses.borders.length} bordes de control leídos de ${sheets.length} hojas${sheets.length ? "" : " (fuera del monorepo: solo el contrato de tokens)"}`,
   );
   if (pending.length) {
     console.log(`\n– ${new Set(pending.map((p) => p.key)).size} pares pendientes, anotados en src/contrast-baseline.json:`);

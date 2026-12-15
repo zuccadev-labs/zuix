@@ -31,6 +31,8 @@ const COVERED = [
   "tokens/src/color.mjs",
   "tokens/src/schema.mjs",
   "tokens/src/pairs.mjs",
+  "tokens/src/contrast.mjs",
+  "tokens/src/fonts.mjs",
   "tools/version.mjs",
   "tools/build.mjs",
   "tools/audit.mjs",

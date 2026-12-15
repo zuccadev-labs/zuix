@@ -34,6 +34,11 @@
       "description": "Sobrescribe tokens de componente. Rara vez necesario.",
       "additionalProperties": { "type": "string" }
     },
+    "accents": {
+      "type": "object",
+      "description": "Acentos con nombre: otro color de acento para una aplicación o una zona de la página, con data-accent=\"<nombre>\" en <html> o en un contenedor. El nombre cumple ^[a-z][a-z0-9-]*$. El build deriva el resto de la familia del acento con las fórmulas de la marca, elige fg-on-accent y mide el contraste como el del acento principal: si no llega, falla.",
+      "additionalProperties": { "$ref": "#/$defs/accent" }
+    },
     "themes": {
       "type": "object",
       "required": ["dark", "light"],
@@ -45,6 +50,39 @@
     }
   },
   "$defs": {
+    "accent": {
+      "type": "object",
+      "required": ["dark", "light"],
+      "additionalProperties": false,
+      "properties": {
+        "dark": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Color del acento en el tema oscuro: un color literal o {p.primitivo}."
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Color del acento en el tema claro: un color literal o {p.primitivo}."
+        },
+        "solid": {
+          "$ref": "#/$defs/accentOverride",
+          "description": "accent-solid propio por tema, cuando el derivado no llega a 4.5:1 con fg-on-accent (un acento claro en el tema oscuro)."
+        },
+        "text": {
+          "$ref": "#/$defs/accentOverride",
+          "description": "accent-text propio por tema, cuando el derivado no llega a 4.5:1 sobre las superficies."
+        }
+      }
+    },
+    "accentOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dark": { "type": "string", "minLength": 1 },
+        "light": { "type": "string", "minLength": 1 }
+      }
+    },
     "theme": {
       "type": "object",
       "required": [

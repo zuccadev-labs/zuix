@@ -7,6 +7,20 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- Acentos con nombre: una marca declara `"accents": { "<nombre>": { "dark", "light" } }` (color literal o
+  `{p.primitivo}`, con `solid` y `text` opcionales por tema) y la aplicación lo elige con `data-accent="<nombre>"`
+  en `<html>` o en un contenedor. El build genera un bloque `[data-accent]` por acento y tema que redeclara todos los
+  tokens que dependen del acento (la familia `accent-*`, `fg-on-accent`, `focus-ring`, `button-primary-*`,
+  `button-tonal-*`, `card-hue`, `calendar-now`, `heatmap-*`…), así que funciona también en un descendiente.
+  `fg-on-accent` se elige entre el de la marca, blanco y el `fg` oscuro de la marca. El contraste de cada acento se
+  mide con los mismos pares que el acento principal y el build falla si no llega. Esquema de marca, `tokens.json`
+  (`brands.<marca>.accents`) y validación al día; ninguna marca incluida declara acentos todavía.
+- Hoja de fuentes por marca: `fonts/<marca>.css` (entradas `./fonts/dazlabs.css`, `./fonts/zenith.css`,
+  `./fonts/zutool.css`, `./fonts/zuccadev.css` y `./fonts/*`), con los `@font-face` de la primera familia de cada pila
+  (texto, titulares si es otra, código). `.woff2` variables de `@fontsource-variable` 5.3 dentro del paquete
+  (`dist/fonts/files/`), subconjuntos latin y latin-ext con su `unicode-range`, `font-display: swap` y la licencia
+  SIL OFL 1.1 de cada familia en `dist/fonts/licenses/`. Opcional: sin importarla todo sigue como antes.
+
 - Tokens de `ThemeSwitch` (nivel componente): `theme-switch-duration` (dos veces `duration-slow`) y los colores de
   cada tema que dibuja el interruptor, fijos con independencia del tema de la página: `theme-switch-night-track`,
   `-night-thumb`, `-night-ink`, `-night-glow` (índigo) y `theme-switch-day-track`, `-day-thumb`, `-day-ink`,

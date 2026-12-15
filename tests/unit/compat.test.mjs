@@ -194,6 +194,43 @@ describe("tools/compat.mjs: piezas", () => {
     assert.throws(() => compatTokens(":root { --x: color-mix(in srgb, var(--nada) 10%, red); }"), /no tiene valor/);
   });
 
+  test("compatTokens: un acento con nombre redeclara sus mezclas en :root y en un descendiente", () => {
+    const css = `:root, :root[data-theme="dark"] { --fg: #ffffff; --accent: #ff0000; --soft: color-mix(in srgb, var(--accent) 50%, var(--fg)); --line: color-mix(in srgb, var(--fg) 50%, black); }
+:root[data-theme="light"] { --fg: #000000; --accent: #0000ff; }
+:root[data-accent="x"],
+:root [data-accent="x"] { --accent: #00ff00; --soft: color-mix(in srgb, var(--accent) 50%, var(--fg)); }
+:root[data-theme="light"][data-accent="x"],
+:root[data-theme="light"] [data-accent="x"] { --accent: #008000; --soft: color-mix(in srgb, var(--accent) 50%, var(--fg)); }`;
+    const out = compatTokens(css, { "--z-compat-a": "color-mix(in srgb, var(--accent) 10%, transparent)" });
+    assert.doesNotMatch(out, /color-mix/);
+    const parsed = parseTokens(out);
+    /** Valor que gana en el elemento: en :root con esos atributos o, con `descendant`, en el descendiente con data-accent. */
+    const value = (attrs, prop, descendant = false) => {
+      let best = null;
+      for (const [order, rule] of parsed.entries()) {
+        const fits = rule.selectors.filter((s) => {
+          const isDescendant = / \[data-accent="[^"]+"\]$/.test(s);
+          if (isDescendant !== descendant) return false;
+          return matchRoot(s.replace(/ (\[data-accent="[^"]+"\])$/, "$1"), attrs);
+        });
+        const spec = Math.max(-1, ...fits.map(rootSpecificity));
+        if (spec < 0) continue;
+        for (const d of rule.decls)
+          if (d.prop === prop && (!best || spec > best.spec || (spec === best.spec && order >= best.order)))
+            best = { spec, order, value: d.value };
+      }
+      return best?.value;
+    };
+    assert.equal(value({}, "--soft"), "#ff8080");
+    assert.equal(value({ "data-accent": "x" }, "--soft"), "#80ff80");
+    assert.equal(value({ "data-accent": "x" }, "--soft", true), "#80ff80", "descendiente");
+    assert.equal(value({ "data-theme": "light", "data-accent": "x" }, "--soft", true), "#004000");
+    assert.equal(value({ "data-accent": "x" }, "--z-compat-a", true), "#00ff001a");
+    // Lo que no depende del acento no se repite en el bloque del acento: el descendiente lo hereda.
+    assert.equal(value({ "data-accent": "x" }, "--line", true), undefined);
+    assert.equal(value({}, "--line"), "gray");
+  });
+
   test("hoistMixes: mezcla de tokens a variable de :root; mezcla de una variable local, junto a cada asignación", () => {
     const globals = new Set(["--z-accent", "--z-danger", "--z-fg"]);
     const locals = new Set(["--tone", "--k"]);
