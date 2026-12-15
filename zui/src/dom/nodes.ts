@@ -195,6 +195,8 @@ function mount(root: HTMLElement): Mounted {
     viewport: props.viewport,
     minZoom: num(root.dataset.minZoom),
     maxZoom: num(root.dataset.maxZoom),
+    fitMinZoom: num(root.dataset.fitMinZoom),
+    fitMaxZoom: num(root.dataset.fitMaxZoom),
     snap: snapAttr === "false" ? false : (num(snapAttr) ?? 16),
     readOnly: yes(root.dataset.readonly),
     edgeType: (root.dataset.edgeType as GraphEdge["type"]) || undefined,

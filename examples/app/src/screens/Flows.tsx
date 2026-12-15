@@ -111,6 +111,23 @@ function bigGraph(count: number): { nodes: GraphNode[]; edges: GraphEdge[] } {
   return { nodes, edges };
 }
 
+/** Dos pasos para el lienzo que llena su caja: encuadrados, no pasan del 100 %. */
+const FILL_NODES: GraphNode[] = [
+  {
+    id: "draft",
+    position: { x: 0, y: 0 },
+    data: { label: "Draft", icon: "pencil-square" },
+    ports: [port("out", "source", "json", undefined, "right")],
+  },
+  {
+    id: "publish",
+    position: { x: 320, y: 0 },
+    data: { label: "Publish", icon: "globe-alt" },
+    ports: [port("in", "target", "json", undefined, "left")],
+  },
+];
+const FILL_EDGES: GraphEdge[] = [{ id: "fill-e1", source: "draft", sourcePort: "out", target: "publish", targetPort: "in" }];
+
 export function Flows() {
   const canvas = useRef<NodeCanvasHandle>(null);
   const [nodes, setNodes] = useState(FLOW_NODES);
@@ -235,6 +252,12 @@ export function Flows() {
             />
           ) : null}
         </Stack>
+      </PageSection>
+      <PageSection title="Fills its box">
+        <div className="app-flow-fill" data-testid="f-fill">
+          <span className="app-muted">The canvas takes the height left in this 360 px column.</span>
+          <NodeCanvas id="flow-fill" aria-label="Two steps" defaultNodes={FILL_NODES} defaultEdges={FILL_EDGES} minimap={false} />
+        </div>
       </PageSection>
     </Page>
   );
