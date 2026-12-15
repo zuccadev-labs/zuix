@@ -11,6 +11,18 @@ export interface KanbanLabel {
 export interface KanbanPerson {
   name: string;
   avatar?: string;
+  /** Persona o agente. Un agente se pinta con avatar cuadrado y su icono, y el lector lo dice. Por defecto, persona. */
+  kind?: "person" | "agent";
+}
+
+/** Estado de una tarjeta (de ejecución, de revisión): insignia arriba de la tarjeta, distinta de las etiquetas. */
+export interface KanbanStatus {
+  text: string;
+  tone?: KanbanLabel["tone"];
+  /** Nombre de un icono registrado en zicon. */
+  icon?: string;
+  /** En marcha (un agente trabajando): un indicador de actividad en lugar del icono. */
+  busy?: boolean;
 }
 
 export interface KanbanCard {
@@ -24,6 +36,8 @@ export interface KanbanCard {
   dueISO?: string;
   /** Prioridad, dicha con texto e icono. */
   priority?: "low" | "medium" | "high" | "urgent";
+  /** Estado, como insignia arriba de la tarjeta. */
+  status?: KanbanStatus;
 }
 
 export interface KanbanColumn {
@@ -102,6 +116,38 @@ export function neighborCard(columns: readonly KanbanColumn[], cardId: string, k
   return null;
 }
 
+/** Mueve una columna a la posición `index` (acotada). Sin la columna, devuelve las mismas columnas. */
+export function moveColumn(columns: readonly KanbanColumn[], columnId: string, index: number): KanbanColumn[] {
+  const from = columns.findIndex((col) => col.id === columnId);
+  if (from < 0) return [...columns];
+  const rest = columns.filter((col) => col.id !== columnId);
+  const at = Math.max(0, Math.min(rest.length, Math.round(index)));
+  rest.splice(at, 0, columns[from]!);
+  return rest;
+}
+
+/**
+ * Posición de destino de una columna cogida con el teclado: una a la izquierda o a la derecha (en RTL al revés), o al
+ * principio y al final con Inicio y Fin. `null` si no se mueve.
+ */
+export function columnKeyTarget(columns: readonly KanbanColumn[], columnId: string, key: string, rtl = false): number | null {
+  const at = columns.findIndex((col) => col.id === columnId);
+  if (at < 0) return null;
+  const last = columns.length - 1;
+  if (key === "Home") return at > 0 ? 0 : null;
+  if (key === "End") return at < last ? last : null;
+  const step = key === "ArrowRight" ? (rtl ? -1 : 1) : key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
+  if (!step) return null;
+  const to = at + step;
+  return to < 0 || to > last ? null : to;
+}
+
+/** Cambia el título de una columna. Un título vacío (o solo espacios) no cambia nada. */
+export function renameColumn(columns: readonly KanbanColumn[], columnId: string, title: string): KanbanColumn[] {
+  const text = title.trim();
+  return columns.map((col) => (col.id === columnId && text ? { ...col, title: text } : col));
+}
+
 /** Índice de inserción en una lista según la coordenada del puntero y los centros de las tarjetas (sin la arrastrada). */
 export function dropIndexAt(pointer: number, centers: readonly number[]): number {
   const i = centers.findIndex((c) => pointer < c);
@@ -136,6 +182,20 @@ export interface KanbanLabels {
   due: string;
   /** «Assigned to {names}» */
   assigned: string;
+  /** Nombre de un agente en la lista de asignados: «{name} (agent)». */
+  agent: string;
+  /** Asa de una columna: «Move column {column}». */
+  moveColumn: string;
+  /** «{column} grabbed, position {position} of {total}. Arrows move it, Enter or Space drops it, Escape cancels.» */
+  columnGrabbed: string;
+  /** «{column} moved to position {position} of {total}» */
+  columnMoved: string;
+  /** «{column} returned to position {position}» */
+  columnCancelled: string;
+  /** Título de una columna que se puede renombrar: «Rename column {column}». */
+  renameColumn: string;
+  /** Campo del nombre al renombrar: «Column name». */
+  columnName: string;
 }
 
 export const KANBAN_LABELS: KanbanLabels = {
@@ -154,6 +214,13 @@ export const KANBAN_LABELS: KanbanLabels = {
   urgent: "Urgent",
   due: "Due {date}",
   assigned: "Assigned to {names}",
+  agent: "{name} (agent)",
+  moveColumn: "Move column {column}",
+  columnGrabbed: "{column} grabbed, position {position} of {total}. Arrows move it, Enter or Space drops it, Escape cancels.",
+  columnMoved: "{column} moved to position {position} of {total}",
+  columnCancelled: "{column} returned to position {position}",
+  renameColumn: "Rename column {column}",
+  columnName: "Column name",
 };
 
 const put = (t: string, v: Record<string, string | number>) => format(t, v, { missing: () => "" });
@@ -164,4 +231,11 @@ export function placeText(columns: readonly KanbanColumn[], cardId: string, temp
   if (!at) return "";
   const col = columns[at.column]!;
   return put(template, { card: col.cards[at.index]!.title, column: col.title, position: at.index + 1, total: col.cards.length });
+}
+
+/** Frase de posición de una columna en el tablero, con la plantilla dada. */
+export function columnPlaceText(columns: readonly KanbanColumn[], columnId: string, template: string): string {
+  const at = columns.findIndex((col) => col.id === columnId);
+  if (at < 0) return "";
+  return put(template, { column: columns[at]!.title, position: at + 1, total: columns.length });
 }
