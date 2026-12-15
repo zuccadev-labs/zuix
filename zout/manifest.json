@@ -2616,7 +2616,7 @@
     {
      "name": "sidebar",
      "type": "ShellPanel",
-     "description": "{ content, label, open?, mode?: 'auto'|'docked'|'overlay', width?, minWidth?, maxWidth?, defaultWidth?, onResize?, resizeLabel?, adaptive? }. `adaptive`: ajustes por clase de tamaño del shell; `variant` docked, drawer o rail (acoplado y plegado a iconos), y `hidden`. Con ellos el panel ignora `mode` y el corte en px."
+     "description": "{ content, label, open?, onOpenChange?, mode?: 'auto'|'docked'|'overlay', width?, minWidth?, maxWidth?, defaultWidth?, onResize?, resizeLabel?, adaptive? }. `adaptive`: ajustes por clase de tamaño del shell; `variant` docked, drawer o rail (acoplado y plegado a iconos), y `hidden`. Con ellos el panel ignora `mode` y el corte en px."
     },
     {
      "name": "inspector",
@@ -2653,12 +2653,18 @@
     {
      "name": "onCloseOverlay",
      "type": "() => void",
-     "description": "Cierra el cajón abierto (velo o Escape)."
+     "description": "Cierra el cajón abierto (velo o Escape). El panel en cajón recibe además `onOpenChange(false)`."
     },
     {
      "name": "onModeChange",
      "type": "(modes: { sidebar: \"docked\" | \"overlay\"; inspector: \"docked\" | \"overlay\" }) => void",
-     "description": "Avisa del modo que corresponde a cada panel según el ancho medido, esté abierto o no. Sirve para cerrar los paneles cuando pasan a cajón."
+     "description": "Avisa del modo que corresponde a cada panel según el ancho medido, esté abierto o no. Sirve para adaptar los botones que abren los paneles."
+    },
+    {
+     "name": "closeWhenOverlay",
+     "type": "boolean",
+     "default": false,
+     "description": "Un panel que pasa a cajón se cierra (también al medir por primera vez) y, al volver a caber, recupera cómo estaba acoplado. Vale para los dos paneles. Con `open` controlado, el Shell lo pide con `onOpenChange(false)` al pasar a cajón y con `onOpenChange` y el estado acoplado al volver; sin `open`, lo lleva él. En el modo DOM es el comportamiento por defecto (`preventDefault()` en `z:modechange` lo desactiva)."
     },
     {
      "name": "closeOverlayLabel",
@@ -2747,7 +2753,7 @@
    "examples": [
     {
      "title": "Aplicación con rail, sidebar e inspector",
-     "code": "<Shell\n  rail={<Rail><RailItem icon=\"home\" label=\"Home\" active /><RailItem icon=\"gear\" label=\"Settings\" /></Rail>}\n  sidebar={{ label: \"Navigation\", open: sidebarOpen, content: <Sidebar><SidebarSection title=\"Projects\" count={3}>…</SidebarSection></Sidebar> }}\n  inspector={{ label: \"Details\", open: detailsOpen, content: <SidePanel title=\"Details\">…</SidePanel> }}\n  onCloseOverlay={closePanels}\n>\n  <Page header={<PageHeader title=\"Overview\" />}>…</Page>\n</Shell>"
+     "code": "<Shell\n  rail={<Rail><RailItem icon=\"home\" label=\"Home\" active /><RailItem icon=\"gear\" label=\"Settings\" /></Rail>}\n  sidebar={{ label: \"Navigation\", open: sidebarOpen, onOpenChange: setSidebarOpen, content: <Sidebar><SidebarSection title=\"Projects\" count={3}>…</SidebarSection></Sidebar> }}\n  inspector={{ label: \"Details\", open: detailsOpen, onOpenChange: setDetailsOpen, content: <SidePanel title=\"Details\">…</SidePanel> }}\n  closeWhenOverlay\n>\n  <Page header={<PageHeader title=\"Overview\" />}>…</Page>\n</Shell>"
     }
    ],
    "behavior": "dom",

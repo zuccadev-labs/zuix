@@ -72,6 +72,8 @@ const initialScreen: ScreenId = (() => {
 const initialTheme: Theme = params.get("theme") === "light" ? "light" : "dark";
 const initialBrand: Brand = params.get("brand") === "zutool" ? "zutool" : "dazlabs";
 
+const uncontrolledInspector = params.get("inspector") === "uncontrolled";
+
 // Ancho inicial de la sidebar (el del token `sidebar-width`); el usuario puede cambiarlo con el tirador.
 const SIDEBAR_WIDTH = 224;
 
@@ -105,24 +107,9 @@ export function App() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  // Un panel que pasa a cajón se cierra: en pantallas estrechas no debe tapar el contenido al cargar.
-  const onModeChange = useCallback((next: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => {
-    setModes((previous) => {
-      if (next.sidebar === "overlay" && previous?.sidebar !== "overlay") setSidebarOpen(false);
-      if (next.inspector === "overlay" && previous?.inspector !== "overlay") setInspectorOpen(false);
-      if (next.sidebar === "docked" && previous?.sidebar === "overlay") setSidebarOpen(true);
-      if (next.inspector === "docked" && previous?.inspector === "overlay") setInspectorOpen(true);
-      return next;
-    });
-  }, []);
-
-  const closeOverlays = useCallback(() => {
-    setModes((current) => {
-      if (current?.sidebar === "overlay") setSidebarOpen(false);
-      if (current?.inspector === "overlay") setInspectorOpen(false);
-      return current;
-    });
-  }, []);
+  // Los modos sirven para los botones (abrir un cajón cierra el otro); cerrar los paneles al pasar a cajón y
+  // recuperarlos al volver a caber lo hace el Shell con `closeWhenOverlay`.
+  const onModeChange = useCallback((next: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => setModes(next), []);
 
   const navigate = useCallback((id: ScreenId) => {
     setTabs((list) => (list.includes(id) ? list : [...list, id]));
@@ -280,7 +267,8 @@ export function App() {
       // ?skip=1: enlace «saltar al contenido» (lo recorre tests/browser).
       skipLinkLabel={params.get("skip") === "1" ? "Skip to content" : undefined}
       surface={active === "editor" || active === "chat" ? "none" : "glass"}
-      onCloseOverlay={closeOverlays}
+      // ?closeWhenOverlay=0: los paneles no se cierran al pasar a cajón (lo recorre tests/browser).
+      closeWhenOverlay={params.get("closeWhenOverlay") !== "0"}
       onModeChange={onModeChange}
       titlebar={
         <TitleBar
@@ -384,6 +372,7 @@ export function App() {
       sidebar={{
         label: "Navigation",
         open: sidebarOpen,
+        onOpenChange: setSidebarOpen,
         width: sidebarWidth,
         minWidth: 180,
         maxWidth: 360,
@@ -435,7 +424,10 @@ export function App() {
       inspector={{
         label: "Details",
         // Chat y asistente ocupan el ancho: traen sus propios paneles de detalles.
-        open: inspectorOpen && active !== "chat" && active !== "assistant",
+        // ?inspector=uncontrolled: sin `open`, el estado lo lleva el Shell; `onOpenChange` solo lo refleja en el botón
+        // (lo recorre tests/browser).
+        open: uncontrolledInspector ? undefined : inspectorOpen && active !== "chat" && active !== "assistant",
+        onOpenChange: setInspectorOpen,
         content: (
           <SidePanel
             title={project.name}

@@ -81,13 +81,23 @@ Sin él, el documento entero se desplaza y la `Sidebar` se estira con el conteni
 
 No hay que programarlo. Con `mode: "auto"` (por defecto) la sidebar pasa a cajón cuando el shell mide
 menos de 880 px y el inspector cuando mide menos de 1180 px. La pantalla solo gestiona si están abiertos
-y pasa `onCloseOverlay`.
+y pasa `onOpenChange` en cada panel (el velo y Escape lo llaman con `false`).
 
 ### Paneles en cajón
 
-`Shell` avisa con `onModeChange({ sidebar, inspector })` cuando un panel pasa de acoplado a cajón. La
-aplicación lo usa para no arrancar con cajones abiertos en pantallas estrechas y para cerrar uno al
-abrir otro.
+Pasa `closeWhenOverlay` al `Shell` y `onOpenChange` a cada panel: un panel que pasa a cajón se cierra,
+también al cargar en una pantalla estrecha, y al volver a caber recupera cómo estaba. No lo reproduzcas con
+`onModeChange`; úsalo solo para adaptar los botones, por ejemplo para cerrar un cajón al abrir el otro.
+
+```tsx
+<Shell
+  closeWhenOverlay
+  sidebar={{ label: "Navigation", open: navOpen, onOpenChange: setNavOpen, content: <Sidebar>…</Sidebar> }}
+  inspector={{ label: "Details", open: detailsOpen, onOpenChange: setDetailsOpen, content: <SidePanel title="Details">…</SidePanel> }}
+>
+  …
+</Shell>
+```
 
 ### Acción con carga
 

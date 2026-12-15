@@ -5,6 +5,15 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `Shell`: `closeWhenOverlay` (por defecto `false`). Un panel que pasa a cajón se cierra, también al medir por
+  primera vez, y al volver a caber recupera cómo estaba acoplado, como ya hacía el modo sin framework. Vale para la
+  sidebar y el inspector. Lo que antes se hacía a mano con `onModeChange`.
+- `ShellPanel.onOpenChange`: el `Shell` pide por ahí abrir o cerrar un panel controlado. Lo llama
+  `closeWhenOverlay` al cambiar de modo, y el velo y Escape con `false` al cerrar el cajón (además de
+  `onCloseOverlay`). Sin `open`, el panel lo lleva el propio `Shell` cuando hay `closeWhenOverlay`.
+
 ### Cambiado
 
 - `Page`: sin `label`, el nombre accesible de su región desplazable sigue el idioma de `LocaleProvider` (clave
