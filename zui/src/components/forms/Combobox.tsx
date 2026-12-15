@@ -2,6 +2,8 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type KeyboardEvent, type Ref, type UIEvent } from "react";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import type { AsyncLoader } from "../../core/async-options";
+import { COMBOBOX_LABELS, rememberChoices, resolveChoices, toggleValue } from "../../core/combobox";
+import { format } from "../../core/locale";
 import { fold } from "../../core/search";
 import { wantsVirtual } from "../../core/virtual";
 import { cx } from "../../cx";
@@ -14,6 +16,7 @@ import { Popup, Portal, rectOf } from "../../primitives/popup";
 import { useMergedRef } from "../../refs";
 import { useFieldControl } from "./Field";
 import { withRef } from "../../react-compat";
+import { useLocale } from "../../locale";
 
 export interface ComboboxOption {
   value: string;
@@ -53,6 +56,11 @@ interface ComboboxBase {
   virtualize?: boolean | number;
   /** Texto escrito por la persona. Para cargar opciones de forma asíncrona. */
   onInputChange?: (text: string) => void;
+  /**
+   * Opciones de los valores elegidos que quizá no estén en `options` (búsqueda remota, formulario de edición): dan
+   * la etiqueta y el icono de la selección. Las elegidas desde la lista se recuerdan solas.
+   */
+  selectedOptions?: ReadonlyArray<ComboboxOption>;
   /**
    * Filtrado local. Por defecto compara la etiqueta sin mayúsculas ni acentos.
    * `false` lo desactiva (las opciones ya llegan filtradas del servidor).
@@ -132,19 +140,20 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
     loadOptions,
     debounce,
     minQueryLength,
-    errorText = "Couldn't load the options",
-    retryLabel = "Retry",
-    loadingMoreText = "Loading more",
+    errorText: errorTextProp,
+    retryLabel: retryLabelProp,
+    loadingMoreText: loadingMoreTextProp,
     virtualize,
     onInputChange,
     filter: filterProp = true,
     loading: loadingProp,
-    loadingText = "Loading",
-    emptyText = "No results",
+    loadingText: loadingTextProp,
+    emptyText: emptyTextProp,
+    selectedOptions,
     placeholder,
     clearable,
-    clearLabel = "Clear selection",
-    toggleLabel = "Show options",
+    clearLabel: clearLabelProp,
+    toggleLabel: toggleLabelProp,
     size = "md",
     invalid,
     disabled,
@@ -159,6 +168,14 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
     icon,
     ref,
   } = props;
+  const texts = useLocale().messages("combobox", COMBOBOX_LABELS);
+  const errorText = errorTextProp ?? texts.error;
+  const retryLabel = retryLabelProp ?? texts.retry;
+  const loadingMoreText = loadingMoreTextProp ?? texts.loadingMore;
+  const loadingText = loadingTextProp ?? texts.loading;
+  const emptyText = emptyTextProp ?? texts.empty;
+  const clearLabel = clearLabelProp ?? texts.clear;
+  const toggleLabel = toggleLabelProp ?? texts.toggle;
   const remote = useAsyncOptions(loadOptions, debounce, minQueryLength);
   const entries = loadOptions ? remote.state.options : given;
   const options = entries.flatMap((entry) => (isGroup(entry) ? entry.options : [entry]));
@@ -172,7 +189,12 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
   const many = multiple ? (props.value ?? innerMany) : NONE;
   const maxSelected = multiple ? props.maxSelected : undefined;
   const fullMany = maxSelected !== undefined && many.length >= maxSelected;
-  const removeLabel = multiple ? (props.removeLabel ?? ((label: string) => `Remove ${label}`)) : undefined;
+  const removeLabel = multiple ? (props.removeLabel ?? ((label: string) => format(texts.remove, { label }))) : undefined;
+  // Varias: las opciones elegidas se recuerdan para que una pieza conserve su etiqueta aunque la búsqueda cambie
+  // las opciones. Se escribe en el render porque solo añade lo que ya se ve (es idempotente).
+  const known = useRef(new Map<string, ComboboxOption>());
+  if (multiple) rememberChoices(known.current, options, many);
+  const pick = (values: ReadonlyArray<string>) => resolveChoices<ComboboxOption>(values, options, known.current, selectedOptions);
   const { invalid: isInvalid, ...control } = useFieldControl({ id, invalid, required, "aria-describedby": describedBy });
   const auto = useId();
   const listId = `${auto}-list`;
@@ -193,7 +215,12 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
   const present = usePresence(open, popup);
 
   const selected =
-    current === null ? null : (options.find((option) => option.value === current) ?? (chosen?.value === current ? chosen : null));
+    current === null
+      ? null
+      : (options.find((option) => option.value === current) ??
+        (chosen?.value === current ? chosen : null) ??
+        selectedOptions?.find((option) => option.value === current) ??
+        null);
   // Con texto libre, un valor que no es opción se muestra tal cual.
   const shownText = multiple ? (text ?? "") : (text ?? selected?.label ?? (allowCustomValue && current !== null ? current : ""));
   // Del servidor: ya llega filtrado; la carga es la de la petición en curso.
@@ -268,10 +295,7 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
   const setMany = (next: ReadonlyArray<string>) => {
     if (!multiple) return;
     setInnerMany(next);
-    props.onValueChange?.(
-      [...next],
-      next.map((v) => options.find((o) => o.value === v)).filter((o): o is ComboboxOption => Boolean(o)),
-    );
+    props.onValueChange?.([...next], pick(next) as ComboboxOption[]);
   };
   const isOn = (option: ComboboxOption) => (multiple ? many.includes(option.value) : option.value === current);
   const isOff = (option: ComboboxOption) => Boolean(option.disabled || (multiple && fullMany && !many.includes(option.value)));
@@ -297,10 +321,15 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
   const choose = (option: ComboboxOption) => {
     if (isOff(option)) return;
     if (multiple) {
-      // Varias: marca o desmarca, vacía lo escrito y deja la lista abierta.
-      setMany(many.includes(option.value) ? many.filter((v) => v !== option.value) : [...many, option.value]);
+      // Varias: marca o desmarca, vacía lo escrito y deja la lista abierta. Con búsqueda del servidor, la lista
+      // vuelve a la de la consulta vacía, la misma que el campo ya muestra.
+      known.current.set(option.value, option);
+      setMany(toggleValue(many, option.value));
+      if (text) {
+        onInputChange?.("");
+        if (loadOptions) remote.search("");
+      }
       setText(null);
-      onInputChange?.("");
       input.current?.focus();
       return;
     }
@@ -462,7 +491,7 @@ export const Combobox = withRef(function Combobox(props: ComboboxProps | Combobo
       </div>
     );
   };
-  const chips = multiple ? many.map((v) => options.find((o) => o.value === v) ?? { value: v, label: v }) : [];
+  const chips = multiple ? pick(many) : [];
 
   return (
     <>

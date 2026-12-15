@@ -53,6 +53,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   ven los mismos estados sin animación; con transparencia reducida, la casilla es opaca. Sin React,
   `data-variant="glass"`: el módulo añade el halo (`.z-otp__glow`), `data-filled` en cada casilla y `data-complete` en
   el grupo.
+- `Combobox`: `selectedOptions`, las opciones de los valores elegidos que no están en `options`. Sirve para un
+  formulario de edición con búsqueda remota: los `projectIds` guardados se ven con su nombre antes de la primera
+  búsqueda. Vale con un valor y con `multiple`. Sin framework, `setComboboxValue(combo, value, options)` hace lo
+  mismo y, con `data-multiple`, acepta una lista de valores.
 
 ### Cambiado
 
@@ -78,6 +82,20 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
     recorrer con el teclado (2.1.1). Ahora pasa a varias líneas, sin difuminado de bordes.
   - `Table` con `stickyHeader`: al enfocar una celda o un control de una fila que había quedado arriba, la cabecera fija
     la tapaba (2.4.11). El marco deja libre el alto de la cabecera al desplazar.
+- `Combobox multiple`: una pieza perdía su etiqueta y mostraba su valor cuando la búsqueda (con `loadOptions` o
+  con `options` que pone la aplicación) dejaba su opción fuera de la lista, y `onValueChange` no la incluía en
+  `options`. Ahora el Combobox recuerda las opciones elegidas. Sin framework pasaba lo mismo al repintar las piezas,
+  y las que el servidor pinta en el marcado también conservan su texto.
+- `Combobox multiple` sin framework: borrar lo escrito hasta dejar el campo vacío quitaba todas las piezas, y
+  `setComboboxOptions` dejaba las opciones nuevas sin marcar. Ahora el texto vacío no toca la selección y las opciones
+  que llegan salen marcadas.
+- `Combobox multiple` con búsqueda: al elegir con texto escrito, el campo se vaciaba pero la lista seguía con los
+  resultados de la consulta anterior. Ahora se pide la de la consulta vacía (`onInputChange("")` y, sin framework,
+  `z:input` con `""`).
+- `Combobox`: sus textos («Remove {label}», «No results», «Loading», «Clear selection», «Show options», el error y
+  «Retry») seguían en inglés con cualquier idioma. Salen del espacio `combobox` del idioma activo, en React; sin
+  framework, el botón de quitar de cada pieza y los estados vacío y de carga. Las props y los `data-*` siguen
+  mandando si se pasan.
 - `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
   un calendario (`setCalendarOptions`, que también usan `SlotPicker` y las piezas de agenda al pintarse) obligaban a
   todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo

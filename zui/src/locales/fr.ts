@@ -375,6 +375,16 @@ const messages: LocaleMessages<ZuiMessages> = {
     cancelled: "Déplacement annulé, {name} revient en position {pos}",
   },
   composer,
+  combobox: {
+    remove: "Retirer {label}",
+    clear: "Effacer la sélection",
+    toggle: "Afficher les options",
+    loading: "Chargement",
+    empty: "Aucun résultat",
+    error: "Impossible de charger les options",
+    retry: "Réessayer",
+    loadingMore: "Chargement de la suite",
+  },
   conversationList: {
     ...delivery,
     list: "Discussions",
