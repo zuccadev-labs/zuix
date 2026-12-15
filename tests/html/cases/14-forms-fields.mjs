@@ -404,6 +404,95 @@ export default async function ({ page, test, ok, card, settle, browserName }) {
     ok((await combo.getAttribute("data-value")) === "madrid", "coincidencia al salir");
   });
 
+  await test("Combobox múltiple del servidor: piezas del marcado conservan su etiqueta, ARIA, Retroceso y FormData", async () => {
+    const box = await inject("Combobox", 4);
+    const combo = box.locator(".z-combobox");
+    const input = combo.locator("input.z-input__control");
+    const popup = box.locator(".z-listbox");
+    const list = popup.locator("[role=listbox]");
+    const chips = () => combo.locator(".z-tags__tag .z-tags__text").allTextContents();
+    const value = () => combo.getAttribute("data-value");
+    const until = async (fn, message) => {
+      for (let i = 0; i < 100; i++) {
+        if (await fn()) return;
+        await page.waitForTimeout(30);
+      }
+      ok(false, message);
+    };
+    // Dentro de un formulario, con un servidor simulado: responde a los 40 ms con lo que contiene la consulta.
+    await page.evaluate(async () => {
+      const wrap = document.querySelector("#inj-Combobox-4");
+      const form = document.createElement("form");
+      form.id = "inj-combobox-form";
+      wrap.before(form);
+      form.append(wrap);
+      const all = ["Atlas", "Borealis", "Comet", "Delta", "Ember"].map((label, i) => ({ value: `p${i + 1}`, label }));
+      const dom = await import("/zui/dist/zui.dom.js");
+      dom.setComboboxLoader(
+        document.querySelector("#project-ids"),
+        (query, { signal }) =>
+          new Promise((resolve, reject) => {
+            const timer = setTimeout(() => resolve(all.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))), 40);
+            signal.addEventListener("abort", () => {
+              clearTimeout(timer);
+              reject(signal.reason);
+            });
+          }),
+        { debounce: 10 },
+      );
+    });
+    const formValues = () => page.evaluate(() => new FormData(document.querySelector("#inj-combobox-form")).getAll("projectIds").join(","));
+    ok((await chips()).join("|") === "Atlas|Comet", `piezas del marcado: ${await chips()}`);
+    ok((await formValues()) === "p1,p3", `FormData inicial: ${await formValues()}`);
+    await events();
+    await input.click();
+    await settle();
+    ok((await list.getAttribute("aria-multiselectable")) === "true", "aria-multiselectable");
+    await until(async () => (await list.locator("[role=option]").count()) === 5, "no llegaron las opciones");
+    ok((await list.locator("[data-value='p1']").getAttribute("aria-selected")) === "true", "Atlas marcada al llegar");
+    ok((await list.locator("[data-value='p2']").getAttribute("aria-selected")) === "false", "Borealis sin marcar");
+    // Buscar deja fuera a las elegidas; elegir otra no les quita la etiqueta.
+    await page.keyboard.type("bor");
+    await until(async () => (await list.locator("[role=option]").count()) === 1, "el servidor no filtró");
+    await press("Enter");
+    ok((await value()) === "p1,p3,p2", `valor: ${await value()}`);
+    ok((await chips()).join("|") === "Atlas|Comet|Borealis", `piezas: ${await chips()}`);
+    ok((await input.inputValue()) === "", "elegir vacía lo escrito");
+    ok(await popup.evaluate((el) => el.matches(":popover-open")), "elegir no cierra la lista");
+    ok(await activeIs("#project-ids input.z-input__control"), "el foco sigue en el campo");
+    const log = await events();
+    ok(
+      log.some((e) => e.name === "z:change" && JSON.stringify(e.detail.value) === '["p1","p3","p2"]'),
+      `z:change: ${JSON.stringify(log)}`,
+    );
+    // Tras elegir, la lista vuelve a la consulta vacía.
+    await until(async () => (await list.locator("[role=option]").count()) === 5, "la lista no volvió a la consulta vacía");
+    // Escribir y borrar no quita piezas; Retroceso con el campo vacío quita la última.
+    await page.keyboard.type("x");
+    await press("Backspace");
+    ok((await value()) === "p1,p3,p2", `vaciar lo escrito quitó piezas: ${await value()}`);
+    await press("Backspace");
+    ok((await value()) === "p1,p3", `Retroceso: ${await value()}`);
+    // El botón de una pieza tiene nombre y la quita.
+    const remove = combo.locator(".z-tags__tag[data-value='p1'] .z-tags__remove");
+    ok((await remove.getAttribute("aria-label")) === "Remove Atlas", `nombre: ${await remove.getAttribute("aria-label")}`);
+    await remove.click();
+    ok((await value()) === "p3", `quitar: ${await value()}`);
+    ok((await formValues()) === "p3", `FormData: ${await formValues()}`);
+    // Desde código, con la etiqueta de un valor que no está en la lista.
+    await page.evaluate(async () =>
+      (await import("/zui/dist/zui.dom.js")).setComboboxValue(
+        document.querySelector("#project-ids"),
+        ["p3", "p9"],
+        [{ value: "p9", label: "Zephyr" }],
+      ),
+    );
+    ok((await chips()).join("|") === "Comet|Zephyr", `setComboboxValue: ${await chips()}`);
+    ok((await formValues()) === "p3,p9", `FormData tras setComboboxValue: ${await formValues()}`);
+    await press("Escape");
+    await settle();
+  });
+
   /* ---------- Editable ---------- */
   await test("Editable: clic edita, Intro guarda, Escape cancela y el foco vuelve al texto", async () => {
     const box = card("Editable").locator(".z-editable");

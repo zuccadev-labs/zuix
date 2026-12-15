@@ -2014,6 +2014,87 @@ export const cases = [
     },
   },
   {
+    name: "Combobox múltiple: búsqueda remota que conserva las piezas, Retroceso, quitar, formulario y filtro de DataTable",
+    async run({ open, shot }) {
+      const page = await open("forms");
+      const root = t("multi-projects");
+      const input = `${root} input[role=combobox]`;
+      const value = t("multi-projects-value");
+      const list = ".z-listbox [role=listbox]";
+      const option = (label) => `${list} [role=option]:has-text("${label}")`;
+      const chips = () => page.locator(`${root} .z-tags__tag .z-tags__text`).allTextContents();
+      const expectChips = (expected, message) => poll(async () => (await chips()).join("|") === expected, message ?? `piezas: ${expected}`);
+
+      // El valor guardado se ve con su nombre antes de buscar (selectedOptions).
+      await expectChips("Atlas", "la pieza inicial lleva la etiqueta de selectedOptions");
+      await expectAttr(page, `${root} .z-tags__remove`, "aria-label", "Remove Atlas");
+      await page.click(input);
+      await visible(page, list);
+      await expectAttr(page, list, "aria-multiselectable", "true");
+      await expectAttr(page, option("Atlas"), "aria-selected", "true", "la elegida sale marcada");
+      await expectAttr(page, option("Borealis"), "aria-selected", "false");
+      // Buscar y elegir con Intro: la lista no se cierra, el campo se vacía y el foco no sale.
+      await page.keyboard.type("com");
+      await expectCount(page, `${list} [role=option]`, 1, "el servidor filtra");
+      await expectAttr(page, `${list} [role=option]`, "data-highlighted", "", "la coincidencia queda activa");
+      await page.keyboard.press("Enter");
+      await expectText(page, value, "p1,p3");
+      assert((await page.inputValue(input)) === "", "elegir vacía lo escrito");
+      await visible(page, list, "elegir no cierra la lista");
+      await focusOn(page, input, "elegir no saca el foco del campo");
+      // Otra búsqueda deja fuera a las elegidas: sus piezas conservan la etiqueta.
+      await page.keyboard.type("nim");
+      await expectCount(page, `${list} [role=option]`, 1);
+      await page.click(option("Nimbus"));
+      await expectText(page, value, "p1,p3,p14");
+      await expectChips("Atlas|Comet|Nimbus", "las piezas fuera de la lista conservan su etiqueta");
+      // Tras elegir, la lista vuelve a la consulta vacía.
+      await expectCount(page, `${list} [role=option]`, 6, "la lista vuelve a la consulta vacía");
+      await expectAttr(page, option("Comet"), "aria-selected", "true");
+      await shot(page, "forms-combobox-multiple");
+      // Escribir y borrar no quita piezas; Retroceso con el campo vacío quita la última.
+      await page.keyboard.type("z");
+      await page.keyboard.press("Backspace");
+      await expectText(page, value, "p1,p3,p14", "vaciar lo escrito no quita piezas");
+      await page.keyboard.press("Backspace");
+      await expectText(page, value, "p1,p3", "Retroceso quita la última");
+      // Una opción elegida se desmarca desde la lista.
+      await page.click(option("Comet"));
+      await expectText(page, value, "p1");
+      await page.click(option("Comet"));
+      await expectText(page, value, "p1,p3");
+      // El botón de una pieza la quita y el foco vuelve al campo.
+      await page.click(`${root} .z-tags__remove[aria-label="Remove Atlas"]`);
+      await expectText(page, value, "p3");
+      await expectChips("Comet");
+      await focusOn(page, input);
+      await page.keyboard.press("Escape");
+      await gone(page, ".z-listbox");
+      // Un input oculto por valor, con el mismo nombre.
+      await page.click(t("multi-projects-submit"));
+      await expectText(page, t("multi-projects-sent"), "p3", "FormData.getAll recibe los valores");
+
+      // Filtro por lista de valores de DataTable.
+      const status = `${t("multi-status")} input[role=combobox]`;
+      const rows = `${t("multi-status-table")} tbody tr`;
+      await expectCount(page, rows, 5, "sin filtro, todas las filas");
+      await page.click(status);
+      await visible(page, list);
+      await page.click(option("Paused"));
+      await expectCount(page, rows, 2, "solo las pausadas");
+      await page.click(option("Active"));
+      await expectCount(page, rows, 4, "pausadas y activas");
+      await expectText(page, t("multi-status-value"), "paused,active");
+      await page.keyboard.press("Escape");
+      await gone(page, ".z-listbox");
+      await page.keyboard.press("Backspace");
+      await expectCount(page, rows, 2, "Retroceso quita el último estado");
+      await page.click(`${t("multi-status")} .z-tags__remove`);
+      await expectCount(page, rows, 5, "sin piezas, la lista vacía no filtra");
+      await expectText(page, t("multi-status-value"), "none");
+    },
+  },
+  {
     name: "NativeSelect: etiqueta, puntero y teclado, en la página y en un Modal",
     async run({ open, shot, note, browserName }) {
       const page = await open("forms");

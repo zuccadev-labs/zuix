@@ -5,9 +5,12 @@ import { iconSvg, registerIcons } from "@zuccadev-labs/zuix-zicon/dom";
 import { check } from "@zuccadev-labs/zuix-zicon/icons/check";
 import { xMark } from "@zuccadev-labs/zuix-zicon/icons/x-mark";
 import { createAsyncOptions, type AsyncLoader, type AsyncOptions, type AsyncState } from "../core/async-options";
+import { COMBOBOX_LABELS, rememberChoices, resolveChoices, toggleValue, type ComboboxChoice } from "../core/combobox";
+import { format, localize } from "../core/locale";
 import { step } from "../core/roving";
 import { createTypeahead, isPrintable as printable } from "../core/typeahead";
 import { all, emit, flag, fold, hidePopup, inDom, isOpen, ownerOf, popupFor, reposition, showPopup } from "./forms-popup";
+import { localeOf } from "./locale";
 import { cloneChildren, setMarkup, type Listen } from "./shared";
 
 registerIcons([check, xMark]);
@@ -378,6 +381,8 @@ interface ComboState {
   editing: boolean;
   /** Etiqueta de la selección; se conserva aunque cambien las opciones. */
   label: string;
+  /** Varias: etiqueta de cada valor elegido, para que su pieza la conserve aunque cambien las opciones. */
+  known: Map<string, ComboboxChoice>;
 }
 
 const combos = new WeakMap<HTMLElement, ComboState>();
@@ -401,7 +406,7 @@ const comboValue = (combo: HTMLElement): string | null => combo.dataset.value ??
 function comboState(combo: HTMLElement): ComboState {
   let state = combos.get(combo);
   if (!state) {
-    state = { editing: false, label: "" };
+    state = { editing: false, label: "", known: new Map() };
     combos.set(combo, state);
   }
   return state;
@@ -439,7 +444,8 @@ function refreshCombo(combo: HTMLElement): void {
       status.setAttribute("role", "status");
       popup.append(status);
     }
-    status.textContent = loading ? (combo.dataset.loadingText ?? "Loading") : (combo.dataset.emptyText ?? "No results");
+    const texts = comboTexts(combo);
+    status.textContent = loading ? (combo.dataset.loadingText ?? texts.loading) : (combo.dataset.emptyText ?? texts.empty);
     flag(status, "data-loading", loading, "true");
   } else status?.remove();
   if (clear)
@@ -473,10 +479,23 @@ function syncComboIcon(combo: HTMLElement): void {
    escrito vale como valor al pulsar Intro sin opción activa o al salir. */
 const isMultiCombo = (combo: HTMLElement) => combo.hasAttribute("data-multiple");
 const comboMany = (combo: HTMLElement) => (combo.dataset.value ?? "").split(",").filter(Boolean);
+const comboTexts = (combo: HTMLElement) => localize("combobox", COMBOBOX_LABELS, localeOf(combo));
 
-function paintMany(combo: HTMLElement, values: ReadonlyArray<string>): void {
+/** Opciones de la lista como `{ value, label }`. */
+const choicesOf = (popup: Element): ComboboxChoice[] =>
+  optionsOf(popup).map((option) => ({ value: optionValue(option), label: labelOf(option) }));
+
+function paintMany(combo: HTMLElement, values: ReadonlyArray<string>, given: ReadonlyArray<ComboboxChoice> = []): void {
   const { input, popup } = comboParts(combo);
   if (!input || !popup) return;
+  // Etiquetas de los elegidos: las piezas que ya hay (también las del marcado del servidor), las que da la
+  // aplicación y las opciones de la lista. Se recuerdan para cuando la búsqueda las saque de la lista.
+  const known = comboState(combo).known;
+  const pieces = [...combo.querySelectorAll<HTMLElement>(":scope > .z-tags__tag")].map((chip) => ({
+    value: chip.dataset.value ?? "",
+    label: chip.querySelector(".z-tags__text")?.textContent?.trim() || chip.dataset.value || "",
+  }));
+  rememberChoices(known, [...pieces.filter((piece) => piece.value), ...given, ...choicesOf(popup)], values);
   combo.dataset.value = values.join(",");
   mark(popup, values);
   const max = Number(combo.dataset.maxSelected) || Infinity;
@@ -490,9 +509,8 @@ function paintMany(combo: HTMLElement, values: ReadonlyArray<string>): void {
   }
   for (const chip of combo.querySelectorAll(":scope > .z-tags__tag")) chip.remove();
   const size = combo.dataset.size === "sm" ? 12 : 14;
-  for (const value of values) {
-    const option = optionsOf(popup).find((item) => optionValue(item) === value);
-    const label = option ? labelOf(option) : value;
+  const template = combo.dataset.removeLabel ?? comboTexts(combo).remove;
+  for (const { value, label } of resolveChoices(values, known)) {
     const chip = document.createElement("span");
     chip.className = "z-tags__tag";
     chip.dataset.value = value;
@@ -505,7 +523,7 @@ function paintMany(combo: HTMLElement, values: ReadonlyArray<string>): void {
       remove.type = "button";
       remove.className = "z-tags__remove";
       remove.tabIndex = -1;
-      const name = (combo.dataset.removeLabel ?? "Remove {label}").replace("{label}", label);
+      const name = format(template, { label });
       remove.setAttribute("aria-label", name);
       remove.title = name;
       setMarkup(remove, iconSvg("x-mark", { size }));
@@ -608,12 +626,16 @@ function closeCombo(combo: HTMLElement): void {
 function chooseCombo(combo: HTMLElement, option: HTMLElement): void {
   if (!usable(option)) return;
   if (isMultiCombo(combo)) {
-    const values = comboMany(combo);
-    const value = optionValue(option);
-    setMany(combo, values.includes(value) ? values.filter((v) => v !== value) : [...values, value]);
+    setMany(combo, toggleValue(comboMany(combo), optionValue(option)));
+    // Elegir vacía lo escrito y deja la lista abierta; con búsqueda, la lista vuelve a la de la consulta vacía.
     const { input } = comboParts(combo);
+    const typed = input?.value ?? "";
     if (input) input.value = "";
     comboState(combo).editing = false;
+    if (typed) {
+      emit(combo, "input", { value: "" });
+      loaders.get(combo)?.search("");
+    }
     refreshCombo(combo);
     input?.focus();
     return;
@@ -654,8 +676,8 @@ function onComboInput(combo: HTMLElement, input: HTMLInputElement): void {
   comboState(combo).editing = true;
   syncComboIcon(combo);
   emit(combo, "input", { value: input.value });
-  // Vaciar el campo quita la selección.
-  if (input.value === "" && comboValue(combo) !== null) commitCombo(combo, null);
+  // Vaciar el campo quita la selección (con varias, no: las piezas se quitan con Retroceso o su botón).
+  if (input.value === "" && comboValue(combo) !== null && !isMultiCombo(combo)) commitCombo(combo, null);
   loaders.get(combo)?.search(input.value);
   openCombo(combo, "first");
 }
@@ -748,7 +770,9 @@ export function setComboboxOptions(combo: HTMLElement, options: ReadonlyArray<Co
   if (!popup || !viewport) return;
   const size = ICON_SIZE[popup.dataset.size ?? "md"] ?? 16;
   viewport.replaceChildren(...options.map((option) => buildOption(option, size)));
-  mark(popup, comboValue(combo));
+  // Varias: las piezas conservan su etiqueta aunque su opción ya no esté en la lista.
+  if (isMultiCombo(combo)) paintMany(combo, comboMany(combo));
+  else mark(popup, comboValue(combo));
   deferLongList(viewport, combo);
   refreshCombo(combo);
   if (isOpen(popup)) setComboActive(combo, optionsOf(popup).filter(usable)[0]);
@@ -775,12 +799,38 @@ export function setComboboxLoading(combo: HTMLElement, loading: boolean): void {
   refreshCombo(combo);
 }
 
-/** Fija el valor de un Combobox (`null` lo vacía) y emite z:change si cambia. */
-export function setComboboxValue(combo: HTMLElement, value: string | null): void {
+/**
+ * Fija el valor de un Combobox (`null` lo vacía) y emite z:change si cambia. Con `data-multiple`, una lista de
+ * valores; `options` da la etiqueta de los que no están en la lista (búsqueda del servidor, formulario de edición).
+ */
+export function setComboboxValue(
+  combo: HTMLElement,
+  value: string | ReadonlyArray<string> | null,
+  options: ReadonlyArray<ComboboxOption> = [],
+): void {
   const { input, popup } = comboParts(combo);
   if (!input || !popup) return;
-  const option = value === null ? null : (optionsOf(popup).find((item) => optionValue(item) === value) ?? null);
-  commitCombo(combo, option);
+  if (isMultiCombo(combo)) {
+    const values = value === null ? [] : typeof value === "string" ? [value] : [...value];
+    const before = comboMany(combo).join(",");
+    paintMany(combo, values, options);
+    if (values.join(",") !== before) emit(combo, "change", { value: values });
+    refreshCombo(combo);
+    return;
+  }
+  const single = typeof value === "string" ? value : (value?.[0] ?? null);
+  const option = single === null ? null : (optionsOf(popup).find((item) => optionValue(item) === single) ?? null);
+  const given = option || single === null ? undefined : options.find((item) => item.value === single);
+  if (given) {
+    // Fuera de la lista: vale con la etiqueta que da la aplicación.
+    const { hidden } = comboParts(combo);
+    const before = comboValue(combo);
+    comboState(combo).label = given.label;
+    combo.dataset.value = given.value;
+    if (hidden) hidden.value = given.value;
+    mark(popup, given.value);
+    if (given.value !== before) emit(combo, "change", { value: given.value, label: given.label });
+  } else commitCombo(combo, option);
   const state = comboState(combo);
   state.editing = false;
   input.value = state.label;

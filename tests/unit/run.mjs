@@ -51,6 +51,7 @@ const COVERED = [
   "zui/src/components/data/DataTable.tsx",
   "zui/src/core/accept.ts",
   "zui/src/core/theme-switch.ts",
+  "zui/src/core/combobox.ts",
   "zui/src/core/money.ts",
   "zui/src/core/reviews.ts",
   "zui/src/core/notifications.ts",

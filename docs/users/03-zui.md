@@ -1135,6 +1135,88 @@ un array. La petición sale tras `debounce` ms sin teclear (250), la anterior se
 de vacío y de error con un botón de reintentar (Intro también reintenta). `Select` con `loadOptions` lleva búsqueda;
 sin ella, `searchable` la añade y filtra las opciones locales conservando el título de los grupos con coincidencias.
 
+### Combobox con varios valores
+
+Para elegir varios objetos con búsqueda (proyectos, personas, grupos, claves) no hay un componente aparte: es el
+mismo `Combobox` con `multiple`. Lo preferí a una lista de `Checkbox` porque escala a miles de opciones y la búsqueda
+puede ir al servidor.
+
+#### Varios valores
+
+Con `multiple`, `value` y `defaultValue` son `string[]` y `onValueChange(values, options)` recibe la lista en el orden
+en que se eligió y una opción por valor. Los tipos se separan por `multiple`: sin él, el Combobox de un valor sigue
+igual.
+
+| Gesto | Resultado |
+|---|---|
+| Clic o Intro en una opción | La marca o la desmarca. La lista sigue abierta y el foco no sale del campo |
+| Elegir con texto escrito | Lo escrito se vacía (`onInputChange("")`) para buscar el siguiente |
+| Retroceso con el campo vacío | Quita la última pieza |
+| Botón de una pieza | La quita. Se llama «Remove {label}» en el idioma activo (`removeLabel` lo cambia) |
+| `maxSelected` alcanzado | El resto de opciones queda deshabilitado |
+
+Las elegidas se ven como piezas dentro del campo, con el mismo aspecto que las de `TagsInput`. La lista lleva
+`aria-multiselectable="true"` y cada opción su `aria-selected`. Vaciar el texto no quita nada: en el Combobox de un
+valor sí quita la selección, pero aquí las piezas se quitan una a una.
+
+Con `name`, cada valor viaja en su propio `<input type="hidden">` con ese nombre, como un `<select multiple>`: en el
+servidor o en `FormData` se leen con `getAll`.
+
+```tsx
+const [projectIds, setProjectIds] = useState<string[]>([]);
+
+<Combobox multiple name="projectIds" options={projects} value={projectIds} onValueChange={setProjectIds} placeholder="Add projects" />
+
+// new FormData(form).getAll("projectIds") → ["p1", "p3"]
+```
+
+#### Búsqueda remota
+
+Hay dos maneras, y las dos valen con `multiple`:
+
+- **`loadOptions(query, { signal, page })`**: el Combobox pide, espera, cancela y pagina por su cuenta (ver
+  [Opciones del servidor](#opciones-del-servidor)).
+- **La aplicación controla `options`**: escucha `onInputChange`, pide, y pasa `options` con `filter={false}` y
+  `loading` mientras espera.
+
+Una pieza no pierde su etiqueta cuando la búsqueda deja su opción fuera de la lista: el Combobox recuerda las opciones
+elegidas y `onValueChange` las sigue entregando. Lo que no puede saber es la etiqueta de un valor que llega de fuera
+sin haberse elegido en la lista, como los `projectIds` de un formulario de edición. Para eso está `selectedOptions`:
+
+```tsx
+<Combobox
+  multiple
+  value={projectIds}
+  onValueChange={setProjectIds}
+  selectedOptions={savedProjects} // [{ value: "p1", label: "Atlas" }]
+  loadOptions={(query, { signal }) => searchProjects(query, signal)}
+/>
+```
+
+Sin `selectedOptions`, una pieza desconocida muestra su valor hasta que su opción aparece en una búsqueda.
+
+#### Filtrar una DataTable
+
+El valor de un Combobox con `multiple` ya es una lista y encaja en el filtro por lista de valores de `DataTable`
+([Filtros desde fuera de la tabla](#filtros-desde-fuera-de-la-tabla)):
+
+```tsx
+const [statuses, setStatuses] = useState<string[]>([]);
+
+<Combobox multiple aria-label="Status" options={STATUSES} value={statuses} onValueChange={setStatuses} />
+<DataTable rows={members} columns={columns} filters={{ status: statuses }} />
+```
+
+Una lista vacía no filtra, así que quitar la última pieza devuelve todas las filas.
+
+#### Sin React
+
+El marcado lleva `data-multiple` en `.z-combobox`, `data-value` con los valores separados por comas y `data-name`
+para los campos ocultos. `z:change` trae `{ value: string[] }`, el mismo detalle que el `Select` múltiple.
+`setComboboxValue(combo, ["p1", "p3"], options)` fija la lista desde código; `options` da la etiqueta de los valores
+que no están en la lista. Las piezas que el servidor ya pinta en el marcado (`.z-tags__tag` con su `data-value` y su
+texto) conservan su etiqueta cuando `setComboboxOptions` o `setComboboxLoader` cambian las opciones.
+
 ### Tree: mover nodos y cargar ramas
 
 - `draggable`: se arrastra con el puntero (marcador delante, dentro o detrás) o con el teclado: Ctrl/⌘+X coge el

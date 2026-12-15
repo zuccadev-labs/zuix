@@ -32,6 +32,37 @@ const searchCities: AsyncLoader<{ value: string; label: string }> = (query, { si
     });
   });
 
+/** Proyectos del servidor de mentira: los que contienen la consulta, a los 300 ms, cancelable. */
+const PROJECTS = ["Atlas", "Borealis", "Comet", "Delta", "Ember", "Fjord", "Granite", "Harbor"].map((label, i) => ({
+  value: `p${i + 1}`,
+  label,
+}));
+const searchProjects: AsyncLoader<{ value: string; label: string }> = (query, { signal }) =>
+  new Promise((resolve, reject) => {
+    const timer = setTimeout(() => resolve(PROJECTS.filter((p) => p.label.toLowerCase().includes(query.toLowerCase()))), 300);
+    signal.addEventListener("abort", () => {
+      clearTimeout(timer);
+      reject(new DOMException("aborted", "AbortError"));
+    });
+  });
+
+function ProjectPicker() {
+  const [projectIds, setProjectIds] = useState<string[]>(["p1"]);
+  return (
+    <Field label="Projects">
+      <Combobox
+        multiple
+        name="projectIds"
+        placeholder="Search projects"
+        value={projectIds}
+        onValueChange={setProjectIds}
+        selectedOptions={[{ value: "p1", label: "Atlas" }]}
+        loadOptions={searchProjects}
+      />
+    </Field>
+  );
+}
+
 /** Precio por noche de diciembre de 2026; los días sin precio están agotados. */
 const PRICES: Record<string, number> = {};
 for (let d = 1; d <= 31; d++) {
@@ -142,6 +173,7 @@ export const forms: Record<string, ExampleDemos> = {
   },
   Combobox: {
     "Búsqueda en el servidor con páginas": () => <Combobox aria-label="City" placeholder="Search a city" loadOptions={searchCities} />,
+    "Varias con búsqueda remota": () => <ProjectPicker />,
     "Lista local": () => (
       <Combobox
         aria-label="Country"

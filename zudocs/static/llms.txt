@@ -93,7 +93,7 @@
 - [ColorPickerTrigger](https://zuccadev-labs.github.io/zuix/components/forms/color-picker-trigger.md): Botón con la muestra y el valor que abre el ColorPicker en un popover de cristal elevado (popover nativo: Escape y pulsación fuera lo cierran).
 - [ColorSlider](https://zuccadev-labs.github.io/zuix/components/forms/color-slider.md): Deslizador de tono o de opacidad del color, horizontal o vertical, suelto.
 - [ColorSwatchPicker](https://zuccadev-labs.github.io/zuix/components/forms/color-swatch-picker.md): Muestrario de colores fijos: un grupo de radios; la muestra elegida lleva una marca que contrasta con su color.
-- [Combobox](https://zuccadev-labs.github.io/zuix/components/forms/combobox.md): Campo de texto con lista filtrable para elegir una opción; admite carga asíncrona de opciones.
+- [Combobox](https://zuccadev-labs.github.io/zuix/components/forms/combobox.md): Campo de texto con lista filtrable para elegir una opción o varias (`multiple`); admite búsqueda en el servidor.
 - [DateField](https://zuccadev-labs.github.io/zuix/components/forms/date-field.md): Fecha (y hora) que se teclea por segmentos —día, mes, año y, con granularity, hora, minuto, segundo y AM/PM— en el orden y con los separadores del locale.
 - [DateInput](https://zuccadev-labs.github.io/zuix/components/forms/date-input.md): Campo de fecha, hora, fecha y hora o mes sobre el control nativo.
 - [DatePicker](https://zuccadev-labs.github.io/zuix/components/forms/date-picker.md): Campo de fecha con calendario propio en un popover: fecha única, rango o varias fechas, uno o varios meses, preajustes y confirmación.

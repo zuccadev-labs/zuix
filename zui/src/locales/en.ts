@@ -35,6 +35,7 @@ import { CALL_CARD_LABELS, PINNED_BAR_LABELS } from "../core/chat-widgets";
 import { WORLD_CLOCK_LABELS } from "../core/clock-widget";
 import { CODE_VIEWER_LABELS } from "../core/code-viewer-widget";
 import { COLOR_PICKER_LABELS } from "../core/color-widget";
+import { COMBOBOX_LABELS } from "../core/combobox";
 import { COMPOSER_LABELS, PROMPT_INPUT_LABELS } from "../core/composer-widget";
 import { CONVERSATION_LIST_LABELS } from "../core/conversation-list-widget";
 import { COUNTDOWN_LABELS } from "../core/countdown-widget";
@@ -107,6 +108,7 @@ export const messages = {
   codeViewer: CODE_VIEWER_LABELS,
   colorPicker: COLOR_PICKER_LABELS,
   columnReorder: COLUMN_REORDER_LABELS,
+  combobox: COMBOBOX_LABELS,
   composer: COMPOSER_LABELS,
   conversationList: CONVERSATION_LIST_LABELS,
   countdown: COUNTDOWN_LABELS,
