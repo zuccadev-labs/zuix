@@ -5,6 +5,16 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Acabado de cristal para los 366 iconos: `effect="glass"` en `<Icon>`, `<z-icon>`, `iconSvg` e `iconElement`
+  (`flat`, el de siempre, sigue siendo el valor por defecto y su marcado no cambia). Detrás, la silueta del icono
+  con un degradado del tono; delante, la misma silueta como cristal esmerilado con sombra interior y borde de luz;
+  encima, el dibujo interior en claro. `tone` elige el degradado (`accent`, `success`, `warning`, `danger`,
+  `info`) desde los tokens `--z-icon-glass-*`. `<z-icon>` sin `effect` lee `--z-icon-effect: glass` de su
+  contenedor. A 20 px o menos el cristal va sin desenfoque. Con colores forzados vuelve al icono plano. Tipos
+  `IconEffect` e `IconTone` en `/core` y `/dom`; `effects` y `tones` en `manifest.json`.
+
 ## [0.5.3] - 2026-12-13
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

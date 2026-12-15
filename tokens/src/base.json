@@ -297,7 +297,27 @@
     "otp-matrix-dot": "color-mix(in srgb, {fg} 9%, transparent)",
     "otp-matrix-dot-mid": "color-mix(in srgb, {fg} 48%, transparent)",
     "otp-matrix-dot-on": "{fg}",
-    "otp-matrix-success": "{success}"
+    "otp-matrix-success": "{success}",
+
+    "icon-glass-light": "white",
+    "icon-glass-accent-from": "color-mix(in srgb, {accent} 70%, {icon-glass-light})",
+    "icon-glass-accent-to": "color-mix(in srgb, {accent} 92%, black)",
+    "icon-glass-success-from": "color-mix(in srgb, {success} 70%, {icon-glass-light})",
+    "icon-glass-success-to": "color-mix(in srgb, {success} 92%, black)",
+    "icon-glass-warning-from": "color-mix(in srgb, {warning} 70%, {icon-glass-light})",
+    "icon-glass-warning-to": "color-mix(in srgb, {warning} 92%, black)",
+    "icon-glass-danger-from": "color-mix(in srgb, {danger} 70%, {icon-glass-light})",
+    "icon-glass-danger-to": "color-mix(in srgb, {danger} 92%, black)",
+    "icon-glass-info-from": "color-mix(in srgb, {info} 70%, {icon-glass-light})",
+    "icon-glass-info-to": "color-mix(in srgb, {info} 92%, black)",
+    "icon-glass-shade": "color-mix(in srgb, {fg} 26%, transparent)",
+    "icon-glass-through": "1",
+    "icon-glass-frost": "color-mix(in srgb, {icon-glass-light} 8%, transparent)",
+    "icon-glass-rim": "color-mix(in srgb, {icon-glass-light} 30%, transparent)",
+    "icon-glass-edge": "color-mix(in srgb, {icon-glass-light} 60%, transparent)",
+    "icon-glass-glyph": "color-mix(in srgb, {icon-glass-light} 94%, transparent)",
+    "icon-glass-on": "1",
+    "icon-glass-flat": "0"
   },
   "required": [
     "accent",
@@ -352,7 +372,9 @@
   },
   "forcedColors": {
     "canvas-gradient": "none",
-    "glass-specular": "transparent"
+    "glass-specular": "transparent",
+    "icon-glass-on": "0",
+    "icon-glass-flat": "1"
   },
   "contrast": {
     "$comment": "Lo que mide src/validate.mjs. `surfaces`: fondos sobre los que se pinta contenido (las translúcidas se componen sobre canvas y los extremos de su degradado). `text`: tokens de texto que deben llegar a 4.5:1 sobre todas ellas. `canvasText`: texto que va directamente sobre canvas. `pairs`: pares con fondo propio. `nonText`: 3:1 frente a la superficie (WCAG 1.4.11). `ignore`: usos de las hojas que no son un par real, con su motivo.",

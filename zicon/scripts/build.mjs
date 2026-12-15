@@ -119,6 +119,9 @@ writeFileSync(
       box,
       count: icons.length,
       variants: ["outline", "solid"],
+      // Acabados y tonos de `effect` y `tone` (zicon/src/glass.ts): los admiten todos los iconos.
+      effects: ["flat", "glass"],
+      tones: ["accent", "success", "warning", "danger", "info"],
       usage: 'import { Icon } from "@zuccadev-labs/zuix-zicon"; <Icon name="magnifying-glass" size={16} />',
       categories,
       icons: manifest,

@@ -45,6 +45,8 @@ import { Icon } from "@zuccadev-labs/zuix-zicon";
 | `variant` | `outline`, `solid` | `outline` |
 | `size` | Número (px) o longitud CSS | `16` |
 | `label` | Nombre accesible. Sin él, el icono es decorativo y se oculta a lectores de pantalla | — |
+| `effect` | `flat`, `glass` ([Acabado de cristal](#acabado-de-cristal)) | `flat` |
+| `tone` | `accent`, `success`, `warning`, `danger`, `info`. Solo cuenta con `effect="glass"` | `accent` |
 
 Un `aria-label` o `aria-labelledby` pasado directamente también vale como nombre: el icono deja de ir con
 `aria-hidden`.
@@ -77,6 +79,66 @@ registrado (lo hace al registrarlo), y respeta `hidden`.
   ([CSP y Trusted Types](./11-csp-y-trusted-types.md)).
 - `<use>` hacia un `sprite.svg` externo solo funciona si el sprite se sirve desde el mismo origen que la
   página: es una restricción del navegador. Desde un CDN hay que incrustar el sprite en el documento.
+
+## Acabado de cristal
+
+Cualquier icono del set, y los que registra la aplicación, se puede dibujar con un acabado de cristal: detrás, la
+silueta del icono con un degradado del tono, desplazada hacia arriba y a la izquierda y algo girada; delante, la
+misma silueta como cristal esmerilado, que deja ver la de atrás desenfocada, con una sombra interior blanca arriba
+y un borde de luz; encima, el dibujo interior del icono en claro. Lo saqué del efecto Glass de Figma y lo ajusté
+comparando capturas a 16, 24, 48 y 96 px en claro y oscuro.
+
+```tsx
+<Icon name="calendar" size={48} effect="glass" />
+<Icon name="chart-bar" size={48} effect="glass" tone="success" />
+<Icon name="camera" size={48} effect="glass" tone="danger" variant="solid" />
+```
+
+```html
+<z-icon name="calendar" size="48" effect="glass"></z-icon>
+<z-icon name="chart-bar" size="48" effect="glass" tone="success"></z-icon>
+
+<!-- Todos los <z-icon> de dentro, salvo los que lleven effect propio -->
+<section style="--z-icon-effect: glass">
+  <z-icon name="clock" size="48"></z-icon>
+  <z-icon name="bell" size="48" tone="info"></z-icon>
+  <z-icon name="user" size="48" effect="flat"></z-icon>
+</section>
+```
+
+```js
+import { iconElement, iconSvg } from "@zuccadev-labs/zuix-zicon/dom";
+
+card.append(iconElement("sparkles", { size: 48, effect: "glass", tone: "warning" }));
+const markup = iconSvg("sparkles", { size: 48, effect: "glass" });
+```
+
+- **`effect`**: `flat` es el icono de siempre y su marcado no cambia ni un byte. `glass` añade las capas; cada
+  icono de cristal pesa unos 4 kB de marcado, frente a 1 kB del plano.
+- **`tone`**: el degradado sale de `--z-icon-glass-<tono>-from` y `--z-icon-glass-<tono>-to`, que se apoyan en
+  `--z-accent`, `--z-success`, `--z-warning`, `--z-danger` y `--z-info`. Sigue a la marca y al tema. El cristal
+  necesita `tokens.css`: sin él, el degradado cae a `currentColor`.
+- **`variant`**: con `outline`, el dibujo interior es el trazo del icono; con `solid`, los huecos del macizo.
+  El contorno no se dibuja encima: el borde lo pone el propio cristal.
+- **`--z-icon-effect`**: solo la lee `<z-icon>`, al conectarse y cada vez que cambia uno de sus atributos. Si
+  cambias la propiedad más tarde en el contenedor, los iconos que ya están dibujados no se enteran; vuelve a
+  poner su `effect` o sustitúyelos. En React no hay herencia: `<Icon>` no usa hooks para seguir valiendo en un
+  Server Component, y leer el CSS exigiría montar el icono en el cliente. Se pasa `effect` en cada icono, o
+  desde un valor propio de la aplicación.
+- **Tamaño**: a 20 px o menos el cristal va sin desenfoque y con las capas más juntas, porque a ese tamaño el
+  desenfoque es menos de un píxel y solo ensucia el borde. El dibujo interior se mantiene. Aun así, el cristal
+  luce a partir de 32 px; en texto y botones conviene el icono plano.
+- **Colores forzados**: con `forced-colors: active` los tokens apagan el cristal y encienden el icono plano en
+  `currentColor`.
+- **RTL**: el cristal no se refleja. La luz viene de arriba a la izquierda en las dos direcciones, como las
+  sombras de la suite, y el dibujo del icono tampoco se refleja.
+- **CSP y Trusted Types**: los colores llegan como atributos de presentación con `var()`, sin `style` ni
+  `<style>`. Cada icono trae sus `<defs>` con ids únicos (`useId` en React), así que dos iconos de cristal en la
+  misma página no se pisan.
+
+Las capas son SVG puro (degradados, `clipPath`, máscara y filtros `feGaussianBlur` y `feMorphology`), sin
+`backdrop-filter`: el cristal deja ver la capa de atrás del propio icono, no lo que haya detrás en la página, y
+se ve igual sobre cualquier fondo y en Chromium, Firefox y WebKit.
 
 ## Incluir solo algunos iconos
 

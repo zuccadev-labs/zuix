@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Grid, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
-import { Icon } from "@zuccadev-labs/zuix-zicon";
+import { Grid, Inline, Page, PageHeader, PageSection, Stack } from "@zuccadev-labs/zuix-zout";
+import { Icon, type IconEffect, type IconName, type IconTone, type IconVariant } from "@zuccadev-labs/zuix-zicon";
 import {
   Accordion,
   AspectRatio,
@@ -14,8 +14,10 @@ import {
   Highlight,
   Input,
   Marquee,
+  NativeSelect,
   Prose,
   ScrollArea,
+  SegmentedControl,
   JsonTree,
   Stepper,
   Tree,
@@ -52,6 +54,9 @@ const JSON_SAMPLE = {
   limits: new Map([["api", 1000n]]),
 };
 
+const GLASS_ICONS: IconName[] = ["calendar", "camera", "chart-bar", "clock", "sparkles", "user", "cog", "heart", "bell", "cloud"];
+const TONES: IconTone[] = ["accent", "success", "warning", "danger", "info"];
+
 /** Piezas de contenido y navegación con su valor a la vista, para las pruebas en navegador. */
 export function ContentScreen() {
   const [labels, setLabels] = useState<Record<string, string>>({});
@@ -62,6 +67,9 @@ export function ContentScreen() {
   const [query, setQuery] = useState("cafe");
   const [crumb, setCrumb] = useState("none");
   const [sections, setSections] = useState<string[]>(["plan"]);
+  const [effect, setEffect] = useState<IconEffect>("glass");
+  const [tone, setTone] = useState<IconTone>("accent");
+  const [variant, setVariant] = useState<IconVariant>("outline");
   const nodes = FOLDERS.map(function relabel(node): TreeNode {
     return { ...node, label: labels[node.id] ?? node.label, children: node.children?.map(relabel) };
   });
@@ -136,6 +144,48 @@ export function ContentScreen() {
             </AspectRatio>
           </Card>
         </Grid>
+      </PageSection>
+      <PageSection title="Icons" description="The glass finish: a gradient layer in the chosen tone behind a frosted one.">
+        <Card className="app-demo" data-testid="c-icons">
+          <Stack gap={3}>
+            <Inline gap={3}>
+              <SegmentedControl
+                label="Effect"
+                size="sm"
+                items={[
+                  { value: "flat", label: "Flat" },
+                  { value: "glass", label: "Glass" },
+                ]}
+                value={effect}
+                onValueChange={setEffect}
+              />
+              <NativeSelect
+                size="sm"
+                aria-label="Tone"
+                value={tone}
+                onChange={(e) => setTone(e.currentTarget.value as IconTone)}
+                options={TONES.map((value) => ({ value, label: value[0]?.toUpperCase() + value.slice(1) }))}
+              />
+              <SegmentedControl
+                label="Variant"
+                size="sm"
+                items={[
+                  { value: "outline", label: "Outline" },
+                  { value: "solid", label: "Solid" },
+                ]}
+                value={variant}
+                onValueChange={setVariant}
+              />
+            </Inline>
+            {[48, 24, 16].map((size) => (
+              <div key={size} className="app-icon-row" data-testid={`c-icons-${size}`}>
+                {GLASS_ICONS.map((name) => (
+                  <Icon key={name} name={name} size={size} effect={effect} tone={tone} variant={variant} label={name} />
+                ))}
+              </div>
+            ))}
+          </Stack>
+        </Card>
       </PageSection>
       <PageSection title="Navigation">
         <Grid min={320}>

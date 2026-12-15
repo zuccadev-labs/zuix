@@ -2,6 +2,8 @@ import type { SVGProps } from "react";
 import type { CustomIconName } from "./custom";
 import type { IconName } from "./names";
 import type { IconVariant } from "./types";
+import { GlassLayers } from "./GlassLayers";
+import { type IconEffect, type IconTone, iconEffect, iconTone, isCompact } from "./glass";
 import { withRef } from "./react-compat";
 import { getIcon } from "./registry";
 import { iconFrame, iconParts } from "./svg";
@@ -15,12 +17,19 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   size?: number | string;
   /** Si el icono comunica algo por sí solo, su nombre accesible. Sin `label` es decorativo y se oculta. */
   label?: string;
+  /**
+   * `flat` por defecto (el icono de siempre); `glass`, el acabado de cristal. En React se pide en cada icono: la
+   * propiedad CSS `--z-icon-effect` solo la lee `<z-icon>`.
+   */
+  effect?: IconEffect;
+  /** Tono del degradado del cristal: `accent` (por defecto), `success`, `warning`, `danger` o `info`. */
+  tone?: IconTone;
 }
 
 const warned = new Set<string>();
 
 /** Icono de la suite. El color se hereda de `currentColor`. */
-export const Icon = withRef(function Icon({ name, variant = "outline", size = 16, label, className, ...rest }: IconProps) {
+export const Icon = withRef(function Icon({ name, variant = "outline", size = 16, label, className, effect, tone, ...rest }: IconProps) {
   const def = getIcon(name);
   if (!def && !warned.has(name)) {
     warned.add(name);
@@ -28,7 +37,8 @@ export const Icon = withRef(function Icon({ name, variant = "outline", size = 16
       `[zicon] "${name}" no está registrado. Importa "@zuccadev-labs/zuix-zicon/all" una vez o registra el icono con registerIcons().`,
     );
   }
-  const parts = def ? iconParts(name, variant) : [];
+  const glass = iconEffect(effect) === "glass";
+  const parts = def && !glass ? iconParts(name, variant) : [];
   const frame = iconFrame(name);
   // Un nombre accesible puede llegar también por `aria-label` o `aria-labelledby`: entonces el icono no se oculta.
   const named = Boolean(label ?? rest["aria-label"] ?? rest["aria-labelledby"]);
@@ -45,6 +55,8 @@ export const Icon = withRef(function Icon({ name, variant = "outline", size = 16
       aria-hidden={named ? undefined : true}
       data-icon={name}
       data-variant={variant}
+      data-effect={glass ? "glass" : undefined}
+      data-tone={glass ? iconTone(tone) : undefined}
       {...rest}
       className={className ? `z-icon ${className}` : "z-icon"}
     >
@@ -56,6 +68,16 @@ export const Icon = withRef(function Icon({ name, variant = "outline", size = 16
           width={frame.width}
           height={frame.height}
           preserveAspectRatio="xMidYMid meet"
+        />
+      ) : null}
+      {glass && def ? (
+        <GlassLayers
+          solid={iconParts(name, "solid")}
+          outline={iconParts(name, "outline")}
+          variant={variant === "solid" ? "solid" : "outline"}
+          tone={iconTone(tone)}
+          compact={isCompact(size)}
+          viewBox={frame.viewBox}
         />
       ) : null}
       {parts.map((p, i) => (

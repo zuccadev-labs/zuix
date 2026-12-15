@@ -35,6 +35,22 @@ import { Icon } from "@zuccadev-labs/zuix-zicon";
 
 Tamaños: 16 dentro de texto y botones, 20 a 22 en recuadros, 28 en estados vacíos.
 
+### Cristal
+
+```tsx
+<Icon name="calendar" size={48} effect="glass" />                // tono accent
+<Icon name="chart-bar" size={48} effect="glass" tone="success" />
+```
+
+```html
+<z-icon name="calendar" size="48" effect="glass" tone="info"></z-icon>
+<section style="--z-icon-effect: glass">…</section>             <!-- hereda: solo <z-icon> -->
+```
+
+`effect="glass"` es un acabado decorativo para tarjetas, estados vacíos y portadas, a 32 px o más. En texto,
+botones y listas, el icono plano. `flat` (o sin `effect`) es el icono de siempre, sin un byte de diferencia.
+`tone` es uno de `accent`, `success`, `warning`, `danger`, `info`; el color sale de `--z-icon-glass-*`.
+
 ### Sin React
 
 ```html
