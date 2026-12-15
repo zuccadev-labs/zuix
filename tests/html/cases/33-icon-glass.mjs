@@ -7,9 +7,13 @@ export default async function ({ page, test, ok, browserName, Unverifiable }) {
       document.getElementById("glass-host")?.remove();
       const div = document.createElement("div");
       div.id = "glass-host";
-      div.style.cssText = "position: fixed; inset-block-start: 0; inset-inline-start: 0; padding: 8px; background: var(--z-canvas)";
+      // En la capa superior: en la pasada completa, lo fijo o pegajoso que dejan otros casos taparía la captura.
+      div.popover = "manual";
+      div.style.cssText =
+        "position: fixed; inset: 0 auto auto 0; margin: 0; border: 0; padding: 8px; background: var(--z-canvas); color: var(--z-fg)";
       div.innerHTML = markup;
       document.body.append(div);
+      div.showPopover();
     }, html);
   /** Estado de cada <z-icon> del anfitrión: acabado, tono y número de capas. */
   const icons = () =>
@@ -117,9 +121,29 @@ export default async function ({ page, test, ok, browserName, Unverifiable }) {
       const d = x.getImageData(0, 0, c.width, c.height).data;
       let colored = 0;
       for (let i = 0; i < d.length; i += 4) if (d[i + 1] - Math.max(d[i], d[i + 2]) > 40) colored++;
-      return { colored, total: d.length / 4 };
+      // Para el mensaje de fallo: unos píxeles de muestra en la diagonal.
+      const sample = [0.3, 0.5, 0.7].map((f) => {
+        const i = (Math.floor(c.height * f) * c.width + Math.floor(c.width * f)) * 4;
+        return `rgba(${d[i]},${d[i + 1]},${d[i + 2]},${d[i + 3]})`;
+      });
+      return { colored, total: d.length / 4, sample };
     }, shot.toString("base64"));
-    ok(stats.colored > stats.total * 0.05, `poco color del tono: ${stats.colored} de ${stats.total} píxeles`);
+    if (stats.colored <= stats.total * 0.05) {
+      const why = await page.evaluate(() => {
+        const svg = document.querySelector("#glass-host #paint svg");
+        const stop = svg?.querySelector("stop");
+        const box = svg?.getBoundingClientRect();
+        const top = box ? document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) : null;
+        return {
+          token: getComputedStyle(document.documentElement).getPropertyValue("--z-icon-glass-success-from"),
+          stop: stop ? getComputedStyle(stop).stopColor : null,
+          box: box ? [box.x, box.y, box.width, box.height].map(Math.round) : null,
+          top: top ? `${top.tagName.toLowerCase()}#${top.id}.${top.getAttribute("class") ?? ""}` : null,
+          effect: svg?.getAttribute("data-effect"),
+        };
+      });
+      ok(false, `poco color del tono: ${stats.colored} de ${stats.total} píxeles; muestra ${stats.sample}; ${JSON.stringify(why)}`);
+    }
   });
 
   await test("cristal · con colores forzados vuelve al icono plano en currentColor", async () => {

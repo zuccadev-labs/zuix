@@ -126,7 +126,7 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
         const pick = (text) => page.locator(`${card} .z-segmented__item`, { hasText: new RegExp(`^\\s*${text}\\s*$`) }).click();
         const state = () =>
           page.evaluate((sel) => {
-            const svgs = [...document.querySelectorAll(`${sel} svg.z-icon[data-icon]`)].filter((s) => !s.closest(".z-segmented"));
+            const svgs = [...document.querySelectorAll(`${sel} .app-icon-row svg.z-icon[data-icon]`)];
             const ids = svgs.flatMap((s) => [...s.querySelectorAll("[id]")].map((el) => el.id));
             const foreign = svgs.flatMap((s) => {
               const own = new Set([...s.querySelectorAll("[id]")].map((el) => el.id));
@@ -158,7 +158,7 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
         assert(glass.ids > 0 && glass.ids === glass.unique, `ids únicos: ${glass.unique} de ${glass.ids}`);
         assert(!glass.foreign.length, `referencias fuera de su SVG: ${glass.foreign.slice(0, 3)}`);
         assert(glass.named, "las capas no quitan el nombre accesible");
-        await pick("Danger");
+        await page.locator(`${card} select[aria-label="Tone"]`).selectOption("danger");
         await poll(async () => (await state()).tones.join() === "danger", "el tono pasa a danger");
         await pick("Solid");
         await poll(

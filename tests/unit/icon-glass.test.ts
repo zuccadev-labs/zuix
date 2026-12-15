@@ -184,7 +184,7 @@ describe('<Icon effect="glass">', () => {
   test("el mismo dibujo que iconSvg, salvo los ids", () => {
     const react = renderToStaticMarkup(React.createElement(Icon, { name: "bell" as never, effect: "glass", size: 32 }));
     const dom = iconSvg("bell", { effect: "glass", size: 32 });
-    const strip = (s: string) => s.replace(/(id="|url\(#|href="#)[^-"]+-/g, "$1-").replace(/ xmlns="[^"]+"/, "");
+    const strip = (s: string) => s.replace(/(id="|url\(#|href="#)[^-"(#]+-/g, "$1-").replace(/ xmlns="[^"]+"/, "");
     assert.equal(strip(react).replace(/\/>/g, ">").length > 0, true);
     assert.equal(strip(react).match(/<use /g)?.length, strip(dom).match(/<use /g)?.length);
     assert.equal(strip(react).match(/<filter /g)?.length, strip(dom).match(/<filter /g)?.length);

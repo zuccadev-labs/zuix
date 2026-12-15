@@ -90,7 +90,10 @@ const partAttrs = (p: IconPart): Record<string, string> => {
   return a;
 };
 
+// Las etiquetas salen de glass.ts y son fijas; se comprueban igualmente para que nada de fuera llegue sin escapar.
+const SAFE_TAG = /^[a-zA-Z]+$/;
 const nodeString = (n: GlassNode): string => {
+  if (!SAFE_TAG.test(n.tag)) return "";
   const attrs = Object.entries(n.attrs)
     .map(([k, v]) => ` ${k}="${esc(v)}"`)
     .join("");
@@ -135,7 +138,7 @@ export function iconSvg(name: string, { variant = "outline", size = 16, label, c
   const cls = className ? `z-icon ${esc(className)}` : "z-icon";
   // El lado ya está validado; se escapa igualmente, como todo lo demás, para que la regla no tenga excepciones.
   const px = esc(side(size));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${esc(frame.viewBox)}" width="${px}" height="${px}" fill="currentColor" focusable="false" ${a11y} data-icon="${esc(name)}" data-variant="${variant}"${glass ? ` data-effect="glass" data-tone="${iconTone(tone)}"` : ""} class="${cls}">${image}${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${esc(frame.viewBox)}" width="${px}" height="${px}" fill="currentColor" focusable="false" ${a11y} data-icon="${esc(name)}" data-variant="${esc(variant)}"${glass ? ` data-effect="glass" data-tone="${esc(iconTone(tone))}"` : ""} class="${cls}">${image}${body}</svg>`;
 }
 
 const frameX = (viewBox: string) => viewBox.split(/[\s,]+/)[0] ?? "0";

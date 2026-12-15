@@ -14,6 +14,7 @@ import {
   Highlight,
   Input,
   Marquee,
+  NativeSelect,
   Prose,
   ScrollArea,
   SegmentedControl,
@@ -158,12 +159,12 @@ export function ContentScreen() {
                 value={effect}
                 onValueChange={setEffect}
               />
-              <SegmentedControl
-                label="Tone"
+              <NativeSelect
                 size="sm"
-                items={TONES.map((value) => ({ value, label: value[0]?.toUpperCase() + value.slice(1) }))}
+                aria-label="Tone"
                 value={tone}
-                onValueChange={setTone}
+                onChange={(e) => setTone(e.currentTarget.value as IconTone)}
+                options={TONES.map((value) => ({ value, label: value[0]?.toUpperCase() + value.slice(1) }))}
               />
               <SegmentedControl
                 label="Variant"
