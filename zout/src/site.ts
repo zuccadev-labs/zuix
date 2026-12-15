@@ -205,15 +205,23 @@ export function applyNavbar(header: HTMLElement, collapsed: boolean): void {
 
 /** Verdadero si la fila entera (marca, enlaces y acciones) cabe sin plegarse. Mide en fila y deja todo como estaba. */
 export function navbarFits(header: HTMLElement): boolean {
-  const { inner, menu } = parts(header);
+  const { inner, menu, nav } = parts(header);
   if (!inner) return true;
   const collapsed = header.hasAttribute("data-collapsed");
   const wasOpen = menu ? isOpen(menu) : false;
   const hadPopover = menu?.hasAttribute("popover") ?? false;
+  // Plegada, la lista está en vertical (una columna estrecha) y sus grupos sin popover: se mide como quedaría en la fila,
+  // en horizontal y con los paneles fuera, o una barra apenas más ancha daría por buena una fila que no cabe.
+  const vertical = nav?.dataset.orientation === "vertical";
+  const panels = nav && vertical ? [...nav.querySelectorAll<HTMLElement>(".z-navmenu__panel:not([popover])")] : [];
   header.setAttribute("data-measuring", "");
   header.removeAttribute("data-collapsed");
   if (menu && hadPopover) menu.removeAttribute("popover");
+  if (nav && vertical) nav.dataset.orientation = "horizontal";
+  for (const panel of panels) panel.style.setProperty("display", "none");
   const fits = inner.scrollWidth <= inner.clientWidth + 1;
+  for (const panel of panels) panel.style.removeProperty("display");
+  if (nav && vertical) nav.dataset.orientation = "vertical";
   header.toggleAttribute("data-collapsed", collapsed);
   if (menu && hadPopover) {
     menu.setAttribute("popover", "auto");
@@ -233,10 +241,14 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
   const { menu, toggle, nav } = parts(header);
   const unwireNav = nav ? wireNavMenu(nav) : () => {};
   let lastWidth = 0;
-  const measure = () => {
+  // `content`: cambió el tamaño de lo que va dentro (marca, lista, acciones) y no el de la barra. Se mide aunque esté
+  // plegada y el ancho no haya crecido: unas acciones que menguan pueden devolverla a la fila.
+  const measure = (content = false) => {
     const width = header.clientWidth;
     const collapsed = header.hasAttribute("data-collapsed");
-    if (!navbarShouldMeasure(collapsed, width, lastWidth)) {
+    // Con el cajón abierto no se mide por contenido: medir quita y repone el popover, y eso lo cerraría con el foco dentro.
+    const force = content && !(collapsed && menu && isOpen(menu));
+    if (!force && !navbarShouldMeasure(collapsed, width, lastWidth)) {
       lastWidth = width;
       return;
     }
@@ -245,6 +257,10 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
     if (next !== collapsed || nav?.dataset.orientation !== (next ? "vertical" : "horizontal")) {
       applyNavbar(header, next);
       onChange?.(next);
+    } else {
+      // Sin cambio de modo no hay transición que callar. Quitarlo ya evita que pintar sin él cambie el tamaño de las
+      // barras (plegada, la fila se parte en dos líneas) y el observador vuelva a medir en cada fotograma.
+      header.removeAttribute("data-measuring");
     }
   };
   // Primera medida: de cajón (el marcado sin JavaScript) a fila si cabe.
@@ -253,9 +269,12 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
   measure();
   let ro: ResizeObserver | undefined;
   if (typeof ResizeObserver !== "undefined") {
-    ro = new ResizeObserver(() => measure());
+    // La barra, y además su contenido: en fila la lista es `display: contents` y no tiene caja, así que una fuente que
+    // llega tarde o unas acciones que se cargan después solo se notan en las barras y en la lista de enlaces.
+    const content = [menu, nav, ...header.querySelectorAll<HTMLElement>(".z-navbar__bar")].filter((el): el is HTMLElement => !!el);
+    ro = new ResizeObserver((entries) => measure(entries.some((entry) => entry.target !== header)));
     ro.observe(header);
-    if (menu) ro.observe(menu);
+    for (const el of content) ro.observe(el);
   }
   menu?.addEventListener(
     "toggle",

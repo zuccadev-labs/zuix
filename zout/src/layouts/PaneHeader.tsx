@@ -18,6 +18,11 @@ export interface PaneHeaderProps {
   focused?: boolean;
   /** Id del título, para nombrar el panel con `aria-labelledby`. */
   titleId?: string;
+  /**
+   * Nivel de encabezado del título (`h2`…`h6`), con tamaño de título. Sin valor, el título es texto (`span`) y no entra
+   * en el esquema de encabezados de la página.
+   */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
 }
 
@@ -35,15 +40,17 @@ export function PaneHeader({
   actionsLabel = "Pane actions",
   focused,
   titleId,
+  headingLevel,
   className,
 }: PaneHeaderProps) {
+  const Title = headingLevel ? (`h${headingLevel}` as "h2") : "span";
   return (
     <div className={cx("z-paneheader", className)} data-focused={focused === undefined ? undefined : String(focused)}>
       {icon ? <span className="z-paneheader__icon">{icon}</span> : null}
       <div className="z-paneheader__titles">
-        <span className="z-paneheader__title" id={titleId}>
+        <Title className="z-paneheader__title" id={titleId}>
           {title}
-        </span>
+        </Title>
         {subtitle ? <span className="z-paneheader__subtitle">{subtitle}</span> : null}
       </div>
       {actions || menu ? (

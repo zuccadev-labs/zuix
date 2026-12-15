@@ -87,6 +87,38 @@ export default async function ({ page, test, ok }) {
     await until(async () => !(await isOpen(menu)), "Cerrar");
   });
 
+  await test("Sin React: Navbar vuelve a medir cuando su contenido cambia sin cambiar el ancho", async () => {
+    const box = await inject(html("Navbar"));
+    const nav = box.locator(".z-navbar");
+    await until(async () => (await nav.getAttribute("data-collapsed")) === null, "en fila a 1100 px");
+    // En fila la lista es `display: contents`: lo que crece son las acciones, no la barra.
+    await box.locator(".z-navbar__actions").evaluate((el) => {
+      const wide = document.createElement("span");
+      wide.className = "test-wide";
+      wide.style.display = "inline-block";
+      wide.style.inlineSize = "1600px";
+      el.append(wide);
+    });
+    await until(async () => (await nav.getAttribute("data-collapsed")) !== null, "se pliega al crecer el contenido");
+    await box.locator(".test-wide").evaluate((el) => el.remove());
+    await until(async () => (await nav.getAttribute("data-collapsed")) === null, "vuelve a la fila al menguar");
+  });
+
+  await test("Sin React: Navbar plegado que se ensancha poco a poco no pasa a una fila que desborda", async () => {
+    const box = await inject(html("Navbar"), "380px");
+    const nav = box.locator(".z-navbar");
+    await until(async () => (await nav.getAttribute("data-collapsed")) !== null, "plegado a 380 px");
+    for (let width = 400; width <= 700; width += 20) {
+      const state = await box.evaluate(async (el, w) => {
+        el.style.inlineSize = `${w}px`;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const inner = el.querySelector(".z-navbar__inner");
+        return { collapsed: el.querySelector(".z-navbar").hasAttribute("data-collapsed"), over: inner.scrollWidth - inner.clientWidth };
+      }, width);
+      ok(state.collapsed || state.over <= 1, `en fila a ${width} px y desborda ${state.over} px`);
+    }
+  });
+
   await test("Sin React: SkipLink y BottomNavigation de botones", async () => {
     const box = await inject(`${html("SkipLink")}${html("BottomNavigation", 1)}`);
     await box.locator(".z-skiplink").focus();

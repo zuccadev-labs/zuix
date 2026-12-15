@@ -131,6 +131,29 @@ export default async function ({ page, test, ok, card, settle }) {
     ok(await page.evaluate(() => document.activeElement?.getAttribute("aria-label") === "More actions"), "Fin llega al menú");
   });
 
+  await test("PaneHeader: el título como h3 tiene tamaño de título y, estrecho, pasa a otra línea sin cortarse", async () => {
+    const box = await inject("PaneHeader", 2);
+    const info = await box.locator(".z-paneheader__title").evaluate((el) => {
+      const probe = document.createElement("span");
+      probe.style.fontSize = "var(--z-text-title)";
+      el.parentElement.append(probe);
+      const expected = getComputedStyle(probe).fontSize;
+      probe.remove();
+      const header = el.closest(".z-paneheader").getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      return {
+        tag: el.tagName,
+        size: getComputedStyle(el).fontSize,
+        expected,
+        over: el.scrollWidth - el.clientWidth,
+        inside: r.left >= header.left - 0.5 && r.right <= header.right + 0.5,
+      };
+    });
+    ok(info.tag === "H3", `el título es ${info.tag}`);
+    ok(info.size === info.expected, `tamaño ${info.size}, se esperaba ${info.expected}`);
+    ok(info.over <= 1 && info.inside, `el título se corta o se sale: ${JSON.stringify(info)}`);
+  });
+
   /* ---------- FloatingPanel ---------- */
   await test("FloatingPanel: arrastre por la cabecera, flechas en el asa y en la esquina, acotado a su contenedor, Escape y reapertura", async () => {
     const panel = card("FloatingPanel").locator(".z-floatpanel");

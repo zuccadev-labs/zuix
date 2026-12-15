@@ -2107,6 +2107,11 @@
      "name": "titleId",
      "type": "string",
      "description": "Id del título para nombrar el panel (aria-labelledby)."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "description": "Pinta el título como encabezado de ese nivel, con tamaño de título. Sin valor, el título es texto."
     }
    ],
    "states": [
@@ -2125,7 +2130,10 @@
     "space-3",
     "text-small",
     "text-caption",
-    "weight-medium"
+    "text-title",
+    "leading-snug",
+    "weight-medium",
+    "weight-semibold"
    ],
    "classes": [
     "z-paneheader",
@@ -2134,7 +2142,7 @@
     "z-paneheader__subtitle",
     "z-paneheader__actions"
    ],
-   "a11y": "El título es texto: para nombrar el panel, `titleId` y `aria-labelledby` en el contenedor. Las acciones van en una Toolbar (`role=\"toolbar\"` con nombre): una sola parada de Tab, las flechas recorren los botones y el menú, Inicio y Fin van a los extremos. Los botones de solo icono llevan nombre accesible.",
+   "a11y": "Sin `headingLevel` el título es texto y no entra en el esquema de encabezados; con él, es un `h2`…`h6` del nivel que toca en la página. Para nombrar el panel, `titleId` y `aria-labelledby` en el contenedor. El título no se corta: si no cabe, pasa a otra línea. Las acciones van en una Toolbar (`role=\"toolbar\"` con nombre): una sola parada de Tab, las flechas recorren los botones y el menú, Inicio y Fin van a los extremos. Los botones de solo icono llevan nombre accesible.",
    "examples": [
     {
      "title": "Panel de editor con acciones y menú",
@@ -2143,6 +2151,10 @@
     {
      "title": "Solo título (panel sin foco)",
      "code": "<div style={{ width: 320 }}>\n  <PaneHeader icon={<Icon name=\"command-line\" size={14} />} title=\"Terminal\" subtitle=\"zsh\" focused={false} />\n</div>"
+    },
+    {
+     "title": "Título como encabezado en un panel estrecho",
+     "code": "<div style={{ width: 180 }}>\n  <PaneHeader\n    icon={<Icon name=\"lock-closed\" size={14} />}\n    title=\"Access control\"\n    headingLevel={3}\n    actionsLabel=\"Access actions\"\n    actions={<IconButton icon=\"plus\" label=\"Add rule\" size=\"sm\" />}\n    menu={<IconButton icon=\"ellipsis-horizontal\" label=\"More actions\" size=\"sm\" />}\n  />\n</div>"
     }
    ],
    "origin": "`PaneHeaderButtons` y `PaneMark` de zutool.",
@@ -2211,6 +2223,11 @@
      "name": "onDockSizeChange",
      "type": "(id: string, size: number) => void",
      "description": "Nuevo alto del panel acoplado. Con él y `dockSize`, el alto es controlado."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "description": "El título de cada panel es un encabezado de ese nivel (ver `PaneHeader`). Sin valor, es texto."
     }
    ],
    "states": [
@@ -2239,7 +2256,7 @@
     "z-panelayout__content",
     "z-panelayout__dock"
    ],
-   "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby). Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido. Con un panel maximizado, los demás quedan inertes y ocultos, sin desmontarse. Un panel sin cabecera (`header: false`) se nombra con `aria-label` a partir de su título. El tirador del panel acoplado es un separador con flechas, Inicio y doble clic.",
+   "a11y": "Cada panel es una `section` nombrada por su título (aria-labelledby); con `headingLevel`, ese título es además un encabezado. Los divisores son el patrón «window splitter» de SplitPane: flechas, Inicio, Fin y doble clic. La cabecera de cada panel lleva sus acciones en una Toolbar (una sola parada de Tab) y un menú (patrón APG «menu button») con mover a la izquierda, derecha, arriba o abajo (intercambia con el vecino de ese lado), dividir y cerrar: es la vía de teclado del arrastre. Arrastrar la cabecera sobre otro panel señala con una zona el borde donde caerá (o el intercambio en el centro) y no cambia nada hasta soltar. Cada movimiento se anuncia en una región `status`; el foco vuelve al menú del panel movido. Con un panel maximizado, los demás quedan inertes y ocultos, sin desmontarse. Un panel sin cabecera (`header: false`) se nombra con `aria-label` a partir de su título. El tirador del panel acoplado es un separador con flechas, Inicio y doble clic.",
    "examples": [
     {
      "title": "Editor, vista previa y terminal",
