@@ -54,6 +54,7 @@ import {
   DEFAULT_VIEWPORT,
   expandRect,
   fitRect,
+  fitZoomRange,
   intersects,
   MAX_ZOOM,
   MIN_ZOOM,
@@ -110,6 +111,14 @@ export interface NodeCanvasOptions {
   viewport?: Viewport;
   minZoom?: number;
   maxZoom?: number;
+  /**
+   * Zoom más bajo del encuadre automático (al montar y, hasta la primera interacción, al cambiar de tamaño). Por
+   * defecto 0.8: el texto de los nodos sigue legible. Si a ese zoom el grafo no cabe, se ve su principio y el resto se
+   * alcanza desplazando. El botón de encuadrar, F, ordenar y `fitView` enseñan el grafo entero, hasta `minZoom`.
+   */
+  fitMinZoom?: number;
+  /** Zoom más alto del encuadre automático. Por defecto 1: pocos nodos no se ven más grandes que a su tamaño real. */
+  fitMaxZoom?: number;
   /** Cuadrícula del imán en unidades del mundo, o `false`. Por defecto 16. */
   snap?: number | false;
   /** Solo lectura: se mira y se navega, no se edita. */
@@ -123,8 +132,9 @@ export interface NodeCanvasOptions {
   /** Validación propia, además de sentido, tipos y límites. */
   isValidConnection?: (edge: Omit<GraphEdge, "id">) => boolean;
   /**
-   * Encuadra el grafo al montar (si no llega `viewport`) sin bajar del 80 %, donde el texto de los nodos aún se lee;
-   * si a ese zoom no cabe, empieza por su principio y el resto se ve desplazando. Por defecto sí.
+   * Encuadra el grafo al montar (si no llega `viewport`), con el zoom entre `fitMinZoom` y `fitMaxZoom`. Hasta que se
+   * mueva la vista o se edite el grafo, sigue encuadrado si cambia el tamaño del lienzo o el medido de los nodos. Por
+   * defecto sí.
    */
   fitOnMount?: boolean;
   labels?: Partial<NodeCanvasLabels>;
@@ -191,8 +201,6 @@ const CONTROL =
 const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]:not([contenteditable="false"])';
 const EDITABLE = ':read-write, select, input[type="range"], [role="slider"], [role="combobox"], [role="spinbutton"]';
 const THRESHOLD = 4;
-/** Zoom más bajo al que se lee el texto de un nodo: el que se usa como suelo al encuadrar al montar. */
-const READABLE_ZOOM = 0.8;
 const fill = (t: string, v: Record<string, string | number>) => format(t, v, { missing: () => "" });
 const px = (n: number) => `${Math.round(n * 100) / 100}px`;
 
@@ -393,6 +401,11 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
   let box: Size | null = null;
   let miniBox: Size | null = null;
   const size = (): Size => (box ??= { width: root.clientWidth || 1, height: root.clientHeight || 1 });
+  // La vista es la del encuadre automático (al montar): mientras nadie la mueva ni edite el
+  // grafo, un cambio de tamaño del lienzo o de las medidas de los nodos vuelve a encuadrar.
+  let autoFit = false;
+  let fitting = false;
+  let refitQueued = false;
   // Caja del lienzo durante un gesto: se lee al empezar y no en cada movimiento.
   let gestureBox: DOMRect | null = null;
   const local = (e: { clientX: number; clientY: number }): Point => {
@@ -444,6 +457,7 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
   };
   /** Aplica un modelo nuevo; con `record`, guarda el anterior para deshacer. Los pasos de un gesto se emiten por fotograma. */
   const commit = (next: Graph, change: GraphChange, record: { key?: string } | false = {}) => {
+    autoFit = false;
     if (record) undo.record(graph, record.key);
     graph = next;
     recompute();
@@ -478,6 +492,7 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
     const z = clampZoom(next.zoom, o.minZoom ?? MIN_ZOOM, o.maxZoom ?? MAX_ZOOM);
     const v = { x: Number.isFinite(next.x) ? next.x : 0, y: Number.isFinite(next.y) ? next.y : 0, zoom: z };
     if (v.x === vp.x && v.y === vp.y && v.zoom === vp.zoom) return;
+    if (!fitting) autoFit = false;
     vp = v;
     invalidate({ view: true, minimap: true, cull: true, chrome: true });
     if (notify) o.onViewportChange?.(vp);
@@ -519,6 +534,7 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
             geometry++;
             rects = nodeRects(graph.nodes, measured);
             invalidate({ edges: true, minimap: true, cull: true, chrome: true });
+            queueRefit();
           }
         });
   /** Mide dónde caen los conectores que dibuja el cuerpo de un nodo (`[data-port-anchor][data-port]`). */
@@ -575,8 +591,11 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
             const measuredSize = s
               ? { width: s.inlineSize, height: s.blockSize }
               : { width: entry.contentRect.width, height: entry.contentRect.height };
-            if (entry.target === root) box = { width: measuredSize.width || 1, height: measuredSize.height || 1 };
-            else miniBox = measuredSize.width && measuredSize.height ? measuredSize : null;
+            if (entry.target === root) {
+              const next = { width: measuredSize.width || 1, height: measuredSize.height || 1 };
+              if (!box || Math.abs(box.width - next.width) > 0.5 || Math.abs(box.height - next.height) > 0.5) queueRefit();
+              box = next;
+            } else miniBox = measuredSize.width && measuredSize.height ? measuredSize : null;
           }
           invalidate({ cull: true, minimap: true, edges: true });
         });
@@ -1353,9 +1372,42 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
     }
     return cur;
   };
-  const fitView = (padding = 48, floor = o.minZoom) => {
-    setViewportInternal(fitRect(unionRect(rects.values()), size(), { padding, min: floor, max: Math.min(o.maxZoom ?? MAX_ZOOM, 1.25) }));
+  /**
+   * Encuadre que pide el usuario (botón, F, ordenar, `fitView`): enseña el grafo entero, hasta `minZoom` y sin pasar
+   * de 1.25.
+   */
+  const fitView = (padding = 48) => {
+    setViewportInternal(
+      fitRect(unionRect(rects.values()), size(), { padding, min: o.minZoom, max: Math.min(o.maxZoom ?? MAX_ZOOM, 1.25) }),
+    );
   };
+  /**
+   * Encuadre automático (al montar y al cambiar de tamaño hasta la primera interacción): el zoom queda entre
+   * `fitMinZoom` y `fitMaxZoom` (fitZoomRange). Si al mínimo no cabe, se ve su principio y el resto se alcanza
+   * desplazando.
+   */
+  const autoFitView = () => {
+    const range = fitZoomRange(o);
+    fitting = true;
+    try {
+      setViewportInternal(fitRect(unionRect(rects.values()), size(), { padding: 48, min: range.min, max: range.max }));
+    } finally {
+      fitting = false;
+    }
+    autoFit = true;
+  };
+  /** Vuelve a encuadrar, tras el aviso del observador, si la vista sigue siendo la del último encuadre automático. */
+  function queueRefit() {
+    if (!autoFit || refitQueued || disposed) return;
+    refitQueued = true;
+    queueMicrotask(() => {
+      refitQueued = false;
+      if (autoFit && !disposed) {
+        autoFitView();
+        flush();
+      }
+    });
+  }
   const zoomStep = (dir: 1 | -1) => {
     const s = size();
     setViewportInternal(
@@ -1507,6 +1559,8 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
     if (disposed) return;
     const target = e.target as Element;
     if (target.closest(".z-node-controls")) return;
+    // Quien toca el lienzo toma la vista: deja de seguir el encuadre automático.
+    autoFit = false;
     if (chooser) {
       if (chooser.contains(target)) return;
       closeChooser(null);
@@ -2282,6 +2336,11 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
     e.preventDefault();
   };
   root.addEventListener("keydown", onToolbarKey);
+  // Una tecla dentro del lienzo también toma la vista.
+  const onAnyKey = () => {
+    autoFit = false;
+  };
+  root.addEventListener("keydown", onAnyKey, true);
 
   // Primer pintado.
   collect();
@@ -2289,10 +2348,8 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
     paintView();
     cull(true);
     paintNodes();
-    // Al montar no se baja de READABLE_ZOOM: el texto de los nodos (12 px el más pequeño) sigue por encima de 9 px en
-    // pantalla. Si el grafo no cabe a ese zoom se ve su principio y el resto se alcanza desplazando; el botón de
-    // encuadrar y F siguen enseñándolo entero.
-    fitView(48, Math.min(Math.max(o.minZoom ?? MIN_ZOOM, READABLE_ZOOM), o.maxZoom ?? MAX_ZOOM));
+    // El zoom queda entre fitMinZoom y fitMaxZoom (fitZoomRange): legible y nunca mayor que el tamaño real.
+    autoFitView();
   }
   flush();
 
@@ -2392,6 +2449,7 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
       if (changed.includes("labels")) labels = mergeNodeLabels(o.labels);
       version++;
       invalidateAll();
+      if (changed.some((k) => k === "fitMinZoom" || k === "fitMaxZoom" || k === "minZoom" || k === "maxZoom")) queueRefit();
     },
     setSelection(next) {
       setSelection(next.nodes ?? selNodes, next.edges ?? selEdges, false);
@@ -2470,6 +2528,7 @@ export function bindNodeCanvas(root: HTMLElement, initial: NodeCanvasOptions): N
       root.removeEventListener("paste", onPaste);
       root.removeEventListener("cut", onCut);
       root.removeEventListener("keydown", onToolbarKey);
+      root.removeEventListener("keydown", onAnyKey, true);
     },
   };
 }

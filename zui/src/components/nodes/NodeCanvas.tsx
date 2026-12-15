@@ -48,11 +48,20 @@ export interface NodeCanvasProps {
   onViewportChange?: (viewport: Viewport) => void;
   minZoom?: number;
   maxZoom?: number;
+  /**
+   * Zoom más bajo del encuadre automático (al montar y, hasta la primera interacción, al cambiar de tamaño). Por defecto
+   * 0.8: el texto de los nodos sigue legible; si a ese zoom el grafo no cabe, se ve su principio y el resto se alcanza
+   * desplazando. El botón de encuadrar, F, ordenar y `fitView` enseñan el grafo entero, hasta `minZoom`.
+   */
+  fitMinZoom?: number;
+  /** Zoom más alto del encuadre automático. Por defecto 1: pocos nodos no se ven más grandes que a su tamaño real. */
+  fitMaxZoom?: number;
   /** Cuadrícula del imán (unidades del mundo) o `false`. Por defecto 16. */
   snap?: number | false;
   /**
-   * Encuadra el grafo al montar si no llega `viewport` ni `defaultViewport`, sin bajar del 80 % (el texto de los nodos
-   * sigue legible); si a ese zoom no cabe, empieza por su principio y el resto se ve desplazando. Por defecto sí.
+   * Encuadra el grafo al montar si no llega `viewport` ni `defaultViewport`, con el zoom entre `fitMinZoom` y
+   * `fitMaxZoom`. Hasta que se mueva la vista o se edite el grafo, sigue encuadrado si cambia el tamaño del lienzo. Por
+   * defecto sí.
    */
   fitOnMount?: boolean;
   /** Ids seleccionados (controlado). */
@@ -128,6 +137,8 @@ export const NodeCanvas = withRef(function NodeCanvas({
   onViewportChange,
   minZoom,
   maxZoom,
+  fitMinZoom,
+  fitMaxZoom,
   snap = 16,
   fitOnMount,
   selection,
@@ -173,6 +184,8 @@ export const NodeCanvas = withRef(function NodeCanvas({
   const options: Omit<NodeCanvasOptions, "graph"> = {
     minZoom,
     maxZoom,
+    fitMinZoom,
+    fitMaxZoom,
     snap,
     readOnly,
     edgeType,

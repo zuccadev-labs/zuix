@@ -96,6 +96,23 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   «Retry») seguían en inglés con cualquier idioma. Salen del espacio `combobox` del idioma activo, en React; sin
   framework, el botón de quitar de cada pieza y los estados vacío y de carga. Las props y los `data-*` siguen
   mandando si se pasan.
+- `NodeCanvas`: `fitMinZoom` (por defecto 0.8) y `fitMaxZoom` (por defecto 1), los límites del zoom del encuadre
+  automático al montar. Sin React, `data-fit-min-zoom` y `data-fit-max-zoom`. Quedan dentro de `minZoom` y `maxZoom`.
+  El botón de encuadrar, F, ordenar y `handle.fitView()` siguen enseñando el grafo entero.
+
+### Cambiado
+
+- `NodeCanvas`: al montar, el encuadre no pasa de 1 (antes, hasta el 125 % con dos nodos); el suelo sigue en 0.8.
+- `NodeCanvas`: tras encuadrar al montar, mientras nadie mueva la vista ni edite el grafo, vuelve a encuadrar si
+  cambia el tamaño del lienzo (un panel que se redimensiona, una pestaña oculta que se muestra) o el medido de sus
+  nodos.
+
+### Corregido
+
+- `NodeCanvas` llena la caja de su contenedor también en alto. Antes medía 320 px en una columna flex o dentro de un
+  contenedor con `height: 100%`, aunque la caja fuera mayor, y la aplicación tenía que darle una altura. Ahora lleva
+  `block-size: 100%` y `flex: 1 1 auto`; sin altura definida en el contenedor sigue midiendo la mínima, que sale del
+  token `--z-node-canvas-min-height`.
 - `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
   un calendario (`setCalendarOptions`, que también usan `SlotPicker` y las piezas de agenda al pintarse) obligaban a
   todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo

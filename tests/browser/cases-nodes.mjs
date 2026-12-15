@@ -285,6 +285,41 @@ export default function ({ t, assert, poll }) {
       },
     },
     {
+      name: "NodeCanvas (React): llena su caja; al montar encuadra entre 0,8 y 1 y el botón enseña el grafo entero",
+      async run({ open: o }) {
+        const page = await o("flows");
+        const fill = "#flow-fill";
+        await page.locator(fill).scrollIntoViewIfNeeded();
+        await poll(async () => (await page.locator(`${fill} .z-edge`).count()) === 1, "el lienzo de dos nodos se pinta");
+        const sizes = await page.locator(t("f-fill")).evaluate((host) => {
+          const c = host.querySelector(".z-node-canvas").getBoundingClientRect();
+          const h = host.getBoundingClientRect();
+          const text = host.querySelector(".app-muted").getBoundingClientRect();
+          const gap = Number.parseFloat(getComputedStyle(host).rowGap) || 0;
+          return { cw: c.width, ch: c.height, hw: h.width, room: h.height - text.height - gap };
+        });
+        assert(Math.abs(sizes.cw - sizes.hw) < 1, `ancho del lienzo ${sizes.cw} frente al de su caja ${sizes.hw}`);
+        assert(Math.abs(sizes.ch - sizes.room) < 1, `alto del lienzo ${sizes.ch} frente al que deja su caja ${sizes.room}`);
+        const zoom = (sel) => page.locator(sel).evaluate((el) => Number(el.dataset.zoom) / 100);
+        const mount = await zoom(fill);
+        assert(mount === 1, `dos nodos al montar al 100 %, no más: ${mount}`);
+        // Flujo de pedidos (8 nodos, no cabe a un zoom legible): al montar no baja del 80 %; el botón lo enseña entero.
+        const z0 = await zoom(canvas);
+        assert(z0 >= 0.8 && z0 <= 1, `al montar, entre 0,8 y 1: ${z0}`);
+        await page.locator(canvas).scrollIntoViewIfNeeded();
+        await page.click(`${canvas} [data-node-action="fit"]`);
+        await poll(async () => (await zoom(canvas)) < 0.8, "el botón encuadra el grafo entero, por debajo del 80 %");
+        const inside = await page.locator(canvas).evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return [...el.querySelectorAll(".z-node-canvas__nodes > .z-node")].every((n) => {
+            const r = n.getBoundingClientRect();
+            return r.left >= box.left - 1 && r.top >= box.top - 1 && r.right <= box.right + 1 && r.bottom <= box.bottom + 1;
+          });
+        });
+        assert(inside, "tras el botón se ven todos los nodos");
+      },
+    },
+    {
       name: "NodeCanvas (React): 500 nodos y 800 aristas, solo se pinta lo visible y el desplazamiento es fluido (medida)",
       async run({ open: o, note }) {
         const page = await o("flows");

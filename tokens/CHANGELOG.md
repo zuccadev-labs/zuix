@@ -36,6 +36,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   atrás, a partir del color del tono), `--z-icon-glass-shade`, `-through`, `-frost`, `-rim`, `-edge` y `-glyph`
   (cristal, sombra interior, borde de luz y dibujo), `--z-icon-glass-light`, y `--z-icon-glass-on` y
   `--z-icon-glass-flat`, que con colores forzados apagan el cristal y encienden el icono plano.
+- `node-canvas-min-height` (nivel componente, 320 px): altura mínima de `NodeCanvas` cuando su contenedor no tiene
+  altura definida.
 
 ## [0.5.3] - 2026-12-13
 

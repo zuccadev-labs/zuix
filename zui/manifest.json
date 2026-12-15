@@ -30548,7 +30548,7 @@
   {
    "name": "NodeCanvas",
    "group": "nodes",
-   "description": "Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada, escalonada suave y ortogonal que esquiva los nodos y reparte en carriles las que comparten tramo; con flecha, etiqueta, trazo animado y, para diagramas, grosor por valor, discontinua, punteada, doble con núcleo, color libre y etiquetas de extremo), zoom con Ctrl/⌘ + rueda o pellizco, desplazamiento con la rueda, arrastrando el fondo o con flechas, imán a la cuadrícula, caja de selección con Mayús, mover y redimensionar, conectar arrastrando desde un puerto (o con dos clics, o con el teclado), reconectar arrastrando el extremo de una arista, borrar, copiar/pegar/duplicar, deshacer/rehacer, grupos (subflujos), minimapa, controles y disposición automática por capas. Solo pinta lo que se ve: 500 nodos y 800 aristas se mueven con fluidez. Exporta el diagrama entero a SVG autocontenido y a PNG (handle.exportSVG, handle.exportPNG).",
+   "description": "Lienzo de nodos propio, sin React Flow: nodos HTML (admiten cualquier pieza de zui) con puertos de entrada y salida, aristas SVG (recta, bézier, escalonada, escalonada suave y ortogonal que esquiva los nodos y reparte en carriles las que comparten tramo; con flecha, etiqueta, trazo animado y, para diagramas, grosor por valor, discontinua, punteada, doble con núcleo, color libre y etiquetas de extremo), zoom con Ctrl/⌘ + rueda o pellizco, desplazamiento con la rueda, arrastrando el fondo o con flechas, imán a la cuadrícula, caja de selección con Mayús, mover y redimensionar, conectar arrastrando desde un puerto (o con dos clics, o con el teclado), reconectar arrastrando el extremo de una arista, borrar, copiar/pegar/duplicar, deshacer/rehacer, grupos (subflujos), minimapa, controles y disposición automática por capas. Llena la caja de su contenedor (ancho y alto); si el contenedor no tiene altura definida, toma la mínima del token node-canvas-min-height. Al montar encuadra con el zoom entre fitMinZoom y fitMaxZoom; el botón de encuadrar enseña el grafo entero. Solo pinta lo que se ve: 500 nodos y 800 aristas se mueven con fluidez. Exporta el diagrama entero a SVG autocontenido y a PNG (handle.exportSVG, handle.exportPNG).",
    "import": "import { NodeCanvas } from \"@zuccadev-labs/zuix-zui\"",
    "props": [
     {
@@ -30625,6 +30625,18 @@
      "default": 4
     },
     {
+     "name": "fitMinZoom",
+     "type": "number",
+     "default": 0.8,
+     "description": "Zoom más bajo del encuadre automático (al montar y, hasta la primera interacción, al cambiar de tamaño): el texto de los nodos sigue legible. Si a ese zoom el grafo no cabe, se ve su principio y el resto se alcanza desplazando. El botón de encuadrar, F, ordenar y handle.fitView enseñan el grafo entero, hasta minZoom."
+    },
+    {
+     "name": "fitMaxZoom",
+     "type": "number",
+     "default": 1,
+     "description": "Zoom más alto del encuadre automático: pocos nodos no se ven más grandes que a su tamaño real."
+    },
+    {
      "name": "snap",
      "type": "number | false",
      "default": 16,
@@ -30633,7 +30645,8 @@
     {
      "name": "fitOnMount",
      "type": "boolean",
-     "default": true
+     "default": true,
+     "description": "Encuadra al montar si no llega viewport ni defaultViewport. Hasta que se mueva la vista o se edite el grafo, vuelve a encuadrar si cambia el tamaño del lienzo."
     },
     {
      "name": "selection",
@@ -30773,6 +30786,7 @@
     "control-height-xs",
     "control-radius-sm",
     "diagram-trunk-core",
+    "node-canvas-min-height",
     "font-mono",
     "info"
    ],
@@ -30798,7 +30812,7 @@
     "z-edge__core",
     "z-edge__end-label"
    ],
-   "a11y": "El lienzo es un group con aria-roledescription «diagram», nombre y descripción (resumen del grafo e instrucciones de teclado); no usa role=application. Cada nodo es un group con aria-roledescription «node», su título como nombre y una descripción generada («2 inputs, 1 outputs; connected to Filter and Save»). Una sola parada de Tab con foco itinerante entre nodos: flechas al nodo más cercano en esa dirección (sin candidato no se toca la tecla), Intro entra en el nodo (sus controles y puertos pasan a ser tabulables) y Escape sale al nodo y luego al lienzo, donde las flechas desplazan. Alt+flechas mueven el nodo una celda del imán (Mayús+Alt, diez), Espacio selecciona, Ctrl+A todo, Supr borra con anuncio y Ctrl+Z deshace; ] y [ siguen las conexiones de salida y de entrada; + − 0 y F hacen zoom, 100 % y encajar; Ctrl+C/X/V/D copian, cortan, pegan y duplican; Ctrl+G agrupa y Ctrl+Mayús+G desagrupa. Conectar con teclado: Intro en un puerto lo coge, las flechas o Tab recorren los puertos compatibles (resaltados y anunciados «Input in of Filter, 1 of 3»), Intro conecta y Escape cancela. Con el puntero, además de arrastrar, se conecta con dos clics. Los puertos miden 24 px aunque el punto mida 12. Los anuncios van al anunciador central. Con movimiento reducido las aristas animadas quedan quietas y llevan flecha; la animación se pausa fuera de pantalla. Sin React: .z-node-canvas[data-z-node-canvas] con data-snap, data-min-zoom, data-max-zoom, data-readonly, data-edge-type, data-allow-cycles=\"false\", data-fit=\"false\", data-controls=\"false\", data-minimap=\"false\" y data-layout-button; los nodos como hijos (.z-node[data-id][data-x][data-y], data-parent, data-width, data-height) y las aristas en <script type=\"application/json\" class=\"z-node-canvas__edges\">, o el grafo entero en <script type=\"application/json\" data-graph>. nodeCanvas(el) devuelve la misma API que la ref; setNodeGraph(el, graph) cambia el modelo; emite z:graphchange { graph, change }, z:viewportchange, z:selectionchange, z:connect y z:lockchange. Las aristas con estilo no dependen del color: el tipo de línea (discontinua, punteada, doble) y el grosor se ven también con forced-colors, donde todo se pinta con CanvasText.",
+   "a11y": "El lienzo es un group con aria-roledescription «diagram», nombre y descripción (resumen del grafo e instrucciones de teclado); no usa role=application. Cada nodo es un group con aria-roledescription «node», su título como nombre y una descripción generada («2 inputs, 1 outputs; connected to Filter and Save»). Una sola parada de Tab con foco itinerante entre nodos: flechas al nodo más cercano en esa dirección (sin candidato no se toca la tecla), Intro entra en el nodo (sus controles y puertos pasan a ser tabulables) y Escape sale al nodo y luego al lienzo, donde las flechas desplazan. Alt+flechas mueven el nodo una celda del imán (Mayús+Alt, diez), Espacio selecciona, Ctrl+A todo, Supr borra con anuncio y Ctrl+Z deshace; ] y [ siguen las conexiones de salida y de entrada; + − 0 y F hacen zoom, 100 % y encajar; Ctrl+C/X/V/D copian, cortan, pegan y duplican; Ctrl+G agrupa y Ctrl+Mayús+G desagrupa. Conectar con teclado: Intro en un puerto lo coge, las flechas o Tab recorren los puertos compatibles (resaltados y anunciados «Input in of Filter, 1 of 3»), Intro conecta y Escape cancela. Con el puntero, además de arrastrar, se conecta con dos clics. Los puertos miden 24 px aunque el punto mida 12. Los anuncios van al anunciador central. Con movimiento reducido las aristas animadas quedan quietas y llevan flecha; la animación se pausa fuera de pantalla. Sin React: .z-node-canvas[data-z-node-canvas] con data-snap, data-min-zoom, data-max-zoom, data-fit-min-zoom, data-fit-max-zoom, data-readonly, data-edge-type, data-allow-cycles=\"false\", data-fit=\"false\", data-controls=\"false\", data-minimap=\"false\" y data-layout-button; los nodos como hijos (.z-node[data-id][data-x][data-y], data-parent, data-width, data-height) y las aristas en <script type=\"application/json\" class=\"z-node-canvas__edges\">, o el grafo entero en <script type=\"application/json\" data-graph>. nodeCanvas(el) devuelve la misma API que la ref; setNodeGraph(el, graph) cambia el modelo; emite z:graphchange { graph, change }, z:viewportchange, z:selectionchange, z:connect y z:lockchange. Las aristas con estilo no dependen del color: el tipo de línea (discontinua, punteada, doble) y el grosor se ven también con forced-colors, donde todo se pinta con CanvasText.",
    "behavior": "dom",
    "examples": [
     {

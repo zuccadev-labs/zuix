@@ -26,11 +26,14 @@
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    /* Todo su contenido va posicionado y no le da ancho: en una fila flex o una rejilla centrada se quedaba en los
-       2 px del borde. Ocupa el ancho de su contenedor salvo que se le dé otro. */
+    /* Todo su contenido va posicionado y no le da tamaño: llena la caja de su contenedor (ancho y alto) salvo que se le
+       dé otro. En una columna flex crece y cede como un hijo más; si el contenedor no tiene altura definida, el
+       porcentaje no se resuelve y queda la altura mínima del token. */
     box-sizing: border-box;
+    flex: 1 1 auto;
     inline-size: 100%;
-    min-block-size: 320px;
+    block-size: 100%;
+    min-block-size: var(--z-node-canvas-min-height);
     border: 1px solid var(--z-line);
     border-radius: var(--z-panel-radius);
     background: var(--z-surface);
