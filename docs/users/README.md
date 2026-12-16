@@ -9,7 +9,8 @@ la `0.4.0` añadió familias de componentes, el modo compat para navegadores ant
 binding con React 18, y la `0.5.0` trae layouts adaptativos, textos en cinco idiomas, el conector para editores
 visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos; la `0.5.1` corrige estilos de los componentes adaptativos y del reproductor de audio, la `0.5.2` saca los textos de `PasswordInput` en el idioma activo, y la `0.5.3` añade la marca `zuccadev`, filtros de `DataTable` desde fuera y huecos y atributos en el armazón de zout. Si sobrescribes variables de algún componente, repasa los apartados «Cambiado» del
 `CHANGELOG.md` de zui. Si vienes de la
-`0.1.0`, lo que se rompe y cómo arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
+`0.1.0`, lo que se rompe y cómo arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md). Para la
+`0.6.0`, [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md).
 
 ## Documentos
 
@@ -31,6 +32,7 @@ visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formular
 | 14 | [Idiomas](./14-idiomas.md) | Cómo poner en otro idioma los textos de los componentes, con React y sin él |
 | 15 | [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md) | Cómo se dibuja una red o un homelab desde un inventario, se exporta a SVG o PNG y se enmascaran los datos |
 | 16 | [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md) | Cómo se monta la conversación de un ticket con `MessageList`, `Composer` y `ChatHeader`, con React y sin framework, y qué no cubren |
+| 17 | [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md) | Qué marcado cambia en la 0.6 (campo de `Composer`, carpetas de `MailLayout`) y qué revisar |
 
 ## Paquetes
 

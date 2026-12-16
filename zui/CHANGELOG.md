@@ -15,7 +15,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   (21 kB). `styles.css` y las hojas por familia (`styles/*`) no cambian. La guía de Zicon explica además cómo
   registrar solo los iconos que se dibujan, que es lo que más pesa en el JS: con esos nueve componentes, de 997 kB
   a 404 kB, React incluido.
-
+- `headingLevel` (`2` a `6`) en `CalendarHeatmap`, `HabitCalendar`, `SlotPicker`, `Artifact`, `KanbanBoard`,
+  `ApprovalCard`, `MessageList` (separadores de día), `ActivityFeed` y `ReviewSummary`. Fijaban el nivel de su título
+  (`h3`, o `h4` en `ApprovalCard`) y la jerarquía de la página podía saltar niveles. Por defecto, el nivel de siempre.
+  Sin React, `data-heading-level` en la raíz de los que generan su título. Tipo `HeadingLevel`.
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue
   poniendo `detail` en la etiqueta.
@@ -43,6 +46,15 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   ven los mismos estados sin animación; con transparencia reducida, la casilla es opaca. Sin React,
   `data-variant="glass"`: el módulo añade el halo (`.z-otp__glow`), `data-filled` en cada casilla y `data-complete` en
   el grupo.
+
+### Cambiado
+
+- `Composer` y `PromptInput` con menciones: el `<textarea>` del campo deja de llevar `role="combobox"` y
+  `aria-expanded`, que ARIA en HTML no admite en él. Sigue con `aria-autocomplete`, `aria-haspopup` y
+  `aria-activedescendant`; `aria-controls` solo con la lista abierta, y la apertura se anuncia en la región viva con
+  el número de sugerencias (`mentionResults`). El teclado no cambia. Una prueba que busque el campo por el rol
+  `combobox` tiene que buscarlo como `textbox`
+  ([Actualizar de 0.5 a 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md)).
 
 ### Corregido
 

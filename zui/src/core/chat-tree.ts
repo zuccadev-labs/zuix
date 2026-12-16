@@ -2,6 +2,7 @@
 // nota de voz, ubicación, vista previa de enlace), texto con enlaces seguros y menciones, hora, «editado» y estado de
 // entrega; reacciones, resumen de hilo, separador de fecha, marca de no leídos e indicador de escritura. Lo pintan la
 // lista de mensajes, los componentes sueltos de React y el modo DOM: un solo origen para el contrato HTML. Sin documento.
+import { type HeadingLevel, headingTag } from "./heading";
 import { localize } from "./locale";
 
 import type { BubblePosition, ChatAttachment, ChatMessage, ChatPerson, ChatReaction, DeliveryState } from "./chat-group";
@@ -676,11 +677,11 @@ const ACTION_ICON: Record<MessageAction, string> = {
 };
 
 /** Separador de día: un encabezado real (se navega por fechas con el lector), pegajoso al desplazar. */
-export function dateNode(label: string, at: number, key: string, timeZone?: string): VEl {
+export function dateNode(label: string, at: number, key: string, timeZone?: string, level: HeadingLevel = 3): VEl {
   return h(
     "li",
     { class: "z-date-separator", key },
-    h("h3", { class: "z-date-separator__label" }, h("time", { datetime: dayIso(at, timeZone) }, label)),
+    h(headingTag(level), { class: "z-date-separator__label" }, h("time", { datetime: dayIso(at, timeZone) }, label)),
   );
 }
 const dayIso = (at: number, timeZone?: string) => {

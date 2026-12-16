@@ -663,7 +663,10 @@ describe("piezas de chat", () => {
       { text: "123456789" },
     );
     assert.match(out, /<label class="z-sr-only" for="t-field">Message<\/label><textarea class="z-composer__input" id="t-field" rows="1"/);
-    assert.match(out, /role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false"/);
+    // Con menciones el campo sigue siendo un textarea (sin role="combobox" ni aria-expanded) y, cerrada la lista,
+    // no apunta a ella con aria-controls.
+    assert.match(out, /aria-autocomplete="list" aria-haspopup="listbox"/);
+    assert.doesNotMatch(out, /role="combobox"|aria-expanded="(true|false)"[^>]*z-composer__input|class="z-composer__input"[^>]*aria-(expanded|controls)=/);
     assert.match(out, /Replying to Ana/);
     assert.match(out, /1 characters left/);
     assert.match(out, /type="submit" class="z-composer__send" aria-label="Send"/);

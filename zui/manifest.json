@@ -1945,6 +1945,12 @@
     {
      "name": "onDayClick",
      "type": "(detail: { date; value }) => void"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título (`h2`–`h6`). Elígelo según dónde va el componente, para que la jerarquía no salte niveles. Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -2399,6 +2405,12 @@
     {
      "name": "onDayClick",
      "type": "(detail: { date; state }) => void"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título del mes (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -2613,6 +2625,12 @@
     {
      "name": "onConfirm",
      "type": "(detail: { start; startMs; timeZone }) => void"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -3050,6 +3068,12 @@
     {
      "name": "onReject",
      "type": "(detail: { id }) => void"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 4,
+     "description": "Nivel del título (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -3152,6 +3176,12 @@
     {
      "name": "onClose",
      "type": "() => void"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -8342,7 +8372,7 @@
   {
    "name": "Composer",
    "group": "chat",
-   "description": "Caja de texto de chat: crece con el texto, Intro envía y Mayús+Intro salta de línea (nunca durante la composición de un IME), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con quitar, selector de emojis, menciones con @ (combobox sobre el campo), barra de «respondiendo a» o «editando» y notas de voz con MediaRecorder cuando el navegador lo ofrece.",
+   "description": "Caja de texto de chat: crece con el texto, Intro envía y Mayús+Intro salta de línea (nunca durante la composición de un IME), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con quitar, selector de emojis, menciones con @ (lista de sugerencias enlazada al campo), barra de «respondiendo a» o «editando» y notas de voz con MediaRecorder cuando el navegador lo ofrece.",
    "import": "import { Composer } from \"@zuccadev-labs/zuix-zui\"",
    "props": [
     {
@@ -8500,7 +8530,7 @@
     "z-composer__popover",
     "z-composer__files"
    ],
-   "a11y": "Formulario con textarea etiquetado; Intro envía con requestSubmit salvo durante la composición de un IME (isComposing o keyCode 229) y Mayús+Intro salta de línea; el botón Enviar existe siempre (aria-disabled vacío, conserva el foco). Con menciones, el campo es un combobox (aria-autocomplete=list, aria-controls, aria-activedescendant): ↑/↓ eligen, Intro o Tab insertan, Escape cierra. Escape también cancela respondiendo/editando. Cada adjunto tiene «Remove {name}» y el foco pasa al siguiente al quitarlo. Grabar: pulsar para empezar y otra vez para enviar, con Cancelar y la duración en un role=timer; sin MediaRecorder el botón no aparece y sin permiso se anuncia el error. Sin React: .z-composer con data-send-on, data-voice, data-accept, data-max-length, data-placeholder y mentions/replyTo/editing en <script type=\"application/json\" data-props>; emite z:send, z:valuechange, z:attach, z:voice, z:cancelreply y z:canceledit.",
+   "a11y": "Formulario con textarea etiquetado; Intro envía con requestSubmit salvo durante la composición de un IME (isComposing o keyCode 229) y Mayús+Intro salta de línea; el botón Enviar existe siempre (aria-disabled vacío, conserva el foco). Con menciones, el campo sigue siendo un textarea (ARIA en HTML no admite role=combobox en él) con aria-autocomplete=list y aria-haspopup=listbox; con la lista abierta, aria-controls la enlaza y aria-activedescendant señala la opción activa, y la región viva anuncia cuántas sugerencias hay («3 suggestions»): ↑/↓ eligen, Intro o Tab insertan, Escape cierra. Escape también cancela respondiendo/editando. Cada adjunto tiene «Remove {name}» y el foco pasa al siguiente al quitarlo. Grabar: pulsar para empezar y otra vez para enviar, con Cancelar y la duración en un role=timer; sin MediaRecorder el botón no aparece y sin permiso se anuncia el error. Sin React: .z-composer con data-send-on, data-voice, data-accept, data-max-length, data-placeholder y mentions/replyTo/editing en <script type=\"application/json\" data-props>; emite z:send, z:valuechange, z:attach, z:voice, z:cancelreply y z:canceledit.",
    "behavior": "dom",
    "examples": [
     {
@@ -9050,6 +9080,12 @@
     {
      "name": "labels",
      "type": "Partial<MessageListLabels>"
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel de los separadores de día (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -11955,6 +11991,12 @@
      "name": "labels",
      "type": "Partial<ActivityFeedLabels>",
      "description": "today, yesterday, loadMore, empty."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel de los encabezados de día (`h2`–`h6`)."
     }
    ],
    "tokens": [
@@ -12680,6 +12722,12 @@
      "name": "labels",
      "type": "Partial<KanbanLabels>",
      "description": "moved, grabbed, cancelled, instructions, count, countLimit, overLimit, add, empty, prioridades, due, assigned."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título de cada columna (`h2`–`h6`). Sin React, `data-heading-level`."
     }
    ],
    "states": [
@@ -16068,6 +16116,12 @@
      "name": "labels",
      "type": "Partial<ReviewSummaryLabels>",
      "description": "`count` («{count} reviews»), `countOne`, `distribution`, `bar` («{star} stars: {count} reviews, {percent}»), `barOne`, `outOf`, `rating`, `empty`."
+    },
+    {
+     "name": "headingLevel",
+     "type": "2 | 3 | 4 | 5 | 6",
+     "default": 3,
+     "description": "Nivel del título (`h2`–`h6`)."
     }
    ],
    "tokens": [

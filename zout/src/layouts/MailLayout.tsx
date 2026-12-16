@@ -1,8 +1,20 @@
-import type { ReactNode } from "react";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
+import { NavList } from "@zuccadev-labs/zuix-zui";
 import { cx } from "../cx";
 
+/** Si el contenido de las carpetas ya trae su propia navegación (un `NavList` o un `<nav>`) en el primer nivel o en un fragmento. */
+const bringsNav = (node: ReactNode): boolean =>
+  Children.toArray(node).some(
+    (child) =>
+      isValidElement<{ children?: ReactNode }>(child) &&
+      (child.type === NavList || child.type === "nav" || (child.type === Fragment && bringsNav(child.props.children))),
+  );
+
 export interface MailLayoutProps {
-  /** Carpetas (NavList con contadores). */
+  /**
+   * Carpetas (NavList con contadores). Si traen su propia navegación (`NavList` o `<nav>`), el contenedor es un
+   * `<div>` y el nombre es el de esa navegación; si no, el contenedor es el `<nav>` con `foldersLabel`.
+   */
   folders?: ReactNode;
   foldersLabel?: string;
   /** Lista de mensajes. */
@@ -34,9 +46,13 @@ export function MailLayout({
     <div className={cx("z-mail-layout", className)} data-view={view} data-folders={folders ? "" : undefined}>
       <div className="z-mail-layout__grid">
         {folders ? (
-          <nav className="z-mail-layout__folders" aria-label={foldersLabel}>
-            {folders}
-          </nav>
+          bringsNav(folders) ? (
+            <div className="z-mail-layout__folders">{folders}</div>
+          ) : (
+            <nav className="z-mail-layout__folders" aria-label={foldersLabel}>
+              {folders}
+            </nav>
+          )
         ) : null}
         <section className="z-mail-layout__list z-liquid" aria-label={listLabel}>
           {list}

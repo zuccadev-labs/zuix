@@ -1,7 +1,7 @@
 {
   "name": "Composer",
   "group": "chat",
-  "description": "Caja de texto de chat: crece con el texto, Intro envía y Mayús+Intro salta de línea (nunca durante la composición de un IME), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con quitar, selector de emojis, menciones con @ (combobox sobre el campo), barra de «respondiendo a» o «editando» y notas de voz con MediaRecorder cuando el navegador lo ofrece.",
+  "description": "Caja de texto de chat: crece con el texto, Intro envía y Mayús+Intro salta de línea (nunca durante la composición de un IME), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con quitar, selector de emojis, menciones con @ (lista de sugerencias enlazada al campo), barra de «respondiendo a» o «editando» y notas de voz con MediaRecorder cuando el navegador lo ofrece.",
   "import": "import { Composer } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
     {
@@ -149,7 +149,7 @@
     "z-composer__popover",
     "z-composer__files"
   ],
-  "a11y": "Formulario con textarea etiquetado; Intro envía con requestSubmit salvo durante la composición de un IME (isComposing o keyCode 229) y Mayús+Intro salta de línea; el botón Enviar existe siempre (aria-disabled vacío, conserva el foco). Con menciones, el campo es un combobox (aria-autocomplete=list, aria-controls, aria-activedescendant): ↑/↓ eligen, Intro o Tab insertan, Escape cierra. Escape también cancela respondiendo/editando. Cada adjunto tiene «Remove {name}» y el foco pasa al siguiente al quitarlo. Grabar: pulsar para empezar y otra vez para enviar, con Cancelar y la duración en un role=timer; sin MediaRecorder el botón no aparece y sin permiso se anuncia el error. Sin React: .z-composer con data-send-on, data-voice, data-accept, data-max-length, data-placeholder y mentions/replyTo/editing en <script type=\"application/json\" data-props>; emite z:send, z:valuechange, z:attach, z:voice, z:cancelreply y z:canceledit.",
+  "a11y": "Formulario con textarea etiquetado; Intro envía con requestSubmit salvo durante la composición de un IME (isComposing o keyCode 229) y Mayús+Intro salta de línea; el botón Enviar existe siempre (aria-disabled vacío, conserva el foco). Con menciones, el campo sigue siendo un textarea (ARIA en HTML no admite role=combobox en él) con aria-autocomplete=list y aria-haspopup=listbox; con la lista abierta, aria-controls la enlaza y aria-activedescendant señala la opción activa, y la región viva anuncia cuántas sugerencias hay («3 suggestions»): ↑/↓ eligen, Intro o Tab insertan, Escape cierra. Escape también cancela respondiendo/editando. Cada adjunto tiene «Remove {name}» y el foco pasa al siguiente al quitarlo. Grabar: pulsar para empezar y otra vez para enviar, con Cancelar y la duración en un role=timer; sin MediaRecorder el botón no aparece y sin permiso se anuncia el error. Sin React: .z-composer con data-send-on, data-voice, data-accept, data-max-length, data-placeholder y mentions/replyTo/editing en <script type=\"application/json\" data-props>; emite z:send, z:valuechange, z:attach, z:voice, z:cancelreply y z:canceledit.",
   "behavior": "dom",
   "examples": [
     {

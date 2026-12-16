@@ -54,6 +54,7 @@ const COVERED = [
   "zui/src/core/accept.ts",
   "zui/src/core/theme-switch.ts",
   "zui/src/core/money.ts",
+  "zui/src/core/heading.ts",
   "zui/src/core/reviews.ts",
   "zui/src/core/notifications.ts",
   "zui/src/core/notification-center-widget.ts",

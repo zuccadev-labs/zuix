@@ -2,6 +2,7 @@
 // realzados (los demás deshabilitados pero enfocables y anunciados «no times available»), la zona del visitante y
 // un `listbox` con las horas del día elegido en 12 o 24 h; «Next» es un botón aparte. Las horas son instantes: se
 // calculan en la zona del anfitrión y se muestran en la del visitante. Sin documento al importar.
+import { type HeadingLevel, headingLevel, headingTag } from "./heading";
 import { localize } from "./locale";
 
 import { addDays, localeWeekInfo, parse, todayISO, valid } from "./date";
@@ -69,6 +70,8 @@ export interface SlotPickerProps {
   today?: string;
   /** No ofrece franjas anteriores a este instante (por defecto, ahora). */
   now?: number | string;
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<SlotPickerLabels>;
 }
 
@@ -85,6 +88,7 @@ export interface SlotPickerConfig {
   weekStart: number;
   today: string;
   now: number;
+  headingLevel: HeadingLevel;
   labels: SlotPickerLabels;
 }
 
@@ -138,6 +142,7 @@ export const slotPickerWidget: Widget<SlotPickerProps, SlotPickerConfig, SlotPic
       weekStart: (((p.weekStartsOn ?? localeWeekInfo(p.locale).firstDay) % 7) + 7) % 7,
       today,
       now,
+      headingLevel: headingLevel(p.headingLevel, 3),
       labels: { ...localize("slots", SLOT_LABELS), ...p.labels },
     };
   },
@@ -186,7 +191,7 @@ export const slotPickerWidget: Widget<SlotPickerProps, SlotPickerConfig, SlotPic
         h(
           "div",
           { class: "z-slotpicker__cal" },
-          h("h3", { class: "z-slotpicker__title" }, labels.title),
+          h(headingTag(config.headingLevel), { class: "z-slotpicker__title" }, labels.title),
           {
             slot: "calendar",
             k: "calendar",
@@ -411,6 +416,7 @@ export const slotPickerWidget: Widget<SlotPickerProps, SlotPickerConfig, SlotPic
       weekStartsOn: d.weekStart !== undefined ? num(d.weekStart, 1) : undefined,
       today: d.today,
       now: d.now,
+      headingLevel: headingLevel(el.dataset.headingLevel, 3),
       labels: json.labels as Partial<SlotPickerLabels> | undefined,
     };
   },

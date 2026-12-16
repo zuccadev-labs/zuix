@@ -387,13 +387,9 @@ window.__ready = true;
           const violations = await tab.evaluate(async () => {
             // Sin iframes: los de la suite van aislados (sandbox sin scripts), axe no puede entrar y en Firefox su postMessage al marco es un error de consola.
             const result = await window.axe.run(document, { resultTypes: ["violations"], iframes: false });
-            // Fallan las graves y críticas y, desde la auditoría de la 0.6, también las leves y moderadas, salvo dos
-            // que dependen de la página y no del componente:
-            //   heading-order   el ejemplo va solo bajo un h1; el nivel de sus encabezados lo elige la aplicación.
-            //   aria-allowed-role en el campo de Composer: <textarea role="combobox">, decisión abierta (quitar el rol
-            //                   cambia el contrato).
-            const tolerated = (v) =>
-              v.id === "heading-order" || (v.id === "aria-allowed-role" && v.nodes.every((n) => n.html.includes("z-composer__input")));
+            // Fallan las graves y críticas y, desde la auditoría de la 0.6, también las leves y moderadas, salvo
+            // heading-order: el ejemplo va solo bajo un h1 y el nivel de sus encabezados lo elige la aplicación.
+            const tolerated = (v) => v.id === "heading-order";
             return result.violations
               .filter((v) => v.impact === "serious" || v.impact === "critical" || !tolerated(v))
               .map(
