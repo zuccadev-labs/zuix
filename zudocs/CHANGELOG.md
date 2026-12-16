@@ -9,6 +9,9 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ### Corregido
 
+- Cada tabla de una página es una región desplazable, y todas se llamaban «Tabla»: un lector de pantalla no podía
+  distinguirlas en su lista de regiones. Ahora toman el nombre del encabezado de su sección («Tabla: Teclado») y, si
+  hay varias bajo el mismo, su número de orden.
 - La página de `CalendarHeatmap` daba un error de hidratación de React (#418) cualquier día distinto del de su
   compilación: el ejemplo no fijaba `today` y el componente tomaba la fecha del día, en el servidor y en el
   navegador. El ejemplo fija `today="2026-11-19"`, como el del modo sin framework.

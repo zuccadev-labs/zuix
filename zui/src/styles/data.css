@@ -94,6 +94,14 @@
   .z-table-wrap .z-table[data-sticky] thead tr :is(th, td) {
     background: var(--z-surface-solid);
   }
+  /* Lo que recibe el foco no queda bajo la cabecera fija (WCAG 2.4.11): el desplazamiento al enfocar deja libre el alto
+     de la cabecera (una fila, o dos con la de filtros). */
+  .z-table-wrap:has(> .z-table[data-sticky]) {
+    scroll-padding-block-start: var(--z-space-12);
+  }
+  .z-table-wrap:has(> .z-table[data-sticky] .z-table__filters) {
+    scroll-padding-block-start: var(--z-space-20);
+  }
   .z-table[data-striped] tbody tr:nth-child(even) td {
     background: var(--z-surface);
   }

@@ -270,11 +270,26 @@
     flex-direction: column;
     inline-size: auto;
   }
-  /* Sin movimiento con prefers-reduced-motion: el contenido queda quieto (y se desplaza a mano). */
+  /* Sin movimiento con prefers-reduced-motion: el contenido queda quieto y pasa a varias líneas. No se desplaza: una
+     zona con desplazamiento y sin nada enfocable dentro no se puede recorrer con el teclado (WCAG 2.1.1). */
   @media (prefers-reduced-motion: reduce) {
     .z-marquee__viewport {
-      overflow-x: auto;
-      scrollbar-width: thin;
+      overflow: visible;
+    }
+    .z-marquee[data-orientation="vertical"] .z-marquee__viewport {
+      max-block-size: none;
+    }
+    .z-marquee[data-fade] .z-marquee__viewport,
+    .z-marquee[data-orientation="vertical"][data-fade] .z-marquee__viewport {
+      mask-image: none;
+    }
+    .z-marquee__track {
+      inline-size: auto;
+    }
+    .z-marquee__group {
+      flex-wrap: wrap;
+      flex: 1;
+      row-gap: var(--z-space-2);
     }
     .z-marquee__group:not(:first-child) {
       display: none;

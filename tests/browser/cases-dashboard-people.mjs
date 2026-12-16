@@ -206,6 +206,11 @@ export default function ({ t, assert, poll }) {
         assert((await page.locator('label[for="st-mentions"]').count()) === 1, "etiqueta unida al control");
         const login = await open("login");
         assert((await login.locator(`${t("auth")} h1`).textContent()) === "Welcome back", "un h1");
+        // Dentro del Shell, que ya tiene su <main>, la página de acceso usa mainAs="section": un solo main en el documento.
+        assert(
+          (await login.locator("main").count()) === 1 && (await login.locator("section.z-auth-layout").count()) === 1,
+          "un solo <main>",
+        );
         await login.locator(t("auth-email")).fill("ana@acme.dev");
         await login.locator('input[name="password"]').fill("hunter22");
         await login.locator(t("auth-submit")).click();

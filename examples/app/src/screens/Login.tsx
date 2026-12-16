@@ -9,6 +9,7 @@ export function LoginScreen() {
     <Page label="Sign in" width="full">
       <div className="app-auth" data-testid="auth">
         <AuthLayout
+          mainAs="section"
           variant={variant}
           brand={
             <>

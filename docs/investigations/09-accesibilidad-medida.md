@@ -113,6 +113,35 @@ El contraste me hizo desconfiar del resto. Repasé lo que la `0.1.0` no cubría:
 | La alternativa de un solo toque al arrastre es parcial ([2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html)) | El doble clic restablece o iguala; un tamaño arbitrario sigue pidiendo arrastre o teclado |
 | `DataTable` muestra una fecha sin `render` con el formato del entorno | Cambiarlo altera lo que ve quien ya lo usa. Está documentado: para fechas, `render` |
 
+## La pasada de la 0.6
+
+En diciembre de 2026 repetí la medida con todas las reglas de axe, no solo las graves: WCAG 2.0, 2.1 y 2.2 en A y
+AA, y las buenas prácticas. La pasé por los 565 ejemplos de `zui/html.json` (cada uno en su página, en claro, en
+oscuro y en RTL), los 46 de `zout/html.json`, las 34 pantallas de la aplicación de ejemplo y una docena de páginas del sitio a
+1440 y 390 px. Además, en cada ejemplo, con movimiento reducido busqué animaciones que siguieran en marcha, y con
+colores forzados recorrí con Tab los primeros controles para ver si el foco tenía contorno.
+
+| Qué apareció | Dónde | Criterio | Qué hice |
+|---|---|---|---|
+| Zona con desplazamiento a la que no llega el teclado | `Marquee` con movimiento reducido | 2.1.1 | Quieto, el contenido pasa a varias líneas |
+| Lo enfocado queda bajo la cabecera fija | `Table` con `stickyHeader` | 2.4.11 | `scroll-padding` del alto de la cabecera |
+| Cabeceras vacías | Fila de filtros de `DataTable`, columna del signo de `DiffViewer` | 1.3.1 | Celdas, no cabeceras |
+| Cabeceras de fila nombradas solo con `aria-label` | `CalendarHeatmap`, rejilla horaria de `EventCalendar` | 1.3.1 | Texto para lectores |
+| Dos `<main>` anidados | `AuthLayout` dentro de un `Shell` | 1.3.1 | `mainAs`, como en `Shell` |
+| Regiones con el mismo nombre | Todas las tablas del sitio («Tabla») | 1.3.1, 2.4.1 | Nombre por el encabezado de su sección, ya en la compilación |
+
+Lo que no apareció también cuenta: ninguna animación sigue con movimiento reducido (tampoco `ThemeSwitch`, las
+variantes de `OTPInput` ni los carruseles), ningún objetivo baja de 24 × 24 px sin el espacio que pide 2.5.8 y el
+foco tiene contorno con colores forzados en todo lo recorrido. El contraste ya lo medía `pnpm tokens` en las cuatro
+marcas.
+
+Quedan dos cosas abiertas. El campo de `Composer` es un `<textarea role="combobox">`, que ARIA en HTML no admite
+en un `textarea`; quitar el rol cambia el contrato. Y nueve componentes fijan el nivel de su título (`h3`, o `h4` en
+`ApprovalCard`) sin dejar cambiarlo; añadir `headingLevel` a todos es trabajo de una versión, no de una corrección.
+
+Para que lo corregido no vuelva, el caso de contrato de `tests/html` falla ahora también con las violaciones leves y
+moderadas, salvo `heading-order` y el rol de `Composer`.
+
 ## Lo que no he comprobado
 
 - **Lectores de pantalla.** Nada de lo anterior sustituye a escuchar la interfaz con NVDA, VoiceOver o
