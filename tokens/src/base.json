@@ -281,6 +281,8 @@
     "port-jack-bg": "color-mix(in srgb, {fg} 7%, {surface-solid})",
     "port-socket": "color-mix(in srgb, {canvas} 94%, {fg})",
     "theme-switch-duration": "calc({duration-slow} * 2)",
+    "theme-switch-glow": "1",
+    "theme-switch-glow-spread": "1",
     "theme-switch-night-track": "#050408",
     "theme-switch-night-ink": "#FFFFFF",
     "theme-switch-night-glow": "#8695F6",

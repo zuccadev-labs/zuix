@@ -15,7 +15,7 @@
   inherits: true;
   initial-value: 225deg;
 }
-@property --z-theme-switch-glow {
+@property --z-theme-switch-tint {
   syntax: "<color>";
   inherits: true;
   initial-value: transparent;
@@ -254,7 +254,22 @@
     --z-theme-switch-t: var(--z-theme-switch-duration);
     --z-theme-switch-turn: var(--z-theme-switch-angle);
     --z-theme-switch-angle: 225deg;
-    --z-theme-switch-glow: var(--z-theme-switch-night-glow);
+    /* El brillo se regula con dos tokens: --z-theme-switch-glow (intensidad) y --z-theme-switch-glow-spread
+       (difusión), los dos a 1. Hasta 1, la intensidad (k) atenúa el halo, el canto, la sombra de color y los reflejos
+       del cristal; con 0 no queda ninguno. Por encima de 1, una segunda pasada del halo y de la sombra de color
+       (beam-2) suma el exceso, entera a 2; con 1 es transparente y el dibujo no cambia. La difusión multiplica los
+       radios de desenfoque. Las mezclas que dependen de la intensidad ponen primero el color que tienen con 1
+       (`transparent calc(…)`, `tint calc(…)`): es el que la hoja compat, que no las calcula, deja de respaldo. */
+    --z-theme-switch-g: max(0, var(--z-theme-switch-glow, 1));
+    --z-theme-switch-k: min(1, var(--z-theme-switch-g));
+    --z-theme-switch-s: max(0, var(--z-theme-switch-glow-spread, 1));
+    --z-theme-switch-beam: color-mix(in srgb, var(--z-theme-switch-tint) calc(100% * var(--z-theme-switch-k)), transparent);
+    --z-theme-switch-beam-2: color-mix(
+      in srgb,
+      transparent calc(100% - clamp(0%, (var(--z-theme-switch-g) - 1) * 100%, 100%)),
+      var(--z-theme-switch-tint)
+    );
+    --z-theme-switch-tint: var(--z-theme-switch-night-glow);
     --z-theme-switch-wash: color-mix(in srgb, var(--z-theme-switch-night-glow) 12%, transparent);
     --z-theme-switch-spot: color-mix(in srgb, var(--z-theme-switch-night-glow) 85%, transparent);
     --z-theme-switch-ink: var(--z-theme-switch-night-ink);
@@ -281,7 +296,7 @@
       background-color calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       box-shadow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       --z-theme-switch-ink calc(var(--z-theme-switch-t) * 0.1) linear calc(var(--z-theme-switch-t) * 0.52),
-      --z-theme-switch-glow calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
+      --z-theme-switch-tint calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       --z-theme-switch-wash calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45),
       --z-theme-switch-spot calc(var(--z-theme-switch-t) * 0.25) linear calc(var(--z-theme-switch-t) * 0.45);
   }
@@ -296,7 +311,7 @@
   }
   .z-theme-switch[data-state="light"] {
     --z-theme-switch-angle: 90deg;
-    --z-theme-switch-glow: var(--z-theme-switch-day-glow);
+    --z-theme-switch-tint: var(--z-theme-switch-day-glow);
     --z-theme-switch-wash: var(--z-theme-switch-day-glow);
     --z-theme-switch-spot: color-mix(in srgb, var(--z-theme-switch-day-glow) 30%, transparent);
     --z-theme-switch-ink: var(--z-theme-switch-day-ink);
@@ -333,17 +348,26 @@
     border-radius: var(--z-theme-switch-radius);
     background-color: var(--z-theme-switch-night-thumb);
     background-image:
+      /* El reflejo y el baño se atenúan moviendo una parada: a intensidad k, el centro del reflejo y el borde del
+         pulgar llegan a k veces su color. Así el color de las paradas no cambia (un color-mix cambiaría el espacio de
+         interpolación del degradado). */
       radial-gradient(
         circle at calc(50% + var(--z-theme-switch-dx) * 71%) calc(50% + var(--z-theme-switch-dy) * 71%),
-        var(--z-theme-switch-spot),
+        var(--z-theme-switch-spot) calc(52% - 52% / max(var(--z-theme-switch-k), 0.0001)),
         transparent 52%
       ),
-      linear-gradient(var(--z-theme-switch-turn), transparent 40%, var(--z-theme-switch-wash)),
+      linear-gradient(
+        var(--z-theme-switch-turn),
+        transparent 40%,
+        var(--z-theme-switch-wash) calc(40% + 60% / max(var(--z-theme-switch-k), 0.0001))
+      ),
       linear-gradient(180deg, color-mix(in srgb, var(--z-theme-switch-night-ink) 5%, transparent), transparent 55%);
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, var(--z-theme-switch-night-ink) 12%, transparent),
       calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
-      calc(var(--z-theme-switch-u) * 30) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-glow),
+      calc(var(--z-theme-switch-u) * 30 * var(--z-theme-switch-s)) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-beam),
+      calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
+      calc(var(--z-theme-switch-u) * 30 * var(--z-theme-switch-s)) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-beam-2),
       calc(var(--z-theme-switch-u) * 5) calc(var(--z-theme-switch-u) * 4) calc(var(--z-theme-switch-u) * 12)
       color-mix(in srgb, var(--z-theme-switch-night-track) 70%, transparent);
     transition:
@@ -358,7 +382,9 @@
     box-shadow:
       inset 0 1px 0 var(--z-theme-switch-day-thumb),
       calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
-      calc(var(--z-theme-switch-u) * 30) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-glow),
+      calc(var(--z-theme-switch-u) * 30 * var(--z-theme-switch-s)) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-beam),
+      calc(var(--z-theme-switch-dx) * var(--z-theme-switch-u) * 14) calc(var(--z-theme-switch-dy) * var(--z-theme-switch-u) * 14)
+      calc(var(--z-theme-switch-u) * 30 * var(--z-theme-switch-s)) calc(var(--z-theme-switch-u) * -6) var(--z-theme-switch-beam-2),
       calc(var(--z-theme-switch-u) * -5) calc(var(--z-theme-switch-u) * 6) calc(var(--z-theme-switch-u) * 12)
       color-mix(in srgb, var(--z-theme-switch-day-ink) 55%, transparent);
   }
@@ -374,13 +400,22 @@
     content: "";
     position: absolute;
     inset: -40%;
-    background: radial-gradient(
-      circle at calc(50% + var(--z-theme-switch-dx) * 30%) calc(50% + var(--z-theme-switch-dy) * 30%),
-      color-mix(in srgb, var(--z-theme-switch-glow) 85%, transparent) 6%,
-      color-mix(in srgb, var(--z-theme-switch-glow) 40%, transparent) 20%,
-      transparent 34%
-    );
-    filter: blur(calc(var(--z-theme-switch-u) * 5));
+    /* Encima, la segunda pasada del halo, transparente hasta intensidad 1. */
+    background:
+      radial-gradient(
+        circle at calc(50% + var(--z-theme-switch-dx) * 30%) calc(50% + var(--z-theme-switch-dy) * 30%),
+        color-mix(in srgb, transparent calc(100% - clamp(0%, (var(--z-theme-switch-g) - 1) * 85%, 85%)), var(--z-theme-switch-tint)) 6%,
+        color-mix(in srgb, transparent calc(100% - clamp(0%, (var(--z-theme-switch-g) - 1) * 40%, 40%)), var(--z-theme-switch-tint)) 20%,
+        transparent 34%
+      ),
+      radial-gradient(
+        circle at calc(50% + var(--z-theme-switch-dx) * 30%) calc(50% + var(--z-theme-switch-dy) * 30%),
+        color-mix(in srgb, var(--z-theme-switch-tint) 85%, transparent) 6%,
+        color-mix(in srgb, var(--z-theme-switch-tint) 40%, transparent) 20%,
+        transparent 34%
+      );
+    filter: blur(calc(var(--z-theme-switch-u) * 5 * var(--z-theme-switch-s)));
+    opacity: var(--z-theme-switch-k);
     pointer-events: none;
   }
   /* Canto de luz: el borde del pulgar y un aro separado de él, visibles solo alrededor del ángulo del brillo (la
@@ -389,8 +424,9 @@
     position: absolute;
     inset: calc(var(--z-theme-switch-u) * -3.2);
     border-radius: calc(var(--z-theme-switch-radius) + var(--z-theme-switch-u) * 3.2);
-    filter: drop-shadow(0 0 calc(var(--z-theme-switch-u) * 2) var(--z-theme-switch-glow))
-      drop-shadow(0 0 calc(var(--z-theme-switch-u) * 10) var(--z-theme-switch-glow));
+    filter: drop-shadow(0 0 calc(var(--z-theme-switch-u) * 2 * var(--z-theme-switch-s)) var(--z-theme-switch-tint))
+      drop-shadow(0 0 calc(var(--z-theme-switch-u) * 10 * var(--z-theme-switch-s)) var(--z-theme-switch-tint));
+    opacity: var(--z-theme-switch-k);
     pointer-events: none;
   }
   .z-theme-switch__rim::before,
@@ -399,7 +435,7 @@
     position: absolute;
     inset: 0;
     border: max(1px, calc(var(--z-theme-switch-u) * 1.5)) solid
-      color-mix(in srgb, var(--z-theme-switch-glow) 35%, var(--z-theme-switch-day-thumb));
+      color-mix(in srgb, var(--z-theme-switch-tint) 35%, var(--z-theme-switch-day-thumb));
     border-radius: inherit;
     mask: conic-gradient(
       from calc(var(--z-theme-switch-turn) - 90deg),
@@ -444,6 +480,7 @@
   }
   @media (forced-colors: active) {
     .z-theme-switch {
+      --z-theme-switch-glow: 0;
       border: 1px solid ButtonText;
     }
     .z-theme-switch__thumb {

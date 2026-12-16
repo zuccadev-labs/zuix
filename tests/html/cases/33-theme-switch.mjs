@@ -1,7 +1,7 @@
 // Sin React, ThemeSwitch desde el contrato HTML: clic, Espacio e Intro alternan el tema (aria-checked, data-state y
 // z:change { value, checked }), desactivado no responde, el pulgar va al inicio en oscuro (también en RTL), los
 // píxeles vuelan con Web Animations y vuelven a su sitio, con movimiento reducido no hay vuelo, un marcado sin pulgar
-// se completa y setThemeSwitchValue lo mueve sin evento.
+// se completa, setThemeSwitchValue lo mueve sin evento y --z-theme-switch-glow regula el brillo.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -194,6 +194,54 @@ export default async function ({ page, test, ok }) {
     ok((await events()).length === 0, "sin evento");
     const flying = await el.evaluate((b) => [...b.querySelectorAll(".z-theme-switch__px")].filter((p) => p.getAnimations().length).length);
     ok(flying === 0, "sin animación con animate: false");
+  });
+
+  await test("ThemeSwitch sin React · --z-theme-switch-glow regula el brillo: 0 lo quita, 1 es el de siempre y 2 lo refuerza", async () => {
+    const el = await inject(example("Controlado por la aplicación"));
+    // Alfa de cada color calculado de una propiedad, en orden de aparición.
+    const glow = (value) =>
+      el.evaluate((b, v) => {
+        const box = b.closest("#ts-box");
+        if (v === null) box.style.removeProperty("--z-theme-switch-glow");
+        else box.style.setProperty("--z-theme-switch-glow", v);
+        // La sombra del pulgar tiene transición: se lee su valor final.
+        for (const a of b.getAnimations({ subtree: true })) a.finish();
+        const alphas = (css) =>
+          [...css.matchAll(/(?:color\(srgb|rgba?\()([^)]*)\)/g)].map((m) => {
+            const slash = m[1].split("/")[1];
+            if (slash !== undefined) return Number(slash);
+            const parts = m[1].split(",");
+            return parts.length === 4 ? Number(parts[3]) : 1;
+          });
+        const thumb = b.querySelector(".z-theme-switch__thumb");
+        const shadow = alphas(getComputedStyle(thumb).boxShadow);
+        return {
+          // El halo se atenúa con su opacidad y se refuerza con una segunda capa del degradado.
+          halo:
+            Number(getComputedStyle(thumb, "::before").opacity) *
+            alphas(getComputedStyle(thumb, "::before").backgroundImage).reduce((a, n) => a + n, 0),
+          // Capas de la sombra: reflejo interior, brillo, refuerzo del brillo y sombra oscura.
+          beam: shadow[1],
+          boost: shadow[2],
+          rim: Number(getComputedStyle(b.querySelector(".z-theme-switch__rim")).opacity),
+        };
+      }, value);
+    const base = await glow(null);
+    ok(
+      base.halo > 1.2 && base.beam === 1 && base.boost === 0 && base.rim === 1,
+      `por defecto, brillo sin refuerzo: ${JSON.stringify(base)}`,
+    );
+    const off = await glow("0");
+    ok(
+      off.halo === 0 && off.beam === 0 && off.boost === 0 && off.rim === 0,
+      `con 0 no queda halo, sombra ni canto: ${JSON.stringify(off)}`,
+    );
+    const strong = await glow("2");
+    ok(
+      strong.halo > base.halo && strong.beam === 1 && strong.boost === 1 && strong.rim === 1,
+      `con 2, más halo y la segunda sombra: ${JSON.stringify(strong)}`,
+    );
+    await glow(null);
   });
 
   await page.evaluate(() => {
