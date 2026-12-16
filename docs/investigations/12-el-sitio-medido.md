@@ -170,6 +170,33 @@ lleva ninguna ruta, que el buscador encuentra una palabra suya, que `llms.txt` y
 enlace con ancla se resuelve y que `verify` falla si se le mete una ruta en un archivo. Comprobé a mano que un
 enlace y un ancla rotos siguen deteniendo el build.
 
+### CSS por página y fuentes (0.6)
+
+El sitio cargaba la hoja entera de zui (155 kB con gzip) en cada página, y bloqueaba el primer pintado. Ahora la
+hoja común lleva la base de zui, zout, el tema y lo que pinta el marco (unos 51 kB), y cada página añade las hojas
+de lo que muestra. El HTML estático las enlaza. Las caras de las fuentes van con `font-display: optional` y una
+alternativa con sus métricas. Medido con un script propio de Playwright (CPU ×4, 1,6 Mbps y 150 ms, móvil de 412 px,
+mediana de 5; el «antes» es de una tanda con antes y después intercalados, el «después» del build final):
+
+| Página | LCP antes → después | CSS con gzip | CLS |
+|---|---|---|---|
+| Portada | 2,66 s → 1,59 s | 155 → 65 kB | 0 |
+| Componentes | 2,96 s → 1,58 s | 155 → 51 kB | 0 |
+| Button | 2,82 s → 1,71 s | 155 → 52 kB | 0 |
+| DataTable | 2,86 s → 2,30 s | 155 → 58 kB | 0 |
+| Modal | 2,85 s → 1,62 s | 155 → 54 kB | 0 |
+| Una guía de uso | 2,72 s → 1,79 s | 155 → 60 kB | 0,05 → 0 |
+
+Queda para la 0.7, sin tocar:
+
+- `ComponentPage/demos.tsx` es un solo módulo con todas las demos de vista previa: 205 kB con gzip en cada página
+  de componente. Partirlo por componente pide reescribir las demos, que comparten estado.
+- El paquete común (`main.js`, 327 kB con gzip) lleva unos 65 kB de iconos: `scripts/icons.mjs` cuenta cualquier
+  nombre de icono escrito en `zui/src`, y eso son casi todos.
+- zout solo publica su hoja entera (unos 15 kB con gzip, en la hoja común); le faltan hojas por familia.
+- El menú «…» de un `Breadcrumb` colapsado de React no se renderiza en el servidor: las migas ocultas no están en
+  el HTML estático y un buscador no las ve. El modo sin framework sí las tiene.
+
 ## Lo que dejé sin arreglar
 
 | Qué | Por qué |

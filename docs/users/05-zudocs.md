@@ -265,15 +265,15 @@ En los dos casos se declara la hoja en `fonts`, con la ruta relativa a la config
 
 Una hoja local se empaqueta con el sitio y sus `url()` relativas se resuelven desde la carpeta de la hoja.
 
-La hoja de zuix declara además una alternativa métrica por fuente («DM Sans Fallback» sobre Arial o Liberation
-Sans, «JetBrains Mono Fallback» sobre Courier New o Liberation Mono), con `size-adjust`, `ascent-override` y
-`descent-override` medidos en el navegador, y la pone detrás de la fuente web en `--z-font-sans`,
-`--z-font-display` y `--z-font-mono`. Mientras llega la fuente, el texto ocupa casi lo mismo que ocupará y no
-hace falta precargarla. No quita el salto del todo: DM Sans es variable en tamaño óptico, así que ningún
-`size-adjust` iguala el ancho de cada palabra a todos los tamaños, y algún párrafo corta la línea en otra palabra
-al cambiar de fuente (CLS 0,05 en una guía, en móvil con red lenta). Con `font-display: optional` el salto
-desaparece (CLS 0), a cambio de que una primera visita lenta se quede con la alternativa. Con otra tipografía se
-miden sus valores y se cambian; sin ellos, el sitio funciona igual.
+La hoja de zuix carga sus caras con `font-display: optional` y declara una alternativa métrica por fuente
+(«DM Sans Fallback» sobre Arial o Liberation Sans, «JetBrains Mono Fallback» sobre Courier New o Liberation Mono),
+con `size-adjust`, `ascent-override` y `descent-override` medidos en el navegador, detrás de la fuente web en
+`--z-font-sans`, `--z-font-display` y `--z-font-mono`. Si la fuente no llega en el primer momento, la página se
+queda con la alternativa, que ocupa casi lo mismo, y la siguiente visita la tiene en caché: el texto no salta y no
+hace falta precargar nada. Con `swap` y solo las alternativas el salto seguía (CLS 0,05 en una guía, en móvil con
+red lenta): DM Sans es variable en tamaño óptico, ningún `size-adjust` iguala el ancho de cada palabra y algún
+párrafo cortaba la línea en otra. Con `optional`, 0. Con otra tipografía se miden sus valores y se cambian; sin
+ellos, el sitio funciona igual.
 Una URL remota en `fonts` sigue funcionando, pero `verify` avisa.
 
 Quité el descargador (`zudocs fonts`) antes de publicarlo. Bajaba una hoja de Google Fonts y sus archivos y
