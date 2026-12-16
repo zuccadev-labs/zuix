@@ -7,6 +7,12 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Añadido
+
+- El catálogo de iconos (`/icons`) enseña el acabado de cristal de zicon: una muestra de los cinco tonos arriba, y
+  en la barra un selector «Plano / Cristal» y otro de tono que se aplican a los 366 iconos. Un clic copia el JSX con
+  `effect` y `tone` si están elegidos.
+
 ## [0.6.0] - 2026-12-16
 
 ### Añadido
