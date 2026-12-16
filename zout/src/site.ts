@@ -203,6 +203,31 @@ export function applyNavbar(header: HTMLElement, collapsed: boolean): void {
   }
 }
 
+const settling = new WeakMap<HTMLElement, number>();
+
+/**
+ * Quita `data-measuring` cuando ya se ha pintado un fotograma con él. Medir pone la lista en `display: contents` y lee
+ * su ancho, lo que obliga a calcular ese estado. Si el primer fotograma se pinta ya sin `data-measuring`, el navegador
+ * ve el paso de contents a none del cajón cerrado y lo anima (`display … allow-discrete`): la lista ocupa sitio mientras
+ * dura, el observador de contenido mide otra vez y la barra entra en bucle. Con ese fotograma pintado aún midiendo
+ * (sin transiciones), quitarlo después ya no cambia nada que animar. Una medida nueva aplaza la anterior.
+ */
+function endMeasuring(header: HTMLElement): void {
+  cancelAnimationFrame(settling.get(header) ?? 0);
+  settling.set(
+    header,
+    requestAnimationFrame(() =>
+      settling.set(
+        header,
+        requestAnimationFrame(() => {
+          settling.delete(header);
+          header.removeAttribute("data-measuring");
+        }),
+      ),
+    ),
+  );
+}
+
 /** Verdadero si la fila entera (marca, enlaces y acciones) cabe sin plegarse. Mide en fila y deja todo como estaba. */
 export function navbarFits(header: HTMLElement): boolean {
   const { inner, menu, nav } = parts(header);
@@ -227,7 +252,7 @@ export function navbarFits(header: HTMLElement): boolean {
     menu.setAttribute("popover", "auto");
     if (wasOpen) showPopover(menu);
   }
-  requestAnimationFrame(() => header.removeAttribute("data-measuring"));
+  endMeasuring(header);
   return fits;
 }
 
@@ -257,10 +282,6 @@ export function wireNavbar(header: HTMLElement, onChange?: (collapsed: boolean) 
     if (next !== collapsed || nav?.dataset.orientation !== (next ? "vertical" : "horizontal")) {
       applyNavbar(header, next);
       onChange?.(next);
-    } else {
-      // Sin cambio de modo no hay transición que callar. Quitarlo ya evita que pintar sin él cambie el tamaño de las
-      // barras (plegada, la fila se parte en dos líneas) y el observador vuelva a medir en cada fotograma.
-      header.removeAttribute("data-measuring");
     }
   };
   // El botón y `data-open` siguen al cajón. No basta el evento `toggle`: medir quita y repone el atributo `popover`, y

@@ -374,8 +374,8 @@
   }
   /* En fila: el botón de menú no se ve y la lista va en la barra. */
   /* Plegada y aun así sin sitio (una columna estrecha): las acciones bajan a otra línea en vez de salirse de la
-     cabecera. Midiendo no, para que la medida vea la fila entera. */
-  .z-navbar[data-collapsed]:not([data-measuring]) .z-navbar__inner {
+     cabecera. La medida quita `data-collapsed`, así que ve la fila entera sin partir. */
+  .z-navbar[data-collapsed] .z-navbar__inner {
     flex-wrap: wrap;
     row-gap: var(--z-space-2);
   }
@@ -385,8 +385,10 @@
   .z-navbar:not([data-collapsed]) .z-navbar__menu {
     display: contents;
   }
-  /* Midiendo: sin transiciones, para que el cambio de modo no se anime en cada redimensión. */
-  .z-navbar[data-measuring] * {
+  /* Midiendo, y hasta que se pinta un fotograma después: sin transiciones. Ni el cambio de modo ni el paso del cajón
+     por `display: contents` mientras se mide se animan. `:is()` toma la especificidad del cajón, cuya transición
+     (`.z-navbar__menu[popover]`) ganaba a un `*` y seguía animándose midiendo. */
+  .z-navbar[data-measuring] :is(*, .z-navbar__menu[popover]) {
     transition: none;
   }
   /* Plegado: el menú es un cajón de cristal elevado que entra desde el final de línea. */

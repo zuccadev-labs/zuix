@@ -5,6 +5,15 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `Navbar`: plegada y con animaciones permitidas, se volvía a medir sin parar (unas 11 veces por segundo) y el cajón
+  cerrado se pintaba en línea, desbordando la barra. Medir pasa la lista por `display: contents`, y la regla que
+  apaga las transiciones mientras se mide perdía por especificidad contra la del cajón, así que se animaba el paso
+  de contents a none; mientras duraba, la lista ocupaba sitio y el observador volvía a medir. Ahora la regla gana al
+  cajón y `data-measuring` sigue puesto hasta que se pinta un fotograma con él. La regla que parte la fila plegada
+  en dos líneas pasa a depender solo de `data-collapsed`.
+
 ## [0.6.0] - 2026-12-16
 
 ### Añadido
