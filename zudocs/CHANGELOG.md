@@ -28,7 +28,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - CSS por página. El sitio ya no carga la hoja entera de zui (158 kB comprimida) en cada página: la hoja común
   lleva la base de zui, zout, el tema y las hojas de lo que pinta el marco (barra, búsqueda, avisos, componentes de
   MDX), unos 50 kB; cada página de componente añade las hojas de sus ejemplos
-  (`@zuccadev-labs/zuix-zui/styles/components/*`), y la portada y los catálogos, las de lo que usan. El HTML
+  (`@zuccadev-labs/zuix-zui/styles/components/*`) y las de lo que el componente pinta por dentro, y la portada y
+  los catálogos, las de lo que usan. El HTML
   estático enlaza las hojas de cada página detrás de la común, así que se pinta con su estilo antes de cargar el
   JavaScript.
 - Las demos de React de los ejemplos van por archivo (formularios, contenido, capas…) como módulo de la ruta: una
