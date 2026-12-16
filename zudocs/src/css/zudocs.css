@@ -1795,6 +1795,20 @@ a[class*="skipToContent"]:focus {
 .zd-icon[data-copied] {
   border-color: var(--z-success);
 }
+.zd-icon-showcase {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-6);
+  margin-block: var(--z-space-6);
+}
+.zd-icon-showcase__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--z-space-2);
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-fine);
+}
 .zd-icon__name {
   max-inline-size: 100%;
   overflow: hidden;
