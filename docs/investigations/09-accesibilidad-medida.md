@@ -135,12 +135,16 @@ variantes de `OTPInput` ni los carruseles), ningún objetivo baja de 24 × 24 px
 foco tiene contorno con colores forzados en todo lo recorrido. El contraste ya lo medía `pnpm tokens` en las cuatro
 marcas.
 
-Quedan dos cosas abiertas. El campo de `Composer` es un `<textarea role="combobox">`, que ARIA en HTML no admite
-en un `textarea`; quitar el rol cambia el contrato. Y nueve componentes fijan el nivel de su título (`h3`, o `h4` en
-`ApprovalCard`) sin dejar cambiarlo; añadir `headingLevel` a todos es trabajo de una versión, no de una corrección.
+Tres cosas pedían decidir sobre el contrato, y las decidí dentro de la misma versión. El campo de `Composer` era
+un `<textarea role="combobox">`, que ARIA en HTML no admite: ahora es un cuadro de texto con la lista enlazada
+(`aria-controls`, `aria-activedescendant`) y la apertura se anuncia en la región viva. Las carpetas de `MailLayout`
+anidaban un `<nav>` dentro de otro cuando llevaban un `NavList`: el contenedor pasa a `<div>` en ese caso. Las dos
+cambian el marcado y están en [Actualizar de 0.5 a 0.6](../users/17-actualizar-de-0-5-a-0-6.md). La tercera es
+aditiva: nueve componentes que fijaban el nivel de su título (`h3`, o `h4` en `ApprovalCard`) admiten
+`headingLevel`.
 
 Para que lo corregido no vuelva, el caso de contrato de `tests/html` falla ahora también con las violaciones leves y
-moderadas, salvo `heading-order` y el rol de `Composer`.
+moderadas, salvo `heading-order`, que depende de dónde coloca la aplicación cada ejemplo.
 
 ## Lo que no he comprobado
 

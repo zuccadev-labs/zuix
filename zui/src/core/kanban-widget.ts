@@ -4,6 +4,7 @@
 // la sueltan, Escape la devuelve y perder el foco la suelta. Con el puntero se arrastra la tarjeta (captura de
 // puntero, un solo puntero, umbral de 4 px para no robar el clic) y un hueco marca el destino. Cada paso se dice en la
 // región viva central; el orden del DOM es siempre el de las columnas.
+import { type HeadingLevel, headingLevel, headingTag } from "./heading";
 import { localize, formatList } from "./locale";
 
 import { announce } from "./announcer";
@@ -32,6 +33,8 @@ export interface KanbanBoardProps {
   label: string;
   /** Botón «añadir» en cada columna (emite `add`). */
   addable?: boolean;
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<KanbanLabels>;
 }
 
@@ -39,6 +42,7 @@ interface Config {
   columns: readonly KanbanColumn[];
   label: string;
   addable: boolean;
+  headingLevel: HeadingLevel;
   labels: KanbanLabels;
 }
 
@@ -152,6 +156,7 @@ export const kanbanWidget: Widget<KanbanBoardProps, Config, State> = {
     columns: p.columns ?? [],
     label: p.label ?? "",
     addable: Boolean(p.addable),
+    headingLevel: headingLevel(p.headingLevel, 3),
     labels: { ...localize("kanban", KANBAN_LABELS), ...p.labels },
   }),
   initial: (c) => ({
@@ -202,7 +207,7 @@ export const kanbanWidget: Widget<KanbanBoardProps, Config, State> = {
             h(
               "header",
               { class: "z-kanban__column-head" },
-              h("h3", { class: "z-kanban__column-title", id: `${uid}-${col.id}` }, col.title),
+              h(headingTag(c.headingLevel), { class: "z-kanban__column-title", id: `${uid}-${col.id}` }, col.title),
               h(
                 "span",
                 {
@@ -451,6 +456,7 @@ export const kanbanWidget: Widget<KanbanBoardProps, Config, State> = {
       columns: Array.isArray(json.columns) ? (json.columns as KanbanColumn[]) : [],
       label: d.label ?? el.getAttribute("aria-label") ?? "",
       addable: d.addable !== undefined && d.addable !== "false",
+      headingLevel: headingLevel(el.dataset.headingLevel, 3),
       labels: json.labels as Partial<KanbanLabels> | undefined,
     };
   },

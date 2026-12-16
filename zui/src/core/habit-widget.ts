@@ -2,6 +2,7 @@
 // (trama + cruz, texto en peligro), de descanso (guion; no rompen la racha), hoy en curso (anillo de progreso) y una
 // banda que une los días de la racha actual; o una tira compacta de la semana. Cada estado tiene forma o icono
 // además del color, y su texto en el nombre accesible; la leyenda lo explica. Sin documento al importar.
+import { type HeadingLevel, headingLevel, headingTag } from "./heading";
 import { localize } from "./locale";
 
 import { addDays, addMonths, daysInMonth, localeWeekInfo, parse, startOfWeek, todayISO, valid } from "./date";
@@ -55,6 +56,8 @@ export interface HabitCalendarProps {
   locale?: string;
   weekStartsOn?: number;
   today?: string;
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<HabitLabels>;
 }
 
@@ -68,6 +71,7 @@ export interface HabitConfig {
   locale?: string;
   weekStart: number;
   today: string;
+  headingLevel: HeadingLevel;
   labels: HabitLabels;
 }
 
@@ -93,6 +97,7 @@ export const habitWidget: Widget<HabitCalendarProps, HabitConfig, HabitState2> =
       locale: p.locale,
       weekStart: (((p.weekStartsOn ?? localeWeekInfo(p.locale).firstDay) % 7) + 7) % 7,
       today: valid(p.today) ? p.today : todayISO(),
+      headingLevel: headingLevel(p.headingLevel, 3),
       labels: { ...localize("habit", HABIT_LABELS), ...p.labels },
     };
   },
@@ -193,7 +198,7 @@ export const habitWidget: Widget<HabitCalendarProps, HabitConfig, HabitState2> =
       h(
         "div",
         { class: "z-habit__nav" },
-        h("h3", { class: "z-habit__month", id: `${uid}-month`, "aria-live": "polite" }, caption),
+        h(headingTag(config.headingLevel), { class: "z-habit__month", id: `${uid}-month`, "aria-live": "polite" }, caption),
         h(
           "span",
           { class: "z-agenda__nav" },
@@ -367,6 +372,7 @@ export const habitWidget: Widget<HabitCalendarProps, HabitConfig, HabitState2> =
       locale: d.locale,
       weekStartsOn: d.weekStart !== undefined ? num(d.weekStart, 1) : undefined,
       today: d.today,
+      headingLevel: headingLevel(el.dataset.headingLevel, 3),
       labels: json.labels as Partial<HabitLabels> | undefined,
     };
   },

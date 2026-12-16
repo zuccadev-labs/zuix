@@ -74,6 +74,12 @@
     {
       "name": "onDayClick",
       "type": "(detail: { date; value }) => void"
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "description": "Nivel del título (`h2`–`h6`). Elígelo según dónde va el componente, para que la jerarquía no salte niveles. Sin React, `data-heading-level`."
     }
   ],
   "states": ["rest", "hover", "focus", "today", "future"],

@@ -284,7 +284,7 @@ export default async function ({ page, test, ok }) {
     ok(Math.abs(after - anchor.top) < 6, `el mensaje de delante se queda: ${anchor.top} → ${after}`);
   });
 
-  await test("Chat · Composer sin React: Intro envía, Mayús+Intro salta, el IME no envía, menciones como combobox y adjuntos con quitar", async () => {
+  await test("Chat · Composer sin React: Intro envía, Mayús+Intro salta, el IME no envía, menciones con lista enlazada y anunciada y adjuntos con quitar", async () => {
     const box = await inject(
       `<div class="z-composer"><script type="application/json" data-props>${JSON.stringify({
         mentions: {
@@ -316,9 +316,14 @@ export default async function ({ page, test, ok }) {
     ok(sent?.[1].text === "Line one\ntwo", `envía el texto: ${JSON.stringify(sent)}`);
     ok((await field.inputValue()) === "", "se vacía");
     await page.keyboard.type("Hi @lu");
-    ok((await field.getAttribute("aria-expanded")) === "true", "se abre la lista de menciones");
     const listbox = box.locator(".z-composer__mentions");
-    ok((await listbox.getAttribute("role")) === "listbox", "listbox");
+    ok((await listbox.getAttribute("role")) === "listbox", "se abre la lista de menciones (listbox)");
+    // El campo es un textarea sin rol añadido (ARIA en HTML no admite combobox en él): la lista se enlaza con
+    // aria-controls y la apertura se anuncia con el número de sugerencias.
+    ok((await field.getAttribute("role")) === null && (await field.getAttribute("aria-expanded")) === null, "sin role ni aria-expanded");
+    ok((await field.getAttribute("aria-controls")) === (await listbox.getAttribute("id")), "aria-controls a la lista");
+    for (let i = 0; i < 100 && !/suggestion/.test(await announced()); i++) await page.waitForTimeout(50);
+    ok(/\d+ suggestions?/.test(await announced()), `se anuncian las sugerencias: «${await announced()}»`);
     ok(
       (await field.getAttribute("aria-activedescendant")) === (await listbox.locator('[aria-selected="true"]').getAttribute("id")),
       "activedescendant",

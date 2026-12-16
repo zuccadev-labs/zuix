@@ -23,6 +23,7 @@ export { cx } from "./cx";
 export { currencyDigits, formatMoney, summarizePrice, type MoneyOptions, type PriceSummary, type ResolvedLine } from "./core/money";
 // Patrones del cargador DotMatrix (los mismos que dibuja el modo sin framework).
 export { DOT_PATTERNS, type DotPattern } from "./core/dotmatrix";
+export type { HeadingLevel } from "./core/heading";
 // Utilidades de fechas civiles (cadenas ISO, sin zona) que comparten Calendar y los selectores.
 export {
   formatDateRange,

@@ -49,6 +49,12 @@
       "name": "labels",
       "type": "Partial<ActivityFeedLabels>",
       "description": "today, yesterday, loadMore, empty."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "description": "Nivel de los encabezados de día (`h2`–`h6`)."
     }
   ],
   "tokens": [

@@ -11,7 +11,8 @@
     {
       "name": "foldersLabel",
       "type": "string",
-      "default": "Folders"
+      "default": "Folders",
+      "description": "Nombre del nav de las carpetas. No se usa si `folders` ya trae su propia navegación (NavList o <nav>): el contenedor pasa a <div>."
     },
     {
       "name": "list",
@@ -42,7 +43,7 @@
   ],
   "tokens": ["panel-radius", "space-3", "space-5", "space-6"],
   "classes": ["z-mail-layout", "z-mail-layout__grid", "z-mail-layout__folders", "z-mail-layout__list", "z-mail-layout__reader"],
-  "a11y": "Carpetas en un nav con nombre; lista y lectura son regiones con nombre. En estrecho solo se ve una; la aplicación cambia `view` al abrir un mensaje, pone un botón de volver en la lectura y sincroniza el historial para que el gesto atrás vuelva a la lista.",
+  "a11y": "Carpetas en un nav con nombre (`foldersLabel`), salvo que su contenido ya traiga su propia navegación (un NavList o un <nav>): entonces el contenedor es un <div> y no hay un nav dentro de otro. Sin React, escribe <div class=\"z-mail-layout__folders\"> cuando dentro va un <nav>. Lista y lectura son regiones con nombre. En estrecho solo se ve una; la aplicación cambia `view` al abrir un mensaje, pone un botón de volver en la lectura y sincroniza el historial para que el gesto atrás vuelva a la lista.",
   "behavior": "none",
   "examples": [
     {

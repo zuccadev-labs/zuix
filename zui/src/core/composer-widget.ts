@@ -1,7 +1,7 @@
 // Caja de texto de chat como pieza (core/widget), en dos formas: Composer (mensajería) y PromptInput (asistente).
 // Comparten el campo que crece, Intro para enviar y Mayús+Intro para saltar de línea (nunca durante la composición de
 // un IME: `isComposing` o `keyCode 229`), botón de enviar siempre presente, adjuntos (elegir, pegar o soltar) con
-// «Quitar», emojis con el selector propio, menciones con `@` (combobox sobre el campo) y barra de «respondiendo a» o
+// «Quitar», emojis con el selector propio, menciones con `@` (lista enlazada al campo) y barra de «respondiendo a» o
 // «editando». Composer graba notas de voz con MediaRecorder si el navegador lo ofrece (pulsar para empezar, pulsar para
 // enviar, Cancelar); PromptInput añade modelo, herramientas activables, uso de contexto y enviar ↔ parar.
 import { localize } from "./locale";
@@ -305,6 +305,9 @@ function attach(root: HTMLElement, host: Host): () => void {
         ? { match, options, index: prev && prev.match.start === match.start ? Math.min(prev.index, options.length - 1) : 0 }
         : null,
     });
+    // Al abrirse la lista o cambiar el número de sugerencias, se anuncia cuántas hay («3 suggestions»).
+    if (options.length && options.length !== prev?.options.length)
+      announce(fill(c.labels.mentionResults, { n: options.length }), { source: root });
   };
   const chooseMention = (item: MentionItem) => {
     const s = host.state();
@@ -941,13 +944,14 @@ function tree(kind: "chat" | "prompt") {
                   disabled: c.disabled,
                   autocomplete: "off",
                   "aria-describedby": remaining !== null && remaining < (c.maxLength ?? 0) * 0.2 ? `${uid}-remaining` : undefined,
+                  // Menciones: el campo sigue siendo un textarea (rol textbox; ARIA en HTML no admite role="combobox" en
+                  // él). La lista abierta se enlaza con aria-controls y la opción activa con aria-activedescendant; que
+                  // se abre, y con cuántas sugerencias, lo dice la región viva (aria-expanded no vale en un textbox).
                   ...(c.mentionItems.length
                     ? {
-                        role: "combobox",
                         "aria-autocomplete": "list",
                         "aria-haspopup": "listbox",
-                        "aria-expanded": mention ? "true" : "false",
-                        "aria-controls": `${uid}-mentions`,
+                        "aria-controls": mention ? `${uid}-mentions` : undefined,
                         "aria-activedescendant": mention ? mentionId(mention.index) : undefined,
                       }
                     : {}),

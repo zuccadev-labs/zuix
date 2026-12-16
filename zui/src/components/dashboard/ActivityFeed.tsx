@@ -1,3 +1,4 @@
+import { type HeadingLevel, headingLevel, headingTag } from "../../core/heading";
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import { ACTIVITY_LABELS, groupByDay, isoOf, relativeText, type ActivityFeedLabels } from "../../core/activity";
@@ -47,6 +48,8 @@ export interface ActivityFeedProps {
   /** Momento de referencia (pruebas y capturas); por defecto, ahora. */
   now?: number | string | Date;
   locale?: string;
+  /** Nivel de los encabezados de día (`h2`–`h6`). Por defecto 3. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<ActivityFeedLabels>;
   className?: string;
   id?: string;
@@ -66,10 +69,12 @@ export function ActivityFeed({
   timeZone,
   now: nowProp,
   locale,
+  headingLevel: level,
   labels: labelsProp,
   className,
   id,
 }: ActivityFeedProps) {
+  const Day = headingTag(headingLevel(level, 3));
   const labels = { ...localize("activityFeed", ACTIVITY_LABELS), ...labelsProp };
   const now = toInstant(nowProp ?? null) ?? Date.now();
   const groups = groupBy === "day" ? groupByDay(items, now, timeZone, locale, labels) : [{ key: "all", label: "", items: [...items] }];
@@ -113,7 +118,7 @@ export function ActivityFeed({
       {groups.map((g) =>
         groupBy === "day" && g.label ? (
           <section key={g.key} className="z-activity__group" aria-label={g.label}>
-            <h3 className="z-activity__day">{g.label}</h3>
+            <Day className="z-activity__day">{g.label}</Day>
             <ol className="z-activity__list">{g.items.map(entry)}</ol>
           </section>
         ) : (

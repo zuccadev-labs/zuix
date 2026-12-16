@@ -4,6 +4,7 @@
 // La lista es una sola parada de Tab: ↑/↓ entre mensajes, Inicio/Fin, RePág/AvPág, Intro a sus acciones, R responder y
 // Escape a la caja de texto. Lo que llega en vivo no se lee desde el contenedor (leería lo propio, las ediciones y el
 // historial): los mensajes nuevos de otros se anuncian por el anunciador central, cortos y agrupados.
+import { type HeadingLevel, headingLevel } from "./heading";
 import { localize } from "./locale";
 
 import { announce } from "./announcer";
@@ -111,6 +112,8 @@ export interface MessageListProps {
   composer?: string;
   /** Instante «ahora» (pruebas, render en servidor). */
   now?: number;
+  /** Nivel de los separadores de día (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<MessageListLabels>;
 }
 
@@ -136,6 +139,7 @@ interface Config {
   label: string;
   composer?: string;
   now?: number;
+  headingLevel: HeadingLevel;
   labels: MessageListLabels;
 }
 
@@ -170,7 +174,7 @@ const messageIds = (rows: readonly ChatRow[]) => rows.filter((r) => r.kind === "
 const rowCache = new WeakMap<ChatMessage, { sig: string; node: VEl }>();
 
 function rowNode(row: ChatRow, c: Config, s: State, uid: string, today: string, now: number): VNode {
-  if (row.kind === "date") return dateNode(dayLabel(row.day, today, c.labels, c.locale), row.at, row.key, c.timeZone);
+  if (row.kind === "date") return dateNode(dayLabel(row.day, today, c.labels, c.locale), row.at, row.key, c.timeZone, c.headingLevel);
   if (row.kind === "unread") return unreadNode(row.count, c.labels, row.key);
   if (row.kind === "system") return systemNode(row.message, row.key);
   const original = row.message;
@@ -748,6 +752,7 @@ export const messageListWidget: Widget<MessageListProps, Config, State> = {
     label: p.label ?? p.labels?.list ?? localize("messageList", MESSAGE_LIST_LABELS).list,
     composer: p.composer,
     now: p.now,
+    headingLevel: headingLevel(p.headingLevel, 3),
     labels: { ...localize("messageList", MESSAGE_LIST_LABELS), ...p.labels },
   }),
   initial: (c) => {
@@ -896,6 +901,7 @@ export const messageListWidget: Widget<MessageListProps, Config, State> = {
       label: d.label,
       composer: d.composer,
       now: d.now ? num(d.now, Date.now()) : undefined,
+      headingLevel: headingLevel(d.headingLevel, 3),
       labels: json.labels as Partial<MessageListLabels> | undefined,
     };
   },

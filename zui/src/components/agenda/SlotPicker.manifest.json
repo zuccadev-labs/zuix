@@ -91,6 +91,12 @@
     {
       "name": "onConfirm",
       "type": "(detail: { start; startMs; timeZone }) => void"
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "description": "Nivel del título (`h2`–`h6`). Sin React, `data-heading-level`."
     }
   ],
   "states": ["rest", "hover", "focus", "selected", "unavailable"],
