@@ -40,6 +40,13 @@
       "name": "children",
       "type": "ReactNode",
       "required": true
+    },
+    {
+      "name": "mainAs",
+      "type": "enum",
+      "values": ["main", "div", "section"],
+      "default": "main",
+      "description": "Elemento de la página. Solo puede haber un <main> por documento: dentro de un Shell, que ya tiene el suyo, usa `div` o `section`."
     }
   ],
   "tokens": [

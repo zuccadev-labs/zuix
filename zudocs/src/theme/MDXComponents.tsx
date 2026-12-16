@@ -1,7 +1,7 @@
 // Componentes disponibles en cualquier .mdx sin importarlos.
 import { translate } from "@docusaurus/Translate";
 import MDXComponents from "@theme-original/MDXComponents";
-import { type ComponentProps, Fragment, useEffect, useRef } from "react";
+import { type ComponentProps, Fragment, useEffect, useRef, useState } from "react";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { Alert, Badge, Button, Callout, Card, CardHeader, Carousel, Kbd, Panel, StatTile, Stepper, Tabs } from "@zuccadev-labs/zuix-zui";
 import { Grid, Inline, Stack } from "@zuccadev-labs/zuix-zout";
@@ -69,12 +69,44 @@ function Code(props: ComponentProps<"code">) {
   );
 }
 
-// Una tabla ancha se desplaza dentro de su marco, que es enfocable para poder desplazarla con el teclado.
-function Table(props: ComponentProps<"table">) {
+/** Texto del encabezado que precede a `el` en el documento (sin el ancla «#» del tema), o "" si no hay. */
+function headingBefore(el: Element): string {
+  const headings = [...document.querySelectorAll("article h1, article h2, article h3, article h4, article h5, article h6")];
+  const previous = headings.filter((h) => h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).at(-1);
+  if (!previous) return "";
+  const copy = previous.cloneNode(true) as Element;
+  for (const anchor of copy.querySelectorAll(".hash-link")) anchor.remove();
+  return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
+}
+
+/** «Tabla: Encabezado», con el número de orden si no es la primera bajo ese encabezado. */
+const tableName = (prefix: string, heading: string, index: number) =>
+  `${heading ? `${prefix}: ${heading}` : prefix}${index > 1 ? ` (${index})` : ""}`;
+
+// Una tabla ancha se desplaza dentro de su marco, que es enfocable para poder desplazarla con el teclado. El marco es
+// una región y cada región de la página necesita un nombre distinto: se nombra por el encabezado de su sección y, si
+// hay varias bajo el mismo, con su número de orden. En los documentos el nombre llega de la compilación
+// (scripts/remark-table-names.mjs, `data-heading` y `data-index`); en otra página (.mdx de src/pages) se calcula al montar.
+function Table({
+  "data-heading": heading,
+  "data-index": index,
+  ...props
+}: ComponentProps<"table"> & { "data-heading"?: string; "data-index"?: number }) {
   const ref = useScrollEdges();
+  const prefix = translate({ id: "zudocs.table.label", message: "Tabla", description: "Accessible name of a scrollable table region" });
+  const [label, setLabel] = useState(heading === undefined ? prefix : tableName(prefix, heading, Number(index) || 1));
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || heading !== undefined) return;
+    const own = headingBefore(el);
+    const same = [...document.querySelectorAll(".zd-table:not(.zd-table--props)")].filter(
+      (other) => other === el || headingBefore(other) === own,
+    );
+    setLabel(tableName(prefix, own, same.indexOf(el) + 1));
+  }, [heading, prefix, ref]);
   return (
     // biome-ignore lint/a11y/noNoninteractiveTabindex: región desplazable; sin foco no se podría recorrer con el teclado
-    <div ref={ref} className="zd-table" role="region" aria-label="Tabla" tabIndex={0}>
+    <div ref={ref} className="zd-table" role="region" aria-label={label} tabIndex={0}>
       <table {...props} />
     </div>
   );

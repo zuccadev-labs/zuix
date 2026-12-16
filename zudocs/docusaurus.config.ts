@@ -7,6 +7,7 @@ import type { Config, Plugin } from "@docusaurus/types";
 import { clientSite, loadZudocs, mirrorDocs, PAGES, templateDir } from "./scripts/config.mjs";
 import { iconsModule } from "./scripts/icons.mjs";
 import remarkLead from "./scripts/remark-lead.mjs";
+import remarkTableNames from "./scripts/remark-table-names.mjs";
 import { zudocsSite } from "./scripts/site-plugin.mjs";
 
 const zudocs = loadZudocs();
@@ -74,7 +75,7 @@ const config: Config = {
           path: docsDir,
           routeBasePath: "docs",
           sidebarPath: "./sidebars.ts",
-          beforeDefaultRemarkPlugins: [remarkLead],
+          beforeDefaultRemarkPlugins: [remarkLead, remarkTableNames],
           exclude: ["**/*.pptx", "**/_*", "**/_*/**"],
           // La portada del área (README) va la primera de su barra lateral; por orden alfabético quedaría la última.
           sidebarItemsGenerator: async ({ defaultSidebarItemsGenerator, ...args }) => {

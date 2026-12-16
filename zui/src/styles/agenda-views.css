@@ -1307,6 +1307,7 @@
     align-items: center;
   }
   .z-heatmap__weekday {
+    position: relative;
     color: var(--z-fg-muted);
     font-size: var(--z-text-fine);
     line-height: var(--z-hm-cell);

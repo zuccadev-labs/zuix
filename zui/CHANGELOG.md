@@ -46,6 +46,19 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Corregido
 
+- Auditoría de accesibilidad de la 0.6 (WCAG 2.2 AA y buenas prácticas de axe, en los ejemplos del contrato, la
+  aplicación de ejemplo y el sitio, en claro, oscuro y RTL):
+  - `DataTable`: la fila de filtros era de `th scope="col"`, con cabeceras vacías en las columnas sin filtro y un
+    campo como «cabecera» en las demás. Ahora son `td`. La hoja y el modo sin framework aceptan los dos, así que el
+    marcado anterior sigue funcionando.
+  - `CalendarHeatmap` y la rejilla horaria de `EventCalendar`: las cabeceras de fila (día de la semana, zona horaria)
+    se nombraban solo con `aria-label` sobre un texto oculto, y algunos lectores las anuncian vacías. El nombre va
+    ahora como texto para lectores (`.z-sr-only`).
+  - `DiffViewer`: en la vista unificada, la columna del signo tenía una cabecera vacía; pasa a celda.
+  - `Marquee` con `prefers-reduced-motion`: el contenido quieto quedaba en una zona con desplazamiento que no se podía
+    recorrer con el teclado (2.1.1). Ahora pasa a varias líneas, sin difuminado de bordes.
+  - `Table` con `stickyHeader`: al enfocar una celda o un control de una fila que había quedado arriba, la cabecera fija
+    la tapaba (2.4.11). El marco deja libre el alto de la cabecera al desplazar.
 - `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
   un calendario (`setCalendarOptions`, que también usan `SlotPicker` y las piezas de agenda al pintarse) obligaban a
   todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo
