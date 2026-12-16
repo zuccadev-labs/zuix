@@ -18,7 +18,7 @@ Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'
 |---|---|
 | `script-src` | Solo el origen que sirve los módulos. No hay `eval`, ni scripts en línea, ni carga desde terceros |
 | `style-src` | `'self'` basta para el comportamiento: las posiciones y medidas calculadas se escriben por la API de estilos del DOM, que la política no bloquea |
-| `style-src-attr` | `'unsafe-inline'` solo si el HTML que llega del servidor trae atributos `style`. Algunos ejemplos del contrato los usan para fijar una variable (`style="--z-grid-min:200px"`), y React los emite al renderizar en servidor |
+| `style-src-attr` | `'unsafe-inline'` solo si el HTML que llega del servidor trae atributos `style`. Algunos ejemplos del contrato los usan para fijar una variable (`style="--z-grid-min:200px"`), y React los emite al renderizar en servidor. Lo que dibuja el modo sin framework no los necesita: los píxeles de `ThemeSwitch` y los huesos de un patrón de `Skeleton` vacío se crean con sus variables por la API de estilos del DOM |
 | `img-src` | `data:` no hace falta para los iconos: son SVG en línea |
 | `trusted-types` | `zuix-zui`, la política que crea `@zuccadev-labs/zuix-zui/dom` |
 | `font-src`, `connect-src` | Nada: la suite no carga fuentes ni hace peticiones |
@@ -69,6 +69,14 @@ No hace falta `'allow-duplicates'`.
 - **El catálogo del editor es código.** El marcado de los `presets` de `catalog.json` se inserta tal cual, por la
   política `zuix-zui`. Si tu aplicación carga un catálogo de un origen que no controlas, ese origen puede inyectar
   marcado en la página.
+
+- **Lo que viene del contrato con `style`.** Los ejemplos de `ThemeSwitch` y `Skeleton` en `html.json` traen cada
+  píxel o hueso con `style="--z-…"`, porque es HTML que se copia tal cual. Con `style-src-attr` estricta, deja el
+  botón o el patrón vacío (`<button class="z-theme-switch" role="switch" data-state="dark"></button>`,
+  `<div class="z-skeleton-pattern" data-pattern="list"></div>`) y el módulo lo completa con el mismo aspecto.
+- **`toHTML` y los SVG en cadena escapan lo que interpolan.** El `toHTML` de los árboles de la agenda escapa el nombre
+  de un icono, la clase de un calendario y cada atributo, y omite un nombre de atributo que no es válido.
+  `signatureSvg`, el SVG de `SignaturePad` y `qrcodeSvg` escapan el color que reciben.
 
 Lo que la suite no puede hacer por la aplicación: si tu plantilla de servidor escribe datos de un usuario
 dentro del marcado del contrato sin escaparlos, eso es una inyección en tu plantilla, no en zuix.

@@ -244,6 +244,34 @@ export default async function ({ page, test, ok }) {
     await glow(null);
   });
 
+  await test("ThemeSwitch sin React · los píxeles que crea el módulo (CSSOM, sin atributo style) se ven igual que los del contrato", async () => {
+    // El contrato trae cada píxel con `style="--z-mx:…"` (lo que el modo DOM escribía antes como marcado). Ahora el
+    // módulo los crea con `style.setProperty`: mismas variables y la misma imagen, píxel a píxel, en oscuro y en claro.
+    for (const [title, empty] of [
+      [
+        "Controlado por la aplicación",
+        '<button type="button" role="switch" aria-label="Dark theme" aria-checked="true" class="z-theme-switch" data-state="dark" data-size="md"></button>',
+      ],
+      [
+        "Claro, grande",
+        '<button type="button" role="switch" aria-label="Dark theme" aria-checked="false" class="z-theme-switch" data-state="light" data-size="lg"></button>',
+      ],
+    ]) {
+      const vars = (el) =>
+        el.evaluate((b) =>
+          [...b.querySelectorAll(".z-theme-switch__px")].map((p) =>
+            ["--z-mx", "--z-my", "--z-mo", "--z-sx", "--z-sy", "--z-so"].map((n) => p.style.getPropertyValue(n).trim()).join(","),
+          ),
+        );
+      const fromContract = await inject(example(title));
+      const before = { vars: await vars(fromContract), shot: await fromContract.screenshot({ animations: "disabled" }) };
+      const built = await inject(empty);
+      const after = { vars: await vars(built), shot: await built.screenshot({ animations: "disabled" }) };
+      ok(JSON.stringify(after.vars) === JSON.stringify(before.vars), `${title}: variables distintas de las del contrato`);
+      ok(after.shot.equals(before.shot), `${title}: la imagen no coincide con la del contrato`);
+    }
+  });
+
   await page.evaluate(() => {
     for (const old of document.querySelectorAll("[data-ts-layer]")) old.remove();
   });

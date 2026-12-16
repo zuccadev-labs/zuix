@@ -1,5 +1,6 @@
 // SignaturePad: trazos como listas de puntos en fracciones del lienzo (se adaptan al cambiar de tamaño), trazado
 // suavizado (curvas cuadráticas por los puntos medios) y exportación a SVG. Sin documento.
+import { escapeAttr } from "./vnode";
 
 export interface SignaturePoint {
   /** Fracción del ancho (0–1). */
@@ -52,7 +53,7 @@ export function signatureSvg(
     .filter((s) => s.length)
     .map((s) => `<path d="${strokePath(s, width, height)}" stroke-width="${strokeWidth(s, base)}"/>`)
     .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" stroke="${color}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" stroke="${escapeAttr(color)}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
 }
 
 /** Un punto nuevo en fracciones del lienzo, acotado; descarta los que apenas se mueven (menos de `minStep` px). */

@@ -44,18 +44,25 @@ export const icon = (name: string, size = 16, variant?: "solid"): VSlot => ({
 export const on = (v: boolean | undefined) => (v ? "" : undefined);
 export const fill = (template: string, values: Record<string, string | number>) => format(template, values);
 
-/** HTML del árbol (para el contrato HTML y las pruebas). Escapa texto y atributos. */
+/**
+ * HTML del árbol (para el contrato HTML, el servidor y las pruebas). Escapa el texto y todo valor interpolado: los
+ * atributos, el nombre del icono y la clase de un hueco de calendario. Un nombre de atributo que no es válido en HTML
+ * (`onclick="x" a`, con espacios o comillas) se omite, no se escribe.
+ */
 export function toHTML(
   node: VNode,
   iconHTML: (name: string, size: number, variant?: string) => string = (n, s, v) =>
-    `<z-icon name="${n}"${v === "solid" ? ' variant="solid"' : ""} size="${s}"></z-icon>`,
+    `<z-icon name="${escapeAttr(n)}"${v === "solid" ? ' variant="solid"' : ""} size="${Number.isFinite(s) ? s : 16}"></z-icon>`,
 ): string {
   if (node === null || node === undefined || node === false) return "";
   if (typeof node === "string") return escapeText(node);
   if ("slot" in node) {
     if (node.slot === "icon") return iconHTML(String(node.p.name), Number(node.p.size), node.p.variant as string | undefined);
     if (node.slot === "event") return '<span class="z-event__custom"></span>';
-    const cls = node.slot === "minical" ? "z-calendar z-agenda__minical" : `z-calendar${node.p.className ? ` ${node.p.className}` : ""}`;
+    const cls =
+      node.slot === "minical"
+        ? "z-calendar z-agenda__minical"
+        : `z-calendar${node.p.className ? ` ${escapeAttr(String(node.p.className))}` : ""}`;
     return `<div class="${cls}"${Object.entries((node.p.attrs ?? {}) as Record<string, VAttr>)
       .map(([k, v]) => attrHTML(k, v))
       .join("")}></div>`;
@@ -75,9 +82,13 @@ export function toHTML(
 }
 const VOID = new Set(["input", "br", "hr", "img", "col"]);
 const escapeText = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const escapeAttr = (s: string) => escapeText(s).replace(/"/g, "&quot;");
+/** Texto para un atributo entre comillas dobles: `&`, `<`, `>` y `"` como entidades. */
+export const escapeAttr = (s: string) => escapeText(s).replace(/"/g, "&quot;");
+/** Nombre de atributo que el analizador de HTML lee como uno solo: sin espacios, comillas, `=`, `<`, `>` ni `/`. */
+const attrName = (k: string) =>
+  k !== "" && [...k].every((ch) => ch.charCodeAt(0) > 32 && ch.charCodeAt(0) !== 127 && !`"'<>/=`.includes(ch));
 function attrHTML(k: string, v: VAttr): string {
-  if (v === null || v === undefined || v === false) return "";
+  if (v === null || v === undefined || v === false || !attrName(k)) return "";
   if (v === true || v === "") return ` ${k}`;
   return ` ${k}="${escapeAttr(String(v))}"`;
 }

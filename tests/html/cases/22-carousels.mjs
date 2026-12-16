@@ -253,7 +253,8 @@ export default async function ({ page, test, ok }) {
     const contractList = contract.Skeleton.examples.find((e) => e.title === "Lista").html;
     const again = await inject('<div class="z-skeleton-pattern" data-pattern="list" data-rows="4"></div>');
     const expanded = await again.locator(".z-skeleton-pattern").evaluate((el) => el.innerHTML);
-    const flat = (s) => s.replace(/\s+/g, "");
+    // Los anchos van por CSSOM, que serializa `style` con un `;` final; el contrato lo escribe sin él.
+    const flat = (s) => s.replace(/\s+/g, "").replace(/;"/g, '"');
     ok(flat(contractList).includes(flat(expanded)), "el modo DOM da el mismo marcado que el contrato (React)");
   });
 }
