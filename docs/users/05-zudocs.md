@@ -264,6 +264,16 @@ En los dos casos se declara la hoja en `fonts`, con la ruta relativa a la config
 ```
 
 Una hoja local se empaqueta con el sitio y sus `url()` relativas se resuelven desde la carpeta de la hoja.
+
+La hoja de zuix declara además una alternativa métrica por fuente («DM Sans Fallback» sobre Arial o Liberation
+Sans, «JetBrains Mono Fallback» sobre Courier New o Liberation Mono), con `size-adjust`, `ascent-override` y
+`descent-override` medidos en el navegador, y la pone detrás de la fuente web en `--z-font-sans`,
+`--z-font-display` y `--z-font-mono`. Mientras llega la fuente, el texto ocupa casi lo mismo que ocupará y no
+hace falta precargarla. No quita el salto del todo: DM Sans es variable en tamaño óptico, así que ningún
+`size-adjust` iguala el ancho de cada palabra a todos los tamaños, y algún párrafo corta la línea en otra palabra
+al cambiar de fuente (CLS 0,05 en una guía, en móvil con red lenta). Con `font-display: optional` el salto
+desaparece (CLS 0), a cambio de que una primera visita lenta se quede con la alternativa. Con otra tipografía se
+miden sus valores y se cambian; sin ellos, el sitio funciona igual.
 Una URL remota en `fonts` sigue funcionando, pero `verify` avisa.
 
 Quité el descargador (`zudocs fonts`) antes de publicarlo. Bajaba una hoja de Google Fonts y sus archivos y
@@ -341,7 +351,7 @@ mal escrito no rompe el build: la página muestra el error de Mermaid en su luga
 | [Tokens](/tokens) | Tokens de la marca activa, en vivo. Opcional: `pages.tokens` |
 | Buscador | Índice local de toda la documentación |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` | Generados en cada build |
-| Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./17-seo.md#un-sitio-de-documentación-con-zudocs) |
+| Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./18-seo.md#un-sitio-de-documentación-con-zudocs) |
 
 ### Estilo
 
@@ -368,6 +378,13 @@ componentes de `zui`.
 - En archivos `.mdx`, los componentes de `zui`, `zout` y `zicon` están disponibles sin importarlos.
 - El paquete común del sitio solo registra los iconos que el sitio puede dibujar; las páginas de iconos y de
   componentes cargan el set completo.
+- CSS por página. La hoja común lleva la base de `zui` (`styles/components/base.css`), `zout`, el tema y las
+  hojas de lo que pinta el marco y de los componentes de MDX; cada página de componente añade las de sus
+  ejemplos, que el plugin del sitio calcula del marcado de html.json y de las demos de React
+  (`scripts/styles.mjs`). El HTML estático enlaza las hojas de la página, así que se pinta con su estilo antes
+  del JavaScript. Un `.mdx` o una página que importa otro componente de `zui` importa también su hoja:
+  `import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";`. `tests/site` falla si una página pinta
+  un bloque `z-*` sin su hoja.
 
 ### Base técnica
 

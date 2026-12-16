@@ -16,6 +16,13 @@ import {
   Stories,
   Switch,
 } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/avatar.css";
+import "@zuccadev-labs/zuix-zui/styles/components/carousel.css";
+import "@zuccadev-labs/zuix-zui/styles/components/gallery.css";
+import "@zuccadev-labs/zuix-zui/styles/components/marquee.css";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
+import "@zuccadev-labs/zuix-zui/styles/components/stories.css";
+import "@zuccadev-labs/zuix-zui/styles/components/switch.css";
 import { useState } from "react";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 

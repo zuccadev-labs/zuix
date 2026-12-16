@@ -5,6 +5,12 @@ import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import { Badge, Button, Carousel, SegmentedControl, Sparkline, Switch } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/badge.css";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/carousel.css";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
+import "@zuccadev-labs/zuix-zui/styles/components/sparkline.css";
+import "@zuccadev-labs/zuix-zui/styles/components/switch.css";
 import type { ReactNode } from "react";
 
 interface Piece {

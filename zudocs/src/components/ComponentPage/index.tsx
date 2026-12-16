@@ -17,7 +17,7 @@ import { Fragment, useEffect, useRef } from "react";
 import { Toc, type TocEntry } from "../Toc";
 import { COLUMN, useDemos } from "./demos";
 import { Example, useCodeMode } from "./Example";
-import { EXAMPLE_DEMOS } from "./examples";
+import type { ExampleDemos } from "./examples/shared";
 
 interface Prop {
   name: string;
@@ -139,7 +139,11 @@ function usePropsLayout() {
   return ref;
 }
 
-export default function ComponentPage({ data }: { data: ComponentData }) {
+/**
+ * `exampleDemos`: demos de React de los ejemplos sin marcado en html.json, del archivo de ComponentPage/examples que
+ * tiene las de este componente. Llega como módulo de la ruta (scripts/site-plugin.mjs).
+ */
+export default function ComponentPage({ data, exampleDemos }: { data: ComponentData; exampleDemos?: Record<string, ExampleDemos> }) {
   const propsRef = usePropsLayout();
   const site = useZudocs();
   const { groups } = useSiteData();
@@ -301,7 +305,7 @@ export default function ComponentPage({ data }: { data: ComponentData }) {
                 </Heading>
                 {examples.map((e, i) => {
                   // Sin marcado del contrato HTML, la vista previa es la demo de React del ejemplo.
-                  const Demo = e.html ? undefined : EXAMPLE_DEMOS[data.name]?.[e.title];
+                  const Demo = e.html ? undefined : exampleDemos?.[data.name]?.[e.title];
                   return (
                     <div key={ids[i]} className="zd-example-block">
                       <Heading as="h3" id={ids[i]}>

@@ -20,6 +20,18 @@ import {
   Wallpaper,
   type WallpaperProps,
 } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/attention-ring.css";
+import "@zuccadev-labs/zuix-zui/styles/components/backdrop.css";
+import "@zuccadev-labs/zuix-zui/styles/components/border-beam.css";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/card.css";
+import "@zuccadev-labs/zuix-zui/styles/components/card-header.css";
+import "@zuccadev-labs/zuix-zui/styles/components/glow.css";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
+import "@zuccadev-labs/zuix-zui/styles/components/select.css";
+import "@zuccadev-labs/zuix-zui/styles/components/switch.css";
+import "@zuccadev-labs/zuix-zui/styles/components/text-effect.css";
+import "@zuccadev-labs/zuix-zui/styles/components/wallpaper.css";
 import { useState } from "react";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 

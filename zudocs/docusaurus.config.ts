@@ -122,7 +122,10 @@ const config: Config = {
             ...zudocs.localFonts.filter((f) => existsSync(f)),
             require.resolve(`@zuccadev-labs/zuix-tokens/css/${site.brand}.css`),
             require.resolve("@zuccadev-labs/zuix-tokens/docusaurus.css"),
-            require.resolve("@zuccadev-labs/zuix-zui/styles.css"),
+            // De zui, solo la base: cada componente trae su hoja desde donde se usa (el marco, MDX, cada página) y
+            // las páginas de componente reciben las de sus ejemplos (scripts/styles.mjs). La base va antes que zout:
+            // fija el orden de las capas de zui, que la hoja completa declaraba antes que las de zout.
+            require.resolve("@zuccadev-labs/zuix-zui/styles/components/base.css"),
             require.resolve("@zuccadev-labs/zuix-zout/styles.css"),
             "./src/css/zudocs.css",
           ],

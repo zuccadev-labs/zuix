@@ -2,6 +2,7 @@
 // juzga sobre su fondo real) y el código se ve como React o como HTML (preferencia recordada).
 import CodeBlock from "@theme/CodeBlock";
 import { SegmentedControl } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createChoice, useChoice } from "../store";
 
@@ -10,9 +11,14 @@ const codeMode = createChoice<CodeMode>("zudocs.code", ["react", "html"], "react
 /** Lenguaje del código de los ejemplos (React o HTML): se recuerda y se comparte entre todos los ejemplos. */
 export const useCodeMode = () => useChoice(codeMode);
 
-let runtime: Promise<void> | undefined;
-/** Comportamiento sin framework (zui/dom, zout/dom) e iconos `<z-icon>`, una sola vez y solo donde hay ejemplos. */
-function loadRuntime(): Promise<void> {
+type DomModules = { zui: typeof import("@zuccadev-labs/zuix-zui/dom"); zout: typeof import("@zuccadev-labs/zuix-zout/dom") };
+let runtime: Promise<DomModules> | undefined;
+/**
+ * Comportamiento sin framework (zui/dom, zout/dom) e iconos `<z-icon>`, una sola vez y solo donde hay ejemplos.
+ * Un solo `import()` por módulo: con dos, el empaquetador escribía dos copias del mismo chunk y el navegador
+ * descargaba zui/dom dos veces.
+ */
+function loadRuntime(): Promise<DomModules> {
   runtime ??= Promise.all([
     import("@zuccadev-labs/zuix-zicon/all"),
     import("@zuccadev-labs/zuix-zicon/element"),
@@ -21,6 +27,7 @@ function loadRuntime(): Promise<void> {
   ]).then(([, , zui, zout]) => {
     zui.init();
     zout.init();
+    return { zui, zout };
   });
   return runtime;
 }
@@ -59,9 +66,8 @@ export function HtmlPreview({ html, script }: { html: string; script?: string })
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let alive = true;
-    void loadRuntime().then(async () => {
+    void loadRuntime().then(({ zui, zout }) => {
       if (!alive || !ref.current) return;
-      const [zui, zout] = await Promise.all([import("@zuccadev-labs/zuix-zui/dom"), import("@zuccadev-labs/zuix-zout/dom")]);
       zui.hydrate(ref.current);
       zout.hydrate(ref.current);
       if (script) runScript(script, { zui, zout });

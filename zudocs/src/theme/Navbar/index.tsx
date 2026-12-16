@@ -8,6 +8,8 @@ import useIsBrowser from "@docusaurus/useIsBrowser";
 import ThemedImage from "@theme/ThemedImage";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { Drawer } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/drawer.css";
 import { useEffect } from "react";
 import { useChrome } from "../../components/Chrome";
 import { SearchPalette } from "../../components/SearchPalette";

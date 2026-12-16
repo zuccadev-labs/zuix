@@ -6,6 +6,7 @@ import { useLocation } from "@docusaurus/router";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import { SegmentedControl } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type NavItem, useSiteData, useZudocs } from "../site";
 

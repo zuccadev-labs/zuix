@@ -21,6 +21,16 @@ import {
   type CardTone,
   type PatternName,
 } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/backdrop.css";
+import "@zuccadev-labs/zuix-zui/styles/components/badge.css";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/card.css";
+import "@zuccadev-labs/zuix-zui/styles/components/feature-card.css";
+import "@zuccadev-labs/zuix-zui/styles/components/input.css";
+import "@zuccadev-labs/zuix-zui/styles/components/payment-card.css";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
+import "@zuccadev-labs/zuix-zui/styles/components/stat-tile.css";
+import "@zuccadev-labs/zuix-zui/styles/components/switch.css";
 import { useState } from "react";
 import { CopyButton } from "../components/Copy";
 import { ConfigLink, HomeSections } from "../components/HomeSections";

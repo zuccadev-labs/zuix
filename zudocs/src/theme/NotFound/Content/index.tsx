@@ -4,6 +4,7 @@ import Translate from "@docusaurus/Translate";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { NoIndex } from "../../../components/Seo";
 import { useZudocs } from "../../../site";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
 
 export default function NotFoundContent() {
   const site = useZudocs();

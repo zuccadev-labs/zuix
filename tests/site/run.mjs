@@ -21,6 +21,8 @@
 //   archivos  sitemap.xml, robots.txt, llms.txt y llms-full.txt, y ninguna ruta del sistema de archivos local.
 //   buscadores  título y descripción únicos (≤ 160 caracteres, sin marcado), canónica y og:url de la página, JSON-LD
 //             válido (WebSite en la portada, BreadcrumbList igual a las migas), noindex en búsqueda y 404, sitemap.
+//   estilos   cada página enlaza en su HTML las hojas de los bloques z-* que pinta (CSS por página, sin la hoja
+//             entera de zui).
 //   externo   compila un proyecto con la documentación fuera de su configuración (tests/site/external.mjs): sin
 //             rutas locales, con buscador, llms.txt, copias .md y anclas, y verify falla si se le mete una.
 import { createServer } from "node:http";
@@ -590,6 +592,51 @@ for (const browserName of wanted) {
     for (const [text, where] of descriptions)
       if (text && where.length > 1) problems.push(`descripción repetida «${text.slice(0, 60)}…»: ${where.slice(0, 4).join(", ")}`);
     note(`${indexable.size} páginas indexables`);
+    ok(problems.length === 0, problems.slice(0, 20).join("\n"));
+  });
+
+  await test("estilos: cada página enlaza en su HTML las hojas de los bloques de zui y zout que pinta, y no la hoja entera", async () => {
+    const full = ["zui/dist/zui.css", "zout/dist/zout.css"].map((f) => join(root, f));
+    if (!full.every((f) => existsSync(f))) throw new Unverifiable("falta zui/dist o zout/dist: compila los paquetes");
+    const blocks = (css) => new Set([...css.matchAll(/\.(z-[A-Za-z0-9_-]+)/g)].map((m) => m[1].replace(/(__|--).*$/, "")));
+    // Bloques con reglas propias: los que abren un selector. `z-timefield` solo se pinta dentro de `z-timerange`.
+    const styled = new Set(
+      [
+        ...full
+          .map((f) => readFileSync(f, "utf8"))
+          .join("\n")
+          .matchAll(/(?:^|[,{}])\s*(?::is\(|:where\()?\.(z-[A-Za-z0-9_-]+)/gm),
+      ].map((m) => m[1].replace(/(__|--).*$/, "")),
+    );
+    const zuiBytes = statSync(full[0]).size;
+    const sheets = new Map();
+    const problems = [];
+    let pagesWithOwn = 0;
+    for (const file of htmlFiles(dir)) {
+      const html = readFileSync(file, "utf8");
+      const label = `/${relative(dir, file).split(sep).join("/")}`;
+      const hrefs = [...html.matchAll(/<link\s+rel="?stylesheet"?\s+href="?([^\s">]+)/g)].map((m) => m[1]);
+      if (hrefs.length > 1) pagesWithOwn++;
+      const have = new Set();
+      let bytes = 0;
+      for (const href of hrefs) {
+        if (!href.startsWith(base)) continue;
+        if (!sheets.has(href)) {
+          const css = readFileSync(join(dir, href.slice(base.length)), "utf8");
+          sheets.set(href, { blocks: blocks(css), bytes: css.length });
+        }
+        const sheet = sheets.get(href);
+        bytes += sheet.bytes;
+        for (const b of sheet.blocks) have.add(b);
+      }
+      const used = new Set();
+      for (const m of html.matchAll(/\sclass=("[^"]*"|[^\s>]+)/g))
+        for (const c of m[1].replace(/"/g, "").split(/\s+/)) if (c.startsWith("z-")) used.add(c.replace(/(__|--).*$/, ""));
+      const missing = [...used].filter((b) => styled.has(b) && !have.has(b));
+      if (missing.length) problems.push(`${label}: pinta ${missing.join(", ")} sin su hoja`);
+      if (bytes >= zuiBytes) problems.push(`${label}: carga ${Math.round(bytes / 1024)} kB de CSS, tanto como la hoja entera de zui`);
+    }
+    note(`${sheets.size} hojas; ${pagesWithOwn} páginas con CSS propio además del común`);
     ok(problems.length === 0, problems.slice(0, 20).join("\n"));
   });
 
