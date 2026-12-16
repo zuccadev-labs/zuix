@@ -68,6 +68,26 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   prompt, recortada por el radio de la terminal. Ahora el anillo rodea la terminal entera, separado como el de
   cualquier campo, y sigue su radio.
 
+### Seguridad
+
+- `Markdown` (y todo lo que lo usa: `Message`, `Artifact`, los widgets de IA): un título con miles de espacios
+  bloqueaba la página. Con 3000 espacios, unos 25 segundos. La expresión del título tenía tres cuantificadores que se
+  disputaban los mismos espacios. La fila separadora de una tabla y el resumen de `announce="summary"` (enlaces sin
+  cerrar) tardaban en cuadrático. Las tres lecturas son ahora lineales y dan el mismo resultado.
+- `NotificationCenter` (`href` de cada aviso y `viewAllHref`), `ActivityFeed`, `ProfileHeader` y `BarList`: un `href`
+  con `javascript:` llegaba al enlace. Sin framework, o con React 18, se ejecutaba al pulsarlo. Ahora admiten una ruta
+  de la aplicación, http(s), mailto o tel; con otro esquema el texto se pinta sin enlace.
+- `DownloadTrigger href`, `data-z-download` con `data-href` y `downloadUrl()`: solo abren una ruta relativa, http(s),
+  `blob:` o `data:`. Con `javascript:` no se sigue el enlace. `downloadUrl()` devuelve `false`, `DownloadTrigger`
+  llama a `onError` y el modo sin framework no emite `z:download`. La descarga de `Artifact` pasa por el mismo camino
+  y su nombre pierde los separadores de ruta.
+- Editor visual: un parche de props, estilo o adaptativo con la clave `__proto__` (desde el editor, por el puente)
+  cambiaba el prototipo del objeto. Lo que colgaba de él se leía como prop sin que la validación lo viera. Esa clave
+  se descarta, y `withDefaults` ya no toma `constructor` como prop del bloque.
+- Idiomas: `registerLocale` con un paquete que trae `__proto__` ya no cambia el prototipo de los textos mezclados.
+- Avatares de `MemberList`, `KanbanBoard` y `Stories` sin framework: la fuente pasa por el filtro de imágenes del
+  chat. El campo de fecha y hora escapa también `'` y `>` en la etiqueta que compone.
+
 ### Documentación
 
 - Guía «Cómo montar el hilo de un ticket de soporte» (`docs/users/16-hilo-de-un-ticket.md`): `MessageList`,

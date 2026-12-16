@@ -117,6 +117,19 @@ describe("agrupación por día", () => {
 });
 
 describe("NotificationCenter", () => {
+  test("seguridad: un href con javascript: o data: no llega al enlace; una ruta de la aplicación, sí", () => {
+    const items: NotificationItem[] = [
+      { id: "x", title: "Evil", time: "2026-11-23T10:00:00Z", href: "javascript:alert(1)" },
+      { id: "y", title: "Tab", time: "2026-11-23T10:00:00Z", href: "java\tscript:alert(1)" },
+      { id: "z", title: "Data", time: "2026-11-23T10:00:00Z", href: "data:text/html,<script>alert(1)</script>" },
+      { id: "w", title: "Ok", time: "2026-11-23T10:00:00Z", href: "/tickets/42" },
+    ];
+    const bad = notificationCenterWidget.configure({ notifications: items, now: NOW, timeZone: "UTC", viewAllHref: "javascript:void 0" });
+    const html = toHTML(notificationCenterWidget.tree(bad, notificationCenterWidget.initial(bad), "s"));
+    assert.doesNotMatch(html, /javascript|data:text/i);
+    assert.match(html, /<a [^>]*href="\/tickets\/42"/);
+    assert.doesNotMatch(html, /z-notification-center__all/);
+  });
   const c = notificationCenterWidget.configure({ notifications: ITEMS, now: NOW, timeZone: "UTC", locale: "en-US", viewAllHref: "#all" });
   test("árbol: campana con recuento, días con encabezado, acciones, leído con nombre propio y vacío", () => {
     const s = notificationCenterWidget.initial(c);

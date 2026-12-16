@@ -12,7 +12,8 @@ const drafts = new WeakMap<HTMLElement, { date: string | null; time: string | nu
 /** Atributos del campo que pasan al calendario del panel. */
 const FORWARDED = ["locale", "weekStart", "today", "months", "unavailableDates", "disabledDates", "disabledWeekdays", "unavailableLabel"];
 
-const esc = (value: string) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const esc = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function parts(field: HTMLElement) {
   const trigger = field.querySelector<HTMLButtonElement>("button.z-datetimepicker__trigger");

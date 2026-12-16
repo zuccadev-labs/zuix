@@ -46,7 +46,7 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
   const urlOf = (file) => `${base}/tests/html/shots/${browserName}/audit/${file}`;
 
   /** Abre una página aparte y vigila consola, errores y red; `problems` se comprueba al cerrar. */
-  async function openPage(file, { viewport = { width: 1100, height: 800 } } = {}) {
+  async function openPage(file, { viewport = { width: 1100, height: 800 }, timeout } = {}) {
     // Página propia (contexto aparte): se cierra al terminar el caso.
     const tab = await page.context().browser().newPage({ viewport });
     tab.setDefaultTimeout(8000);
@@ -63,7 +63,7 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
     await tab.route(/\.(jpg|jpeg|png|webp)(\?.*)?$/, (route) => route.fulfill({ contentType: "image/png", body: PIXEL }));
     await tab.goto(urlOf(file));
     try {
-      await tab.waitForFunction(() => window.__ready === true);
+      await tab.waitForFunction(() => window.__ready === true, null, timeout ? { timeout } : undefined);
     } catch {
       const seen = problems.join(" | ");
       await tab.close();
@@ -631,6 +631,61 @@ ${HEAD}<title>csp</title></head><body class="z-root z-canvas" data-z-dom><main>
       if (!state.tt) throw new Unverifiable(`${browserName} no implementa Trusted Types: comprobada solo la CSP de script y estilo`);
     } finally {
       await tab.close();
+    }
+  });
+
+  await test("seguridad: los ejemplos del contrato de zui y zout y <z-icon>, con la misma CSP estricta y Trusted Types", async () => {
+    // Los ejemplos que fijan una variable con el atributo `style` necesitan `style-src-attr 'unsafe-inline'` (está
+    // documentado) y los que traen script propio se prueban aparte: aquí entra todo lo demás, en una página por paquete.
+    const zoutContract = JSON.parse(readFileSync(join(here, "../../../zout/html.json"), "utf8")).components;
+    const pick = (components) =>
+      Object.entries(components).flatMap(([name, c]) =>
+        c.examples
+          .filter((e) => !/\sstyle=/.test(e.html) && !e.script)
+          .map((e, i) => `<section data-example="${name}-${i}">${e.html}</section>`),
+      );
+    const CSP =
+      "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; require-trusted-types-for 'script'; trusted-types zuix-zui";
+    writeFileSync(
+      join(dir, "csp-examples.js"),
+      `window.__csp = [];
+document.addEventListener("securitypolicyviolation", (event) => window.__csp.push(event.violatedDirective + " " + (event.blockedURI || "") + " " + (event.sample || "")));
+await import("/zicon/dist/zicon.element.js");
+const zui = await import("/zui/dist/zui.dom.js");
+const zout = await import("/zout/dist/zout.dom.js");
+zui.init();
+zout.hydrate(document.body);
+await new Promise((r) => setTimeout(r, 300));
+window.__icons = [...document.querySelectorAll("z-icon")].filter((el) => el.querySelector("svg")).length;
+window.__ready = true;`,
+    );
+    const pages = { "csp-zout.html": pick(zoutContract), "csp-zui.html": pick(contract) };
+    for (const [file, sections] of Object.entries(pages)) {
+      write(
+        file,
+        `<!doctype html><html lang="en" data-theme="dark" data-brand="dazlabs"><head>
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
+${HEAD}<link rel="stylesheet" href="/zout/dist/zout.css"><title>csp</title></head><body class="z-root z-canvas" data-z-dom><main>
+<z-icon name="check" size="16"></z-icon>
+${sections.join("\n")}
+</main><script type="module" src="./csp-examples.js"></script></body></html>`,
+      );
+      // `problems` escucha la consola desde antes de cargar: recoge también lo que la política bloquea al analizar el HTML.
+      // Cientos de ejemplos en una página: WebKit tarda más en hidratarla que una página de un solo ejemplo.
+      const { tab, problems } = await openPage(file, { timeout: 60000 });
+      try {
+        // Interacción mínima: abrir lo que se abre con un clic recorre el marcado que zui/dom dibuja al vuelo.
+        for (const trigger of await tab.locator("[data-z-open]").all()) await trigger.click({ trial: false, timeout: 500 }).catch(() => {});
+        await tab.keyboard.press("Escape");
+        await tab.waitForTimeout(200);
+        const state = await tab.evaluate(() => ({ csp: window.__csp, icons: window.__icons }));
+        ok(sections.length > 10, `${file}: muy pocos ejemplos sin atributo style (${sections.length})`);
+        ok(state.icons >= 1, `${file}: <z-icon> no dibujó su SVG bajo Trusted Types`);
+        const violations = problems.filter((p) => /Content.Security.Policy|Trusted.?Type|Refused to/i.test(p));
+        ok(state.csp.length === 0 && violations.length === 0, `${file}: violaciones de CSP: ${[...state.csp, ...violations].join(" | ")}`);
+      } finally {
+        await tab.close();
+      }
     }
   });
 

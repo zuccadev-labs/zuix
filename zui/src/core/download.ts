@@ -56,16 +56,46 @@ export function downloadBlob(blob: Blob, name: string, doc: Document = document)
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-/** Descarga una URL (del mismo origen o `blob:`/`data:`) con el nombre dado. */
-export function downloadUrl(url: string, name: string, doc: Document = document): void {
+const DOWNLOAD_SCHEMES = new Set(["http:", "https:", "blob:", "data:"]);
+
+/**
+ * URL que se puede descargar o `null`: relativa, http(s), `blob:` o `data:`. `javascript:` no es una descarga: el
+ * atributo `download` no impide que el navegador la siga como enlace. Fuera también `vbscript:`, `file:`, cualquier
+ * otro esquema y un valor con caracteres de control dentro (el navegador lee `java\tscript:` como `javascript:`).
+ */
+export function safeDownloadUrl(raw: string | null | undefined): string | null {
+  const value = (raw ?? "").trim();
+  if (!value) return null;
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    if (code < 32 || code === 127) return null;
+  }
+  let url: URL;
+  try {
+    // Una ruta relativa se resuelve contra una base cualquiera de https: lo que se mira es si trae su propio esquema.
+    url = new URL(value, "https://base.invalid/");
+  } catch {
+    return null;
+  }
+  return DOWNLOAD_SCHEMES.has(url.protocol) ? value : null;
+}
+
+/**
+ * Descarga una URL (del mismo origen, http(s), `blob:` o `data:`) con el nombre dado. Una URL con otro esquema no se
+ * abre: devuelve `false`.
+ */
+export function downloadUrl(url: string, name: string, doc: Document = document): boolean {
+  const href = safeDownloadUrl(url);
+  if (!href) return false;
   const a = doc.createElement("a");
-  a.href = url;
+  a.href = href;
   a.download = safeFileName(name);
   a.rel = "noopener";
   a.hidden = true;
   doc.body.append(a);
   a.click();
   a.remove();
+  return true;
 }
 
 /** Contenido y tipo → descarga. */

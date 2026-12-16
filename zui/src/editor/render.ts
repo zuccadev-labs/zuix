@@ -175,7 +175,8 @@ export function withDefaults(spec: BlockSpec, props: Record<string, JsonValue> |
     const def = typeof s === "object" ? s.default : schema?.[name]?.default;
     if (def !== undefined) out[name] = def;
   }
-  for (const [k, v] of Object.entries(props ?? {})) if (k in spec.props) out[k] = v;
+  // `Object.hasOwn` y no `in`: `constructor` o `__proto__` no son props del bloque aunque `in` los encuentre.
+  for (const [k, v] of Object.entries(props ?? {})) if (k !== "__proto__" && Object.hasOwn(spec.props, k)) out[k] = v;
   return out;
 }
 

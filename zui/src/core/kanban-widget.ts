@@ -9,6 +9,7 @@ import { localize, formatList } from "./locale";
 import { announce } from "./announcer";
 import { followScrollEdges } from "./edges";
 import { initialsOf } from "./initials";
+import { safeSrc } from "./linkify";
 import {
   dropIndexAt,
   KANBAN_LABELS,
@@ -71,8 +72,8 @@ function avatar(person: { name: string; avatar?: string }, key: string): VEl {
   return h(
     "span",
     { class: "z-avatar", key, "data-size": "xs", "data-shape": "circle", "aria-hidden": "true" },
-    person.avatar
-      ? h("img", { class: "z-avatar__image", src: person.avatar, alt: "" })
+    safeSrc(person.avatar)
+      ? h("img", { class: "z-avatar__image", src: safeSrc(person.avatar)!, alt: "" })
       : h("span", { class: "z-avatar__initials" }, initialsOf(person.name)),
   );
 }

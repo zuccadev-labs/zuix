@@ -25,11 +25,37 @@ export type Block =
   | { type: "hr" };
 
 const FENCE = /^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)/;
-const HEADING = /^ {0,3}(#{1,6})(?:\s+(.*?))?\s*#*\s*$/;
+// El título se lee en dos pasos: la marca con una expresión sin ambigüedad y el cierre (`## Título ##`) a mano. Una sola
+// expresión `(.*?)\s*#*\s*$` dejaba tres cuantificadores compitiendo por los mismos espacios y tardaba en cúbico: una
+// línea «# a» con unos miles de espacios bloqueaba la página segundos.
+const HEADING_MARK = /^ {0,3}(#{1,6})(?=\s|$)/;
 const HR = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/;
 const QUOTE = /^ {0,3}> ?(.*)$/;
 const ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
-const TABLE_SEP = /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/;
+const SEP_CELL = /^:?-+:?$/;
+
+/** Nivel y texto de un título ATX, o `null`. Lineal: quita el cierre de almohadillas y los espacios desde el final. */
+function headingOf(line: string): { level: number; text: string } | null {
+  const mark = HEADING_MARK.exec(line);
+  if (!mark) return null;
+  let end = line.length;
+  const space = (i: number) => /\s/.test(line[i - 1]!);
+  while (end > mark[0].length && space(end)) end--;
+  while (end > mark[0].length && line[end - 1] === "#") end--;
+  while (end > mark[0].length && space(end)) end--;
+  return { level: mark[1]!.length, text: line.slice(mark[0].length, end).trimStart() };
+}
+
+/**
+ * Fila separadora de una tabla (`| :-- | --: |`). Por celdas y sin expresión de toda la línea: la de antes empezaba
+ * por `^\s*\|?\s*` y una línea de espacios sin barra tardaba en cuadrático.
+ */
+function isTableSep(line: string): boolean {
+  let row = line.trim();
+  if (row.startsWith("|")) row = row.slice(1);
+  if (row.endsWith("|")) row = row.slice(0, -1);
+  return row.split("|").every((cell) => SEP_CELL.test(cell.trim()));
+}
 
 const indentOf = (line: string) => (/^\s*/.exec(line)?.[0] ?? "").replace(/\t/g, "    ").length;
 const blank = (line: string) => !line.trim();
@@ -45,7 +71,7 @@ const cells = (line: string) => {
     .map((c) => c.trim().replaceAll("\u0000", "|"));
 };
 
-const startsBlock = (line: string) => FENCE.test(line) || HEADING.test(line) || HR.test(line) || QUOTE.test(line) || ITEM.test(line);
+const startsBlock = (line: string) => FENCE.test(line) || HEADING_MARK.test(line) || HR.test(line) || QUOTE.test(line) || ITEM.test(line);
 
 /** Bloques de un texto Markdown. Nunca lanza: lo que no reconoce es un párrafo. */
 export function parseMarkdown(source: string): Block[] {
@@ -72,9 +98,9 @@ function parseBlocks(lines: string[], depth: number): Block[] {
       out.push({ type: "code", lang: fence[2]!.toLowerCase(), code: body.join("\n") });
       continue;
     }
-    const heading = HEADING.exec(line);
+    const heading = headingOf(line);
     if (heading) {
-      out.push({ type: "h", level: heading[1]!.length, inline: parseInline(heading[2] ?? "") });
+      out.push({ type: "h", level: heading.level, inline: parseInline(heading.text) });
       i++;
       continue;
     }
@@ -145,7 +171,7 @@ function parseBlocks(lines: string[], depth: number): Block[] {
       out.push({ type: "list", ordered, start, items, ...(loose ? { loose } : {}) });
       continue;
     }
-    if (line.includes("|") && i + 1 < lines.length && TABLE_SEP.test(lines[i + 1]!) && lines[i + 1]!.includes("-")) {
+    if (line.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1]!) && lines[i + 1]!.includes("-")) {
       const head = cells(line);
       const align = cells(lines[i + 1]!).map((c) =>
         c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : c.startsWith(":") ? "left" : null,

@@ -17,7 +17,7 @@ import {
 } from "../../zui/src/core/chat-group.ts";
 import { followAction, nearEnd, nearStart, pendingBelow, pickAnchor, restoreAnchor } from "../../zui/src/core/chat-anchor.ts";
 import { deliveryIcons, isDelivery, mergeDelivery, type DeliveryState } from "../../zui/src/core/delivery.ts";
-import { domainOf, linkify, safeHref } from "../../zui/src/core/linkify.ts";
+import { domainOf, linkify, safeHref, safeLinkHref } from "../../zui/src/core/linkify.ts";
 import { encodeMentions, filterMentions, findTrigger, insertMention, mentionParts } from "../../zui/src/core/mentions.ts";
 import { clockText, nextRate, peaksFrom, playedBars, resamplePeaks } from "../../zui/src/core/waveform.ts";
 import {
@@ -278,6 +278,22 @@ describe("entrega", () => {
 });
 
 describe("enlaces seguros", () => {
+  test("safeLinkHref: rutas de la aplicación, http(s), mailto y tel; ningún otro esquema", () => {
+    for (const ok of ["/a/b?c=1", "#detalle", "?p=2", "perfil", "https://x.test/", "mailto:a@x.test", "tel:+34600000000"])
+      assert.equal(safeLinkHref(ok), ok);
+    for (const bad of [
+      "javascript:alert(1)",
+      " JAVASCRIPT:alert(1)",
+      "java\tscript:alert(1)",
+      "java\nscript:x",
+      "data:text/html,x",
+      "vbscript:x",
+      "",
+      null,
+      undefined,
+    ])
+      assert.equal(safeLinkHref(bad), null, String(bad));
+  });
   test("URL, www, correo y puntuación final", () => {
     const parts = linkify("Docs at https://example.com/a?b=1. Mail ana@example.org, or www.example.net/x).");
     assert.deepEqual(

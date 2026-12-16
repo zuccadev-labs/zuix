@@ -40,6 +40,7 @@ import {
   removeNode,
   slotOf,
   updateAdaptive,
+  patchEntries,
   updateProps,
   updateStyle,
   updateText,
@@ -413,7 +414,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
           if (props === null) mergedProps = null;
           else if (props) {
             const current: Record<string, JsonValue> = { ...node.adaptive?.[cls]?.props };
-            for (const [k, v] of Object.entries(props)) {
+            for (const [k, v] of patchEntries(props)) {
               if (v === null) delete current[k];
               else current[k] = v;
             }

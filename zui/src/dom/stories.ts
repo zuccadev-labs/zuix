@@ -26,6 +26,7 @@ import { pause } from "@zuccadev-labs/zuix-zicon/icons/pause";
 import { play } from "@zuccadev-labs/zuix-zicon/icons/play";
 import { xMark } from "@zuccadev-labs/zuix-zicon/icons/x-mark";
 import { bindLightbox, type LightboxHandle } from "../core/lightbox-runtime";
+import { safeSrc } from "../core/linkify";
 import { storyText } from "../core/stories";
 import { bindStories, type StoriesHandle } from "../core/stories-runtime";
 import { carousel } from "./carousel";
@@ -104,9 +105,10 @@ export function storiesWidget(root: HTMLElement): StoriesHandle {
     }
     if (!group.querySelector(":scope > .z-stories__head")) {
       const head = el("header", "z-stories__head");
-      if (group.dataset.avatar) {
+      const avatar = safeSrc(group.dataset.avatar);
+      if (avatar) {
         const img = el("img", "z-stories__avatar", { alt: "" });
-        img.src = group.dataset.avatar;
+        img.src = avatar;
         head.append(img);
       }
       const name = el("span", "z-stories__author");
