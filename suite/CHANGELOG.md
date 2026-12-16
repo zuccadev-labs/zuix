@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.1] - 2026-12-16
+
 ### Añadido
 
 - Las hojas por componente de zui también por el paraguas: `@zuccadev-labs/zuix/styles/components/<componente>.css`
