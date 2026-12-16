@@ -20,6 +20,7 @@
 - [Layouts adaptativos](https://zuccadev-labs.github.io/zuix/docs/users/layouts-adaptativos.md): Un layout responsive es el mismo layout estirado o plegado: las columnas se apilan, la sidebar pasa a cajón y poco más.
 - [Idiomas](https://zuccadev-labs.github.io/zuix/docs/users/idiomas.md): Cómo poner en otro idioma los textos que escriben los propios componentes: nombres accesibles, anuncios, botones de cierre, «Hoy», «3 resultados».
 - [Diagramas de infraestructura](https://zuccadev-labs.github.io/zuix/docs/users/diagramas-de-infraestructura.md): Un diagrama de red o de homelab es un NodeCanvas con piezas propias: aristas que dicen la velocidad del enlace con su grosor, troncales en línea doble, conectores de un switch con sus VLAN, tarjetas…
+- [Cómo montar el hilo de un ticket de soporte](https://zuccadev-labs.github.io/zuix/docs/users/hilo-de-un-ticket.md): Cómo montar el hilo de un ticket de soporte con MessageList, Composer y ChatHeader, con React y sin framework.
 
 ## Agentes
 

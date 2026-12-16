@@ -454,6 +454,9 @@ export function Reply({ send }: { send: (text: string) => void }) {
 Enviar emite `z:send` con `{ text, attachments }`. `MessageList` virtualiza a partir de 150 filas y conserva el
 mensaje que tenías delante al cargar el historial; `messageList(el)` lo controla desde código.
 
+Para la conversación de un ticket de soporte (cliente, agentes, avisos del sistema y notas internas), con el mismo
+ejemplo en React y sin framework: [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md).
+
 ### IA y agentes
 
 `AssistantMessage`, `PromptInput`, `Markdown`, `Reasoning`, `ToolCall`, `ApprovalCard`, `AgentPlan`,
