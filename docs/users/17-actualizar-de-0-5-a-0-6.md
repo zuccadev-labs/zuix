@@ -13,6 +13,7 @@ Búsquedas que encuentran lo que hay que revisar en el código de una aplicació
 grep -rnE 'z-composer__input[^ ]*\[role|role="combobox"' src/ tests/   # el campo de Composer ya no es combobox
 grep -rnE "z-composer__input.*aria-expanded" src/ tests/
 grep -rnE "nav\.z-mail-layout__folders|z-mail-layout__folders" src/ tests/
+grep -rn "data-measuring" src/                                          # reglas propias sobre la medida del Navbar
 ```
 
 ## `Composer` y `PromptInput`: el campo ya no es un combobox
@@ -53,6 +54,22 @@ valiendo. Revisa los que escriben `nav.z-mail-layout__folders`.
 
 **Sin React**, el marcado lo escribe la aplicación: usa `<div class="z-mail-layout__folders">` cuando dentro va un
 `<nav>`, y `<nav class="z-mail-layout__folders" aria-label="Folders">` cuando dentro va una lista u otro contenido.
+
+## `Navbar`: reglas propias con `data-measuring`
+
+Desde la `0.6.1`, `data-measuring` sigue puesto un fotograma pintado después de medir, ya con `data-collapsed` en su
+sitio: así el cajón no se anima al medir, que era lo que provocaba el bucle de medidas de la `0.6.0`. Una regla
+propia del tipo `.z-navbar[data-collapsed]:not([data-measuring])` que cambie el tamaño de la barra (ocultar un botón,
+cambiar un margen) hace que ese fotograma y el siguiente midan distinto, y el bucle vuelve. Escríbela con
+`[data-collapsed]` a secas: la medida ya quita `data-collapsed`, así que mide la fila entera igual que antes. Es lo
+mismo que hace la hoja de zout desde la `0.6.1`.
+
+```css
+/* Antes */
+.site-nav[data-collapsed]:not([data-measuring]) .site-nav__cta { display: none; }
+/* Ahora */
+.site-nav[data-collapsed] .site-nav__cta { display: none; }
+```
 
 ## Lo que se añade sin romper nada
 
