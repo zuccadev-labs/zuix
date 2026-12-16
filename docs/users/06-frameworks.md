@@ -98,6 +98,84 @@ de la ventana, también los de las agendas y las piezas que montó (`EventCalend
 `init()` se puede volver a llamar. Sirve en pruebas, en microfrontends y en aplicaciones que
 montan y desmontan la interfaz.
 
+## Estilos e iconos: todo, por familia o por componente
+
+`styles.css` y `zicon/all` lo traen todo: cómodo para empezar, pesado para una aplicación que usa diez
+componentes. Hay tres formas de cargar los estilos de `zui`, y las tres conviven:
+
+| Entrada | Qué carga | Cuándo |
+|---|---|---|
+| `@zuccadev-labs/zuix-zui/styles.css` | Todos los componentes | Prototipos, el catálogo, una aplicación que usa casi todo |
+| `@zuccadev-labs/zuix-zui/styles/<familia>.css` | Una hoja de `src/styles/` (`actions.css`, `forms.css`, `overlay.css`…). Hay que añadir `material.css`, `base.css` y `native.css`, y saber en qué familia está cada componente | Lo que ya funcionaba; no lo recomiendo para empezar |
+| `@zuccadev-labs/zuix-zui/styles/components/<componente>.css` | Un componente y lo que pinta. El nombre es el del componente en kebab-case: `button.css`, `date-picker.css`, `data-table.css`, `otp-input.css` | Producción |
+
+```js
+import "@zuccadev-labs/zuix-tokens/tokens.css";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";
+import "@zuccadev-labs/zuix-zui/styles/components/data-table.css";
+```
+
+Cada hoja de componente empieza con `@import` de `base.css` (reset, material de cristal, `z-root`, `z-canvas`,
+`z-sr-only` y el orden de las capas) y de las hojas de lo que el componente dibuja: `date-picker.css` trae
+`calendar.css`, `popover.css`, `select.css`, `button.css` y `drawer.css` (en pantallas estrechas se abre como
+hoja). Si dos componentes comparten una dependencia, el bundler o el navegador la cargan una vez, porque es la
+misma URL. Sin bundler basta un `<link>` por componente, con las hojas de la carpeta `dist/styles/components/`
+del paquete:
+
+```html
+<link rel="stylesheet" href="/node_modules/@zuccadev-labs/zuix-tokens/dist/tokens.css">
+<link rel="stylesheet" href="/node_modules/@zuccadev-labs/zuix-zui/dist/styles/components/date-picker.css">
+```
+
+Las hojas por componente no tienen fuente propia: `pnpm dist` las genera regla a regla a partir de las hojas por
+familia, y cada regla va a la hoja del componente cuya clase nombra (el manifiesto dice qué clases son de quién).
+Algunas piezas que pintan varios componentes sin un dueño claro tienen una hoja compartida con el nombre del
+bloque (`chart.css`, de todas las gráficas): se cargan solas por `@import`, no hace falta nombrarlas. Lo que
+cuenta como contrato son las hojas de componente y `base.css`; qué importa cada una puede cambiar entre versiones.
+
+Los iconos siguen la misma idea. `@zuccadev-labs/zuix-zicon/all` (o `/element` sin React) registra los 366;
+una aplicación en producción registra los suyos y los que dibujan por dentro los componentes que usa
+([Zicon](./02-zicon.md#incluir-solo-algunos-iconos)). Sin React, cada familia de `zui/dom` ya registra los iconos
+que dibuja: queda definir `<z-icon>` sin el set completo y registrar los del marcado de la aplicación:
+
+```js
+import { defineIconElement, registerIcons } from "@zuccadev-labs/zuix-zicon/dom";
+import { cog } from "@zuccadev-labs/zuix-zicon/icons/cog";
+import { init } from "@zuccadev-labs/zuix-zui/dom/core";
+import { datesModule } from "@zuccadev-labs/zuix-zui/dom/dates";
+
+registerIcons([cog]);
+defineIconElement();
+init(datesModule);
+```
+
+Lo medí con Vite 8 (minificado) en una aplicación de React 19 y en la misma página sin React, con Button, Badge,
+Input, Select, Combobox, DatePicker, DataTable, Tabs y Modal. El CSS incluye los tokens (81 kB, 6 kB con gzip);
+el JS con React incluye React (214 kB, 66 kB con gzip).
+
+| Consumidor | CSS | JS |
+|---|---|---|
+| React, `styles.css` y `zicon/all` | 838 kB (117 kB gzip) | 997 kB (277 kB gzip) |
+| React, hojas por familia y `zicon/all` | 292 kB (37 kB gzip) | 997 kB (277 kB gzip) |
+| React, hojas por componente y `zicon/all` | 233 kB (21 kB gzip) | 997 kB (277 kB gzip) |
+| React, hojas por componente y 13 iconos | 233 kB (21 kB gzip) | 404 kB (127 kB gzip) |
+| Sin React, `styles.css`, `zicon/element` e `init()` de `/dom` | 838 kB (117 kB gzip) | 1727 kB (509 kB gzip) |
+| Sin React, hojas por componente, `zicon/element` y `/dom/core` con fechas y datos | 233 kB (21 kB gzip) | 935 kB (257 kB gzip) |
+| Sin React, hojas por componente, `defineIconElement()`, iconos propios y `/dom/core` con fechas y datos | 233 kB (21 kB gzip) | 358 kB (111 kB gzip) |
+
+El peso del JS de React es casi todo `zicon/all`: unos 600 kB de trazados. Los componentes se descartan bien
+en el bundle (Button solo añade 8 kB a React), porque el paquete declara sin efectos todo lo que no es CSS. En el
+CSS, `styles.css` lleva todas las familias; las hojas de esos nueve componentes y sus dependencias, sin los tokens,
+son 152 kB.
+
+Comparé capturas en Chromium de esa página con `styles.css` y con las hojas por componente, en tema claro y
+oscuro, y con el Select, el Combobox, el DatePicker y el Modal abiertos: salen iguales píxel a píxel.
+
+No hay entradas por componente en `/dom`: el comportamiento se conecta por familias (`init(datesModule)`) y la
+diferencia entre una familia y sus componentes es pequeña frente a la que hay entre `init()` completo y el núcleo
+con dos familias.
+
 ## Con Next.js (App Router)
 
 El binding de React funciona con Server Components. Los componentes de solo marcado (`Button`, `Badge`,

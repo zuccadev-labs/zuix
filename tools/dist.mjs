@@ -6,6 +6,7 @@
 //   zui/dist/zui.locale.<id>.js textos de un idioma; zui.dom.js lo importa al pedirlo setLocale() o loadLocale()
 //   zicon/dist/zicon.element.js <z-icon> con el set completo
 //   */dist/*.compat.css         modo compat (tools/compat.mjs): zui, zout y los tokens, para navegadores anteriores
+//   zui/dist/styles/components/ una hoja por componente (tools/component-styles.mjs), generada de las hojas por familia
 // Los tokens ya se publican en tokens/dist/; su versión compat sale de aquí porque resuelve también las mezclas
 // de color de los componentes.
 import { build } from "esbuild";
@@ -13,6 +14,7 @@ import { statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCompat } from "./compat.mjs";
+import { writeComponentStyles } from "./component-styles.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const targets = [
@@ -59,3 +61,5 @@ for (const [entry, out] of targets) {
 }
 const compat = buildCompat();
 for (const f of compat.written) console.log(`✓ ${f} · ${(statSync(join(root, f)).size / 1024).toFixed(1)} kB`);
+const perComponent = writeComponentStyles();
+console.log(`✓ ${perComponent.dir}/ · ${perComponent.count} hojas · ${(perComponent.bytes / 1024).toFixed(0)} kB`);

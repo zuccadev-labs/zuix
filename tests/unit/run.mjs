@@ -37,6 +37,7 @@ const COVERED = [
   "tools/check-barrels.mjs",
   "tools/use-client.mjs",
   "tools/compat.mjs",
+  "tools/component-styles.mjs",
   "zout/src/logic.ts",
   "zui/src/core/adaptive.ts",
   "zout/src/adaptive-runtime.ts",

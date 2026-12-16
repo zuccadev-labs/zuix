@@ -71,6 +71,11 @@ export function App() {
 - La clase `z-root` en el contenedor de la aplicación aplica tipografía, foco y selección.
 - Los componentes aceptan `ref` como una prop más, también con React 18: allí los que la reciben van envueltos
   en `forwardRef` por dentro.
+- `styles.css` y `zicon/all` lo traen todo. En producción se cambian por la hoja de cada componente que se usa
+  (`@zuccadev-labs/zuix-zui/styles/components/button.css`, `…/date-picker.css`, con sus dependencias por
+  `@import`) y por un registro de los iconos que se dibujan. Con nueve componentes comunes, el CSS baja de 838 kB
+  a 233 kB y el JS de 997 kB a 404 kB, tokens y React incluidos
+  ([Estilos e iconos](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)).
 
 ### Con Next.js
 

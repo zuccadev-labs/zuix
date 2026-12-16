@@ -33,7 +33,7 @@ Escribí este documento para obligarme: antes de fusionar un cambio miro esta ta
 |---|---|
 | `@zuccadev-labs/zuix-tokens` | `./tokens.css`, `./tokens.compat.css`, `./tailwind.css`, `./docusaurus.css`, `./tokens.json`, `./dtcg/*`, `./css/*` (y cada marca incluida, de forma explícita), `./brands/*`, `./schema/*`, `./compat/*` |
 | `@zuccadev-labs/zuix-zicon` | `.`, `./core`, `./all`, `./dom`, `./element`, `./icons/*`, `./manifest.json`, `./sprite.svg`, `./svg/*`, `./dist/zicon.element.js` |
-| `@zuccadev-labs/zuix-zui` | `.`, `./dom`, `./dom/core`, `./dom/dates`, `./dom/forms`, `./dom/data`, `./dom/content`, `./dom/agenda`, `./dom/charts`, `./dom/color`, `./dom/media`, `./dom/effects`, `./dom/time`, `./dom/terminal`, `./dom/chat`, `./dom/ai`, `./dom/dashboard`, `./dom/people`, `./dom/nodes`, `./dom/page`, `./styles.css`, `./styles.compat.css`, `./styles/*`, `./manifest.json`, `./html.json`, `./dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog.json`, `./editor/catalog.schema.json`, `./editor/document.schema.json`, `./dist/zui.css`, `./dist/zui.compat.css`, `./dist/zui.dom.js`, `./dist/zui.dom.carousel-gl.js` |
+| `@zuccadev-labs/zuix-zui` | `.`, `./dom`, `./dom/core`, `./dom/dates`, `./dom/forms`, `./dom/data`, `./dom/content`, `./dom/agenda`, `./dom/charts`, `./dom/color`, `./dom/media`, `./dom/effects`, `./dom/time`, `./dom/terminal`, `./dom/chat`, `./dom/ai`, `./dom/dashboard`, `./dom/people`, `./dom/nodes`, `./dom/page`, `./styles.css`, `./styles.compat.css`, `./styles/*`, `./styles/components/*`, `./manifest.json`, `./html.json`, `./dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog.json`, `./editor/catalog.schema.json`, `./editor/document.schema.json`, `./dist/zui.css`, `./dist/zui.compat.css`, `./dist/zui.dom.js`, `./dist/zui.dom.carousel-gl.js` |
 | `@zuccadev-labs/zuix-zout` | `.`, `./dom`, `./styles.css`, `./styles.compat.css`, `./manifest.json`, `./html.json`, `./dist/zout.css`, `./dist/zout.compat.css`, `./dist/zout.dom.js` |
 | `@zuccadev-labs/zuix` (paraguas) | `.`, `./zui`, `./zui/dom`, `./zui/dom/core`, `./zui/dom/dates`, `./zui/dom/forms`, `./zui/dom/data`, `./zui/dom/content`, `./zui/dom/agenda`, `./zui/dom/charts`, `./zui/dom/color`, `./zui/dom/media`, `./zui/dom/effects`, `./zui/dom/time`, `./zui/dom/terminal`, `./zui/dom/chat`, `./zui/dom/ai`, `./zui/dom/dashboard`, `./zui/dom/people`, `./zui/dom/nodes`, `./zui/dom/page`, `./zui/dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog`, `./zout`, `./zout/dom`, `./zicon`, `./zicon/core`, `./zicon/dom`, `./zicon/all`, `./zicon/element`, `./styles.css`, `./styles.compat.css`, `./tokens.css`, `./tokens.compat.css`, `./tokens/dazlabs.css`, `./tokens/zutool.css`, `./tokens/zenith.css`, `./tokens/zuccadev.css`, `./tailwind.css`, `./docusaurus.css` |
 
@@ -81,6 +81,9 @@ Tres casos que parecen menores y no lo son:
 - El valor exacto de un token de una marca: una marca puede ajustar su paleta.
 - El CSS que no es una clase `z-*` documentada: selectores internos, orden de reglas, nombres de `@layer`
   salvo `zout`.
+- De `./styles/components/*`, qué reglas lleva cada hoja, qué hojas importa y las hojas compartidas de un bloque
+  (`chart.css`…). Es contrato que exista `base.css` y una hoja por componente con su nombre en kebab-case, y que
+  cargarla baste para que el componente se vea como con `styles.css`.
 - El contenido de los bundles minificados, más allá de sus exportaciones.
 - `zudocs`, `examples/` y `tools/`.
 
