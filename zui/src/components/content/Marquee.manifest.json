@@ -83,7 +83,7 @@
   ],
   "classes": ["z-marquee", "z-marquee__control"],
   "behavior": "dom",
-  "a11y": "role=region con nombre; solo la primera copia llega a los lectores de pantalla (las demás aria-hidden e inert). Botón visible para pausar (WCAG 2.2.2), sin aria-pressed porque cambia su etiqueta. Se detiene al pasar el puntero o al enfocar dentro; con prefers-reduced-motion no se mueve y se desplaza a mano.",
+  "a11y": "role=region con nombre; solo la primera copia llega a los lectores de pantalla (las demás aria-hidden e inert). Botón visible para pausar (WCAG 2.2.2), sin aria-pressed porque cambia su etiqueta. Se detiene al pasar el puntero o al enfocar dentro; con prefers-reduced-motion no se mueve y el contenido pasa a varias líneas, sin zona de desplazamiento que el teclado no alcance.",
   "examples": [
     {
       "title": "Logos",

@@ -17,6 +17,11 @@ export interface AuthLayoutProps {
   /** El formulario. */
   children: ReactNode;
   className?: string;
+  /**
+   * Elemento de la página. Solo puede haber un <main> por documento: dentro de un Shell (que ya tiene el suyo) va
+   * `div` o `section`.
+   */
+  mainAs?: "main" | "div" | "section";
 }
 
 /**
@@ -33,9 +38,10 @@ export function AuthLayout({
   legal,
   children,
   className,
+  mainAs: Main = "main",
 }: AuthLayoutProps) {
   return (
-    <main className={cx("z-auth-layout", className)} data-variant={variant}>
+    <Main className={cx("z-auth-layout", className)} data-variant={variant}>
       <div className="z-auth-layout__grid">
         {variant === "split" && media ? (
           <div className="z-auth-layout__media" aria-hidden="true">
@@ -55,6 +61,6 @@ export function AuthLayout({
           {legal ? <footer className="z-auth-layout__legal">{legal}</footer> : null}
         </div>
       </div>
-    </main>
+    </Main>
   );
 }

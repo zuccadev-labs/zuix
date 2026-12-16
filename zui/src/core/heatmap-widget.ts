@@ -179,8 +179,10 @@ export const heatmapWidget: Widget<CalendarHeatmapProps, HeatmapConfig, HeatmapS
               { key: `r${r}`, class: "z-heatmap__row", role: "row" },
               h(
                 "span",
-                { class: "z-heatmap__weekday", role: "rowheader", "aria-label": fmt(locale, { weekday: "long" }).format(parse(wd)) },
+                // El nombre va como texto para lectores (no en aria-label): una cabecera de fila sin texto propio se anuncia vacía en algunos lectores.
+                { class: "z-heatmap__weekday", role: "rowheader" },
                 h("span", { "aria-hidden": "true" }, r % 2 === 0 ? fmt(locale, { weekday: "short" }).format(parse(wd)) : ""),
+                h("span", { class: "z-sr-only" }, fmt(locale, { weekday: "long" }).format(parse(wd))),
               ),
               ...weeks.map((week, c) => {
                 const d = week[r];

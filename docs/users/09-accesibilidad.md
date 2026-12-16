@@ -11,7 +11,7 @@ Esta página dice qué garantiza la suite, cómo se mide y qué queda en manos d
 | Contraste del texto | `pnpm tokens` cruza cada token de texto con cada superficie, en las cuatro marcas y los dos temas | 1.4.3, 4.5:1 |
 | Contraste de los pares reales | El mismo comando lee de las hojas de `zui` y `zout` qué color va sobre qué fondo y mide cada par | 1.4.3 (4.5:1) y 1.4.11 (3:1) |
 | Bordes de control y anillo de foco | Medidos contra la superficie que los rodea | 1.4.11 y 2.4.7, 3:1 |
-| Roles, nombres y estados | axe-core en cada pantalla de las suites de navegador, en claro y oscuro, también con menús, diálogos y selectores abiertos. Las violaciones graves y críticas hacen fallar | Reglas WCAG 2 A y AA de axe |
+| Roles, nombres y estados | axe-core en cada pantalla de las suites de navegador, en claro y oscuro, también con menús, diálogos y selectores abiertos. Las violaciones graves y críticas hacen fallar. En los ejemplos de `zui/html.json`, cada uno en su página, fallan también las leves y moderadas | Reglas WCAG 2 A y AA de axe y sus buenas prácticas |
 | Teclado y foco | Casos de navegador por componente: abrir, recorrer, cerrar, y dónde queda el foco | Patrones de [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) |
 | El sitio de documentación | Todas las páginas, en dos temas y tres anchos, con axe | WCAG 2.2 A y AA |
 
@@ -34,7 +34,7 @@ El color de marca y los de estado tienen un token por uso ([Tokens](./01-tokens.
 | `prefers-color-scheme` | Sin `data-theme`, el tema sigue al sistema |
 | `prefers-contrast: more` | El cristal pasa a superficie sólida, los bordes se refuerzan, el texto atenuado pasa a normal y el foco es más grueso |
 | `forced-colors: active` (contraste alto de Windows) | El foco sigue visible (contorno además del anillo), y los estados seleccionado, marcado, resaltado y deshabilitado usan colores del sistema. Se retiran el degradado y el destello del cristal |
-| `prefers-reduced-motion` | Sin transiciones ni animaciones, también dentro de las capas; el Carousel pasa a tira plana |
+| `prefers-reduced-motion` | Sin transiciones ni animaciones, también dentro de las capas; el Carousel pasa a tira plana y el Marquee, a varias líneas quietas |
 | `prefers-reduced-transparency` | El cristal pasa a superficie opaca y los velos dejan de desenfocar |
 | `pointer: coarse` | Los controles crecen a 40 px y las zonas de agarre se amplían |
 | `hover: none` | No se aplican estilos de `:hover`: no hay hover pegajoso tras un toque |
@@ -59,6 +59,11 @@ Cada componente interactivo sigue el patrón de APG que le corresponde. Lo que m
 Escape cierra solo la capa de arriba. En escritura de derecha a izquierda las flechas horizontales se
 invierten.
 
+Lo que recibe el foco no queda tapado por lo fijo de la suite ([2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)):
+en una tabla con cabecera fija (`stickyHeader`), el desplazamiento al enfocar deja libre el alto de la cabecera. Una
+barra fija de la aplicación (`Navbar`, `AppBar` con `sticky`) pide lo mismo en la página: `scroll-padding-block-start`
+en el contenedor que desplaza, con el alto de la barra.
+
 ## Escritura de derecha a izquierda
 
 Con `dir="rtl"` en `<html>` o en un contenedor, las hojas se reflejan porque usan propiedades lógicas, los
@@ -82,8 +87,15 @@ por el lado que toca. No hay prop ni proveedor: la dirección se lee del DOM.
   lo exigen donde pueden.
 - **Idioma de los textos.** Los componentes traen etiquetas por defecto en inglés (`Close`, `Next slide`,
   `Notifications (F8)`); se traducen por props.
-- **Jerarquía de encabezados.** `PageHeader`, `PageSection` y `Accordion` aceptan `headingLevel`.
-- **Una región principal.** Con varios `Shell`, solo uno lleva `<main>` (`mainAs` en los demás).
+- **Jerarquía de encabezados.** `PageHeader`, `PageSection` y `Accordion` aceptan `headingLevel`. Otros fijan el
+  nivel de su título y todavía no lo dejan cambiar: `h3` en `CalendarHeatmap`, `HabitCalendar`, `SlotPicker`,
+  `Artifact`, `KanbanBoard`, `ActivityFeed`, `ReviewSummary` y el separador de fecha de `MessageList`; `h4` en
+  `ApprovalCard`. Colócalos bajo un encabezado del nivel anterior (un `h2` para los `h3`) para que la jerarquía no
+  salte niveles.
+- **Una región principal.** Con varios `Shell`, solo uno lleva `<main>` (`mainAs` en los demás). Lo mismo con
+  `AuthLayout` dentro de un `Shell`: `mainAs="section"`.
+- **Nombres distintos para regiones iguales.** Dos `TransferList`, dos `Rail` o dos paneles con la misma etiqueta en
+  una página son dos regiones que un lector de pantalla no distingue. Dale a cada una su etiqueta.
 - **Contenido propio.** El contraste de una imagen, de un gráfico o de un color que la aplicación ponga por su
   cuenta no lo mide nadie más.
 - **Cerrar pestañas con un lector de pantalla táctil.** `TabStrip` cierra con Supr; su botón de cierre es

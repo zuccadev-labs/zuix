@@ -919,7 +919,10 @@ function timeGrid(config: AgendaConfig, state: AgendaState, model: AgendaModel, 
             : null,
           h(
             "div",
-            { class: "z-timegrid__gutter", role: "rowheader", "aria-label": zone },
+            // El nombre (la zona horaria) va como texto para lectores: las horas visibles están ocultas para ellos y una
+            // cabecera de fila sin texto propio se anuncia vacía.
+            { class: "z-timegrid__gutter", role: "rowheader" },
+            h("span", { class: "z-sr-only" }, zone),
             // La hora que cae bajo el rótulo de «ahora» (a menos de media hora) se calla: el rótulo la taparía a medias.
             ...hours.map((m) =>
               h(

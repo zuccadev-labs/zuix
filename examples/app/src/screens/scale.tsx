@@ -394,7 +394,13 @@ export function LargeListsSection() {
         </Card>
       </Grid>
       <div data-testid="l-transfer">
-        <TransferList searchable labels={{ source: "People", target: "Team" }} items={TRANSFER} value={team} onValueChange={setTeam} />
+        <TransferList
+          searchable
+          labels={{ source: "Directory", target: "Project team" }}
+          items={TRANSFER}
+          value={team}
+          onValueChange={setTeam}
+        />
       </div>
       <output className="app-muted" data-testid="l-transfer-value">
         {team.length}

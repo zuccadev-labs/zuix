@@ -318,7 +318,12 @@ export const diffViewerWidget: Widget<DiffViewerProps, Config, State> = {
                   h(
                     "thead",
                     { class: "z-sr-only" },
-                    h("tr", null, ...head.map((label, i) => h("th", { scope: "col", key: String(i) }, label))),
+                    // La columna del signo (+/−) no tiene título: va como celda, no como cabecera vacía.
+                    h(
+                      "tr",
+                      null,
+                      ...head.map((label, i) => (label ? h("th", { scope: "col", key: String(i) }, label) : h("td", { key: String(i) }))),
+                    ),
                   ),
                   h("tbody", null, ...rows),
                 ),

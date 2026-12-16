@@ -264,7 +264,7 @@ export function PlanningPieces({ only }: { only?: PieceId | null }) {
   return (
     <div className="app-planning" data-testid="planning">
       {show("perpetual") ? (
-        <Section id="perpetual" title="One-page calendar">
+        <Section id="perpetual" title="Perpetual calendar">
           <PerpetualYear id="app-perpetual" defaultHighlight={AGENDA_TODAY} today={AGENDA_TODAY} locale="en-GB" weekStartsOn={1} />
         </Section>
       ) : null}

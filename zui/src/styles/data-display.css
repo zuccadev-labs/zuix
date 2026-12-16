@@ -896,7 +896,8 @@
 
 /* DataTable: filtros por columna, redimensionar, columnas fijadas y exportar. */
 @layer zui.data {
-  .z-table__filters th {
+  /* Celdas de la fila de filtros: `td` (no son cabeceras de columna); `th` se mantiene por el marcado anterior. */
+  .z-table__filters :is(th, td) {
     padding-block: var(--z-space-1-5);
     background: var(--z-surface);
   }

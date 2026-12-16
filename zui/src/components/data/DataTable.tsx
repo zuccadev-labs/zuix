@@ -1334,7 +1334,8 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
             {selectable ? <td className="z-table__select" /> : null}
             {renderDetail ? <td className="z-table__expand-cell" /> : null}
             {ordered.map((column) => (
-              <th key={column.key} scope="col" data-align={column.align} data-pinned={pinAttr(column)}>
+              // `td`: la fila de filtros no da nombre a las columnas; un `th` vacío o con un campo dejaría cabeceras sin texto.
+              <td key={column.key} data-align={column.align} data-pinned={pinAttr(column)}>
                 {column.filterable ? (
                   <input
                     type="search"
@@ -1345,7 +1346,7 @@ export function DataTable<T, F extends DataTableFilters = Record<string, string>
                     onChange={(event) => setFilter(column.key, event.target.value)}
                   />
                 ) : null}
-              </th>
+              </td>
             ))}
           </tr>
         ) : null}

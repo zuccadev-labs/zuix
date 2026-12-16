@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `AuthLayout`: prop `mainAs` (`main`, `div` o `section`; por defecto `main`), como la de `Shell`. La página de acceso
+  era siempre un `<main>`, y dentro de un `Shell`, que ya tiene el suyo, el documento quedaba con dos regiones
+  principales anidadas.
+
 ### Cambiado
 
 - `Page`: sin `label`, el nombre accesible de su región desplazable sigue el idioma de `LocaleProvider` (clave
