@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - Acabado de cristal para los 366 iconos: `effect="glass"` en `<Icon>`, `<z-icon>`, `iconSvg` e `iconElement`

@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - Acentos con nombre: una marca declara `"accents": { "<nombre>": { "dark", "light" } }` (color literal o

@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - `@zuccadev-labs/zuix/tokens/fonts/<marca>.css` (`dazlabs`, `zutool`, `zenith`, `zuccadev`): las fuentes de cada
