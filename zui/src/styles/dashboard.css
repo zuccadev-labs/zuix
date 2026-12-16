@@ -415,6 +415,11 @@
   .z-gauge[data-needle] .z-gauge__readout {
     translate: 0 var(--z-space-8);
   }
+  /* A 240° el centro del arco (el cubo de la aguja) cae a media altura: centrada, la cifra quedaba debajo de la
+     aguja. Con aguja va al hueco de abajo, entre los dos extremos del arco, por donde la aguja no pasa nunca. */
+  .z-gauge[data-arc="240"][data-needle] .z-gauge__readout {
+    align-self: end;
+  }
   .z-gauge[data-needle] {
     padding-block-end: var(--z-space-8);
   }

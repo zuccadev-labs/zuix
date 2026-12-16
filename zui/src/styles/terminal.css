@@ -206,9 +206,11 @@
     font-size: var(--z-text-code);
     direction: ltr;
   }
-  .z-terminal__input:focus-within {
+  /* El foco del campo se dibuja en el marco de la terminal, como el de cualquier campo en su contenedor: un anillo
+     solo en la fila del prompt partía la terminal en dos con una caja de esquinas rectas recortada por el radio. */
+  .z-terminal:has(.z-terminal__field:focus-visible) {
     outline: var(--z-focus-width) solid var(--z-accent-ring);
-    outline-offset: calc(var(--z-focus-width) * -1);
+    outline-offset: var(--z-focus-offset);
   }
   .z-terminal__prompt {
     flex: none;

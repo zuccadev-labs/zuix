@@ -188,6 +188,11 @@ export default async function ({ page, test, ok, note }) {
     await page.keyboard.press("Tab");
     ok(!(await field.evaluate((el) => el === document.activeElement)), "sin onComplete, Tab sale");
     await field.focus();
+    const rings = await term.evaluate((el) => [
+      getComputedStyle(el).outlineStyle,
+      getComputedStyle(el.querySelector(".z-terminal__input")).outlineStyle,
+    ]);
+    ok(rings[0] === "solid" && rings[1] === "none", `el foco del campo se dibuja en el marco, no en la fila del prompt: ${rings}`);
     await page.keyboard.press("Control+l");
     // El borrado se pinta en el siguiente fotograma; con WebKit cargado, 60 ms fijos no siempre bastaban.
     await term

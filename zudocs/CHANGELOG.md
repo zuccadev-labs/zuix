@@ -12,6 +12,11 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - La página de `CalendarHeatmap` daba un error de hidratación de React (#418) cualquier día distinto del de su
   compilación: el ejemplo no fijaba `today` y el componente tomaba la fecha del día, en el servidor y en el
   navegador. El ejemplo fija `today="2026-11-19"`, como el del modo sin framework.
+- Los desplegables de los ejemplos (calendario de `DatePicker` y `DateRangePicker`, listas de `Select` y
+  `Combobox`, menús, popovers, diálogos…) salían con estilos de Infima: bordes y fondo de tabla en cada día del
+  calendario, márgenes de lista, color de enlace. React los monta en `<body>`, fuera de la vista previa, y el
+  reseteo que devuelve esos elementos al navegador solo cubría la vista previa. Ahora cubre también las capas de
+  zui montadas en `<body>`; las del propio sitio (cajón de navegación, paleta de búsqueda) se quedan como estaban.
 
 ## [0.5.3] - 2026-12-13
 

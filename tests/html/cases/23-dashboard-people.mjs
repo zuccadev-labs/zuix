@@ -77,6 +77,23 @@ export default async function ({ page, test, ok }) {
     ok((await box.locator(".z-bar-list__row").first().textContent())?.includes("Google"), "BarList ordenada");
   });
 
+  await test("Dashboard · Gauge de 240° con aguja sin React: la cifra queda bajo el cubo, fuera del recorrido de la aguja", async () => {
+    const box = await inject(
+      '<div class="z-gauge" data-value="8.4" data-max="10" data-arc="240" data-needle data-label="Score" data-zones="4:danger:Poor|7:warning:Fair|10:success:Great"></div>',
+      "320px",
+    );
+    const [number, hub, low] = await box.locator(".z-gauge").evaluate((el) => {
+      const rect = (node) => node.getBoundingClientRect().toJSON();
+      const svg = el.querySelector(".z-gauge__svg");
+      // Punta de la aguja en el valor mínimo (el extremo izquierdo del arco), en píxeles de la página.
+      const m = svg.getScreenCTM();
+      const p = new DOMPoint(50 + 34 * Math.sin((240 * Math.PI) / 180), 50 - 34 * Math.cos((240 * Math.PI) / 180)).matrixTransform(m);
+      return [rect(el.querySelector(".z-gauge__number")), rect(el.querySelector(".z-gauge__hub")), { y: p.y }];
+    });
+    ok(number.top >= hub.bottom, `la cifra empieza bajo el cubo: ${number.top} ≥ ${hub.bottom}`);
+    ok(number.top >= low.y, `y bajo la punta de la aguja en el mínimo: ${number.top} ≥ ${low.y}`);
+  });
+
   await test("Dashboard · Tracker sin React: una parada, flechas entre días y etiqueta del día activo", async () => {
     const box = await inject(ui("Tracker"));
     const bars = box.locator(".z-tracker__bar");

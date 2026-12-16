@@ -854,6 +854,88 @@ for (const browserName of wanted) {
         await page.waitForFunction(() => !!document.querySelector(".zd-example-block .zd-preview [data-z-dom] .z-calendar table"));
       }));
 
+    // Lo que un ejemplo abre fuera del escenario (popovers, menús, listas: el binding de React los monta en <body>)
+    // es de zui: ninguna regla de Infima ni del tema de Docusaurus debe cambiar cómo se ve. Se mide quitando las
+    // reglas de las capas `docusaurus.*` (salvo la que devuelve los elementos al navegador) y comparando.
+    await test("componente: los desplegables que se abren fuera de la vista previa no heredan estilos de Infima", async () => {
+      const cases = [
+        ["components/forms/date-picker", ".z-select__control", "calendario de DatePicker"],
+        ["components/forms/select", ".z-select__control", "lista de Select"],
+        ["components/forms/combobox", "[role='combobox']", "lista de Combobox", "ArrowDown"],
+        ["components/overlay/menu", "[aria-haspopup]", "Menu"],
+      ];
+      const leaks = [];
+      for (const [path, trigger, what, key] of cases)
+        await withPage({ path }, async (page) => {
+          await page.locator(`.zd-preview__stage:not([data-z-dom]) ${trigger}`).first().click();
+          if (key) await page.keyboard.press(key);
+          const found = await page
+            .waitForFunction(
+              () => [...document.body.children].find((el) => /(^| )z-/.test(el.className) && el.matches(":popover-open, [open]")),
+              undefined,
+              { timeout: 5000 },
+            )
+            .then(() => true)
+            .catch(() => false);
+          ok(found, `${what}: no se abre ninguna capa en <body>`);
+          const diff = await page.evaluate(() => {
+            const roots = [...document.body.children].filter((el) => /(^| )z-/.test(el.className) && el.matches(":popover-open, [open]"));
+            const props = [
+              "border-top-width",
+              "border-bottom-width",
+              "border-left-width",
+              "padding-left",
+              "padding-top",
+              "margin-top",
+              "margin-bottom",
+              "margin-left",
+              "color",
+              "background-color",
+              "text-decoration-line",
+              "display",
+              "font-size",
+              "list-style-type",
+            ];
+            const els = roots.flatMap((r) => [r, ...r.querySelectorAll("*")]).filter((el) => !el.closest("svg"));
+            const snap = () => els.map((el) => props.map((p) => getComputedStyle(el).getPropertyValue(p)));
+            const before = snap();
+            const removed = [];
+            const layer = (rule) => {
+              const names = [];
+              for (let r = rule; r; r = r.parentRule) if (r instanceof CSSLayerBlockRule) names.unshift(r.name);
+              return names.join(".");
+            };
+            const walk = (list, owner) => {
+              for (let i = list.length - 1; i >= 0; i--) {
+                const rule = list[i];
+                if (rule instanceof CSSStyleRule) {
+                  const name = layer(rule);
+                  // Las reglas de html/body/:root (fuente y variables de la página) se quedan: se heredan a propósito.
+                  const page = rule.selectorText.split(",").every((s) => /^\s*(html|body|:root|\*)(\[[^\]]*\])*\s*$/.test(s));
+                  if (name.startsWith("docusaurus") && !name.endsWith("zudocs-preview") && !page) {
+                    removed.push([owner, i, rule.cssText]);
+                    owner.deleteRule(i);
+                  }
+                } else if (rule.cssRules) walk(rule.cssRules, rule);
+              }
+            };
+            for (const sheet of document.styleSheets) walk(sheet.cssRules, sheet);
+            const after = snap();
+            for (const [owner, i, text] of removed.reverse()) owner.insertRule(text, i);
+            const out = [];
+            for (const [k, el] of els.entries())
+              for (const [j, p] of props.entries())
+                if (before[k][j] !== after[k][j])
+                  out.push(
+                    `${el.tagName.toLowerCase()}.${String(el.className).split(" ")[0]} ${p}: ${before[k][j]} (sin Infima ${after[k][j]})`,
+                  );
+            return out;
+          });
+          for (const d of diff.slice(0, 4)) leaks.push(`${what}: ${d}`);
+        });
+      ok(leaks.length === 0, leaks.join("\n"));
+    });
+
     await test("componente: pestañas de gestor de paquetes que se recuerdan y «Copiar página» con el Markdown", () =>
       withPage(
         {
