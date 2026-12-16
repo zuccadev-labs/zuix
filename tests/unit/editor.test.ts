@@ -520,6 +520,22 @@ describe("árbol e historial", () => {
       { id: "c", type: "Paragraph", children: [t("ct", "C")] },
     ]);
 
+  test("un parche con __proto__ no cambia el prototipo de props, estilo ni adaptativo", () => {
+    const evil = <T>(v: T) => JSON.parse(`{"__proto__":${JSON.stringify(v)},"ok":1}`) as Record<string, never>;
+    let d = updateProps(base(), "c", evil({ href: "javascript:alert(1)" }));
+    let node = findNode(d, "c") as ElementNode;
+    assert.equal(Object.getPrototypeOf(node.props), Object.prototype);
+    assert.equal((node.props as Record<string, unknown>).href, undefined);
+    assert.deepEqual(node.props, { ok: 1 });
+    d = updateStyle(d, "c", evil({ padding: "x" }));
+    node = findNode(d, "c") as ElementNode;
+    assert.equal(Object.getPrototypeOf(node.style), Object.prototype);
+    d = updateAdaptive(d, "c", "compact", evil({ hidden: true }));
+    node = findNode(d, "c") as ElementNode;
+    assert.equal(Object.getPrototypeOf(node.adaptive?.compact), Object.prototype);
+    assert.equal(({} as Record<string, unknown>).href, undefined, "no contamina Object.prototype");
+  });
+
   test("insertar, mover, quitar, props, estilo y texto", () => {
     const original = base();
     const snapshot = JSON.stringify(original);

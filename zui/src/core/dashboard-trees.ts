@@ -2,6 +2,7 @@
 // de React pinta el árbol tal cual (sirve en un Server Component) y el modo DOM lo vuelve a pintar desde los
 // atributos `data-*` de la raíz, que el propio árbol escribe: el HTML del servidor o del contrato basta.
 import { localize } from "./locale";
+import { safeLinkHref } from "./linkify";
 
 import { funnelStages, type FunnelStageInput } from "./funnel";
 import {
@@ -293,7 +294,9 @@ export function barListTree(p: BarListProps): VEl {
         "li",
         { class: "z-bar-list__row", key: `${i}-${item.label}`, s: { "--z-bar": r3(fr[i] ?? 0) } },
         h("span", { class: "z-bar-list__bar", "aria-hidden": "true" }),
-        item.href ? h("a", { class: "z-bar-list__label", href: item.href }, ...name) : h("span", { class: "z-bar-list__label" }, ...name),
+        safeLinkHref(item.href)
+          ? h("a", { class: "z-bar-list__label", href: safeLinkHref(item.href)! }, ...name)
+          : h("span", { class: "z-bar-list__label" }, ...name),
         h("span", { class: "z-bar-list__value" }, item.display ?? formatValue(item.value, p.locale, p.valueFormat)),
       );
     }),

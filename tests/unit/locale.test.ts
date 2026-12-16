@@ -82,6 +82,17 @@ describe("registro y mezcla", () => {
     assert.equal(localize("cascader", CASCADER_LABELS, "zz"), CASCADER_LABELS);
     assert.equal(localize("nada", CASCADER_LABELS, "xx"), CASCADER_LABELS);
   });
+  test("un paquete con __proto__ o constructor no toca prototipos", () => {
+    registerLocale({
+      id: "xp",
+      messages: JSON.parse('{"cascader":{"__proto__":{"placeholder":"pwned"},"constructor":{"x":"y"}},"__proto__":{"polluted":"si"}}'),
+    });
+    const a = localize("cascader", CASCADER_LABELS, "xp");
+    assert.equal(Object.getPrototypeOf(a), Object.prototype);
+    assert.equal(a.placeholder, CASCADER_LABELS.placeholder);
+    assert.equal(({} as Record<string, unknown>).polluted, undefined);
+    assert.equal(typeof a.constructor, "function");
+  });
   test("grupos anidados y listas", () => {
     const t = localize("timeline", TIMELINE_LABELS, "xx");
     assert.equal(t.scales.day, "Jours");

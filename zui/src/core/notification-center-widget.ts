@@ -5,6 +5,7 @@
 // `notifications` nuevas de la aplicación mandan cuando ya coinciden con lo que la persona marcó. Un aviso nuevo sin
 // leer se anuncia una vez por el anunciador central, también con el panel cerrado.
 import { localize } from "./locale";
+import { safeLinkHref } from "./linkify";
 
 import { announce } from "./announcer";
 import {
@@ -113,8 +114,10 @@ function row(item: NotificationItem, c: Config, s: State, uid: string): VEl {
   const read = isRead(item, s.read);
   const at = toInstant(item.time);
   const titleId = `${uid}-n-${item.id}`;
-  const title = item.href
-    ? h("a", { class: "z-notification__title", id: titleId, href: item.href }, item.title)
+  // El destino es un dato (suele venir del servidor con texto de terceros): solo rutas de la aplicación, http(s), mailto o tel.
+  const href = safeLinkHref(item.href);
+  const title = href
+    ? h("a", { class: "z-notification__title", id: titleId, href }, item.title)
     : h("span", { class: "z-notification__title", id: titleId }, item.title);
   return h(
     "li",
@@ -273,11 +276,11 @@ export const notificationCenterWidget: Widget<NotificationCenterProps, Config, S
               h("p", { class: "z-notification-center__empty-title" }, l.empty),
               h("p", { class: "z-notification-center__empty-hint" }, l.emptyHint),
             ),
-        c.viewAllHref
+        safeLinkHref(c.viewAllHref)
           ? h(
               "div",
               { class: "z-notification-center__foot" },
-              h("a", { class: "z-link z-link--standalone z-notification-center__all", href: c.viewAllHref }, l.viewAll),
+              h("a", { class: "z-link z-link--standalone z-notification-center__all", href: safeLinkHref(c.viewAllHref)! }, l.viewAll),
             )
           : null,
       ),

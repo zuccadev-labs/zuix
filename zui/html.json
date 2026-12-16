@@ -4530,7 +4530,7 @@
      "title": "Seis dígitos",
      "html": "<div role=\"group\" aria-label=\"Verification code\" class=\"z-otp\" id=\"code\" data-size=\"md\" data-mode=\"numeric\">\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"one-time-code\" maxlength=\"6\" aria-label=\"Character 1 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 2 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 3 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 4 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 5 of 6\" />\n  <input class=\"z-otp__cell\" type=\"text\" inputmode=\"numeric\" autocomplete=\"off\" maxlength=\"6\" aria-label=\"Character 6 of 6\" />\n  <input type=\"hidden\" name=\"code\" value=\"\" />\n</div>",
      "source": "manual",
-     "script": "document.querySelector(\"#code\").addEventListener(\"z:change\", (event) => { if (event.detail.complete) console.log(event.detail.value); });"
+     "script": "const verify = (code) => { /* send the code to your server; never log it */ };\ndocument.querySelector(\"#code\").addEventListener(\"z:change\", (event) => { if (event.detail.complete) verify(event.detail.value); });"
     },
     {
      "title": "PIN oculto con error",

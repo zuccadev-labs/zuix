@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import { ACTIVITY_LABELS, groupByDay, isoOf, relativeText, type ActivityFeedLabels } from "../../core/activity";
+import { safeLinkHref } from "../../core/linkify";
 import { localize } from "../../core/locale";
 import { toInstant } from "../../core/relative";
 import { cx } from "../../cx";
@@ -89,8 +90,8 @@ export function ActivityFeed({
           {item.object ? (
             <>
               {" "}
-              {item.href ? (
-                <a className="z-activity__object" href={item.href}>
+              {safeLinkHref(item.href) ? (
+                <a className="z-activity__object" href={safeLinkHref(item.href)!}>
                   {item.object}
                 </a>
               ) : (

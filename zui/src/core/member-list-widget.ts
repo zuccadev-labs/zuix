@@ -5,6 +5,7 @@
 import { localize } from "./locale";
 
 import { initialsOf } from "./initials";
+import { safeSrc } from "./linkify";
 import { filterMembers, groupMembers, type Member, type Role } from "./members";
 import { virtualizeAttr, wantsVirtual } from "./virtual";
 import {
@@ -145,8 +146,8 @@ function personTree(m: Member, c: Config): VEl {
     h(
       "span",
       { class: "z-avatar", "data-size": "sm", "data-shape": "circle", "aria-hidden": "true" },
-      m.avatar
-        ? h("img", { class: "z-avatar__image", src: m.avatar, alt: "" })
+      safeSrc(m.avatar)
+        ? h("img", { class: "z-avatar__image", src: safeSrc(m.avatar)!, alt: "" })
         : h("span", { class: "z-avatar__initials" }, initialsOf(m.name)),
       status ? h("span", { class: "z-presence", "data-status": status, "data-size": "sm" }, glyph ? icon(glyph, 8) : null) : null,
     ),

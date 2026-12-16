@@ -14,6 +14,12 @@ import {
   isText,
 } from "./types";
 
+/**
+ * Las claves de un parche que se pueden copiar. `__proto__` no: asignarla no crea una prop, cambia el prototipo del
+ * objeto, y lo que cuelgue de él se leería como prop sin que la validación ni el JSON guardado lo vieran.
+ */
+export const patchEntries = <T>(patch: Record<string, T>): [string, T][] => Object.entries(patch).filter(([k]) => k !== "__proto__");
+
 /** Dónde va un nodo: dentro de `parent` (o del cuerpo, con `null`), en el hueco `slot` (por defecto los hijos). */
 export interface Location {
   parent: string | null;
@@ -197,7 +203,7 @@ export function moveNode(doc: PageDocument, id: string, at: Location): PageDocum
 export function updateProps(doc: PageDocument, id: string, patch: Record<string, JsonValue | undefined>): PageDocument {
   return editNode(doc, id, (node) => {
     const props: Record<string, JsonValue> = { ...node.props };
-    for (const [k, v] of Object.entries(patch)) {
+    for (const [k, v] of patchEntries(patch)) {
       if (v === undefined) delete props[k];
       else props[k] = v;
     }
@@ -211,7 +217,7 @@ export function updateProps(doc: PageDocument, id: string, patch: Record<string,
 export function updateStyle(doc: PageDocument, id: string, patch: Record<string, string | undefined>): PageDocument {
   return editNode(doc, id, (node) => {
     const style: NodeStyle = { ...node.style };
-    for (const [k, v] of Object.entries(patch)) {
+    for (const [k, v] of patchEntries(patch)) {
       if (v === undefined) delete style[k];
       else style[k] = v;
     }
@@ -231,7 +237,7 @@ export function updateAdaptive(
   if (!isSizeClass(cls)) throw new Error(`«${String(cls)}» no es una clase de tamaño (${SIZE_CLASS_NAMES.join(", ")})`);
   return editNode(doc, id, (node) => {
     const current: Record<string, unknown> = { ...node.adaptive?.[cls] };
-    for (const [k, v] of Object.entries(patch)) {
+    for (const [k, v] of patchEntries(patch)) {
       if (v === null || v === undefined) delete current[k];
       else current[k] = v;
     }

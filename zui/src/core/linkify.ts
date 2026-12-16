@@ -26,6 +26,31 @@ export function safeHref(raw: string | null | undefined, protocols: ReadonlySet<
   return url.href;
 }
 
+const LINK = new Set(["http:", "https:", "mailto:", "tel:"]);
+
+/**
+ * Destino de un enlace que la aplicación recibe como dato (notificaciones, actividad, perfiles) o `null`: una ruta
+ * relativa (`/tickets/42`, `#detalle`, `?p=2`), http(s), mailto o tel. Fuera `javascript:`, `data:`, cualquier otro
+ * esquema y los caracteres de control (el navegador lee `java\tscript:` como `javascript:`). Sin el `href`, el
+ * componente pinta el texto sin enlace.
+ */
+export function safeLinkHref(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const value = raw.trim();
+  if (!value) return null;
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    if (code < 32 || code === 127) return null;
+  }
+  let url: URL;
+  try {
+    url = new URL(value, "https://base.invalid/");
+  } catch {
+    return null;
+  }
+  return LINK.has(url.protocol) ? value : null;
+}
+
 const MEDIA = new Set(["http:", "https:", "blob:"]);
 
 /**

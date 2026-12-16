@@ -50,6 +50,24 @@ const html = <P, C, S>(
 };
 
 describe("Markdown propio", () => {
+  test("entrada hostil: títulos, separadores de tabla y enlaces sin cerrar en tiempo lineal", () => {
+    const t0 = performance.now();
+    markdownTree(`# a${" ".repeat(20000)}b`);
+    markdownTree(`a | b\n${" ".repeat(50000)}x`);
+    markdownTree(`a | b\n|${" -".repeat(20000)}x`);
+    firstSentence("[".repeat(50000));
+    firstSentence("[a](".repeat(20000));
+    assert.ok(performance.now() - t0 < 1000, `tardó ${Math.round(performance.now() - t0)} ms`);
+  });
+  test("títulos y tablas siguen leyéndose igual", () => {
+    assert.equal(md("## Hola ##"), md("## Hola"));
+    assert.equal(md("# a #b"), md("# a #b"));
+    assert.match(md("#"), /<h3[^>]*><\/h3>/);
+    assert.doesNotMatch(md("#hola"), /<h\d/);
+    assert.match(md("a | b\n:-- | --:\n1 | 2"), /<table/);
+    assert.match(md("| a | b |\n| --- | :-: |\n| 1 | 2 |"), /<table/);
+    assert.doesNotMatch(md("a | b\n| x | y |"), /<table/);
+  });
   test("bloques: párrafos, encabezados desde h3, listas anidadas, tareas, citas, código, tabla y regla", () => {
     const out = md(
       [

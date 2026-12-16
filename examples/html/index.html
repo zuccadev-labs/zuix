@@ -7753,7 +7753,8 @@ document.querySelector("#window").addEventListener("z:change", (event) => consol
 document.querySelector("#images").addEventListener("z:change", (event) => console.log(event.detail.files.length, event.detail.rejected.length));
 
 // OTPInput
-document.querySelector("#code").addEventListener("z:change", (event) => { if (event.detail.complete) console.log(event.detail.value); });
+const verify = (code) => { /* send the code to your server; never log it */ };
+document.querySelector("#code").addEventListener("z:change", (event) => { if (event.detail.complete) verify(event.detail.value); });
 
 // QuarterPicker
 document.querySelector(".z-quarterpicker").addEventListener("z:change", (event) => console.log(event.detail.value, event.detail.from, event.detail.to));

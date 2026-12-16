@@ -10,7 +10,10 @@ export { download, mimeFromName, type DownloadSource };
 export interface DownloadTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "onError"> {
   /** Contenido: texto, Blob, bytes o una función (también asíncrona) que lo devuelve al pulsar. */
   data?: DownloadSource;
-  /** URL que se descarga tal cual (del mismo origen, `blob:` o `data:`), en lugar de `data`. */
+  /**
+   * URL que se descarga tal cual (relativa, http(s), `blob:` o `data:`), en lugar de `data`. Otro esquema
+   * (`javascript:`) no se abre: llama a `onError`.
+   */
   href?: string;
   /** Nombre del archivo. */
   fileName: string;
@@ -63,8 +66,8 @@ export const DownloadTrigger = withRef(function DownloadTrigger({
         onClick?.(event);
         if (event.defaultPrevented || busy) return;
         if (href) {
-          downloadUrl(href, fileName);
-          onDownload?.(null);
+          if (downloadUrl(href, fileName)) onDownload?.(null);
+          else onError?.(new TypeError(`DownloadTrigger: URL de descarga no admitida: ${href}`));
           return;
         }
         if (data === undefined) return;
