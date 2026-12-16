@@ -137,6 +137,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   contenedor con `height: 100%`, aunque la caja fuera mayor, y la aplicación tenía que darle una altura. Ahora lleva
   `block-size: 100%` y `flex: 1 1 auto`; sin altura definida en el contenedor sigue midiendo la mínima, que sale del
   token `--z-node-canvas-min-height`.
+- Hojas por componente: cada hoja importa también las de los bloques que el componente pinta con las piezas que
+  importa de `src/core/` (el código de esas piezas y lo que nombran, no el módulo entero). `markdown.css` no traía
+  `citation.css` y las citas del modo sin framework salían sin estilo, con la tarjeta visible. Ganan `@import` 48
+  hojas, sobre todo de IA, chat y agenda (`markdown.css` → `citation.css`, `code-viewer.css`; `event-calendar.css` →
+  `popover.css`, `modal.css`…). No cuentan las clases solo consultadas (`classList.contains`) ni la pieza interna de
+  otro bloque (`z-markdown__cite`), y una dependencia que cerraría un ciclo no se añade.
 - `Breadcrumb` colapsado: una miga del menú «…» con `href` y sin `onClick` es un enlace real (`<a href>`); Ctrl o ⌘ +
   clic la abre en otra pestaña y se puede copiar. Antes era un botón que navegaba con `location.assign`. Con
   `onClick`, sigue siendo un botón que llama a la aplicación. El menú se pinta al abrirse, así que en el HTML del

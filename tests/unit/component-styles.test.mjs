@@ -119,4 +119,16 @@ describe("hojas de zui", () => {
     assert.match(sheets.get("button.css"), /\.z-btn\b/);
     assert.doesNotMatch(sheets.get("badge.css"), /\.z-btn\b/);
   });
+
+  test("dependencias por lo que pinta src/core/: markdown trae citation, sin ciclos nuevos ni consultas", () => {
+    // El modo sin framework de Markdown, con fuentes, escribe citas desde core/ai-widgets (citationNode).
+    assert.ok(importsOf(sheets.get("markdown.css")).includes("citation.css"));
+    // citationNode pinta `z-markdown__cite` sin fuente: una pieza de Markdown, no el bloque. No vuelve a markdown.
+    assert.ok(!importsOf(sheets.get("citation.css")).includes("markdown.css"));
+    // Composer y PromptInput se pintan uno al otro: prompt-input ya trae composer y composer no vuelve.
+    assert.ok(importsOf(sheets.get("prompt-input.css")).includes("composer.css"));
+    assert.ok(!importsOf(sheets.get("composer.css")).includes("prompt-input.css"));
+    // core/edges solo consulta `z-table-wrap` (classList.contains): no es pintarla.
+    assert.ok(!importsOf(sheets.get("tabs.css")).includes("table.css"));
+  });
 });

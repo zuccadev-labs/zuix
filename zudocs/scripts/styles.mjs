@@ -99,18 +99,11 @@ export async function componentSheets(catalog) {
   const byExport = new Map();
   for (const c of list) for (const e of [c.name, ...c.exports]) if (!byExport.has(e)) byExport.set(e, c.sheet);
   const sheetOf = (tag) => byExport.get(tag) ?? (available.has(kebab(tag)) ? kebab(tag) : undefined);
-  const byName = new Map(list.map((c) => [c.name, c]));
   const demos = demoTags();
   const out = new Map();
   for (const c of catalog) {
     const sheets = new Set();
     if (c.packageId === "zui" && available.has(kebab(c.name))) sheets.add(kebab(c.name));
-    // Lo que el componente pinta por dentro (sus primitivas y src/core/), aunque su hoja no lo importe: el modo sin
-    // framework de Markdown, con fuentes, escribe citas (`z-citation`) desde core/ai-widgets.
-    for (const cls of byName.get(c.name)?.rendered ?? []) {
-      const sheet = owner.get(block(cls))?.sheet;
-      if (sheet) sheets.add(sheet);
-    }
     for (const e of [...c.examples, ...c.htmlOnly])
       for (const m of (e.html ?? "").matchAll(/\bclass="([^"]*)"/g))
         for (const cls of m[1].split(/\s+/)) {

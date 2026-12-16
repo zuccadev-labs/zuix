@@ -11,8 +11,9 @@
 // dueño. Un selector sin clase obligatoria (`:is(.z-a, .z-b)`) va con cada alternativa. El dueño de una clase sale de
 // `classes` en los manifiestos, por su bloque BEM (`z-btn--primary` y `z-btn__spinner` son de `z-btn`). @keyframes,
 // @property y @page van con las hojas que los nombran. Cada regla conserva su @layer y su @media.
-// Las dependencias salen del componente: las clases de su manifiesto y de su fuente, las de las primitivas que importa
-// y los componentes que importa. Con @import el navegador y el bundler cargan cada hoja una vez aunque la pidan dos.
+// Las dependencias salen del componente: las clases de su manifiesto y de su fuente, las de las primitivas que importa,
+// las que pintan las piezas que importa de src/core/ (solo esas piezas y lo que nombran, no el módulo entero) y los
+// componentes que importa. Con @import el navegador y el bundler cargan cada hoja una vez aunque la pidan dos.
 // base.css fija el orden de las capas, así que entre familias la cascada es la de styles.css cargue la aplicación las
 // hojas en el orden que las cargue; dentro de una familia, las reglas de cada componente conservan su orden.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -220,7 +221,11 @@ function components() {
       }
     };
     visit(tsx, source, 0);
-    return { name: m.name, exports: m.exports ?? [], sheet: kebab(m.name), classes: m.classes ?? [], imports, own, rendered };
+    // Lo que pinta por lo que importa de src/core/ (el modo DOM de Markdown escribe citas desde core/ai-widgets).
+    const widget = new Set(
+      imports.filter((imp) => /[\\/]core[\\/]/.test(imp.path)).flatMap((imp) => widgetClasses(imp.path, importedNames(imp.names))),
+    );
+    return { name: m.name, exports: m.exports ?? [], sheet: kebab(m.name), classes: m.classes ?? [], imports, own, rendered, widget };
   });
   const sheets = new Set();
   for (const c of list) {
@@ -296,6 +301,69 @@ function relativeImports(file, source) {
 /** Clases z-* escritas en el fuente (cadenas, plantillas y nombres de clase concatenados). */
 const sourceClasses = (source) => [...source.matchAll(/["'`\s(](z-[a-z0-9]+(?:-[a-z0-9]+)*(?:(?:__|--)[a-z0-9-]+)*)/g)].map((m) => m[1]);
 
+/** Declaraciones de primer nivel de un módulo (las que empiezan en la columna 0): Map<nombre, texto>. */
+function topLevel(source) {
+  const re = /^(?:export\s+)?(?:async\s+)?(?:function\*?|const|let|var|class)\s+([A-Za-z_$][\w$]*)/gm;
+  const starts = [
+    ...source.matchAll(/^(?:export\s|import\s|function|async\s|const\s|let\s|var\s|class\s|type\s|interface\s|enum\s|declare\s)/gm),
+  ].map((m) => m.index);
+  const out = new Map();
+  for (const m of source.matchAll(re)) {
+    const end = starts.find((i) => i > m.index) ?? source.length;
+    out.set(m[1], source.slice(m.index, end));
+  }
+  return out;
+}
+
+/**
+ * Clases que pintan las piezas importadas de un módulo de src/core/ (`markdownWidget`, `citationNode`): el texto de
+ * esas declaraciones y el de las que nombran, en ese módulo y en los de core que importa. Un módulo de core reúne a
+ * menudo varios componentes (core/ai-widgets): solo cuenta lo que alcanza lo importado, no el archivo entero.
+ */
+function widgetClasses(file, names, seen = new Set()) {
+  const found = readSource(file);
+  if (found === null) return [];
+  const decls = topLevel(found.text);
+  const imports = relativeImports(found.file, found.text).filter((imp) => /[\\/]core[\\/]/.test(imp.path));
+  const classes = [];
+  const queue = [...names];
+  const visited = new Set();
+  while (queue.length) {
+    const name = queue.pop();
+    const key = `${found.file}#${name}`;
+    if (visited.has(name) || seen.has(key)) continue;
+    visited.add(name);
+    seen.add(key);
+    const text = decls.get(name);
+    if (text === undefined) continue;
+    classes.push(...paintedBlocks(text));
+    const words = new Set(text.match(/[A-Za-z_$][\w$]*/g));
+    for (const w of words) if (w !== name && decls.has(w) && !visited.has(w)) queue.push(w);
+    for (const imp of imports) {
+      const used = importedNames(imp.names).filter((n) => words.has(n));
+      if (used.length) classes.push(...widgetClasses(imp.path, used, seen));
+    }
+  }
+  return classes;
+}
+
+/**
+ * Bloques que un texto pinta: clases raíz (`z-citation`, no `z-citation__card` ni `z-btn--primary`) en lo que se
+ * asigna como clase (`class:`, `className =`, `classList.add(`). Una clase solo consultada (`classList.contains`) o
+ * la pieza interna de otro bloque (`z-markdown__cite`) no hace que el componente pinte ese bloque.
+ */
+function paintedBlocks(text) {
+  const out = [];
+  for (const m of text.matchAll(/(?:\bclass(?:Name)?\s*[:=]|classList\.(?:add|toggle)\()([^\n]*)/g))
+    for (const q of m[1].matchAll(/(["'`])((?:(?!\1).)*)\1/g))
+      for (const token of q[2].split(/[\s${}]+/)) if (/^z-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(token)) out.push(token);
+  return out;
+}
+
+/** Nombres que trae una importación de valor: `{ a, b as c }` → a, b (el nombre exportado). */
+const importedNames = (spec) =>
+  [...spec.replace(/^[^{]*\{|\}[^}]*$/g, "").matchAll(/(?:^|,)\s*(?:type\s+)?([A-Za-z_$][\w$]*)/g)].map((m) => m[1]);
+
 function dependencies(list, owner, declared) {
   const byExport = new Map();
   for (const c of list) for (const e of [c.name, ...c.exports]) byExport.set(e, c);
@@ -313,6 +381,19 @@ function dependencies(list, owner, declared) {
       for (const name of imp.names.replace(/[{}]/g, " ").split(/[\s,]+/)) if (/^[A-Z]/.test(name)) add(byExport.get(name));
     }
     deps.set(c, set);
+  }
+  // Lo que pinta por sus piezas de src/core/, en orden de nombre y sin cerrar ciclos: si B ya llega a A, A no importa
+  // B (Composer y PromptInput se pintan uno al otro: prompt-input.css ya trae composer.css y composer.css no vuelve).
+  const reaches = (from, to, seen = new Set()) => {
+    if (from === to) return true;
+    if (seen.has(from)) return false;
+    seen.add(from);
+    for (const d of deps.get(from) ?? []) if (reaches(d, to, seen)) return true;
+    return false;
+  };
+  for (const c of [...list].sort((a, b) => (a.name < b.name ? -1 : 1))) {
+    const targets = new Set([...c.widget].map((cls) => owner.get(block(cls))).filter((d) => d && d !== c));
+    for (const d of [...targets].sort((a, b) => (a.sheet < b.sheet ? -1 : 1))) if (!reaches(d, c)) deps.get(c).add(d);
   }
   return deps;
 }
