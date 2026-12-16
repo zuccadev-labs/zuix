@@ -60,6 +60,12 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
 13. **Documentación en `docs/`, en español**, por áreas (`users`, `agents`, `development`, `package`,
     `investigations`), con el estándar de `docs/agents/03-documentacion.md`. Los ejemplos de código llevan la
     interfaz en inglés. El `README.md` de la raíz y los de los paquetes van en inglés.
+14. **Un pull request por tanda, no por cambio.** `main` exige estar al día y el historial lineal, así que cada
+    fusión deja atrás a los demás pull requests y obliga a repetir la CI entera (unos 40 minutos). El trabajo se
+    hace en ramas separadas, pero se entrega junto: una rama con **un commit por cambio**, cada uno con un asunto
+    convencional y un cuerpo que cuente qué cambia y por qué, y se fusiona con **Rebase and merge** para que cada
+    commit entre en `main` por separado. Antes de abrirlo, la tanda pasa la verificación local completa para que
+    la CI salga en verde a la primera. Un arreglo urgente de `main` o de seguridad puede ir solo.
 
 ## Patrones
 
