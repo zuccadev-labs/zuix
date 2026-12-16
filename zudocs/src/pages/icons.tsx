@@ -26,7 +26,10 @@ export default function Icons() {
     setTimeout(() => setCopied((c) => (c === name ? "" : c)), 1200);
   };
   return (
-    <Layout title="Iconos" description="Zicon: iconos de la suite">
+    <Layout
+      title="Catálogo de iconos"
+      description={`Los ${manifest.count} iconos de zicon en dos variantes, con búsqueda por forma o por concepto en español o inglés. Un clic copia el JSX.`}
+    >
       <DocsShell>
         <PageGrid>
           <Crumbs items={[{ label: "Referencia" }, { label: "Iconos" }]} />

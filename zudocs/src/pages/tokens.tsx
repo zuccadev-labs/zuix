@@ -16,7 +16,10 @@ export default function Tokens() {
   const scale = Object.entries(tokens.scale as Record<string, string>);
   const group = (prefix: string) => scale.filter(([k]) => k.startsWith(prefix));
   return (
-    <Layout title="Tokens" description="Tokens de diseño de la suite">
+    <Layout
+      title="Tokens de diseño"
+      description="Los tokens de la marca activa con su valor en vivo: color y material, espaciado, radios, tipografía, movimiento, capas y medidas de layout."
+    >
       <DocsShell>
         <PageGrid>
           <Crumbs items={[{ label: "Referencia" }, { label: "Tokens" }]} />

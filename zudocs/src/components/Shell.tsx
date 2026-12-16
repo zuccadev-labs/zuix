@@ -5,6 +5,7 @@ import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { cx } from "@zuccadev-labs/zuix-zui";
 import { type ReactNode, useEffect, useRef } from "react";
 import { useChrome } from "./Chrome";
+import { BreadcrumbsLd } from "./Seo";
 import { SiteNav } from "./SiteNav";
 
 export interface PageLink {
@@ -105,6 +106,7 @@ export function ArticleBar({
 export function Crumbs({ items }: { items: { label: string; to?: string }[] }) {
   return (
     <nav className="zd-crumbs" aria-label="Migas de pan">
+      <BreadcrumbsLd items={items} />
       <ol>
         {items.map((c, i) => (
           <li key={`${c.label}${c.to ?? ""}`}>

@@ -33,6 +33,7 @@ visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formular
 | 15 | [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md) | Cómo se dibuja una red o un homelab desde un inventario, se exporta a SVG o PNG y se enmascaran los datos |
 | 16 | [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md) | Cómo se monta la conversación de un ticket con `MessageList`, `Composer` y `ChatHeader`, con React y sin framework, y qué no cubren |
 | 17 | [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md) | Qué marcado cambia en la 0.6 (campo de `Composer`, carpetas de `MailLayout`) y qué revisar |
+| 17 | [SEO con zuix](./17-seo.md) | Qué hace la suite por el posicionamiento de una página y qué le toca a la aplicación: render en servidor, metadatos, enlaces rastreables |
 
 ## Paquetes
 

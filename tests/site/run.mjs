@@ -19,6 +19,8 @@
 //   páginas   portada, índice y página de cada componente (Vista previa/Código, React/HTML, gestor de paquetes,
 //             «Copiar página», vista previa en vivo de cada ejemplo), iconos, tokens, búsqueda y 404, si el sitio las tiene.
 //   archivos  sitemap.xml, robots.txt, llms.txt y llms-full.txt, y ninguna ruta del sistema de archivos local.
+//   buscadores  título y descripción únicos (≤ 160 caracteres, sin marcado), canónica y og:url de la página, JSON-LD
+//             válido (WebSite en la portada, BreadcrumbList igual a las migas), noindex en búsqueda y 404, sitemap.
 //   externo   compila un proyecto con la documentación fuera de su configuración (tests/site/external.mjs): sin
 //             rutas locales, con buscador, llms.txt, copias .md y anclas, y verify falla si se le mete una.
 import { createServer } from "node:http";
@@ -498,6 +500,96 @@ for (const browserName of wanted) {
       const src = new URL(withImage[0][1]);
       if (!fileFor(src.pathname)) problems.push(`og:image ${src.href} no existe en el sitio compilado`);
     }
+    ok(problems.length === 0, problems.slice(0, 20).join("\n"));
+  });
+
+  await test("buscadores: título y descripción únicos, canónica, og:*, JSON-LD (WebSite y BreadcrumbList), noindex y sitemap", async () => {
+    const problems = [];
+    const titles = new Map();
+    const descriptions = new Map();
+    const indexable = new Set();
+    for (const file of htmlFiles(dir)) {
+      const path = relative(dir, file)
+        .split(sep)
+        .join("/")
+        .replace(/(^|\/)index\.html$/, "$1")
+        .replace(/\.html$/, "");
+      if (path.startsWith("__")) continue;
+      const html = readFileSync(file, "utf8");
+      const head = html.slice(0, html.indexOf("</head>"));
+      const tags = (name) => [...head.matchAll(new RegExp(`<${name}\\b(?:[^>"']|"[^"]*"|'[^']*')*>`, "g"))].map((m) => m[0]);
+      const attr = (tag, name) => {
+        const m = tag.match(new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)'|([^\\s>"']+))`));
+        return m
+          ? (m[1] ?? m[2] ?? m[3])
+              .replace(/&#x27;|&#39;/g, "'")
+              .replace(/&quot;/g, '"')
+              // &amp; al final: si no, «&amp;quot;» se decodificaría dos veces.
+              .replace(/&amp;/g, "&")
+          : undefined;
+      };
+      const meta = (key, value) => tags("meta").find((t) => attr(t, key) === value);
+      const content = (key, value) => attr(meta(key, value) ?? "", "content");
+      const label = `/${path}`;
+      const noindex = /noindex/.test(content("name", "robots") ?? "");
+      const title = textOf(head.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]).trim();
+      const description = content("name", "description") ?? "";
+      const canonical = attr(tags("link").find((t) => attr(t, "rel") === "canonical") ?? "", "href");
+      if (path === "404" || path === "search") {
+        if (!noindex) problems.push(`${label}: sin noindex`);
+        if (has(path)) problems.push(`${label}: está en el sitemap`);
+        continue;
+      }
+      if (noindex) {
+        if (!unlisted) problems.push(`${label}: noindex en un sitio con url`);
+        continue;
+      }
+      indexable.add(path);
+      titles.set(title, [...(titles.get(title) ?? []), label]);
+      descriptions.set(description, [...(descriptions.get(description) ?? []), label]);
+      if (!description) problems.push(`${label}: sin descripción`);
+      else if (description.length > 160) problems.push(`${label}: descripción de ${description.length} caracteres (máximo 160)`);
+      else if (/[`<>]/.test(description)) problems.push(`${label}: la descripción lleva marcado: ${description.slice(0, 80)}`);
+      for (const key of ["og:title", "og:description", "og:url"]) if (!content("property", key)) problems.push(`${label}: sin ${key}`);
+      if (!unlisted) {
+        if (!canonical || new URL(canonical).pathname.replace(/\/$/, "") !== `${base}${path}`.replace(/\/$/, ""))
+          problems.push(`${label}: canónica ${canonical} no es la de la página`);
+        else if (content("property", "og:url") !== canonical) problems.push(`${label}: og:url distinta de la canónica`);
+        if (!has(path)) problems.push(`${label}: indexable y fuera del sitemap`);
+      }
+      // Datos estructurados: cada bloque es JSON válido; la portada declara el sitio y unas migas con enlaces, su lista.
+      const blocks = [];
+      for (const m of head.matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+        try {
+          blocks.push(JSON.parse(m[1]));
+        } catch {
+          problems.push(`${label}: JSON-LD que no es JSON`);
+        }
+      }
+      if (path === "" && !blocks.some((b) => b["@type"] === "WebSite")) problems.push("portada: sin JSON-LD WebSite");
+      const crumbs = html.match(/<nav\b[^>]*zd-crumbs[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      if (crumbs) {
+        // Cada <li> hasta el siguiente: el HTML minificado omite los </li>.
+        const items = crumbs
+          .split(/<li\b[^>]*>/)
+          .slice(1)
+          .map((li) => ({ linked: /<a\b/.test(li), text: textOf(li).trim() }));
+        const list = blocks.find((b) => b["@type"] === "BreadcrumbList");
+        if (items.slice(0, -1).every((i) => i.linked) && items.length > 1) {
+          const names = list?.itemListElement?.map((e) => e.name) ?? [];
+          if (names.join(" › ") !== items.map((i) => i.text).join(" › "))
+            problems.push(
+              `${label}: BreadcrumbList (${names.join(" › ")}) no coincide con las migas (${items.map((i) => i.text).join(" › ")})`,
+            );
+          else if (list.itemListElement.slice(0, -1).some((e) => !/^https?:\/\//.test(e.item ?? "")) && !unlisted)
+            problems.push(`${label}: una miga del BreadcrumbList sin URL absoluta`);
+        } else if (list) problems.push(`${label}: BreadcrumbList de unas migas sin enlaces`);
+      }
+    }
+    for (const [title, where] of titles) if (where.length > 1) problems.push(`título repetido «${title}»: ${where.slice(0, 4).join(", ")}`);
+    for (const [text, where] of descriptions)
+      if (text && where.length > 1) problems.push(`descripción repetida «${text.slice(0, 60)}…»: ${where.slice(0, 4).join(", ")}`);
+    note(`${indexable.size} páginas indexables`);
     ok(problems.length === 0, problems.slice(0, 20).join("\n"));
   });
 
@@ -1076,7 +1168,10 @@ for (const browserName of wanted) {
       ok((await page.locator("h1").count()) === 1, "la página 404 no tiene un único h1");
       const home = await page.locator(".zd-nav__brand").evaluate((a) => a.href);
       ok(new URL(home).pathname === base, `la marca de la barra lleva a ${home}`);
-      ok((await page.evaluate(() => document.querySelector('meta[name="robots"]')?.content?.includes("noindex") ?? false)) || true, "");
+      ok(
+        await page.evaluate(() => document.querySelector('meta[name="robots"]')?.content?.includes("noindex") ?? false),
+        "la página 404 no lleva noindex",
+      );
       if (!noShots) await page.screenshot({ path: join(shots, "404-dark-1440.png") }).catch(() => {});
     } finally {
       await context.close();

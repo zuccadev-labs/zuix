@@ -318,7 +318,7 @@ export default async function ({ page, test, ok, card, settle, shots, browserNam
   /* ---------- Pagination ---------- */
   await test("Pagination: clic y teclado cambian de página, recalculan el rango y emiten z:change", async () => {
     await clearEvents();
-    const nav = card("Pagination").locator(".z-pagination");
+    const nav = card("Pagination").locator(".z-pagination[data-page-count]");
     const range = () =>
       nav.evaluate((el) =>
         [...el.children]
@@ -360,8 +360,55 @@ export default async function ({ page, test, ok, card, settle, shots, browserNam
     ok((await range()) === "1 … 16 17 18 19 20*" && (await next.isDisabled()), `última: ${await range()}`);
     const changes = (await events("z:change")).filter((e) => e.from === "z-pagination").map((e) => e.detail.value);
     ok(changes.join() === "3,5,6,5,20", `z:change: ${changes}`);
-    await (await dom()).evaluate((m) => m.setPage(document.querySelector('[data-component="Pagination"] .z-pagination'), 1));
+    await (await dom()).evaluate((m) =>
+      m.setPage(document.querySelector('[data-component="Pagination"] .z-pagination[data-page-count]'), 1),
+    );
     ok((await range()) === "1* 2 3 4 5 … 20" && (await prev.isDisabled()) && (await next.isEnabled()), `setPage(1): ${await range()}`);
+  });
+
+  await test("Pagination con enlaces: href en cada página, rel prev/next, y el modo DOM deja navegar al navegador", async () => {
+    await clearEvents();
+    // La página de ejemplos muestra el primero de cada componente: el de enlaces se toma del contrato.
+    const contract = JSON.parse(readFileSync(join(root, "zui/html.json"), "utf8")).components.Pagination.examples;
+    const html = contract.find((e) => e.title.startsWith("Con enlaces")).html;
+    await card("Pagination").evaluate((el, markup) => el.insertAdjacentHTML("beforeend", `<div data-test-links>${markup}</div>`), html);
+    const nav = card("Pagination").locator("[data-test-links] .z-pagination");
+    const links = await nav.evaluate((el) =>
+      [...el.querySelectorAll(":scope > .z-pagination__btn")].map((a) => ({
+        tag: a.tagName,
+        href: a.getAttribute("href"),
+        rel: a.getAttribute("rel"),
+        current: a.getAttribute("aria-current"),
+      })),
+    );
+    ok(links.length === 8 && links.every((l) => l.tag === "A" && /^\?page=\d+$/.test(l.href ?? "")), `enlaces: ${JSON.stringify(links)}`);
+    ok(links[0].rel === "prev" && links[links.length - 1].rel === "next", "anterior y siguiente sin rel=prev/next");
+    ok(
+      links
+        .filter((l) => l.current === "page")
+        .map((l) => l.href)
+        .join() === "?page=3",
+      "la página actual no lleva aria-current",
+    );
+    // Un clic no se intercepta: nadie llama a preventDefault y no hay z:change. El oyente de la prueba, registrado
+    // después que el de zui, anota y cancela la navegación para que la página de ejemplos siga cargada.
+    const before = await nav.innerHTML();
+    const prevented = await nav.evaluate((el) => {
+      let seen;
+      const spy = (e) => {
+        seen = e.defaultPrevented;
+        e.preventDefault();
+      };
+      document.addEventListener("click", spy);
+      el.querySelector('[aria-label="Page 4"]').click();
+      document.removeEventListener("click", spy);
+      return seen;
+    });
+    ok(prevented === false, "el modo DOM canceló la navegación del enlace");
+    ok((await nav.innerHTML()) === before, "el modo DOM recalculó una paginación de enlaces");
+    const changes = (await events("z:change")).filter((e) => e.from === "z-pagination");
+    ok(changes.length === 0, `z:change con enlaces: ${JSON.stringify(changes)}`);
+    await card("Pagination").evaluate((el) => el.querySelector("[data-test-links]")?.remove());
   });
 
   /* ---------- Carousel ---------- */

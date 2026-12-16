@@ -200,3 +200,63 @@ describe("comportamiento DOM (setPage) y paridad con React", () => {
     assert.equal(domCurrent(nav), "20");
   });
 });
+
+describe("con enlaces (getHref): lo que lee un buscador", () => {
+  /** Controles en orden: etiqueta, href, rel, aria-current y aria-disabled. Igual para React y para el contrato. */
+  const controls = (html) =>
+    [...html.matchAll(/<(a|button)\b([^>]*)>/g)].map(([, tag, attrs]) => {
+      const attr = (name) => attrs.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+      return {
+        tag,
+        href: attr("href"),
+        rel: attr("rel"),
+        label: attr("aria-label"),
+        current: attr("aria-current"),
+        disabled: attr("aria-disabled"),
+      };
+    });
+  const links = (props) => render(Pagination, { pageCount: 20, getHref: (n) => `?page=${n}`, ...props });
+
+  test("cada página, anterior y siguiente son <a href>; los extremos llevan rel=prev y rel=next", () => {
+    const list = controls(links({ page: 3 }));
+    assert.ok(list.every((c) => c.tag === "a" && /^\?page=\d+$/.test(c.href)));
+    assert.deepEqual(
+      list.map((c) => c.href),
+      ["?page=2", "?page=1", "?page=2", "?page=3", "?page=4", "?page=5", "?page=20", "?page=4"],
+    );
+    assert.equal(list[0].rel, "prev");
+    assert.equal(list.at(-1).rel, "next");
+    assert.deepEqual(
+      list.filter((c) => c.current === "page").map((c) => c.href),
+      ["?page=3"],
+    );
+  });
+  test("un extremo sin destino es un enlace sin href, con aria-disabled", () => {
+    const first = controls(links({ page: 1 }));
+    assert.deepEqual([first[0].href, first[0].disabled], [undefined, "true"]);
+    const last = controls(links({ page: 20 }));
+    assert.deepEqual([last.at(-1).href, last.at(-1).disabled], [undefined, "true"]);
+  });
+  test("React con getHref pinta el mismo marcado que el ejemplo de enlaces del contrato", () => {
+    const strip = (list) => list.map(({ tag, href, rel, label, current }) => ({ tag, href, rel, label, current }));
+    assert.deepEqual(strip(controls(links({ page: 3 }))), strip(controls(contractHtml("Pagination", 1))));
+  });
+  test("sin getHref siguen siendo botones", () => {
+    assert.ok(controls(render(Pagination, { page: 3, pageCount: 20, onPageChange() {} })).every((c) => c.tag === "button"));
+  });
+  test("el modo DOM no intercepta los enlaces ni los recalcula", () => {
+    const nav = mount(contractHtml("Pagination", 1));
+    const before = nav.innerHTML;
+    let prevented;
+    const spy = (e) => {
+      prevented = e.defaultPrevented;
+      e.preventDefault();
+    };
+    document.addEventListener("click", spy);
+    click(nav.querySelector('[aria-label="Page 4"]'));
+    document.removeEventListener("click", spy);
+    assert.equal(prevented, false);
+    dom.setPage(nav, 10);
+    assert.equal(nav.innerHTML, before);
+  });
+});

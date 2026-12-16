@@ -324,6 +324,8 @@
     font-size: var(--z-text-small);
     font-weight: var(--z-weight-medium);
     font-variant-numeric: tabular-nums;
+    /* Con enlaces (getHref): sin subrayado, como el botón. */
+    text-decoration: none;
     transition:
       background var(--z-duration-fast) var(--z-ease-standard),
       color var(--z-duration-fast) var(--z-ease-standard),
@@ -336,7 +338,7 @@
     font-size: var(--z-text-body);
   }
   @media (hover: hover) {
-    .z-pagination__btn:hover:not(:disabled, [aria-current="page"]) {
+    .z-pagination__btn:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"]) {
       background: var(--z-surface-2);
       color: var(--z-fg);
     }
@@ -345,10 +347,11 @@
     outline: var(--z-focus-width) solid var(--z-accent-ring);
     outline-offset: var(--z-focus-offset);
   }
-  .z-pagination__btn:active:not(:disabled) {
+  .z-pagination__btn:active:not(:disabled, [aria-disabled="true"]) {
     scale: 0.97;
   }
-  .z-pagination__btn:disabled {
+  /* Un extremo sin destino: botón deshabilitado o enlace sin href con aria-disabled. */
+  .z-pagination__btn:is(:disabled, [aria-disabled="true"]) {
     opacity: 0.4;
     cursor: default;
   }

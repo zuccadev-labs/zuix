@@ -13,7 +13,8 @@
 // DataTable       [data-z-dom] .z-table__sort: ordena las filas presentes. En el <th>: data-sort="number|text|date",
 //                 data-key; en el <td>: data-sort-value. En la tabla: data-manual-sort (solo avisa). z:sort.
 // Pagination      [data-z-dom] .z-pagination: data-page-count, data-siblings, data-page-label="Page {page}".
-//                 z:change { value }.
+//                 z:change { value }. Con enlaces (<a class="z-pagination__btn" href>) es marcado del servidor y
+//                 navega el navegador: no se intercepta ni se recalcula.
 // data-z-hotkey   "mod+k" (mod = Ctrl o Cmd), "ctrl+shift+p", varias separadas por espacio. En un <dialog> lo
 //                 alterna; en cualquier otro elemento equivale a pulsarlo.
 import { localize } from "../core/locale";
@@ -859,7 +860,8 @@ function setPageQuiet(nav: HTMLElement, page: number): boolean {
   const { previous, next, pages, count, current } = pagination(nav);
   // Una página que no es un número (NaN) deja la actual.
   const target = clampPage(page, count, current);
-  if (!previous || !next || previous === next) return false;
+  // La paginación con enlaces la pinta el servidor para cada página: no se recalcula aquí.
+  if (!previous || !next || previous === next || !(previous instanceof HTMLButtonElement)) return false;
   const hadFocus = nav.contains(document.activeElement);
   const wanted = pageRange(target, count, Math.max(0, Number(nav.dataset.siblings ?? 1) || 0));
   const template = pages[0];
@@ -946,7 +948,8 @@ function onClick(event: MouseEvent): void {
     return;
   }
 
-  const button = target.closest<HTMLButtonElement>(".z-pagination > .z-pagination__btn");
+  // Con enlaces (`<a href>`, la paginación que lee un buscador) navega el navegador: no se intercepta.
+  const button = target.closest<HTMLButtonElement>(".z-pagination > button.z-pagination__btn");
   if (button && !button.disabled) {
     const nav = button.parentElement!;
     const { previous, next, current } = pagination(nav);
