@@ -4,13 +4,19 @@ zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación c
 marca replica el sistema cambiando un archivo. El estándar es HTML, CSS y tokens: sirve con cualquier
 framework o sin ninguno, y trae un binding de React.
 
-Esta documentación describe la `0.5.3`. Desde la `0.2.0` no he retirado nada: la `0.3.0` cambió el aspecto,
-la `0.4.0` añadió familias de componentes, el modo compat para navegadores anteriores a la Popover API y el
-binding con React 18, y la `0.5.0` trae layouts adaptativos, textos en cinco idiomas, el conector para editores
-visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos; la `0.5.1` corrige estilos de los componentes adaptativos y del reproductor de audio, la `0.5.2` saca los textos de `PasswordInput` en el idioma activo, y la `0.5.3` añade la marca `zuccadev`, filtros de `DataTable` desde fuera y huecos y atributos en el armazón de zout. Si sobrescribes variables de algún componente, repasa los apartados «Cambiado» del
-`CHANGELOG.md` de zui. Si vienes de la
-`0.1.0`, lo que se rompe y cómo arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md). Para la
-`0.6.0`, [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md).
+Esta documentación describe la `0.6.0`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de componentes,
+el modo compat para navegadores anteriores a la Popover API y el binding con React 18, y la `0.5.0` trajo layouts
+adaptativos, textos en cinco idiomas, el conector para editores visuales, diagramas de infraestructura, tarjetas con
+fondos de patrón, formularios y gráficos nuevos; las `0.5.1` a `0.5.3` corrigieron estilos y textos, y añadieron la
+marca `zuccadev` y los filtros de `DataTable` desde fuera. La `0.6.0` trae estilos por componente, acentos con nombre
+y fuentes por marca, `ThemeSwitch`, las variantes de `OTPInput`, iconos de cristal, el `Combobox` con varios valores,
+mejoras de `KanbanBoard` y `NodeCanvas`, y una pasada de seguridad, accesibilidad y SEO. Si sobrescribes variables de
+algún componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
+
+Desde la `0.2.0` solo he retirado dos cosas, las dos en la `0.6.0` y por accesibilidad: el rol del campo de
+`Composer` y el `nav` de las carpetas de `MailLayout` cuando ya traen el suyo. Está contado en
+[Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md). Si vienes de la `0.1.0`, lo que se rompe y cómo
+arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
 
 ## Documentos
 
@@ -33,7 +39,6 @@ visuales, diagramas de infraestructura, tarjetas con fondos de patrón, formular
 | 15 | [Diagramas de infraestructura](./15-diagramas-de-infraestructura.md) | Cómo se dibuja una red o un homelab desde un inventario, se exporta a SVG o PNG y se enmascaran los datos |
 | 16 | [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md) | Cómo se monta la conversación de un ticket con `MessageList`, `Composer` y `ChatHeader`, con React y sin framework, y qué no cubren |
 | 17 | [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md) | Qué marcado cambia en la 0.6 (campo de `Composer`, carpetas de `MailLayout`) y qué revisar |
-| 17 | [SEO con zuix](./17-seo.md) | Qué hace la suite por el posicionamiento de una página y qué le toca a la aplicación: render en servidor, metadatos, enlaces rastreables |
 | 18 | [SEO con zuix](./18-seo.md) | Qué hace la suite por el posicionamiento de una página y qué le toca a la aplicación: render en servidor, metadatos, enlaces rastreables |
 
 ## Paquetes

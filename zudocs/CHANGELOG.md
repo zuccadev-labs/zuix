@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - Datos estructurados (JSON-LD): `WebSite` en la portada, `SoftwareSourceCode` si la configuración declara

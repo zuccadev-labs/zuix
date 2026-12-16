@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-16
+
 ### Añadido
 
 - `AuthLayout`: prop `mainAs` (`main`, `div` o `section`; por defecto `main`), como la de `Shell`. La página de acceso
@@ -39,8 +41,6 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   como está en el cajón. Ahora la mide en horizontal, como quedaría en la fila.
 - `Navbar`: vuelve a medir cuando cambia su contenido sin que cambie su ancho (una fuente que llega tarde, unas
   acciones que se cargan después). Antes, en fila, eso no se notaba y la barra desbordaba.
-
-### Corregido
 
 - `Shell`: el nombre del velo que cierra el cajón era siempre «Close panel». Ahora sale del idioma de
   `LocaleProvider` (espacio `shell` de `@zuccadev-labs/zuix-zout/locales/<id>`: «Cerrar el panel», «Fechar o painel»,
