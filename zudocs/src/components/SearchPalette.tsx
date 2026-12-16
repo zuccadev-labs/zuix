@@ -2,6 +2,7 @@
 // zui (`<dialog>` + showModal: foco atrapado, Escape y clic fuera cierran, el foco vuelve al disparador).
 import SearchBar from "@theme/SearchBar";
 import { Modal } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/modal.css";
 import { useEffect, useRef } from "react";
 
 export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {

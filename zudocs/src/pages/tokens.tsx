@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 import Layout from "@theme/Layout";
 import tokens from "@zuccadev-labs/zuix-tokens/tokens.json";
 import { Badge, Panel } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/badge.css";
+import "@zuccadev-labs/zuix-zui/styles/components/panel.css";
+import "@zuccadev-labs/zuix-zui/styles/components/table.css";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 import { useZudocs } from "../site";
 

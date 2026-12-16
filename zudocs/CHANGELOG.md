@@ -25,12 +25,27 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - La descripción para buscadores de las páginas de componente y de los documentos se limpia de Markdown (comillas
   invertidas, enlaces, etiquetas) y se recorta a 160 caracteres en una palabra. Las de algunos componentes pasaban
   de 400.
+- CSS por página. El sitio ya no carga la hoja entera de zui (158 kB comprimida) en cada página: la hoja común
+  lleva la base de zui, zout, el tema y las hojas de lo que pinta el marco (barra, búsqueda, avisos, componentes de
+  MDX), unos 50 kB; cada página de componente añade las hojas de sus ejemplos
+  (`@zuccadev-labs/zuix-zui/styles/components/*`), y la portada y los catálogos, las de lo que usan. El HTML
+  estático enlaza las hojas de cada página detrás de la común, así que se pinta con su estilo antes de cargar el
+  JavaScript.
+- Las demos de React de los ejemplos van por archivo (formularios, contenido, capas…) como módulo de la ruta: una
+  página de componente carga las de su archivo, no el código de todos los componentes de las demás.
+- Alternativas métricas de DM Sans y JetBrains Mono (`size-adjust`, `ascent-override`, `descent-override` sobre
+  Arial y Courier New, o Liberation en Linux): mientras llega la fuente web, el texto ocupa casi lo mismo. Están en
+  la hoja de fuentes del sitio; los tokens de fuente de la marca no cambian. No quitan del todo el salto: DM Sans
+  es variable en tamaño óptico y algún párrafo corta la línea en otra palabra (CLS 0,05 en una guía en móvil).
 
 ### Corregido
 
 - Cada tabla de una página es una región desplazable, y todas se llamaban «Tabla»: un lector de pantalla no podía
   distinguirlas en su lista de regiones. Ahora toman el nombre del encabezado de su sección («Tabla: Teclado») y, si
   hay varias bajo el mismo, su número de orden.
+- `zui/dom` se descargaba dos veces en cada página de componente (dos `import()` del mismo módulo daban dos
+  chunks iguales de 230 kB comprimidos). Ahora se importa una vez.
+
 - La página de `CalendarHeatmap` daba un error de hidratación de React (#418) cualquier día distinto del de su
   compilación: el ejemplo no fijaba `today` y el componente tomaba la fecha del día, en el servidor y en el
   navegador. El ejemplo fija `today="2026-11-19"`, como el del modo sin framework.

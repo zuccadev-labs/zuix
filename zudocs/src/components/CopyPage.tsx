@@ -3,6 +3,8 @@
 import { useLocation } from "@docusaurus/router";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { Menu } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
+import "@zuccadev-labs/zuix-zui/styles/components/menu.css";
 import { useZudocs } from "../site";
 import { useCopy } from "./Copy";
 import { clean } from "./SiteNav";

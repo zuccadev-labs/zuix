@@ -5,6 +5,8 @@ import Link from "@docusaurus/Link";
 import CodeBlock from "@theme/CodeBlock";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { Card, StatTile } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/card.css";
+import "@zuccadev-labs/zuix-zui/styles/components/stat-tile.css";
 import type { ReactNode } from "react";
 import type { ZudocsHomeSection, ZudocsLink } from "../site";
 

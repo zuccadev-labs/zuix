@@ -391,3 +391,6 @@ export const forms: Record<string, ExampleDemos> = {
     ),
   },
 };
+
+// Módulo de la ruta de cada página de componente con ejemplos aquí (scripts/site-plugin.mjs).
+export default forms;

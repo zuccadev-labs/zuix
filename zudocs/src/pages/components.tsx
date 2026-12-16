@@ -5,6 +5,7 @@ import Heading from "@theme/Heading";
 import Layout from "@theme/Layout";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { SearchInput } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/search-input.css";
 import { useMemo, useState } from "react";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 import { useSiteData } from "../site";

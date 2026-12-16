@@ -13,6 +13,11 @@ import {
   Spinner,
   Switch,
 } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/dot-matrix.css";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
+import "@zuccadev-labs/zuix-zui/styles/components/skeleton.css";
+import "@zuccadev-labs/zuix-zui/styles/components/spinner.css";
+import "@zuccadev-labs/zuix-zui/styles/components/switch.css";
 import { useState } from "react";
 import { CopyButton } from "../components/Copy";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";

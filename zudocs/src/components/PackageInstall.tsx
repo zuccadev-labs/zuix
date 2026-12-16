@@ -1,6 +1,7 @@
 // Bloque de instalación con pestañas por gestor de paquetes. La elección se recuerda (localStorage) y se
 // comparte entre todos los bloques de la página y entre pestañas del navegador.
 import { SegmentedControl } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
 import { CopyButton } from "./Copy";
 import { createChoice, useChoice } from "./store";
 

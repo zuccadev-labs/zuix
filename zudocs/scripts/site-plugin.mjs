@@ -2,6 +2,8 @@
 //   · Una ruta por componente (`/components/<grupo>/<slug>`), generada de los manifiestos (scripts/components.mjs).
 //   · Datos globales: áreas con sus documentos en el orden de su barra lateral, grupos y componentes para la
 //     barra lateral, y por documento el tiempo de lectura y la fecha de actualización.
+//   · Las hojas de zui de cada página de componente, como módulo de su ruta (scripts/styles.mjs): el HTML
+//     estático las enlaza y la navegación en el navegador las carga con la página.
 //   · La copia de la configuración que llega al navegador, sin rutas locales (scripts/client-config-loader.cjs).
 // Corre en `allContentLoaded`, cuando el plugin de documentación ya ha calculado rutas, títulos y barras.
 import { execFileSync } from "node:child_process";
@@ -10,6 +12,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentMarkdown, groupsOf, loadCatalog } from "./components.mjs";
 import { realDocPath } from "./config.mjs";
+import { componentSheets, exampleFiles, linkRouteStyles, sheetsModule } from "./styles.mjs";
 import { stripCode, parseFrontMatter } from "./docs.mjs";
 
 /** ¿Hay un historial de git completo? Con un clon superficial todas las fechas serían la del último commit. */
@@ -48,10 +51,20 @@ const declaredDate = (data) => (/^\d{4}-\d{2}-\d{2}/.test(data.fecha ?? "") ? da
 export function zudocsSite(ctx) {
   return (context) => ({
     name: "zudocs-site",
-    configureWebpack() {
+    configureWebpack(config, isServer) {
+      // Docusaurus junta todo el CSS en una hoja (styles.css) que bloquea el primer pintado de cada página. Aquí
+      // cada ruta lleva el suyo: la hoja común (marco, MDX, base de zui) y la de la página. El orden entre ellas no
+      // importa: zui y zout van en capas (@layer) declaradas en la común, y lo que no va en capas es del sitio.
+      if (!isServer && config.optimization?.splitChunks) {
+        const groups = config.optimization.splitChunks.cacheGroups ?? {};
+        delete groups.styles;
+      }
       const clientConfig = join(context.generatedFilesDir, "docusaurus.config.mjs");
       const loader = join(dirname(fileURLToPath(import.meta.url)), "client-config-loader.cjs");
       return { module: { rules: [{ test: (path) => path === clientConfig, use: [{ loader }] }] } };
+    },
+    async postBuild({ outDir }) {
+      linkRouteStyles({ generatedFilesDir: context.generatedFilesDir, outDir, baseUrl: ctx.baseUrl });
     },
     async allContentLoaded({ allContent, actions }) {
       const version = allContent["docusaurus-plugin-content-docs"]?.default?.loadedVersions?.[0];
@@ -87,6 +100,9 @@ export function zudocsSite(ctx) {
       const base = `${ctx.baseUrl}components`.replace(/\/{2,}/g, "/");
       const catalog = ctx.pages.components ? loadCatalog({ base: "/components" }) : [];
       const groups = groupsOf(catalog);
+      const sheets = catalog.length ? await componentSheets(catalog) : new Map();
+      const exampleFile = exampleFiles();
+      const generated = (file) => `@generated/${relative(context.generatedFilesDir, file).split(/[\\/]/).join("/")}`;
       for (const [i, c] of catalog.entries()) {
         const neighbour = (n) => (n ? { title: n.name, path: n.path } : undefined);
         const data = await actions.createData(
@@ -102,12 +118,21 @@ export function zudocsSite(ctx) {
             markdown: componentMarkdown(c, { href: ctx.href }),
           }),
         );
+        const styles = await actions.createData(`component-${c.slug}.styles.js`, sheetsModule(sheets.get(c.name) ?? []));
         // Rutas con alias (@site, @generated), no absolutas: el registro de módulos de la ruta llega al
         // navegador con cada ruta tal cual se escribe aquí.
         actions.addRoute({
           path: `${base}/${c.group}/${c.slug}`,
           component: "@site/src/components/ComponentPage/index.tsx",
-          modules: { data: `@generated/${relative(context.generatedFilesDir, data).split(/[\\/]/).join("/")}` },
+          // Las demos de los ejemplos van por archivo (formularios, contenido, capas…): cada página carga solo el
+          // suyo, y no el código de todos los componentes que pintan los demás.
+          modules: {
+            data: generated(data),
+            styles: generated(styles),
+            ...(exampleFile.has(c.name)
+              ? { exampleDemos: `@site/src/components/ComponentPage/examples/${exampleFile.get(c.name)}.tsx` }
+              : {}),
+          },
           exact: true,
         });
       }

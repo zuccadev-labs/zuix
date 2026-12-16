@@ -2,6 +2,7 @@
 // ve y la región viva para el lector de pantalla, y queda fuera del botón (los hijos de un botón no se anuncian).
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { cx } from "@zuccadev-labs/zuix-zui";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type CopyState = "idle" | "copied" | "failed";

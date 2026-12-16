@@ -10,6 +10,7 @@ import { metaDescription } from "../../../components/Seo";
 import { ArticleBar, Crumbs, Pager, PageGrid, RailCard } from "../../../components/Shell";
 import { Toc } from "../../../components/Toc";
 import { useSiteData, useZudocs } from "../../../site";
+import "@zuccadev-labs/zuix-zui/styles/components/button.css";
 
 export default function DocItemLayout({ children }: { children: ReactNode }) {
   const { metadata, toc, frontMatter } = useDoc();
