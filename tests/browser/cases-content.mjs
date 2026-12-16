@@ -98,6 +98,32 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
       },
     },
     {
+      name: "Breadcrumb colapsado con href: las migas del menú son enlaces y Ctrl o ⌘ + clic abre otra pestaña (React)",
+      async run({ open }) {
+        const page = await screen(open);
+        const root = t("c-breadcrumb-links");
+        await page.click(`${root} .z-breadcrumb__more`);
+        const items = page.locator('.z-menu [role="menuitem"]');
+        await items.first().waitFor();
+        const links = await items.evaluateAll((list) => list.map((a) => [a.tagName, a.getAttribute("href")]));
+        assert(
+          JSON.stringify(links) ===
+            JSON.stringify([
+              ["A", "?crumb=workspace"],
+              ["A", "?crumb=projects"],
+              ["A", "?crumb=atlas"],
+            ]),
+          `migas del menú: ${JSON.stringify(links)}`,
+        );
+        const before = page.url();
+        const [tab] = await Promise.all([page.context().waitForEvent("page"), items.first().click({ modifiers: ["ControlOrMeta"] })]);
+        await tab.waitForLoadState();
+        assert(new URL(tab.url()).searchParams.get("crumb") === "workspace", `la pestaña nueva abre ${tab.url()}`);
+        assert(page.url() === before, "la página de origen no navega");
+        await tab.close();
+      },
+    },
+    {
       name: "Accordion tarjeta: siempre una abierta, aria-disabled en la abierta e item deshabilitado (React)",
       async run({ open }) {
         const page = await screen(open);
