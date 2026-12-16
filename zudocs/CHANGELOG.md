@@ -28,16 +28,17 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 - CSS por página. El sitio ya no carga la hoja entera de zui (158 kB comprimida) en cada página: la hoja común
   lleva la base de zui, zout, el tema y las hojas de lo que pinta el marco (barra, búsqueda, avisos, componentes de
   MDX), unos 50 kB; cada página de componente añade las hojas de sus ejemplos
-  (`@zuccadev-labs/zuix-zui/styles/components/*`) y las de lo que el componente pinta por dentro, y la portada y
-  los catálogos, las de lo que usan. El HTML
+  (`@zuccadev-labs/zuix-zui/styles/components/*`), y la portada y los catálogos, las de lo que usan. El HTML
   estático enlaza las hojas de cada página detrás de la común, así que se pinta con su estilo antes de cargar el
   JavaScript.
 - Las demos de React de los ejemplos van por archivo (formularios, contenido, capas…) como módulo de la ruta: una
   página de componente carga las de su archivo, no el código de todos los componentes de las demás.
-- Alternativas métricas de DM Sans y JetBrains Mono (`size-adjust`, `ascent-override`, `descent-override` sobre
-  Arial y Courier New, o Liberation en Linux): mientras llega la fuente web, el texto ocupa casi lo mismo. Están en
-  la hoja de fuentes del sitio; los tokens de fuente de la marca no cambian. No quitan del todo el salto: DM Sans
-  es variable en tamaño óptico y algún párrafo corta la línea en otra palabra (CLS 0,05 en una guía en móvil).
+- Las fuentes del sitio van con `font-display: optional` y alternativas métricas de DM Sans y JetBrains Mono
+  (`size-adjust`, `ascent-override`, `descent-override` sobre Arial y Courier New, o Liberation en Linux). Si la
+  fuente web no llega en el primer momento, la página se queda con la alternativa, que ocupa casi lo mismo, y la
+  siguiente visita ya la tiene en caché. El texto ya no salta: CLS de una guía en móvil con red lenta de 0,05 a 0.
+  Con `swap` y solo las alternativas seguía en 0,05: DM Sans es variable en tamaño óptico y algún párrafo cortaba
+  la línea en otra palabra. Todo está en la hoja de fuentes del sitio; los tokens de fuente de la marca no cambian.
 
 ### Corregido
 
