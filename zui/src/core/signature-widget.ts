@@ -5,7 +5,7 @@
 import { localize } from "./locale";
 
 import { addPoint, signatureSvg, strokeWidth, strokePath, type SignatureStroke } from "./signature";
-import { h, icon, on, type VEl } from "./vnode";
+import { escapeAttr, h, icon, on, type VEl } from "./vnode";
 import { yes, type Widget, type WidgetHost } from "./widget";
 
 export interface SignaturePadLabels {
@@ -105,7 +105,7 @@ export function signatureValue(root: HTMLElement, color?: string): SignatureValu
   const ink = color ?? "currentColor";
   const svg =
     mode === "type"
-      ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><text x="${width / 2}" y="${Math.round(height * 0.62)}" text-anchor="middle" font-family="cursive" font-style="italic" font-size="${Math.round(height * 0.3)}" fill="${ink}">${typed.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text></svg>`
+      ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><text x="${width / 2}" y="${Math.round(height * 0.62)}" text-anchor="middle" font-family="cursive" font-style="italic" font-size="${Math.round(height * 0.3)}" fill="${escapeAttr(ink)}">${escapeAttr(typed)}</text></svg>`
       : signatureSvg(list, width, height, ink, Number(root.dataset.stroke) || 2.5);
   return { empty: mode === "type" ? typed === "" : list.length === 0, mode, strokes: list, typed, svg };
 }

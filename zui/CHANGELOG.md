@@ -87,6 +87,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Idiomas: `registerLocale` con un paquete que trae `__proto__` ya no cambia el prototipo de los textos mezclados.
 - Avatares de `MemberList`, `KanbanBoard` y `Stories` sin framework: la fuente pasa por el filtro de imágenes del
   chat. El campo de fecha y hora escapa también `'` y `>` en la etiqueta que compone.
+- `toHTML` de los árboles de la agenda (`core/vnode`, el que reexporta `agenda-view`): el nombre del icono y la clase
+  de un hueco de calendario se escribían sin escapar, y se aceptaba cualquier nombre de atributo. Ahora se escapan y
+  un nombre de atributo inválido se omite. Con datos válidos la salida es la misma.
+- `signatureSvg`, el SVG de `SignaturePad` (`signatureValue().svg`) y `qrcodeSvg`: el color va escapado dentro del
+  atributo. Un color con comillas ya no puede cerrar el atributo ni añadir elementos.
+- `ThemeSwitch` y `Skeleton` sin framework funcionan con una CSP sin `unsafe-inline` en `style-src-attr`. Los píxeles
+  del interruptor y los huesos de un patrón vacío se crean con sus variables por CSSOM y no con un atributo `style`
+  en el marcado, que esa política descarta. Se ven igual: el marcado del contrato no cambia.
 
 ### Documentación
 

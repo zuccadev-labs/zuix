@@ -659,7 +659,12 @@ await new Promise((r) => setTimeout(r, 300));
 window.__icons = [...document.querySelectorAll("z-icon")].filter((el) => el.querySelector("svg")).length;
 window.__ready = true;`,
     );
-    const pages = { "csp-zout.html": pick(zoutContract), "csp-zui.html": pick(contract) };
+    // ThemeSwitch y Skeleton llevan `style=` en el contrato, pero vacíos los completa el módulo por CSSOM: entran así.
+    const generated = [
+      '<section data-example="generated"><button type="button" class="z-theme-switch" role="switch" data-state="dark" data-size="md" id="csp-ts"></button>',
+      '<div class="z-skeleton-pattern" data-pattern="list" data-rows="3" id="csp-sk"></div></section>',
+    ].join("");
+    const pages = { "csp-zout.html": pick(zoutContract), "csp-zui.html": [...pick(contract), generated] };
     for (const [file, sections] of Object.entries(pages)) {
       write(
         file,
@@ -678,9 +683,22 @@ ${sections.join("\n")}
         for (const trigger of await tab.locator("[data-z-open]").all()) await trigger.click({ trial: false, timeout: 500 }).catch(() => {});
         await tab.keyboard.press("Escape");
         await tab.waitForTimeout(200);
-        const state = await tab.evaluate(() => ({ csp: window.__csp, icons: window.__icons }));
+        const state = await tab.evaluate(() => ({
+          csp: window.__csp,
+          icons: window.__icons,
+          // Sin `unsafe-inline` en style-src-attr, un atributo `style` escrito como texto se descartaría: las variables
+          // tienen que llegar por CSSOM.
+          pixels: [...document.querySelectorAll("#csp-ts .z-theme-switch__px")].filter((p) => p.style.getPropertyValue("--z-mx") !== "")
+            .length,
+          bones: [...document.querySelectorAll("#csp-sk .z-skeleton")].filter((b) => [...b.style].some((n) => n.startsWith("--z-"))).length,
+        }));
         ok(sections.length > 10, `${file}: muy pocos ejemplos sin atributo style (${sections.length})`);
         ok(state.icons >= 1, `${file}: <z-icon> no dibujó su SVG bajo Trusted Types`);
+        if (file === "csp-zui.html")
+          ok(
+            state.pixels === 117 && state.bones > 0,
+            `${file}: ThemeSwitch o Skeleton sin sus variables: ${state.pixels} píxeles, ${state.bones} huesos`,
+          );
         const violations = problems.filter((p) => /Content.Security.Policy|Trusted.?Type|Refused to/i.test(p));
         ok(state.csp.length === 0 && violations.length === 0, `${file}: violaciones de CSP: ${[...state.csp, ...violations].join(" | ")}`);
       } finally {

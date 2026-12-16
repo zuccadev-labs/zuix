@@ -4,7 +4,7 @@
 import { localize } from "./locale";
 
 import { encodeQr, isQrLevel, logoModules, qrPath, type QrLevel } from "./qr";
-import { fill, h, icon, type VEl } from "./vnode";
+import { escapeAttr, fill, h, icon, type VEl } from "./vnode";
 import type { Widget } from "./widget";
 
 export interface QRCodeLabels {
@@ -107,5 +107,5 @@ export function qrcodeSvg(p: QRCodeProps, colors: { dark?: string; light?: strin
   const margin = Number.isFinite(p.margin) ? Math.max(0, Math.min(8, Math.floor(p.margin!))) : 4;
   const size = Number.isFinite(p.size) && p.size! > 0 ? p.size! : 160;
   const n = code.size + margin * 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="${colors.light ?? "white"}"/><path fill="${colors.dark ?? "black"}" d="${qrPath(code, margin)}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${size}" height="${size}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="${escapeAttr(colors.light ?? "white")}"/><path fill="${escapeAttr(colors.dark ?? "black")}" d="${qrPath(code, margin)}"/></svg>`;
 }
