@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.1] - 2026-12-16
+
 ### Añadido
 
 - El catálogo de iconos (`/icons`) enseña el acabado de cristal de zicon: una muestra de los cinco tonos arriba, y

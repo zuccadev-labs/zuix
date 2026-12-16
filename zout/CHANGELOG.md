@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.1] - 2026-12-16
+
 ### Corregido
 
 - `Navbar`: plegada y con animaciones permitidas, se volvía a medir sin parar (unas 11 veces por segundo) y el cajón
