@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Documentación
+
+- La guía [Actualizar de 0.5 a 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md) avisa de que una regla propia con
+  `[data-collapsed]:not([data-measuring])` que cambie el tamaño del `Navbar` vuelve a provocar el bucle de medidas
+  desde la `0.6.1`, y de cómo escribirla. Lo encontró zucca.dev al quitar su rodeo.
+
 ## [0.6.1] - 2026-12-16
 
 ### Corregido
