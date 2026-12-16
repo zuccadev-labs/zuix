@@ -13,6 +13,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Cambiado
 
+- `MailLayout`: si `folders` ya trae su propia navegación (un `NavList` o un `<nav>`), el contenedor de las carpetas
+  es un `<div class="z-mail-layout__folders">` sin nombre, en vez de un `<nav>` con `foldersLabel`: había dos
+  navegaciones anidadas con el mismo nombre. Con otro contenido sigue siendo el `<nav>`. Sin React, el marcado elige
+  igual: `div` si dentro va un `<nav>`
+  ([Actualizar de 0.5 a 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md)).
 - `Page`: sin `label`, el nombre accesible de su región desplazable sigue el idioma de `LocaleProvider` (clave
   `page.content` de `@zuccadev-labs/zuix-zout/locales/<id>`: «Contenido de la página», «Conteúdo da página»,
   «Contenu de la page», «Seiteninhalt»). Antes era siempre «Page content». `Page` pasa a un módulo de cliente; el

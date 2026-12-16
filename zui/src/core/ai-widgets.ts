@@ -4,6 +4,7 @@
 // AgentStatus, UsageMeter, Artifact y BranchPicker. El texto del modelo nunca entra como marcado (core/markdown-lite) y
 // el código se pinta con el CodeViewer de la suite. Mientras llega no se anuncia nada; al terminar, una vez, por el
 // anunciador central. Una herramienta solo se anuncia cuando espera aprobación o falla.
+import { type HeadingLevel, headingLevel, headingTag } from "./heading";
 import { localize } from "./locale";
 
 import {
@@ -319,7 +320,7 @@ export interface ApprovalInput {
 export function approvalNode(
   a: ApprovalInput,
   labels: AiLabels,
-  o: { key?: string; uid: string; confirming?: boolean; always?: boolean },
+  o: { key?: string; uid: string; confirming?: boolean; always?: boolean; headingLevel?: HeadingLevel },
 ): VEl {
   const risk = a.risk ?? "medium";
   const titleId = `${o.uid}-approval-${a.id ?? "x"}`;
@@ -342,7 +343,7 @@ export function approvalNode(
         "span",
         { class: "z-approval__heading" },
         h("span", { class: "z-approval__eyebrow" }, labels.approval),
-        h("h4", { class: "z-approval__title", id: titleId }, a.title),
+        h(headingTag(o.headingLevel ?? 4), { class: "z-approval__title", id: titleId }, a.title),
       ),
       h("span", { class: "z-approval__risk", "data-risk": risk }, fill(labels.risk, { level: labels[risk] })),
     ),
@@ -1071,16 +1072,23 @@ export const toolCallWidget = simple<ToolCallProps, ToolCallProps & { labels: Ai
 );
 
 export interface ApprovalCardProps extends ApprovalInput {
+  /** Nivel del título (`h2`–`h6`). Por defecto 4. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<AiLabels>;
 }
 export const approvalCardWidget = simple<ApprovalCardProps, ApprovalCardProps & { labels: AiLabels }>(
   "z-approval-card",
-  (p) => ({ ...p, labels: labelsOf(p) }),
+  (p) => ({ ...p, headingLevel: headingLevel(p.headingLevel, 4), labels: labelsOf(p) }),
   (c, s, uid) =>
     h(
       "div",
       { class: "z-approval-card" },
-      approvalNode(c, c.labels, { uid, confirming: s.confirming[c.id ?? ""], always: s.always[c.id ?? ""] }),
+      approvalNode(c, c.labels, {
+        uid,
+        confirming: s.confirming[c.id ?? ""],
+        always: s.always[c.id ?? ""],
+        headingLevel: c.headingLevel,
+      }),
     ),
   (el, j) => ({
     id: el.dataset.id ?? "approval",
@@ -1090,6 +1098,7 @@ export const approvalCardWidget = simple<ApprovalCardProps, ApprovalCardProps & 
     risk: el.dataset.risk === "low" || el.dataset.risk === "high" ? el.dataset.risk : el.dataset.risk === "medium" ? "medium" : undefined,
     decision: el.dataset.decision === "approved" || el.dataset.decision === "rejected" ? el.dataset.decision : undefined,
     allowAlways: yes(el.dataset.allowAlways),
+    headingLevel: headingLevel(el.dataset.headingLevel, 4),
     labels: j.labels as Partial<AiLabels>,
   }),
   // Al aparecer se anuncia la petición: la persona tiene que decidir.
@@ -1559,6 +1568,8 @@ export interface ArtifactProps {
   /** Botón de cerrar (panel lateral). */
   closable?: boolean;
   defaultView?: "code" | "preview";
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<ArtifactLabels>;
 }
 
@@ -1570,6 +1581,7 @@ interface ArtifactConfig {
   downloadName?: string;
   closable: boolean;
   defaultView: "code" | "preview";
+  headingLevel: HeadingLevel;
   labels: ArtifactLabels;
 }
 interface ArtifactState {
@@ -1588,6 +1600,7 @@ export const artifactWidget: Widget<ArtifactProps, ArtifactConfig, ArtifactState
     downloadName: p.downloadName,
     closable: Boolean(p.closable),
     defaultView: p.defaultView === "code" ? "code" : "preview",
+    headingLevel: headingLevel(p.headingLevel, 3),
     labels: { ...localize("artifact", ARTIFACT_LABELS), ...p.labels },
   }),
   initial: (c) => ({
@@ -1614,7 +1627,7 @@ export const artifactWidget: Widget<ArtifactProps, ArtifactConfig, ArtifactState
         h(
           "span",
           { class: "z-artifact__titles" },
-          h("h3", { class: "z-artifact__title", id: `${uid}-title` }, c.title),
+          h(headingTag(c.headingLevel), { class: "z-artifact__title", id: `${uid}-title` }, c.title),
           c.kind ? h("span", { class: "z-artifact__kind" }, c.kind) : null,
         ),
         v.preview
@@ -1806,6 +1819,7 @@ export const artifactWidget: Widget<ArtifactProps, ArtifactConfig, ArtifactState
       downloadName: d.downloadName,
       closable: yes(d.closable),
       defaultView: d.defaultView === "code" ? "code" : undefined,
+      headingLevel: headingLevel(d.headingLevel, 3),
       labels: j.labels as Partial<ArtifactLabels>,
     };
   },

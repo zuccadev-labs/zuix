@@ -2,6 +2,7 @@
 // leyenda, nombre accesible por celda («14 contributions on Thursday, 12 November»), etiqueta visible al enfocar o
 // pasar, tabla alternativa («View as table») y variante por tamaño (`encoding="size"`): el nivel no depende solo del
 // color. Sin documento al importar.
+import { type HeadingLevel, headingLevel, headingTag } from "./heading";
 import { localize } from "./locale";
 
 import { followScrollEdges } from "./edges";
@@ -56,6 +57,8 @@ export interface CalendarHeatmapProps {
   encoding?: "color" | "size";
   /** Título visible (y nombre de la rejilla). */
   title?: string;
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. Sin React, `data-heading-level`. */
+  headingLevel?: HeadingLevel;
   showStats?: boolean;
   showLegend?: boolean;
   /** Tabla alternativa en vez de la rejilla (también con el botón «View as table»). */
@@ -75,6 +78,7 @@ export interface HeatmapConfig {
   levels: number[] | null;
   encoding: "color" | "size";
   title: string;
+  headingLevel: HeadingLevel;
   showStats: boolean;
   showLegend: boolean;
   defaultView: "grid" | "table";
@@ -119,6 +123,7 @@ export const heatmapWidget: Widget<CalendarHeatmapProps, HeatmapConfig, HeatmapS
       levels: p.levels?.length === 4 ? [...p.levels].sort((a, b) => a - b) : null,
       encoding: p.encoding === "size" ? "size" : "color",
       title: p.title ?? "",
+      headingLevel: headingLevel(p.headingLevel, 3),
       showStats: p.showStats !== false,
       showLegend: p.showLegend !== false,
       defaultView: p.defaultView === "table" ? "table" : "grid",
@@ -274,7 +279,7 @@ export const heatmapWidget: Widget<CalendarHeatmapProps, HeatmapConfig, HeatmapS
       h(
         "div",
         { class: "z-heatmap__head" },
-        config.title ? h("h3", { class: "z-heatmap__title", id: titleId }, config.title) : null,
+        config.title ? h(headingTag(config.headingLevel), { class: "z-heatmap__title", id: titleId }, config.title) : null,
         h(
           "button",
           { type: "button", class: "z-heatmap__toggle", "aria-pressed": state.view === "table" ? "true" : "false" },
@@ -405,6 +410,7 @@ export const heatmapWidget: Widget<CalendarHeatmapProps, HeatmapConfig, HeatmapS
       levels: json.levels as number[] | undefined,
       encoding: d.encoding === "size" ? "size" : "color",
       title: d.title,
+      headingLevel: headingLevel(d.headingLevel, 3),
       showStats: d.stats !== "false",
       showLegend: d.legend !== "false",
       defaultView: d.view === "table" ? "table" : "grid",

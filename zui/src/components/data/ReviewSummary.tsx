@@ -1,3 +1,4 @@
+import { type HeadingLevel, headingLevel, headingTag } from "../../core/heading";
 import { localize } from "../../core/locale";
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from "react";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
@@ -22,6 +23,8 @@ export interface ReviewSummaryProps extends Omit<HTMLAttributes<HTMLDivElement>,
   locale?: string;
   /** Título sobre el resumen. */
   title?: ReactNode;
+  /** Nivel del título (`h2`–`h6`). Por defecto 3. */
+  headingLevel?: HeadingLevel;
   labels?: Partial<ReviewSummaryLabels>;
   ref?: Ref<HTMLDivElement>;
 }
@@ -34,11 +37,13 @@ export const ReviewSummary = withRef(function ReviewSummary({
   max = 5,
   locale,
   title,
+  headingLevel: level,
   labels,
   className,
   ref,
   ...rest
 }: ReviewSummaryProps) {
+  const Title = headingTag(headingLevel(level, 3));
   const l = { ...localize("reviewSummary", REVIEW_SUMMARY_LABELS), ...labels };
   const rows = ratingDistribution(distribution, max);
   const total = count ?? ratingTotal(rows);
@@ -48,7 +53,7 @@ export const ReviewSummary = withRef(function ReviewSummary({
   const percent = new Intl.NumberFormat(locale, { style: "percent" });
   return (
     <div {...rest} ref={ref} className={cx("z-review-summary", className)} data-empty={total ? undefined : ""}>
-      {title ? <h3 className="z-review-summary__title">{title}</h3> : null}
+      {title ? <Title className="z-review-summary__title">{title}</Title> : null}
       <div className="z-review-summary__body">
         <div className="z-review-summary__score">
           <span className="z-review-summary__average" aria-hidden="true">

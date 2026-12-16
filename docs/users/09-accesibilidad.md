@@ -87,11 +87,10 @@ por el lado que toca. No hay prop ni proveedor: la dirección se lee del DOM.
   lo exigen donde pueden.
 - **Idioma de los textos.** Los componentes traen etiquetas por defecto en inglés (`Close`, `Next slide`,
   `Notifications (F8)`); se traducen por props.
-- **Jerarquía de encabezados.** `PageHeader`, `PageSection` y `Accordion` aceptan `headingLevel`. Otros fijan el
-  nivel de su título y todavía no lo dejan cambiar: `h3` en `CalendarHeatmap`, `HabitCalendar`, `SlotPicker`,
-  `Artifact`, `KanbanBoard`, `ActivityFeed`, `ReviewSummary` y el separador de fecha de `MessageList`; `h4` en
-  `ApprovalCard`. Colócalos bajo un encabezado del nivel anterior (un `h2` para los `h3`) para que la jerarquía no
-  salte niveles.
+- **Jerarquía de encabezados.** `PageHeader`, `PageSection`, `Accordion` y los componentes con título propio
+  (`CalendarHeatmap`, `HabitCalendar`, `SlotPicker`, `Artifact`, `KanbanBoard`, `ApprovalCard`, `MessageList`,
+  `ActivityFeed`, `ReviewSummary`…) aceptan `headingLevel`; sin React, `data-heading-level`. Elige el nivel según
+  dónde va cada uno, para que la jerarquía no salte niveles.
 - **Una región principal.** Con varios `Shell`, solo uno lleva `<main>` (`mainAs` en los demás). Lo mismo con
   `AuthLayout` dentro de un `Shell`: `mainAs="section"`.
 - **Nombres distintos para regiones iguales.** Dos `TransferList`, dos `Rail` o dos paneles con la misma etiqueta en

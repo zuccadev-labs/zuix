@@ -4,11 +4,25 @@
 //  - Marquee con movimiento reducido: el contenido pasa a varias líneas y no queda una zona con desplazamiento que el
 //    teclado no puede recorrer (2.1.1).
 //  - Tabla con cabecera fija: lo que recibe el foco no queda tapado por la cabecera (2.4.11).
+//  - headingLevel en el modo DOM (`data-heading-level`) y MailLayout sin un nav dentro de otro.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const contract = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../zui/html.json"), "utf8")).components;
+const here = dirname(fileURLToPath(import.meta.url));
+const contract = JSON.parse(readFileSync(join(here, "../../../zui/html.json"), "utf8")).components;
+const layouts = JSON.parse(readFileSync(join(here, "../../../zout/html.json"), "utf8")).components;
+
+// Componentes que generan su título en el modo DOM: raíz, clase del título y nivel por defecto.
+const HEADINGS = [
+  ["CalendarHeatmap", ".z-heatmap", ".z-heatmap__title", "H3"],
+  ["HabitCalendar", ".z-habit", ".z-habit__month", "H3"],
+  ["SlotPicker", ".z-slotpicker", ".z-slotpicker__title", "H3"],
+  ["Artifact", ".z-artifact", ".z-artifact__title", "H3"],
+  ["KanbanBoard", ".z-kanban", ".z-kanban__column-title", "H3"],
+  ["ApprovalCard", ".z-approval-card", ".z-approval__title", "H4"],
+  ["MessageList", ".z-message-list", ".z-date-separator__label", "H3"],
+];
 
 export default async function ({ page, test, ok, card }) {
   await test("a11y · CalendarHeatmap: cabeceras de fila con texto para lectores", async () => {
@@ -77,5 +91,55 @@ export default async function ({ page, test, ok, card }) {
       return out;
     });
     ok(result.targetTop >= result.headBottom, `el botón enfocado empieza bajo la cabecera fija: ${JSON.stringify(result)}`);
+  });
+
+  await test("a11y · headingLevel sin React: data-heading-level cambia el nivel del título; sin él, el de siempre", async () => {
+    const problems = [];
+    for (const [name, root, title, fallback] of HEADINGS) {
+      const example = contract[name]?.examples[0];
+      if (!example) {
+        problems.push(`${name}: sin ejemplo en html.json`);
+        continue;
+      }
+      const tags = await page.evaluate(
+        async ([html, rootSel, titleSel]) => {
+          const dom = await import("/zui/dist/zui.dom.js");
+          const read = async (level) => {
+            document.getElementById("a11y-heading")?.remove();
+            const box = document.createElement("div");
+            box.id = "a11y-heading";
+            box.setAttribute("data-z-dom", "");
+            box.innerHTML = html;
+            if (level) box.querySelector(rootSel)?.setAttribute("data-heading-level", level);
+            document.querySelector("main")?.append(box) ?? document.body.append(box);
+            dom.hydrate(box);
+            for (let i = 0; i < 40 && !box.querySelector(titleSel); i++) await new Promise((r) => setTimeout(r, 25));
+            const tag = box.querySelector(titleSel)?.tagName ?? "ninguno";
+            box.remove();
+            return tag;
+          };
+          return [await read(null), await read("5"), await read("9")];
+        },
+        [example.html, root, title],
+      );
+      if (tags[0] !== fallback || tags[1] !== "H5" || tags[2] !== fallback)
+        problems.push(`${name}: sin atributo ${tags[0]}, con 5 ${tags[1]}, con 9 ${tags[2]} (se esperaba ${fallback}, H5, ${fallback})`);
+    }
+    ok(problems.length === 0, problems.join(" ‖ "));
+  });
+
+  await test("a11y · MailLayout: con un NavList en las carpetas, el contenedor es un div y no hay nav dentro de nav", async () => {
+    const example = layouts.MailLayout.examples[0];
+    const result = await page.evaluate((html) => {
+      const box = document.createElement("template");
+      box.innerHTML = html;
+      const folders = box.content.querySelector(".z-mail-layout__folders");
+      return {
+        tag: folders?.tagName,
+        nested: box.content.querySelectorAll("nav nav").length,
+        navs: box.content.querySelectorAll("nav").length,
+      };
+    }, example.html);
+    ok(result.tag === "DIV" && result.nested === 0 && result.navs === 1, JSON.stringify(result));
   });
 }

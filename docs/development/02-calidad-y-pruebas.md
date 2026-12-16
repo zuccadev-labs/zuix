@@ -184,8 +184,7 @@ En las tres:
 - **axe-core** revisa cada pantalla en claro y oscuro, también con menús, diálogos y selectores abiertos. Las
   violaciones graves y críticas hacen fallar. En el sitio, con las reglas de WCAG 2.2 A y AA. En el caso de contrato
   de `tests/html`, que abre cada ejemplo de `zui/html.json` en su propia página, fallan también las leves y
-  moderadas, salvo `heading-order` (el nivel de los encabezados lo elige la aplicación) y el rol del campo de
-  `Composer`, que es una decisión abierta.
+  moderadas, salvo `heading-order` (el nivel de los encabezados lo elige la aplicación).
 - **Preferencias del sistema** emuladas: `prefers-reduced-motion`, `forced-colors`,
   `prefers-reduced-transparency` (en Chrome y Firefox; WebKit no permite emularla).
 - **Táctil emulado**: un contexto de teléfono (390 × 844, puntero grueso, sin hover) y otro de tableta. En

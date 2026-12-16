@@ -37,6 +37,12 @@
       "name": "labels",
       "type": "Partial<KanbanLabels>",
       "description": "moved, grabbed, cancelled, instructions, count, countLimit, overLimit, add, empty, prioridades, due, assigned."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "description": "Nivel del título de cada columna (`h2`–`h6`). Sin React, `data-heading-level`."
     }
   ],
   "states": ["rest", "focus", "grabbed", "dragging", "over-limit"],

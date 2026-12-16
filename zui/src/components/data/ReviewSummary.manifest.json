@@ -38,6 +38,12 @@
       "name": "labels",
       "type": "Partial<ReviewSummaryLabels>",
       "description": "`count` («{count} reviews»), `countOne`, `distribution`, `bar` («{star} stars: {count} reviews, {percent}»), `barOne`, `outOf`, `rating`, `empty`."
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": 3,
+      "description": "Nivel del título (`h2`–`h6`)."
     }
   ],
   "tokens": [
