@@ -53,6 +53,22 @@ describe("SignaturePad", () => {
     assert.equal(svg.match(/<path /g)?.length, 1);
     assert.ok(svg.includes('stroke="currentColor"'));
   });
+  test("un color hostil queda escapado dentro del atributo", () => {
+    const svg = signatureSvg(
+      [
+        [
+          { x: 0, y: 0, p: 0.5 },
+          { x: 1, y: 1, p: 0.5 },
+        ],
+      ],
+      10,
+      10,
+      `red" onload="alert(1)"><script>x</script>`,
+    );
+    assert.doesNotMatch(svg, /<script|" onload=/);
+    assert.ok(svg.includes('stroke="red&quot; onload=&quot;alert(1)&quot;&gt;&lt;script&gt;x&lt;/script&gt;"'));
+    assert.ok(signatureSvg([], 10, 10, "#123456").includes('stroke="#123456"'));
+  });
   test("puntos en fracciones, acotados y sin los que apenas se mueven", () => {
     const s: SignatureStroke = [];
     const rect = { left: 10, top: 10, width: 200, height: 100 };

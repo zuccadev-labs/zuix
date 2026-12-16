@@ -7,17 +7,29 @@ import { otherTheme, THEME_SWITCH_LABELS, themeValue, type ThemeValue } from "..
 import { playThemeSwitch, themeSwitchParticles } from "../core/theme-switch-runtime";
 import { all, emit, inDom } from "./forms-popup";
 import { localeOf } from "./locale";
-import { setMarkup, type Listen } from "./shared";
+import type { Listen } from "./shared";
 
 const SELECTOR = ".z-theme-switch";
 
-const pixelsMarkup = () =>
-  themeSwitchParticles()
-    .map(
-      (p) =>
-        `<span class="z-theme-switch__px" style="--z-mx:${p.moon.x};--z-my:${p.moon.y};--z-mo:${p.moon.tone};--z-sx:${p.sun.x};--z-sy:${p.sun.y};--z-so:${p.sun.tone}"></span>`,
-    )
-    .join("");
+/**
+ * Los píxeles del pulgar. Sus posiciones van por CSSOM (`style.setProperty`) y no en un atributo `style` escrito como
+ * texto: así se dibujan también con una CSP sin `unsafe-inline` en `style-src-attr`.
+ */
+const pixels = (doc: Document) =>
+  themeSwitchParticles().map((p) => {
+    const px = doc.createElement("span");
+    px.className = "z-theme-switch__px";
+    const vars: Record<string, number> = {
+      "--z-mx": p.moon.x,
+      "--z-my": p.moon.y,
+      "--z-mo": p.moon.tone,
+      "--z-sx": p.sun.x,
+      "--z-sy": p.sun.y,
+      "--z-so": p.sun.tone,
+    };
+    for (const [name, value] of Object.entries(vars)) px.style.setProperty(name, String(value));
+    return px;
+  });
 
 /** Construye el pulgar con el aro y los píxeles si el marcado llega sin ellos. */
 function ensureParts(el: HTMLElement): void {
@@ -40,7 +52,7 @@ function ensureParts(el: HTMLElement): void {
     thumb.append(icon);
   }
   if (!icon.children.length) {
-    setMarkup(icon, pixelsMarkup());
+    icon.append(...pixels(el.ownerDocument));
   }
 }
 

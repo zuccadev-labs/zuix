@@ -4,15 +4,17 @@
 // (bar | line | donut), data-seed, data-animation (pulse | wave | none) y los booleanos data-media, data-actions,
 // data-avatar, data-meta, data-header, data-cover y data-image (="false" para quitarlos).
 import { isPattern, patternOptions, skeletonTree } from "../core/skeleton";
-import { toHTML } from "../core/vnode";
-import { setMarkup, type Listen } from "./shared";
+import type { Listen } from "./shared";
+import { patchChildren } from "./vtree";
 
 /** Expande un patrón vacío. Devuelve si lo hizo. */
 export function expandSkeleton(el: HTMLElement): boolean {
   const pattern = el.dataset.pattern;
   if (!isPattern(pattern) || el.childElementCount > 0) return false;
   const tree = skeletonTree(pattern, patternOptions(el.dataset));
-  setMarkup(el, (tree.c ?? []).map((c) => toHTML(c)).join(""));
+  // Con nodos y no con marcado: los anchos de cada hueso (`--z-…`) van por CSSOM, que una CSP sin `unsafe-inline` en
+  // `style-src-attr` no bloquea (un atributo `style` escrito como texto, sí).
+  patchChildren(el, tree.c ?? []);
   for (const [k, v] of Object.entries(tree.a ?? {}))
     if (k !== "class" && v !== undefined && v !== null && !el.hasAttribute(k)) el.setAttribute(k, String(v));
   return true;

@@ -28,6 +28,7 @@ import {
   versionBits,
   type QrLevel,
 } from "../../zui/src/core/qr.ts";
+import { qrcodeSvg } from "../../zui/src/core/qr-widget.ts";
 
 describe("QR · Reed–Solomon", () => {
   test("anexo I de la norma: «01234567» en 1-M", () => {
@@ -229,5 +230,15 @@ describe("QR · matriz", () => {
     assert.equal(logoModules(25, "H"), 7);
     assert.equal(logoModules(25, "L"), 3);
     assert.equal(logoModules(21, "M"), 3);
+  });
+});
+
+describe("QR · SVG autónomo", () => {
+  test("colores hostiles escapados; los válidos, tal cual", () => {
+    const evil = `x"/><script>alert(1)</script><rect fill="`;
+    const svg = qrcodeSvg({ value: "hola" }, { dark: evil, light: evil })!;
+    assert.doesNotMatch(svg, /<script/);
+    assert.equal((svg.match(/<rect /g) ?? []).length, 1);
+    assert.ok(qrcodeSvg({ value: "hola" }, { dark: "#111", light: "oklch(98% 0 0)" })!.includes('fill="oklch(98% 0 0)"'));
   });
 });
