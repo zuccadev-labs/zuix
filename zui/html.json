@@ -5361,6 +5361,11 @@
      "title": "Veinte páginas (data-page-count; emite z:change)",
      "html": "<nav aria-label=\"Pagination\" class=\"z-pagination\" data-size=\"md\" data-page-count=\"20\">\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Previous page\" disabled>\n    <z-icon name=\"chevron-left\" size=\"14\"></z-icon>\n  </button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 1\" aria-current=\"page\">1</button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 2\">2</button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 3\">3</button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 4\">4</button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 5\">5</button>\n  <span class=\"z-pagination__gap\" aria-hidden=\"true\">…</span>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Page 20\">20</button>\n  <button type=\"button\" class=\"z-pagination__btn\" aria-label=\"Next page\">\n    <z-icon name=\"chevron-right\" size=\"14\"></z-icon>\n  </button>\n</nav>",
      "source": "manual"
+    },
+    {
+     "title": "Con enlaces: rastreable y sin JavaScript",
+     "html": "<nav aria-label=\"Pagination\" class=\"z-pagination\" data-size=\"md\">\n  <a class=\"z-pagination__btn\" href=\"?page=2\" rel=\"prev\" aria-label=\"Previous page\">\n    <z-icon name=\"chevron-left\" size=\"14\"></z-icon>\n  </a>\n  <a class=\"z-pagination__btn\" href=\"?page=1\" aria-label=\"Page 1\">1</a>\n  <a class=\"z-pagination__btn\" href=\"?page=2\" aria-label=\"Page 2\">2</a>\n  <a class=\"z-pagination__btn\" href=\"?page=3\" aria-label=\"Page 3\" aria-current=\"page\">3</a>\n  <a class=\"z-pagination__btn\" href=\"?page=4\" aria-label=\"Page 4\">4</a>\n  <a class=\"z-pagination__btn\" href=\"?page=5\" aria-label=\"Page 5\">5</a>\n  <span class=\"z-pagination__gap\" aria-hidden=\"true\">…</span>\n  <a class=\"z-pagination__btn\" href=\"?page=20\" aria-label=\"Page 20\">20</a>\n  <a class=\"z-pagination__btn\" href=\"?page=4\" rel=\"next\" aria-label=\"Next page\">\n    <z-icon name=\"chevron-right\" size=\"14\"></z-icon>\n  </a>\n</nav>",
+     "source": "manual"
     }
    ]
   },

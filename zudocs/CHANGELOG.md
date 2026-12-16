@@ -7,6 +7,25 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Añadido
+
+- Datos estructurados (JSON-LD): `WebSite` en la portada, `SoftwareSourceCode` si la configuración declara
+  `repository`, y `BreadcrumbList` en cada página cuyas migas enlazan todos sus niveles (documentos y páginas de
+  componente). No se ejecutan: la CSP de `zudocs headers` no les pide hash.
+- `og:image:alt` y `twitter:image:alt` con el nombre del sitio y, si la imagen para compartir es PNG,
+  `og:image:width` y `og:image:height` leídos del archivo.
+- `noindex` en la página de resultados del buscador y en el 404: ninguna de las dos debe salir en un buscador.
+
+### Cambiado
+
+- Título de la portada: el nombre con la entradilla («Zuix · Suite de UI/UX de código abierto») o, sin ella, con la
+  primera frase del lema si es corta. Antes era solo el nombre.
+- Título de cada página de componente con su grupo («Button · Acciones | Zuix»). Los catálogos de tokens e iconos
+  se titulan «Tokens de diseño» y «Catálogo de iconos», y ya no repiten el título de un documento.
+- La descripción para buscadores de las páginas de componente y de los documentos se limpia de Markdown (comillas
+  invertidas, enlaces, etiquetas) y se recorta a 160 caracteres en una palabra. Las de algunos componentes pasaban
+  de 400.
+
 ### Corregido
 
 - Cada tabla de una página es una región desplazable, y todas se llamaban «Tabla»: un lector de pantalla no podía

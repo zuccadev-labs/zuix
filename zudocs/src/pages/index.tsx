@@ -1,6 +1,7 @@
 // Portada: titular grande sobre el lienzo de la marca, instalación con pestañas por gestor, una composición en
 // vivo con los componentes reales, Prisma con las piezas de la suite, cifras, categorías y áreas de documentación.
 import Link from "@docusaurus/Link";
+import Head from "@docusaurus/Head";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
@@ -24,6 +25,7 @@ import { useState } from "react";
 import { CopyButton } from "../components/Copy";
 import { ConfigLink, HomeSections } from "../components/HomeSections";
 import { HomePrism } from "../components/HomePrism";
+import { JsonLd, metaDescription, useAbsoluteUrl } from "../components/Seo";
 import { PackageInstall, parseInstall } from "../components/PackageInstall";
 import { useSiteData, useZudocs } from "../site";
 
@@ -105,11 +107,42 @@ export default function Home() {
   const layouts = groups.find((g) => g.id === "layout")?.count ?? 0;
   const base = useBaseUrl("/");
   // FeatureCard pinta un <a> sin pasar por <Link>: la barra final se ajusta aquí, como haría Link, a `trailingSlash`.
-  const { trailingSlash } = useDocusaurusContext().siteConfig;
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const { trailingSlash } = siteConfig;
+  // Título de la portada: el nombre con la entradilla (o la primera frase del lema, si es corta). Solo el nombre
+  // no dice a un buscador qué es el sitio.
+  const absolute = useAbsoluteUrl();
+  const description = metaDescription(site.tagline);
+  const motto = eyebrow ?? site.tagline?.split(/(?<=\.)\s/)[0]?.replace(/\.$/, "");
+  const title = motto && motto.length <= 60 ? `${site.name} · ${motto}` : site.name;
   const slash = (path: string) =>
     path === base || trailingSlash === undefined ? path : trailingSlash ? path.replace(/\/?$/, "/") : path.replace(/\/$/, "");
   return (
-    <Layout description={site.tagline}>
+    <Layout description={description}>
+      <Head>
+        <title>{title}</title>
+        <meta property="og:title" content={title} />
+      </Head>
+      <JsonLd
+        data={{
+          "@type": "WebSite",
+          name: site.name,
+          url: absolute("/"),
+          ...(description ? { description } : {}),
+          inLanguage: i18n.currentLocale,
+        }}
+      />
+      {site.repository ? (
+        <JsonLd
+          data={{
+            "@type": "SoftwareSourceCode",
+            name: site.name,
+            ...(description ? { description } : {}),
+            codeRepository: site.repository,
+            url: absolute("/"),
+          }}
+        />
+      ) : null}
       <main className="zd-home">
         <section className="zd-container zd-hero" aria-labelledby="zd-hero-title" data-solo={home.suite ? undefined : ""}>
           <div className="zd-hero__copy">

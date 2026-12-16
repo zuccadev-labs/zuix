@@ -298,7 +298,8 @@ window.__ready = true;
             if ((await first.inputValue()) !== "7" && (await cell.getAttribute("data-mode")) !== "text")
               failures.push(`${id}: OTPInput no acepta un dígito`);
           }
-          for (const nav of await tab.locator("[data-z-dom] .z-pagination").all()) {
+          // La paginación con enlaces navega: la prueba de los botones no se le aplica (03-collections la cubre).
+          for (const nav of await tab.locator("[data-z-dom] .z-pagination:has(> button.z-pagination__btn)").all()) {
             const next = nav.locator(":scope > .z-pagination__btn").last();
             if (await next.isDisabled()) continue;
             const before = await nav.locator('[aria-current="page"]').textContent();

@@ -21,6 +21,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   Sin React, `data-heading-level` en la raíz de los que generan su título. Tipo `HeadingLevel`.
 - `editor/catalog.json`: el esquema de marca que lleva el catálogo (`tokens.brandSchema`) incluye los acentos con
   nombre (`accents`) de `@zuccadev-labs/zuix-tokens`.
+- `Pagination`: prop `getHref(page)`. Con ella la paginación son enlaces (`<a href>`) que un buscador sigue y que
+  funcionan sin JavaScript; anterior y siguiente llevan `rel="prev"` y `rel="next"`, y el extremo sin destino es un
+  `<a>` sin `href` con `aria-disabled="true"`. Con `onPageChange` además, un clic sin teclas modificadoras se queda en
+  la aplicación. `onPageChange` pasa a ser opcional. Sin `getHref`, nada cambia. Sin React, el mismo marcado con
+  `<a class="z-pagination__btn" href>`: el modo DOM no lo intercepta ni lo recalcula
+  ([SEO con zuix](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-seo.md#paginación-rastreable)).
 
 - `AgentStatus`: prop `tool`. En el estado `tool`, la etiqueta dice «Usando {tool}» y `detail` va aparte, debajo. Así
   un detalle en frase ya no queda como «Usando Leyendo el contexto». Sin `tool`, nada cambia: el estado `tool` sigue

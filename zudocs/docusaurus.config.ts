@@ -1,6 +1,6 @@
 // La plantilla se adapta desde zudocs.config.json. Este archivo no debería necesitar cambios.
 // Qué configuración se usa (la de zuix o la de otro proyecto) lo decide scripts/config.mjs.
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config, Plugin } from "@docusaurus/types";
@@ -46,6 +46,26 @@ const mermaidThemes = zudocs.mermaid ? [require.resolve("@docusaurus/theme-merma
 const prismTokens = { plain: {}, styles: [] };
 
 const favicon = site.favicon ?? site.logo?.src;
+
+// Imagen para compartir: texto alternativo y, si es PNG, sus medidas (la cabecera IHDR). Con ellas una red social
+// dibuja la vista previa la primera vez que ve el enlace, sin esperar a descargar la imagen.
+const image: string | undefined = site.image;
+const imageFile = image ? zudocs.staticDirs.map((d) => join(d, image)).find((f) => existsSync(f)) : undefined;
+const png = imageFile && readFileSync(imageFile).subarray(0, 24);
+const imageSize =
+  png && png.toString("latin1", 12, 16) === "IHDR" ? { width: png.readUInt32BE(16), height: png.readUInt32BE(20) } : undefined;
+const imageMeta = image
+  ? [
+      { property: "og:image:alt", content: site.name },
+      { name: "twitter:image:alt", content: site.name },
+      ...(imageSize
+        ? [
+            { property: "og:image:width", content: String(imageSize.width) },
+            { property: "og:image:height", content: String(imageSize.height) },
+          ]
+        : []),
+    ]
+  : [];
 
 const config: Config = {
   title: site.name,
@@ -135,10 +155,7 @@ const config: Config = {
   themeConfig: {
     colorMode: { defaultMode: site.defaultTheme ?? "dark", respectPrefersColorScheme: false },
     image: site.image,
-    metadata: [
-      { property: "og:site_name", content: site.name },
-      { property: "og:type", content: "website" },
-    ],
+    metadata: [{ property: "og:site_name", content: site.name }, { property: "og:type", content: "website" }, ...imageMeta],
     navbar: {
       title: site.name,
       logo: site.logo

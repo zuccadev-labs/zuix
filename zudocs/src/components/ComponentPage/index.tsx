@@ -11,6 +11,7 @@ import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { useSiteData, useZudocs } from "../../site";
 import { CopyPage } from "../CopyPage";
 import { PackageInstall } from "../PackageInstall";
+import { metaDescription } from "../Seo";
 import { ArticleBar, Crumbs, DocsShell, Pager, PageGrid, RailCard } from "../Shell";
 import { Fragment, useEffect, useRef } from "react";
 import { Toc, type TocEntry } from "../Toc";
@@ -207,7 +208,7 @@ export default function ComponentPage({ data }: { data: ComponentData }) {
   );
 
   return (
-    <Layout title={data.name} description={data.description}>
+    <Layout title={`${data.name} · ${group?.label ?? data.groupLabel}`} description={metaDescription(data.description)}>
       <DocsShell>
         <PageGrid rail={rail}>
           <ArticleBar

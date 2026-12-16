@@ -1,10 +1,12 @@
 // Página de documento: artículo sobre superficie de lectura (barra con anterior/siguiente y «Copiar página»,
 // migas, título, entradilla, metadatos y cuerpo) y rail con el índice de la página.
+import Head from "@docusaurus/Head";
 import { useDoc } from "@docusaurus/plugin-content-docs/client";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import MDXContent from "@theme/MDXContent";
 import type { ReactNode } from "react";
 import { CopyPage } from "../../../components/CopyPage";
+import { metaDescription } from "../../../components/Seo";
 import { ArticleBar, Crumbs, Pager, PageGrid, RailCard } from "../../../components/Shell";
 import { Toc } from "../../../components/Toc";
 import { useSiteData, useZudocs } from "../../../site";
@@ -40,8 +42,17 @@ export default function DocItemLayout({ children }: { children: ReactNode }) {
       </RailCard>
     </>
   );
+  // Docusaurus toma la descripción del front matter o de la entradilla tal cual: aquí se limpia y se recorta como
+  // la de las páginas de componente (sustituye a la de DocItem/Metadata, que va antes).
+  const description = metaDescription(metadata.description);
   return (
     <PageGrid rail={rail}>
+      {description ? (
+        <Head>
+          <meta name="description" content={description} />
+          <meta property="og:description" content={description} />
+        </Head>
+      ) : null}
       <ArticleBar previous={metadata.previous} next={metadata.next} section={area?.label} here={metadata.title} actions={<CopyPage />} />
       <Crumbs items={crumbs} />
       {/* <article>: el buscador local indexa el título y las secciones que encuentra dentro de él. */}

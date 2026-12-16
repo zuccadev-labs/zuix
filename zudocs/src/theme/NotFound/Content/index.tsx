@@ -2,6 +2,7 @@
 import Link from "@docusaurus/Link";
 import Translate from "@docusaurus/Translate";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
+import { NoIndex } from "../../../components/Seo";
 import { useZudocs } from "../../../site";
 
 export default function NotFoundContent() {
@@ -9,6 +10,7 @@ export default function NotFoundContent() {
   const firstArea = site.docs.areas[0]?.id;
   return (
     <main className="zd-container zd-notfound">
+      <NoIndex />
       <div className="zd-notfound__card zd-glass">
         <span className="zd-notfound__code" aria-hidden="true">
           404

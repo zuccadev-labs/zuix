@@ -341,6 +341,7 @@ mal escrito no rompe el build: la página muestra el error de Mermaid en su luga
 | [Tokens](/tokens) | Tokens de la marca activa, en vivo. Opcional: `pages.tokens` |
 | Buscador | Índice local de toda la documentación |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` | Generados en cada build |
+| Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./17-seo.md#un-sitio-de-documentación-con-zudocs) |
 
 ### Estilo
 
