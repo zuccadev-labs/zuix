@@ -334,4 +334,22 @@ export default async function ({ page, test, ok }) {
     const [notes] = await Promise.all([page.waitForEvent("download"), txt.locator("[data-z-download]").click()]);
     ok(notes.suggestedFilename() === "notes.txt", notes.suggestedFilename());
   });
+
+  await test("Sin React: data-z-download con data-href solo abre URL de descarga; javascript: no se sigue ni emite z:download", async () => {
+    const box = await inject(
+      `<button type="button" class="z-btn z-btn--secondary" data-size="md" data-z-download data-href="java&#9;script:window.__w7pwned=1" data-file-name="x.txt">Bad</button>
+<button type="button" class="z-btn z-btn--secondary" data-size="md" data-z-download data-href="data:text/plain,hola" data-file-name="../../hola.txt">Good</button>`,
+    );
+    await page.evaluate(() => {
+      window.__w7dl = [];
+      document.addEventListener("z:download", (event) => window.__w7dl.push(event.detail.name));
+    });
+    await box.getByRole("button", { name: "Bad" }).click();
+    await page.waitForTimeout(150);
+    const [good] = await Promise.all([page.waitForEvent("download"), box.getByRole("button", { name: "Good" }).click()]);
+    const state = await page.evaluate(() => ({ pwned: window.__w7pwned, events: window.__w7dl }));
+    ok(state.pwned === undefined, "data-href con javascript: se ejecutó");
+    ok(state.events.length === 1, `z:download debe emitirse solo para la URL válida: ${JSON.stringify(state.events)}`);
+    ok(!/[\\/]/.test(good.suggestedFilename()), `el nombre conserva separadores de ruta: ${good.suggestedFilename()}`);
+  });
 }

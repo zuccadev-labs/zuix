@@ -77,7 +77,9 @@ export function firstSentence(text: string, max = 140): string {
   const plain = text
     .replace(/```[\s\S]*?(```|$)/g, " ")
     .replace(/[*_~`#>]+/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    // Sin `[` dentro del texto ni `(` dentro del destino: cada intento se detiene en el siguiente y el coste es lineal
+    // (con `[^\]]*` un texto con miles de `[` sin cerrar tardaba en cuadrático).
+    .replace(/\[([^[\]]*)\]\([^()]*\)/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
   const m = /^(.+?[.!?])(\s|$)/.exec(plain);

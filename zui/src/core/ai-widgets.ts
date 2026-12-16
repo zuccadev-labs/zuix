@@ -22,6 +22,7 @@ import {
 import { announce } from "./announcer";
 import { avatarNode } from "./chat-tree";
 import { copyText } from "./clipboard";
+import { downloadBlob } from "./download";
 import { tokenize } from "./code-tokens";
 import { codeViewerWidget } from "./code-viewer-widget";
 import { domainOf, safeHref } from "./linkify";
@@ -1773,13 +1774,8 @@ export const artifactWidget: Widget<ArtifactProps, ArtifactConfig, ArtifactState
       }
       if (target.closest(".z-artifact__download") && v && c.downloadName) {
         host.emit("download", { name: c.downloadName, code: v.code });
-        const blob = new Blob([v.code], { type: "text/plain;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = root.ownerDocument.createElement("a");
-        a.href = url;
-        a.download = c.downloadName;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        // Como texto plano y con el nombre saneado (sin rutas ni caracteres de control), por el mismo camino que DownloadTrigger.
+        downloadBlob(new Blob([v.code], { type: "text/plain;charset=utf-8" }), c.downloadName, root.ownerDocument);
         return;
       }
       if (target.closest(".z-artifact__close")) host.emit("close", {});

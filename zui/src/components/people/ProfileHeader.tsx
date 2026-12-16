@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
+import { safeLinkHref } from "../../core/linkify";
 import { presenceOf, type PresenceStatus } from "../../core/user-presence";
 import { cx } from "../../cx";
 import { Avatar } from "../data/Avatar";
@@ -95,7 +96,7 @@ export function ProfileHeader({
             {meta.map((m) => (
               <li key={m.label} className="z-profile-header__meta-item">
                 <Icon name={m.icon} size={14} />
-                {m.href ? <a href={m.href}>{m.label}</a> : <span>{m.label}</span>}
+                {safeLinkHref(m.href) ? <a href={safeLinkHref(m.href)!}>{m.label}</a> : <span>{m.label}</span>}
               </li>
             ))}
           </ul>

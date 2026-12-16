@@ -181,8 +181,8 @@ export function setup(on: Listen): void {
     if (!el || !inDom(el) || el.matches(":disabled, [aria-busy='true']")) return;
     const name = el.dataset.fileName ?? "download";
     if (el.dataset.href) {
-      downloadUrl(el.dataset.href, name);
-      el.dispatchEvent(new CustomEvent("z:download", { bubbles: true, detail: { name } }));
+      // Una URL con un esquema que no es de descarga (`javascript:`) no se abre ni anuncia la descarga.
+      if (downloadUrl(el.dataset.href, name)) el.dispatchEvent(new CustomEvent("z:download", { bubbles: true, detail: { name } }));
       return;
     }
     const target = byRef(el.dataset.zDownload ?? "");

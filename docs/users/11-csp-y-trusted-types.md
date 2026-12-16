@@ -5,7 +5,9 @@ con los datos que recibe.
 
 ## Qué política admite
 
-El modo sin framework se prueba en cada cambio con esta política, sin ninguna violación:
+El modo sin framework se prueba en cada cambio con esta política, sin ninguna violación: `zui/dom` con sus avisos,
+calendarios y vistas previas, y además cada ejemplo del contrato de `zui` y de `zout` que no trae atributo `style` ni
+script propio, cargados juntos con `zout/dom` y `<z-icon>`:
 
 ```
 Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:;
@@ -51,7 +53,22 @@ No hace falta `'allow-duplicates'`.
   `data-raster`, `data-z-shell`) se resuelven por id. Un valor que no es un id válido no hace nada: no lanza
   ni se interpreta como selector arbitrario.
 - **`iconSvg()` escapa lo que interpola** y reduce `variant` a `outline` o `solid`.
+- **Las descargas solo abren URL de descarga.** `DownloadTrigger href`, `data-z-download` con `data-href` y
+  `downloadUrl()` admiten una ruta relativa, http(s), `blob:` o `data:`. Un `javascript:` no se abre: `downloadUrl()`
+  devuelve `false`, `DownloadTrigger` llama a `onError` y el modo sin framework no emite `z:download`. El nombre del
+  archivo pierde separadores de ruta y caracteres de control.
 - **React.** Los componentes no insertan HTML a partir de props.
+
+- **Los enlaces que llegan como dato se filtran.** El `href` de un aviso de `NotificationCenter` y su
+  `viewAllHref`, el de un elemento de `ActivityFeed`, el de los enlaces de `ProfileHeader` y el de una fila de
+  `BarList` admiten una ruta de la aplicación, http(s), mailto o tel. Con otro esquema (`javascript:`, `data:`) el
+  texto se pinta sin enlace. Los avatares de `MemberList`, `Kanban` y `Stories` sin framework pasan el mismo filtro
+  que las imágenes del chat.
+- **Markdown en tiempo lineal.** Títulos, filas separadoras de tabla y enlaces se leen sin expresiones que se
+  disparen con entradas hostiles: un texto de un modelo o de un usuario no bloquea la página.
+- **El catálogo del editor es código.** El marcado de los `presets` de `catalog.json` se inserta tal cual, por la
+  política `zuix-zui`. Si tu aplicación carga un catálogo de un origen que no controlas, ese origen puede inyectar
+  marcado en la página.
 
 Lo que la suite no puede hacer por la aplicación: si tu plantilla de servidor escribe datos de un usuario
 dentro del marcado del contrato sin escaparlos, eso es una inyección en tu plantilla, no en zuix.

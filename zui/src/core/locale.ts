@@ -132,8 +132,10 @@ const isGroup = (v: unknown): v is Messages => typeof v === "object" && v !== nu
 function deepMerge<T>(base: T, over: Messages): T {
   const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
   for (const [k, v] of Object.entries(over)) {
+    // Solo claves propias que existen en inglés y con la misma forma: un paquete desfasado no cuela claves nuevas, y
+    // `__proto__` o `constructor` (heredadas, no propias) no llegan a asignarse.
+    if (!Object.hasOwn(out, k)) continue;
     const b = out[k];
-    // Solo claves que existen en inglés y con la misma forma: un paquete desfasado no cuela claves nuevas.
     if (b === undefined) continue;
     if (Array.isArray(b) && typeof v === "object" && v !== null) {
       const list = v as unknown as Record<number, unknown>;
