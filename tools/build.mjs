@@ -116,10 +116,26 @@ function main() {
       const dep = Object.keys(pkg.dependencies).find((d) => spec === d || spec.startsWith(`${d}/`));
       if (!dep) return false;
       const target = JSON.parse(readFileSync(join(root, dep.replace(/^@zuccadev-labs\/zuix-/, ""), "package.json"), "utf8"));
-      return `.${spec.slice(dep.length)}` in (target.publishConfig?.exports ?? target.exports);
+      const sub = `.${spec.slice(dep.length)}`;
+      const keys = Object.keys(target.publishConfig?.exports ?? target.exports);
+      // Una entrada con comodín (`./styles/components/*`) publica todo lo que encaja con ella.
+      return keys.some((k) => k === sub || (k.endsWith("*") && sub.startsWith(k.slice(0, -1))));
     };
     let entries = 0;
+    let wildcardSheets = 0;
     for (const [key, value] of Object.entries(pkg.exports)) {
+      // Comodín de hojas (`./styles/components/*`): la carpeta existe y cada hoja importa una entrada publicada.
+      if (typeof value === "string" && value.endsWith("/*")) {
+        const folder = join(dir, value.slice(0, -2));
+        const sheets = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith(".css")) : [];
+        if (!sheets.length) fail(`suite: exports["${key}"] apunta a ${value}, que está vacía o no existe`);
+        for (const f of sheets) {
+          const rel = `${value.slice(2, -2)}/${f}`;
+          for (const s of specs(rel)) if (!published(s)) fail(`suite/${rel}: "${s}" no es una entrada publicada`);
+        }
+        wildcardSheets += sheets.length;
+        continue;
+      }
       const files = typeof value === "string" ? [value] : Object.values(value);
       for (const f of files) if (!existsSync(join(dir, f))) fail(`suite: exports["${key}"] apunta a ${f}, que no existe`);
       if (typeof value === "string") {
@@ -135,7 +151,7 @@ function main() {
       entries += 1;
     }
     console.log(
-      `✓ suite · ${entries} entradas de JavaScript con declaraciones y ${Object.values(pkg.exports).filter((v) => typeof v === "string" && v.endsWith(".css")).length} hojas, todas sobre entradas publicadas`,
+      `✓ suite · ${entries} entradas de JavaScript con declaraciones, ${Object.values(pkg.exports).filter((v) => typeof v === "string" && v.endsWith(".css")).length} hojas y ${wildcardSheets} por componente, todas sobre entradas publicadas`,
     );
   }
 }

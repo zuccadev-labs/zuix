@@ -175,6 +175,7 @@
     "./docusaurus.css": "./docusaurus.css",
     "./styles.css": "./styles.css",
     "./styles.compat.css": "./styles.compat.css",
+    "./styles/components/*": "./styles/components/*",
     "./zui/locales/en": {
       "types": "./zui-locales-en.d.ts",
       "default": "./zui-locales-en.js"
@@ -221,6 +222,7 @@
     "*.js",
     "*.d.ts",
     "*.css",
+    "styles/components/*.css",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"

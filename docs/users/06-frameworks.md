@@ -128,6 +128,15 @@ del paquete:
 <link rel="stylesheet" href="/node_modules/@zuccadev-labs/zuix-zui/dist/styles/components/date-picker.css">
 ```
 
+Quien usa el paraguas tiene las mismas hojas en `@zuccadev-labs/zuix/styles/components/<componente>.css`. Cada una
+importa la de `zui`, así que mezclar las dos rutas no carga nada dos veces:
+
+```js
+import "@zuccadev-labs/zuix/tokens.css";
+import "@zuccadev-labs/zuix/styles/components/button.css";
+import "@zuccadev-labs/zuix/styles/components/date-picker.css";
+```
+
 Las hojas por componente no tienen fuente propia: `pnpm dist` las genera regla a regla a partir de las hojas por
 familia, y cada regla va a la hoja del componente cuya clase nombra (el manifiesto dice qué clases son de quién).
 Algunas piezas que pintan varios componentes sin un dueño claro tienen una hoja compartida con el nombre del

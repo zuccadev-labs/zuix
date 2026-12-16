@@ -24,6 +24,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = join(root, "zui");
 const styles = join(pkg, "src/styles");
 const OUT = join(pkg, "dist/styles/components");
+// El paraguas (@zuccadev-labs/zuix) reexporta cada hoja con una de una línea que la importa del paquete zui.
+const SUITE_OUT = join(root, "suite/styles/components");
 // Hojas comunes: sus clases sin dueño (`z-liquid`, `z-solid`, `z-sr-only`) son utilidades y se quedan en base.css.
 const BASE_FILES = ["material.css", "base.css", "native.css"];
 const posix = (p) => p.split(sep).join("/");
@@ -557,14 +559,23 @@ export function generate() {
   return { sheets: out, list, deps, owner, shared: sharedSheets };
 }
 
-/** Escribe zui/dist/styles/components/. Devuelve el número de hojas y su tamaño total. */
+/**
+ * Escribe zui/dist/styles/components/ y sus reexportaciones en suite/styles/components/. Devuelve el número de hojas y
+ * su tamaño total.
+ */
 export function writeComponentStyles() {
   const { sheets } = generate();
-  rmSync(OUT, { recursive: true, force: true });
-  mkdirSync(OUT, { recursive: true });
+  for (const dir of [OUT, SUITE_OUT]) {
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+  }
   let bytes = 0;
   for (const [file, css] of sheets) {
     writeFileSync(join(OUT, file), css);
+    writeFileSync(
+      join(SUITE_OUT, file),
+      `/* GENERADO por tools/component-styles.mjs. No editar. */\n@import "@zuccadev-labs/zuix-zui/styles/components/${file}";\n`,
+    );
     bytes += Buffer.byteLength(css);
   }
   return { count: sheets.size, bytes, dir: posix(relative(root, OUT)) };

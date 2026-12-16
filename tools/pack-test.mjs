@@ -454,7 +454,8 @@ process.exit(0);
       "src/components.tsx": `import "@zuccadev-labs/zuix-tokens/tokens.css";
 import "@zuccadev-labs/zuix-zui/styles/components/button.css";
 import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";
-import "@zuccadev-labs/zuix-zui/styles/components/badge.css";
+// Una por el paraguas: @zuccadev-labs/zuix reexporta las mismas hojas.
+import "@zuccadev-labs/zuix/styles/components/badge.css";
 import { createRoot } from "react-dom/client";
 import { Badge, Button, DatePicker } from "@zuccadev-labs/zuix-zui";
 

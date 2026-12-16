@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Las hojas por componente de zui también por el paraguas: `@zuccadev-labs/zuix/styles/components/<componente>.css`
+  (`button.css`, `date-picker.css`…). Cada una importa la de `@zuccadev-labs/zuix-zui`, así que una aplicación que
+  usa el paraguas puede cargar solo lo que pinta sin pasar a los paquetes sueltos. Con `tokens.css` en lugar de
+  `styles.css`.
+
 ## [0.6.0] - 2026-12-16
 
 ### Añadido

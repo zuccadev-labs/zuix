@@ -6,6 +6,8 @@ build
 tests/browser/shots/
 .tmp/
 dist
+# Reexportaciones de las hojas por componente en el paraguas: las genera tools/component-styles.mjs.
+suite/styles/
 tests/html/shots/
 __pycache__/
 *.pyc
