@@ -39,6 +39,39 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
       },
     },
     {
+      // Plegada y quieta, la barra no vuelve a medirse sola. Medir quita y repone `popover` en el menú: si el estilo con
+      // la lista en `display: contents` se calcula midiendo y el siguiente ya sin `data-measuring`, arranca la
+      // transición `display` del cajón (de contents a none), la lista ocupa sitio, el observador mide otra vez y así
+      // sin parar (unas 11 veces por segundo en 0.6.0, con el cajón cerrado pintado en línea).
+      name: "Navbar: plegada y sin cambios no vuelve a medirse en bucle ni anima el cajón cerrado (React)",
+      async run({ open }) {
+        const page = await screen(open, { width: 390, height: 800 });
+        const nav = `${t("s-navbar")} .z-navbar`;
+        await poll(async () => (await page.locator(nav).getAttribute("data-collapsed")) !== null, "plegado a 390");
+        await page.waitForTimeout(1000);
+        const { measures, running, shown } = await page.locator(nav).evaluate(async (header) => {
+          let measures = 0;
+          const mo = new MutationObserver((records) => {
+            for (const r of records) if (r.oldValue === null) measures++;
+          });
+          // Medir pone y quita `data-measuring` en la misma tarea: se cuenta cada vez que se pone.
+          mo.observe(header, { attributes: true, attributeFilter: ["data-measuring"], attributeOldValue: true });
+          let running = 0;
+          const menu = header.querySelector(".z-navbar__menu");
+          const end = performance.now() + 1500;
+          while (performance.now() < end) {
+            await new Promise((r) => requestAnimationFrame(r));
+            if (menu?.getAnimations().length) running++;
+          }
+          mo.disconnect();
+          return { measures, running, shown: menu ? getComputedStyle(menu).display : "" };
+        });
+        assert(measures <= 1, `se midió ${measures} veces en 1,5 s sin cambiar nada`);
+        assert(running === 0, `el cajón cerrado estuvo animándose en ${running} fotogramas`);
+        assert(shown === "none", `el cajón cerrado se pinta con display: ${shown}`);
+      },
+    },
+    {
       // En fila, la lista es `display: contents` y no tiene caja que observar: un cambio de contenido sin cambio de ancho
       // (una fuente que llega tarde, acciones que se cargan después) tiene que volver a medir la barra.
       name: "Navbar: vuelve a medir cuando el contenido crece o mengua sin cambiar el ancho (React)",
