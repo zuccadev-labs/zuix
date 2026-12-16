@@ -222,6 +222,14 @@ export function ContentScreen() {
             <p className="app-muted">
               Went to: <output data-testid="c-breadcrumb-value">{crumb}</output>
             </p>
+            <div data-testid="c-breadcrumb-links">
+              <Breadcrumb
+                maxItems={3}
+                items={["Home", "Workspace", "Projects", "Atlas", "Settings"].map((label, i, all) =>
+                  i === all.length - 1 ? { label } : { label, href: `?crumb=${label.toLowerCase()}` },
+                )}
+              />
+            </div>
           </Card>
           <Card className="app-demo">
             <CardHeader title="Stepper" subtitle="Panels, icons and loading" />

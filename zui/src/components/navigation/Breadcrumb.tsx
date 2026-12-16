@@ -59,14 +59,13 @@ export function Breadcrumb({
             <Icon name="ellipsis-horizontal" size={14} />
           </button>
         }
+        // Una miga con `href` y sin `onClick` es un enlace real también dentro del menú: un buscador la sigue y
+        // Ctrl o ⌘ + clic la abre en otra pestaña. Con `onClick`, manda la aplicación, como en las migas visibles.
         items={hidden.map((item, i) => ({
           id: `crumb-${before + i}`,
           label: item.label,
           icon: item.icon,
-          onSelect: () => {
-            if (item.onClick) item.onClick();
-            else if (item.href) window.location.assign(item.href);
-          },
+          ...(item.onClick ? { onSelect: item.onClick } : item.href ? { href: item.href } : {}),
         }))}
       />
       {sep}

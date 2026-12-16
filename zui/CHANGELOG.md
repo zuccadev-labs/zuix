@@ -137,6 +137,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   contenedor con `height: 100%`, aunque la caja fuera mayor, y la aplicación tenía que darle una altura. Ahora lleva
   `block-size: 100%` y `flex: 1 1 auto`; sin altura definida en el contenedor sigue midiendo la mínima, que sale del
   token `--z-node-canvas-min-height`.
+- `Breadcrumb` colapsado: una miga del menú «…» con `href` y sin `onClick` es un enlace real (`<a href>`); Ctrl o ⌘ +
+  clic la abre en otra pestaña y se puede copiar. Antes era un botón que navegaba con `location.assign`. Con
+  `onClick`, sigue siendo un botón que llama a la aplicación. El menú se pinta al abrirse, así que en el HTML del
+  servidor solo están las migas visibles; el contrato sin framework ya llevaba los enlaces en el menú.
 - `Calendar` sin framework: en una página con varios calendarios, un clic en un día podía perderse. Las opciones de
   un calendario (`setCalendarOptions`, que también usan `SlotPicker` y las piezas de agenda al pintarse) obligaban a
   todos los demás a rehacer su rejilla en el siguiente pintado. Ese pintado llega con el foco, al pulsar, y el día bajo
