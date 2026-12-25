@@ -35,6 +35,7 @@ import {
   Field,
   IconButton,
   Input,
+  Link,
   Kbd,
   Menu,
   Meter,
@@ -82,7 +83,7 @@ export function useDemos(): Record<string, ReactNode> {
   const [picked, setPicked] = useState<string[]>(["a"]);
   const [touring, setTouring] = useState(false);
   const [snap, setSnap] = useState(1);
-  const dnsField = useRef<HTMLInputElement | null>(null);
+  const dnsField = useRef<HTMLSpanElement | null>(null);
   // Los enlaces de las demos son <a> normales: llevan el baseUrl del sitio a mano.
   const home = useBaseUrl("/");
   const here = useBaseUrl("/components");
@@ -97,7 +98,7 @@ export function useDemos(): Record<string, ReactNode> {
     HoverCard: (
       <p>
         Reviewed by{" "}
-        <HoverCard arrow trigger={<a href={home}>@ana</a>}>
+        <HoverCard arrow trigger={<Link href={home}>@ana</Link>}>
           <span className="zd-demo-card">
             <Avatar name="Ana Ruiz" size="md" />
             <strong>Ana Ruiz</strong>
@@ -449,7 +450,9 @@ export function useDemos(): Record<string, ReactNode> {
         <Popover trigger={<Button>Usage</Button>} label="Usage details" width={280}>
           <p>1,204 requests this month.</p>
         </Popover>
-        <Input ref={dnsField} aria-label="Domain" defaultValue="zuix.dev" />
+        <span ref={dnsField}>
+          <Input aria-label="Domain" defaultValue="zuix.dev" />
+        </span>
         <Popover
           label="DNS help"
           anchor={dnsField}
@@ -617,10 +620,10 @@ export function useDemos(): Record<string, ReactNode> {
       <div className="zd-split-demo">
         <SplitPane defaultSizes={[0.6, 0.4]}>
           <Pane header="Editor" focused>
-            Left
+            <div style={{ padding: "var(--z-space-3)" }}>export const answer = 42;</div>
           </Pane>
           <Pane header="Preview" focused={false}>
-            Right
+            <div style={{ padding: "var(--z-space-3)" }}>42</div>
           </Pane>
         </SplitPane>
       </div>

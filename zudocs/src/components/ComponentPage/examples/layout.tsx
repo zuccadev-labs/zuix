@@ -273,7 +273,7 @@ export const layout: Record<string, ExampleDemos> = {
             <pre className="zd-pane-code">{`export function Hello() {\n  return <p>Hello</p>;\n}`}</pre>
           </Pane>
           <Pane header="Preview" focused={false}>
-            <p>Hello</p>
+            <p style={{ margin: 0, padding: "var(--z-space-3)" }}>Hello</p>
           </Pane>
         </SplitPane>
       </Frame>

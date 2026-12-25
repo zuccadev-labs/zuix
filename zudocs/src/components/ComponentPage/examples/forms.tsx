@@ -337,7 +337,7 @@ export const forms: Record<string, ExampleDemos> = {
         options={[
           { value: "list", label: "List", icon: "list-bullet" },
           { value: "grid", label: "Grid", icon: "squares-2x2" },
-          { value: "board", label: "Board", disabled: true },
+          { value: "board", label: "Board", icon: "view-columns", disabled: true },
         ]}
       />
     ),

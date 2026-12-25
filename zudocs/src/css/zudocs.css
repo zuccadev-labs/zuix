@@ -1424,32 +1424,55 @@ a[class*="skipToContent"]:focus {
 .zd-preview > :not(.zd-preview__stage) {
   max-inline-size: 100%;
 }
-/* El escenario ocupa el ancho de la vista previa y centra lo que lleva: un ejemplo con `width: 100%` (Slider,
-   Shell, Progress) se mide contra ese ancho y no contra un contenedor ajustado a su contenido, donde sería 0. */
+/* El escenario es una página en pequeño: lo que es bloque (tarjetas, campos, cabeceras) llena el ancho y lo que va en
+   línea (botones, insignias) mide su contenido y se centra. Con una fila flexible, un bloque se encogía a su contenido:
+   ChatHeader perdía el nombre y Stories salía de 90 px. */
 .zd-preview__stage {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--z-space-3);
   justify-self: stretch;
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
+  text-align: center;
+}
+.zd-preview__stage > * {
+  /* Con su margen, lo que pide `width: 100%` sigue dentro y centrado. */
+  max-inline-size: calc(100% - var(--z-space-3));
+  margin: calc(var(--z-space-3) / 2) auto;
+  vertical-align: middle;
+}
+/* Lo que va en línea lleva además su separación a los lados. */
+.zd-preview__stage > :is(a, button, img, input, kbd, label, span, svg, time, [role="group"], [role="toolbar"], [role="img"]) {
+  margin-inline: calc(var(--z-space-3) / 2);
+}
+/* Una frase de ejemplo va centrada, como un botón; el resto se lee desde el inicio, salvo lo que el componente centra. */
+.zd-preview__stage > :not(p, .z-empty, .z-upload, .z-landing-hero, .z-persona[data-orientation="vertical"], [data-variant="centered"]) {
+  text-align: start;
+}
+/* Una fila suelta de piezas (chips, anillos, FAB) se centra como una sola. */
+.zd-preview__stage > div:not([class])[style*="flex"]:not([style*="column"]) {
+  justify-content: center;
+}
+/* Lo que se coloca sobre toda la ventana o sobre un lienzo se queda en su vista previa: a pantalla completa, el velo de
+   LoadingOverlay tapaba la página de documentación entera. */
+.zd-preview__stage:has(> :is(.z-loading-overlay, .z-node-controls, .z-node-minimap)) {
+  contain: layout;
+  min-block-size: 260px;
 }
 .zd-preview[data-column] {
   place-items: stretch;
   align-content: center;
 }
 .zd-preview[data-column] > .zd-preview__stage {
+  display: flex;
   flex-direction: column;
-  flex-wrap: nowrap;
+  gap: var(--z-space-3);
   align-items: stretch;
   inline-size: min(100%, 560px);
   justify-self: center;
 }
-.zd-preview__stage > * {
+.zd-preview[data-column] > .zd-preview__stage > * {
   max-inline-size: 100%;
+  margin: 0;
 }
 /* En columna se estira lo que llena el ancho (campos, tablas); lo que mide su contenido (Calendar) va centrado. */
 .zd-preview[data-column] > .zd-preview__stage > .z-calendar {
@@ -1501,15 +1524,9 @@ a[class*="skipToContent"]:focus {
     all: revert;
   }
 }
-/* En un teléfono el escenario apila en columna, en una sola línea. Con `wrap`, una columna es un contenedor de varias
-   líneas: el navegador mide la altura de cada pieza con su ancho ajustado al contenido antes de estirarla, y lo que
-   se mide por su ancho (el visor 9:16 de Stories) salía con la altura de un visor de 118 px y se cortaba. */
-@container (max-width: 520px) {
-  .zd-preview__stage {
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-  }
+/* Un botón mide su contenido: en columna va centrado, no estirado de lado a lado. */
+.zd-preview__stage > :is(.z-btn, .z-fab, .z-split-button):not([data-block]) {
+  align-self: center;
 }
 /* Tabla de props. Ancha, una tabla; por debajo del ancho que piden sus cuatro columnas cada prop pasa a una
    tarjeta (nombre y tipo arriba, valor por defecto, descripción debajo) en vez de partir el tipo letra a letra y
@@ -2667,6 +2684,13 @@ a[class*="skipToContent"]:focus {
   line-height: var(--z-leading-tight);
   letter-spacing: var(--z-tracking-display);
 }
+/* El campo empieza donde el título: la rejilla de Infima le metía su relleno. */
+.container:has(> .row input[class*="searchQueryInput"]) > .row {
+  margin-inline: 0;
+}
+.container > .row > .col:has(> input[class*="searchQueryInput"]) {
+  padding-inline: 0;
+}
 input[class*="searchQueryInput"],
 select[class*="searchContextInput"] {
   box-sizing: border-box;
@@ -3034,6 +3058,7 @@ mark[data-markjs] {
 }
 .zd-pane-code {
   margin: 0;
+  padding: var(--z-space-3);
   font-family: var(--z-font-mono);
   font-size: var(--z-text-small);
   white-space: pre-wrap;

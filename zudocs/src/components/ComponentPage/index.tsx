@@ -11,6 +11,7 @@ import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { useSiteData, useZudocs } from "../../site";
 import { CopyPage } from "../CopyPage";
 import { PackageInstall } from "../PackageInstall";
+import { InlineCode } from "../InlineCode";
 import { metaDescription } from "../Seo";
 import { ArticleBar, Crumbs, DocsShell, Pager, PageGrid, RailCard } from "../Shell";
 import { Fragment, useEffect, useRef } from "react";
@@ -231,7 +232,9 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
           />
           <div className="zd-markdown">
             <h1 className="zd-h1--component">{data.name}</h1>
-            <p className="zd-lead">{data.description}</p>
+            <p className="zd-lead">
+              <InlineCode text={data.description} />
+            </p>
             <ul className="zd-chips" aria-label="Enlaces">
               {data.apg ? (
                 <li>
@@ -357,7 +360,9 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
                               <code className="zd-props__default">{breakable(JSON.stringify(p.default))}</code>
                             )}
                           </td>
-                          <td className="zd-props__desc">{p.description ?? ""}</td>
+                          <td className="zd-props__desc">
+                            <InlineCode text={p.description} />
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -379,7 +384,9 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
                 <Heading as="h2" id="accesibilidad">
                   Accesibilidad
                 </Heading>
-                <p>{data.a11y}</p>
+                <p>
+                  <InlineCode text={data.a11y} />
+                </p>
                 {data.keyboard.length ? (
                   <>
                     <Heading as="h3" id="teclado">
@@ -429,7 +436,9 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
                     <li key={r.name}>
                       <Link className="zd-card" to={r.path}>
                         <span className="zd-card__title">{r.name}</span>
-                        <span className="zd-card__text">{r.description}</span>
+                        <span className="zd-card__text">
+                          <InlineCode text={r.description} />
+                        </span>
                       </Link>
                     </li>
                   ))}
