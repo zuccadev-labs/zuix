@@ -94,7 +94,16 @@ export default async function ({ page, test, ok }) {
         const hit = lines.some((l) => l.left < meta.right && l.right > meta.left && l.top < meta.bottom && l.bottom > meta.top);
         const last = lines.at(-1);
         // La hora va en el lado donde acaba el texto: con texto en inglés, a la derecha de la última línea.
-        return { hit, endSide: getComputedStyle(text).direction === "ltr" ? meta.left >= last.right - 1 : meta.right <= last.left + 1 };
+        // Si no cabe junto a ella, baja a la línea siguiente y se pega a ese mismo lado de la caja.
+        const box = text.getBoundingClientRect();
+        const below = meta.top >= last.bottom - 1;
+        const ltr = getComputedStyle(text).direction === "ltr";
+        const endSide = below
+          ? Math.abs(ltr ? box.right - meta.right : meta.left - box.left) <= 1
+          : ltr
+            ? meta.left >= last.right - 1
+            : meta.right <= last.left + 1;
+        return { hit, endSide };
       }),
     );
     ok(overlaps.length === 2 && overlaps.every((o) => !o.hit), `la hora no tapa el texto: ${JSON.stringify(overlaps)}`);
