@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.2] - 2026-12-25
+
 ### Cambiado
 
 - 14 iconos se ven del tamaño de los demás, con el mismo grosor de trazo: `play`, `pause`, `stop`, `plus`, `minus`,
@@ -13,9 +15,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   dibujos propios que sustituyen a los de Dazicon, con los mismos nombres. Si los ampliabas por tu cuenta, quita la
   ampliación. Lo pidió zutool.
 
-## [0.6.2] - 2026-12-25
+### Corregido
 
-Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
+- `arrow-top-right-on-square` y `arrow-top-left-on-square` tenían el dibujo cruzado: el icono de enlace externo apuntaba
+  a la izquierda. Ahora cada uno apunta a donde dice su nombre. Si usabas uno por el dibujo del otro, cámbialo.
 
 ## [0.6.1] - 2026-12-16
 

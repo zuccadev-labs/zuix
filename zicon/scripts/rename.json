@@ -48,6 +48,8 @@
   },
   "names": {
     "arrow__long_right": "arrow-long-right",
+    "arrow_top_left_on_square": "arrow-top-right-on-square",
+    "arrow_top_right_on_square": "arrow-top-left-on-square",
     "arrowa_pointing_in": "arrows-pointing-in",
     "arrow_turn_down_left": "arrow-uturn-down-left",
     "arrow_turn_down_right": "arrow-uturn-down-right",
