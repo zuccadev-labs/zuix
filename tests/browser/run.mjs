@@ -3,6 +3,7 @@
 // Uso: node tests/browser/run.mjs [filtro…] [--headed] [--repeat=N]      BROWSER=chromium|firefox|webkit|all (por defecto chromium)
 //   REACT=18 sirve la misma aplicación con React 18 (examples/react18) en vez de React 19; capturas en shots/react18-<navegador>/.
 //   --repeat=N ejecuta N veces cada caso elegido (para medir un caso inestable: el objetivo es N de N).
+//   ZUIX_CPU=8 frena la CPU de Chromium ocho veces (para medir en local lo que falla con un runner cargado).
 //   NO_WEBGL=1 lanza los motores sin WebGL, como el Firefox de los runners de CI (tests/webgl.mjs).
 //   Levanta Vite en un puerto libre y ejecuta los casos de cases.mjs en cada navegador pedido:
 //   chromium es el Chrome del sistema; firefox y webkit son los de Playwright
@@ -225,6 +226,8 @@ function makeContext(engine, baseUrl, record, shots) {
     );
     const page = await context.newPage();
     await shiftClock(page);
+    if (process.env.ZUIX_CPU && browserName === "chromium")
+      await (await context.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: Number(process.env.ZUIX_CPU) });
     if (popover === "none" || popover === "polyfill") await page.addInitScript(removePopoverApi);
     if (popover === "polyfill") await page.addInitScript(fakePopoverPolyfill);
     if (reducedTransparency && browserName === "chromium") {

@@ -407,19 +407,29 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
           `${selector} debe declarar touch-action: none`,
         );
       const width = (selector) => tp.locator(selector).evaluate((el) => Math.round(el.getBoundingClientRect().width));
+      // El último movimiento se aplica en el fotograma siguiente: se espera a la medida, no se lee al instante.
+      const reaches = async (measure, expected, message, slack = 0) => {
+        const end = Date.now() + 3000;
+        let value = await measure();
+        while (Math.abs(value - expected) > slack && Date.now() < end) {
+          await tp.waitForTimeout(40);
+          value = await measure();
+        }
+        ok(Math.abs(value - expected) <= slack, `${message}: ${value}, esperado ${expected}`);
+      };
       // ResizeHandle: 240 → 280 con 40 px de arrastre; el dedo se desvía en vertical sin que la página se mueva.
       let b = await boxOf("#resize-demo > .z-resize");
       const scroll = await tp.evaluate(() => scrollY);
       ok((await width("#resize-demo")) === 240, `ancho inicial ${await width("#resize-demo")}`);
       await finger.swipe(mid(b), { x: mid(b).x + 40, y: mid(b).y + 30 });
-      ok((await width("#resize-demo")) === 280, `arrastrar 40 px: ${await width("#resize-demo")}`);
+      await reaches(() => width("#resize-demo"), 280, "arrastrar 40 px");
       ok((await tp.evaluate(() => scrollY)) === scroll, "arrastrar el tirador desplazó la página");
       // Agarrado 14 px a la derecha del tirador (12 px de ancho): la zona táctil ampliada también arrastra.
       if (coarse) {
         b = await boxOf("#resize-demo > .z-resize");
         const grab = { x: b.x + b.width / 2 + 14, y: mid(b).y };
         await finger.swipe(grab, { x: grab.x - 40, y: grab.y });
-        ok((await width("#resize-demo")) === 240, `agarrar por la zona ampliada: ${await width("#resize-demo")}`);
+        await reaches(() => width("#resize-demo"), 240, "agarrar por la zona ampliada");
       }
       // SplitPane en los dos ejes.
       const first = "#split-demo > .z-split__pane:first-child";
@@ -427,7 +437,7 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
       const before = await width(first);
       const grab = coarse ? { x: mid(b).x + 14, y: mid(b).y } : mid(b);
       await finger.swipe(grab, { x: grab.x + 30, y: grab.y });
-      ok(Math.abs((await width(first)) - before - 30) <= 2, `divisor vertical: ${before} → ${await width(first)}`);
+      await reaches(() => width(first), before + 30, "divisor vertical", 2);
       ok(
         await tp.locator("#split-demo > .z-split__divider").evaluate((el) => !el.hasAttribute("data-dragging")),
         "data-dragging no se limpió",
@@ -437,7 +447,7 @@ export default async function ({ page, test, ok, shots, browserName, note, Unver
       const d = await boxOf("#split-demo .z-split[data-direction=column] > .z-split__divider");
       const h = await height();
       await finger.swipe(mid(d), { x: mid(d).x, y: mid(d).y - 30 });
-      ok(Math.abs(h - (await height()) - 30) <= 2, `divisor horizontal: ${h} → ${await height()}`);
+      await reaches(height, h - 30, "divisor horizontal", 2);
       if (!finger.real) note(synthetic);
     });
 

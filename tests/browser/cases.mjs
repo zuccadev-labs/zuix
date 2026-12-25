@@ -975,10 +975,11 @@ export const cases = [
       const { x, y } = await center(page, `${root} .z-carousel__viewport`);
       await drag(page, { x: x + 100, y }, { x: x - 240, y });
       await until(page, (s) => document.querySelector(s)?.textContent !== "0", "el arrastre cambia de slide", index);
+      await atRest("tras el arrastre la tira se ajusta al slide más cercano");
+      // Con la tira en reposo: durante el ajuste el índice aún puede pasar de 1 a 2.
       const after = Number(await text(page, index));
       assert(after >= 1 && after <= 3, `índice tras arrastrar: ${after}`);
       assert((await text(page, t("carousel-css-opened"))) === "none", "el arrastre no debe activar el botón del slide");
-      await atRest("tras el arrastre la tira se ajusta al slide más cercano");
       // Arrastre a la derecha vuelve.
       await drag(page, { x: x - 100, y }, { x: x + 260, y });
       await until(page, ([s, a]) => Number(document.querySelector(s)?.textContent) !== a, "arrastre inverso", [index, after]);
@@ -3820,7 +3821,7 @@ export const cases = [
       await expectText(page, t("agenda-log"), "Release review: 2026-11-19T16:00 → 2026-11-19T17:00");
       // Alargar por el asa del final (visible con la reserva elegida): media hora más.
       await page.locator(booking).click();
-      const handle = await page.locator(`${booking} .z-event__resize`).boundingBox();
+      const handle = await stableBox(page, `${booking} .z-event__resize`);
       assert(handle, "asa de alargar visible");
       const y = handle.y + handle.height / 2;
       await drag(page, { x: handle.x + handle.width / 2, y }, { x: handle.x + handle.width / 2 + hour / 2, y });
