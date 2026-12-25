@@ -69,6 +69,7 @@ renderizarse en el servidor.
 | `important` | `!important` sin un comentario que lo justifique |
 | `zindex` | `z-index` con un número literal en lugar de un token de capa |
 | `px` | Un radio, un tamaño de fuente o un espacio en píxeles donde hay un token |
+| `sides` | `margin` o `padding` con cuatro valores y lados distintos: no se refleja en RTL; se escribe con `-block` e `-inline` |
 
 `--strict` añade una columna informativa con el resto de longitudes en píxeles. El comando acepta rutas:
 sirve para auditar una aplicación que consume la suite.

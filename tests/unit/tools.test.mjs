@@ -325,6 +325,12 @@ describe("tools/audit.mjs", () => {
     const r = css("a { padding: 12px; border: 1px solid; inset: 2px; }");
     assert.deepEqual([r.px, r.size], [[], [1]]);
   });
+  test("sides: cuatro valores con lados distintos; iguales, lógicos o con calc() no cuentan de más", () => {
+    const r = css(
+      "a { padding: 0 var(--z-space-2) 0 calc(var(--z-space-1) + 1px); }\nb { margin: 0 auto 0 auto; }\nc { padding-inline: 1px 2px; padding: 0 1px 2px; }\nd { margin: 0 0 0 auto }",
+    );
+    assert.deepEqual(r.sides, [1, 4]);
+  });
   test("px: los puntos de corte de @media y @container no son medidas del componente", () => {
     const r = css(
       "@media (max-width: 640px) {\n  a { max-width: 320px; }\n}\n@container stage (max-width: 760px) {\n  b { min-height: 54px }\n}",
@@ -350,7 +356,10 @@ describe("tools/audit.mjs", () => {
     assert.ok(report.files > 50);
     assert.deepEqual([report.total.color, report.total.prim, report.total.token, report.total.emoji, report.total.inline], [0, 0, 0, 0, 0]);
     // Las columnas de hoja también bloquean: ningún color con nombre, !important sin motivo, z-index literal ni medida de la escala a mano.
-    assert.deepEqual([report.total.named, report.total.important, report.total.zindex, report.total.px], [0, 0, 0, 0]);
+    assert.deepEqual(
+      [report.total.named, report.total.important, report.total.zindex, report.total.px, report.total.sides],
+      [0, 0, 0, 0, 0],
+    );
     assert.ok(report.justified > 0, "los !important de la suite llevan su motivo");
   });
   test("el script: --strict añade la columna informativa `size`", () => {
