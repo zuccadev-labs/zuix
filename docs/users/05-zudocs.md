@@ -265,14 +265,14 @@ En los dos casos se declara la hoja en `fonts`, con la ruta relativa a la config
 
 Una hoja local se empaqueta con el sitio y sus `url()` relativas se resuelven desde la carpeta de la hoja.
 
-La hoja de zuix carga sus caras con `font-display: optional` y declara una alternativa métrica por fuente
+La hoja de zuix carga sus caras con `font-display: swap` y declara una alternativa métrica por fuente
 («DM Sans Fallback» sobre Arial o Liberation Sans, «JetBrains Mono Fallback» sobre Courier New o Liberation Mono),
 con `size-adjust`, `ascent-override` y `descent-override` medidos en el navegador, detrás de la fuente web en
-`--z-font-sans`, `--z-font-display` y `--z-font-mono`. Si la fuente no llega en el primer momento, la página se
-queda con la alternativa, que ocupa casi lo mismo, y la siguiente visita la tiene en caché: el texto no salta y no
-hace falta precargar nada. Con `swap` y solo las alternativas el salto seguía (CLS 0,05 en una guía, en móvil con
-red lenta): DM Sans es variable en tamaño óptico, ningún `size-adjust` iguala el ancho de cada palabra y algún
-párrafo cortaba la línea en otra. Con `optional`, 0. Con otra tipografía se miden sus valores y se cambian; sin
+`--z-font-sans`, `--z-font-display` y `--z-font-mono`. El texto se pinta enseguida con la alternativa,
+que ocupa casi lo mismo, y pasa a la letra de la marca cuando llega, sin precargar nada. Queda un salto pequeño (CLS
+0,05 en una guía, en móvil con red lenta): DM Sans es variable en tamaño óptico, ningún `size-adjust` iguala el ancho
+de cada palabra y algún párrafo corta la línea en otra. Con `optional` el salto es 0, pero la primera visita se queda
+con la letra del sistema: la probé en la 0.6 y la quité. Con otra tipografía se miden sus valores y se cambian; sin
 ellos, el sitio funciona igual.
 Una URL remota en `fonts` sigue funcionando, pero `verify` avisa.
 

@@ -187,6 +187,10 @@ mediana de 5; el «antes» es de una tanda con antes y después intercalados, el
 | Modal | 2,85 s → 1,62 s | 155 → 54 kB | 0 |
 | Una guía de uso | 2,72 s → 1,79 s | 155 → 60 kB | 0,05 → 0 |
 
+**Corrección (25 de diciembre de 2026).** `optional` dejaba la primera visita entera con la letra del sistema: lo encontró
+la auditoría visual. Las caras vuelven a `swap` y la guía de uso vuelve a CLS 0,05, dentro de lo que se considera bueno
+(menos de 0,1).
+
 Queda para la 0.7, sin tocar:
 
 - `ComponentPage/demos.tsx` es un solo módulo con todas las demos de vista previa: 205 kB con gzip en cada página
