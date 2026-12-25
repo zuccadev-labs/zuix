@@ -125,6 +125,12 @@ describe("hojas de zui", () => {
     assert.ok(importsOf(sheets.get("markdown.css")).includes("citation.css"));
     // citationNode pinta `z-markdown__cite` sin fuente: una pieza de Markdown, no el bloque. No vuelve a markdown.
     assert.ok(!importsOf(sheets.get("citation.css")).includes("markdown.css"));
+    // Quien pinta solo piezas de otro bloque también trae su hoja: sin ella salían sin estilo.
+    assert.ok(importsOf(sheets.get("free-busy.css")).includes("timeline-view.css"));
+    assert.ok(importsOf(sheets.get("habit-calendar.css")).includes("event-calendar.css"));
+    assert.ok(importsOf(sheets.get("quarter-picker.css")).includes("date-picker.css"));
+    for (const sheet of ["cascader.css", "tree-select.css"])
+      for (const dep of ["checkbox.css", "tags-input.css"]) assert.ok(importsOf(sheets.get(sheet)).includes(dep), `${sheet} → ${dep}`);
     // Composer y PromptInput se pintan uno al otro: prompt-input ya trae composer y composer no vuelve.
     assert.ok(importsOf(sheets.get("prompt-input.css")).includes("composer.css"));
     assert.ok(!importsOf(sheets.get("composer.css")).includes("prompt-input.css"));

@@ -350,15 +350,15 @@ function widgetClasses(file, names, seen = new Set()) {
 }
 
 /**
- * Bloques que un texto pinta: clases raíz (`z-citation`, no `z-citation__card` ni `z-btn--primary`) en lo que se
- * asigna como clase (`class:`, `className =`, `classList.add(`). Una clase solo consultada (`classList.contains`) o
- * la pieza interna de otro bloque (`z-markdown__cite`) no hace que el componente pinte ese bloque.
+ * Clases que un texto pinta: raíces (`z-citation`) y piezas internas (`z-timeline__title`), sin modificadores, en lo que
+ * se asigna como clase (`class:`, `className =`, `classList.add(`). Una clase solo consultada (`classList.contains`) no
+ * cuenta.
  */
 function paintedBlocks(text) {
   const out = [];
   for (const m of text.matchAll(/(?:\bclass(?:Name)?\s*[:=]|classList\.(?:add|toggle)\()([^\n]*)/g))
     for (const q of m[1].matchAll(/(["'`])((?:(?!\1).)*)\1/g))
-      for (const token of q[2].split(/[\s${}]+/)) if (/^z-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(token)) out.push(token);
+      for (const token of q[2].split(/[\s${}]+/)) if (/^z-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?$/.test(token)) out.push(token);
   return out;
 }
 
@@ -393,10 +393,14 @@ function dependencies(list, owner, declared) {
     for (const d of deps.get(from) ?? []) if (reaches(d, to, seen)) return true;
     return false;
   };
-  for (const c of [...list].sort((a, b) => (a.name < b.name ? -1 : 1))) {
-    const targets = new Set([...c.widget].map((cls) => owner.get(block(cls))).filter((d) => d && d !== c));
-    for (const d of [...targets].sort((a, b) => (a.sheet < b.sheet ? -1 : 1))) if (!reaches(d, c)) deps.get(c).add(d);
-  }
+  // Dos pasadas: primero quien pinta la raíz de otro bloque y después quien solo pinta una pieza suya (FreeBusy usa
+  // `z-timeline__title`; Cascader, `z-check__box`). Así una pieza suelta no le quita la importación a quien pinta el bloque.
+  for (const piece of [false, true])
+    for (const c of [...list].sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      const painted = [...c.widget].filter((cls) => cls.includes("__") === piece);
+      const targets = new Set(painted.map((cls) => owner.get(block(cls))).filter((d) => d && d !== c));
+      for (const d of [...targets].sort((a, b) => (a.sheet < b.sheet ? -1 : 1))) if (!reaches(d, c)) deps.get(c).add(d);
+    }
   return deps;
 }
 
