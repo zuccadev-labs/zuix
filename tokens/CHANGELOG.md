@@ -5,6 +5,17 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Marca `zutool`, a petición de la aplicación (cambia su aspecto de forma visible):
+  - La letra pasa de Plus Jakarta Sans a DM Sans Variable en texto y titulares. `fonts/zutool.css` trae ahora DM Sans
+    Variable; Plus Jakarta Sans queda detrás en la pila, para las letras vietnamitas, y ya no se incluye: quien la usaba
+    a través de esa hoja la carga por su cuenta.
+  - Cristal más opaco, con el mismo desenfoque: `glass-bg` al 94 % (antes 82 % en oscuro y 72 % en claro) y `overlay`
+    al 98 % (antes 88 % y 90 %).
+  - Texto secundario con más contraste: `fg-muted` al 82 % en oscuro y 80 % en claro (antes 74 % y 68 %) y
+    `fg-subtle` al 70 % y 72 % (antes 60 % y 64 %).
+
 ## [0.6.1] - 2026-12-16
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
