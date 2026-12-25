@@ -1,5 +1,6 @@
 // Ejemplo con pestañas Vista previa / Código. La vista previa va sobre el lienzo de la marca (el cristal se
 // juzga sobre su fondo real) y el código se ve como React o como HTML (preferencia recordada).
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import CodeBlock from "@theme/CodeBlock";
 import { SegmentedControl } from "@zuccadev-labs/zuix-zui";
 import "@zuccadev-labs/zuix-zui/styles/components/segmented-control.css";
@@ -33,14 +34,15 @@ function loadRuntime(): Promise<DomModules> {
 }
 
 /**
- * Las rutas de ejemplo del contrato (`/people/ana.jpg`, `href="/projects"`) no existen en el sitio: en la vista previa
- * se quitan las imágenes y sus precargas (el componente muestra su alternativa: iniciales, icono) y los enlaces
- * apuntan a `#`. El código las conserva tal cual.
+ * Las imágenes de muestra (`/img/…`) son del sitio: en la vista previa llevan su baseUrl. Las demás rutas del contrato
+ * (`href="/projects"`) no existen aquí: sus imágenes y precargas se quitan y los enlaces apuntan a `#`. El código
+ * conserva todo tal cual.
  */
-const withoutSamplePaths = (html: string) =>
+const withSitePaths = (html: string, base: string) =>
   html
     .replace(/<link\b[^>]*\shref="\/[^"]*"[^>]*>\n?/g, "")
-    .replace(/<img\b[^>]*\ssrc="\/[^"]*"[^>]*>/g, "")
+    .replace(/<img\b[^>]*\ssrc="\/(?!img\/)[^"]*"[^>]*>/g, "")
+    .replace(/\ssrc="\/img\//g, ` src="${base}img/`)
     .replace(/\shref="\/[^"]*"/g, ' href="#"');
 
 /**
@@ -64,10 +66,14 @@ function runScript(script: string, modules: { zui: unknown; zout: unknown }) {
 /** Marcado del contrato HTML en vivo: el mismo que emite el binding de React, movido por zui/dom. */
 export function HtmlPreview({ html, script }: { html: string; script?: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  const base = useBaseUrl("/");
   useEffect(() => {
     let alive = true;
     void loadRuntime().then(({ zui, zout }) => {
       if (!alive || !ref.current) return;
+      // Una llamada en curso con la fecha fija del contrato marcaría cientos de horas.
+      for (const el of ref.current.querySelectorAll<HTMLElement>("[data-started-at]"))
+        el.dataset.startedAt = new Date(Date.now() - 65_000).toISOString();
       zui.hydrate(ref.current);
       zout.hydrate(ref.current);
       if (script) runScript(script, { zui, zout });
@@ -76,7 +82,7 @@ export function HtmlPreview({ html, script }: { html: string; script?: string })
       alive = false;
     };
   }, [script]);
-  const markup = { __html: withoutSamplePaths(html) };
+  const markup = { __html: withSitePaths(html, base) };
   // biome-ignore lint/security/noDangerouslySetInnerHtml: marcado del contrato HTML de la suite (html.json), generado en el repositorio
   return <div ref={ref} className="zd-preview__stage z-root" data-z-dom="" dangerouslySetInnerHTML={markup} />;
 }

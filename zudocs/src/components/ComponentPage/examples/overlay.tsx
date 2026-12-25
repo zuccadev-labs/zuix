@@ -225,10 +225,12 @@ export const overlay: Record<string, ExampleDemos> = {
       </Popover>
     ),
     "Ancla distinta del disparador": () => {
-      const field = useRef<HTMLInputElement | null>(null);
+      const field = useRef<HTMLSpanElement | null>(null);
       return (
         <span className="zd-demo-inline">
-          <Input ref={field} aria-label="Domain" defaultValue="zuix.dev" />
+          <span ref={field}>
+            <Input aria-label="Domain" defaultValue="zuix.dev" />
+          </span>
           <Popover
             label="DNS help"
             anchor={field}

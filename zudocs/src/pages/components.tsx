@@ -7,6 +7,7 @@ import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { SearchInput } from "@zuccadev-labs/zuix-zui";
 import "@zuccadev-labs/zuix-zui/styles/components/search-input.css";
 import { useMemo, useState } from "react";
+import { InlineCode } from "../components/InlineCode";
 import { Crumbs, DocsShell, PageGrid } from "../components/Shell";
 import { useSiteData } from "../site";
 
@@ -64,7 +65,9 @@ export default function Components() {
                             {c.name}
                             {c.status ? <span className="zd-badge">{c.status === "new" ? "nuevo" : c.status}</span> : null}
                           </span>
-                          <span className="zd-card__text">{c.description}</span>
+                          <span className="zd-card__text">
+                            <InlineCode text={c.description} />
+                          </span>
                           <span className="zd-card__meta">{BEHAVIOR[c.behavior] ?? c.behavior}</span>
                         </Link>
                       </li>
