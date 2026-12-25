@@ -7,6 +7,12 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Corregido
+
+- La primera visita se ve con la letra de la marca. Las fuentes iban con `font-display: optional` y, si no llegaban en el
+  primer instante, la página entera se quedaba con la del sistema. Ahora van con `swap`.
+- El título de `FreeBusy` tiene su tamaño y sus márgenes en su página.
+
 ## [0.6.1] - 2026-12-16
 
 ### Añadido
