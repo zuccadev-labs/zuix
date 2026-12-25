@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.2] - 2026-12-25
+
 ### Corregido
 
 - La primera visita se ve con la letra de la marca. Las fuentes iban con `font-display: optional` y, si no llegaban en el
