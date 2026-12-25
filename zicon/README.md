@@ -1,7 +1,7 @@
 # @zuccadev-labs/zuix-zicon
 
 The icon standard of the zuix suite: 366 icons in two variants (`outline` and `solid`), on a 24 × 24 box,
-with categories and keywords in Spanish and English. 346 come from the Dazicon set and 20 (weather, transport,
+with categories and keywords in Spanish and English. 332 come from the Dazicon set and 34 (weather, transport,
 maps and a few more) are my own drawings in the same line style. They are used by name from React, as a `<z-icon>`
 element, as an SVG node or string, from a sprite, or as single files.
 
