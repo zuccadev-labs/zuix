@@ -125,7 +125,7 @@
     },
     {
       "title": "Ancla distinta del disparador",
-      "code": "const field = useRef(null);\n\n<Input ref={field} aria-label=\"Domain\" defaultValue=\"zuix.dev\" />\n<Popover label=\"DNS help\" anchor={field} arrow side=\"bottom\" align=\"start\" trigger={<IconButton icon=\"question-mark-circle\" label=\"DNS help\" />}>\n  Point an A record to 76.76.21.21.\n</Popover>"
+      "code": "const field = useRef(null);\n\n<span ref={field}>\n  <Input aria-label=\"Domain\" defaultValue=\"zuix.dev\" />\n</span>\n<Popover label=\"DNS help\" anchor={field} arrow side=\"bottom\" align=\"start\" trigger={<IconButton icon=\"question-mark-circle\" label=\"DNS help\" />}>\n  Point an A record to 76.76.21.21.\n</Popover>"
     }
   ],
   "origin": "Popover de zutool (alineado al final, separación de 4 px); colocación propia (`core/place`).",

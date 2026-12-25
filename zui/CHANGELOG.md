@@ -18,6 +18,22 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Hojas por componente (`styles/components/*`): traen también lo que pinta una pieza de otro componente. Salían sin
   estilo el título de `FreeBusy`, las casillas y etiquetas de `Cascader` y `TreeSelect`, los botones de mes de
   `HabitCalendar` y el panel de `QuarterPicker`, entre otras. Con `styles.css` no pasaba.
+- `Button` dentro de `Modal`, `Drawer`, `CommandPalette` y `Toast`: conserva su color de texto y su tamaño. La capa se
+  los pisaba, y en tema claro un botón primario salía con letra oscura sobre el acento.
+- `Drawer` inferior y superior: ocupa el ancho de la ventana en vez de quedar encogido.
+- `Menu`: sin iconos no reserva el hueco del icono. `Popover`: la flecha no toca la esquina y un párrafo suelto no
+  añade su margen al relleno.
+- `MetricGroup`: `columns` se cumple. La regla consultaba el ancho del propio grupo, que un elemento no puede consultar.
+  Cuatro cifras que no caben en una fila van de dos en dos, y los separadores no asoman por el borde.
+- `StatTile` pulsable y `BorderBeam` alrededor de un botón: el primero llena su columna y el segundo mide lo que el botón.
+- `Markdown`: un bloque de código ya no lleva una segunda caja dentro. El código en línea que parte en dos líneas
+  conserva sus esquinas.
+- `LogConsole`: los títulos de las columnas caen sobre sus columnas.
+- `Persona` vertical: nombre y segunda línea centrados bajo el avatar.
+- `NodeCanvas`: el minimapa cede en un lienzo estrecho en vez de tapar los nodos.
+- `Gallery` en pantallas estrechas, la etiqueta de hora local de `TimelineView`, el marco de `Artifact` en tema oscuro y
+  los iconos dentro de `AspectRatio`.
+- Contrato HTML (`html.json`): el texto de un `<pre>` va sin la sangría del marcado, que se veía en pantalla.
 - `Terminal`: los colores de 24 bits en tema claro llegan a 4,5:1 también sobre un panel de cristal oscurecido.
 
 ## [0.6.1] - 2026-12-16

@@ -303,14 +303,39 @@
 
   /* ---- MetricGroup (fila de KPI) ---- */
   .z-metric-group {
-    container: z-metric-group / inline-size;
     inline-size: 100%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    --z-metric-gap: 0px;
+    --z-metric-min: 150px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--z-metric-min)), 1fr));
+    gap: var(--z-metric-gap);
     border-radius: var(--z-card-radius);
   }
   .z-metric-group[data-variant="split"] {
-    gap: var(--z-space-4);
+    --z-metric-gap: var(--z-space-4);
+  }
+  /* `columns` es un máximo: el mínimo de cada KPI es su parte del ancho, y de 150 px para abajo pasa a la fila
+     siguiente. Sin consulta de contenedor, porque un elemento no puede consultarse a sí mismo. */
+  .z-metric-group[data-columns] {
+    --z-metric-share: calc((100% - (var(--z-metric-columns) - 1) * var(--z-metric-gap)) / var(--z-metric-columns));
+    --z-metric-min: max(150px, var(--z-metric-share));
+  }
+  .z-metric-group[data-columns="2"] {
+    --z-metric-columns: 2;
+  }
+  .z-metric-group[data-columns="3"] {
+    --z-metric-columns: 3;
+  }
+  /* Cuatro KPI que no caben en una fila van de dos en dos, no tres y uno: por debajo de 640 px el mínimo es la mitad. */
+  .z-metric-group[data-columns="4"] {
+    --z-metric-columns: 4;
+    --z-metric-min: max(150px, clamp(var(--z-metric-share), (640px - 100%) * 999, (100% - var(--z-metric-gap)) / 2));
+  }
+  .z-metric-group[data-columns="5"] {
+    --z-metric-columns: 5;
+  }
+  .z-metric-group[data-columns="6"] {
+    --z-metric-columns: 6;
   }
   .z-metric-group[data-variant="glass"] > .z-metric {
     border: 0;
@@ -326,33 +351,15 @@
   .z-metric-group[data-variant="glass"] > .z-metric {
     padding: var(--z-space-4) var(--z-space-5);
   }
-  /* Separadores entre KPI: una línea en el borde de inicio de cada uno salvo el primero de la fila (la fila se
-     deduce del contenedor), y arriba cuando se apilan. */
-  .z-metric-group[data-variant="glass"] > .z-metric + .z-metric {
-    box-shadow: inset 1px 0 0 var(--z-line);
+  /* Separadores entre KPI: cada uno pinta su línea al inicio y arriba, y el grupo recorta las del borde. Vale para
+     cualquier número de columnas y en los dos sentidos de lectura. */
+  .z-metric-group[data-variant="glass"] {
+    overflow: clip;
   }
-  [dir="rtl"] .z-metric-group[data-variant="glass"] > .z-metric + .z-metric {
-    box-shadow: inset -1px 0 0 var(--z-line);
-  }
-  @container z-metric-group (inline-size < 560px) {
-    .z-metric-group[data-variant="glass"] > .z-metric + .z-metric,
-    [dir="rtl"] .z-metric-group[data-variant="glass"] > .z-metric + .z-metric {
-      box-shadow: inset 0 1px 0 var(--z-line);
-    }
-  }
-  @container z-metric-group (inline-size >= 880px) {
-    .z-metric-group[data-columns="3"] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .z-metric-group[data-columns="4"] {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .z-metric-group[data-columns="5"] {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-    .z-metric-group[data-columns="6"] {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
+  .z-metric-group[data-variant="glass"] > .z-metric {
+    box-shadow:
+      -1px 0 0 var(--z-line),
+      0 -1px 0 var(--z-line);
   }
 
   /* ---- Gauge ---- */

@@ -1153,13 +1153,31 @@
   .z-gallery[data-thumbnails="side"] .z-carousel__thumb:last-child {
     margin-inline-end: 0;
   }
-  @container (max-width: 560px) {
-    .z-gallery[data-thumbnails="side"] .z-carousel {
-      display: flex;
-    }
-  }
   .z-gallery[data-thumbnails="side"] .z-gallery__expand {
     inset-inline-end: calc(var(--z-space-16) + var(--z-space-6));
+  }
+  /* Estrecha, las miniaturas pasan debajo, en fila. */
+  @container (max-width: 560px) {
+    .z-gallery[data-thumbnails="side"] .z-carousel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .z-gallery[data-thumbnails="side"] .z-carousel__thumbs {
+      grid-column: 1;
+      grid-row: auto;
+      flex-direction: row;
+      max-block-size: none;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .z-gallery[data-thumbnails="side"] .z-carousel__thumb:first-child {
+      margin-inline-start: auto;
+    }
+    .z-gallery[data-thumbnails="side"] .z-carousel__thumb:last-child {
+      margin-inline-end: auto;
+    }
+    .z-gallery[data-thumbnails="side"] .z-gallery__expand {
+      inset-inline-end: var(--z-space-3);
+    }
   }
 
   /* ---- Lightbox: <dialog> modal a pantalla completa ---- */

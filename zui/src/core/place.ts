@@ -96,7 +96,7 @@ export function computePlace({
  * lado (el izquierdo en horizontal, el derecho en RTL; el superior en vertical) hasta el centro del ancla, acotada
  * para que la flecha no se salga de las esquinas redondeadas (`inset`).
  */
-export function arrowOffset(anchor: Box, popup: Box, side: Side, { rtl = false, inset = 12 } = {}): number {
+export function arrowOffset(anchor: Box, popup: Box, side: Side, { rtl = false, inset = 24 } = {}): number {
   const vertical = side === "top" || side === "bottom";
   const length = vertical ? popup.width : popup.height;
   const center = vertical ? anchor.left + anchor.width / 2 - popup.left : anchor.top + anchor.height / 2 - popup.top;

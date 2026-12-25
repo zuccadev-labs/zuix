@@ -344,6 +344,9 @@
     /* Opaca: las filas pasan por debajo al desplazar. */
     background: var(--z-surface-solid);
     color: var(--z-fg-muted);
+  }
+  /* La letra va en la celda y no en la fila: las columnas miden en `ch` y han de medir lo mismo que en el cuerpo. */
+  .z-log-console__head > .z-log-console__cell {
     font-family: var(--z-font-sans);
     font-size: var(--z-text-caption);
     font-weight: var(--z-weight-medium);

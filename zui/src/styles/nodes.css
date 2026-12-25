@@ -644,8 +644,9 @@
     inset-block-end: var(--z-space-3);
     inset-inline-end: var(--z-space-3);
     z-index: var(--z-layer-raised);
-    inline-size: 200px;
-    block-size: 136px;
+    /* En un lienzo estrecho cede: a tamaño fijo tapaba media pantalla de nodos. */
+    inline-size: min(200px, 35%);
+    aspect-ratio: 25 / 17;
     overflow: hidden;
     border-radius: var(--z-radius-md);
     cursor: pointer;

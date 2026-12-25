@@ -62,7 +62,7 @@
   "examples": [
     {
       "title": "Con imagen y estado",
-      "code": "<Avatar src=\"/people/ana.jpg\" name=\"Ana Ruiz\" status=\"online\" statusLabel=\"Online\" />"
+      "code": "<Avatar src=\"/img/people/ana.svg\" name=\"Ana Ruiz\" status=\"online\" statusLabel=\"Online\" />"
     },
     {
       "title": "Iniciales",

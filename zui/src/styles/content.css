@@ -179,7 +179,7 @@
     background: var(--z-surface-2);
     box-shadow: inset 0 0 0 1px var(--z-line);
   }
-  .z-aspect > :is(img, video, iframe, canvas, svg, picture) {
+  .z-aspect > :is(img, video, iframe, canvas, svg:not(.z-icon), picture) {
     display: block;
     width: 100%;
     height: 100%;

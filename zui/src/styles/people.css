@@ -104,6 +104,9 @@
     min-inline-size: 0;
     line-height: var(--z-leading-snug);
   }
+  .z-persona[data-orientation="vertical"] > .z-persona__text {
+    align-items: center;
+  }
   .z-persona__name {
     display: inline-flex;
     align-items: center;

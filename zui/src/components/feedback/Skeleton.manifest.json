@@ -117,7 +117,7 @@
     },
     {
       "title": "Fila de lista",
-      "code": "<div aria-busy=\"true\">\n  <Skeleton variant=\"circular\" width={36} />\n  <Skeleton width=\"40%\" />\n  <Skeleton variant=\"rounded\" height={120} animation=\"wave\" />\n</div>"
+      "code": "<div aria-busy=\"true\" style={{ display: \"grid\", gap: 12 }}>\n  <Skeleton variant=\"circular\" width={36} />\n  <Skeleton width=\"40%\" />\n  <Skeleton variant=\"rounded\" height={120} animation=\"wave\" />\n</div>"
     },
     {
       "title": "Lista",
