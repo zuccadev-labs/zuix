@@ -95,7 +95,7 @@
   "examples": [
     {
       "title": "Panel de control",
-      "code": "<Page header={<PageHeader eyebrow=\"Analytics\" title=\"Overview\" description=\"Last 30 days.\" actions={<Button variant=\"primary\" icon=\"plus\">New report</Button>} />}>\n  <PageSection title=\"Metrics\">\n    <Grid min={200}>…</Grid>\n  </PageSection>\n</Page>"
+      "code": "<Page header={<PageHeader eyebrow=\"Analytics\" title=\"Overview\" description=\"Last 30 days.\" actions={<Button variant=\"primary\" icon=\"plus\">New report</Button>} />}>\n  <PageSection title=\"Metrics\">\n    <Grid min={200}>\n      <StatTile label=\"Visits\" value=\"18,240\" delta=\"+12%\" deltaTone=\"success\" />\n      <StatTile label=\"Sign-ups\" value=\"1,284\" delta=\"+6%\" deltaTone=\"success\" />\n    </Grid>\n  </PageSection>\n</Page>"
     }
   ],
   "origin": "Contenedor y cabeceras del design system base.",

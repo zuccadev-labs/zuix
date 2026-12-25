@@ -43,7 +43,7 @@
     },
     {
       "title": "Página ancha sin margen",
-      "code": "<Container width=\"xl\" gutter=\"none\">\n  <Grid min={280} gap={6}>…</Grid>\n</Container>"
+      "code": "<Container width=\"xl\" gutter=\"none\">\n  <Grid min={200} gap={6}>\n    <Card>Lisbon</Card>\n    <Card>Porto</Card>\n  </Grid>\n</Container>"
     }
   ],
   "origin": "Contenedor del design system base; tamaños y margen fluido en 0.4."

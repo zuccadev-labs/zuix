@@ -71,7 +71,7 @@
   "examples": [
     {
       "title": "Editor y vista previa",
-      "code": "<SplitPane defaultSizes={[0.6, 0.4]}>\n  <Pane header=\"Editor\" focused>…</Pane>\n  <Pane header=\"Preview\" focused={false}>…</Pane>\n</SplitPane>"
+      "code": "<SplitPane defaultSizes={[0.6, 0.4]}>\n  <Pane header=\"Editor\" focused>\n    <div style={{ padding: 12 }}>export const answer = 42;</div>\n  </Pane>\n  <Pane header=\"Preview\" focused={false}>\n    <div style={{ padding: 12 }}>42</div>\n  </Pane>\n</SplitPane>"
     }
   ],
   "behavior": "dom",

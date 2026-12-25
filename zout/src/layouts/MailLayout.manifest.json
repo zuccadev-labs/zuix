@@ -48,7 +48,7 @@
   "examples": [
     {
       "title": "Tres paneles",
-      "code": "<MailLayout folders={<NavList label=\"Folders\"><NavLink href=\"#\" icon=\"inbox\" trailing=\"12\" active>Inbox</NavLink><NavLink href=\"#\" icon=\"paper-airplane\">Sent</NavLink></NavList>} list={<p>Messages</p>} reader={<p>Message</p>} />"
+      "code": "<MailLayout folders={<NavList label=\"Folders\"><NavLink href=\"#\" icon=\"inbox\" trailing=\"12\" active>Inbox</NavLink><NavLink href=\"#\" icon=\"paper-airplane\">Sent</NavLink></NavList>} list={<ItemGroup aria-label=\"Messages\" divided><Item title=\"Ana Ruiz\" description=\"Release notes for review\" meta=\"9:24\" /><Item title=\"Leo Park\" description=\"Invoice for November\" meta=\"8:10\" /></ItemGroup>} reader={<Prose><h2>Release notes for review</h2><p>The draft is ready. Can you read it before noon?</p></Prose>} />"
     }
   ],
   "origin": "Bloque mail de shadcn."
