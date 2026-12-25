@@ -1565,7 +1565,8 @@
     display: flex;
     align-items: center;
     gap: var(--z-space-3);
-    padding: var(--z-space-1) var(--z-space-1) var(--z-space-1) var(--z-space-2);
+    padding-block: var(--z-space-1);
+    padding-inline: var(--z-space-2) var(--z-space-1);
     border: 1px solid var(--z-control-border);
     border-radius: var(--z-field-radius-multiline);
     background: var(--z-control-bg);

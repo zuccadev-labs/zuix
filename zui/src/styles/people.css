@@ -41,7 +41,7 @@
     background: var(--z-surface-solid);
     color: var(--z-fg-subtle);
   }
-  [dir="rtl"] .z-presence[data-status="oof"] > :is(svg, z-icon) {
+  [dir="rtl"] .z-presence[data-status="oof"] .z-icon {
     scale: -1 1;
   }
   .z-presence-badge {
@@ -495,6 +495,13 @@
     color: var(--z-fg);
     font-size: var(--z-text-body);
     line-height: var(--z-leading-relaxed);
+  }
+  /* «@ana» es un identificador: en RTL la arroba sigue delante. */
+  [dir="rtl"] .z-profile-header__handle,
+  [dir="rtl"] .z-user-card__handle {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
   }
   .z-profile-header__meta {
     display: flex;

@@ -321,7 +321,8 @@ a[class*="skipToContent"]:focus {
   gap: var(--z-space-2);
   min-inline-size: 196px;
   min-block-size: var(--z-control-height-sm);
-  padding: 0 var(--z-space-1) 0 var(--z-space-2-5);
+  padding-block: 0;
+  padding-inline: var(--z-space-2-5) var(--z-space-1);
   border: 1px solid var(--z-glass-border);
   border-radius: var(--z-control-radius-sm);
   background: var(--z-inset);
@@ -892,7 +893,8 @@ a[class*="skipToContent"]:focus {
 }
 /* Listas de tareas de Markdown: la casilla con un hueco de la escala, no con el margen de 3 px del navegador. */
 .zd-markdown :is(ul, ol) > li > input[type="checkbox"] {
-  margin: 0 var(--z-space-2) 0 0;
+  margin-block: 0;
+  margin-inline: 0 var(--z-space-2);
   vertical-align: middle;
   accent-color: var(--z-accent);
 }
@@ -2057,7 +2059,8 @@ a[class*="skipToContent"]:focus {
   place-items: center;
   inline-size: var(--z-control-height-lg);
   block-size: var(--z-control-height-lg);
-  margin: calc(var(--z-control-height-lg) / -2) 0 0 var(--z-space-5);
+  margin-block: calc(var(--z-control-height-lg) / -2) 0;
+  margin-inline: var(--z-space-5) 0;
   border: 1px solid var(--z-line);
   border-radius: var(--z-control-radius-lg);
   background: var(--z-card-elevated-bg);
@@ -3192,7 +3195,8 @@ mark[data-markjs] {
   align-items: center;
   gap: var(--z-space-2);
   margin: 0;
-  padding: var(--z-space-2) var(--z-space-2) var(--z-space-2) var(--z-space-4);
+  padding-block: var(--z-space-2);
+  padding-inline: var(--z-space-4) var(--z-space-2);
   border-block-start: 1px solid var(--z-line);
   font-size: var(--z-text-small);
 }

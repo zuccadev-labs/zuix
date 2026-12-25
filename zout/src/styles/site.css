@@ -425,7 +425,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--z-space-2);
-    padding: 0 0 var(--z-space-2) var(--z-space-3);
+    padding-block: 0 var(--z-space-2);
+    padding-inline: var(--z-space-3) 0;
     margin-block-end: var(--z-space-1);
     border-block-end: 1px solid var(--z-line);
   }

@@ -302,6 +302,9 @@
     -moz-appearance: textfield;
     appearance: textfield;
   }
+  [dir="rtl"] .z-colorpicker__field[data-channel="hex"] {
+    direction: ltr;
+  }
   .z-colorpicker__field[data-channel="hex"] .z-input__control {
     text-align: start;
     text-transform: uppercase;

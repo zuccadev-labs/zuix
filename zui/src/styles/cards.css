@@ -990,6 +990,11 @@
   }
   /* La cifra baja de tamaño en una tarjeta estrecha y, si aun así no cabe, los céntimos pasan a otra línea: la tarjeta
      recorta lo que sobresale. En flex, el espacio del marcado entre la cifra y los céntimos no se pinta. */
+  /* Un importe es un número: los decimales van detrás también en RTL. */
+  [dir="rtl"] .z-balance-card__value {
+    direction: ltr;
+    justify-content: flex-end;
+  }
   .z-balance-card__value {
     display: flex;
     flex-wrap: wrap;
@@ -1144,6 +1149,10 @@
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--z-shadow-color) 30%, transparent),
       inset 0 1px 0 color-mix(in srgb, var(--z-fg-on-accent) 50%, transparent);
+  }
+  [dir="rtl"] .z-payment-card__number {
+    direction: ltr;
+    text-align: right;
   }
   .z-payment-card__number {
     margin: 0;

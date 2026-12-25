@@ -154,14 +154,14 @@
     border-start-start-radius: var(--z-radius-xs);
     border-end-start-radius: var(--z-radius-xs);
   }
-  .z-split-button__toggle > :is(svg, z-icon) {
+  .z-split-button__toggle .z-icon {
     transition: rotate var(--z-duration-normal) var(--z-ease-emphasized);
   }
-  .z-split-button__toggle[aria-expanded="true"] > :is(svg, z-icon) {
+  .z-split-button__toggle[aria-expanded="true"] .z-icon {
     rotate: 180deg;
   }
   @media (prefers-reduced-motion: reduce) {
-    .z-split-button__toggle > :is(svg, z-icon) {
+    .z-split-button__toggle .z-icon {
       transition: none;
     }
   }

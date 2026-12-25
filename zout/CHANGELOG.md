@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- En RTL, el indicador de una sección plegada de `Sidebar` apunta hacia el contenido, y los rellenos de la barra de guardar
+  de `SettingsLayout` y de la cabecera del menú de `Navbar` cambian de lado.
+- En RTL, las flechas de página anterior y siguiente de `DocsLayout` se reflejan también sin React. El chevrón de su índice
+  compacto gira al abrirse.
+
 ## [0.6.2] - 2026-12-25
 
 ### Corregido

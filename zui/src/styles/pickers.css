@@ -165,6 +165,11 @@
     font-size: var(--z-text-caption);
     font-variant-numeric: tabular-nums;
   }
+  /* Un teléfono, una fecha o un IBAN con máscara se escriben de izquierda a derecha. */
+  [dir="rtl"] .z-masked .z-input__control {
+    direction: ltr;
+    text-align: right;
+  }
   .z-masked .z-input__control {
     font-variant-numeric: tabular-nums;
   }
