@@ -31,14 +31,7 @@ import { showPopover } from "./popover";
 import { format } from "./locale";
 
 export type AgendaEventName =
-  | "event-click"
-  | "event-change"
-  | "select-slot"
-  | "date-change"
-  | "view-change"
-  | "quick-create"
-  | "calendar-toggle"
-  | "time-zone-change";
+  "event-click" | "event-change" | "select-slot" | "date-change" | "view-change" | "quick-create" | "calendar-toggle" | "time-zone-change";
 
 export interface EventChange {
   event: CalendarEvent;

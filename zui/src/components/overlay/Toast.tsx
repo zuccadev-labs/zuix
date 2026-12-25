@@ -26,9 +26,7 @@ export interface ToastOptions {
 
 /** Mensaje de un estado de `toast.promise`: un texto o las opciones completas (salvo `loading`). */
 export type ToastPromiseMessage<T = unknown> =
-  | ReactNode
-  | Omit<ToastOptions, "loading">
-  | ((value: T) => ReactNode | Omit<ToastOptions, "loading">);
+  ReactNode | Omit<ToastOptions, "loading"> | ((value: T) => ReactNode | Omit<ToastOptions, "loading">);
 
 export interface ToastPromiseMessages<T> {
   loading: ReactNode | Omit<ToastOptions, "loading" | "duration">;
