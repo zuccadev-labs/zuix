@@ -467,7 +467,17 @@ export default async function ({ page, test, ok, card, browserName }) {
     await box.locator("[data-z-open]").click();
     const sheet = page.locator("#comments");
     await sheet.waitFor({ state: "visible" });
-    await page.waitForTimeout(600);
+    // Espera a la altura del anclaje, no a un tiempo fijo: en un runner cargado la transición empieza tarde.
+    const settled = (height) =>
+      page.waitForFunction(
+        (h) => {
+          const el = document.querySelector("#comments");
+          return Math.abs(el.getBoundingClientRect().height - h) < 2 && el.getAnimations().every((a) => a.playState !== "running");
+        },
+        height,
+        { timeout: 5000 },
+      );
+    await settled(850);
     const handle = sheet.locator(".z-drawer__handle");
     const tall = (await sheet.boundingBox()).height;
     ok(Math.abs(tall - 0.85 * 1000) < 30, `85 %: ${tall}`);
@@ -477,12 +487,12 @@ export default async function ({ page, test, ok, card, browserName }) {
       (await handle.getAttribute("aria-valuenow")) === "0" && (await handle.getAttribute("aria-valuetext")) === "40%",
       "flecha abajo: 40 %",
     );
-    await page.waitForTimeout(400);
+    await settled(400);
     const short = (await sheet.boundingBox()).height;
     ok(Math.abs(short - 400) < 30, `40 %: ${short}`);
     await press("End");
     ok((await sheet.getAttribute("data-snap")) === "1", "Fin: el mayor");
-    await page.waitForTimeout(600);
+    await settled(850);
     const h = await handle.boundingBox();
     await page.mouse.move(h.x + h.width / 2, h.y + h.height / 2);
     await page.mouse.down();
@@ -491,7 +501,7 @@ export default async function ({ page, test, ok, card, browserName }) {
     await page.waitForTimeout(150);
     await page.mouse.up();
     ok((await sheet.getAttribute("data-snap")) === "0", "arrastre al anclaje menor");
-    await page.waitForTimeout(600);
+    await settled(400);
     const h2 = await handle.boundingBox();
     await page.mouse.move(h2.x + h2.width / 2, h2.y + h2.height / 2);
     await page.mouse.down();
