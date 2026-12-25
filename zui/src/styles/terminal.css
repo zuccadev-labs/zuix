@@ -37,7 +37,7 @@
   /* 256 y 24 bits: el tono se conserva y la luminosidad se acota (oscura sobre fondo claro, clara sobre oscuro). */
   .z-ansi[data-fg="rgb"] {
     color: light-dark(
-      oklch(from rgb(var(--z-ansi-fg)) min(l, 0.48) min(c, 0.2) h),
+      oklch(from rgb(var(--z-ansi-fg)) min(l, 0.45) min(c, 0.2) h),
       oklch(from rgb(var(--z-ansi-fg)) max(l, 0.78) min(c, 0.16) h)
     );
   }

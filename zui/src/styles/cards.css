@@ -988,7 +988,12 @@
     font-size: var(--z-text-small);
     font-weight: var(--z-weight-medium);
   }
+  /* La cifra baja de tamaño en una tarjeta estrecha y, si aun así no cabe, los céntimos pasan a otra línea: la tarjeta
+     recorta lo que sobresale. En flex, el espacio del marcado entre la cifra y los céntimos no se pinta. */
   .z-balance-card__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-lg);
     font-weight: var(--z-weight-display);
@@ -996,6 +1001,11 @@
     letter-spacing: var(--z-tracking-display);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+  @container z-balance (max-width: 330px) {
+    .z-balance-card__value {
+      font-size: var(--z-text-display);
+    }
   }
   .z-balance-card__fraction {
     opacity: 0.72;

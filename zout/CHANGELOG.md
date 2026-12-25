@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `PaneHeader`: el título ya no se parte por una letra («Button.ts» y «x») cuando la línea secundaria puede ceder el sitio.
+  En un panel de menos de unos 200 px el icono, que es decorativo, no se pinta y su hueco es del título.
+
 ### Documentación
 
 - La guía [Actualizar de 0.5 a 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md) avisa de que una regla propia con

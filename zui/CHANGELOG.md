@@ -5,6 +5,19 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `OTPInput`: el código no se sale de una columna estrecha. Tiene tope de ancho y las casillas ceden hasta 24 px: seis
+  grandes, u ocho en dos grupos, caben en una tarjeta de 282 px. Con
+  `variant="matrix"` las casillas ceden su relleno.
+- `BalanceCard`: la cifra baja de tamaño en una tarjeta estrecha en vez de quedar cortada, y no se pinta el espacio del
+  marcado entre la cifra y los céntimos.
+- `StatTile`: la cifra baja de tamaño en una baldosa muy estrecha en vez de desbordarla.
+- Hojas por componente (`styles/components/*`): traen también lo que pinta una pieza de otro componente. Salían sin
+  estilo el título de `FreeBusy`, las casillas y etiquetas de `Cascader` y `TreeSelect`, los botones de mes de
+  `HabitCalendar` y el panel de `QuarterPicker`, entre otras. Con `styles.css` no pasaba.
+- `Terminal`: los colores de 24 bits en tema claro llegan a 4,5:1 también sobre un panel de cristal oscurecido.
+
 ## [0.6.1] - 2026-12-16
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

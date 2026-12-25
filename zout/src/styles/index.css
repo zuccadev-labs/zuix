@@ -1066,6 +1066,7 @@
     padding: 0;
   }
   .z-paneheader {
+    container: z-paneheader / inline-size;
     display: flex;
     flex: 1 1 auto;
     align-items: center;
@@ -1090,10 +1091,11 @@
     gap: var(--z-space-2);
     min-width: 0;
   }
-  /* El título no se corta: si no cabe, pasa a otra línea (y una palabra larga se parte) y la cabecera crece. */
+  /* El título no se corta ni cede ancho a la línea secundaria: solo si no cabe en la cabecera pasa a otra línea (y una
+     palabra larga se parte) y la cabecera crece. */
   .z-paneheader__title {
-    flex: 0 1 auto;
-    min-width: 0;
+    flex: 0 0 auto;
+    max-width: 100%;
     margin: 0;
     color: var(--z-fg);
     font-weight: var(--z-weight-medium);
@@ -1114,6 +1116,12 @@
     font-size: var(--z-text-caption);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* En un panel muy estrecho el icono, que es decorativo, deja su sitio al título. */
+  @container z-paneheader (max-width: 180px) {
+    .z-paneheader__icon {
+      display: none;
+    }
   }
   .z-paneheader[data-focused="true"] .z-paneheader__icon {
     color: var(--z-accent);
