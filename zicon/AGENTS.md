@@ -1,7 +1,7 @@
 # Zicon · guía para agentes
 
 Guía para los agentes de IA que usan `@zuccadev-labs/zuix-zicon`: 366 iconos en dos variantes (`outline`,
-`solid`), caja de 24 × 24. 346 salen de Dazicon y 20 son dibujos propios del mantenedor con el mismo lenguaje de
+`solid`), caja de 24 × 24. 332 salen de Dazicon y 34 son dibujos propios del mantenedor con el mismo lenguaje de
 línea. Formato: reglas → patrones → verificación.
 
 ## Reglas
@@ -16,7 +16,7 @@ línea. Formato: reglas → patrones → verificación.
 4. **El color se hereda.** El icono usa `currentColor`; el color lo pone el texto que lo rodea, con tokens.
 5. **Decorativo o informativo.** Sin `label` el icono se oculta a lectores de pantalla. Si comunica algo por
    sí solo (un botón sin texto), lleva `label`.
-6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 105 iconos las dos
+6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 107 iconos las dos
    variantes son el mismo dibujo: no cuentes con `solid` como única señal de estado.
 7. **Sin `innerHTML`.** En código que construye el DOM se usa `iconElement()`; `iconSvg()` devuelve una
    cadena y es para render en servidor o plantillas de texto.
@@ -298,6 +298,9 @@ Hay dos fuentes, y `scripts/build.mjs` las fusiona: `icons.json` (Dazicon, lo es
 2. Darle categoría en `own/own.json`.
 3. `pnpm icons:own` (convierte los trazos en contornos rellenos con CanvasKit, escala el dibujo al tamaño
    de Dazicon y escribe `icons-own.json` y `svg/`) y después `pnpm icons`.
+
+Un dibujo propio con el nombre de uno de Dazicon lo sustituye: la extracción lo salta. Hay que quitarlo también de
+`icons.json` si no se vuelve a extraer.
 
 En los dos casos, añadir las palabras nuevas y los alias de uso en `scripts/keywords.json`.
 

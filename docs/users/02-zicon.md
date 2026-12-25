@@ -6,7 +6,7 @@ los añadí cuando eché en falta esos conceptos en Dazicon.
 
 ## Qué incluye
 
-- **366 iconos** en dos variantes: `outline` y `solid`. 346 de Dazicon y 20 propios.
+- **366 iconos** en dos variantes: `outline` y `solid`. 332 de Dazicon y 34 propios.
 - Caja de 24 × 24 y color heredado (`currentColor`).
 - 22 categorías con etiqueta en español e inglés.
 - Palabras clave en ambos idiomas, por forma y por concepto de uso.
@@ -239,7 +239,7 @@ declare module "@zuccadev-labs/zuix-zicon" {
 
 - La variante `outline` está dibujada como forma rellena. El grosor del trazo no se puede ajustar.
 - Hay una sola caja de 24 px; no existen versiones optimizadas para 16 o 20.
-- **105 de los 366 iconos son iguales en `outline` y en `solid`**: el dibujo de origen no distingue las dos
+- **107 de los 366 iconos son iguales en `outline` y en `solid`**: el dibujo de origen no distingue las dos
   variantes en ellos (101 de Dazicon; de los propios, `snowflake`, `utensils`, `waves` y `wind`, que no tienen
   un macizo natural). Algunos `solid` no están rellenos (`magnifying-glass`, `power`). No lo corrijo en el
   código porque la regla del paquete es no dibujar SVG a mano: se arregla en el archivo de Figma y se vuelve a
@@ -282,6 +282,6 @@ repositorio, y `pnpm icons` no usa CanvasKit.
 
 Decidí publicar el set bajo MIT, igual que el código. Los trazados salen del archivo Dazicon de DAZLABS; los
 nombres siguen la nomenclatura de Heroicons, que también es MIT. Los dibujos que revisé al extraer son los
-del archivo; no he comparado los 346 uno a uno con otro set. Los 20 iconos propios los dibujé yo y entran bajo
+del archivo; no he comparado los de Dazicon uno a uno con otro set. Los 34 iconos propios los dibujé yo y entran bajo
 la misma licencia MIT. Cómo lo extraje:
 [Zicon: extracción de Dazicon](../investigations/03-zicon-dazicon.md).

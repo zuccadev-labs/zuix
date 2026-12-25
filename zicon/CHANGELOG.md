@@ -5,6 +5,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Cambiado
+
+- 14 iconos se ven del tamaño de los demás, con el mismo grosor de trazo: `play`, `pause`, `stop`, `plus`, `minus`,
+  `equal`, `divide`, `arrow-up-right`, `arrow-up-left`, `arrow-down-right`, `arrow-down-left`, `ellipsis-vertical`,
+  `ellipsis-horizontal` y `x-mark`. Ocupaban 10,4 de 24 y ahora entre 12,5 y 16; los puntos pasan de 1,5 a 2,5 de diámetro. Son
+  dibujos propios que sustituyen a los de Dazicon, con los mismos nombres. Si los ampliabas por tu cuenta, quita la
+  ampliación. Lo pidió zutool.
+
 ## [0.6.2] - 2026-12-25
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

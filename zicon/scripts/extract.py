@@ -85,6 +85,7 @@ def main():
 
     rename = json.load(open(os.path.join(HERE, 'rename.json')))
     cats = rename['categories']; names = rename['names']; drop = set(rename.get('drop', []))
+    own = set(json.load(open(os.path.join(HERE, '..', 'own', 'own.json')))['icons'])  # un dibujo propio sustituye al de Dazicon
     icons = collections.OrderedDict(); problems = []
     for setname, variant in SETS.items():
         root = next(n for n in nodes if n.get('name') == setname)
@@ -104,6 +105,7 @@ def main():
                 if key in drop: continue
                 name = names.get(key) or names.get(raw) or re.sub(r'[_\s]+', '-', raw.strip().lower())
                 if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name): problems.append(f'nombre no normalizado: {key} → {name}')
+                if name in own: continue
                 cat_key = cats['byIndex'][ci]
                 e = icons.setdefault(name, {'name': name, 'category': cat_key, 'variants': {}})
                 if variant in e['variants']: problems.append(f'duplicado: {name} ({variant}) desde "{raw}"')
