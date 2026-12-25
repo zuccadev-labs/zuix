@@ -148,7 +148,6 @@ async function clickOutside(page, x, y) {
   await sleep(80);
   await page.mouse.click(x, y);
 }
-// biome-ignore lint/performance/useDomNodeTextContent: es el método innerText() de Playwright, no la propiedad del DOM; las aserciones comparan el texto que se ve (sin nodos ocultos), que textContent no da.
 const text = (page, selector) => page.locator(selector).first().innerText();
 
 /** El elemento queda por encima de todo en su centro (no lo tapa otra capa). */
