@@ -9,6 +9,16 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 - `MessageList` ya no devuelve la conversación al final cuando la persona sube justo mientras llega algo («escribiendo»,
   un estado de entrega): la lista se repintaba antes de recibir el desplazamiento y creía que seguía abajo.
+- En RTL: se reflejan las flechas de `WebPreview`, `FreeBusy` y `SearchView`; los rellenos desiguales de `Banner`, `Artifact`,
+  `StackTrace`, `Sources`, `Stories`, `Composer`, `NotificationCenter` y la agenda cambian de lado; `FormatByte`,
+  `FormatNumber` y `FormatDuration` conservan el orden de su idioma («1.5 MB», no «MB 1.5»), y el alias de
+  `ProfileHeader` y `UserCard` lleva la arroba delante.
+- En RTL, la hora se lee de izquierda a derecha en `Clock`, `TimeField`, `TimePicker` y `DateTimePicker` («14:30», no «30:14»),
+  igual que el número de `PaymentCard`, los decimales de `BalanceCard`, el valor de `MaskedInput` y el hexadecimal de los campos
+  de color.
+- `StatTile` y `ReviewSummary` ocupan el ancho de su sitio dentro de una fila flexible, en lugar de aplastarse.
+- Sin React, el chevrón de `SplitButton` gira al abrir su menú.
+- `Prose` y `DocsLayout`: los títulos de primer y segundo nivel usan la fuente de titulares de la marca, como los de `Page`.
 
 ## [0.6.2] - 2026-12-25
 

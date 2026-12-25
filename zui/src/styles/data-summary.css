@@ -111,6 +111,7 @@
   /* ---- ReviewSummary ---- */
   /* Contenedor de consulta: en un hueco ancho la nota y las barras van lado a lado; en estrecho, una sobre otra. */
   .z-review-summary {
+    inline-size: 100%;
     container-type: inline-size;
     display: grid;
     gap: var(--z-space-3);

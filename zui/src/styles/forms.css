@@ -2455,6 +2455,15 @@
     min-width: 0;
     white-space: nowrap;
   }
+  /* La hora se escribe y se lee de izquierda a derecha también en RTL («14:30», no «30:14»); el campo sigue alineado
+     al inicio de su línea. Las flechas del teclado siguen esta dirección. */
+  [dir="rtl"] .z-datefield__input:has(> [data-segment="hour"]) {
+    direction: ltr;
+    justify-content: flex-end;
+  }
+  [dir="rtl"] .z-timepicker__columns {
+    direction: ltr;
+  }
   .z-datefield__segment {
     /* Objetivo de 24 px de alto (40 con puntero grueso, WCAG 2.5.8) sin crecer el campo. */
     display: inline-flex;

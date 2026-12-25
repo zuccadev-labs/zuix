@@ -573,6 +573,8 @@
 
   /* ---- StatTile ---- */
   .z-stat {
+    /* Contenedor de consulta: toma el ancho del sitio que lo recibe (no el de su contenido, que lo dejaría en 0). */
+    inline-size: 100%;
     container: z-stat / inline-size;
     display: flex;
     flex-direction: column;

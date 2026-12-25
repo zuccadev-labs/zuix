@@ -88,6 +88,9 @@
     align-items: center;
     gap: var(--z-space-0-5);
   }
+  [dir="rtl"] .z-web-preview__nav .z-icon {
+    scale: -1 1;
+  }
   .z-web-preview__address {
     flex: 1;
     min-inline-size: 0;
@@ -306,7 +309,8 @@
     display: flex;
     align-items: flex-start;
     gap: var(--z-space-2);
-    padding: var(--z-space-2) var(--z-space-2) var(--z-space-2) var(--z-space-3);
+    padding-block: var(--z-space-2);
+    padding-inline: var(--z-space-3) var(--z-space-2);
   }
   .z-stack-trace__icon {
     display: inline-flex;

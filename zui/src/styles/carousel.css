@@ -1026,7 +1026,8 @@
     display: inline-flex;
     align-items: center;
     gap: var(--z-space-2);
-    padding: var(--z-space-1) var(--z-space-3) var(--z-space-1) var(--z-space-1);
+    padding-block: var(--z-space-1);
+    padding-inline: var(--z-space-1) var(--z-space-3);
     border: 1px solid var(--z-glass-border);
     border-radius: var(--z-radius-lg);
     background: var(--z-overlay);

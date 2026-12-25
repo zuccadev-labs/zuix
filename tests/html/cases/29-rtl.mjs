@@ -70,6 +70,75 @@ export default async function ({ page, test, ok }) {
   };
   const mirrored = (loc) => loc.evaluate((el) => getComputedStyle(el).scale === "-1 1");
 
+  await test("RTL · flechas de WebPreview y FreeBusy reflejadas, relleno del Banner al otro lado y «1.5 MB» en su orden", async () => {
+    let box = await inject(html("WebPreview"));
+    ok(await mirrored(box.locator(".z-web-preview__back .z-icon")), "atrás apunta al inicio de la línea");
+    box = await inject(html("FreeBusy"));
+    ok(await mirrored(box.locator(".z-freebusy__prev .z-icon")), "antes apunta al inicio de la línea");
+    box = await inject(html("Banner"));
+    const pad = await box
+      .locator(".z-banner")
+      .first()
+      .evaluate((el) => [getComputedStyle(el).paddingLeft, getComputedStyle(el).paddingRight].map(Number.parseFloat));
+    ok(pad[1] > pad[0], `relleno del inicio a la derecha: ${pad}`);
+    box = await inject(html("FormatByte"));
+    const order = await box
+      .locator(".z-format")
+      .first()
+      .evaluate((el) => {
+        const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode();
+        const x = (from, to) => {
+          const range = document.createRange();
+          range.setStart(text, from);
+          range.setEnd(text, to);
+          return range.getBoundingClientRect().left;
+        };
+        return { text: text.data, digit: x(0, 1), unit: x(text.data.length - 1, text.data.length) };
+      });
+    ok(order.digit < order.unit, `el número va antes que la unidad: ${JSON.stringify(order)}`);
+  });
+
+  await test("RTL · la hora, el importe, la tarjeta y el teléfono se leen de izquierda a derecha", async () => {
+    /** Posición en pantalla de la primera aparición de cada texto. */
+    const order = (box, texts) =>
+      box.evaluate((root, wanted) => {
+        const found = [];
+        for (const text of wanted) {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const at = n.data.indexOf(text);
+            if (at < 0 || n.parentElement.closest(".z-sr-only, script, [popover]")) continue;
+            const range = document.createRange();
+            range.setStart(n, at);
+            range.setEnd(n, at + text.length);
+            found.push(Math.round(range.getBoundingClientRect().left));
+            break;
+          }
+        }
+        return found;
+      }, texts);
+    const ascending = (list, size) => list.length === size && list.every((x, i) => i === 0 || x > list[i - 1]);
+    for (const [name, texts] of [
+      ["TimeField", ["07", "30"]],
+      ["BalanceCard", ["$84,250", ".80"]],
+      ["PaymentCard", ["••••", "4242"]],
+    ]) {
+      const box = await inject(html(name));
+      const at = await order(box, texts);
+      ok(ascending(at, texts.length), `${name}: ${texts.join(" antes de ")} (${at})`);
+    }
+    const box = await inject(html("MaskedInput"));
+    ok(
+      (await box.locator(".z-input__control").evaluate((el) => getComputedStyle(el).direction)) === "ltr",
+      "MaskedInput escribe de izquierda a derecha",
+    );
+    // Las flechas siguen lo que se ve: → de la hora a los minutos.
+    const time = await inject(html("TimeField"));
+    await time.locator('[data-segment="hour"]').focus();
+    await page.keyboard.press("ArrowRight");
+    ok(await page.evaluate(() => document.activeElement?.dataset.segment === "minute"), "→ va de la hora a los minutos");
+  });
+
   await test("RTL · Chat sin React: filtros con ← al siguiente, avatar al inicio y hora al final del texto sin taparlo", async () => {
     const box = await inject(html("ConversationList", 0));
     const filter = (f) => box.locator(`.z-conversation-list__filter[data-filter="${f}"]`);

@@ -770,7 +770,8 @@
     display: inline-flex;
     align-items: center;
     gap: var(--z-space-2);
-    padding: var(--z-space-1) var(--z-space-2) var(--z-space-1) var(--z-space-1);
+    padding-block: var(--z-space-1);
+    padding-inline: var(--z-space-1) var(--z-space-2);
     border: 1px solid var(--z-line);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-solid);
@@ -1112,7 +1113,8 @@
   }
   /* Cita: ficha del acento sobre el campo, con flecha de respuesta y «Quitar». */
   .z-prompt-input .z-composer__context[data-quote] {
-    padding: var(--z-space-1-5) var(--z-space-1-5) var(--z-space-1-5) var(--z-space-3);
+    padding-block: var(--z-space-1-5);
+    padding-inline: var(--z-space-3) var(--z-space-1-5);
     border: 0;
     border-radius: var(--z-radius-md);
     background: var(--z-accent-soft);
@@ -1698,7 +1700,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--z-space-2);
-    padding: var(--z-space-2) var(--z-space-2) var(--z-space-2) var(--z-space-3);
+    padding-block: var(--z-space-2);
+    padding-inline: var(--z-space-3) var(--z-space-2);
     border-block-end: 1px solid var(--z-line);
   }
   .z-artifact__icon {

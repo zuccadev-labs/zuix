@@ -471,6 +471,9 @@
   .z-searchview__view::backdrop {
     background: var(--z-scrim);
   }
+  [dir="rtl"] .z-searchview__back .z-icon {
+    scale: -1 1;
+  }
   .z-searchview__header {
     display: flex;
     flex: none;

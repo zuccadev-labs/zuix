@@ -18,7 +18,12 @@
     letter-spacing: var(--z-tracking-wide);
     text-transform: uppercase;
   }
+  [dir="rtl"] .z-clock__time {
+    justify-content: flex-end;
+  }
   .z-clock__time {
+    /* La hora se lee de izquierda a derecha también en RTL. */
+    direction: ltr;
     display: inline-flex;
     align-items: baseline;
     gap: 0;

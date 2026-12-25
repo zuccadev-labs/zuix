@@ -618,6 +618,9 @@
     font-weight: var(--z-weight-medium);
     color: var(--z-fg-muted);
   }
+  [dir="rtl"] .z-sidebar__fold .z-icon {
+    scale: -1 1;
+  }
   .z-sidebar__fold {
     display: flex;
     flex: 1 1 auto;

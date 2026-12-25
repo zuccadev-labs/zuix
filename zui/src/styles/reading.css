@@ -31,10 +31,12 @@
   }
   .z-prose :where(h1):not(:where(.z-not-prose *)) {
     margin-block-start: 0;
+    font-family: var(--z-font-display);
     font-size: var(--z-text-display);
     letter-spacing: var(--z-tracking-tight);
   }
   .z-prose :where(h2):not(:where(.z-not-prose *)) {
+    font-family: var(--z-font-display);
     font-size: var(--z-text-display-sm);
   }
   .z-prose :where(h3):not(:where(.z-not-prose *)) {
@@ -384,5 +386,7 @@
   }
   .z-format {
     font-variant-numeric: tabular-nums;
+    /* El sentido sale del propio texto: «1.5 MB» en inglés dentro de una página en RTL no se lee «MB 1.5». */
+    unicode-bidi: plaintext;
   }
 }

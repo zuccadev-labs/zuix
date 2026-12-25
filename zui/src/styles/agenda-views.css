@@ -545,6 +545,10 @@
     background: var(--z-surface-3);
     color: var(--z-fg-muted);
   }
+  [dir="rtl"] .z-freebusy__prev .z-icon,
+  [dir="rtl"] .z-freebusy__next .z-icon {
+    scale: -1 1;
+  }
   .z-freebusy__avatar {
     border-radius: var(--z-radius-full);
     font-size: var(--z-text-fine);
