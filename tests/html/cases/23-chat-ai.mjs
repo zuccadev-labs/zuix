@@ -217,6 +217,34 @@ export default async function ({ page, test, ok }) {
     await until(() => vp.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop < 100), "baja al final");
   });
 
+  await test("Chat · un repintado entre el desplazamiento y su evento no devuelve la lista abajo", async () => {
+    const many = Array.from({ length: 30 }, (_, i) => ({
+      id: `r${i}`,
+      authorId: i % 2 ? "ana" : "me",
+      createdAt: new Date(Date.UTC(2026, 10, 21, 8, i)).toISOString(),
+      text: `Message ${i} `.repeat(3),
+    }));
+    const box = await inject(
+      `<div class="z-message-list" style="height: 360px" data-current-user="me" data-time-zone="UTC" data-has-older><script type="application/json" data-props>${JSON.stringify({ messages: many })}</script></div>`,
+    );
+    const vp = box.locator(".z-message-list__viewport");
+    await until(() => vp.evaluate((el) => el.scrollTop > 100 && el.scrollHeight - el.clientHeight - el.scrollTop < 2), "abre al final");
+    // El navegador emite `scroll` en el fotograma siguiente: aquí la lista se repinta antes (llega «escribiendo»).
+    const top = await vp.evaluate(async (el) => {
+      const { setWidgetProps } = await import("/zui/dist/zui.dom.js");
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      el.scrollTop = 0;
+      setWidgetProps(el.closest(".z-message-list"), { typing: [{ id: "ana", name: "Ana López" }] });
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return el.scrollTop;
+    });
+    ok(top < 100, `se queda donde la persona la dejó: ${top}`);
+    ok(
+      (await events()).some(([t]) => t === "z:loadolder"),
+      "y pide el historial",
+    );
+  });
+
   await test("Chat · historial hacia arriba: z:loadolder al llegar arriba y el mensaje de delante no se mueve al anteponer", async () => {
     const many = Array.from({ length: 30 }, (_, i) => ({
       id: `h${i}`,

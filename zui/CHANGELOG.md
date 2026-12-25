@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `MessageList` ya no devuelve la conversación al final cuando la persona sube justo mientras llega algo («escribiendo»,
+  un estado de entrega): la lista se repintaba antes de recibir el desplazamiento y creía que seguía abajo.
+
 ## [0.6.2] - 2026-12-25
 
 ### Corregido

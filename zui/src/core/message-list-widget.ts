@@ -236,6 +236,8 @@ export const messageListApi = (el: HTMLElement | null | undefined): MessageListA
 interface Live {
   mounted: boolean;
   stick: boolean;
+  /** Último `scrollTop` visto o escrito. */
+  top: number;
   anchor: ScrollAnchor | null;
   firstId: string | null;
   lastId: string | null;
@@ -259,6 +261,7 @@ function attach(root: HTMLElement, host: Host): () => void {
   const live: Live = {
     mounted: false,
     stick: true,
+    top: 0,
     anchor: null,
     firstId: null,
     lastId: null,
@@ -315,6 +318,7 @@ function attach(root: HTMLElement, host: Host): () => void {
     if (!vp.matches?.(".z-message-list__viewport")) return;
     const end = nearEnd(vp);
     live.stick = end;
+    live.top = vp.scrollTop;
     const rows = [...vp.querySelectorAll<HTMLElement>(":scope > ol > li[data-key]")].map((li) => ({
       key: li.dataset.key!,
       top: li.offsetTop,
@@ -657,9 +661,13 @@ function after(root: HTMLElement, host: Host, focus: boolean): void {
       vp.scrollTop = Math.max(0, marker.offsetTop - 8);
       live.stick = nearEnd(vp);
     } else vp.scrollTop = vp.scrollHeight;
+    live.top = vp.scrollTop;
     if (vp.clientHeight !== s.viewport || changed) host.update({ viewport: vp.clientHeight, scroll: vp.scrollTop, away: !nearEnd(vp) });
     return;
   }
+
+  // `scroll` llega un fotograma después del desplazamiento: si la persona ya subió, este repintado no la devuelve abajo.
+  if (live.stick && vp.scrollTop < live.top && !nearEnd(vp)) live.stick = false;
 
   const prepended = first !== null && live.firstId !== null && first !== live.firstId && list.indexOf(live.firstId) > 0;
   const appended = last !== null && last !== live.lastId && (live.lastId === null || list.indexOf(last) > list.indexOf(live.lastId));
@@ -682,6 +690,7 @@ function after(root: HTMLElement, host: Host, focus: boolean): void {
     if (appended || live.stick) vp.scrollTop = vp.scrollHeight;
     if (own) live.stick = true;
   }
+  live.top = vp.scrollTop;
   if (appended && arrived.length && !live.stick) {
     const pending = pendingBelow(s.pending, arrived.length, false);
     if (pending !== s.pending) queueMicrotask(() => host.update({ pending, away: true }));
