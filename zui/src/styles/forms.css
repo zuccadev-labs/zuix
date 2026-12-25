@@ -1574,6 +1574,7 @@
   .z-otp {
     --z-otp-size: var(--z-control-height-lg);
     display: inline-flex;
+    max-inline-size: 100%;
     /* Un código se escribe y se lee de izquierda a derecha también en una página RTL. */
     direction: ltr;
     gap: var(--z-space-2);
@@ -1581,11 +1582,11 @@
   .z-otp[data-size="lg"] {
     --z-otp-size: var(--z-space-12);
   }
-  /* En una columna más estrecha que el código, las casillas ceden ancho (hasta la altura de un control pequeño) en vez
-     de salirse del grupo: en una tarjeta de 282 px la sexta casilla quedaba fuera. */
+  /* En una columna más estrecha que el código, las casillas ceden ancho (hasta 24 px, el objetivo mínimo de WCAG 2.5.8)
+     en vez de salirse del grupo: ocho casillas en dos grupos caben en una tarjeta de 282 px. */
   .z-otp__cell {
     flex: 0 1 auto;
-    min-inline-size: var(--z-control-height-sm);
+    min-inline-size: var(--z-space-6);
     width: var(--z-otp-size);
     height: calc(var(--z-otp-size) + var(--z-space-1));
     padding: 0;
@@ -1709,9 +1710,11 @@
     background: var(--z-line-strong);
     transition: opacity var(--z-duration-fast) var(--z-ease-standard);
   }
+  /* En una columna estrecha la casilla cede su relleno, nunca la rejilla de puntos. */
   .z-otp__slot {
     position: relative;
-    flex: none;
+    flex: 0 1 auto;
+    min-inline-size: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot) + var(--z-space-1));
     width: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot) + var(--z-space-3-5));
     height: calc(var(--z-otp-pitch) * 6 + var(--z-otp-dot) + var(--z-space-5));
     border: 1px solid var(--z-otp-matrix-cell-border);
