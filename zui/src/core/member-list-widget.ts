@@ -104,8 +104,7 @@ interface State {
 type Host = WidgetHost<Config, State>;
 
 type Flat =
-  | { kind: "head"; key: string; group: MemberGroupOf }
-  | { kind: "member"; key: string; group: MemberGroupOf; m: Member; pos: number };
+  { kind: "head"; key: string; group: MemberGroupOf } | { kind: "member"; key: string; group: MemberGroupOf; m: Member; pos: number };
 type MemberGroupOf = { key: string; label: string; members: Member[] };
 
 /** Personas visibles en grupos, aplanadas en filas (cabecera de grupo y persona) para la ventana virtual. */

@@ -38,17 +38,7 @@ export const Chart = withRef(function Chart({ onPointClick, onHiddenChange, onVi
 /** Props que solo tienen sentido en un tipo: cada componente quita las de los demás. */
 type RoundOnly = "centerLabel" | "centerValue";
 type ScatterOnly =
-  | "yKey"
-  | "sizeKey"
-  | "seriesKey"
-  | "labelKey"
-  | "trend"
-  | "xValueFormat"
-  | "sizeFormat"
-  | "yLabel"
-  | "sizeLabel"
-  | "xMin"
-  | "xMax";
+  "yKey" | "sizeKey" | "seriesKey" | "labelKey" | "trend" | "xValueFormat" | "sizeFormat" | "yLabel" | "sizeLabel" | "xMin" | "xMax";
 type ComboOnly = "y2Min" | "y2Max" | "y2Format";
 type RadarOnly = "gridShape";
 type HeatOnly = "valueKey" | "scale" | "domain" | "midpoint" | "showValues";

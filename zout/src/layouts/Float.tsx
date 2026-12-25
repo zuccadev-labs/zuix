@@ -2,14 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { cx } from "../cx";
 
 export type FloatPlacement =
-  | "top-start"
-  | "top-center"
-  | "top-end"
-  | "middle-start"
-  | "middle-end"
-  | "bottom-start"
-  | "bottom-center"
-  | "bottom-end";
+  "top-start" | "top-center" | "top-end" | "middle-start" | "middle-end" | "bottom-start" | "bottom-center" | "bottom-end";
 
 export interface FloatProps {
   /** Elemento al que se ancla (avatar, icono, botón). */

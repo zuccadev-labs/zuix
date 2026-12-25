@@ -91,11 +91,7 @@ export interface MenuRadioGroupEntry {
 }
 
 export type MenuEntry =
-  | { type: "separator" }
-  | { type: "label"; label: ReactNode }
-  | MenuItemEntry
-  | MenuCheckboxEntry
-  | MenuRadioGroupEntry;
+  { type: "separator" } | { type: "label"; label: ReactNode } | MenuItemEntry | MenuCheckboxEntry | MenuRadioGroupEntry;
 
 /**
  * Estado abierto/cerrado de una capa con disparador opcional. Devuelve el disparador ya conectado (clic, ref y
