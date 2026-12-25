@@ -979,7 +979,7 @@
     },
     {
      "title": "Página ancha sin margen",
-     "code": "<Container width=\"xl\" gutter=\"none\">\n  <Grid min={280} gap={6}>…</Grid>\n</Container>"
+     "code": "<Container width=\"xl\" gutter=\"none\">\n  <Grid min={200} gap={6}>\n    <Card>Lisbon</Card>\n    <Card>Porto</Card>\n  </Grid>\n</Container>"
     }
    ],
    "origin": "Contenedor del design system base; tamaños y margen fluido en 0.4.",
@@ -1159,7 +1159,7 @@
    "examples": [
     {
      "title": "Artículo con índice",
-     "code": "<DocsLayout sidebar={<NavList label=\"Guides\"><NavLink href=\"#\" active>Getting started</NavLink><NavLink href=\"#\">Tokens</NavLink></NavList>} toc={[{ id: \"docs-install\", label: \"Install\" }, { id: \"docs-usage\", label: \"Usage\" }, { id: \"docs-usage-react\", label: \"With React\", level: 3 }]} previous={{ href: \"#\", label: \"Introduction\" }} next={{ href: \"#\", label: \"Components\" }}>\n  <Prose><h1>Getting started</h1><h2 id=\"docs-install\">Install</h2><p>…</p><h2 id=\"docs-usage\">Usage</h2><p>…</p><h3 id=\"docs-usage-react\">With React</h3><p>…</p></Prose>\n</DocsLayout>"
+     "code": "<DocsLayout sidebar={<NavList label=\"Guides\"><NavLink href=\"#\" active>Getting started</NavLink><NavLink href=\"#\">Tokens</NavLink></NavList>} toc={[{ id: \"docs-install\", label: \"Install\" }, { id: \"docs-usage\", label: \"Usage\" }, { id: \"docs-usage-react\", label: \"With React\", level: 3 }]} previous={{ href: \"#\", label: \"Introduction\" }} next={{ href: \"#\", label: \"Components\" }}>\n  <Prose><h1>Getting started</h1><h2 id=\"docs-install\">Install</h2><p>Add the package and import its stylesheet once.</p><h2 id=\"docs-usage\">Usage</h2><p>Every component is markup plus a class.</p><h3 id=\"docs-usage-react\">With React</h3><p>Import the component; it renders the same markup.</p></Prose>\n</DocsLayout>"
     }
    ],
    "origin": "El propio sitio zudocs y los bloques de documentación; índice con seguimiento de la sección.",
@@ -1731,7 +1731,7 @@
    "examples": [
     {
      "title": "Tres paneles",
-     "code": "<MailLayout folders={<NavList label=\"Folders\"><NavLink href=\"#\" icon=\"inbox\" trailing=\"12\" active>Inbox</NavLink><NavLink href=\"#\" icon=\"paper-airplane\">Sent</NavLink></NavList>} list={<p>Messages</p>} reader={<p>Message</p>} />"
+     "code": "<MailLayout folders={<NavList label=\"Folders\"><NavLink href=\"#\" icon=\"inbox\" trailing=\"12\" active>Inbox</NavLink><NavLink href=\"#\" icon=\"paper-airplane\">Sent</NavLink></NavList>} list={<ItemGroup aria-label=\"Messages\" divided><Item title=\"Ana Ruiz\" description=\"Release notes for review\" meta=\"9:24\" /><Item title=\"Leo Park\" description=\"Invoice for November\" meta=\"8:10\" /></ItemGroup>} reader={<Prose><h2>Release notes for review</h2><p>The draft is ready. Can you read it before noon?</p></Prose>} />"
     }
    ],
    "origin": "Bloque mail de shadcn.",
@@ -2053,7 +2053,7 @@
    "examples": [
     {
      "title": "Panel de control",
-     "code": "<Page header={<PageHeader eyebrow=\"Analytics\" title=\"Overview\" description=\"Last 30 days.\" actions={<Button variant=\"primary\" icon=\"plus\">New report</Button>} />}>\n  <PageSection title=\"Metrics\">\n    <Grid min={200}>…</Grid>\n  </PageSection>\n</Page>"
+     "code": "<Page header={<PageHeader eyebrow=\"Analytics\" title=\"Overview\" description=\"Last 30 days.\" actions={<Button variant=\"primary\" icon=\"plus\">New report</Button>} />}>\n  <PageSection title=\"Metrics\">\n    <Grid min={200}>\n      <StatTile label=\"Visits\" value=\"18,240\" delta=\"+12%\" deltaTone=\"success\" />\n      <StatTile label=\"Sign-ups\" value=\"1,284\" delta=\"+6%\" deltaTone=\"success\" />\n    </Grid>\n  </PageSection>\n</Page>"
     }
    ],
    "origin": "Contenedor y cabeceras del design system base.",
@@ -2846,7 +2846,7 @@
    "examples": [
     {
      "title": "Inspector",
-     "code": "<SidePanel title=\"Details\" subtitle=\"Updated today\" footer={<Button variant=\"primary\">Save</Button>}>…</SidePanel>"
+     "code": "<SidePanel title=\"Details\" subtitle=\"Updated today\" footer={<Button variant=\"primary\">Save</Button>}>\n  <p>Three files changed since the last review.</p>\n</SidePanel>"
     }
    ],
    "origin": "Panel de zutool.",
@@ -3337,7 +3337,7 @@
    "examples": [
     {
      "title": "Editor y vista previa",
-     "code": "<SplitPane defaultSizes={[0.6, 0.4]}>\n  <Pane header=\"Editor\" focused>…</Pane>\n  <Pane header=\"Preview\" focused={false}>…</Pane>\n</SplitPane>"
+     "code": "<SplitPane defaultSizes={[0.6, 0.4]}>\n  <Pane header=\"Editor\" focused>\n    <div style={{ padding: 12 }}>export const answer = 42;</div>\n  </Pane>\n  <Pane header=\"Preview\" focused={false}>\n    <div style={{ padding: 12 }}>42</div>\n  </Pane>\n</SplitPane>"
     }
    ],
    "behavior": "dom",

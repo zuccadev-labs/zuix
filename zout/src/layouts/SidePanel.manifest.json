@@ -45,7 +45,7 @@
   "examples": [
     {
       "title": "Inspector",
-      "code": "<SidePanel title=\"Details\" subtitle=\"Updated today\" footer={<Button variant=\"primary\">Save</Button>}>…</SidePanel>"
+      "code": "<SidePanel title=\"Details\" subtitle=\"Updated today\" footer={<Button variant=\"primary\">Save</Button>}>\n  <p>Three files changed since the last review.</p>\n</SidePanel>"
     }
   ],
   "origin": "Panel de zutool."

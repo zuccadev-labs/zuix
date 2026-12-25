@@ -850,6 +850,10 @@
     min-inline-size: 0;
     min-block-size: 32rem;
   }
+  /* Las carpetas ocupan lo suyo y la lista, el resto: sin esto la altura mínima se repartía entre las dos filas. */
+  .z-mail-layout:where([data-folders][data-view="list"]) .z-mail-layout__grid {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
   .z-mail-layout__folders {
     min-inline-size: 0;
     overflow-x: auto;

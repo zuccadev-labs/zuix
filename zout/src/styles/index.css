@@ -1037,8 +1037,8 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: var(--z-scrim);
-    opacity: 0.5;
+    /* En claro basta un velo leve: con el de la oscura, el panel sin foco era gris y parecía deshabilitado. */
+    background: light-dark(color-mix(in srgb, var(--z-scrim) 10%, transparent), color-mix(in srgb, var(--z-scrim) 50%, transparent));
   }
   .z-pane__header {
     display: flex;
