@@ -1281,7 +1281,6 @@ export function UmbrellaShell() {
               await page.locator(`${t("switch")}:text-is("true")`).waitFor();
               await page.locator(t("toast")).click();
               await page.locator(".z-toast").waitFor();
-              // biome-ignore lint/performance/useDomNodeTextContent: innerText() es la API de Playwright (texto visible), no la propiedad del DOM.
               must((await page.locator(".z-toast").innerText()).includes("Saved"), "el Toast no muestra el título");
               must((await emptyIcons(page)).length === 0, `iconos vacíos tras interactuar: ${(await emptyIcons(page)).join(", ")}`);
               must(problems.length === 0, `avisos o errores de consola:\n    ${[...new Set(problems)].slice(0, 6).join("\n    ")}`);
