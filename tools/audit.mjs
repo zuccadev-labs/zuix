@@ -15,6 +15,8 @@
 //   zindex     z-index con un número literal en lugar de un token de capa (--z-layer-*)
 //   px         una medida escrita a mano donde debe ir un token: radio, tamaño de fuente o interletrado en px, y espacio
 //              (margin, padding, gap, inset y desplazamientos) cuyo valor coincide con un token --z-space-*
+//   sides      margin o padding con cuatro valores y lados distintos (`4px 8px 4px 16px`): no se refleja en RTL. Se
+//              escribe con -block y -inline
 // Columna informativa (falla solo con --strict):
 //   size       el resto de longitudes en px de 3 px o más: dimensiones propias de un componente (ancho, alto, topes) y
 //              ajustes de espacio fuera de la escala. Los puntos de corte de @media y @container no cuentan
@@ -27,7 +29,7 @@ const posix = (p) => p.split(sep).join("/");
 const EXTENSIONS = [".ts", ".tsx", ".css", ".jsx", ".js", ".mdx"];
 export const CORE = ["color", "prim", "token", "emoji", "inline"];
 /** Columnas de hoja CSS que bloquean, como las de CORE. */
-export const SHEET = ["named", "important", "zindex", "px"];
+export const SHEET = ["named", "important", "zindex", "px", "sides"];
 /** Columnas informativas: solo fallan con --strict. */
 export const EXTRA = ["size"];
 
@@ -126,6 +128,20 @@ function justified(source, src, index) {
   return false;
 }
 
+/** Valores de una propiedad abreviada, separados por los espacios que no están dentro de un paréntesis. */
+function topLevel(value) {
+  const out = [""];
+  let depth = 0;
+  for (const ch of value.trim()) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (depth === 0 && /\s/.test(ch)) {
+      if (out.at(-1)) out.push("");
+    } else out[out.length - 1] += ch;
+  }
+  return out;
+}
+
 /** Quita los `var(…)` (con su valor de respaldo) y los `url(…)` de un valor. */
 function withoutVars(value) {
   let out = "";
@@ -143,7 +159,7 @@ function withoutVars(value) {
 /**
  * Hallazgos de una fuente. `known` y `local` son los nombres de token (sin `--z-`) del contrato y los que declara
  * lo auditado; `spaces` relaciona cada valor en px de la escala de espacio con su token (`8` → `space-2`); `css` activa
- * las columnas de hoja (`named`, `important`, `zindex`, `px`, `size`), que solo tienen sentido en una hoja de estilos.
+ * las columnas de hoja (`named`, `important`, `zindex`, `px`, `sides`, `size`), que solo tienen sentido en una hoja de estilos.
  * Cada columna es una lista de líneas (o `línea:token` en `token`).
  */
 export function auditSource(source, { known = new Set(), local = new Set(), spaces = new Map(), css = false } = {}) {
@@ -165,6 +181,7 @@ export function auditSource(source, { known = new Set(), local = new Set(), spac
     important: [],
     zindex: [],
     px: [],
+    sides: [],
     size: [],
     /** `!important` justificados con un comentario (no cuentan como hallazgo). */
     justified: [],
@@ -177,6 +194,12 @@ export function auditSource(source, { known = new Set(), local = new Set(), spac
     out.important = lines(important.filter((m) => !justified(source, src, m.index)));
     out.justified = lines(important.filter((m) => justified(source, src, m.index)));
     out.zindex = lines(find(/(?<![\w-])z-index\s*:\s*-?\d+\b/g));
+    out.sides = lines(
+      find(/(?<![\w-])(?:margin|padding)\s*:\s*([^;{}]*)/g).filter((m) => {
+        const sides = topLevel(m[1].replace(/!\s*important/i, ""));
+        return sides.length === 4 && sides[1] !== sides[3];
+      }),
+    );
     // 1px y 2px son trazos (bordes, anillos de foco): no hay token más pequeño que eso.
     for (const m of find(PX_DECL)) {
       if (inAtPrelude(src, m.index)) continue;
