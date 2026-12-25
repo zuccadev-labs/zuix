@@ -144,7 +144,7 @@ function render(code) {
 // Donde el espacio en blanco se pinta (`pre`, `white-space: pre-wrap`) o separa palabras (un párrafo con enlaces o
 // código) el marcado va tal cual: un sangrado se vería.
 const RAW =
-  /^<(?:pre|p)\b|class="[^"]*\bz-(?:message__text|tool-call__code|terminal__line|code-viewer__text|diff__code|editable__preview)\b/;
+  /^<(?:(?:pre|p)\b|[^>]*\bclass="[^"]*\bz-(?:message__text|tool-call__code|terminal__line|code-viewer__text|diff__code|editable__preview)\b)/;
 const VOID = new Set(["input", "img", "br", "hr", "path", "source", "col", "meta", "link"]);
 function tidy(html) {
   // Iconos: el elemento <z-icon> dibuja el mismo SVG.
