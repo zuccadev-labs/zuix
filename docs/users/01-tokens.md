@@ -78,7 +78,7 @@ Para conservar los tamaños de ratón en táctil: `:root { --z-touch-target: 0px
 | Marca | Acento | Fuentes | Origen |
 |---|---|---|---|
 | `dazlabs` (por defecto) | `#E74327` | DM Sans, JetBrains Mono | Manual de marca DAZLABS, sobre el material de zutool |
-| `zutool` | `#FF6118` | Plus Jakarta Sans | Tokens de zutool |
+| `zutool` | `#FF6118` | DM Sans, JetBrains Mono | Tokens de zutool |
 | `zenith` | Índigo | Geist, Geist Mono | La creé para el piloto local de zudocs sobre Zenith; usa la familia base |
 | `zuccadev` | `#4AB9E7` (cian) | Unbounded, Hanken Grotesk, JetBrains Mono | Marca personal de zuccadev, tomada de su letrero de neón: cian, lavanda y rojo sobre azul noche |
 
@@ -88,7 +88,7 @@ La marca por defecto se fija en `tokens/config.json`. Cómo crear una: [Cambiar 
 
 La familia base de la suite es **Geist** con **Geist Mono** (licencia OFL 1.1, variables): es la que lleva una
 marca sin tipografía propia y la de la plantilla de [Cambiar de marca](../agents/01-marca.md). Una marca con
-identidad declara la suya: `dazlabs` usa DM Sans también en los titulares; `zutool`, Plus Jakarta Sans, y `zuccadev`, Unbounded en los
+identidad declara la suya: `dazlabs` y `zutool` usan DM Sans también en los titulares, y `zuccadev`, Unbounded en los
 titulares y Hanken Grotesk en el texto (las cargan `@fontsource-variable/unbounded` y
 `@fontsource-variable/hanken-grotesk`, más `@fontsource-variable/jetbrains-mono` para el código).
 
@@ -116,14 +116,15 @@ con rutas relativas a la hoja.
 | `dazlabs` | DM Sans (texto y titulares), JetBrains Mono | 77 kB | 111 kB |
 | `zenith` | Geist Variable, Geist Mono Variable | 53 kB | 84 kB |
 | `zuccadev` | Hanken Grotesk Variable, Unbounded Variable (titulares), JetBrains Mono Variable | 126 kB | 279 kB |
-| `zutool` | Plus Jakarta Sans Variable (texto y titulares), JetBrains Mono Variable | 68 kB | 105 kB |
+| `zutool` | DM Sans Variable (texto y titulares), JetBrains Mono Variable | 77 kB | 111 kB |
 
 Los pesos son los de los archivos de `@fontsource-variable` 5.3.1.
 
 Qué trae cada hoja:
 
-- Solo la primera familia de cada pila, la que pide la marca. `zutool` nombra Inter Variable detrás de Plus
-  Jakarta Sans como alternativa; no se incluye.
+- Solo la primera familia de cada pila, la que pide la marca. `zutool` nombra Plus Jakarta Sans detrás de
+  DM Sans, para las letras vietnamitas que DM Sans no tiene; no se incluye: si la aplicación las necesita, la carga
+  ella (`@fontsource-variable/plus-jakarta-sans`, subconjunto `vietnamese`).
 - Fuentes variables (un archivo cubre todos los pesos), estilo normal. La cursiva la sintetiza el navegador.
 - Dos subconjuntos por familia, `latin` y `latin-ext`, cada uno con su `unicode-range`: el navegador solo
   descarga el segundo si la página tiene un carácter de ese rango («ą», «ő»). Con texto en español solo baja
