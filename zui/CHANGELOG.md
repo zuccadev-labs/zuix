@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.2] - 2026-12-25
+
 ### Corregido
 
 - `OTPInput`: el código no se sale de una columna estrecha. Tiene tope de ancho y las casillas ceden hasta 24 px: seis

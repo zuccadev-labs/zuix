@@ -4,14 +4,17 @@ zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación c
 marca replica el sistema cambiando un archivo. El estándar es HTML, CSS y tokens: sirve con cualquier
 framework o sin ninguno, y trae un binding de React.
 
-Esta documentación describe la `0.6.1`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de componentes,
-el modo compat para navegadores anteriores a la Popover API y el binding con React 18, y la `0.5.0` trajo layouts
-adaptativos, textos en cinco idiomas, el conector para editores visuales, diagramas de infraestructura, tarjetas con
-fondos de patrón, formularios y gráficos nuevos; las `0.5.1` a `0.5.3` corrigieron estilos y textos, y añadieron la
-marca `zuccadev` y los filtros de `DataTable` desde fuera. La `0.6.0` trae estilos por componente, acentos con nombre
-y fuentes por marca, `ThemeSwitch`, las variantes de `OTPInput`, iconos de cristal, el `Combobox` con varios valores,
-mejoras de `KanbanBoard` y `NodeCanvas`, y una pasada de seguridad, accesibilidad y SEO; la `0.6.1` corrige la medida del `Navbar` plegado y deja cargar las hojas por componente desde el paraguas. Si sobrescribes variables de
-algún componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
+Esta documentación describe la `0.6.2`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de
+componentes, el modo compat para navegadores anteriores a la Popover API y el binding con React 18, y la
+`0.5.0` trajo layouts adaptativos, textos en cinco idiomas, el conector para editores visuales, diagramas de
+infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos; las `0.5.1` a `0.5.3`
+corrigieron estilos y textos, y añadieron la marca `zuccadev` y los filtros de `DataTable` desde fuera. La
+`0.6.0` trae estilos por componente, acentos con nombre y fuentes por marca, `ThemeSwitch`, las variantes de
+`OTPInput`, iconos de cristal, el `Combobox` con varios valores, mejoras de `KanbanBoard` y `NodeCanvas`, y
+una pasada de seguridad, accesibilidad y SEO; la `0.6.1` corrige la medida del `Navbar` plegado y deja cargar
+las hojas por componente desde el paraguas; la `0.6.2` cambia la letra y el cristal de la marca `zutool`,
+completa esas hojas y arregla piezas que se salían de una columna estrecha. Si sobrescribes variables de algún
+componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
 
 Desde la `0.2.0` solo he retirado dos cosas, las dos en la `0.6.0` y por accesibilidad: el rol del campo de
 `Composer` y el `nav` de las carpetas de `MailLayout` cuando ya traen el suyo. Está contado en

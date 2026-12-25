@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.2] - 2026-12-25
+
 ### Corregido
 
 - `PaneHeader`: el título ya no se parte por una letra («Button.ts» y «x») cuando la línea secundaria puede ceder el sitio.
