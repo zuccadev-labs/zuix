@@ -56,7 +56,7 @@ función).
 | [Container queries (size)](https://web-platform-dx.github.io/web-features-explorer/features/container-queries/) | Disposición según el ancho del contenedor (tarjetas, cabeceras, paneles, dashboard) (85) | 105 | 110 | 16 | 16 | **Degradación.** Se queda la disposición base, la de ancho amplio. Afecta a Safari 15.4 a 15.6 en el modo compat |
 | [@starting-style](https://web-platform-dx.github.io/web-features-explorer/features/starting-style/) | Entrada animada de capas, diálogos y avisos (9) | 117 | 129 | 17.5 | 17.5 | **Degradación.** Aparecen sin transición |
 | [inert](https://web-platform-dx.github.io/web-features-explorer/features/inert/) | Fondo inerte con el cajón del Shell abierto, copias de las diapositivas del carrusel (7) | 102 | 112 | 15.5 | 15.5 | **Degradación.** El foco con Tab puede llegar a lo que está detrás. Afecta a Safari 15.4 en el modo compat |
-| [Anchor positioning](https://web-platform-dx.github.io/web-features-explorer/features/anchor-positioning/) | Colocación de popovers con CSS, como mejora progresiva (5) | 157 | — | 27 | 27 | **Alternativa.** Se colocan con JavaScript (`place()`), que mide y vuelve a colocar al desplazar |
+| [Anchor positioning](https://web-platform-dx.github.io/web-features-explorer/features/anchor-positioning/) | Colocación de popovers con CSS, como mejora progresiva (5) | 157 | 162 | 27 | 27 | **Alternativa.** Se colocan con JavaScript (`place()`), que mide y vuelve a colocar al desplazar |
 | [moveBefore()](https://web-platform-dx.github.io/web-features-explorer/features/move-before/) | Reordenar nodos sin perder foco ni estado (dashboard, listas de transferencia) (6) | 133 | 144 | — | — | **Alternativa.** `append()`: el orden es el mismo, pero el nodo movido se desconecta y vuelve (un iframe se recarga, una animación empieza de nuevo) |
 | [Scroll-driven animations](https://web-platform-dx.github.io/web-features-explorer/features/scroll-driven-animations/) | Efectos ligados al desplazamiento (carrusel, lector, sombras de los bordes) (18) | 115 | 159 | 26 | 26 | **Degradación.** Están dentro de `@supports`: sin efecto |
 | [`Customizable <select>`](https://web-platform-dx.github.io/web-features-explorer/features/customizable-select/) | Selector de mes y año del Calendar (2) | 135 | — | 27 | 27 | **Degradación.** `<select>` nativo del sistema |
@@ -68,7 +68,7 @@ función).
 | [backdrop-filter](https://web-platform-dx.github.io/web-features-explorer/features/backdrop-filter/) | Cristal de superficies y capas (`.z-liquid`) (92) | 76 (Edge 79) | 103 | 18 | 18 | **Degradación.** Sin desenfoque: queda el fondo translúcido del token. Safari lo tiene con prefijo desde la 9 y la suite escribe también `-webkit-backdrop-filter` |
 | [text-wrap: balance](https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-balance/) | Títulos repartidos en líneas parejas (13) | 114 | 121 | 17.5 | 17.5 | **Degradación.** Corte de línea normal |
 
-Versiones de web-features 3.49.0. Entre paréntesis, los usos que cuenta el generador en el CSS empaquetado o en el código sin framework.
+Versiones de web-features 3.50.0. Entre paréntesis, los usos que cuenta el generador en el CSS empaquetado o en el código sin framework.
 
 <!-- fin de la matriz -->
 
