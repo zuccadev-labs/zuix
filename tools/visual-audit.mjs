@@ -1993,7 +1993,7 @@ function classify(recs) {
           if (
             h > 48 ||
             /\[role=(checkbox|radio)\]/.test(i.sig) ||
-            /textarea|z-file-upload|dropzone|__track|z-slider|z-carousel|z-tree|z-calendar|z-agenda|z-event|__cell|__day|__slot|z-swatch|z-color|z-otp|__thumb/.test(
+            /textarea|z-file-upload|dropzone|__track|z-slider|z-carousel|z-tree|z-calendar|z-agenda|z-event|__cell|__day|__slot|z-swatch|z-color|z-otp|z-theme-switch|__thumb/.test(
               i.sig + i.path,
             )
           ) {
