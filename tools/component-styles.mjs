@@ -210,12 +210,12 @@ function components() {
     const seen = new Set();
     const visit = (file, text, depth) => {
       for (const imp of relativeImports(file, text)) {
-        if (!/[\\/](core|primitives)[\\/]|[\\/]internal$/.test(imp.path) || seen.has(imp.path)) continue;
+        const internal = /[\\/]internal$/.test(imp.path);
+        if (!(internal || /[\\/](core|primitives)[\\/]/.test(imp.path)) || seen.has(imp.path)) continue;
         seen.add(imp.path);
         const found = readSource(imp.path);
         if (found === null) continue;
         // De las piezas internas de un grupo (overlay/internal: botón de cierre, botón de diálogo), solo las importadas.
-        const internal = /[\\/]internal$/.test(imp.path);
         if (internal) {
           for (const cls of sourceClasses(reached(found.text, importedNames(imp.names)))) own.add(cls);
           continue;
