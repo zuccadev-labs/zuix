@@ -141,6 +141,10 @@ function render(code) {
   return renderToStaticMarkup(element);
 }
 
+// Donde el espacio en blanco se pinta (`pre`, `white-space: pre-wrap`) o separa palabras (un párrafo con enlaces o
+// código) el marcado va tal cual: un sangrado se vería.
+const RAW =
+  /^<(?:pre|p)\b|class="[^"]*\bz-(?:message__text|tool-call__code|terminal__line|code-viewer__text|diff__code|editable__preview)\b/;
 const VOID = new Set(["input", "img", "br", "hr", "path", "source", "col", "meta", "link"]);
 function tidy(html) {
   // Iconos: el elemento <z-icon> dibuja el mismo SVG.
@@ -154,7 +158,21 @@ function tidy(html) {
   html = html.replace(/ style="animation:none"/g, "");
   const out = [];
   let depth = 0;
+  let raw = 0;
   for (const token of html.split(/(<[^>]+>)/).filter((t) => t !== "")) {
+    const opens = token.startsWith("<") && !token.startsWith("</") && !token.endsWith("/>") && !VOID.has(/^<([\w-]+)/.exec(token)?.[1]);
+    if (raw) {
+      out.at(-1).text += token;
+      raw += opens ? 1 : token.startsWith("</") ? -1 : 0;
+      continue;
+    }
+    if (opens && RAW.test(token)) {
+      const parent = out.at(-1);
+      if (parent?.open && !parent.closed) parent.inline = false;
+      out.push({ depth, text: token, open: false, inline: false, closed: true });
+      raw = 1;
+      continue;
+    }
     if (token.startsWith("</")) depth -= 1;
     const last = out[out.length - 1];
     // <tag></tag> y <tag>texto</tag> en una sola línea.
@@ -167,10 +185,9 @@ function tidy(html) {
       last.text += token;
       continue;
     }
-    const open = token.startsWith("<") && !token.startsWith("</") && !token.endsWith("/>") && !VOID.has(/^<([\w-]+)/.exec(token)?.[1]);
-    out.push({ depth, text: token, open, inline: open, closed: !open });
+    out.push({ depth, text: token, open: opens, inline: opens, closed: !opens });
     if (last?.open && !last.closed) last.inline = false;
-    if (open) depth += 1;
+    if (opens) depth += 1;
   }
   return out.map((l) => "  ".repeat(Math.max(0, l.depth)) + l.text).join("\n");
 }

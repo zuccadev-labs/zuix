@@ -16,7 +16,7 @@
 // componentes que importa. Con @import el navegador y el bundler cargan cada hoja una vez aunque la pidan dos.
 // base.css fija el orden de las capas, así que entre familias la cascada es la de styles.css cargue la aplicación las
 // hojas en el orden que las cargue; dentro de una familia, las reglas de cada componente conservan su orden.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -199,8 +199,7 @@ function requiredPart(selector) {
 function components() {
   const manifest = JSON.parse(readFileSync(join(pkg, "manifest.json"), "utf8"));
   const list = manifest.components.map((m) => {
-    const tsx = join(root, dirname(m.file), `${basename(m.file, ".manifest.json")}.tsx`);
-    const source = readSource(tsx)?.text ?? "";
+    const { file: tsx, text: source } = componentSource(join(root, dirname(m.file)), basename(m.file, ".manifest.json"));
     // Lo que pinta. `own`: las clases de su fuente y de las primitivas que importa (la capa, el diálogo). `rendered`:
     // además, las de todo src/core/ y src/primitives/ que alcanza por importaciones; un widget de core escribe el
     // marcado, pero un módulo de core reúne a menudo varios componentes (core/ai-widgets), así que solo cuenta para
@@ -211,10 +210,16 @@ function components() {
     const seen = new Set();
     const visit = (file, text, depth) => {
       for (const imp of relativeImports(file, text)) {
-        if (!/[\\/](core|primitives)[\\/]/.test(imp.path) || seen.has(imp.path)) continue;
+        if (!/[\\/](core|primitives)[\\/]|[\\/]internal$/.test(imp.path) || seen.has(imp.path)) continue;
         seen.add(imp.path);
         const found = readSource(imp.path);
         if (found === null) continue;
+        // De las piezas internas de un grupo (overlay/internal: botón de cierre, botón de diálogo), solo las importadas.
+        const internal = /[\\/]internal$/.test(imp.path);
+        if (internal) {
+          for (const cls of sourceClasses(reached(found.text, importedNames(imp.names)))) own.add(cls);
+          continue;
+        }
         for (const cls of sourceClasses(found.text)) {
           rendered.add(cls);
           if (depth === 0 && /[\\/]primitives[\\/]/.test(imp.path)) own.add(cls);
@@ -236,6 +241,42 @@ function components() {
     sheets.add(c.sheet);
   }
   return list;
+}
+
+/** Texto de unas declaraciones de primer nivel y de las del mismo módulo que nombran, en cadena. */
+function reached(source, names) {
+  const decls = topLevel(source);
+  const seen = new Set();
+  const queue = names.filter((n) => decls.has(n));
+  while (queue.length) {
+    const name = queue.pop();
+    if (seen.has(name)) continue;
+    seen.add(name);
+    for (const w of decls.get(name).match(/[A-Za-z_$][\w$]*/g)) if (decls.has(w) && !seen.has(w)) queue.push(w);
+  }
+  return [...seen].map((n) => decls.get(n)).join("\n");
+}
+
+/**
+ * Fuente de un componente: sus declaraciones en su archivo, o en el del grupo que lo exporta si comparte módulo
+ * (ColorSlider vive en ColorPicker.tsx), con las importaciones que usan. Lo de sus vecinos de módulo no cuenta.
+ */
+function componentSource(dir, name) {
+  const exported = new RegExp(`^export (?:const|function) ${name}\\b`, "m");
+  const entries = readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+  for (const entry of entries.sort((a, b) => Number(b === `${name}.tsx`) - Number(a === `${name}.tsx`))) {
+    const found = readSource(join(dir, entry));
+    if (!exported.test(found.text)) continue;
+    const text = reached(found.text, [name]);
+    const words = new Set(text.match(/[A-Za-z_$][\w$]*/g));
+    const imports = relativeImports(found.file, found.text).flatMap((imp) => {
+      const used = importedNames(imp.names).filter((n) => words.has(n));
+      const from = relative(dir, imp.path).split(sep).join("/");
+      return used.length ? [`import { ${used.join(", ")} } from "${from.startsWith(".") ? from : `./${from}`}";`] : [];
+    });
+    return { file: found.file, text: `${imports.join("\n")}\n${text}` };
+  }
+  return readSource(join(dir, `${name}.tsx`)) ?? { file: join(dir, `${name}.tsx`), text: "" };
 }
 
 /** Fuente de un módulo por su ruta sin extensión (o con ella): { file, text }, o null si no existe. */
@@ -359,6 +400,8 @@ function paintedBlocks(text) {
   for (const m of text.matchAll(/(?:\bclass(?:Name)?\s*[:=]|classList\.(?:add|toggle)\()([^\n]*)/g))
     for (const q of m[1].matchAll(/(["'`])((?:(?!\1).)*)\1/g))
       for (const token of q[2].split(/[\s${}]+/)) if (/^z-[a-z0-9]+(?:-[a-z0-9]+)*(?:__[a-z0-9-]+)?$/.test(token)) out.push(token);
+  // Hueco donde el enlace monta otro componente entero (`slot: "calendar"` en SlotPicker).
+  for (const m of text.matchAll(/\bslot:\s*"([a-z][a-z0-9-]*)"/g)) out.push(`z-${m[1]}`);
   return out;
 }
 

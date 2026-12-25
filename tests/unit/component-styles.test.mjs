@@ -120,6 +120,13 @@ describe("hojas de zui", () => {
     assert.doesNotMatch(sheets.get("badge.css"), /\.z-btn\b/);
   });
 
+  test("Modal, Drawer, Palette y Toast no pisan el color ni la letra de otro componente", () => {
+    // Su capa va detrás de la de los botones: solo pueden tocar controles sin clase `z-*` o sus propias piezas.
+    const inherit = selectors(sheets.get("modal.css")).filter((s) => s.includes(":where(button"));
+    assert.ok(inherit.length > 0);
+    for (const s of inherit) assert.match(s, /:not\(\[class\*="z-"\]\)/, s);
+  });
+
   test("dependencias por lo que pinta src/core/: markdown trae citation, sin ciclos nuevos ni consultas", () => {
     // El modo sin framework de Markdown, con fuentes, escribe citas desde core/ai-widgets (citationNode).
     assert.ok(importsOf(sheets.get("markdown.css")).includes("citation.css"));
