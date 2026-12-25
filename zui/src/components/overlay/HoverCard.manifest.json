@@ -81,14 +81,14 @@
   "examples": [
     {
       "title": "Perfil de una persona",
-      "code": "<HoverCard\n  arrow\n  trigger={<a href=\"/people/ana\">@ana</a>}\n>\n  <div className=\"profile\">\n    <Avatar name=\"Ana Ruiz\" size=\"lg\" />\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</HoverCard>"
+      "code": "<HoverCard\n  arrow\n  trigger={<Link href=\"/people/ana\">@ana</Link>}\n>\n  <div className=\"profile\">\n    <Avatar name=\"Ana Ruiz\" size=\"lg\" />\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <Link href=\"/people/ana/projects\">12 projects</Link>\n  </div>\n</HoverCard>"
     }
   ],
   "origin": "Nuevo, con primitiva propia (core/interest). Referencia de variantes: Hover Card de Shark UI y Radix.",
   "html": [
     {
       "title": "Perfil de una persona",
-      "code": "<p>Reviewed by <a href=\"/people/ana\" data-z-hovercard=\"#hc-ana\" data-z-placement=\"bottom\">@ana</a> yesterday.</p>\n\n<div id=\"hc-ana\" popover=\"manual\" class=\"z-liquid z-hovercard\" role=\"tooltip\" data-arrow>\n  <div style=\"display:grid;gap:4px;min-width:220px\">\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</div>"
+      "code": "<p>Reviewed by <a class=\"z-link\" href=\"/people/ana\" data-z-hovercard=\"#hc-ana\" data-z-placement=\"bottom\">@ana</a> yesterday.</p>\n\n<div id=\"hc-ana\" popover=\"manual\" class=\"z-liquid z-hovercard\" role=\"tooltip\" data-arrow>\n  <div style=\"display:grid;gap:4px;min-width:220px\">\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a class=\"z-link\" href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</div>"
     }
   ]
 }

@@ -560,6 +560,8 @@
   .z-timeline__meta small {
     color: var(--z-fg-subtle);
     font-size: var(--z-text-caption);
+    /* La hora local del invitado («New York · 04:42 now») parte en dos líneas antes de meterse en la rejilla. */
+    white-space: normal;
   }
   .z-timeline__scale {
     position: relative;

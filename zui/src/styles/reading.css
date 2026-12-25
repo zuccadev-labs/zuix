@@ -90,6 +90,9 @@
     color: var(--z-fg);
     font-family: var(--z-font-mono);
     font-size: 0.88em;
+    /* Si parte línea, cada trozo conserva su relleno y sus esquinas. */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .z-prose :where(pre):not(:where(.z-not-prose *)) {
     overflow-x: auto;

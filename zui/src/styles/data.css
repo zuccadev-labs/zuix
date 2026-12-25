@@ -599,6 +599,8 @@
       0 16px 34px -18px var(--z-accent-ring);
   }
   .z-stat[data-interactive] {
+    /* Un botón mide su contenido, y un contenedor de consulta no aporta ninguno: se quedaba sin sitio para la etiqueta. */
+    inline-size: 100%;
     cursor: pointer;
     transition:
       translate var(--z-duration-normal) var(--z-ease-emphasized),

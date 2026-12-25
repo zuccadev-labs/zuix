@@ -22,10 +22,17 @@
     -webkit-font-smoothing: antialiased;
     box-sizing: border-box;
   }
-  .z-modal :where(button, input),
-  .z-drawer :where(button, input),
-  .z-palette :where(button, input),
-  .z-toast :where(button) {
+  /* Solo los controles sueltos y las piezas de la propia capa: esta capa va detrás de la de los botones, y sin el filtro
+     un Button primario dentro de un Modal perdía su color de texto y su tamaño de letra. */
+  :is(.z-modal, .z-drawer, .z-palette, .z-toast)
+    :where(button, input):where(
+      :not([class*="z-"]),
+      [class*="z-overlay-"],
+      [class*="z-modal__"],
+      [class*="z-drawer__"],
+      [class*="z-palette__"],
+      [class*="z-toast__"]
+    ) {
     font: inherit;
     color: inherit;
   }
@@ -319,6 +326,7 @@
     left: var(--z-shell-gap);
     right: var(--z-shell-gap);
     bottom: var(--z-shell-gap);
+    width: auto;
     max-height: min(var(--z-drawer-size), calc(100dvh - 2 * var(--z-shell-gap)));
     --z-drawer-from-y: 18px;
   }
@@ -473,6 +481,15 @@
   /* Sin `display` propio: un popover cerrado debe seguir oculto por el navegador. */
   .z-popover[data-arrow] {
     overflow: visible;
+  }
+  /* Un párrafo suelto trae el margen del navegador: el panel ya pone su relleno. */
+  .z-popover > :where(p, ul, ol):first-child,
+  .z-popover__body > :where(p, ul, ol):first-child {
+    margin-block-start: 0;
+  }
+  .z-popover > :where(p, ul, ol):last-child,
+  .z-popover__body > :where(p, ul, ol):last-child {
+    margin-block-end: 0;
   }
   .z-popover__body {
     max-block-size: calc(var(--z-available-height, calc(100dvh - var(--z-space-4))) - 2 * var(--z-space-3));
@@ -861,6 +878,10 @@
     width: 16px;
     height: 16px;
     color: var(--z-fg-muted);
+  }
+  /* Un menú sin ningún icono ni marca no reserva su columna: el texto empieza en el relleno de la entrada. */
+  .z-menu:not(:has(.z-menu__icon > *, .z-menu__check)) .z-menu__icon {
+    display: none;
   }
   .z-menu__text {
     flex: 1;

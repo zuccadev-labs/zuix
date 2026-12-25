@@ -5382,7 +5382,7 @@
    "html": [
     {
      "title": "Marcado mínimo: zui/dom crea barras, cabecera, zonas de paso y controles",
-     "code": "<div id=\"stories\" class=\"z-stories\" data-z-stories aria-label=\"Team stories\">\n  <article class=\"z-stories__group\" data-author=\"Ana\">\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Dawn</p></div>\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Coast</p></div>\n    </figure>\n  </article>\n  <article class=\"z-stories__group\" data-author=\"Leo\">\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Ridge</p></div>\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Valley</p></div>\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Night</p></div>\n    </figure>\n  </article>\n</div>",
+     "code": "<div id=\"stories\" class=\"z-stories\" data-z-stories aria-label=\"Team stories\">\n  <article class=\"z-stories__group\" data-author=\"Ana\">\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <img src=\"/img/carousel/aurora.svg\" alt=\"Dawn\" />\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <img src=\"/img/carousel/reef.svg\" alt=\"Coast\" />\n    </figure>\n  </article>\n  <article class=\"z-stories__group\" data-author=\"Leo\">\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <img src=\"/img/carousel/glacier.svg\" alt=\"Ridge\" />\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\"><p class=\"z-card__title\">Valley</p></div>\n    </figure>\n    <figure class=\"z-stories__item\" data-duration=\"5000\">\n      <img src=\"/img/carousel/city.svg\" alt=\"Night\" />\n    </figure>\n  </article>\n</div>",
      "script": "import { storiesWidget } from \"@zuccadev-labs/zuix-zui/dom\";\n\nconst stories = document.querySelector(\"#stories\");\nstories.addEventListener(\"z:change\", (event) => console.debug(\"story\", event.detail.group, event.detail.item));\n// storiesWidget(stories).nextGroup();"
     }
    ],
@@ -8686,7 +8686,7 @@
    "html": [
     {
      "title": "Chats con no leídos, fijado y silenciado",
-     "code": "<div class=\"z-conversation-list\" data-selected-id=\"ana\" data-time-zone=\"UTC\" data-now=\"1795253400000\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"id\": \"ana\", \"title\": \"Ana López\", \"presence\": \"online\", \"lastMessage\": \"Morning! Did the new build land?\", \"lastAt\": \"2026-11-21T08:58:00Z\", \"unread\": 2, \"pinned\": true}, {\"id\": \"team\", \"title\": \"Design team\", \"group\": true, \"typing\": [\"Luis\"], \"lastAt\": \"2026-11-21T08:40:00Z\", \"unread\": 12, \"mention\": true}, {\"id\": \"marta\", \"title\": \"Marta Ruiz\", \"lastMessage\": \"See you then\", \"lastMine\": true, \"status\": \"read\", \"lastAt\": \"2026-11-20T21:10:00Z\"}, {\"id\": \"ops\", \"title\": \"Ops alerts\", \"lastMessage\": \"Deploy finished\", \"lastAt\": \"2026-11-18T07:00:00Z\", \"muted\": true, \"unread\": 4}]}</script>\n</div>"
+     "code": "<div class=\"z-conversation-list\" data-selected-id=\"ana\" data-locale=\"en-US\" data-time-zone=\"UTC\" data-now=\"1795253400000\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"id\": \"ana\", \"title\": \"Ana López\", \"presence\": \"online\", \"lastMessage\": \"Morning! Did the new build land?\", \"lastAt\": \"2026-11-21T08:58:00Z\", \"unread\": 2, \"pinned\": true}, {\"id\": \"team\", \"title\": \"Design team\", \"group\": true, \"typing\": [\"Luis\"], \"lastAt\": \"2026-11-21T08:40:00Z\", \"unread\": 12, \"mention\": true}, {\"id\": \"marta\", \"title\": \"Marta Ruiz\", \"lastMessage\": \"See you then\", \"lastMine\": true, \"status\": \"read\", \"lastAt\": \"2026-11-20T21:10:00Z\"}, {\"id\": \"ops\", \"title\": \"Ops alerts\", \"lastMessage\": \"Deploy finished\", \"lastAt\": \"2026-11-18T07:00:00Z\", \"muted\": true, \"unread\": 4}]}</script>\n</div>"
     }
    ],
    "origin": "Diseño propio; referencias: las listas de chats de WhatsApp y Telegram.",
@@ -9164,7 +9164,7 @@
    "html": [
     {
      "title": "Conversación con cita, nota de voz, reacción y no leídos",
-     "code": "<div class=\"z-message-list\" style=\"height: 520px\" data-current-user=\"me\" data-time-zone=\"UTC\" data-unread-from=\"m3\" data-now=\"1795253400000\">\n  <script type=\"application/json\" data-props>{\"messages\": [{\"id\": \"m1\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-20T18:02:00Z\", \"text\": \"Can you send me the release notes before tomorrow?\"}, {\"id\": \"m2\", \"authorId\": \"me\", \"createdAt\": \"2026-11-20T18:05:00Z\", \"text\": \"Sure, drafting them tonight.\", \"status\": \"read\"}, {\"id\": \"m3\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-21T08:58:00Z\", \"text\": \"Morning! Did the new build land?\"}, {\"id\": \"m4\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-21T08:59:00Z\", \"attachments\": [{\"kind\": \"voice\", \"src\": \"\", \"duration\": 14, \"peaks\": [2, 5, 8, 6, 9, 4, 3, 7, 9, 6, 4, 2, 5, 8, 7, 3, 2, 6, 9, 5]}]}, {\"id\": \"m5\", \"authorId\": \"me\", \"createdAt\": \"2026-11-21T09:04:00Z\", \"text\": \"It did. Notes are at https://example.com/notes\", \"status\": \"read\", \"replyTo\": {\"id\": \"m3\", \"author\": \"Ana López\", \"text\": \"Morning! Did the new build land?\"}, \"reactions\": [{\"emoji\": \"👍\", \"count\": 1}]}, {\"id\": \"m6\", \"authorId\": \"me\", \"createdAt\": \"2026-11-21T09:05:00Z\", \"text\": \"Shipping the docs next.\", \"status\": \"delivered\", \"editedAt\": \"2026-11-21T09:06:00Z\"}], \"typing\": [{\"name\": \"Ana López\"}]}</script>\n</div>"
+     "code": "<div class=\"z-message-list\" style=\"height: 520px\" data-current-user=\"me\" data-locale=\"en-US\" data-time-zone=\"UTC\" data-unread-from=\"m3\" data-now=\"1795253400000\">\n  <script type=\"application/json\" data-props>{\"messages\": [{\"id\": \"m1\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-20T18:02:00Z\", \"text\": \"Can you send me the release notes before tomorrow?\"}, {\"id\": \"m2\", \"authorId\": \"me\", \"createdAt\": \"2026-11-20T18:05:00Z\", \"text\": \"Sure, drafting them tonight.\", \"status\": \"read\"}, {\"id\": \"m3\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-21T08:58:00Z\", \"text\": \"Morning! Did the new build land?\"}, {\"id\": \"m4\", \"authorId\": \"ana\", \"author\": {\"name\": \"Ana López\"}, \"createdAt\": \"2026-11-21T08:59:00Z\", \"attachments\": [{\"kind\": \"voice\", \"src\": \"\", \"duration\": 14, \"peaks\": [2, 5, 8, 6, 9, 4, 3, 7, 9, 6, 4, 2, 5, 8, 7, 3, 2, 6, 9, 5]}]}, {\"id\": \"m5\", \"authorId\": \"me\", \"createdAt\": \"2026-11-21T09:04:00Z\", \"text\": \"It did. Notes are at https://example.com/notes\", \"status\": \"read\", \"replyTo\": {\"id\": \"m3\", \"author\": \"Ana López\", \"text\": \"Morning! Did the new build land?\"}, \"reactions\": [{\"emoji\": \"👍\", \"count\": 1}]}, {\"id\": \"m6\", \"authorId\": \"me\", \"createdAt\": \"2026-11-21T09:05:00Z\", \"text\": \"Shipping the docs next.\", \"status\": \"delivered\", \"editedAt\": \"2026-11-21T09:06:00Z\"}], \"typing\": [{\"name\": \"Ana López\"}]}</script>\n</div>"
     }
    ],
    "origin": "Diseño propio; referencias: WhatsApp, Telegram, Stream Chat (MessageList, VirtualizedMessageList) y MUI X Chat.",
@@ -10289,7 +10289,7 @@
     },
     {
      "title": "Sin cabecera, con alto máximo",
-     "code": "<CodeBlock code={JSON.stringify(config, null, 2)} maxHeight=\"240px\" wrap />"
+     "code": "<CodeBlock code={JSON.stringify({ name: \"atlas\", region: \"eu-west-1\", replicas: 3 }, null, 2)} maxHeight=\"240px\" wrap />"
     }
    ],
    "origin": "Nuevo.",
@@ -13689,7 +13689,7 @@
    "examples": [
     {
      "title": "Con imagen y estado",
-     "code": "<Avatar src=\"/people/ana.jpg\" name=\"Ana Ruiz\" status=\"online\" statusLabel=\"Online\" />"
+     "code": "<Avatar src=\"/img/people/ana.svg\" name=\"Ana Ruiz\" status=\"online\" statusLabel=\"Online\" />"
     },
     {
      "title": "Iniciales",
@@ -18844,7 +18844,7 @@
     },
     {
      "title": "Fila de lista",
-     "code": "<div aria-busy=\"true\">\n  <Skeleton variant=\"circular\" width={36} />\n  <Skeleton width=\"40%\" />\n  <Skeleton variant=\"rounded\" height={120} animation=\"wave\" />\n</div>"
+     "code": "<div aria-busy=\"true\" style={{ display: \"grid\", gap: 12 }}>\n  <Skeleton variant=\"circular\" width={36} />\n  <Skeleton width=\"40%\" />\n  <Skeleton variant=\"rounded\" height={120} animation=\"wave\" />\n</div>"
     },
     {
      "title": "Lista",
@@ -32064,7 +32064,7 @@
    "html": [
     {
      "title": "Menú contextual con submenú anidado",
-     "code": "<div class=\"z-liquid\" data-z-context=\"#file-menu\">Right-click here</div>\n\n<div id=\"file-menu\" popover class=\"z-liquid z-menu\" role=\"menu\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"pencil\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Rename</span>\n    <kbd class=\"z-menu__shortcut\">F2</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Duplicate</span>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-move\" data-z-submenu=\"#file-move\">\n    <span class=\"z-menu__icon\"><z-icon name=\"folder\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Move to</span>\n    <span class=\"z-menu__chevron\"><z-icon name=\"chevron-right\" size=\"14\"></z-icon></span>\n  </button>\n  <div id=\"file-move\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"Move to\" data-size=\"md\">\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n      <span class=\"z-menu__icon\"><z-icon name=\"folder\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Documents</span>\n    </button>\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n      <span class=\"z-menu__icon\"><z-icon name=\"archive-box\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Archive</span>\n    </button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-danger>\n    <span class=\"z-menu__icon\"><z-icon name=\"trash\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Delete</span>\n  </button>\n</div>"
+     "code": "<div class=\"z-card\" data-variant=\"outline\" data-padding=\"md\" data-z-context=\"#file-menu\">Right-click here</div>\n\n<div id=\"file-menu\" popover class=\"z-liquid z-menu\" role=\"menu\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"pencil\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Rename</span>\n    <kbd class=\"z-menu__shortcut\">F2</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Duplicate</span>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"file-move\" data-z-submenu=\"#file-move\">\n    <span class=\"z-menu__icon\"><z-icon name=\"folder\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Move to</span>\n    <span class=\"z-menu__chevron\"><z-icon name=\"chevron-right\" size=\"14\"></z-icon></span>\n  </button>\n  <div id=\"file-move\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"Move to\" data-size=\"md\">\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n      <span class=\"z-menu__icon\"><z-icon name=\"folder\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Documents</span>\n    </button>\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n      <span class=\"z-menu__icon\"><z-icon name=\"archive-box\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Archive</span>\n    </button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-danger>\n    <span class=\"z-menu__icon\"><z-icon name=\"trash\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Delete</span>\n  </button>\n</div>"
     }
    ],
    "file": "zui/src/components/overlay/ContextMenu.manifest.json"
@@ -32378,14 +32378,14 @@
    "examples": [
     {
      "title": "Perfil de una persona",
-     "code": "<HoverCard\n  arrow\n  trigger={<a href=\"/people/ana\">@ana</a>}\n>\n  <div className=\"profile\">\n    <Avatar name=\"Ana Ruiz\" size=\"lg\" />\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</HoverCard>"
+     "code": "<HoverCard\n  arrow\n  trigger={<Link href=\"/people/ana\">@ana</Link>}\n>\n  <div className=\"profile\">\n    <Avatar name=\"Ana Ruiz\" size=\"lg\" />\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <Link href=\"/people/ana/projects\">12 projects</Link>\n  </div>\n</HoverCard>"
     }
    ],
    "origin": "Nuevo, con primitiva propia (core/interest). Referencia de variantes: Hover Card de Shark UI y Radix.",
    "html": [
     {
      "title": "Perfil de una persona",
-     "code": "<p>Reviewed by <a href=\"/people/ana\" data-z-hovercard=\"#hc-ana\" data-z-placement=\"bottom\">@ana</a> yesterday.</p>\n\n<div id=\"hc-ana\" popover=\"manual\" class=\"z-liquid z-hovercard\" role=\"tooltip\" data-arrow>\n  <div style=\"display:grid;gap:4px;min-width:220px\">\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</div>"
+     "code": "<p>Reviewed by <a class=\"z-link\" href=\"/people/ana\" data-z-hovercard=\"#hc-ana\" data-z-placement=\"bottom\">@ana</a> yesterday.</p>\n\n<div id=\"hc-ana\" popover=\"manual\" class=\"z-liquid z-hovercard\" role=\"tooltip\" data-arrow>\n  <div style=\"display:grid;gap:4px;min-width:220px\">\n    <strong>Ana Ruiz</strong>\n    <span>Design systems · Madrid</span>\n    <a class=\"z-link\" href=\"/people/ana/projects\">12 projects</a>\n  </div>\n</div>"
     }
    ],
    "file": "zui/src/components/overlay/HoverCard.manifest.json"
@@ -33001,7 +33001,7 @@
     },
     {
      "title": "Ancla distinta del disparador",
-     "code": "const field = useRef(null);\n\n<Input ref={field} aria-label=\"Domain\" defaultValue=\"zuix.dev\" />\n<Popover label=\"DNS help\" anchor={field} arrow side=\"bottom\" align=\"start\" trigger={<IconButton icon=\"question-mark-circle\" label=\"DNS help\" />}>\n  Point an A record to 76.76.21.21.\n</Popover>"
+     "code": "const field = useRef(null);\n\n<span ref={field}>\n  <Input aria-label=\"Domain\" defaultValue=\"zuix.dev\" />\n</span>\n<Popover label=\"DNS help\" anchor={field} arrow side=\"bottom\" align=\"start\" trigger={<IconButton icon=\"question-mark-circle\" label=\"DNS help\" />}>\n  Point an A record to 76.76.21.21.\n</Popover>"
     }
    ],
    "origin": "Popover de zutool (alineado al final, separación de 4 px); colocación propia (`core/place`).",

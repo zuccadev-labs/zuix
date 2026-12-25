@@ -466,6 +466,34 @@ window.__ready = true;
     }
   });
 
+  await test("un Button primario dentro de un Modal conserva su color de texto; las columnas de MetricGroup se cumplen", async () => {
+    write(
+      "modal-btn.html",
+      scratch(`
+    <button id="out" class="z-btn z-btn--primary" data-size="md">Save</button>
+    <dialog id="dlg" class="z-liquid z-modal" aria-label="D"><footer class="z-modal__footer"><button id="in" class="z-btn z-btn--primary" data-size="md">Save</button></footer></dialog>
+    ${[1000, 460, 200].map((w) => `<div style="width:${w}px"><section class="z-metric-group z-liquid" data-variant="glass" data-columns="4">${'<article class="z-metric">1</article>'.repeat(4)}</section></div>`).join("")}`),
+    );
+    const { tab, problems } = await openPage("modal-btn.html");
+    try {
+      const r = await tab.evaluate(() => {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector("#dlg").showModal();
+        const look = (id) => ((c) => `${c.color} ${c.fontSize} ${c.fontWeight}`)(getComputedStyle(document.getElementById(id)));
+        return {
+          out: look("out"),
+          in: look("in"),
+          cols: [...document.querySelectorAll(".z-metric-group")].map((g) => getComputedStyle(g).gridTemplateColumns.split(" ").length),
+        };
+      });
+      ok(r.in === r.out, `dentro ${r.in}, fuera ${r.out}`);
+      ok(r.cols.join() === "4,2,1", `columnas ${r.cols}`);
+      ok(problems.length === 0, problems.join(" | "));
+    } finally {
+      await tab.close();
+    }
+  });
+
   await test("seguridad: el texto de la aplicación nunca se interpreta como marcado (toast, confirm, tooltip, combobox, select, calendar, pagination, palette, carousel, upload)", async () => {
     write(
       "sec-xss.html",

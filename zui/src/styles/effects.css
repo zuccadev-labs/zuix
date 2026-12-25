@@ -418,6 +418,10 @@
     position: relative;
     border-radius: var(--z-beam-radius);
   }
+  /* Un botón mide su contenido: el haz lo rodea a él, no al ancho disponible. */
+  .z-beam:has(> .z-btn:not([data-block])) {
+    inline-size: fit-content;
+  }
   .z-beam__ring {
     position: absolute;
     inset: 0;

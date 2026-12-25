@@ -121,10 +121,7 @@
 <section class="z-card demo" data-component="Link" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Link</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
-<p>Read the 
-  <a href="/docs/tokens" class="z-link z-link--inline">token reference</a>
-   before theming.
-</p>
+<p>Read the <a href="/docs/tokens" class="z-link z-link--inline">token reference</a> before theming.</p>
   </div>
 </section>
 <section class="z-card demo" data-component="SegmentedControl" data-behavior="dom">
@@ -381,15 +378,7 @@
 <section class="z-card demo" data-component="Citation" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Citation</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
-<p>Ship on Friday 
-  <a class="z-citation" href="https://example.com/release" target="_blank" rel="noopener noreferrer nofollow" aria-label="Source 1: Release process" data-source="1">
-    <span class="z-citation__index" aria-hidden="true">1</span>
-    <span class="z-citation__card" aria-hidden="true">
-      <span class="z-citation__title">Release process</span>
-      <span class="z-citation__domain">example.com</span>
-    </span>
-  </a>
-</p>
+<p>Ship on Friday <a class="z-citation" href="https://example.com/release" target="_blank" rel="noopener noreferrer nofollow" aria-label="Source 1: Release process" data-source="1"><span class="z-citation__index" aria-hidden="true">1</span><span class="z-citation__card" aria-hidden="true"><span class="z-citation__title">Release process</span><span class="z-citation__domain">example.com</span></span></a></p>
   </div>
 </section>
 <section class="z-card demo" data-component="Markdown" data-behavior="dom">
@@ -667,21 +656,21 @@
 <div id="stories" class="z-stories" data-z-stories aria-label="Team stories">
   <article class="z-stories__group" data-author="Ana">
     <figure class="z-stories__item" data-duration="5000">
-      <div class="z-card" data-variant="elevated" data-padding="md"><p class="z-card__title">Dawn</p></div>
+      <img src="/img/carousel/aurora.svg" alt="Dawn" />
     </figure>
     <figure class="z-stories__item" data-duration="5000">
-      <div class="z-card" data-variant="elevated" data-padding="md"><p class="z-card__title">Coast</p></div>
+      <img src="/img/carousel/reef.svg" alt="Coast" />
     </figure>
   </article>
   <article class="z-stories__group" data-author="Leo">
     <figure class="z-stories__item" data-duration="5000">
-      <div class="z-card" data-variant="elevated" data-padding="md"><p class="z-card__title">Ridge</p></div>
+      <img src="/img/carousel/glacier.svg" alt="Ridge" />
     </figure>
     <figure class="z-stories__item" data-duration="5000">
       <div class="z-card" data-variant="elevated" data-padding="md"><p class="z-card__title">Valley</p></div>
     </figure>
     <figure class="z-stories__item" data-duration="5000">
-      <div class="z-card" data-variant="elevated" data-padding="md"><p class="z-card__title">Night</p></div>
+      <img src="/img/carousel/city.svg" alt="Night" />
     </figure>
   </article>
 </div>
@@ -858,7 +847,7 @@
 <section class="z-card demo" data-component="ConversationList" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">ConversationList</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<div class="z-conversation-list" data-selected-id="ana" data-time-zone="UTC" data-now="1795253400000">
+<div class="z-conversation-list" data-selected-id="ana" data-locale="en-US" data-time-zone="UTC" data-now="1795253400000">
   <script type="application/json" data-props>{"items": [{"id": "ana", "title": "Ana López", "presence": "online", "lastMessage": "Morning! Did the new build land?", "lastAt": "2026-11-21T08:58:00Z", "unread": 2, "pinned": true}, {"id": "team", "title": "Design team", "group": true, "typing": ["Luis"], "lastAt": "2026-11-21T08:40:00Z", "unread": 12, "mention": true}, {"id": "marta", "title": "Marta Ruiz", "lastMessage": "See you then", "lastMine": true, "status": "read", "lastAt": "2026-11-20T21:10:00Z"}, {"id": "ops", "title": "Ops alerts", "lastMessage": "Deploy finished", "lastAt": "2026-11-18T07:00:00Z", "muted": true, "unread": 4}]}</script>
 </div>
   </div>
@@ -927,9 +916,7 @@
     <article class="z-message" id="bubble-m-b" data-z-message="" data-id="b" data-mine="" data-position="single" data-status="read" tabindex="-1" aria-labelledby="bubble-m-b-author" aria-describedby="bubble-m-b-meta">
       <div class="z-message__bubble">
         <span class="z-sr-only" id="bubble-m-b-author">You</span>
-        <div class="z-message__text" dir="auto">It did. Notes are at 
-          <a href="https://example.com/notes" target="_blank" rel="noopener noreferrer nofollow">https://example.com/notes</a>
-        </div>
+        <div class="z-message__text" dir="auto">It did. Notes are at <a href="https://example.com/notes" target="_blank" rel="noopener noreferrer nofollow">https://example.com/notes</a></div>
         <span class="z-message__meta" id="bubble-m-b-meta">
           <time dateTime="2026-11-21T09:04:00.000Z">9:04 AM</time>
           <span class="z-delivery" data-status="read">
@@ -949,7 +936,7 @@
 <section class="z-card demo" data-component="MessageList" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">MessageList</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<div class="z-message-list" style="height: 520px" data-current-user="me" data-time-zone="UTC" data-unread-from="m3" data-now="1795253400000">
+<div class="z-message-list" style="height: 520px" data-current-user="me" data-locale="en-US" data-time-zone="UTC" data-unread-from="m3" data-now="1795253400000">
   <script type="application/json" data-props>{"messages": [{"id": "m1", "authorId": "ana", "author": {"name": "Ana López"}, "createdAt": "2026-11-20T18:02:00Z", "text": "Can you send me the release notes before tomorrow?"}, {"id": "m2", "authorId": "me", "createdAt": "2026-11-20T18:05:00Z", "text": "Sure, drafting them tonight.", "status": "read"}, {"id": "m3", "authorId": "ana", "author": {"name": "Ana López"}, "createdAt": "2026-11-21T08:58:00Z", "text": "Morning! Did the new build land?"}, {"id": "m4", "authorId": "ana", "author": {"name": "Ana López"}, "createdAt": "2026-11-21T08:59:00Z", "attachments": [{"kind": "voice", "src": "", "duration": 14, "peaks": [2, 5, 8, 6, 9, 4, 3, 7, 9, 6, 4, 2, 5, 8, 7, 3, 2, 6, 9, 5]}]}, {"id": "m5", "authorId": "me", "createdAt": "2026-11-21T09:04:00Z", "text": "It did. Notes are at https://example.com/notes", "status": "read", "replyTo": {"id": "m3", "author": "Ana López", "text": "Morning! Did the new build land?"}, "reactions": [{"emoji": "👍", "count": 1}]}, {"id": "m6", "authorId": "me", "createdAt": "2026-11-21T09:05:00Z", "text": "Shipping the docs next.", "status": "delivered", "editedAt": "2026-11-21T09:06:00Z"}], "typing": [{"name": "Ana López"}]}</script>
 </div>
   </div>
@@ -1174,10 +1161,8 @@
       <span aria-live="polite">Copy</span>
     </button>
   </div>
-  <pre class="z-code__pre" tabindex="0" role="region" aria-label="Code">
-    <code>pnpm add @zuccadev-labs/zuix
-pnpm dev</code>
-  </pre>
+  <pre class="z-code__pre" tabindex="0" role="region" aria-label="Code"><code>pnpm add @zuccadev-labs/zuix
+pnpm dev</code></pre>
 </div>
   </div>
 </section>
@@ -1209,13 +1194,7 @@ pnpm dev</code>
 <section class="z-card demo" data-component="FormatByte" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">FormatByte</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<p>
-  <data class="z-format" value="1500000" data-format="byte" data-locale="en-US" data-system="decimal" data-unit-display="short" data-fraction="1">1.5 MB</data>
-   · 
-  <data class="z-format" value="1572864" data-format="byte" data-locale="en-US" data-system="binary" data-unit-display="short" data-fraction="1">1.5 MiB</data>
-   · 
-  <data class="z-format" value="2048" data-format="byte" data-locale="en-US" data-system="decimal" data-unit-display="long" data-fraction="1">2 kilobytes</data>
-</p>
+<p><data class="z-format" value="1500000" data-format="byte" data-locale="en-US" data-system="decimal" data-unit-display="short" data-fraction="1">1.5 MB</data> · <data class="z-format" value="1572864" data-format="byte" data-locale="en-US" data-system="binary" data-unit-display="short" data-fraction="1">1.5 MiB</data> · <data class="z-format" value="2048" data-format="byte" data-locale="en-US" data-system="decimal" data-unit-display="long" data-fraction="1">2 kilobytes</data></p>
   </div>
 </section>
 <section class="z-card demo" data-component="FormatDate" data-behavior="dom">
@@ -1233,11 +1212,7 @@ pnpm dev</code>
 <section class="z-card demo" data-component="FormatNumber" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">FormatNumber</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<p>
-  <data class="z-format" value="1250000" data-format="number" data-locale="en-US" data-options="{&quot;notation&quot;:&quot;compact&quot;}">1.3M</data>
-   visits · 
-  <data class="z-format" value="1999.5" data-format="number" data-locale="en-US" data-options="{&quot;style&quot;:&quot;currency&quot;,&quot;currency&quot;:&quot;EUR&quot;}">€1,999.50</data>
-</p>
+<p><data class="z-format" value="1250000" data-format="number" data-locale="en-US" data-options="{&quot;notation&quot;:&quot;compact&quot;}">1.3M</data> visits · <data class="z-format" value="1999.5" data-format="number" data-locale="en-US" data-options="{&quot;style&quot;:&quot;currency&quot;,&quot;currency&quot;:&quot;EUR&quot;}">€1,999.50</data></p>
   </div>
 </section>
 <section class="z-card demo" data-component="Highlight" data-behavior="dom">
@@ -1360,10 +1335,7 @@ malaga" data-ignore-accents="">Un
     <h3 class="z-pricing-card__name">Professional</h3>
     <span class="z-pricing-card__badge">Most popular</span>
   </div>
-  <p class="z-pricing-card__price">
-    <span class="z-pricing-card__amount">$39</span>
-    <span class="z-pricing-card__period">/ month</span>
-  </p>
+  <p class="z-pricing-card__price"><span class="z-pricing-card__amount">$39</span><span class="z-pricing-card__period">/ month</span></p>
   <ul class="z-pricing-card__features">
     <li class="z-pricing-card__feature" data-included="">
       <z-icon name="check-circle" size="18"></z-icon>
@@ -1406,10 +1378,7 @@ malaga" data-ignore-accents="">Un
           <div class="z-pricing-card__head">
             <h3 class="z-pricing-card__name">Basic</h3>
           </div>
-          <p class="z-pricing-card__price">
-            <span class="z-pricing-card__amount">$29</span>
-            <span class="z-pricing-card__period">/ month</span>
-          </p>
+          <p class="z-pricing-card__price"><span class="z-pricing-card__amount">$29</span><span class="z-pricing-card__period">/ month</span></p>
           <ul class="z-pricing-card__features">
             <li class="z-pricing-card__feature" data-included="">
               <z-icon name="check-circle" size="18"></z-icon>
@@ -1436,10 +1405,7 @@ malaga" data-ignore-accents="">Un
             <h3 class="z-pricing-card__name">Professional</h3>
             <span class="z-pricing-card__badge">Most popular</span>
           </div>
-          <p class="z-pricing-card__price">
-            <span class="z-pricing-card__amount">$39</span>
-            <span class="z-pricing-card__period">/ month</span>
-          </p>
+          <p class="z-pricing-card__price"><span class="z-pricing-card__amount">$39</span><span class="z-pricing-card__period">/ month</span></p>
           <ul class="z-pricing-card__features">
             <li class="z-pricing-card__feature" data-included="">
               <z-icon name="check-circle" size="18"></z-icon>
@@ -1495,25 +1461,13 @@ malaga" data-ignore-accents="">Un
   <div class="demo__stage">
 <article class="z-prose" data-size="md">
   <h2>Release notes</h2>
-  <p>Charts land in 
-    <strong>zui</strong>
-     with 
-    <a href="/tokens">keyboard support</a>
-     and 
-    <code>prefers-reduced-motion</code>
-    .
-  </p>
+  <p>Charts land in <strong>zui</strong> with <a href="/tokens">keyboard support</a> and <code>prefers-reduced-motion</code>.</p>
   <ul>
     <li>Line, area and bar charts</li>
     <li>Donut and pie charts</li>
   </ul>
   <blockquote>Nothing depends on color alone.</blockquote>
-  <p>Press 
-    <kbd>⌘</kbd>
-     
-    <kbd>K</kbd>
-     to search.
-  </p>
+  <p>Press <kbd>⌘</kbd> <kbd>K</kbd> to search.</p>
 </article>
   </div>
 </section>
@@ -1570,13 +1524,7 @@ malaga" data-ignore-accents="">Un
           </span>
         </span>
         <div class="z-activity__body">
-          <p class="z-activity__text">
-            <span class="z-activity__actor">Ana López</span>
-             
-            <span class="z-activity__verb">closed</span>
-             
-            <a class="z-activity__object" href="#">#42 Login timeout</a>
-          </p>
+          <p class="z-activity__text"><span class="z-activity__actor">Ana López</span> <span class="z-activity__verb">closed</span> <a class="z-activity__object" href="#">#42 Login timeout</a></p>
         </div>
         <time class="z-activity__time" dateTime="2026-11-22T13:10:00.000Z">2 hours ago</time>
       </li>
@@ -1587,13 +1535,7 @@ malaga" data-ignore-accents="">Un
           </span>
         </span>
         <div class="z-activity__body">
-          <p class="z-activity__text">
-            <span class="z-activity__actor">Deploy bot</span>
-             
-            <span class="z-activity__verb">shipped</span>
-             
-            <span class="z-activity__object">v2.8.0 to production</span>
-          </p>
+          <p class="z-activity__text"><span class="z-activity__actor">Deploy bot</span> <span class="z-activity__verb">shipped</span> <span class="z-activity__object">v2.8.0 to production</span></p>
         </div>
         <time class="z-activity__time" dateTime="2026-11-22T09:30:00.000Z">5 hours ago</time>
       </li>
@@ -1609,13 +1551,7 @@ malaga" data-ignore-accents="">Un
           </span>
         </span>
         <div class="z-activity__body">
-          <p class="z-activity__text">
-            <span class="z-activity__actor">Marco Rossi</span>
-             
-            <span class="z-activity__verb">commented on</span>
-             
-            <span class="z-activity__object">Pricing page</span>
-          </p>
+          <p class="z-activity__text"><span class="z-activity__actor">Marco Rossi</span> <span class="z-activity__verb">commented on</span> <span class="z-activity__object">Pricing page</span></p>
           <div class="z-activity__detail">The annual toggle should default to monthly.</div>
         </div>
         <time class="z-activity__time" dateTime="2026-11-21T17:45:00.000Z">21 hours ago</time>
@@ -1633,13 +1569,7 @@ malaga" data-ignore-accents="">Un
   <data class="z-balance-card__value" value="84250.8">$84,250
     <span class="z-balance-card__fraction">.80</span>
   </data>
-  <p class="z-balance-card__delta">
-    <span class="z-balance-card__chip">
-      <z-icon name="arrow-up-right" size="12"></z-icon>
-      +8.42%
-    </span>
-    +$6,540.20 this month
-  </p>
+  <p class="z-balance-card__delta"><span class="z-balance-card__chip"><z-icon name="arrow-up-right" size="12"></z-icon>+8.42%</span>+$6,540.20 this month</p>
   <span class="z-sparkline z-balance-card__trend" role="img" aria-label="Total balance: from 42 to 71, low 41, high 71" data-type="area" data-color="1" data-values="42,44,41,47,52,50,58,63,71" data-label="Total balance" data-locale="en-US">
     <svg class="z-sparkline__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path class="z-sparkline__area" d="M0 90.23L12.5 84.483L25 93.103L37.5 75.862L50 61.494L62.5 67.241L75 44.253L87.5 29.885L100 6.897L100 100L87.5 100L75 100L62.5 100L50 100L37.5 100L25 100L12.5 100L0 100Z">
@@ -2036,11 +1966,7 @@ malaga" data-ignore-accents="">Un
     </span>
   </div>
   <span class="z-payment-card__chip" aria-hidden="true"></span>
-  <p class="z-payment-card__number">
-    <span aria-hidden="true">•••• •••• •••• </span>
-    <span class="z-sr-only">Card ending in </span>
-    4242
-  </p>
+  <p class="z-payment-card__number"><span aria-hidden="true">•••• •••• •••• </span><span class="z-sr-only">Card ending in </span>4242</p>
   <div class="z-payment-card__bottom">
     <span class="z-payment-card__field">
       <span class="z-payment-card__caption">Card holder</span>
@@ -2507,10 +2433,7 @@ malaga" data-ignore-accents="">Un
     </div>
   </header>
   <h3 class="z-review-card__title">Great base for exploring</h3>
-  <p class="z-review-card__text" id="z-review-_R_0_-text">The flat is bright and quiet, and the kitchen has everything you need for longer stays. We walked to the old town every morning and took the tram back in the evening. The only thing I would change is the shower pressure, which was weak on the second floor. Check-in was easy with
-    <span class="z-review-card__ellipsis" aria-hidden="true">…</span>
-    <span class="z-review-card__rest" id="z-review-_R_0_-rest" hidden=""> the lockbox, and the host answered every message within minutes. We would happily come back in spring.</span>
-  </p>
+  <p class="z-review-card__text" id="z-review-_R_0_-text">The flat is bright and quiet, and the kitchen has everything you need for longer stays. We walked to the old town every morning and took the tram back in the evening. The only thing I would change is the shower pressure, which was weak on the second floor. Check-in was easy with<span class="z-review-card__ellipsis" aria-hidden="true">…</span><span class="z-review-card__rest" id="z-review-_R_0_-rest" hidden=""> the lockbox, and the host answered every message within minutes. We would happily come back in spring.</span></p>
   <button type="button" class="z-review-card__more" aria-expanded="false" aria-controls="z-review-_R_0_-rest">Read more</button>
   <ul class="z-review-card__photos" aria-label="Photos">
     <li class="z-review-card__photo-item">
@@ -2525,10 +2448,7 @@ malaga" data-ignore-accents="">Un
     </li>
   </ul>
   <div class="z-review-card__reply">
-    <p class="z-review-card__reply-head">
-      <span class="z-review-card__reply-author">Response from Marta</span>
-      <time class="z-review-card__date" dateTime="2026-10-14">14 Oct 2026</time>
-    </p>
+    <p class="z-review-card__reply-head"><span class="z-review-card__reply-author">Response from Marta</span><time class="z-review-card__date" dateTime="2026-10-14">14 Oct 2026</time></p>
     <p class="z-review-card__reply-text">Thank you, Ana! We have fixed the shower since your stay.</p>
   </div>
 </article>
@@ -2807,9 +2727,7 @@ malaga" data-ignore-accents="">Un
   <div class="z-backdrop__layer" aria-hidden="true"></div>
   <div class="z-backdrop__content">
     <div style="padding:48px 24px">
-      <p>
-        <strong>Ship with confidence</strong>
-      </p>
+      <p><strong>Ship with confidence</strong></p>
       <p>Every release is checked against the same standard.</p>
     </div>
   </div>
@@ -2857,20 +2775,7 @@ malaga" data-ignore-accents="">Un
 <section class="z-card demo" data-component="TextEffect" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">TextEffect</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<p class="z-texteffect" data-effect="reveal" data-by="word">
-  <span class="z-sr-only">Build interfaces that feel native</span>
-  <span class="z-texteffect__text" aria-hidden="true">
-    <span class="z-texteffect__piece" style="--z-i:0">Build</span>
-     
-    <span class="z-texteffect__piece" style="--z-i:1">interfaces</span>
-     
-    <span class="z-texteffect__piece" style="--z-i:2">that</span>
-     
-    <span class="z-texteffect__piece" style="--z-i:3">feel</span>
-     
-    <span class="z-texteffect__piece" style="--z-i:4">native</span>
-  </span>
-</p>
+<p class="z-texteffect" data-effect="reveal" data-by="word"><span class="z-sr-only">Build interfaces that feel native</span><span class="z-texteffect__text" aria-hidden="true"><span class="z-texteffect__piece" style="--z-i:0">Build</span> <span class="z-texteffect__piece" style="--z-i:1">interfaces</span> <span class="z-texteffect__piece" style="--z-i:2">that</span> <span class="z-texteffect__piece" style="--z-i:3">feel</span> <span class="z-texteffect__piece" style="--z-i:4">native</span></span></p>
   </div>
 </section>
 <section class="z-card demo" data-component="Wallpaper" data-behavior="dom">
@@ -2884,9 +2789,7 @@ malaga" data-ignore-accents="">Un
   <div class="z-wallpaper__glass" aria-hidden="true"></div>
   <div class="z-wallpaper__content">
     <div style="padding:64px 32px">
-      <p>
-        <strong>Welcome back</strong>
-      </p>
+      <p><strong>Welcome back</strong></p>
       <p>Your workspace is ready.</p>
     </div>
   </div>
@@ -3520,10 +3423,7 @@ malaga" data-ignore-accents="">Un
   <div class="demo__stage">
 <div class="z-editable" data-size="lg" data-state="preview" data-activation="click" data-value="Borealis" data-placeholder="Empty">
   <span id="_R_0_-hint" class="z-sr-only">Press Enter to edit</span>
-  <button type="button" class="z-editable__preview" aria-describedby="_R_0_-hint">
-    <span class="z-sr-only">Project name: </span>
-    <span class="z-editable__text">Borealis</span>
-  </button>
+  <button type="button" class="z-editable__preview" aria-describedby="_R_0_-hint"><span class="z-sr-only">Project name: </span><span class="z-editable__text">Borealis</span></button>
   <input class="z-editable__input" hidden="" aria-label="Project name" placeholder="Empty" value="Borealis"/>
 </div>
   </div>
@@ -5421,7 +5321,7 @@ VLAN 20 · DMZ
 <section class="z-card demo" data-component="ContextMenu" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">ContextMenu</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<div class="z-liquid" data-z-context="#file-menu">Right-click here</div>
+<div class="z-card" data-variant="outline" data-padding="md" data-z-context="#file-menu">Right-click here</div>
 
 <div id="file-menu" popover class="z-liquid z-menu" role="menu" data-size="md">
   <button type="button" role="menuitem" class="z-menu__item" tabindex="-1">
@@ -5479,13 +5379,13 @@ VLAN 20 · DMZ
 <section class="z-card demo" data-component="HoverCard" data-behavior="dom">
   <header class="demo__head"><h3 class="demo__name">HoverCard</h3><span class="z-badge" data-tone="accent">dom</span></header>
   <div class="demo__stage">
-<p>Reviewed by <a href="/people/ana" data-z-hovercard="#hc-ana" data-z-placement="bottom">@ana</a> yesterday.</p>
+<p>Reviewed by <a class="z-link" href="/people/ana" data-z-hovercard="#hc-ana" data-z-placement="bottom">@ana</a> yesterday.</p>
 
 <div id="hc-ana" popover="manual" class="z-liquid z-hovercard" role="tooltip" data-arrow>
   <div style="display:grid;gap:4px;min-width:220px">
     <strong>Ana Ruiz</strong>
     <span>Design systems · Madrid</span>
-    <a href="/people/ana/projects">12 projects</a>
+    <a class="z-link" href="/people/ana/projects">12 projects</a>
   </div>
 </div>
   </div>
@@ -5850,9 +5750,7 @@ VLAN 20 · DMZ
     <label class="z-field__label" for="pe-_R_0_-bio">Bio</label>
     <div class="z-field__body">
       <textarea class="z-textarea" data-size="md" data-resize="vertical" id="pe-_R_0_-bio" name="bio" rows="3" aria-describedby="pe-_R_0_-bio-hint">I design systems that ship.</textarea>
-      <p class="z-field__hint z-profile-editor__hint" id="pe-_R_0_-bio-hint">A line or two about you.
-        <span class="z-profile-editor__counter"> 27 of 160</span>
-      </p>
+      <p class="z-field__hint z-profile-editor__hint" id="pe-_R_0_-bio-hint">A line or two about you.<span class="z-profile-editor__counter"> 27 of 160</span></p>
     </div>
   </div>
   <div class="z-profile-editor__actions">
@@ -5899,11 +5797,7 @@ VLAN 20 · DMZ
           <span class="z-badge" data-tone="accent" data-variant="soft" data-size="md">Staff</span>
         </span>
       </div>
-      <p class="z-profile-header__subtitle">
-        <span class="z-profile-header__handle">@ana</span>
-        <span aria-hidden="true"> · </span>
-        <span class="z-profile-header__role">Principal designer</span>
-      </p>
+      <p class="z-profile-header__subtitle"><span class="z-profile-header__handle">@ana</span><span aria-hidden="true"> · </span><span class="z-profile-header__role">Principal designer</span></p>
       <p class="z-profile-header__bio">I design systems that ship. Previously at a studio in Lisbon.</p>
     </div>
     <ul class="z-profile-header__meta">
@@ -6522,11 +6416,11 @@ VLAN 20 · DMZ
         <div class="z-prose" data-size="md">
           <h1>Getting started</h1>
           <h2 id="docs-install">Install</h2>
-          <p>…</p>
+          <p>Add the package and import its stylesheet once.</p>
           <h2 id="docs-usage">Usage</h2>
-          <p>…</p>
+          <p>Every component is markup plus a class.</p>
           <h3 id="docs-usage-react">With React</h3>
-          <p>…</p>
+          <p>Import the component; it renders the same markup.</p>
         </div>
       </article>
       <nav class="z-docs-layout__pager" aria-label="Pages">
@@ -6744,10 +6638,34 @@ VLAN 20 · DMZ
       </nav>
     </div>
     <section class="z-mail-layout__list z-liquid" aria-label="Messages">
-      <p>Messages</p>
+      <div class="z-item-group" data-divided="true">
+        <div class="z-item-group__list" role="list" aria-label="Messages">
+          <div class="z-item-group__entry" role="listitem">
+            <div class="z-item" data-variant="default" data-size="md">
+              <div class="z-item__content">
+                <div class="z-item__title">Ana Ruiz</div>
+                <div class="z-item__description">Release notes for review</div>
+              </div>
+              <div class="z-item__meta">9:24</div>
+            </div>
+          </div>
+          <div class="z-item-group__entry" role="listitem">
+            <div class="z-item" data-variant="default" data-size="md">
+              <div class="z-item__content">
+                <div class="z-item__title">Leo Park</div>
+                <div class="z-item__description">Invoice for November</div>
+              </div>
+              <div class="z-item__meta">8:10</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="z-mail-layout__reader z-solid" aria-label="Message">
-      <p>Message</p>
+      <div class="z-prose" data-size="md">
+        <h2>Release notes for review</h2>
+        <p>The draft is ready. Can you read it before noon?</p>
+      </div>
     </section>
   </div>
 </div>
@@ -7008,7 +6926,26 @@ VLAN 20 · DMZ
             <h2 class="z-section__title">Metrics</h2>
           </div>
         </div>
-        <div class="z-grid" data-gap="4" style="--z-grid-min:200px">…</div>
+        <div class="z-grid" data-gap="4" style="--z-grid-min:200px">
+          <div class="z-stat z-liquid" data-variant="glass">
+            <span class="z-stat__head">
+              <span class="z-stat__label">Visits</span>
+            </span>
+            <span class="z-stat__value">18,240</span>
+            <span class="z-stat__foot">
+              <span class="z-stat__delta" data-tone="success">+12%</span>
+            </span>
+          </div>
+          <div class="z-stat z-liquid" data-variant="glass">
+            <span class="z-stat__head">
+              <span class="z-stat__label">Sign-ups</span>
+            </span>
+            <span class="z-stat__value">1,284</span>
+            <span class="z-stat__foot">
+              <span class="z-stat__delta" data-tone="success">+6%</span>
+            </span>
+          </div>
+        </div>
       </section>
     </div>
   </div>
@@ -7188,11 +7125,7 @@ VLAN 20 · DMZ
           <div class="z-profile-header__title">
             <h1 class="z-profile-header__name">Ana López</h1>
           </div>
-          <p class="z-profile-header__subtitle">
-            <span class="z-profile-header__handle">@ana</span>
-            <span aria-hidden="true"> · </span>
-            <span class="z-profile-header__role">Principal designer</span>
-          </p>
+          <p class="z-profile-header__subtitle"><span class="z-profile-header__handle">@ana</span><span aria-hidden="true"> · </span><span class="z-profile-header__role">Principal designer</span></p>
         </div>
       </div>
     </header>
@@ -7438,7 +7371,9 @@ VLAN 20 · DMZ
       <div class="z-sidepanel__subtitle">Updated today</div>
     </div>
   </div>
-  <div class="z-sidepanel__body" data-padded="true">…</div>
+  <div class="z-sidepanel__body" data-padded="true">
+    <p>Three files changed since the last review.</p>
+  </div>
   <div class="z-sidepanel__foot">
     <button type="button" class="z-btn z-btn--primary" data-size="md">Save</button>
   </div>

@@ -112,8 +112,8 @@ describe("core/place: arrowOffset y core/anchor", async () => {
     const a = { left: 100, top: 100, width: 40, height: 20 };
     assert.equal(arrowOffset(a, { left: 90, top: 130, width: 200, height: 80 }, "bottom"), 30);
     assert.equal(arrowOffset(a, { left: 90, top: 130, width: 200, height: 80 }, "bottom", { rtl: true }), 170);
-    assert.equal(arrowOffset(a, { left: 0, top: 130, width: 60, height: 80 }, "top"), 48);
-    assert.equal(arrowOffset({ left: 0, top: 0, width: 4, height: 4 }, { left: 0, top: 10, width: 200, height: 80 }, "bottom"), 12);
+    assert.equal(arrowOffset(a, { left: 0, top: 130, width: 60, height: 80 }, "top"), 36);
+    assert.equal(arrowOffset({ left: 0, top: 0, width: 4, height: 4 }, { left: 0, top: 10, width: 200, height: 80 }, "bottom"), 24);
     assert.equal(arrowOffset(a, { left: 150, top: 60, width: 120, height: 200 }, "right"), 50);
   });
   test("position-area por colocación", () => {
@@ -163,7 +163,7 @@ describe("core/place: arrowOffset y core/anchor", async () => {
       assert.equal(pop.style.getPropertyValue("margin-top"), "6px");
       assert.equal(css.measure(), true);
       assert.equal(pop.dataset.side, "bottom");
-      assert.equal(pop.style.getPropertyValue("--z-arrow-offset"), "20px");
+      assert.equal(pop.style.getPropertyValue("--z-arrow-offset"), "24px");
       css.release();
       assert.equal(trigger.style.getPropertyValue("anchor-name"), "--app");
       assert.equal(pop.hasAttribute("data-anchored"), false);
