@@ -85,17 +85,17 @@ export function PagePieces() {
           <h1>Page pieces</h1>
           <p>Scroll aids, views and inline actions. The contents on the side follow the section you read.</p>
         </Prose>
-        <Affix offset={0} data-testid="pg-affix">
-          <Toolbar label="Page actions" size="sm">
-            <Button size="sm" icon="arrow-path" onClick={() => topProgress.start()} data-testid="pg-start">
-              Start loading
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => topProgress.done()} data-testid="pg-done">
-              Finish
-            </Button>
-          </Toolbar>
-        </Affix>
         <Stack gap={8}>
+          <Affix offset={0} data-testid="pg-affix">
+            <Toolbar label="Page actions" size="sm">
+              <Button size="sm" icon="arrow-path" onClick={() => topProgress.start()} data-testid="pg-start">
+                Start loading
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => topProgress.done()} data-testid="pg-done">
+                Finish
+              </Button>
+            </Toolbar>
+          </Affix>
           <section aria-labelledby="pg-progress">
             <Stack gap={3}>
               <h2 id="pg-progress" className="z-section__title">

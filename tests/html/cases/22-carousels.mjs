@@ -230,9 +230,9 @@ export default async function ({ page, test, ok }) {
     const svg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"/>')}`;
     const figure = `<figure class="z-lightbox__item"><img src="${svg}" width="1600" height="900" alt="Harbour"><figcaption class="z-lightbox__caption">A caption long enough to wrap on a phone without ever touching the previous and next controls</figcaption></figure>`;
     await inject(`<dialog id="viewer-phone" class="z-lightbox" data-z-lightbox aria-label="Viewer">${figure}${figure}</dialog>`);
-    await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).openLightbox(document.querySelector("#viewer-phone"), 0));
+    await page.evaluate(async () => (await import("/zui/dist/zui.dom.js")).openLightbox(document.querySelector("[id^=viewer-phone]"), 0));
     const m = () =>
-      page.locator("#viewer-phone").evaluate((d) => {
+      page.locator("[id^=viewer-phone]").evaluate((d) => {
         const rect = (s) => d.querySelector(s).getBoundingClientRect();
         const img = rect("[data-active] img");
         const caption = d.querySelector("[data-active] figcaption");
@@ -240,12 +240,12 @@ export default async function ({ page, test, ok }) {
         range.selectNodeContents(caption);
         const text = range.getBoundingClientRect();
         const navs = [...d.querySelectorAll(".z-lightbox__nav")].map((n) => n.getBoundingClientRect());
+        const probe = d.appendChild(document.createElement("i"));
+        probe.style.fontFamily = "var(--z-font-sans)";
         return {
           ratio: img.width / img.height,
           gap: text.top - img.bottom,
-          sans:
-            getComputedStyle(caption).fontFamily ===
-            getComputedStyle(d.querySelector(".z-lightbox__counter")).getPropertyValue("--z-font-sans").trim(),
+          sans: getComputedStyle(caption).fontFamily === getComputedStyle(probe).fontFamily,
           clear: navs.length === 2 && navs.every((n) => n.right <= text.left || n.left >= text.right),
         };
       });

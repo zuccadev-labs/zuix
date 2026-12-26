@@ -337,6 +337,7 @@
   }
   .z-overflow-list__count {
     font-variant-numeric: tabular-nums;
+    unicode-bidi: plaintext;
   }
 }
 

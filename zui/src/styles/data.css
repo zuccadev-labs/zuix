@@ -480,6 +480,10 @@
     background: var(--z-surface-3);
     color: var(--z-fg-muted);
   }
+  /* «+2» se lee igual en RTL. */
+  .z-avatar--overflow > .z-avatar__initials {
+    unicode-bidi: plaintext;
+  }
   .z-avatar-group {
     display: inline-flex;
     align-items: center;
@@ -569,6 +573,11 @@
   .z-avatar-group[data-reverse] > .z-avatar:not(:first-child) > .z-avatar__initials,
   .z-avatar-group[data-reverse] > .z-avatar-group__item:not(:first-child) > .z-avatar > .z-avatar__initials {
     translate: calc(var(--z-avatar-group-shift) * 0.5 * var(--z-avatar-group-flip)) 0;
+  }
+  /* La presencia, dentro de la parte que se ve: al borde final la taparía el siguiente avatar. */
+  .z-avatar-group:not([data-reverse]) > .z-avatar:not(:last-child) > .z-avatar__status,
+  .z-avatar-group:not([data-reverse]) > .z-avatar-group__item:not(:last-child) > .z-avatar > .z-avatar__status {
+    inset-inline-end: var(--z-avatar-group-shift);
   }
 
   /* ---- StatTile ---- */
