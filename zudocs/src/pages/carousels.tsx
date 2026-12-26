@@ -3,6 +3,7 @@
 // imágenes propias del sitio, y el código de lo que se ve.
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
+import "@generated/zudocs-site/default/icons-carousels";
 import Layout from "@theme/Layout";
 import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon/core";
 import {

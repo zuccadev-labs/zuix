@@ -4,6 +4,7 @@
 //     barra lateral, y por documento el tiempo de lectura y la fecha de actualización.
 //   · Las hojas de zui de cada página de componente, como módulo de su ruta (scripts/styles.mjs): el HTML
 //     estático las enlaza y la navegación en el navegador las carga con la página.
+//   · Los iconos de cada página de la plantilla, como módulo que ella importa (scripts/icons.mjs).
 //   · La copia de la configuración que llega al navegador, sin rutas locales (scripts/client-config-loader.cjs).
 // Corre en `allContentLoaded`, cuando el plugin de documentación ya ha calculado rutas, títulos y barras.
 import { execFileSync } from "node:child_process";
@@ -12,6 +13,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentMarkdown, groupsOf, loadCatalog } from "./components.mjs";
 import { realDocPath } from "./config.mjs";
+import { iconsModule, siteIcons } from "./icons.mjs";
 import { componentSheets, exampleFiles, linkRouteStyles, sheetsModule } from "./styles.mjs";
 import { stripCode, parseFrontMatter } from "./docs.mjs";
 
@@ -96,6 +98,8 @@ export function zudocsSite(ctx) {
         const { data, body } = parseFrontMatter(text);
         meta[doc.permalink] = { minutes: minutesOf(body), updated: declaredDate(data) ?? dateOf?.(file) };
       }
+
+      for (const [page, names] of Object.entries(siteIcons(ctx).pages)) await actions.createData(`icons-${page}.js`, iconsModule(names));
 
       const base = `${ctx.baseUrl}components`.replace(/\/{2,}/g, "/");
       const catalog = ctx.pages.components ? loadCatalog({ base: "/components" }) : [];

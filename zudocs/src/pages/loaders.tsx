@@ -1,6 +1,7 @@
 // Galería de cargadores: las tres formas de Spinner y los 18 patrones de DotMatrix en vivo, con tamaño, tono,
 // rejilla y baldosa, y los ocho patrones de Skeleton. Cada tarjeta enseña el código de lo que muestra.
 import Link from "@docusaurus/Link";
+import "@generated/zudocs-site/default/icons-loaders";
 import Layout from "@theme/Layout";
 import {
   DOT_PATTERNS,

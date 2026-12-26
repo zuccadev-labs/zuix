@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config, Plugin } from "@docusaurus/types";
 import { clientSite, loadZudocs, mirrorDocs, PAGES, templateDir } from "./scripts/config.mjs";
-import { iconsModule } from "./scripts/icons.mjs";
+import { iconsModule, siteIcons } from "./scripts/icons.mjs";
 import remarkLead from "./scripts/remark-lead.mjs";
 import remarkTableNames from "./scripts/remark-table-names.mjs";
 import { zudocsSite } from "./scripts/site-plugin.mjs";
@@ -29,11 +29,12 @@ const bundlerCache = (): Plugin => ({
     ({ experiments: { cache: { type: "persistent", storage: { type: "filesystem", directory: zudocs.bundlerCacheDir } } } }) as object,
 });
 
-// Iconos del paquete común: solo los que el sitio puede dibujar (scripts/icons.mjs). El módulo se escribe
+// Iconos del paquete común: solo los que el marco puede dibujar (scripts/icons.mjs). El módulo se escribe
 // en la carpeta de archivos generados del proyecto antes de que Docusaurus resuelva los módulos de cliente.
+// En desarrollo, todos: un icono nuevo en un .mdx se ve sin reiniciar.
 const iconsFile = join(dirname(zudocs.generatedStaticDir), "icons.js");
 mkdirSync(dirname(iconsFile), { recursive: true });
-writeFileSync(iconsFile, iconsModule(zudocs, { all: development }));
+writeFileSync(iconsFile, development ? 'import "@zuccadev-labs/zuix-zicon/all";\n' : iconsModule(siteIcons(zudocs).common));
 
 // Diagramas Mermaid (`markdown.mermaid` en la configuración). El tema oficial pone el renderizador y
 // el nuestro, registrado después, sustituye su componente por el que toma los colores de los tokens.

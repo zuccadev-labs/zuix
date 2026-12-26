@@ -2,6 +2,7 @@
 // generada de su manifiesto. Los datos los calcula scripts/site-plugin.mjs.
 import Link from "@docusaurus/Link";
 import Heading from "@theme/Heading";
+import "@generated/zudocs-site/default/icons-components";
 import Layout from "@theme/Layout";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import { SearchInput } from "@zuccadev-labs/zuix-zui";

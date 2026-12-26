@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-// Página de catálogo: carga el set completo de iconos. El resto del sitio solo lleva los que usa.
+// Página de catálogo: carga el set completo de iconos. Las demás solo registran los que usan.
 import "@zuccadev-labs/zuix-zicon/all";
 import Layout from "@theme/Layout";
 import { Icon, type IconEffect, type IconName, type IconTone, type IconVariant } from "@zuccadev-labs/zuix-zicon/core";
