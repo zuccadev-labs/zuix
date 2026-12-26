@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.3] - 2026-12-26
+
 ### Corregido
 
 - En RTL, el indicador de una sección plegada de `Sidebar` apunta hacia el contenido, y los rellenos de la barra de guardar
