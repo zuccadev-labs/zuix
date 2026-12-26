@@ -68,6 +68,13 @@ overrides:
   # GHSA-wp8c-jm64-5g84 (alto), vía Docusaurus > cheerio. No hay parche en la 7; la 8.1.1 ya estaba en el árbol por
   # rehype-raw. Es solo ESM, como css-what. El rango empieza en la 7 porque attw (test:pack) necesita su parse5 6.
   "parse5@>=7.0.0 <8.1.1": ^8.1.1
+  # GHSA-67qx-9g9r-35qr y GHSA-42h4-gpjh-8xhf (altos), GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp, GHSA-f3vc-4w2g-4762 y
+  # GHSA-qx47-vpjg-465w (moderados), vía Docusaurus > cheerio, svgo y html-webpack-plugin. No hay parche en la 2 ni en
+  # la 3. La 4 retiró isTag y compañía, que css-select 4 y 5 aún piden: patches/domutils@4.1.2.patch las devuelve.
+  "domutils@<4.1.2": 4.1.2
+
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
 
 # Avisos sin versión corregida, revisados uno a uno. `pnpm audit` los da por vistos; cualquier otro sigue haciendo
 # fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).
@@ -79,14 +86,3 @@ auditConfig:
     # de desarrollo (Docusaurus, webpack-dev-server, chokidar, fast-glob, Vite), que evalúan patrones escritos en
     # este repositorio, nunca entrada de terceros. Ningún paquete publicado depende de picomatch.
     - GHSA-fc5q-39xc-vjpf
-    # domutils <= 4.0.2 (dos altos y cuatro moderados: desbordamiento de pila o lentitud con documentos muy anidados).
-    # La corregida es la 4.1, que css-select 4 y 5, htmlparser2 y cheerio no admiten: con ella el build del sitio falla
-    # («adapter.isTag is not a function»). Llega solo por Docusaurus, que la usa al compilar los documentos de este
-    # repositorio, nunca con entrada de terceros. Ningún paquete publicado depende de domutils. Se quitan cuando
-    # Docusaurus o esas bibliotecas admitan la 4.1, o cuando haya parche para la 2 y la 3.
-    - GHSA-42h4-gpjh-8xhf
-    - GHSA-5pwf-qwq7-cwxj
-    - GHSA-67qx-9g9r-35qr
-    - GHSA-f3vc-4w2g-4762
-    - GHSA-pvqx-4ghw-x6gp
-    - GHSA-qx47-vpjg-465w
