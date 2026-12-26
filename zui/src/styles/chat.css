@@ -1615,7 +1615,7 @@
   }
   .z-composer__mentions {
     position: absolute;
-    inset-block-end: calc(100% - var(--z-space-2));
+    inset-block-end: calc(100% - var(--z-space-1));
     inset-inline-start: var(--z-space-3);
     z-index: var(--z-layer-popover);
     display: flex;
@@ -1624,7 +1624,7 @@
     min-inline-size: 260px;
     max-block-size: 280px;
     margin: 0;
-    padding: var(--z-space-1);
+    padding: var(--z-space-1-5);
     overflow-y: auto;
     border: 1px solid var(--z-glass-border);
     border-radius: var(--z-popup-radius);
@@ -1643,7 +1643,7 @@
     cursor: pointer;
   }
   .z-composer__mention[aria-selected="true"] {
-    background: var(--z-accent-soft);
+    background: var(--z-surface-2);
   }
   .z-composer__mention-body {
     display: flex;
@@ -1680,6 +1680,9 @@
     inline-size: 100%;
     max-inline-size: 380px;
     padding: var(--z-space-2);
+    border-radius: var(--z-popup-radius);
+    /* El mismo fondo que sus títulos fijos: suelto en una página, se veían como franjas. */
+    background: var(--z-popup-bg);
   }
   .z-emoji-picker__search .z-input {
     inline-size: 100%;

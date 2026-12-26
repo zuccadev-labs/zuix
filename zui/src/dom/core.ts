@@ -265,7 +265,11 @@ export function openPopover(
   el.dataset.state = "open";
   if (!popoverOpen(el)) showPopover(el);
   const gap = anchor instanceof Element ? 6 + (el.hasAttribute("data-arrow") ? 7 : 0) : 0;
-  let css = anchor instanceof Element && el.classList.contains("z-popover") ? anchorWithCss(el, anchor, placement, gap) : null;
+  // Con `follow: false` la posición la lleva quien llama: el ancla de CSS se la pisaría.
+  let css =
+    anchor instanceof Element && options.follow !== false && el.classList.contains("z-popover")
+      ? anchorWithCss(el, anchor, placement, gap)
+      : null;
   if (css) cssAnchors.set(el, css);
   const position = () => {
     // Con CSS anchor positioning solo se mide; si el motor la dejó lejos del ancla, se vuelve a `place()`.

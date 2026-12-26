@@ -305,6 +305,9 @@
   [dir="rtl"] .z-colorpicker__field[data-channel="hex"] {
     direction: ltr;
   }
+  .z-input.z-colorpicker__field[data-size][data-channel="hex"] {
+    --z-input-pad: var(--z-space-2);
+  }
   .z-colorpicker__field[data-channel="hex"] .z-input__control {
     text-align: start;
     text-transform: uppercase;

@@ -2507,9 +2507,10 @@
     display: flex;
   }
   .z-timepicker__panel {
+    --z-popover-pad: var(--z-space-1-5);
+    box-sizing: border-box;
     flex-direction: column;
     gap: var(--z-space-1);
-    padding: var(--z-space-1-5);
     font-variant-numeric: tabular-nums;
   }
   .z-timepicker__columns {
@@ -2522,7 +2523,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--z-space-0-5);
-    max-height: min(224px, var(--z-available-height, 224px));
+    /* Siete filas justas: con el desplazamiento al principio, a una fila o al final no queda ninguna cortada. */
+    --z-timepicker-rows: calc(7 * max(32px, var(--z-touch-target, 0px)) + 6 * var(--z-space-0-5));
+    max-height: min(var(--z-timepicker-rows), var(--z-available-height, var(--z-timepicker-rows)));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -2535,9 +2538,10 @@
     padding-inline-start: var(--z-space-1);
     border-inline-start: 1px solid var(--z-line);
   }
+  /* La lista mide lo que el campo: descuenta el relleno y el borde del panel. */
   .z-timepicker__list {
-    min-width: max(8rem, var(--z-anchor-width, 0px));
-    max-height: min(280px, var(--z-available-height, 280px));
+    min-width: max(8rem, calc(var(--z-anchor-width, 0px) - 2 * (var(--z-space-1-5) + 1px)));
+    --z-timepicker-rows: calc(8 * max(32px, var(--z-touch-target, 0px)) + 7 * var(--z-space-0-5));
   }
   .z-timepicker__option {
     display: flex;

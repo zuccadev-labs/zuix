@@ -471,7 +471,8 @@
     max-width: calc(100vw - var(--z-space-4));
     max-height: var(--z-available-height, calc(100dvh - var(--z-space-4)));
     overflow-y: auto;
-    padding: var(--z-space-3);
+    /* Un panel de otra capa de la hoja (`zui.forms`) cambia el relleno con la variable: su `padding` perdería. */
+    padding: var(--z-popover-pad, var(--z-space-3));
     border-radius: var(--z-popup-radius);
   }
   .z-popover[data-state="closed"] {
@@ -921,6 +922,9 @@
     color: var(--z-fg-muted);
   }
   /* Casillas y radios: la señal ocupa el hueco del icono. Enlaces: sin subrayado, como el resto de entradas. */
+  .z-menu__item[hidden] {
+    display: none;
+  }
   a.z-menu__item {
     text-decoration: none;
   }

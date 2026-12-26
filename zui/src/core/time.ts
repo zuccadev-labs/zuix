@@ -279,8 +279,17 @@ export function slotMatches(time: string, label: string, query: string): boolean
 export function revealOption(list: HTMLElement, option: HTMLElement, center = false): void {
   const top = option.offsetTop - list.clientTop;
   const bottom = top + option.offsetHeight;
-  if (center) list.scrollTop = Math.max(0, top - (list.clientHeight - option.offsetHeight) / 2);
-  else if (top < list.scrollTop) list.scrollTop = top;
+  if (center) {
+    // Centrada, pero con una fila entera arriba: el corte solo queda abajo, donde anuncia que la lista sigue.
+    const room = (list.clientHeight - option.offsetHeight) / 2;
+    let first = option;
+    for (;;) {
+      const prev = first.previousElementSibling as HTMLElement | null;
+      if (!prev || option.offsetTop - prev.offsetTop > room) break;
+      first = prev;
+    }
+    list.scrollTop = first.previousElementSibling ? first.offsetTop - list.clientTop : 0;
+  } else if (top < list.scrollTop) list.scrollTop = top;
   else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
 }
 

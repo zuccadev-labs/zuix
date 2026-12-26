@@ -15,6 +15,7 @@
 //                     z:change { value: { start, end, timeZone } }. setDateTimeRangeValue().
 import { localize } from "../core/locale";
 import { localeOf } from "./locale";
+import { iconSvg } from "@zuccadev-labs/zuix-zicon/dom";
 import { formatDuration } from "../core/duration";
 import {
   DATE_TIME_RANGE_LABELS,
@@ -44,7 +45,7 @@ import { groupZones, zoneOptions } from "../core/timezones";
 import { deviceTimeZone, zoneCity } from "../core/zone";
 import { resetCalendar } from "./forms-calendar";
 import { hydrate as hydrateFields, setTimePickerValue } from "./forms-datefield";
-import { all, emit, hidePopup, isOpen, popupFor, showPopup } from "./forms-popup";
+import { all, emit, hidePopup, isOpen, popupFor, reposition, showPopup } from "./forms-popup";
 import { setMarkup, type DomPart, type Listen } from "./shared";
 
 /* ---------- TimeRangePicker ---------- */
@@ -206,7 +207,7 @@ function buildPanel(picker: HTMLElement, panel: HTMLElement, draft: Draft): void
         : ""
     }<div class="z-calendar" data-mode="range"></div></div><div class="z-calendar__footer z-dtrange__footer"><span class="z-dtrange__time"><span class="z-datetimepicker__time-label" data-part="start"></span><div class="z-input z-datefield z-timefield" role="group" data-size="sm" data-granularity="minute" data-part="start"></div></span><span class="z-dtrange__time"><span class="z-datetimepicker__time-label" data-part="end"></span><div class="z-input z-datefield z-timefield" role="group" data-size="sm" data-granularity="minute" data-part="end"></div></span>${
       zone
-        ? '<span class="z-dtrange__time z-dtrange__zone"><span class="z-datetimepicker__time-label" data-part="zone"></span><span class="z-select" data-size="sm"><select class="z-select__control" data-part="zone"></select></span></span>'
+        ? `<span class="z-dtrange__time z-dtrange__zone"><span class="z-datetimepicker__time-label" data-part="zone"></span><span class="z-select" data-size="sm"><select class="z-select__control" data-part="zone"></select><span class="z-select__chevron">${iconSvg("chevron-up-down", { size: 14 })}</span></span></span>`
         : ""
     }<span class="z-dtrange__error" role="status"></span><span class="z-calendar__actions"><button type="button" class="z-btn z-btn--ghost z-calendar__cancel" data-size="sm"></button><button type="button" class="z-btn z-btn--primary z-calendar__apply" data-size="sm"></button></span></div>`,
   );
@@ -292,6 +293,8 @@ function openRange(picker: HTMLElement): void {
   const cal = panel.querySelector<HTMLElement>(".z-calendar")!;
   resetCalendar(cal);
   refreshDraft(picker, panel);
+  // El calendario se pinta con el panel ya abierto: se coloca otra vez con su tamaño definitivo.
+  reposition(panel);
   cal.querySelector<HTMLElement>('.z-calendar__grid [tabindex="0"]')?.focus({ preventScroll: true });
 }
 

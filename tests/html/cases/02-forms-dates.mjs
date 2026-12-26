@@ -244,6 +244,8 @@ export default async function ({ page, test, ok, settle, shots }) {
     await page.keyboard.press("Alt+ArrowDown");
     await settle();
     ok(await isOpen("#meeting-at-panel"), "Alt+Flecha abajo abre");
+    const [box, panelBox] = await Promise.all([field.boundingBox(), page.locator("#meeting-at-panel").boundingBox()]);
+    ok(Math.abs(box.x - panelBox.x) <= 2, `el panel empieza donde el campo, no en el icono: ${panelBox.x} vs ${box.x}`);
     ok((await active()) === "2026-11-24", "foco en el día del valor");
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
