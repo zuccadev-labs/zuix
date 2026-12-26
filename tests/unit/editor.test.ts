@@ -53,6 +53,7 @@ import {
   walk,
   withNewIds,
 } from "../../zui/src/editor/index.ts";
+import { safeTokenValue } from "../../zui/src/editor/brand.ts";
 import { toDOM } from "../../zui/src/editor/dom.ts";
 import { toReact } from "../../zui/src/editor/react.ts";
 
@@ -667,6 +668,56 @@ describe("marca", () => {
     assert.equal(file.themes.dark.accent, "#3366ff");
     assert.equal(file.scale?.["space-4"], "18px");
     assert.throws(() => createBrandEditor(catalog.tokens, "nope"), /no existe la marca/);
+  });
+
+  test("marca: la tipografía se guarda en `fonts` y el archivo exportado cumple el esquema", () => {
+    const brand = createBrandEditor(catalog.tokens);
+    const before = brand.get("font-sans");
+    const stack = '"Acme Sans", ui-sans-serif, sans-serif';
+    assert.deepEqual(brand.set("font-sans", stack), []);
+    assert.equal(brand.get("font-sans"), stack);
+    assert.equal(brand.cssVariables("dark")["font-sans"], stack);
+    const file = brand.export();
+    assert.equal(file.fonts.sans, stack);
+    assert.equal(file.scale?.["font-sans"], undefined);
+    assert.match(brand.set("font-mono", '"x"; } body { color: red')[0]?.message ?? "", /caracteres/);
+    brand.reset("font-sans");
+    assert.equal(brand.get("font-sans"), before);
+    assert.deepEqual(brand.cssVariables("dark"), {});
+  });
+
+  test("marca: ningún valor cierra la declaración ni pide un archivo, ni al editar ni en una marca importada", () => {
+    const attacks = [
+      "red; } body { background: red",
+      "\\75rl(https://example.com/a)",
+      "url(https://example.com/a)",
+      "image-set('https://example.com/a' 1x)",
+      "paint(x)",
+      "src(x)",
+      "calc(1px",
+      "1px)",
+      "red /* x",
+      "@import x",
+    ];
+    for (const value of attacks) {
+      const brand = createBrandEditor(catalog.tokens);
+      assert.match(brand.set("canvas-gradient", value)[0]?.message ?? "", /caracteres/, value);
+      const file = brand.export();
+      file.primitives.evil = value;
+      assert.throws(() => createBrandEditor(catalog.tokens, file), /no admitidos/, value);
+    }
+    const file = createBrandEditor(catalog.tokens).export();
+    file.primitives["x: red; } a {"] = "red";
+    assert.throws(() => createBrandEditor(catalog.tokens, file), /no admitidos/);
+    // El puente pasa por el mismo filtro lo que manda el editor: ningún token de serie puede quedarse fuera.
+    for (const name of catalog.tokens.brands) {
+      const brand = createBrandEditor(catalog.tokens, name);
+      for (const spec of brand.specs)
+        for (const theme of ["dark", "light"] as const) {
+          const value = brand.resolve(spec.name, theme);
+          if (value !== null) assert.ok(safeTokenValue(spec.type, value), `${name}/${theme} ${spec.name}: ${value}`);
+        }
+    }
   });
 });
 

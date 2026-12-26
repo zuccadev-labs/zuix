@@ -12,7 +12,7 @@ import { canvasCandidates, contrast, flatten, luminance, over, parseColor, split
 import { mdCode, scan } from "../../tokens/src/compat.mjs";
 import { brandFonts, firstFamily, fontFaces, fontSlug } from "../../tokens/src/fonts.mjs";
 import { parseRules } from "../../tokens/src/pairs.mjs";
-import { validate } from "../../tokens/src/schema.mjs";
+import { unbalanced, validate } from "../../tokens/src/schema.mjs";
 
 const tokensDir = fileURLToPath(new URL("../../tokens/", import.meta.url));
 const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} ≉ ${b}`);
@@ -196,6 +196,32 @@ describe("schema.validate", () => {
   test("una palabra clave que el validador no conoce es un error del esquema, no un pase silencioso", () => {
     assert.throws(() => validate(5, { type: "number", minimum: 10 }), /no admitida "minimum"/);
     assert.throws(() => validate("x", { $ref: "#/$defs/nope" }, { $defs: {} }), /\$ref sin destino/);
+  });
+  test("propertyNames: una clave con otra forma se rechaza con su ruta", () => {
+    const names = { type: "object", propertyNames: { pattern: "^[a-z][a-z0-9-]*$" }, additionalProperties: { type: "string" } };
+    assert.deepEqual(validate({ "red-500": "x" }, names), []);
+    assert.deepEqual(validate({ "a: red; } b {": "x" }, names), ["a: red; } b {: nombre no válido"]);
+  });
+  test("una marca no puede cerrar la declaración, pedir un archivo ni dejar un paréntesis abierto", () => {
+    const real = JSON.parse(readFileSync(new URL("../../tokens/schema/brand.schema.json", import.meta.url), "utf8"));
+    const value = (v) => validate(v, { $ref: "#/$defs/value" }, real);
+    for (const v of [
+      "{p.red-500}",
+      "color-mix(in srgb, {accent} 40%, transparent)",
+      "0 1px 2px rgba(0, 0, 0, 0.4)",
+      "1 / 3",
+      "calc((1px + 2px) * 2)",
+    ])
+      assert.deepEqual(value(v), [], v);
+    for (const v of ["red; } a { b: c", "\\75rl(x)", "url(x)", "image-set(x 1x)", "calc-url(x)", "red /* x", "a\nb", ""])
+      assert.equal(value(v).length, 1, v);
+    const font = (v) => validate(v, { $ref: "#/$defs/fontStack" }, real);
+    assert.deepEqual(font('"Acme Sans", Segoe UI, -apple-system, sans-serif'), []);
+    assert.equal(font('"x"; } a {').length, 1);
+    assert.deepEqual(unbalanced({ a: "calc((1px))", b: { c: "calc(1px", d: "1px)(" }, n: 3 }), [
+      'b.c: paréntesis sin pareja en "calc(1px"',
+      'b.d: paréntesis sin pareja en "1px)("',
+    ]);
   });
   test("los esquemas reales aceptan las marcas reales", () => {
     const brandSchema = JSON.parse(readFileSync(join(tokensDir, "schema/brand.schema.json"), "utf8"));

@@ -11,6 +11,7 @@
 // su padre con un origen admitido).
 
 import { createUndoStack } from "../core/undo";
+import { safeTokenValue } from "./brand";
 import { type DomView, type Hydrator, renderToDOM } from "./dom";
 import { migrateDocument } from "./migrate";
 import { createOverlay, rectOf, type Overlay } from "./overlay";
@@ -171,7 +172,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
     send("hovered", { id: hovered, type: typeOf(hovered), ...(el ? { rect: rectOf(el) } : {}) }, replyTo);
   };
 
-  const tokenNames = new Set(o.catalog.tokens.tokens.map((t) => t.name));
+  const tokenTypes = new Map(o.catalog.tokens.tokens.map((t) => [t.name, t.type]));
   const applyTheme = (p: EditorMessages["theme"]) => {
     const html = doc.documentElement;
     if (p.brand !== undefined) {
@@ -183,7 +184,9 @@ export function createCanvas(o: CanvasOptions): Canvas {
       html.setAttribute("data-theme", p.theme);
     }
     for (const [name, value] of Object.entries(p.tokens ?? {})) {
-      if (!tokenNames.has(name)) throw new Error(`el token «${name}» no existe`);
+      const type = tokenTypes.get(name);
+      if (!type) throw new Error(`el token «${name}» no existe`);
+      if (value !== null && !safeTokenValue(type, String(value))) throw new Error(`el valor de «${name}» no se admite en un token`);
       if (value === null) html.style.removeProperty(`--z-${name}`);
       else html.style.setProperty(`--z-${name}`, String(value));
     }
