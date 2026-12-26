@@ -17,19 +17,30 @@ function useScrollSpy(nav: React.RefObject<HTMLElement | null>, key: string) {
     const root = nav.current;
     if (!root || !ids.length) return;
     const links = [...root.querySelectorAll<HTMLAnchorElement>("a[href^='#']")];
+    const native = CSS.supports("scroll-target-group: auto");
     const mark = (current?: Element | null) => {
       for (const a of links) {
         const on = a === current;
-        a.classList.toggle("is-current", on);
+        a.classList.toggle("is-current", on && !native);
         if (on) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       }
     };
-    if (CSS.supports("scroll-target-group: auto")) {
-      const sync = () => mark(root.querySelector("a:target-current"));
+    if (native) {
+      // En el propio `scrollend` el navegador aún da la sección anterior: se lee cuando ya ha pintado la nueva.
+      let frame = 0;
+      const sync = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => mark(root.querySelector("a:target-current")));
+        });
+      };
       sync();
       document.addEventListener("scrollend", sync);
-      return () => document.removeEventListener("scrollend", sync);
+      return () => {
+        cancelAnimationFrame(frame);
+        document.removeEventListener("scrollend", sync);
+      };
     }
     const headings = ids.map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
     const visible = new Set<Element>();

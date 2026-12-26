@@ -719,6 +719,16 @@ for (const browserName of wanted) {
           pos.top >= pos.nav - 1 && pos.top < pos.vh,
           `la sección queda en y=${Math.round(pos.top)} (barra hasta ${Math.round(pos.nav)}, alto ${pos.vh})`,
         );
+        // Una sola sección resaltada, y la misma que anuncia aria-current.
+        const state = await page.evaluate(() => {
+          const links = [...document.querySelectorAll(".zd-toc__list a")];
+          const plain = getComputedStyle(links.at(-1).closest("ol")).backgroundColor;
+          return {
+            lit: links.filter((a) => getComputedStyle(a).backgroundColor !== plain).map((a) => a.textContent),
+            current: links.filter((a) => a.getAttribute("aria-current") === "true").map((a) => a.textContent),
+          };
+        });
+        ok(state.lit.length === 1 && state.lit[0] === state.current[0], `índice: ${JSON.stringify(state)}`);
       }));
 
     await test("teclado: el cajón móvil (<dialog>) se abre, deja navegar, se cierra con Escape y devuelve el foco", () =>
