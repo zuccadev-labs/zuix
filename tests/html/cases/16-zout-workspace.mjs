@@ -59,6 +59,8 @@ export default async function ({ page, test, ok, card, settle }) {
     await until(() => document.querySelector("#zw4-Sidebar-1 .z-sidebar__sub")?.matches(":popover-open"), "el submenú no abrió flotante");
     const [link, panel] = await Promise.all([projects.boundingBox(), sub.boundingBox()]);
     ok(panel.x >= link.x + link.width - 2, `flotante a la derecha del item: ${panel.x} vs ${link.x + link.width}`);
+    const names = await sub.locator(".z-sidebar__label").evaluateAll((l) => l.map((el) => el.getBoundingClientRect().width));
+    ok(names.length > 0 && names.every((w) => w > 20), `las filas del submenú flotante llevan su texto: ${names}`);
     await press("Escape");
     await until(() => !document.querySelector("#zw4-Sidebar-1 .z-sidebar__sub")?.matches(":popover-open"), "Escape no lo cerró");
     // Atajo Ctrl+B (el disparador lleva data-shortcut): despliega y el submenú vuelve a su sitio, abierto como estaba.

@@ -718,6 +718,10 @@
     padding: 0;
     list-style: none;
   }
+  /* En la lista de TreeSelect, el margen de cualquier otra lista desplegable. */
+  .z-tree.z-listbox__viewport {
+    padding: var(--z-space-1-5);
+  }
   .z-tree {
     display: flex;
     flex-direction: column;

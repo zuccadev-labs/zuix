@@ -136,6 +136,10 @@ window.__ready = true;
           for (const opener of await tab.locator("[data-z-open]").all()) {
             const ref = await opener.getAttribute("data-z-open");
             if (await opener.isDisabled().catch(() => false)) continue;
+            // El menú «Más» de una cabecera solo se ve en estrecho: se abre con la ventana de un teléfono.
+            const wide = tab.viewportSize();
+            const narrow = !(await opener.isVisible());
+            if (narrow) await tab.setViewportSize({ width: 390, height: wide.height });
             await opener.click();
             const isOpen = () =>
               tab.evaluate((r) => {
@@ -179,6 +183,7 @@ window.__ready = true;
                 else el.hidePopover();
               }, ref);
             }
+            if (narrow) await tab.setViewportSize(wide);
           }
           for (const tabs of await tab.locator(".z-tabs").all()) {
             const second = tabs.locator(".z-tabs__tab:not([data-disabled]):not([disabled])").nth(1);

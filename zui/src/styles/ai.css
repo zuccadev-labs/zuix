@@ -1302,11 +1302,16 @@
     block-size: 16px;
   }
   .z-model-picker__badge {
-    padding: 0 var(--z-space-1);
+    /* La misma insignia que lleva el modelo en el menú (`.z-menu__badge`). */
+    padding: 0 var(--z-space-1-5);
+    border: 1px solid var(--z-line-strong);
     border-radius: var(--z-radius-xs);
-    background: var(--z-surface-3);
     color: var(--z-fg-muted);
     font-size: var(--z-text-fine);
+    font-weight: var(--z-weight-semibold);
+    letter-spacing: var(--z-tracking-wide);
+    line-height: var(--z-leading-ui);
+    text-transform: uppercase;
   }
   .z-model-picker__menu .z-menu__icon > :is(img, svg) {
     inline-size: 16px;

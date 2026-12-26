@@ -253,6 +253,16 @@ export default async function ({ page, test, ok, settle, shots }) {
       .evaluateAll((l) => l.map((x) => x.getAttribute("aria-label")).join(","));
     ok(labels === "Hours,Minutes,AM/PM", `columnas: ${labels}`);
     ok((await activeOption()) === "hour:09", `foco inicial: ${await activeOption()}`);
+    const cut = await page.locator("#start-time-panel [role=listbox]").evaluateAll((lists) =>
+      lists.flatMap((list) => {
+        const view = list.getBoundingClientRect();
+        return [...list.querySelectorAll("[role=option]")]
+          .map((o) => [o.textContent, o.getBoundingClientRect()])
+          .filter(([, r]) => r.top < view.top - 1 && r.bottom > view.top + 3)
+          .map(([text]) => text);
+      }),
+    );
+    ok(cut.length === 0, `ninguna fila cortada arriba: ${cut}`);
     await page.screenshot({ path: join(shots, "timepicker-columns.png") });
     await press("ArrowDown");
     ok((await value("start-time")) === "10:30" && (await activeOption()) === "hour:10", "la selección sigue al foco");

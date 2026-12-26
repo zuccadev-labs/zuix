@@ -210,8 +210,13 @@ describe("time: horas civiles", () => {
     assert.equal(list.scrollTop, 10);
     revealOption(list, option(50));
     assert.equal(list.scrollTop, 10, "visible: no se mueve");
-    revealOption(list, option(300), true);
-    assert.equal(list.scrollTop, 260);
+    // Centrada: 308 − 40 = 268 caería a mitad de una fila; se queda en la primera que entra entera, 286.
+    const rows = Array.from({ length: 20 }, (_, i) => option(i * 22)) as (HTMLElement & { previousElementSibling: Element | null })[];
+    for (const [i, row] of rows.entries()) Object.assign(row, { previousElementSibling: rows[i - 1] ?? null });
+    revealOption(list, rows[14]!, true);
+    assert.equal(list.scrollTop, 286, "una fila entera arriba");
+    revealOption(list, rows[1]!, true);
+    assert.equal(list.scrollTop, 0, "cerca del principio no se desplaza");
   });
 });
 

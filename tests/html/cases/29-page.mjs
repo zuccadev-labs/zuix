@@ -195,6 +195,8 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
     const menu = page.locator("#overflow-menu");
     ok(await menu.evaluate((el) => el.matches(":popover-open")), "abre el menú");
     ok((await menu.locator("[data-overflow-for]:not([hidden])").count()) === hidden, "el menú repite los que no caben");
+    const shown = await menu.locator(".z-menu__item").evaluateAll((l) => l.filter((el) => el.getClientRects().length).length);
+    ok(shown === hidden, `a la vista, solo los que no caben: ${shown} de ${hidden}`);
     await menu.locator('[data-overflow-for="settings"]').click();
     ok((await page.evaluate(() => window.__clicked.join())) === "settings", "pulsa el elemento original");
     // Más ancho: caben todos y el botón sobra.

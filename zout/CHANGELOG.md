@@ -11,6 +11,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   de `SettingsLayout` y de la cabecera del menú de `Navbar` cambian de lado.
 - En RTL, las flechas de página anterior y siguiente de `DocsLayout` se reflejan también sin React. El chevrón de su índice
   compacto gira al abrirse.
+- `Sidebar` plegada, sin React: el submenú flotante enseña el nombre de sus entradas; salía en blanco.
+- `AdaptiveToolbar`: el marcado del contrato incluye el menú «Más», que sin React no abría nada.
+- `NavigationMenu`: en un teléfono el panel pasa a una columna en vez de salirse de su borde.
 
 ## [0.6.2] - 2026-12-25
 

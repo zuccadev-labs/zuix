@@ -898,14 +898,15 @@
   .z-sidebar[data-collapsed] .z-sidebar__item > .z-sidebar__sub:not(:popover-open) {
     display: none;
   }
-  .z-sidebar[data-collapsed] .z-sidebar__item > .z-sidebar__row > .z-sidebar__link {
+  /* Solo el primer nivel: el submenú abierto como panel conserva sus filas con texto. */
+  .z-sidebar[data-collapsed] .z-sidebar__item:not(.z-sidebar__sub *) > .z-sidebar__row > .z-sidebar__link {
     flex: 0 0 auto;
     justify-content: center;
     width: max(36px, var(--z-touch-target, 0px));
     height: max(36px, var(--z-touch-target, 0px));
     padding: 0;
   }
-  .z-sidebar[data-collapsed] .z-sidebar__item > .z-sidebar__row > .z-sidebar__link > .z-sidebar__label {
+  .z-sidebar[data-collapsed] .z-sidebar__item:not(.z-sidebar__sub *) > .z-sidebar__row > .z-sidebar__link > .z-sidebar__label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -913,7 +914,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .z-sidebar[data-collapsed] .z-sidebar__item > .z-sidebar__row > .z-sidebar__link > .z-sidebar__badge {
+  .z-sidebar[data-collapsed] .z-sidebar__item:not(.z-sidebar__sub *) > .z-sidebar__row > .z-sidebar__link > .z-sidebar__badge {
     position: absolute;
     inset-block-start: 1px;
     inset-inline-end: 1px;
@@ -937,8 +938,7 @@
     min-width: 200px;
     padding: var(--z-space-1-5);
   }
-  .z-sidebar__flyout .z-sidebar__sub,
-  .z-sidebar__sub:popover-open {
+  .z-sidebar__flyout .z-sidebar__sub {
     margin: 0;
     padding-inline-start: 0;
     border-inline-start: 0;

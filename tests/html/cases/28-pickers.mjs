@@ -159,6 +159,8 @@ export default async function ({ page, test, ok }) {
     const panel = box.locator(".z-dtrange__panel");
     await panel.locator(".z-calendar__grid").first().waitFor();
     ok((await panel.locator(".z-timefield").count()) === 2, "dos horas");
+    const fit = await panel.evaluate((el) => ({ right: el.getBoundingClientRect().right, view: document.documentElement.clientWidth }));
+    ok(fit.right <= fit.view, `el panel no se sale de la ventana: ${fit.right} de ${fit.view}`);
     ok((await panel.locator(".z-calendar__preset").count()) === 2, "preajustes");
     await panel.locator("select").selectOption("UTC");
     await panel.locator(".z-calendar__apply").click();

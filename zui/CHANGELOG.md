@@ -19,6 +19,18 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `StatTile` y `ReviewSummary` ocupan el ancho de su sitio dentro de una fila flexible, en lugar de aplastarse.
 - Sin React, el chevrón de `SplitButton` gira al abrir su menú.
 - `Prose` y `DocsLayout`: los títulos de primer y segundo nivel usan la fuente de titulares de la marca, como los de `Page`.
+- Sin React, el panel de `TimePicker`, `TimeRangePicker` y `DateTimePicker` se abre alineado con su campo. En los navegadores
+  con CSS anchor positioning salía bajo el icono y se iba fuera por el lado. La lista de horas mide lo que el campo.
+- Las columnas de hora se abren sin ninguna fila cortada, y su panel lleva el relleno de los demás menús.
+- `OverflowList` sin React: el menú «+N» enseña solo lo que no cabe. Una entrada de menú con `hidden` ya no se pinta.
+- `TreeSelect`: las filas de la lista dejan el mismo margen que las de `Select` y `Cascader`.
+- `ModelPicker`: la insignia del botón es la misma que la del menú.
+- `DateTimeRangePicker` sin React: el selector de zona horaria lleva su flecha.
+- `DateTimeRangePicker` cerca del borde de la página conserva los dos meses en paralelo si caben en la ventana.
+- `Composer`: la lista de menciones no pisa el aro de foco del campo y se ve como las demás listas.
+- `EmojiPicker` suelto en una página tiene fondo propio; los títulos de categoría quedaban como franjas.
+- `ChatHeader`: el marcado del contrato incluye el menú «Más», que sin React no abría nada.
+- Campo hexadecimal de los selectores de color: la almohadilla se separa del borde.
 
 ## [0.6.2] - 2026-12-25
 

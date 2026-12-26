@@ -185,6 +185,12 @@
   .z-navmenu__grid[data-columns="3"] {
     --z-navmenu-columns: 3;
   }
+  /* En un teléfono no caben dos columnas de 220 px dentro del panel. */
+  @media (max-width: 640px) {
+    .z-navmenu__panel[popover] .z-navmenu__grid {
+      --z-navmenu-columns: 1;
+    }
+  }
   .z-navmenu__card {
     display: flex;
     align-items: flex-start;

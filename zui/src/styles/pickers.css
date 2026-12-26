@@ -238,6 +238,11 @@
   .z-quarterpicker__field {
     font-variant-numeric: tabular-nums;
   }
+  /* El ancho de su contenido, no el hueco que queda a la derecha del campo: junto al borde apilaba los meses. */
+  .z-dtrange__panel {
+    box-sizing: border-box;
+    inline-size: max-content;
+  }
   .z-dtrange__body {
     display: flex;
     min-width: 0;
