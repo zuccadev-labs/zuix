@@ -1194,6 +1194,7 @@
     border: 0;
     background: color-mix(in srgb, var(--z-surface-solid) 94%, transparent);
     color: var(--z-fg);
+    font-family: var(--z-font-sans);
     overflow: hidden;
   }
   .z-lightbox[open] {
@@ -1216,6 +1217,7 @@
     font-family: var(--z-font-mono);
     font-size: var(--z-text-code);
     font-variant-numeric: tabular-nums;
+    unicode-bidi: plaintext;
     color: var(--z-fg-muted);
   }
   .z-lightbox__stage {
@@ -1249,6 +1251,11 @@
     -webkit-user-drag: none;
     user-select: none;
   }
+  /* Los atributos width y height reservan el sitio, no fijan el alto: la caja se ajusta a la foto y el pie va pegado a ella. */
+  .z-lightbox__item > :where(img, video) {
+    width: auto;
+    height: auto;
+  }
   .z-lightbox[data-zoomed] .z-lightbox__item > * {
     cursor: grab;
   }
@@ -1259,14 +1266,23 @@
   .z-lightbox__caption {
     color: var(--z-fg-muted);
     font-size: var(--z-text-small);
+    text-align: center;
+    text-wrap: balance;
   }
   .z-lightbox[data-zoomed] .z-lightbox__caption {
     visibility: hidden;
   }
+  /* Fondo opaco: con zoom la foto pasa por debajo de las flechas. */
   .z-lightbox__nav {
     position: absolute;
     inset-block-start: 50%;
     translate: 0 -50%;
+    background: linear-gradient(var(--z-surface-2), var(--z-surface-2)), var(--z-surface-solid);
+  }
+  @media (hover: hover) {
+    .z-lightbox .z-lightbox__nav:hover:not(:disabled) {
+      background: linear-gradient(var(--z-surface-3), var(--z-surface-3)), var(--z-surface-solid);
+    }
   }
   .z-lightbox__nav[data-dir="prev"] {
     inset-inline-start: var(--z-space-3);
@@ -1280,6 +1296,13 @@
   @media (max-width: 640px) {
     .z-lightbox__item {
       padding-inline: var(--z-space-2);
+    }
+    .z-lightbox__item > :where(img, picture, video, canvas, svg) {
+      max-height: calc(100dvh - var(--z-space-20) - var(--z-space-20));
+    }
+    /* Las flechas bajan a las esquinas: el pie se parte entre ellas, no debajo. */
+    .z-lightbox__caption {
+      padding-inline: var(--z-space-12);
     }
     .z-lightbox__nav {
       inset-block-start: auto;

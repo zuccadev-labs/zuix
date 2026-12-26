@@ -1288,6 +1288,8 @@
     width: 14px;
     height: 14px;
     margin-block-start: var(--z-space-0-5);
+    /* Ocupa lo que el punto (8 px): el texto queda alineado con el de los demás avisos. */
+    margin-inline: calc((var(--z-space-2) - var(--z-space-3-5)) / 2);
     border: 2px solid var(--z-toast-tone);
     border-inline-end-color: transparent;
     border-radius: var(--z-radius-full);
