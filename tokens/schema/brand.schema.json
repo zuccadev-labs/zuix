@@ -8,31 +8,34 @@
   "properties": {
     "$schema": { "type": "string" },
     "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Identificador; es el valor de data-brand." },
-    "label": { "type": "string" },
+    "label": { "type": "string", "pattern": "^[^*\\r\\n]+$" },
     "primitives": {
       "type": "object",
       "description": "Valores en bruto de la marca. Solo los usa este archivo; los componentes nunca los leen.",
-      "additionalProperties": { "type": "string" }
+      "propertyNames": { "$ref": "#/$defs/token" },
+      "additionalProperties": { "$ref": "#/$defs/value" }
     },
     "fonts": {
       "type": "object",
       "required": ["sans", "mono"],
       "additionalProperties": false,
       "properties": {
-        "display": { "type": "string" },
-        "sans": { "type": "string" },
-        "mono": { "type": "string" }
+        "display": { "$ref": "#/$defs/fontStack" },
+        "sans": { "$ref": "#/$defs/fontStack" },
+        "mono": { "$ref": "#/$defs/fontStack" }
       }
     },
     "scale": {
       "type": "object",
       "description": "Sobrescribe claves de la escala común (radios, espaciado, medidas de layout).",
-      "additionalProperties": { "type": "string" }
+      "propertyNames": { "$ref": "#/$defs/token" },
+      "additionalProperties": { "$ref": "#/$defs/value" }
     },
     "component": {
       "type": "object",
       "description": "Sobrescribe tokens de componente. Rara vez necesario.",
-      "additionalProperties": { "type": "string" }
+      "propertyNames": { "$ref": "#/$defs/token" },
+      "additionalProperties": { "$ref": "#/$defs/value" }
     },
     "accents": {
       "type": "object",
@@ -50,19 +53,28 @@
     }
   },
   "$defs": {
+    "token": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "value": {
+      "type": "string",
+      "description": "Valor de CSS sin nada que cierre la declaración o pida un archivo: colores, medidas, sombras, degradados y curvas, con referencias entre llaves. Solo admite las funciones de la lista.",
+      "pattern": "^(?:\\{[a-z0-9.-]+\\}|(?<![\\w-])(?:var|calc|min|max|clamp|rgba?|hsla?|hwb|lab|lch|oklab|oklch|color-mix|linear-gradient|radial-gradient|conic-gradient|cubic-bezier)?\\(|/(?!\\*)|[^\\\\;{}<>@\"'(/\\r\\n])+$"
+    },
+    "fontStack": {
+      "type": "string",
+      "description": "Lista de familias separadas por comas; entre comillas, letras, cifras, espacios, puntos y guiones.",
+      "pattern": "^(?:\"[\\w .-]+\"|'[\\w .-]+'|[\\w-]+(?: [\\w-]+)*)(?: *, *(?:\"[\\w .-]+\"|'[\\w .-]+'|[\\w-]+(?: [\\w-]+)*))*$"
+    },
     "accent": {
       "type": "object",
       "required": ["dark", "light"],
       "additionalProperties": false,
       "properties": {
         "dark": {
-          "type": "string",
-          "minLength": 1,
+          "$ref": "#/$defs/value",
           "description": "Color del acento en el tema oscuro: un color literal o {p.primitivo}."
         },
         "light": {
-          "type": "string",
-          "minLength": 1,
+          "$ref": "#/$defs/value",
           "description": "Color del acento en el tema claro: un color literal o {p.primitivo}."
         },
         "solid": {
@@ -79,8 +91,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "dark": { "type": "string", "minLength": 1 },
-        "light": { "type": "string", "minLength": 1 }
+        "dark": { "$ref": "#/$defs/value" },
+        "light": { "$ref": "#/$defs/value" }
       }
     },
     "theme": {
@@ -117,7 +129,8 @@
         "shadow-md",
         "shadow-lg"
       ],
-      "additionalProperties": { "type": "string" }
+      "propertyNames": { "$ref": "#/$defs/token" },
+      "additionalProperties": { "$ref": "#/$defs/value" }
     }
   }
 }

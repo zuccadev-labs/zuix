@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Seguridad
+
+- `brand.schema.json` rechaza los valores, nombres y etiquetas de marca que cierran la declaración, piden un archivo o usan
+  una función que no está en la lista. Antes el generador los escribía tal cual en el CSS. Las marcas de la suite no cambian.
+
 ## [0.6.3] - 2026-12-26
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

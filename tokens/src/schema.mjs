@@ -1,5 +1,5 @@
 // Validador mínimo de JSON Schema (2020-12) para los esquemas de este paquete: `type`, `required`, `properties`,
-// `additionalProperties`, `pattern`, `enum`, `minLength`, `items` y `$ref` a `#/$defs/…`. Sin dependencias.
+// `additionalProperties`, `propertyNames`, `pattern`, `enum`, `minLength`, `items` y `$ref` a `#/$defs/…`. Sin dependencias.
 // Una palabra clave que no conoce es un error: el esquema no puede prometer más de lo que aquí se comprueba.
 const KNOWN = new Set([
   "$schema",
@@ -13,6 +13,7 @@ const KNOWN = new Set([
   "required",
   "properties",
   "additionalProperties",
+  "propertyNames",
   "pattern",
   "enum",
   "minLength",
@@ -55,10 +56,25 @@ export function validate(value, schema, root = schema, path = "") {
     for (const key of schema.required ?? []) if (!(key in value)) errors.push(`${at}: falta "${key}"`);
     for (const [key, item] of Object.entries(value)) {
       const child = path ? `${path}.${key}` : key;
+      if (schema.propertyNames && validate(key, schema.propertyNames, root).length) errors.push(`${child}: nombre no válido`);
       if (schema.properties?.[key]) errors.push(...validate(item, schema.properties[key], root, child));
       else if (schema.additionalProperties === false) errors.push(`${child}: clave no admitida`);
       else if (typeof schema.additionalProperties === "object") errors.push(...validate(item, schema.additionalProperties, root, child));
     }
   }
   return errors;
+}
+
+/** Rutas de las cadenas de `value` con paréntesis sin pareja: en CSS, uno abierto se traga las declaraciones que siguen. */
+export function unbalanced(value, path = "") {
+  if (typeof value === "string") {
+    let depth = 0;
+    for (const c of value) {
+      depth += c === "(" ? 1 : c === ")" ? -1 : 0;
+      if (depth < 0) break;
+    }
+    return depth === 0 ? [] : [`${path}: paréntesis sin pareja en "${value}"`];
+  }
+  if (typeOf(value) !== "object") return [];
+  return Object.entries(value).flatMap(([key, item]) => unbalanced(item, path ? `${path}.${key}` : key));
 }

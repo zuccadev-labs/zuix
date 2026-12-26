@@ -10,7 +10,7 @@ import { buildCompat } from "./compat.mjs";
 import { parseColor, splitTop, toHex } from "./color.mjs";
 import { loadUses, measure } from "./contrast.mjs";
 import { brandFonts } from "./fonts.mjs";
-import { validate as validateSchema } from "./schema.mjs";
+import { unbalanced, validate as validateSchema } from "./schema.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
@@ -33,7 +33,7 @@ for (const file of readdirSync(join(root, "brands"))
     errors.push(`brands/${file}: JSON inválido (${error.message})`);
     continue;
   }
-  const problems = validateSchema(brand, brandSchema);
+  const problems = [...validateSchema(brand, brandSchema), ...unbalanced(brand)];
   if (brand?.name && `${brand.name}.json` !== file)
     problems.push(`"name" es "${brand.name}" y el archivo se llama ${file}: deben coincidir`);
   if (problems.length) errors.push(...problems.map((m) => `brands/${file}: ${m}`));
