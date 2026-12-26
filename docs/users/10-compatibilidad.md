@@ -48,7 +48,7 @@ función).
 | [Popover](https://web-platform-dx.github.io/web-features-explorer/features/popover/) | Todas las capas flotantes: menús, selectores, tooltips, popovers, toasts, submenús (191) | 116 | 125 | 17 | 18.3 | **Roto.** No se abren. Ni el `/dom` ni el binding de React lanzan: comprueban que existe `showPopover` y leen el estado sin `:popover-open`. Con `@oddbird/popover-polyfill` funcionan, y la hoja compat entiende su clase `.\:popover-open` |
 | [`<dialog>`](https://web-platform-dx.github.io/web-features-explorer/features/dialog/) | Modal, Drawer, AlertDialog, Palette y `confirm()` (31) | 37 (Edge 79) | 98 | 15.4 | 15.4 | **Roto.** No se abren. Es el suelo de Safari en el modo compat (15.4) |
 | [Cascade layers](https://web-platform-dx.github.io/web-features-explorer/features/cascade-layers/) | El orden de las hojas: `zui.material`, `zui.base` y una capa por grupo; `zout` después (70) | 99 | 97 | 15.4 | 15.4 | **Modo compat.** Con la hoja normal, el navegador descarta todo lo que hay dentro de `@layer`: la página sale sin estilos. La hoja compat aplana las capas en su orden |
-| [color-mix()](https://web-platform-dx.github.io/web-features-explorer/features/color-mix/) | Tonos suaves, bordes y estados de los tokens y de los componentes (257) | 111 | 113 | 16.2 | 16.2 | **Modo compat.** La declaración no vale: fondos y bordes de estado transparentes, tonos de texto heredados. La hoja compat escribe el color ya mezclado para cada marca y tema |
+| [color-mix()](https://web-platform-dx.github.io/web-features-explorer/features/color-mix/) | Tonos suaves, bordes y estados de los tokens y de los componentes (259) | 111 | 113 | 16.2 | 16.2 | **Modo compat.** La declaración no vale: fondos y bordes de estado transparentes, tonos de texto heredados. La hoja compat escribe el color ya mezclado para cada marca y tema |
 | [Nesting](https://web-platform-dx.github.io/web-features-explorer/features/nesting/) | Reglas anidadas que quedan después de empaquetar: hoy, `@starting-style` dentro de la regla que anima (3) | 120 | 117 | 17.2 | 17.2 | **Modo compat.** La regla anidada se pierde (aquí, solo la animación de entrada). La hoja compat la desanida |
 | [:has()](https://web-platform-dx.github.io/web-features-explorer/features/has/) | Anillo de foco en el contenedor de un enlace o control, columna plegada del Shell, media estrella del Rating, ajustes de espaciado (101) | 105 | 121 | 15.4 | 15.4 | **Degradación.** La regla se ignora. Casi todo es espaciado. Los anillos de foco de contenedor pasan a `:focus-within` en la hoja compat. Sin alternativa: la columna del Shell no se estrecha al plegar la Sidebar y una media estrella se ve entera |
 | [:dir()](https://web-platform-dx.github.io/web-features-explorer/features/dir-pseudo/) | Espejo en RTL de flechas, gráficos, marquesinas y cajones (32) | 120 | 49 | 16.4 | 16.4 | **Modo compat.** La regla se ignora: esas piezas no se invierten en RTL. La hoja compat mira `[dir="rtl"]` en el elemento o en un ancestro |
@@ -66,7 +66,7 @@ función).
 | [Intl.Segmenter](https://web-platform-dx.github.io/web-features-explorer/features/intl-segmenter/) | Grafemas de las iniciales del Avatar y de los efectos de texto (12) | 87 | 125 | 14.1 | 14.5 | **Alternativa.** Por puntos de código: un emoji compuesto puede partirse |
 | [checkVisibility()](https://web-platform-dx.github.io/web-features-explorer/features/check-visibility/) | Saber si un elemento enfocable se ve (3) | 105 | 106 | 17.4 | 17.4 | **Alternativa.** Se usa `getClientRects()` |
 | [backdrop-filter](https://web-platform-dx.github.io/web-features-explorer/features/backdrop-filter/) | Cristal de superficies y capas (`.z-liquid`) (92) | 76 (Edge 79) | 103 | 18 | 18 | **Degradación.** Sin desenfoque: queda el fondo translúcido del token. Safari lo tiene con prefijo desde la 9 y la suite escribe también `-webkit-backdrop-filter` |
-| [text-wrap: balance](https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-balance/) | Títulos repartidos en líneas parejas (13) | 114 | 121 | 17.5 | 17.5 | **Degradación.** Corte de línea normal |
+| [text-wrap: balance](https://web-platform-dx.github.io/web-features-explorer/features/text-wrap-balance/) | Títulos repartidos en líneas parejas (14) | 114 | 121 | 17.5 | 17.5 | **Degradación.** Corte de línea normal |
 
 Versiones de web-features 3.51.0. Entre paréntesis, los usos que cuenta el generador en el CSS empaquetado o en el código sin framework.
 
@@ -249,6 +249,18 @@ literales: un nombre de icono que no existe no compila.
 | webpack, Parcel | No los he probado contra el paquete publicado |
 | pnpm, npm, bun | Instalan el peer `zuix-zicon` solos si falta |
 | yarn 1 | No instala peers: hay que añadir `@zuccadev-labs/zuix-zicon` a mano |
+
+Con Vite 8 y sus navegadores por defecto, el CSS final pierde `:dir(rtl)`: lo cambia por una lista de idiomas
+(`:lang(ar)`, `:lang(he)`…). Una página con `dir="rtl"` y otro `lang` se queda con flechas, gráficos y cajones sin
+invertir. Si la aplicación se ve en RTL, declara navegadores que ya lo entienden; además, el CSS sale cerca de un 10 % más
+pequeño:
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  build: { cssTarget: ["chrome125", "firefox129", "safari18"] },
+});
+```
 
 Sin bundler, cada paquete trae en `dist/` un CSS y un módulo listos para enlazar
 ([Frameworks](./06-frameworks.md#empezar-sin-bundler)).

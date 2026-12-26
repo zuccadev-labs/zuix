@@ -12,4 +12,6 @@ export default defineConfig({
   plugins: [react()],
   server: { host: "127.0.0.1", strictPort: true, ...(underTest ? { hmr: false, watch: null } : {}) },
   clearScreen: false,
+  // Con los navegadores por defecto, Vite cambia :dir(rtl) por una lista de idiomas (docs/users/10-compatibilidad.md).
+  build: { cssTarget: ["chrome125", "firefox129", "safari18"] },
 });
