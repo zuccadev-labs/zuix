@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { componentMarkdown, groupsOf, loadCatalog } from "./components.mjs";
 import { realDocPath } from "./config.mjs";
 import { iconsModule, siteIcons } from "./icons.mjs";
-import { componentSheets, exampleFiles, linkRouteStyles, sheetsModule } from "./styles.mjs";
+import { componentSheets, demoFiles, exampleFiles, linkRouteStyles, sheetsModule } from "./styles.mjs";
 import { stripCode, parseFrontMatter } from "./docs.mjs";
 
 /** ¿Hay un historial de git completo? Con un clon superficial todas las fechas serían la del último commit. */
@@ -105,6 +105,7 @@ export function zudocsSite(ctx) {
       const catalog = ctx.pages.components ? loadCatalog({ base: "/components" }) : [];
       const groups = groupsOf(catalog);
       const sheets = catalog.length ? await componentSheets(catalog) : new Map();
+      const demos = demoFiles();
       const exampleFile = exampleFiles();
       const generated = (file) => `@generated/${relative(context.generatedFilesDir, file).split(/[\\/]/).join("/")}`;
       for (const [i, c] of catalog.entries()) {
@@ -128,11 +129,12 @@ export function zudocsSite(ctx) {
         actions.addRoute({
           path: `${base}/${c.group}/${c.slug}`,
           component: "@site/src/components/ComponentPage/index.tsx",
-          // Las demos de los ejemplos van por archivo (formularios, contenido, capas…): cada página carga solo el
-          // suyo, y no el código de todos los componentes que pintan los demás.
+          // La vista previa va en un archivo por componente y las demos de los ejemplos, en uno por grupo (formularios,
+          // contenido, capas…): cada página carga solo los suyos, y no el código de lo que pintan los demás.
           modules: {
             data: generated(data),
             styles: generated(styles),
+            ...(demos.has(c.name) ? { demo: `@site/src/components/ComponentPage/demos/${c.name}.tsx` } : {}),
             ...(exampleFile.has(c.name)
               ? { exampleDemos: `@site/src/components/ComponentPage/examples/${exampleFile.get(c.name)}.tsx` }
               : {}),
