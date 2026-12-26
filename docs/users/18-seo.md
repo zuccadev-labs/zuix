@@ -13,7 +13,7 @@ Resumen: zuix da el marcado; el render en servidor, los metadatos y el mapa del 
 | Aspecto | Qué hace la suite |
 |---|---|
 | Marcado estático | El estándar es HTML: cada componente tiene su marcado en `zui/html.json` y `zout/html.json`, y el binding de React lo produce igual en el servidor. Lo que un buscador lee no depende de que se ejecute JavaScript |
-| Enlaces | La navegación pinta `<a href>` cuando le das una URL: `Breadcrumb` (`href` en cada miga), `NavList` y `NavLink`, `NavigationMenu`, `BottomNavigation`, `Link` y anterior y siguiente de `DocsLayout`, que además llevan `rel="prev"` y `rel="next"`. Sin URL, son botones |
+| Enlaces | La navegación pinta `<a href>` cuando le das una URL: `Breadcrumb` (`href` en cada miga, también las del menú «…»), `NavList` y `NavLink`, `NavigationMenu`, `BottomNavigation`, `Link` y anterior y siguiente de `DocsLayout`, que además llevan `rel="prev"` y `rel="next"`. Sin URL, son botones |
 | Paginación | `Pagination` con `getHref` son enlaces con `rel="prev"` y `rel="next"`; sin él, botones que cambian la página en el cliente. Ver [Paginación rastreable](#paginación-rastreable) |
 | Encabezados | `PageHeader` pinta un `<h1>` por defecto y `PageSection` un `<h2>`; los dos aceptan `headingLevel`, y `AppBar` también (1 o 2). Así una página anidada en otra no repite el `<h1>` |
 | Regiones | `Shell` pinta su área de contenido como `<main>` (`mainAs` lo cambia); `LandingLayout` y `AuthLayout` también llevan `<main>`. Las barras de navegación son `<nav>` con nombre accesible |
