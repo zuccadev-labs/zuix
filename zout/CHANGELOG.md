@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.4] - 2026-12-26
+
 ### Corregido
 
 - `DashboardLayout`: las piezas del contenido (indicadores, rejilla) quedan separadas entre sí. Antes se tocaban.
