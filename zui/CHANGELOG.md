@@ -10,6 +10,17 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `Breadcrumb` colapsado de React lleva en el HTML del servidor las migas del menú «…», con sus enlaces, como el modo sin
   framework. Antes solo existían al abrir el menú y un buscador no las veía. Siguen ocultas para la vista, el teclado y los
   lectores de pantalla.
+- `Lightbox`: el pie usa la fuente de la marca, va pegado a la foto aunque la imagen lleve `width` y `height`, y en un
+  teléfono se parte entre las flechas en vez de quedar debajo. Con zoom, las flechas tienen fondo opaco. En RTL el contador
+  se lee «1 / 3», igual que el de las ramas de una conversación.
+- `Toast`: el texto de un aviso en curso queda alineado con el de los demás.
+- Editor de marca: `set("font-sans", …)` guarda la tipografía en `fonts`. Antes quedaba en `scale`, donde nadie la leía, y
+  `pnpm tokens` rechazaba el archivo.
+
+### Seguridad
+
+- El editor de marca y el mensaje `theme` del puente solo admiten valores de una lista de funciones y caracteres. El filtro
+  anterior dejaba pasar un `url()` escrito con escapes e `image-set()`, y no miraba una marca importada.
 
 ## [0.6.3] - 2026-12-26
 

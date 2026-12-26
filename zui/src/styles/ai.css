@@ -1608,6 +1608,10 @@
     font-size: var(--z-text-caption);
     font-variant-numeric: tabular-nums;
   }
+  /* «2 / 3» se lee así también de derecha a izquierda. */
+  .z-branch-picker__value {
+    unicode-bidi: plaintext;
+  }
   .z-branch-picker__button {
     display: grid;
     place-items: center;
