@@ -14,9 +14,8 @@ import { PackageInstall } from "../PackageInstall";
 import { InlineCode } from "../InlineCode";
 import { metaDescription } from "../Seo";
 import { ArticleBar, Crumbs, DocsShell, Pager, PageGrid, RailCard } from "../Shell";
-import { Fragment, useEffect, useRef } from "react";
+import { type ComponentType, Fragment, useEffect, useRef } from "react";
 import { Toc, type TocEntry } from "../Toc";
-import { COLUMN, useDemos } from "./demos";
 import { Example, useCodeMode } from "./Example";
 import type { ExampleDemos } from "./examples/shared";
 
@@ -140,17 +139,56 @@ function usePropsLayout() {
   return ref;
 }
 
+/** Demos que se leen mejor apiladas en columna que en fila. */
+const COLUMN = new Set([
+  "Banner",
+  "Collapsible",
+  "Command",
+  "Calendar",
+  "Combobox",
+  "Input",
+  "Textarea",
+  "RadioGroup",
+  "Slider",
+  "StatTile",
+  "Meter",
+  "Progress",
+  "DataTable",
+  "Alert",
+  "Skeleton",
+  "EmptyState",
+  "Card",
+  "Panel",
+  "Callout",
+  "CodeBlock",
+  "Tabs",
+  "Stepper",
+  "Accordion",
+  "Tree",
+  "NavList",
+  "SplitPane",
+  "ContextMenu",
+]);
+
 /**
+ * `demo`: vista previa de React del componente (ComponentPage/demos/<Componente>.tsx), con varios estados a la vez. Sin
+ * ella, la página enseña los ejemplos de su manifiesto.
  * `exampleDemos`: demos de React de los ejemplos sin marcado en html.json, del archivo de ComponentPage/examples que
- * tiene las de este componente. Llega como módulo de la ruta (scripts/site-plugin.mjs).
+ * tiene las de este componente. Las dos llegan como módulos de la ruta (scripts/site-plugin.mjs).
  */
-export default function ComponentPage({ data, exampleDemos }: { data: ComponentData; exampleDemos?: Record<string, ExampleDemos> }) {
+export default function ComponentPage({
+  data,
+  demo: Preview,
+  exampleDemos,
+}: {
+  data: ComponentData;
+  demo?: ComponentType;
+  exampleDemos?: Record<string, ExampleDemos>;
+}) {
   const propsRef = usePropsLayout();
   const site = useZudocs();
   const { groups } = useSiteData();
-  const demos = useDemos();
   const [, setMode] = useCodeMode();
-  const demo = demos[data.name];
   const group = groups.find((g) => g.id === data.group);
   const examples = [...data.examples, ...data.htmlOnly];
   const used = new Set<string>([
@@ -170,7 +208,7 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
     return id;
   });
   const toc: TocEntry[] = [
-    ...(demo ? [{ id: "vista-previa", value: "Vista previa", level: 2 }] : []),
+    ...(Preview ? [{ id: "vista-previa", value: "Vista previa", level: 2 }] : []),
     { id: "instalacion", value: "Instalación", level: 2 },
     ...(examples.length
       ? [{ id: "ejemplos", value: "Ejemplos", level: 2 }, ...examples.map((e, i) => ({ id: ids[i], value: escapeHtml(e.title), level: 3 }))]
@@ -284,12 +322,18 @@ export default function ComponentPage({ data, exampleDemos }: { data: ComponentD
               </span>
             </p>
 
-            {demo ? (
+            {Preview ? (
               <section className="zd-section" aria-labelledby="vista-previa">
                 <Heading as="h2" id="vista-previa">
                   Vista previa
                 </Heading>
-                <Example title="Vista previa" react={usage || undefined} html={firstHtml} preview={demo} column={COLUMN.has(data.name)} />
+                <Example
+                  title="Vista previa"
+                  react={usage || undefined}
+                  html={firstHtml}
+                  preview={<Preview />}
+                  column={COLUMN.has(data.name)}
+                />
               </section>
             ) : null}
 

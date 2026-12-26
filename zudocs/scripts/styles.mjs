@@ -4,11 +4,11 @@
 //   · la del propio componente;
 //   · las de los bloques `z-*` del marcado de sus ejemplos (html.json), con el dueño que fija
 //     tools/component-styles.mjs;
-//   · las de los componentes que usan sus demos de React (ComponentPage/demos.tsx y ComponentPage/examples/),
+//   · las de los componentes que usan sus demos de React (ComponentPage/demos/ y ComponentPage/examples/),
 //     siguiendo los componentes auxiliares que esas demos definen en el mismo archivo.
 // Cada hoja trae por @import las de sus dependencias. tests/site comprueba que ninguna página pinta un bloque sin
 // su hoja.
-// Aquí están también el archivo de demos de ejemplo de cada componente (exampleFiles, módulo de su ruta) y el paso
+// Aquí están también los archivos de demos de cada componente (demoFiles y exampleFiles, módulos de su ruta) y el paso
 // de después del build que enlaza en el HTML el CSS de cada ruta (linkRouteStyles).
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -68,6 +68,9 @@ export function exampleFiles() {
   return out;
 }
 
+/** Componentes con vista previa propia: los que tienen archivo en ComponentPage/demos. */
+export const demoFiles = () => new Set(readdirSync(join(DEMOS, "demos")).map((f) => f.replace(/\.tsx$/, "")));
+
 /** Demos de React por componente: Map<componente, etiquetas JSX que pintan>. */
 function demoTags() {
   const out = new Map();
@@ -80,7 +83,10 @@ function demoTags() {
       for (const t of tags(text, local)) out.get(name).add(t);
     }
   };
-  add(join(DEMOS, "demos.tsx"), 4);
+  for (const name of demoFiles()) {
+    const source = readFileSync(join(DEMOS, "demos", `${name}.tsx`), "utf8");
+    out.set(name, tags(source, helpers(source)));
+  }
   const dir = join(DEMOS, "examples");
   if (existsSync(dir)) for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) add(join(dir, f), 2);
   return out;

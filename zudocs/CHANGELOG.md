@@ -11,6 +11,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 - Cada página descarga menos JavaScript. El paquete común registra 58 iconos en lugar de 176 (de 335 a 288 kB con gzip) y
   cada página de la plantilla, los suyos.
+- Cada página de componente carga solo su vista previa, y no las de los 60 componentes que la tienen: la de `Button` pasa
+  de 573 a 475 kB con gzip.
 
 ## [0.6.3] - 2026-12-26
 
