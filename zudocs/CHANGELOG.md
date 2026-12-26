@@ -7,6 +7,10 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Corregido
+
+- El índice «En esta página» resalta una sola sección, la misma que anuncia a un lector de pantalla.
+
 ## [0.6.2] - 2026-12-25
 
 ### Corregido
