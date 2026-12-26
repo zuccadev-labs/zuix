@@ -191,15 +191,41 @@ mediana de 5; el «antes» es de una tanda con antes y después intercalados, el
 la auditoría visual. Las caras vuelven a `swap` y la guía de uso vuelve a CLS 0,05, dentro de lo que se considera bueno
 (menos de 0,1).
 
-Queda para la 0.7, sin tocar:
+### JavaScript por página (diciembre de 2026)
 
-- `ComponentPage/demos.tsx` es un solo módulo con todas las demos de vista previa: 205 kB con gzip en cada página
-  de componente. Partirlo por componente pide reescribir las demos, que comparten estado.
-- El paquete común (`main.js`, 327 kB con gzip) lleva unos 65 kB de iconos: `scripts/icons.mjs` cuenta cualquier
-  nombre de icono escrito en `zui/src`, y eso son casi todos.
-- zout solo publica su hoja entera (unos 15 kB con gzip, en la hoja común); le faltan hojas por familia.
-- El menú «…» de un `Breadcrumb` colapsado de React no se renderiza en el servidor: las migas ocultas no están en
-  el HTML estático y un buscador no las ve. El modo sin framework sí las tiene.
+La 0.6 dejó cuatro puntos anotados. El 26 de diciembre cerré tres:
+
+- **Iconos del marco.** `scripts/icons.mjs` leía los fuentes enteros de `zui` y contaba casi cualquier icono: 176 de
+  366 en todas las páginas. Ahora empaqueta el tema con esbuild, sin lo que no se usa, y busca los nombres en ese
+  código: 58. Cada página de la plantilla registra los suyos en su propio módulo.
+- **Demos por componente.** Las 60 demos de `ComponentPage/demos.tsx` no compartían estado, solo la función que lo
+  declaraba. Cada una es ahora un archivo de `ComponentPage/demos/` y un módulo de su ruta.
+- **Migas del menú «…».** Un `Breadcrumb` colapsado de React las lleva en el HTML del servidor, en una lista con
+  `hidden`, con sus enlaces.
+
+JavaScript de la ruta con gzip, en kB (paquete común, arranque y los módulos de la página, sin lo que se precarga
+después):
+
+| Página | Antes | Después |
+|---|---|---|
+| `main.js` | 335 | 288 |
+| Portada | 399 | 360 |
+| Una guía de uso | 438 | 394 |
+| Componentes | 363 | 318 |
+| Button | 573 | 475 |
+| Input | 575 | 479 |
+| Breadcrumb | 596 | 506 |
+| DataTable | 649 | 571 |
+| Iconos | 481 | 482 |
+
+El HTML estático de las 368 páginas es el mismo antes y después, salvo los identificadores de React y las migas
+añadidas, y no lleva ningún icono en blanco.
+
+Quedan dos cosas:
+
+- `zout` solo publica su hoja entera (unos 15 kB con gzip, en la hoja común); le faltan hojas por familia. Son
+  entradas públicas nuevas.
+- Cada página de componente registra el set completo de iconos: 140 de los 157 kB del módulo que comparten.
 
 ## Lo que dejé sin arreglar
 

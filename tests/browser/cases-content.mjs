@@ -102,6 +102,15 @@ export default function ({ t, assert, poll, expectAttr, expectText }) {
       async run({ open }) {
         const page = await screen(open);
         const root = t("c-breadcrumb-links");
+        // Las mismas migas están en el HTML para un buscador, pero no existen para el teclado ni para un lector de pantalla.
+        const copy = page.locator(`${root} [data-collapsed] ul[hidden] a`);
+        assert((await copy.count()) === 3 && !(await copy.first().isVisible()), "migas ocultas en el HTML, sin verse");
+        const nav = page.locator(`${root} nav`);
+        const visible = await nav.getByRole("link").count();
+        assert(visible === (await nav.locator("a.z-breadcrumb__link").count()), `${visible} enlaces accesibles: solo las migas visibles`);
+        await page.locator(`${root} .z-breadcrumb__more`).focus();
+        await press(page, "Tab");
+        assert(!(await page.evaluate(() => document.activeElement?.closest("ul[hidden]"))), "Tab no entra en las migas ocultas");
         await page.click(`${root} .z-breadcrumb__more`);
         const items = page.locator('.z-menu [role="menuitem"]');
         await items.first().waitFor();

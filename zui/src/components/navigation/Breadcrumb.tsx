@@ -68,6 +68,14 @@ export function Breadcrumb({
           ...(item.onClick ? { onSelect: item.onClick } : item.href ? { href: item.href } : {}),
         }))}
       />
+      {/* El menú monta sus entradas al abrirse. Las mismas migas van aquí en el HTML del servidor, donde las lee un
+          buscador; con `hidden` no se ven, no reciben el foco ni las anuncia un lector de pantalla. */}
+      <ul hidden>
+        {hidden.map((item, i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: una miga es su nivel en la ruta, como en la lista visible.
+          <li key={i}>{item.href ? <a href={item.href}>{item.label}</a> : item.label}</li>
+        ))}
+      </ul>
       {sep}
     </li>
   ) : null;

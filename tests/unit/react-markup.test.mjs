@@ -249,3 +249,17 @@ describe("acciones y navegación", () => {
     assert.equal(render(zui.ContextMenu, { items: [], children: h("div", null, "zone") }), '<div data-state="closed">zone</div>');
   });
 });
+
+describe("Breadcrumb colapsado", () => {
+  test("las migas del menú «…» están en el HTML del servidor, con su enlace y ocultas", () => {
+    const items = [
+      { label: "Home", href: "/" },
+      { label: "Workspace", href: "/w" },
+      { label: "Projects", onClick() {} },
+      { label: "Settings" },
+    ];
+    const html = render(zui.Breadcrumb, { items, maxItems: 2 });
+    assert.match(html, /<ul hidden=""><li><a href="\/w">Workspace<\/a><\/li><li>Projects<\/li><\/ul>/);
+    assert.doesNotMatch(render(zui.Breadcrumb, { items }), /<ul/, "sin colapsar no hay copia");
+  });
+});

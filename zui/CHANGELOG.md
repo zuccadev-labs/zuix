@@ -5,6 +5,12 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `Breadcrumb` colapsado de React lleva en el HTML del servidor las migas del menú «…», con sus enlaces, como el modo sin
+  framework. Antes solo existían al abrir el menú y un buscador no las veía. Siguen ocultas para la vista, el teclado y los
+  lectores de pantalla.
+
 ## [0.6.3] - 2026-12-26
 
 ### Corregido
