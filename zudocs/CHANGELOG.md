@@ -7,6 +7,11 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Cada página descarga menos JavaScript. El paquete común registra 58 iconos en lugar de 176 (de 335 a 288 kB con gzip) y
+  cada página de la plantilla, los suyos.
+
 ## [0.6.3] - 2026-12-26
 
 ### Corregido

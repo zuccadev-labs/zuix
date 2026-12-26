@@ -1,9 +1,10 @@
-// Decide qué iconos entran en el paquete común del sitio. El set completo de zicon pesa más que todo el
-// resto del JavaScript junto; solo las páginas de catálogo (/icons y /components) lo cargan entero.
-// El resto del sitio registra los iconos que de verdad puede dibujar: los de las áreas y la portada, los que nombran
-// los componentes de zui y zout, los de las páginas de la plantilla y los escritos en documentos .mdx.
+// Decide qué iconos registra cada parte del sitio. El set completo de zicon pesa más que todo el resto del JavaScript
+// junto: solo lo cargan el catálogo (/icons) y las páginas de componente. El paquete común registra los que puede pintar
+// el marco (barras, índice, buscador, MDX) y cada página de src/pages, los suyos
+// (`import "@generated/zudocs-site/default/icons-<página>"`, que escribe scripts/site-plugin.mjs).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
+import { buildSync } from "esbuild";
 import { repoDir, templateDir } from "./config.mjs";
 
 const walk = (dir, test) =>
@@ -19,38 +20,63 @@ const walk = (dir, test) =>
       )
     : [];
 
-/** Nombres de iconos que el sitio puede necesitar fuera de las páginas de catálogo, ordenados. */
+const isCode = (n) => /\.tsx?$/.test(n);
+/** Páginas de la plantilla con su módulo de iconos; la de iconos importa el set completo por su cuenta. */
+const PAGE_FILES = walk(join(templateDir, "src/pages"), isCode).filter((f) => basename(f) !== "icons.tsx");
+
+/**
+ * Código que acaba en el navegador al importar unos módulos: ellos y lo que alcanzan de la plantilla, zui y zout, sin lo
+ * que no usan. Leer los fuentes enteros de zui contaba casi todos los iconos.
+ */
+const shippedCode = (input) =>
+  buildSync({
+    ...input,
+    bundle: true,
+    write: false,
+    outdir: templateDir,
+    format: "esm",
+    jsx: "automatic",
+    logLevel: "error",
+    external: ["*.css", "*.json", "@zuccadev-labs/zuix-zicon*", "@docusaurus/*", "@theme/*", "@theme-original/*", "@generated/*"].concat([
+      "@easyops-cn/*",
+      "@mdx-js/*",
+      "react",
+      "react/*",
+      "react-dom",
+      "clsx",
+      "mermaid",
+      "prism-react-renderer",
+    ]),
+  }).outputFiles.map((f) => f.text);
+
+/** Nombres de iconos, ordenados: `common`, los del paquete común; `pages`, los que añade cada página de la plantilla. */
 export function siteIcons(ctx) {
   const known = new Set(JSON.parse(readFileSync(join(repoDir, "zicon/manifest.json"), "utf8")).icons.map((i) => i.name));
-  const home = ctx.site.home ?? {};
-  const names = new Set(
-    [
-      "document-text",
-      ...ctx.site.docs.areas.map((a) => a.icon),
-      ...(home.actions ?? []).map((a) => a.icon),
-      ...(home.sections ?? []).flatMap((s) => s.items.map((i) => i.icon)),
-    ].filter(Boolean),
-  );
-  // Las páginas de catálogo (iconos y la página de cada componente) importan el set completo por su cuenta: sus
-  // demos no cuentan aquí.
-  const CATALOG = /(pages[\\/]icons\.tsx|components[\\/]ComponentPage[\\/].*)$/;
-  const sources = [
-    ...walk(join(repoDir, "zui/src"), (n) => /\.tsx?$/.test(n)),
-    ...walk(join(repoDir, "zout/src"), (n) => /\.tsx?$/.test(n)),
-    ...walk(join(templateDir, "src"), (n) => /\.tsx?$/.test(n)).filter((f) => !CATALOG.test(f)),
-    // Iconos de los grupos de componentes (barra lateral, índice, portada).
-    join(templateDir, "scripts/components.mjs"),
-    ...walk(ctx.docsDir, (n) => n.endsWith(".mdx")),
-  ];
   // Cualquier cadena literal que sea el nombre de un icono cuenta: sobra alguno, no falta ninguno.
-  for (const file of sources)
-    for (const m of readFileSync(file, "utf8").matchAll(/["'`]([a-z0-9]+(?:-[a-z0-9]+)*)["'`]/g)) if (known.has(m[1])) names.add(m[1]);
-  return [...names].filter((n) => known.has(n)).sort();
+  const named = (texts) => texts.flatMap((t) => [...t.matchAll(/["'`]([a-z0-9]+(?:-[a-z0-9]+)*)["'`]/g)].map((m) => m[1]));
+  const list = (names) => [...new Set(names)].filter((n) => known.has(n)).sort();
+  const home = ctx.site.home ?? {};
+  const mdx = walk(ctx.docsDir, (n) => n.endsWith(".mdx")).map((f) => readFileSync(f, "utf8"));
+  // Un .mdx puede importar otros componentes de zui o zout: cuentan los iconos que pintan por dentro.
+  const mdxImports = mdx.flatMap((t) => [...t.matchAll(/^import\s+(\{[^}]*\}\s+from\s+["']@zuccadev-labs\/zuix-z(?:ui|out)["'])/gm)]);
+  const common = list([
+    "document-text",
+    ...ctx.site.docs.areas.map((a) => a.icon),
+    ...named(shippedCode({ entryPoints: ["src/theme", "src/mermaid"].flatMap((d) => walk(join(templateDir, d), isCode)) })),
+    ...named(mdxImports.flatMap((m) => shippedCode({ stdin: { contents: `export ${m[1]};`, resolveDir: templateDir, loader: "ts" } }))),
+    // Iconos de los grupos de componentes (barra lateral, índice, portada) y los escritos en documentos .mdx.
+    ...named([readFileSync(join(templateDir, "scripts/components.mjs"), "utf8"), ...mdx]),
+  ]);
+  const pages = Object.fromEntries(
+    PAGE_FILES.map((file) => {
+      const page = basename(file, ".tsx");
+      const config = page === "index" ? [...(home.actions ?? []), ...(home.sections ?? []).flatMap((s) => s.items)].map((i) => i.icon) : [];
+      return [page, list([...config, ...named(shippedCode({ entryPoints: [file] }))]).filter((n) => !common.includes(n))];
+    }),
+  );
+  return { common, pages };
 }
 
-/** Módulo de cliente que registra esos iconos. En desarrollo registra todos: un icono nuevo en un .mdx se ve sin reiniciar. */
-export function iconsModule(ctx, { all = false } = {}) {
-  if (all) return 'import "@zuccadev-labs/zuix-zicon/all";\n';
-  const names = siteIcons(ctx);
-  return `// GENERADO por zudocs (scripts/icons.mjs): iconos del paquete común del sitio.\nimport { registerIcons } from "@zuccadev-labs/zuix-zicon/core";\n${names.map((n, i) => `import * as i${i} from "@zuccadev-labs/zuix-zicon/icons/${n}";`).join("\n")}\nregisterIcons([${names.map((_, i) => `...Object.values(i${i})`).join(", ")}]);\n`;
-}
+/** Módulo que registra unos iconos. */
+export const iconsModule = (names) =>
+  `// GENERADO por zudocs (scripts/icons.mjs).\nimport { registerIcons } from "@zuccadev-labs/zuix-zicon/core";\n${names.map((n, i) => `import * as i${i} from "@zuccadev-labs/zuix-zicon/icons/${n}";`).join("\n")}\nregisterIcons([${names.map((_, i) => `...Object.values(i${i})`).join(", ")}]);\n`;

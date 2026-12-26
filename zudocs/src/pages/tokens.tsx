@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import "@generated/zudocs-site/default/icons-tokens";
 import Layout from "@theme/Layout";
 import tokens from "@zuccadev-labs/zuix-tokens/tokens.json";
 import { Badge, Panel } from "@zuccadev-labs/zuix-zui";

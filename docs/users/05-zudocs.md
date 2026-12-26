@@ -376,8 +376,8 @@ componentes de `zui`.
 - Temas claro y oscuro, estilos de impresión, `prefers-reduced-motion`, `prefers-reduced-transparency`,
   `prefers-contrast` y `forced-colors`.
 - En archivos `.mdx`, los componentes de `zui`, `zout` y `zicon` están disponibles sin importarlos.
-- El paquete común del sitio solo registra los iconos que el sitio puede dibujar; las páginas de iconos y de
-  componentes cargan el set completo.
+- El paquete común del sitio solo registra los iconos que el marco y los documentos pueden dibujar; cada página de la
+  plantilla registra los suyos, y las de iconos y de componente cargan el set completo.
 - CSS por página. La hoja común lleva la base de `zui` (`styles/components/base.css`), `zout`, el tema y las
   hojas de lo que pinta el marco y de los componentes de MDX; cada página de componente añade las de sus
   ejemplos, que el plugin del sitio calcula del marcado de html.json y de las demos de React

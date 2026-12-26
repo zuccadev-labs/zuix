@@ -4,6 +4,7 @@ import Link from "@docusaurus/Link";
 import Head from "@docusaurus/Head";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import "@generated/zudocs-site/default/icons-index";
 import Layout from "@theme/Layout";
 import { Icon } from "@zuccadev-labs/zuix-zicon/core";
 import zicon from "@zuccadev-labs/zuix-zicon/manifest.json";

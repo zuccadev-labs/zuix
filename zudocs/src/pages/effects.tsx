@@ -1,6 +1,7 @@
 // Galería de efectos: Backdrop, Wallpaper, BorderBeam, Glow, AttentionRing y TextEffect en vivo, con sus variantes. Todos son
 // decorativos y respetan el movimiento reducido; la vista previa va sobre el lienzo de la marca.
 import Link from "@docusaurus/Link";
+import "@generated/zudocs-site/default/icons-effects";
 import Layout from "@theme/Layout";
 import {
   AttentionRing,
