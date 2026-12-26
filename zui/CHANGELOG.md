@@ -13,6 +13,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `Lightbox`: el pie usa la fuente de la marca, va pegado a la foto aunque la imagen lleve `width` y `height`, y en un
   teléfono se parte entre las flechas en vez de quedar debajo. Con zoom, las flechas tienen fondo opaco. En RTL el contador
   se lee «1 / 3», igual que el de las ramas de una conversación.
+- `PriceBreakdown` y `SummaryList`: en un teléfono el importe ya no baja de línea cuando cabe junto a su etiqueta.
+- `Card` de metal: el icono de la cabecera se lee sobre el relleno.
+- `AvatarGroup`: el siguiente avatar ya no tapa el indicador de presencia.
+- En RTL, «+2» ya no se lee «2+» en `AvatarGroup`, `OverflowList` y la agenda.
 - `Toast`: el texto de un aviso en curso queda alineado con el de los demás.
 - Editor de marca: `set("font-sans", …)` guarda la tipografía en `fonts`. Antes quedaba en `scale`, donde nadie la leía, y
   `pnpm tokens` rechazaba el archivo.

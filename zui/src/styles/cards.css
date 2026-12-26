@@ -128,6 +128,11 @@
   .z-card[data-surface="metal"] :is(.z-card__subtitle, .z-card__title) {
     color: inherit;
   }
+  .z-card[data-surface="metal"] .z-card__icon {
+    border-color: color-mix(in srgb, var(--z-fg-on-accent) 24%, transparent);
+    background: color-mix(in srgb, var(--z-fg-on-accent) 12%, transparent);
+    color: inherit;
+  }
   .z-card[data-glow] {
     --z-card-glow:
       0 0 0 1px color-mix(in srgb, var(--z-card-hue) 36%, transparent),

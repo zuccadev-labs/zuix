@@ -626,6 +626,7 @@
   }
   .z-agenda__more {
     padding: 0 var(--z-space-1-5);
+    unicode-bidi: plaintext;
     border: 0;
     border-radius: var(--z-event-radius);
     background: transparent;

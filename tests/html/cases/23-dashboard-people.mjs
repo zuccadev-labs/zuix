@@ -383,6 +383,32 @@ export default async function ({ page, test, ok }) {
     ok((await name.getAttribute("aria-invalid")) === null, "sin errores");
   });
 
+  await test("AvatarGroup: el siguiente avatar no tapa la presencia, tampoco en RTL", async () => {
+    const avatar = (name) =>
+      `<li class="z-avatar-group__item"><span class="z-avatar" data-size="md" data-shape="circle" role="img" aria-label="${name}"><span class="z-avatar__initials" aria-hidden="true">${name}</span><span class="z-avatar__status" data-status="online" role="img" aria-label="Available"></span></span></li>`;
+    for (const dir of ["ltr", "rtl"]) {
+      const box = await inject(
+        `<div dir="${dir}"><ul class="z-avatar-group" data-size="md">${["AL", "MR", "YT"].map(avatar).join("")}</ul></div>`,
+      );
+      const covered = await box.locator(".z-avatar__status").evaluateAll(
+        (all) =>
+          all.filter((e) => {
+            const r = e.getBoundingClientRect();
+            return [0.2, 0.5, 0.8].some((x) => document.elementFromPoint(r.x + r.width * x, r.y + r.height / 2) !== e);
+          }).length,
+      );
+      ok(covered === 0, `${dir}: ${covered} tapados`);
+    }
+  });
+
+  await test("PriceBreakdown en 260 px: el importe va en la línea de su etiqueta", async () => {
+    const box = await inject(
+      `<div style="inline-size: 260px"><dl class="z-summary"><div class="z-summary__row"><dt class="z-summary__label">Weekly discount</dt><dd class="z-summary__value">€1,405.00</dd></div></dl></div>`,
+    );
+    const top = (s) => box.locator(s).evaluate((e) => e.getBoundingClientRect().top);
+    ok(Math.abs((await top(".z-summary__label")) - (await top(".z-summary__value"))) < 4, "misma línea");
+  });
+
   await test("Usuarios · AvatarGroup sin React: el +N abre la lista de sobrantes y Escape la cierra", async () => {
     const box = await inject(zui.AvatarGroup.examples.at(-1).html);
     const more = box.locator(".z-avatar-group__more");

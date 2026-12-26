@@ -191,6 +191,11 @@
     gap: var(--z-space-5);
     min-inline-size: 0;
   }
+  .z-dashboard-layout__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--z-space-5);
+  }
   .z-dashboard-layout__filters {
     position: sticky;
     inset-block-start: var(--z-space-2);
