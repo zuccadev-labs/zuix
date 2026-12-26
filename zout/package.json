@@ -1,6 +1,6 @@
 {
   "name": "@zuccadev-labs/zuix-zout",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "type": "module",
   "description": "Layouts y ventanas dinámicas de la suite zuix.",
   "license": "MIT",

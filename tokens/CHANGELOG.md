@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.4] - 2026-12-26
+
 ### Seguridad
 
 - `brand.schema.json` rechaza los valores, nombres y etiquetas de marca que cierran la declaración, piden un archivo o usan
