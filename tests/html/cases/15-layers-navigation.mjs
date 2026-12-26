@@ -250,13 +250,16 @@ export default async function ({ page, test, ok, card, browserName }) {
     ok(await panel.isVisible(), "abre");
     ok((await trigger.getAttribute("aria-expanded")) === "true", "aria-expanded en el disparador, no en el ancla");
     ok((await box.locator("#dns-field").getAttribute("aria-expanded")) === null, "el ancla no recibe aria-expanded");
-    // Firefox aplica el desplazamiento de la página al anclaje CSS con un pequeño retraso: se espera a que se asiente.
+    // Firefox aplica el desplazamiento de la página al anclaje CSS con un pequeño retraso: se espera a que se asiente. Y a
+    // que termine la entrada: un clic a mitad hace que Playwright reintente con otro desplazamiento de la página, la capa
+    // sigue al ancla un fotograma después, el clic cae fuera y la cierra.
     await page
       .waitForFunction(
         () => {
           const a = document.getElementById("dns-field").getBoundingClientRect();
-          const r = document.getElementById("dns-help").getBoundingClientRect();
-          return Math.abs(r.top - a.bottom) < 40;
+          const p = document.getElementById("dns-help");
+          const still = p.getAnimations().every((animation) => animation.playState !== "running");
+          return still && Math.abs(p.getBoundingClientRect().top - a.bottom) < 40;
         },
         null,
         { timeout: 2000 },
