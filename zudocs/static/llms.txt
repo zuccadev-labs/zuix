@@ -23,6 +23,7 @@
 - [Cómo montar el hilo de un ticket de soporte](https://zuccadev-labs.github.io/zuix/docs/users/hilo-de-un-ticket.md): Cómo montar el hilo de un ticket de soporte con MessageList, Composer y ChatHeader, con React y sin framework.
 - [Actualizar de 0.5 a 0.6](https://zuccadev-labs.github.io/zuix/docs/users/actualizar-de-0-5-a-0-6.md): La 0.6.0 trae dos cambios de marcado que pueden romper a quien escribió selectores o pruebas sobre él.
 - [SEO con zuix](https://zuccadev-labs.github.io/zuix/docs/users/seo.md): Qué hace zuix por el posicionamiento (marcado semántico, enlaces rastreables, encabezados) y qué le toca a la aplicación: render en servidor y metadatos.
+- [Marca propia en tu proyecto](https://zuccadev-labs.github.io/zuix/docs/users/marca-propia.md): Una marca es un archivo JSON con tu paleta, tus fuentes y los valores de cada tema.
 
 ## Agentes
 

@@ -69,6 +69,7 @@ These subpaths do not import React, and a project that only uses them does not i
 | `@zuccadev-labs/zuix/styles/components/<component>.css` | One component and what it renders (`button.css`, `date-picker.css`…), re-exported from `@zuccadev-labs/zuix-zui`. Use with `tokens.css` instead of `styles.css` to load only what the app uses |
 | `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css`, `/tokens/zuccadev.css` | A single brand on `:root` |
 | `@zuccadev-labs/zuix/tokens/fonts/dazlabs.css`, `/tokens/fonts/zutool.css`, `/tokens/fonts/zenith.css`, `/tokens/fonts/zuccadev.css` | The fonts of a brand (optional) |
+| `@zuccadev-labs/zuix/brand` | `compileBrand`: your own brand file to CSS. Also as a command, `zuix-brand` ([guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/19-marca-propia.md)) |
 | `@zuccadev-labs/zuix/tailwind.css`, `/docusaurus.css` | Token bridges to Tailwind 4 and Docusaurus |
 | `@zuccadev-labs/zuix/zui`, `/zui/dom`, `/zui/dom/carousel-gl` | `@zuccadev-labs/zuix-zui`, its framework-free behavior and the WebGL carousel mode |
 | `@zuccadev-labs/zuix/zui/adaptive` | The adaptive layout core (size classes, per-class settings, templates), without React or DOM |

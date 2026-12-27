@@ -45,6 +45,7 @@ arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
 | 16 | [Hilo de un ticket de soporte](./16-hilo-de-un-ticket.md) | Cómo se monta la conversación de un ticket con `MessageList`, `Composer` y `ChatHeader`, con React y sin framework, y qué no cubren |
 | 17 | [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md) | Qué marcado cambia en la 0.6 (campo de `Composer`, carpetas de `MailLayout`) y qué revisar |
 | 18 | [SEO con zuix](./18-seo.md) | Qué hace la suite por el posicionamiento de una página y qué le toca a la aplicación: render en servidor, metadatos, enlaces rastreables |
+| 19 | [Marca propia en tu proyecto](./19-marca-propia.md) | De un archivo JSON a tu hoja de tokens con las fuentes dentro: el comando `zuix-brand` y `compileBrand` |
 
 ## Paquetes
 

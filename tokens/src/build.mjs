@@ -8,15 +8,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCompat } from "./compat.mjs";
 import { parseColor, splitTop, toHex } from "./color.mjs";
-import { loadUses, measure } from "./contrast.mjs";
-import { brandFonts } from "./fonts.mjs";
+import { ACCENT_FAMILY, THEMES, createEngine } from "./engine.mjs";
+import { brandFonts, fontFaces } from "./fonts.mjs";
 import { unbalanced, validate as validateSchema } from "./schema.mjs";
+import { loadUses } from "./uses.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const base = read("src/base.json");
 const { defaultBrand } = read("config.json");
-const THEMES = ["dark", "light"];
 const errors = [];
 const notes = [];
 // Cada marca se valida contra el esquema publicado antes de usarla: un archivo mal formado da un error con su
@@ -40,6 +40,19 @@ for (const file of readdirSync(join(root, "brands"))
   else brands.push(brand);
 }
 
+const contractNames = new Set([
+  ...Object.keys(base.scale),
+  ...Object.keys(base.semantic),
+  ...Object.keys(base.component),
+  ...base.required,
+  "font-display",
+  "font-sans",
+  "font-mono",
+]);
+const pending = read("src/contrast-baseline.json").pending.map((p) => p.key);
+const { uses } = loadUses(root, (name) => contractNames.has(name));
+const engine = createEngine({ base, schema: brandSchema, uses, pending });
+
 export function loadAll() {
   return {
     base,
@@ -50,308 +63,17 @@ export function loadAll() {
   };
 }
 
-/** Valor sin resolver de un token para una marca y tema, con la misma precedencia que la cascada de tokens.css. */
-function rawToken(name, brand, theme) {
-  if (/^font-(display|sans|mono)$/.test(name))
-    return name === "font-display" ? (brand.fonts.display ?? brand.fonts.sans) : brand.fonts[name.slice(5)];
-  return (
-    brand.themes[theme][name] ??
-    base.semantic[name] ??
-    brand.component?.[name] ??
-    base.component[name] ??
-    brand.scale?.[name] ??
-    base.scale[name]
-  );
-}
-
-/**
- * Valor de un token con sus referencias `{nombre}` y `{p.primitivo}` sustituidas, o `null` si no existe.
- * Lanza un error si las referencias forman un ciclo.
- */
-export function expandToken(name, brand, theme, trail = []) {
-  const raw = rawToken(name, brand, theme);
-  if (raw == null) return null;
-  if (trail.includes(name)) throw new Error(`referencia circular: ${[...trail, name].join(" → ")}`);
-  return String(raw).replace(/\{([a-z0-9.-]+)\}/gi, (all, ref) =>
-    ref.startsWith("p.") ? (brand.primitives[ref.slice(2)] ?? all) : (expandToken(ref, brand, theme, [...trail, name]) ?? all),
-  );
-}
-
-/** Nombres de token que define una marca en un tema (los de la base y los suyos). */
-const tokenNames = (brand, theme) => [
-  ...new Set([
-    ...Object.keys(base.scale),
-    ...Object.keys(base.semantic),
-    ...Object.keys(base.component),
-    ...Object.keys(brand.scale ?? {}),
-    ...Object.keys(brand.component ?? {}),
-    ...Object.keys(brand.themes[theme]),
-  ]),
-];
-
-/** Todas las claves --z-* que existen para una marca (para validar referencias). */
-function knownNames(brand) {
-  return new Set([
-    ...Object.keys(base.scale),
-    ...Object.keys(base.semantic),
-    ...Object.keys(base.component),
-    ...Object.keys(brand.scale ?? {}),
-    ...Object.keys(brand.component ?? {}),
-    ...THEMES.flatMap((t) => Object.keys(brand.themes[t])),
-    "font-display",
-    "font-sans",
-    "font-mono",
-  ]);
-}
-
-function css(value, brand, where) {
-  const names = knownNames(brand);
-  return String(value).replace(/\{([a-z0-9.-]+)\}/gi, (_, ref) => {
-    if (ref.startsWith("p.")) {
-      const key = ref.slice(2);
-      if (!(key in brand.primitives)) errors.push(`${brand.name}: ${where} referencia el primitivo inexistente "${key}"`);
-      return `var(--zp-${key})`;
-    }
-    if (!names.has(ref)) errors.push(`${brand.name}: ${where} referencia el token inexistente "${ref}"`);
-    return `var(--z-${ref})`;
-  });
-}
-
-const decl = (obj, brand, prefix = "--z-") =>
-  Object.entries(obj)
-    .map(([k, v]) => `  ${prefix}${k}: ${css(v, brand, k)};`)
-    .join("\n");
-
-const checked = new Set();
-/** Comprobaciones de una marca que no dependen de la salida: obligatorios, simetría entre temas y ciclos. */
-function checkBrand(brand) {
-  if (checked.has(brand.name)) return;
-  checked.add(brand.name);
-  for (const t of THEMES)
-    for (const key of base.required) if (!(key in brand.themes[t])) errors.push(`${brand.name}: falta "${key}" en el tema ${t}`);
-  // `:root` lleva el tema oscuro: un token que solo define un tema se heredaría en el otro con el valor equivocado.
-  for (const [a, b] of [
-    ["dark", "light"],
-    ["light", "dark"],
-  ])
-    for (const key of Object.keys(brand.themes[a]))
-      if (!(key in brand.themes[b]) && !(key in base.semantic))
-        errors.push(`${brand.name}: "${key}" está en el tema ${a} y falta en el tema ${b}`);
-  const scaleKeys = new Set(Object.keys(base.scale));
-  for (const key of Object.keys(brand.scale ?? {}))
-    if (!scaleKeys.has(key)) errors.push(`${brand.name}: scale."${key}" no es una clave de la escala común`);
-  for (const t of THEMES)
-    for (const name of tokenNames(brand, t)) {
-      try {
-        expandToken(name, brand, t);
-      } catch (error) {
-        if (!errors.includes(`${brand.name}: ${error.message}`)) errors.push(`${brand.name}: ${error.message}`);
-      }
-    }
-}
-
-/* ---------- Acentos con nombre (`accents` de la marca, `data-accent` en el HTML) ---------- */
-
-// Tokens de la familia del acento. Con un acento con nombre se derivan con la fórmula de la marca para su acento
-// principal en ese tema; si la marca les da un valor fijo (un primitivo, sin pasar por `accent`), con la de
-// base.json. `solid` y `text` del acento sustituyen a accent-solid y accent-text.
-const ACCENT_FAMILY = ["accent-hover", "accent-solid", "accent-solid-hover", "accent-text", "accent-soft", "accent-ring"];
-const ACCENT_NAME = /^[a-z][a-z0-9-]*$/;
-const pendingKeys = new Set(
-  (existsSync(join(root, "src/contrast-baseline.json")) ? read("src/contrast-baseline.json").pending : []).map((p) => p.key),
-);
-const refsOf = (raw) => [...String(raw).matchAll(/\{([a-z0-9.-]+)\}/gi)].map((m) => m[1]).filter((ref) => !ref.startsWith("p."));
-
-/** Tokens de una marca en un tema cuyo valor depende, directa o indirectamente, de alguno de `seeds` (incluidos). */
-function dependents(brand, theme, seeds) {
-  const names = tokenNames(brand, theme);
-  const out = new Set(seeds);
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const name of names)
-      if (!out.has(name) && refsOf(rawToken(name, brand, theme)).some((ref) => out.has(ref))) {
-        out.add(name);
-        grew = true;
-      }
-  }
-  return out;
-}
-
-const withTheme = (brand, theme, values) => ({ ...brand, themes: { ...brand.themes, [theme]: values } });
-
-/** Tema de la marca con un acento con nombre aplicado y `onAccent` como fg-on-accent. */
-function accentTheme(brand, accent, theme, onAccent) {
-  const own = brand.themes[theme];
-  const derived = dependents(brand, theme, ["accent"]);
-  const values = { ...own, accent: accent[theme] };
-  for (const key of ACCENT_FAMILY) if (key in own && !derived.has(key)) delete values[key];
-  if (accent.solid?.[theme]) values["accent-solid"] = accent.solid[theme];
-  if (accent.text?.[theme]) values["accent-text"] = accent.text[theme];
-  values["fg-on-accent"] = onAccent;
-  return values;
-}
-
-let sheetUses = null;
-const ownFailures = new Map();
-/** Pares que no llegan a su mínimo con el acento y sí llegan con el acento principal de la marca. */
-function accentFailures(variant, brand, theme, where) {
-  sheetUses ??= loadUses(root, (name) => THEMES.some((t) => expandToken(name, brand, t) != null)).uses;
-  const failing = (b, w) =>
-    measure({ spec: base.contrast, expand: (name) => expandToken(name, b, theme), uses: sheetUses, where: w }).rows.filter(
-      (r) => r.ratio < r.min && !(r.key && pendingKeys.has(r.key)),
-    );
-  const key = `${brand.name}/${theme}`;
-  if (!ownFailures.has(key)) ownFailures.set(key, new Set(failing(brand, key).map((r) => r.what)));
-  return failing(variant, where).filter((r) => !ownFailures.get(key).has(r.what));
-}
-
-const resolved = new WeakMap();
-/**
- * Acentos con nombre de una marca, con su contraste ya medido. Para cada acento y tema se elige fg-on-accent: el
- * de la marca, blanco o el `fg` oscuro de la marca (el de su tema claro), el primero con el que todos los pares
- * del contrato llegan a su mínimo. Devuelve { accents: [{ name, variants: { dark, light }, tokens }], problems }:
- * `variants` es la marca con el acento aplicado en ese tema y `tokens`, los que el bloque `[data-accent]` redeclara.
- */
+/** Valor de un token con sus referencias `{nombre}` y `{p.primitivo}` sustituidas, o `null` si no existe. */
+export const expandToken = engine.expandToken;
+/** Acentos con nombre de una marca, con los problemas como texto (ver src/engine.mjs). */
 export function resolveAccents(brand) {
-  if (resolved.has(brand)) return resolved.get(brand);
-  const accents = [];
-  const problems = [];
-  for (const [name, accent] of Object.entries(brand.accents ?? {})) {
-    if (!ACCENT_NAME.test(name)) {
-      problems.push(`acento "${name}": el nombre debe cumplir ${ACCENT_NAME.source} (es el valor de data-accent)`);
-      continue;
-    }
-    const variants = {};
-    for (const theme of THEMES) {
-      const where = `${brand.name}·${name}/${theme}`;
-      // El acento y sus sustitutos son colores (literales o primitivos): se comprueba antes de medir nada.
-      const unreadable = [
-        ["", accent[theme]],
-        [".solid", accent.solid?.[theme]],
-        [".text", accent.text?.[theme]],
-      ].filter(
-        ([, raw]) => raw != null && !parseColor(String(raw).replace(/\{p\.([a-z0-9.-]+)\}/gi, (all, k) => brand.primitives[k] ?? all)),
-      );
-      if (unreadable.length) {
-        for (const [key, raw] of unreadable)
-          problems.push(
-            `acento "${name}"${key}, tema ${theme}: "${raw}" no es un color que el build sepa leer (hex, rgb(), color-mix() en srgb o {p.primitivo})`,
-          );
-        continue;
-      }
-      const candidates = [brand.themes[theme]["fg-on-accent"], "#FFFFFF", brand.themes.light.fg];
-      const seen = new Set();
-      let best = null;
-      try {
-        for (const onAccent of candidates) {
-          const variant = withTheme(brand, theme, accentTheme(brand, accent, theme, onAccent));
-          const value = expandToken("fg-on-accent", variant, theme).toLowerCase();
-          if (seen.has(value)) continue;
-          seen.add(value);
-          const fails = accentFailures(variant, brand, theme, where);
-          if (!best || fails.length < best.fails.length) best = { variant, fails, value };
-          if (!fails.length) break;
-        }
-      } catch (error) {
-        problems.push(`acento "${name}", tema ${theme}: ${error.message}`);
-        continue;
-      }
-      if (best.fails.length) {
-        const list = best.fails
-          .slice(0, 8)
-          .map((r) => `\n    ${r.what}: ${r.ratio.toFixed(2)} (mín. ${r.min})`)
-          .join("");
-        const more = best.fails.length > 8 ? `\n    … y ${best.fails.length - 8} más` : "";
-        problems.push(
-          `acento "${name}", tema ${theme}: ${best.fails.length} pares no llegan a su mínimo ni con fg-on-accent blanco ni con el fg oscuro de la marca (el mejor, ${best.value}):${list}${more}\n    Ajusta el color del acento en ese tema o declara "solid" o "text" para ese tema.`,
-        );
-      }
-      variants[theme] = best.variant;
-    }
-    if (variants.dark && variants.light) {
-      const seeds = ["accent", "fg-on-accent", ...ACCENT_FAMILY];
-      const all = new Set(THEMES.flatMap((t) => [...dependents(variants[t], t, seeds)]));
-      // Primero la familia del acento; después, en el orden del contrato, lo que se calcula a partir de ella.
-      const tokens = [...seeds, ...THEMES.flatMap((t) => tokenNames(variants[t], t)).filter((n) => all.has(n) && !seeds.includes(n))];
-      accents.push({ name, variants, tokens: [...new Set(tokens)] });
-    }
-  }
-  const result = { accents, problems };
-  resolved.set(brand, result);
-  return result;
+  const { accents, problems } = engine.resolveAccents(brand);
+  return { accents, problems: problems.map((p) => p.message) };
 }
+export const accentBlocks = engine.accentBlocks;
 
-/**
- * CSS de los acentos con nombre de una marca. `roots` son los selectores de :root de la marca (`:root`, o
- * `:root[data-brand="x"]`). Cada acento redeclara, en el elemento con `data-accent` (sea :root o un descendiente),
- * todos los tokens que dependen del acento: una variable calculada en :root no se recalcula en un descendiente,
- * así que hay que volver a declararla donde cambia el acento.
- */
-export function accentBlocks(brand, roots = [":root"]) {
-  const label = brand.label ?? brand.name;
-  const out = [];
-  for (const a of resolveAccents(brand).accents) {
-    const attr = `[data-accent="${a.name}"]`;
-    const sels = (theme) => roots.flatMap((r) => [`${r}${theme}${attr}`, `${r}${theme} ${attr}`]);
-    const body = (theme, names = a.tokens) =>
-      decl(Object.fromEntries(names.map((n) => [n, rawToken(n, a.variants[theme], theme)])), a.variants[theme]);
-    const indent = (text) => text.replace(/^/gm, "  ");
-    out.push(
-      `/* ${label}: acento «${a.name}» (data-accent), tema oscuro */`,
-      `${sels("").join(",\n")} {\n${body("dark")}\n}`,
-      `/* ${label}: acento «${a.name}», tema claro */`,
-      `${sels('[data-theme="light"]').join(",\n")} {\n${body("light")}\n}`,
-      `@media (prefers-color-scheme: light) {\n${indent(`${sels(":not([data-theme])").join(",\n")} {\n${body("light")}\n}`)}\n}`,
-    );
-    // Una preferencia del sistema que cambia un token del acento se repite aquí: el bloque del acento, más
-    // específico, la taparía.
-    const every = [...sels(""), ...sels('[data-theme="light"]'), ...sels(":not([data-theme])")].join(",\n");
-    for (const [query, set] of [
-      ["(prefers-contrast: more)", base.moreContrast],
-      ["(forced-colors: active)", base.forcedColors],
-    ]) {
-      const keys = a.tokens.filter((n) => n in set);
-      if (keys.length)
-        out.push(`@media ${query} {\n${indent(`${every} {\n${decl(Object.fromEntries(keys.map((k) => [k, set[k]])), brand)}\n}`)}\n}`);
-    }
-  }
-  return out.join("\n");
-}
-
-function brandBlocks(brand, scope, accentRoots = [scope]) {
-  checkBrand(brand);
-  const accents = resolveAccents(brand);
-  for (const p of accents.problems) if (!errors.includes(`${brand.name}: ${p}`)) errors.push(`${brand.name}: ${p}`);
-  const fonts = { "font-display": brand.fonts.display ?? brand.fonts.sans, "font-sans": brand.fonts.sans, "font-mono": brand.fonts.mono };
-  const sel = (theme) => `${scope}[data-theme="${theme}"]`;
-  const themeBody = (t) => `  color-scheme: ${t};\n${decl({ ...base.semantic, ...brand.themes[t] }, brand)}`;
-  // Mismos selectores que los temas, para que estas preferencias ganen a cualquiera de ellos.
-  const everyTheme = [scope, sel("dark"), sel("light")].join(",\n");
-  const preference = (query, tokens) => `@media ${query} {\n${`${everyTheme} {\n${decl(tokens, brand)}\n}`.replace(/^/gm, "  ")}\n}`;
-  return [
-    `/* ${brand.label ?? brand.name}: primitivos, fuentes, escala y tokens de componente */`,
-    `${scope} {`,
-    decl(brand.primitives, brand, "--zp-"),
-    decl(fonts, brand),
-    decl({ ...base.scale, ...(brand.scale ?? {}) }, brand),
-    decl({ ...base.component, ...(brand.component ?? {}) }, brand),
-    `}`,
-    `/* ${brand.label ?? brand.name}: tema oscuro (por defecto) */`,
-    `${scope},\n${sel("dark")} {\n${themeBody("dark")}\n}`,
-    `/* ${brand.label ?? brand.name}: tema claro */`,
-    `${sel("light")} {\n${themeBody("light")}\n}`,
-    `@media (prefers-color-scheme: light) {\n${`${scope}:not([data-theme]) {\n${themeBody("light")}\n}`.replace(/^/gm, "  ")}\n}`,
-    // Va en el mismo selector que la escala de la marca: con uno más débil, `--z-touch-target: 0px` de la marca ganaría.
-    `/* ${brand.label ?? brand.name}: puntero principal grueso (dedo). Los controles sm y md crecen hasta el objetivo táctil */`,
-    `@media (pointer: coarse) {\n${`${scope} {\n${decl(base.coarse, brand)}\n}`.replace(/^/gm, "  ")}\n}`,
-    `/* ${brand.label ?? brand.name}: más contraste a petición de la persona (prefers-contrast: more) */`,
-    preference("(prefers-contrast: more)", base.moreContrast),
-    `/* ${brand.label ?? brand.name}: colores forzados (alto contraste de Windows). El sistema pone los colores; aquí se retira lo que no fuerza */`,
-    preference("(forced-colors: active)", base.forcedColors),
-    // Al final: cada acento gana a los temas de la marca por especificidad (lleva además [data-accent]).
-    ...(accents.accents.length ? [accentBlocks(brand, accentRoots)] : []),
-  ].join("\n");
-}
+const css = (value, brand, where) => engine.css(value, brand, where, (message) => errors.push(`${brand.name}: ${message}`));
+const { rawToken, tokenNames, knownNames, brandBlocks } = engine;
 
 const HEADER =
   "/* GENERADO por @zuccadev-labs/zuix-tokens (src/build.mjs). No editar: cambia brands/*.json o src/base.json y regenera. */\n";
@@ -640,10 +362,57 @@ function dtcg(brand, theme) {
   return `${JSON.stringify(out, null, 2)}\n`;
 }
 
+/**
+ * Datos con los que se compila una marca fuera del monorepo (src/brand.mjs): el contrato, el esquema y los usos de color
+ * de las hojas ya leídos, uno por par y paquete, porque allí las hojas no están. Las del sitio no cuentan: no se publican.
+ */
+function brandData() {
+  const seen = new Set();
+  const once = (list, key) => list.filter((u) => !seen.has(key(u)) && seen.add(key(u)));
+  const shipped = (u) => !u.file.startsWith("zudocs/");
+  const pkg = (u) => u.file.split("/")[0];
+  const { ignore } = base.contrast;
+  const kept = uses.text.filter((u) => shipped(u) && !ignore.some((i) => u.selector.includes(i.selector) && (!i.fg || i.fg === u.fg)));
+  const { $comment, ...contract } = base;
+  const data = {
+    version: read("package.json").version,
+    base: { ...contract, contrast: { ...base.contrast, ignore: [] } },
+    schema: brandSchema,
+    uses: {
+      text: once(kept, (u) => `${pkg(u)}:${u.fg}/${u.bg}/${Boolean(u.graphic)}`).map(({ fg, bg, graphic, selector, file }) => ({
+        fg,
+        ...(bg ? { bg } : {}),
+        ...(graphic ? { graphic } : {}),
+        selector: selector.slice(0, 120),
+        file,
+      })),
+      borders: once(uses.borders.filter(shipped), (u) => `${pkg(u)}:${u.border}`).map(({ border, selector, file }) => ({
+        border,
+        selector: selector.slice(0, 120),
+        file,
+      })),
+    },
+    pending,
+    // Tokens que en todas las marcas de la suite son un color que se mide: en una marca de fuera también tienen que serlo.
+    colors: [...contractNames].filter((name) => brands.every((b) => THEMES.every((t) => parseColor(expandToken(name, b, t) ?? "")))),
+  };
+  return `// GENERADO por @zuccadev-labs/zuix-tokens (src/build.mjs). No editar.\nexport default ${JSON.stringify(data)};\n`;
+}
+
+/** Subconjuntos, pesos y rangos de las familias que publica este paquete, para el comando zuix-brand. */
+function facesJson(included) {
+  const out = {};
+  for (const slug of [...new Set(included)].sort()) out[slug] = fontFaces(join(root, "node_modules/@fontsource-variable", slug), slug);
+  return `${JSON.stringify(out, null, 2)}\n`;
+}
+
 /** Archivos binarios que se copian a dist/ tal cual (fuentes y licencias): { rutaEnDist: rutaDeOrigen }. */
 export const assets = {};
 
 export function build() {
+  for (const b of brands)
+    for (const p of [...engine.checkBrand(b), ...engine.resolveAccents(b).problems])
+      if (!errors.includes(`${b.name}: ${p.message}`)) errors.push(`${b.name}: ${p.message}`);
   const files = {
     "dist/tokens.css": tokensCss(),
     "dist/tailwind.css": tailwindCss(),
@@ -652,13 +421,17 @@ export function build() {
   };
   for (const b of brands) files[`dist/brands/${b.name}.css`] = `${HEADER}\n${brandBlocks(b, ":root")}\n`;
   // Fuentes de cada marca (src/fonts.mjs). Una familia que no está en @fontsource-variable no entra: se avisa.
+  const included = [];
   for (const b of brands) {
     const fonts = brandFonts(b, join(root, "node_modules"), HEADER);
     files[`dist/fonts/${b.name}.css`] = fonts.css;
     Object.assign(assets, fonts.assets);
+    included.push(...fonts.included.map((f) => f.slug));
     if (fonts.missing.length && !notes.some((n) => n.includes(`fuentes de ${b.name}`)))
       notes.push(`aviso  fuentes de ${b.name}: sin paquete @fontsource-variable para ${fonts.missing.join(", ")}`);
   }
+  files["dist/fonts/faces.json"] = facesJson(included);
+  if (!errors.length) files["dist/brand-data.js"] = brandData();
   if (!errors.length) for (const b of brands) for (const t of THEMES) files[`dist/dtcg/${b.name}.${t}.tokens.json`] = dtcg(b, t);
   // El paraguas (suite/) reexporta la hoja de cada marca: una marca nueva necesita allí su entrada.
   if (existsSync(join(root, "../suite/package.json"))) {

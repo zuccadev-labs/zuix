@@ -1,6 +1,8 @@
 # Cambiar de marca
 
-Una marca es un archivo: `tokens/brands/<nombre>.json`. Los componentes no se tocan.
+Una marca es un archivo: `tokens/brands/<nombre>.json`. Los componentes no se tocan. Esta guía es para una marca de la
+suite; en un proyecto que solo consume zuix se usa el comando `zuix-brand`
+([Marca propia en tu proyecto](../users/19-marca-propia.md)), con el mismo archivo y las mismas reglas.
 
 ## Reglas
 

@@ -28,6 +28,9 @@
   "description": "Suite zuix completa en un paquete: tokens, iconos (zicon), componentes (zui) y layouts (zout). Estándar HTML + CSS + tokens con comportamiento sin framework y binding de React.",
   "main": "./index.js",
   "types": "./index.d.ts",
+  "bin": {
+    "zuix-brand": "./zuix-brand.js"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -160,6 +163,10 @@
     "./zicon/element": {
       "types": "./zicon-element.d.ts",
       "default": "./zicon-element.js"
+    },
+    "./brand": {
+      "types": "./brand.d.ts",
+      "default": "./brand.js"
     },
     "./tokens.css": "./tokens.css",
     "./tokens.compat.css": "./tokens.compat.css",

@@ -27,7 +27,19 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "bin": {
+    "zuix-brand": "./src/cli.mjs"
+  },
   "exports": {
+    "./brand": {
+      "types": "./src/brand.d.mts",
+      "default": "./src/brand.mjs"
+    },
+    "./brand/engine": {
+      "types": "./src/engine.d.mts",
+      "default": "./src/engine.mjs"
+    },
+    "./brand/cli": "./src/cli.mjs",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.compat.css": "./dist/tokens.compat.css",
     "./tailwind.css": "./dist/tailwind.css",
@@ -63,6 +75,16 @@
     "brands",
     "compat",
     "schema",
+    "src/brand.d.mts",
+    "src/brand.mjs",
+    "src/cli.mjs",
+    "src/color.mjs",
+    "src/contrast.mjs",
+    "src/engine.d.mts",
+    "src/engine.mjs",
+    "src/families.mjs",
+    "src/fonts.mjs",
+    "src/schema.mjs",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",

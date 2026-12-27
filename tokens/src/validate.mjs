@@ -8,7 +8,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAll, expandToken } from "./build.mjs";
 import { toHex } from "./color.mjs";
-import { loadUses, measure } from "./contrast.mjs";
+import { measure } from "./contrast.mjs";
+import { loadUses } from "./uses.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const verbose = process.argv.includes("--verbose");
