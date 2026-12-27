@@ -229,6 +229,8 @@
   .z-callout {
     --z-callout-tone: var(--z-fg-muted);
     --z-callout-soft: var(--z-surface);
+    --z-callout-solid: var(--z-fg);
+    --z-callout-on: var(--z-canvas);
     display: flex;
     align-items: flex-start;
     gap: var(--z-space-3);
@@ -246,22 +248,32 @@
   .z-callout[data-tone="accent"] {
     --z-callout-tone: var(--z-accent);
     --z-callout-soft: var(--z-accent-soft);
+    --z-callout-solid: var(--z-accent-solid);
+    --z-callout-on: var(--z-fg-on-accent);
   }
   .z-callout[data-tone="info"] {
     --z-callout-tone: var(--z-info);
     --z-callout-soft: var(--z-info-soft);
+    --z-callout-solid: var(--z-info-solid);
+    --z-callout-on: var(--z-fg-on-accent);
   }
   .z-callout[data-tone="success"] {
     --z-callout-tone: var(--z-success);
     --z-callout-soft: var(--z-success-soft);
+    --z-callout-solid: var(--z-success-solid);
+    --z-callout-on: var(--z-fg-on-accent);
   }
   .z-callout[data-tone="warning"] {
     --z-callout-tone: var(--z-warning);
     --z-callout-soft: var(--z-warning-soft);
+    --z-callout-solid: var(--z-warning-solid);
+    --z-callout-on: var(--z-fg-on-accent);
   }
   .z-callout[data-tone="danger"] {
     --z-callout-tone: var(--z-danger);
     --z-callout-soft: var(--z-danger-soft);
+    --z-callout-solid: var(--z-danger-solid);
+    --z-callout-on: var(--z-fg-on-accent);
   }
   /* Una línea de alto y el icono centrado: va con la primera línea del texto. */
   .z-callout__icon {
@@ -285,6 +297,46 @@
     margin: 0 0 var(--z-space-1);
     color: var(--z-fg);
     font-weight: var(--z-weight-semibold);
+  }
+  /* Tipos: pleno y contorno. En el pleno el texto, los enlaces y el foco toman el color de encima del tono, y los botones
+     se invierten: el mismo par de colores, con el mismo contraste. */
+  .z-callout[data-variant="solid"] {
+    border-color: transparent;
+    background: var(--z-callout-solid);
+    color: var(--z-callout-on);
+  }
+  .z-callout[data-variant="solid"] > * {
+    --z-fg: var(--z-callout-on);
+    --z-fg-muted: var(--z-callout-on);
+    --z-fg-prose: var(--z-callout-on);
+    --z-accent-text: var(--z-callout-on);
+    --z-accent-ring: var(--z-callout-on);
+  }
+  .z-callout[data-variant="solid"] .z-callout__icon {
+    color: inherit;
+  }
+  .z-callout[data-variant="solid"] .z-kbd {
+    border-color: currentColor;
+    box-shadow: none;
+  }
+  .z-callout[data-variant="solid"] a:not(.z-btn) {
+    color: inherit;
+  }
+  .z-callout[data-variant="solid"] .z-btn {
+    --z-btn-bg: var(--z-callout-on);
+    --z-btn-bg-hover: var(--z-callout-on);
+    --z-btn-fg: var(--z-callout-solid);
+    --z-btn-line: transparent;
+  }
+  .z-callout[data-variant="solid"] :is(.z-btn--ghost, .z-btn--link) {
+    --z-btn-bg: transparent;
+    --z-btn-bg-hover: transparent;
+    --z-btn-fg: var(--z-callout-on);
+  }
+  .z-callout[data-variant="outline"] {
+    border-color: var(--z-callout-tone);
+    background: transparent;
+    box-shadow: none;
   }
 
   /* ---- CodeBlock ---- */

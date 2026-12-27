@@ -502,6 +502,8 @@
   .z-alert {
     --z-alert-tone: var(--z-info);
     --z-alert-soft: var(--z-info-soft);
+    --z-alert-solid: var(--z-info-solid);
+    --z-alert-on: var(--z-fg-on-accent);
     display: flex;
     align-items: flex-start;
     gap: var(--z-space-3);
@@ -517,14 +519,17 @@
   .z-alert[data-tone="success"] {
     --z-alert-tone: var(--z-success);
     --z-alert-soft: var(--z-success-soft);
+    --z-alert-solid: var(--z-success-solid);
   }
   .z-alert[data-tone="warning"] {
     --z-alert-tone: var(--z-warning);
     --z-alert-soft: var(--z-warning-soft);
+    --z-alert-solid: var(--z-warning-solid);
   }
   .z-alert[data-tone="danger"] {
     --z-alert-tone: var(--z-danger);
     --z-alert-soft: var(--z-danger-soft);
+    --z-alert-solid: var(--z-danger-solid);
   }
   /* Una línea de alto y el icono centrado: va con la primera línea del texto, mida lo que mida el icono. */
   .z-alert__icon {
@@ -587,6 +592,42 @@
   }
   .z-alert__dismiss:active {
     scale: 0.97;
+  }
+  /* Tipos: pleno y contorno. En el pleno el texto, los enlaces y el foco toman el color de encima del tono, y los botones
+     se invierten: el mismo par de colores, con el mismo contraste. */
+  .z-alert[data-variant="solid"] {
+    border-color: transparent;
+    background: var(--z-alert-solid);
+    color: var(--z-alert-on);
+  }
+  .z-alert[data-variant="solid"] > * {
+    --z-fg: var(--z-alert-on);
+    --z-fg-muted: var(--z-alert-on);
+    --z-fg-prose: var(--z-alert-on);
+    --z-accent-text: var(--z-alert-on);
+    --z-accent-ring: var(--z-alert-on);
+  }
+  .z-alert[data-variant="solid"] .z-alert__icon {
+    color: inherit;
+  }
+  .z-alert[data-variant="solid"] a:not(.z-btn) {
+    color: inherit;
+  }
+  .z-alert[data-variant="solid"] .z-btn {
+    --z-btn-bg: var(--z-alert-on);
+    --z-btn-bg-hover: var(--z-alert-on);
+    --z-btn-fg: var(--z-alert-solid);
+    --z-btn-line: transparent;
+  }
+  .z-alert[data-variant="solid"] :is(.z-btn--ghost, .z-btn--link) {
+    --z-btn-bg: transparent;
+    --z-btn-bg-hover: transparent;
+    --z-btn-fg: var(--z-alert-on);
+  }
+  .z-alert[data-variant="outline"] {
+    border-color: var(--z-alert-tone);
+    background: transparent;
+    box-shadow: none;
   }
 
   /* Objetivo táctil: con puntero grueso la zona de pulsación del cierre crece hasta `--z-touch-target`. */

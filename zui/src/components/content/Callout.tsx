@@ -14,6 +14,8 @@ const TONE_ICON: Record<Tone, IconName> = {
 
 export interface CalloutProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   tone?: Tone;
+  /** `soft` (por defecto) fondo tenue, `solid` fondo pleno del tono, `outline` solo borde. */
+  variant?: "soft" | "solid" | "outline";
   title?: ReactNode;
   /** Sustituye el icono del tono; `null` lo quita. */
   icon?: IconName | null;
@@ -21,10 +23,16 @@ export interface CalloutProps extends Omit<HTMLAttributes<HTMLElement>, "title">
 }
 
 /** Nota destacada dentro de un contenido (documentación, ayuda). Estática: no anuncia ni se cierra. */
-export function Callout({ tone = "neutral", title, icon, className, children, ...rest }: CalloutProps) {
+export function Callout({ tone = "neutral", variant = "soft", title, icon, className, children, ...rest }: CalloutProps) {
   const name = icon === null ? null : (icon ?? TONE_ICON[tone]);
   return (
-    <aside role="note" {...rest} className={cx("z-callout", className)} data-tone={tone}>
+    <aside
+      role="note"
+      {...rest}
+      className={cx("z-callout", className)}
+      data-tone={tone}
+      data-variant={variant === "soft" ? undefined : variant}
+    >
       {name ? (
         <span className="z-callout__icon">
           <Icon name={name} size={16} />

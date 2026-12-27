@@ -11,6 +11,27 @@
       "default": "info"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "values": ["soft", "solid", "outline"],
+      "default": "soft",
+      "description": "Fondo tenue, pleno o solo borde.",
+      "looks": {
+        "soft": {
+          "title": "Suave",
+          "use": "El caso normal: el resultado de una acción junto a lo que la provocó"
+        },
+        "solid": {
+          "title": "Sólido",
+          "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Dentro de una tarjeta o un panel con color propio"
+        }
+      }
+    },
+    {
       "name": "title",
       "type": "ReactNode"
     },
@@ -81,6 +102,14 @@
     {
       "title": "Aviso con acción y cierre",
       "code": "<Alert tone=\"warning\" title=\"Storage almost full\" onDismiss={() => setHidden(true)} actions={<Button size=\"sm\">Manage storage</Button>}>You have used 92% of your quota.</Alert>"
+    },
+    {
+      "title": "Sólido",
+      "code": "<Alert variant=\"solid\" tone=\"danger\" title=\"Payment failed\" actions={<Button size=\"sm\">Update card</Button>}>Your plan ends in 3 days.</Alert>"
+    },
+    {
+      "title": "Contorno",
+      "code": "<Alert variant=\"outline\" tone=\"info\" title=\"Scheduled maintenance\">Sunday, 02:00 to 03:00 UTC.</Alert>"
     }
   ],
   "origin": "Nuevo; versión genérica del panel de alertas del design system base."
