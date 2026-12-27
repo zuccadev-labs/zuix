@@ -1206,7 +1206,10 @@ export function UmbrellaShell() {
       }
       await check("un icono de cristal en un Server Component llega dibujado", async () => {
         const html = await (await fetch(`${base}/umbrella`)).text();
-        must(/<svg[^>]*data-icon="calendar"[^>]*data-effect="glass"[^>]*>.*?<path/.test(html), "sin capas de cristal en el HTML de servidor");
+        must(
+          /<svg[^>]*data-icon="calendar"[^>]*data-effect="glass"[^>]*>.*?<path/.test(html),
+          "sin capas de cristal en el HTML de servidor",
+        );
       });
       await check("el HTML de servidor trae el marcado del contrato y las hojas de estilo", async () => {
         const html = await (await fetch(base)).text();
