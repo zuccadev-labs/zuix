@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.5] - 2026-12-27
+
 ### Añadido
 
 - Hojas por familia: `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css` y
