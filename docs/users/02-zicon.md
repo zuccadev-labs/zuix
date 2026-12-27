@@ -120,10 +120,12 @@ const markup = iconSvg("sparkles", { size: 48, effect: "glass" });
   necesita `tokens.css`: sin él, el degradado cae a `currentColor`.
 - **`variant`**: con `outline`, el dibujo interior es el trazo del icono; con `solid`, los huecos del macizo.
   El contorno no se dibuja encima: el borde lo pone el propio cristal.
-- **`--z-icon-effect`**: solo la lee `<z-icon>`, al conectarse y cada vez que cambia uno de sus atributos. Si
-  cambias la propiedad más tarde en el contenedor, los iconos que ya están dibujados no se enteran; vuelve a
+- **`--z-icon-tone`**: en un contenedor, el tono de los `<z-icon>` de cristal que no llevan `tone`:
+  `<section style="--z-icon-effect: glass; --z-icon-tone: success">`.
+- **`--z-icon-effect` y `--z-icon-tone`**: solo las lee `<z-icon>`, al conectarse y cada vez que cambia uno de sus atributos. Si
+  las cambias más tarde en el contenedor, los iconos que ya están dibujados no se enteran; vuelve a
   poner su `effect` o sustitúyelos. En React no hay herencia: `<Icon>` no usa hooks para seguir valiendo en un
-  Server Component, y leer el CSS exigiría montar el icono en el cliente. Se pasa `effect` en cada icono, o
+  Server Component, y leer el CSS exigiría montar el icono en el cliente. Se pasan `effect` y `tone` en cada icono, o
   desde un valor propio de la aplicación.
 - **Tamaño**: a 20 px o menos el cristal va sin desenfoque y con las capas más juntas, porque a ese tamaño el
   desenfoque es menos de un píxel y solo ensucia el borde. El dibujo interior se mantiene. Aun así, el cristal

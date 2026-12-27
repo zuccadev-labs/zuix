@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `--z-icon-tone` en un contenedor da el tono a los `<z-icon>` de cristal que no llevan `tone`, como `--z-icon-effect` con el
+  efecto. Admite los mismos cinco tonos; el atributo del icono manda.
+
 ## [0.6.4] - 2026-12-26
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
