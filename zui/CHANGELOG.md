@@ -7,6 +7,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Corregido
 
+- `Carousel` con `layout="multi-browse"`, `hero` o `hero-center`: con «reducir movimiento» activado, las tarjetas se
+  montaban unas sobre otras hasta el primer desplazamiento.
+- `MetricCard` sólida: la variación, la tendencia y la meta se leen sobre el color de acento. Antes conservaban sus
+  colores de fondo claro.
 - `checkContrast` y `BrandEditor.contrast()` miden también los acentos con nombre de la marca, como `pnpm tokens`. Antes una
   marca con un acento ilegible salía correcta en el editor. Cada fallo de un acento lleva su nombre en `accent`.
 

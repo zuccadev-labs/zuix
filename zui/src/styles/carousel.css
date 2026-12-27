@@ -397,6 +397,11 @@
     .z-carousel__thumb {
       transition: none;
     }
+    /* La hoja base da a todo una transición de 0,01 ms, y el motor mide los slides justo después de cambiarles el
+       ancho: con ella leería el anterior y las máscaras se montarían unas sobre otras. */
+    .z-carousel__slide {
+      transition: none;
+    }
   }
 }
 
