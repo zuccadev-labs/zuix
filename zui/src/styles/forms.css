@@ -442,6 +442,40 @@
     align-items: center;
     color: var(--z-fg-muted);
   }
+
+  /* ---- Tipos de campo: relleno y subrayado ----
+     Solo cambian qué lados del borde se dibujan: los colores de puntero, foco y error son los del campo con contorno.
+     La línea de base es la frontera de 3:1. */
+  :is(.z-input, .z-textarea):is([data-variant="filled"], [data-variant="underline"]),
+  .z-select:is([data-variant="filled"], [data-variant="underline"]) .z-select__control {
+    border-width: 0 0 1px;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :is(.z-input, .z-textarea)[data-variant="underline"],
+  .z-select[data-variant="underline"] .z-select__control {
+    padding-inline: 0;
+    border-radius: 0;
+  }
+  :is(.z-input, .z-select, .z-textarea)[data-variant="underline"] {
+    --z-control-bg: transparent;
+    --z-control-bg-hover: transparent;
+  }
+  .z-textarea[data-variant="underline"]:active:not(:disabled) {
+    background: transparent;
+  }
+  .z-select[data-variant="underline"] .z-select__control {
+    padding-inline-end: var(--z-space-6);
+  }
+  .z-select[data-variant="underline"] .z-select__chevron {
+    inset-inline-end: 0;
+  }
+  .z-field[data-label-placement="floating"]:has(.z-input[data-variant="underline"]) {
+    --z-float-pad: 0px;
+  }
+  .z-field[data-label-placement="floating"]:has(.z-input[data-variant="underline"] .z-input__icon) {
+    --z-float-pad: calc(16px + var(--z-space-2));
+  }
   .z-datepicker {
     font-variant-numeric: tabular-nums;
   }

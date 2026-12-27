@@ -11,6 +11,30 @@
       "default": "md"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "values": ["outline", "filled", "underline"],
+      "default": "outline",
+      "description": "Tipo de campo. Todos son rectangulares; cambian los lados del borde y el fondo.",
+      "looks": {
+        "outline": {
+          "title": "Contorno",
+          "use": "El caso normal: se reconoce como campo sobre cualquier fondo",
+          "example": "Básico"
+        },
+        "filled": {
+          "title": "Relleno",
+          "use": "Formularios densos, donde muchos contornos hacen ruido",
+          "example": "Relleno"
+        },
+        "underline": {
+          "title": "Subrayado",
+          "use": "Pocos campos en una página de texto, o editar en su sitio",
+          "example": "Subrayado"
+        }
+      }
+    },
+    {
       "name": "invalid",
       "type": "boolean",
       "default": false
@@ -90,6 +114,14 @@
     {
       "title": "Inválido, monoespaciado",
       "code": "<Input mono invalid defaultValue=\"sk_live_\" aria-label=\"API key\" />"
+    },
+    {
+      "title": "Relleno",
+      "code": "<Input variant=\"filled\" placeholder=\"Project name\" aria-label=\"Project name\" />"
+    },
+    {
+      "title": "Subrayado",
+      "code": "<Input variant=\"underline\" placeholder=\"Project name\" aria-label=\"Project name\" />"
     }
   ],
   "origin": "Input de zutool (icono inicial, mono, invalid) y del design system base (tamaños, icono final)."

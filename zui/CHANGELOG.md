@@ -7,6 +7,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- `Input`, `Select` y `Textarea` tienen tipos: `variant="outline"` (el de siempre, por defecto), `filled` (relleno con la
+  línea de base) y `underline` (solo la línea). Sin React, `data-variant` en `.z-input`, `.z-select` o `.z-textarea`.
 - Cada prop que elige el aspecto de un componente declara sus tipos en `manifest.json` (`looks`): nombre, cuándo usarlo y
   el ejemplo que lo enseña. Hay ejemplo de todos los tipos de los bloques que se insertan por preset, 55 de ellos nuevos.
 - El catálogo del editor trae los tipos de todos esos componentes en `variants`, con `description` y, en los bloques por

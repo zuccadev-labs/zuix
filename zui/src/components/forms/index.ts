@@ -1,5 +1,5 @@
 export { Field, useFieldControl, useFieldLabel, type FieldProps } from "./Field";
-export { Input, type InputProps } from "./Input";
+export { Input, type FieldVariant, type InputProps } from "./Input";
 export { Textarea, type TextareaProps } from "./Textarea";
 export { Select, type SelectMultipleProps, type SelectProps, type SelectOption, type SelectOptionGroup } from "./Select";
 export { NativeSelect, type NativeSelectOption, type NativeSelectOptionGroup, type NativeSelectProps } from "./NativeSelect";

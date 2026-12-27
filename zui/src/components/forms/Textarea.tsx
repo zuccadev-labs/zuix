@@ -2,10 +2,13 @@
 import { useState, type Ref, type TextareaHTMLAttributes } from "react";
 import { cx } from "../../cx";
 import { useFieldControl } from "./Field";
+import type { FieldVariant } from "./Input";
 import { withRef } from "../../react-compat";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   size?: "sm" | "md";
+  /** Tipo de campo: `outline` (por defecto), `filled` o `underline`. */
+  variant?: FieldVariant;
   invalid?: boolean;
   mono?: boolean;
   /** Crece con el contenido hasta `maxRows`. */
@@ -18,6 +21,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
 
 export const Textarea = withRef(function Textarea({
   size = "md",
+  variant = "outline",
   invalid,
   mono,
   autoRows,
@@ -48,6 +52,7 @@ export const Textarea = withRef(function Textarea({
       rows={computedRows}
       className={cx("z-textarea", className)}
       data-size={size}
+      data-variant={variant === "outline" ? undefined : variant}
       data-invalid={isInvalid || undefined}
       data-mono={mono || undefined}
       data-resize={resize}

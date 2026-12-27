@@ -11,6 +11,30 @@
       "default": "md"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "values": ["outline", "filled", "underline"],
+      "default": "outline",
+      "description": "Tipo de campo. Todos son rectangulares; cambian los lados del borde y el fondo.",
+      "looks": {
+        "outline": {
+          "title": "Contorno",
+          "use": "El caso normal: se reconoce como campo sobre cualquier fondo",
+          "example": "Básico"
+        },
+        "filled": {
+          "title": "Relleno",
+          "use": "Formularios densos, donde muchos contornos hacen ruido",
+          "example": "Relleno"
+        },
+        "underline": {
+          "title": "Subrayado",
+          "use": "Pocos campos en una página de texto, o editar en su sitio",
+          "example": "Subrayado"
+        }
+      }
+    },
+    {
       "name": "invalid",
       "type": "boolean",
       "default": false
@@ -81,6 +105,14 @@
     {
       "title": "Crece con el contenido",
       "code": "<Textarea autoRows maxRows={12} value={notes} onChange={(event) => setNotes(event.target.value)} aria-label=\"Notes\" />"
+    },
+    {
+      "title": "Relleno",
+      "code": "<Textarea variant=\"filled\" placeholder=\"Describe the change\" rows={3} aria-label=\"Description\" />"
+    },
+    {
+      "title": "Subrayado",
+      "code": "<Textarea variant=\"underline\" placeholder=\"Describe the change\" rows={3} aria-label=\"Description\" />"
     }
   ],
   "origin": "Textarea de zutool."

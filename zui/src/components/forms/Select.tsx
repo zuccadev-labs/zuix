@@ -15,6 +15,7 @@ import { estimateRow, optionRows, renderRows, type OptionRow } from "./option-ro
 import { Popup, Portal, rectOf } from "../../primitives/popup";
 import { useMergedRef } from "../../refs";
 import { ICON_SIZE, type ControlSize } from "../actions/types";
+import type { FieldVariant } from "./Input";
 import { useFieldControl } from "./Field";
 import { withRef } from "../../react-compat";
 
@@ -60,6 +61,8 @@ interface SelectBase {
   onOpenChange?: (open: boolean) => void;
   placeholder?: string;
   size?: ControlSize;
+  /** Tipo de campo: `outline` (por defecto), `filled` o `underline`. */
+  variant?: FieldVariant;
   invalid?: boolean;
   disabled?: boolean;
   required?: boolean;
@@ -150,6 +153,7 @@ export const Select = withRef(function Select(props: SelectProps | SelectMultipl
     onOpenChange,
     placeholder,
     size = "md",
+    variant = "outline",
     invalid,
     disabled,
     required,
@@ -451,6 +455,7 @@ export const Select = withRef(function Select(props: SelectProps | SelectMultipl
         ref={wrapper}
         className={cx("z-select", className)}
         data-size={size}
+        data-variant={variant === "outline" ? undefined : variant}
         data-block={block || undefined}
         data-invalid={isInvalid || undefined}
         data-disabled={disabled || undefined}
