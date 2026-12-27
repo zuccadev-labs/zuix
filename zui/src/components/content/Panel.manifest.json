@@ -19,11 +19,13 @@
       "looks": {
         "glass": {
           "title": "Cristal",
-          "use": "Panel sobre el fondo de la marca"
+          "use": "Panel sobre el fondo de la marca",
+          "example": "Con título y acciones"
         },
         "solid": {
           "title": "Sólido",
-          "use": "Panel con tablas o mucho texto"
+          "use": "Panel con tablas o mucho texto",
+          "example": "Lateral opaco"
         }
       }
     },
