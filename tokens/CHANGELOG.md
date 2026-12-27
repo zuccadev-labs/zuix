@@ -5,6 +5,14 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Marca propia desde tu proyecto: el comando `zuix-brand <marca.json> --out <carpeta>` comprueba el archivo, mide su
+  contraste como el de las marcas de la suite y escribe la hoja con las fuentes dentro. `--check`, `--json` y `--no-fonts`.
+  La guía es [Marca propia en tu proyecto](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/19-marca-propia.md).
+- Entrada `./brand` con `compileBrand`, lo mismo sin disco, para Node y para el navegador.
+- `fonts.faces` en `brand.schema.json`: archivos `.woff2` propios de la marca.
+
 ## [0.6.4] - 2026-12-26
 
 ### Seguridad

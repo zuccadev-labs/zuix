@@ -12,6 +12,7 @@ Escribí este documento para obligarme: antes de fusionar un cambio miro esta ta
 |---|---|---|
 | Tokens | `tokens/dist/tokens.json` | `--z-accent`, `--z-space-4`, `--z-panel-radius` |
 | Marcas y temas | `tokens/brands/`, `data-brand`, `data-theme` | `dazlabs`, `zutool`, `zenith`, `zuccadev`; `dark`, `light` |
+| Marca propia | `@zuccadev-labs/zuix-tokens/brand`, el comando `zuix-brand`, `schema/brand.schema.json` | `compileBrand` y la forma de su resultado (los `code` incluidos), las opciones y los códigos de salida del comando, `<nombre>.css` y `fonts/` en la salida, `fonts.faces` |
 | Acentos con nombre | `accents` en `schema/brand.schema.json`, `data-accent` | `"accents": { "<nombre>": { "dark", "light", "solid", "text" } }`; `data-accent="<nombre>"` en `<html>` o en un contenedor |
 | Hojas de fuentes | `@zuccadev-labs/zuix-tokens/fonts/<marca>.css` | El nombre de familia de cada `@font-face`, que es el de la pila de la marca |
 | Variables que escribe el comportamiento | Las hojas de `zui` y `zout` | `--z-anchor-width`, `--z-available-width`, `--z-available-height`, `--z-accordion-content-height`, `--z-toast-swipe-*` |
@@ -33,11 +34,11 @@ Escribí este documento para obligarme: antes de fusionar un cambio miro esta ta
 
 | Paquete | Entradas |
 |---|---|
-| `@zuccadev-labs/zuix-tokens` | `./tokens.css`, `./tokens.compat.css`, `./tailwind.css`, `./docusaurus.css`, `./tokens.json`, `./dtcg/*`, `./css/*` y `./fonts/*` (y cada marca incluida, de forma explícita), `./brands/*`, `./schema/*`, `./compat/*` |
+| `@zuccadev-labs/zuix-tokens` | `./tokens.css`, `./tokens.compat.css`, `./tailwind.css`, `./docusaurus.css`, `./tokens.json`, `./dtcg/*`, `./css/*` y `./fonts/*` (y cada marca incluida, de forma explícita), `./brands/*`, `./schema/*`, `./compat/*`, `./brand` |
 | `@zuccadev-labs/zuix-zicon` | `.`, `./core`, `./all`, `./dom`, `./element`, `./icons/*`, `./manifest.json`, `./sprite.svg`, `./svg/*`, `./dist/zicon.element.js` |
 | `@zuccadev-labs/zuix-zui` | `.`, `./dom`, `./dom/core`, `./dom/dates`, `./dom/forms`, `./dom/data`, `./dom/content`, `./dom/agenda`, `./dom/charts`, `./dom/color`, `./dom/media`, `./dom/effects`, `./dom/time`, `./dom/terminal`, `./dom/chat`, `./dom/ai`, `./dom/dashboard`, `./dom/people`, `./dom/nodes`, `./dom/page`, `./styles.css`, `./styles.compat.css`, `./styles/*`, `./styles/components/*`, `./manifest.json`, `./html.json`, `./dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog.json`, `./editor/catalog.schema.json`, `./editor/document.schema.json`, `./dist/zui.css`, `./dist/zui.compat.css`, `./dist/zui.dom.js`, `./dist/zui.dom.carousel-gl.js` |
 | `@zuccadev-labs/zuix-zout` | `.`, `./dom`, `./styles.css`, `./styles.compat.css`, `./manifest.json`, `./html.json`, `./dist/zout.css`, `./dist/zout.compat.css`, `./dist/zout.dom.js` |
-| `@zuccadev-labs/zuix` (paraguas) | `.`, `./zui`, `./zui/dom`, `./zui/dom/core`, `./zui/dom/dates`, `./zui/dom/forms`, `./zui/dom/data`, `./zui/dom/content`, `./zui/dom/agenda`, `./zui/dom/charts`, `./zui/dom/color`, `./zui/dom/media`, `./zui/dom/effects`, `./zui/dom/time`, `./zui/dom/terminal`, `./zui/dom/chat`, `./zui/dom/ai`, `./zui/dom/dashboard`, `./zui/dom/people`, `./zui/dom/nodes`, `./zui/dom/page`, `./zui/dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog`, `./zout`, `./zout/dom`, `./zicon`, `./zicon/core`, `./zicon/dom`, `./zicon/all`, `./zicon/element`, `./styles.css`, `./styles.compat.css`, `./tokens.css`, `./tokens.compat.css`, `./tokens/dazlabs.css`, `./tokens/zutool.css`, `./tokens/zenith.css`, `./tokens/zuccadev.css`, `./tokens/fonts/dazlabs.css`, `./tokens/fonts/zutool.css`, `./tokens/fonts/zenith.css`, `./tokens/fonts/zuccadev.css`, `./tailwind.css`, `./docusaurus.css` |
+| `@zuccadev-labs/zuix` (paraguas) | `.`, `./zui`, `./zui/dom`, `./zui/dom/core`, `./zui/dom/dates`, `./zui/dom/forms`, `./zui/dom/data`, `./zui/dom/content`, `./zui/dom/agenda`, `./zui/dom/charts`, `./zui/dom/color`, `./zui/dom/media`, `./zui/dom/effects`, `./zui/dom/time`, `./zui/dom/terminal`, `./zui/dom/chat`, `./zui/dom/ai`, `./zui/dom/dashboard`, `./zui/dom/people`, `./zui/dom/nodes`, `./zui/dom/page`, `./zui/dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog`, `./zout`, `./zout/dom`, `./zicon`, `./zicon/core`, `./zicon/dom`, `./zicon/all`, `./zicon/element`, `./styles.css`, `./styles.compat.css`, `./tokens.css`, `./tokens.compat.css`, `./tokens/dazlabs.css`, `./tokens/zutool.css`, `./tokens/zenith.css`, `./tokens/zuccadev.css`, `./tokens/fonts/dazlabs.css`, `./tokens/fonts/zutool.css`, `./tokens/fonts/zenith.css`, `./tokens/fonts/zuccadev.css`, `./tailwind.css`, `./docusaurus.css`, `./brand` |
 
 Todos exponen además `./package.json`. El paraguas no añade superficie: cada entrada reexporta la del paquete
 que nombra, y `./styles.css` importa las hojas de `tokens`, `zui` y `zout` en ese orden.
@@ -54,6 +55,7 @@ compilar, de verse igual o de comportarse igual sin tocar su código.
 |---|---|---|
 | Tokens | Eliminar o renombrar un `--z-*`; cambiar su tipo (de color a longitud); quitar un token obligatorio de marca | Añadir un token; ajustar el valor de un token dentro de su intención. Un ajuste que cambia de forma visible el aspecto se anota igualmente en el `CHANGELOG.md` |
 | Marcas y temas | Eliminar o renombrar una marca o un tema; cambiar `data-brand` o `data-theme` | Añadir una marca |
+| Marca propia | Añadir un token obligatorio: uno nuevo nace con un valor derivado en `tokens/src/base.json`; quitar o renombrar una opción, un `code` o un campo del resultado; rechazar un valor que antes valía. Medir un par de contraste nuevo puede tumbar una marca ajena: solo en `MENOR` y anotado | Añadir un token con valor por defecto, una opción, un `code` o un campo opcional |
 | Clases | Eliminar o renombrar una clase `z-*`; cambiar a qué elemento se aplica | Añadir una clase o un modificador |
 | Atributos | Eliminar o renombrar un `data-*`; quitar o renombrar un valor (`data-size="md"`); cambiar el valor por defecto | Añadir un atributo opcional o un valor nuevo |
 | Marcado | Cambiar la estructura que una aplicación sin React tiene que escribir: elemento, anidamiento u orden obligatorios, atributo requerido nuevo | Añadir un elemento opcional; cambiar el marcado que `dom` genera por sí mismo sin alterar clases ni roles |
@@ -78,9 +80,11 @@ Tres casos que parecen menores y no lo son:
 ## Qué no es contrato
 
 - La estructura interna de `dist/esm/` y cualquier import que no pase por una entrada de `exports`.
-- `src/`, que no se publica.
+- `src/`, que no se publica, salvo los módulos de `tokens` que necesita `./brand`.
+- `./brand/engine` y `./brand/cli` de `tokens`: existen para el editor de `zui` y para el comando del paraguas.
 - El campo `file` de los manifiestos (ruta del fuente) y el orden de sus entradas.
 - El valor exacto de un token de una marca: una marca puede ajustar su paleta.
+- El texto exacto del CSS que escribe `zuix-brand` y el de sus mensajes.
 - El CSS que no es una clase `z-*` documentada: selectores internos, orden de reglas, nombres de `@layer`
   salvo `zout`.
 - De `./styles/components/*`, qué reglas lleva cada hoja, qué hojas importa y las hojas compartidas de un bloque

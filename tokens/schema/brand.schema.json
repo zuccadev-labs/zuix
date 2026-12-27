@@ -22,7 +22,12 @@
       "properties": {
         "display": { "$ref": "#/$defs/fontStack" },
         "sans": { "$ref": "#/$defs/fontStack" },
-        "mono": { "$ref": "#/$defs/fontStack" }
+        "mono": { "$ref": "#/$defs/fontStack" },
+        "faces": {
+          "type": "array",
+          "description": "Archivos propios de la marca, para una familia que no viene con zuix ni está en @fontsource-variable. Los copia el comando zuix-brand.",
+          "items": { "$ref": "#/$defs/fontFace" }
+        }
       }
     },
     "scale": {
@@ -63,6 +68,24 @@
       "type": "string",
       "description": "Lista de familias separadas por comas; entre comillas, letras, cifras, espacios, puntos y guiones.",
       "pattern": "^(?:\"[\\w .-]+\"|'[\\w .-]+'|[\\w-]+(?: [\\w-]+)*)(?: *, *(?:\"[\\w .-]+\"|'[\\w .-]+'|[\\w-]+(?: [\\w-]+)*))*$"
+    },
+    "fontFace": {
+      "type": "object",
+      "required": ["family", "src", "weight"],
+      "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string", "pattern": "^[\\w .-]+$", "description": "Nombre de la familia, igual que en la pila." },
+        "src": {
+          "type": "string",
+          "pattern": "^(?:\\./)?[\\w-][\\w .-]*(?:/[\\w-][\\w .-]*)*\\.woff2$",
+          "description": "Ruta de un .woff2 relativa al archivo de marca, dentro de su carpeta."
+        },
+        "weight": {
+          "type": "string",
+          "pattern": "^[1-9]\\d{0,3}(?: [1-9]\\d{0,3})?$",
+          "description": "Peso («400») o rango de una fuente variable («100 900»)."
+        }
+      }
     },
     "accent": {
       "type": "object",

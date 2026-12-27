@@ -53,11 +53,11 @@ export function validate(value, schema, root = schema, path = "") {
       errors.push(...validate(item, schema.items, root, `${path}[${i}]`));
     });
   if (typeOf(value) === "object") {
-    for (const key of schema.required ?? []) if (!(key in value)) errors.push(`${at}: falta "${key}"`);
+    for (const key of schema.required ?? []) if (!Object.hasOwn(value, key)) errors.push(`${at}: falta "${key}"`);
     for (const [key, item] of Object.entries(value)) {
       const child = path ? `${path}.${key}` : key;
       if (schema.propertyNames && validate(key, schema.propertyNames, root).length) errors.push(`${child}: nombre no válido`);
-      if (schema.properties?.[key]) errors.push(...validate(item, schema.properties[key], root, child));
+      if (schema.properties && Object.hasOwn(schema.properties, key)) errors.push(...validate(item, schema.properties[key], root, child));
       else if (schema.additionalProperties === false) errors.push(`${child}: clave no admitida`);
       else if (typeof schema.additionalProperties === "object") errors.push(...validate(item, schema.additionalProperties, root, child));
     }

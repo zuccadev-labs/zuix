@@ -112,6 +112,31 @@ export const toHex = (c) =>
     )
     .join("")}`;
 
+/** Paradas de una capa de degradado, sin su posición. Lo que no es una parada (el ángulo, la forma) también sale. */
+const gradientStops = (layer) => splitTop(layer.replace(/^[a-z-]+\(/, "").replace(/\)$/, "")).map((s) => s.replace(/\s+-?[\d.]+%$/, ""));
+
+/** Por qué no se puede medir el contraste sobre un degradado de fondo, o `null` si se puede. */
+export function gradientProblem(gradient) {
+  if (gradient == null || gradient === "none") return null;
+  for (const layer of splitTop(gradient)) {
+    if (!/^(linear|radial)-gradient\(/.test(layer))
+      return `tiene una capa que no se puede medir (${layer}): solo linear-gradient y radial-gradient`;
+    const stops = gradientStops(layer);
+    // El primer argumento puede ser el ángulo o la forma; en ese caso no lleva color.
+    if (
+      !parseColor(stops[0]) &&
+      /^(to\s|-?[\d.]+(deg|turn|rad|grad|px|rem|em|%|vw|vh)|circle|ellipse|closest-|farthest-|at\s)/.test(stops[0])
+    )
+      stops.shift();
+    const bad = stops.find((s) => !parseColor(s));
+    if (bad !== undefined || stops.length < 2)
+      return `tiene una parada que no se puede medir (${bad ?? layer}): hexadecimal, rgb() o color-mix() en srgb, con una posición en % como mucho`;
+    if (layer.startsWith("linear-") && stops.some((s) => parseColor(s)[3] < 1))
+      return `tiene un linear-gradient con paradas translúcidas (${layer}), que no se puede medir: usa colores opacos`;
+  }
+  return null;
+}
+
 /**
  * Colores opacos que puede tener el fondo de aplicación: el color plano y los extremos del degradado
  * (cada parada del degradado lineal y cada mancha radial pintada sobre ellas). Es una cota conservadora:
@@ -120,10 +145,7 @@ export const toHex = (c) =>
 export function canvasCandidates(flat, gradient) {
   const out = flat ? [flat] : [];
   const layers = gradient ? splitTop(gradient) : [];
-  const stops = (layer) =>
-    splitTop(layer.replace(/^[a-z-]+\(/, "").replace(/\)$/, ""))
-      .map((s) => parseColor(s.replace(/\s+-?[\d.]+%$/, "")))
-      .filter(Boolean);
+  const stops = (layer) => gradientStops(layer).map(parseColor).filter(Boolean);
   const linear = layers
     .filter((l) => l.startsWith("linear-gradient("))
     .flatMap(stops)

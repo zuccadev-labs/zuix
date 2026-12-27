@@ -244,6 +244,50 @@ console.log("ok");
   step("paraguas @zuccadev-labs/zuix: subrutas, mismo módulo y render", "node", ["check.mjs"], dir);
 }
 
+// ── Marca propia: solo el paraguas instalado, una marca inventada con su fuente y el comando zuix-brand ──────────────
+{
+  const zenith = JSON.parse(readFileSync(join(root, "tokens/brands/zenith.json"), "utf8"));
+  const brand = {
+    ...zenith,
+    name: "acme",
+    label: "Acme",
+    fonts: {
+      sans: '"Acme Sans", system-ui, sans-serif',
+      mono: '"Geist Mono Variable", monospace',
+      faces: [{ family: "Acme Sans", src: "./fonts/acme-sans.woff2", weight: "100 900" }],
+    },
+  };
+  const dir = project(
+    "brand",
+    { dependencies: { [npmName("suite")]: zuixDeps[npmName("suite")] } },
+    {
+      "acme.brand.json": JSON.stringify(brand),
+      "mala.brand.json": JSON.stringify({ ...brand, themes: { ...brand.themes, light: { ...brand.themes.light, fg: "#CCCCCC" } } }),
+      "fonts/acme-sans.woff2": readFileSync(join(root, "tokens/dist/fonts/files/dm-sans-latin-wght-normal.woff2")),
+      "check.mjs": `import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { compileBrand } from "@zuccadev-labs/zuix/brand";
+const { css, families, problems } = compileBrand(JSON.parse(readFileSync("acme.brand.json", "utf8")));
+assert.deepEqual(problems, []);
+assert.deepEqual(families, ["Acme Sans", "Geist Mono Variable"]);
+const file = readFileSync("out/acme.css", "utf8");
+assert.ok(file.endsWith(css.slice(css.indexOf("\\n") + 1).trimStart()), "el comando y compileBrand dan los mismos tokens");
+const urls = [...file.matchAll(/url\\("([^"]+)"\\)/g)].map((m) => m[1]);
+assert.equal(urls.length, 3);
+for (const url of urls) assert.ok(existsSync("out/" + url), url);
+assert.ok(!existsSync("mala"), "una marca que no pasa no escribe nada");
+`,
+    },
+  );
+  step("instalar consumidor de marca propia (solo el paraguas)", "pnpm", ["install", "--no-frozen-lockfile"], dir);
+  step("zuix-brand escribe la hoja", "pnpm", ["exec", "zuix-brand", "acme.brand.json", "--out", "out"], dir);
+  step("zuix-brand --check: al día", "pnpm", ["exec", "zuix-brand", "acme.brand.json", "--out", "out", "--check"], dir);
+  const r = sh("pnpm", ["exec", "zuix-brand", "mala.brand.json", "--out", "mala"], dir);
+  if (r.status === 1 && /themes\.light: fg sobre .+\(mín\. 4\.5\)/.test(r.out)) ok("zuix-brand rechaza una marca sin contraste");
+  else bad(`zuix-brand: una marca sin contraste salió con ${r.status}\n${r.out}`);
+  step("marca propia: compileBrand, fuentes copiadas y nada escrito con errores", "node", ["check.mjs"], dir);
+}
+
 // ── 3. Consumidores con React 19 y con React 18 ───────────────────────────────────────────────────
 // El mismo proyecto dos veces: `react` (React 19 y @types/react 19) y `react18` (React 18 y @types/react 18). Los dos
 // renderizan en servidor y en un DOM (happy-dom: refs, `inert`, `popovertarget` y consola sin avisos), resuelven las
@@ -451,6 +495,13 @@ process.exit(0);
       // Hojas por componente: solo las de los componentes que se pintan, con sus dependencias por @import.
       "components.html": `<!doctype html><html data-theme="dark"><head><meta charset="utf-8"><title>components</title></head><body class="z-root z-canvas"><div id="root"></div><script type="module" src="/src/components.tsx"></script></body></html>\n`,
       "vite.components.config.mjs": `import { defineConfig } from "vite";\nexport default defineConfig({ oxc: { jsx: { runtime: "automatic" } }, logLevel: "warn", build: { outDir: "out-components", rolldownOptions: { input: "components.html" } } });\n`,
+      "src/brand.ts": `import { type Brand, type CompiledBrand, compileBrand } from "@zuccadev-labs/zuix-tokens/brand";
+import { compileBrand as fromSuite } from "@zuccadev-labs/zuix/brand";
+import { type BrandFile, checkContrast } from "@zuccadev-labs/zuix-zui/editor";
+export const compiled = (brand: Brand): CompiledBrand => compileBrand(brand);
+export const fromEditor = (brand: BrandFile): string | null => fromSuite(brand).css;
+export type Contrast = ReturnType<typeof checkContrast>;
+`,
       "src/components.tsx": `import "@zuccadev-labs/zuix-tokens/tokens.css";
 import "@zuccadev-labs/zuix-zui/styles/components/button.css";
 import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";
@@ -1366,12 +1417,12 @@ if (!args.has("--skip-lint") && !failures.length) {
           .join("\n")}`,
       );
   }
-  for (const pkg of PACKAGES.filter((p) => p !== "tokens")) {
+  for (const pkg of PACKAGES) {
     // Los paquetes son solo ESM por decisión: `cjs-resolves-to-esm` se ignora. node10 no entiende `exports`.
     // Las entradas que no son JavaScript (CSS, SVG) no tienen tipos que comprobar.
     const manifest = JSON.parse(sh("tar", ["-xzOf", tarballs[pkg], "package/package.json"], root).out);
     const assets = Object.entries(manifest.exports)
-      .filter(([, v]) => typeof v === "string" && /\.(css|svg)$|\/\*$/.test(v))
+      .filter(([k, v]) => typeof v === "string" && (/\.(css|svg)$|\/\*$/.test(v) || k === "./brand/cli"))
       .map(([k]) => k);
     const r = sh(
       "pnpm",

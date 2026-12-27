@@ -1,38 +1,13 @@
 // Medida de contraste de una marca en un tema (WCAG 2.2). La usan src/validate.mjs, para las marcas, y
-// src/build.mjs, para los acentos con nombre: los dos miden los mismos pares con el mismo código.
+// src/engine.mjs, para los acentos con nombre y las marcas de fuera: todos miden los mismos pares con el mismo código.
 //   1. Matriz del contrato: cada token de texto sobre cada superficie (1.4.3, 4.5:1) y el texto de `canvas`.
 //   2. Pares declarados en src/base.json (`contrast.pairs`).
-//   3. Pares reales: los que usan las hojas de zui y zout (se leen de ../zui y ../zout si están; fuera del
-//      monorepo este paso se omite). Texto 4.5:1; gráficos (iconos, indicadores) 3:1 (1.4.11).
+//   3. Pares reales: los que usan las hojas de zui y zout (los lee src/uses.mjs; fuera del monorepo van ya leídos en
+//      dist/brand-data.js). Texto 4.5:1; gráficos (iconos, indicadores) 3:1 (1.4.11).
 //   4. No texto (1.4.11, 3:1): bordes de control e indicador de foco frente a la superficie que los rodea.
 // Las superficies translúcidas se componen sobre el fondo de aplicación, incluidos los extremos de su degradado
 // (cota conservadora).
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
 import { canvasCandidates, contrast, flatten, over, parseColor } from "./color.mjs";
-import { extractUses, parseRules } from "./pairs.mjs";
-
-/**
- * Hojas de los componentes y del tema del sitio de documentación, si el paquete de tokens (`root`) está dentro
- * del monorepo, y los usos de color que se leen de ellas. `isToken(nombre)` dice si un nombre es del contrato.
- */
-export function loadUses(root, isToken) {
-  const sheets = [];
-  for (const [pkg, dir] of [
-    ["zui", "zui/src/styles"],
-    ["zout", "zout/src/styles"],
-    ["zudocs", "zudocs/src/css"],
-  ]) {
-    const abs = join(root, "..", dir);
-    if (!existsSync(abs)) continue;
-    for (const f of readdirSync(abs)
-      .filter((f) => f.endsWith(".css"))
-      .sort())
-      sheets.push({ pkg, file: `${dir}/${f}`, css: readFileSync(join(abs, f), "utf8") });
-  }
-  const rules = sheets.flatMap((s) => parseRules(s.css, s.file));
-  return { sheets, uses: extractUses(rules, isToken) };
-}
 
 /**
  * Filas de contraste de una marca en un tema: [{ where, what, ratio, min, key?, file? }]. Una fila está por

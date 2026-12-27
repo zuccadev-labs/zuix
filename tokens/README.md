@@ -4,8 +4,8 @@ The single source of design values for the zuix suite: color, material, typograp
 elevation, motion, layers and layout measures. Icons, components and layouts read from here. A brand is one
 JSON file; switching brands does not touch any component.
 
-It has no dependencies and no runtime JavaScript: it publishes CSS and JSON, plus the font files of each
-brand.
+It has no dependencies, and an application loads no JavaScript from it: it publishes CSS and JSON, the font files
+of each brand, and a command that turns your own brand file into a stylesheet.
 
 ## Install
 
@@ -79,6 +79,24 @@ accent sets `solid` or `text`; `fg-on-accent` is the brand's, white or the brand
 passes. The contrast of every accent is checked with the same pairs as the main accent, and the build fails
 if one falls short. Setting an arbitrary `--z-accent` by hand is not supported.
 
+## Your own brand
+
+Start from a bundled brand, edit it and compile it. The output is one stylesheet with its fonts next to it:
+
+```
+cp node_modules/@zuccadev-labs/zuix-tokens/brands/zenith.json acme.brand.json
+pnpm exec zuix-brand acme.brand.json --out src/brand
+```
+
+Import `src/brand/acme.css` instead of `tokens.css`. Contrast is measured like the bundled brands; if a pair falls
+short, nothing is written and the error names the pair, the theme and the ratio. `--check` fails when the output is
+stale, `--json` is meant for agents and `--no-fonts` leaves the fonts out. The same check without a disk:
+
+```js
+import { compileBrand } from "@zuccadev-labs/zuix-tokens/brand";
+const { css, families, problems } = compileBrand(brand); // css is null when there are problems
+```
+
 ## Fonts
 
 Each brand has an optional stylesheet with its `@font-face` rules and the variable `.woff2` files inside the
@@ -106,6 +124,8 @@ system fonts; you can also load the fonts yourself under the same family names.
 | `@zuccadev-labs/zuix-tokens/brands/<brand>.json` | The definition of each brand |
 | `@zuccadev-labs/zuix-tokens/schema/brand.schema.json` | JSON schema of a brand |
 | `@zuccadev-labs/zuix-tokens/compat/<project>.css` | Compatibility layer: a project's old variables as aliases of tokens |
+| `@zuccadev-labs/zuix-tokens/brand` | `compileBrand`: your brand file to CSS, in Node or in the browser |
+| `@zuccadev-labs/zuix-tokens/brand/engine`, `@zuccadev-labs/zuix-tokens/brand/cli` | Internal, shared with the other packages. Not part of the public contract |
 
 ## Levels
 
@@ -133,6 +153,7 @@ gradient and the specular highlight.
 The guides are written in Spanish.
 
 - [Tokens guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/01-tokens.md)
+- [Your own brand](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/19-marca-propia.md)
 - [Creating a brand](https://github.com/zuccadev-labs/zuix/blob/main/docs/agents/01-marca.md)
 - [Migrating a project that has its own CSS variables](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/07-migracion.md)
 - [Changelog](https://github.com/zuccadev-labs/zuix/blob/main/tokens/CHANGELOG.md)
