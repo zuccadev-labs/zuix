@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.6] - 2026-12-27
+
 ### Cambiado
 
 - Cada página de componente registra solo los iconos de sus ejemplos, no el set completo: 100 kB menos de JavaScript por
