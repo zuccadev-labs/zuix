@@ -1,7 +1,7 @@
 // Decide qué iconos registra cada parte del sitio. El set completo de zicon pesa más que todo el resto del JavaScript
-// junto: solo lo cargan el catálogo (/icons) y las páginas de componente. El paquete común registra los que puede pintar
-// el marco (barras, índice, buscador, MDX) y cada página de src/pages, los suyos
-// (`import "@generated/zudocs-site/default/icons-<página>"`, que escribe scripts/site-plugin.mjs).
+// junto: solo lo carga el catálogo (/icons). El paquete común registra los que puede pintar el marco (barras, índice,
+// buscador, MDX); cada página de src/pages, los suyos (`import "@generated/zudocs-site/default/icons-<página>"`, que
+// escribe scripts/site-plugin.mjs); y cada página de componente, los de sus ejemplos y demos (en el módulo de sus hojas).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { buildSync } from "esbuild";
@@ -49,12 +49,13 @@ const shippedCode = (input) =>
     ]),
   }).outputFiles.map((f) => f.text);
 
+// Cualquier cadena literal que sea el nombre de un icono cuenta: sobra alguno, no falta ninguno.
+const named = (texts) => texts.flatMap((t) => [...t.matchAll(/["'`]([a-z0-9]+(?:-[a-z0-9]+)*)["'`]/g)].map((m) => m[1]));
+const known = new Set(JSON.parse(readFileSync(join(repoDir, "zicon/manifest.json"), "utf8")).icons.map((i) => i.name));
+const list = (names) => [...new Set(names)].filter((n) => known.has(n)).sort();
+
 /** Nombres de iconos, ordenados: `common`, los del paquete común; `pages`, los que añade cada página de la plantilla. */
 export function siteIcons(ctx) {
-  const known = new Set(JSON.parse(readFileSync(join(repoDir, "zicon/manifest.json"), "utf8")).icons.map((i) => i.name));
-  // Cualquier cadena literal que sea el nombre de un icono cuenta: sobra alguno, no falta ninguno.
-  const named = (texts) => texts.flatMap((t) => [...t.matchAll(/["'`]([a-z0-9]+(?:-[a-z0-9]+)*)["'`]/g)].map((m) => m[1]));
-  const list = (names) => [...new Set(names)].filter((n) => known.has(n)).sort();
   const home = ctx.site.home ?? {};
   const mdx = walk(ctx.docsDir, (n) => n.endsWith(".mdx")).map((f) => readFileSync(f, "utf8"));
   // Un .mdx puede importar otros componentes de zui o zout: cuentan los iconos que pintan por dentro.
@@ -75,6 +76,32 @@ export function siteIcons(ctx) {
     }),
   );
   return { common, pages };
+}
+
+/**
+ * Iconos de las páginas de componente: `shared`, los que comparten todas (la plantilla y los módulos sin framework, que
+ * pintan iconos al actuar); `pages`, Map<componente, los de sus ejemplos y demos>. `demos` y `examples`: los de styles.mjs.
+ */
+export function componentIcons({ catalog, demos, examples, common }) {
+  const page = join(templateDir, "src/components/ComponentPage");
+  const cache = new Map();
+  const shipped = (file) => {
+    if (!cache.has(file)) cache.set(file, named(shippedCode({ entryPoints: [join(page, file)] })));
+    return cache.get(file);
+  };
+  const shared = list(shipped("index.tsx")).filter((n) => !common.includes(n));
+  const pages = new Map(
+    catalog.map((c) => {
+      const texts = [...c.examples, ...c.htmlOnly].flatMap((e) => [e.code, e.html, e.script]).filter(Boolean);
+      const names = [
+        ...named(texts),
+        ...(demos.has(c.name) ? shipped(`demos/${c.name}.tsx`) : []),
+        ...(examples.has(c.name) ? shipped(`examples/${examples.get(c.name)}.tsx`) : []),
+      ];
+      return [c.name, list(names).filter((n) => !common.includes(n) && !shared.includes(n))];
+    }),
+  );
+  return { shared, pages };
 }
 
 /** Módulo que registra unos iconos. */

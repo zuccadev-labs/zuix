@@ -1,8 +1,8 @@
 // Página de un componente, generada de su manifiesto (scripts/components.mjs → scripts/site-plugin.mjs):
 // título, entradilla, enlaces, vista previa, instalación, ejemplos (Vista previa / Código, React o HTML), API,
 // accesibilidad y teclado, tokens y clases, y componentes del mismo grupo.
-// Página de catálogo: carga el set completo de iconos (los ejemplos y demos pueden usar cualquiera).
-import "@zuccadev-labs/zuix-zicon/all";
+// Los iconos que comparten todas estas páginas; los de los ejemplos de cada una van en un módulo de su ruta.
+import "@generated/zudocs-site/default/icons-component-page";
 import Link from "@docusaurus/Link";
 import CodeBlock from "@theme/CodeBlock";
 import Heading from "@theme/Heading";

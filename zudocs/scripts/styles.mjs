@@ -1,4 +1,4 @@
-// Hojas de zui que carga cada página de componente. El sitio no carga la hoja entera de zui (más de 1 MB sin
+// Hojas de zui y zout que carga cada página de componente. El sitio no carga la hoja entera de zui (más de 1 MB sin
 // comprimir): el marco (barra, búsqueda, avisos) y los componentes de MDX importan su hoja donde se usan, y cada
 // página de componente recibe aquí la lista de las que pintan sus ejemplos:
 //   · la del propio componente;
@@ -18,6 +18,9 @@ import { repoDir, templateDir } from "./config.mjs";
 const SHEETS = join(repoDir, "zui/dist/styles/components");
 const DEMOS = join(templateDir, "src/components/ComponentPage");
 export const SHEET_IMPORT = "@zuccadev-labs/zuix-zui/styles/components";
+const ZOUT = join(repoDir, "zout/src/styles");
+/** Hojas de zout por familia; `layout` (Stack, Grid, Inline…) la carga el sitio entero porque la usa MDX. */
+const ZOUT_SHEETS = ["site", "pages", "adaptive", "shell"];
 
 /** Bloque BEM de una clase: `z-card__title` → `z-card`. */
 const block = (cls) => cls.replace(/(__|--).*$/, "");
@@ -106,31 +109,40 @@ export async function componentSheets(catalog) {
   for (const c of list) for (const e of [c.name, ...c.exports]) if (!byExport.has(e)) byExport.set(e, c.sheet);
   const sheetOf = (tag) => byExport.get(tag) ?? (available.has(kebab(tag)) ? kebab(tag) : undefined);
   const demos = demoTags();
+  // Bloque de zout → sus hojas, y el bloque de cada componente (`classes` del manifiesto) para las demos de React.
+  const zoutSheets = new Map();
+  for (const sheet of ZOUT_SHEETS)
+    for (const [, cls] of readFileSync(join(ZOUT, `${sheet}.css`), "utf8").matchAll(/\.(z-[a-z0-9-]+)/g))
+      zoutSheets.set(block(cls), (zoutSheets.get(block(cls)) ?? new Set()).add(sheet));
+  const zoutOf = (cls) => (owner.has(block(cls)) ? [] : [...(zoutSheets.get(block(cls)) ?? [])].map((s) => `zout/${s}`));
+  const zoutTags = new Map(catalog.filter((c) => c.packageId === "zout").map((c) => [c.name, c.classes.flatMap(zoutOf)]));
   const out = new Map();
   for (const c of catalog) {
-    const sheets = new Set();
+    const sheets = new Set(zoutTags.get(c.name));
     if (c.packageId === "zui" && available.has(kebab(c.name))) sheets.add(kebab(c.name));
     for (const e of [...c.examples, ...c.htmlOnly])
       for (const m of (e.html ?? "").matchAll(/\bclass="([^"]*)"/g))
         for (const cls of m[1].split(/\s+/)) {
           const sheet = cls.startsWith("z-") ? owner.get(block(cls))?.sheet : undefined;
           if (sheet) sheets.add(sheet);
+          for (const s of zoutOf(cls)) sheets.add(s);
         }
     for (const t of demos.get(c.name) ?? []) {
       const sheet = sheetOf(t);
       if (sheet) sheets.add(sheet);
+      for (const s of zoutTags.get(t) ?? []) sheets.add(s);
     }
-    out.set(c.name, [...sheets].filter((s) => s !== "base" && available.has(s)).sort());
+    out.set(c.name, [...sheets].filter((s) => s !== "base" && (s.startsWith("zout/") || available.has(s))).sort());
   }
   return out;
 }
 
 /**
- * Módulo de la ruta de una página de componente: importa sus hojas. Es JavaScript y no CSS porque el cargador de
- * rutas de Docusaurus espera un módulo con exportación por defecto.
+ * Importa las hojas de una página de componente. Es JavaScript y no CSS porque va en un módulo de su ruta y el cargador
+ * de Docusaurus espera ahí una exportación por defecto, que añade site-plugin.mjs.
  */
 export const sheetsModule = (sheets) =>
-  `// GENERADO por zudocs (scripts/styles.mjs): hojas de zui de esta página.\n${sheets.map((s) => `import "${SHEET_IMPORT}/${s}.css";`).join("\n")}\nexport default {};\n`;
+  `// GENERADO por zudocs (scripts/styles.mjs): hojas de zui y zout de esta página.\n${sheets.map((s) => `import "${s.startsWith("zout/") ? s.replace("zout", "@zuccadev-labs/zuix-zout/styles") : `${SHEET_IMPORT}/${s}`}.css";`).join("\n")}\n`;
 
 /**
  * Enlaza en el HTML estático el CSS propio de cada ruta. Docusaurus solo escribe la hoja común (main.css); el de

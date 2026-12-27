@@ -21,11 +21,10 @@ let runtime: Promise<DomModules> | undefined;
  */
 function loadRuntime(): Promise<DomModules> {
   runtime ??= Promise.all([
-    import("@zuccadev-labs/zuix-zicon/all"),
     import("@zuccadev-labs/zuix-zicon/element"),
     import("@zuccadev-labs/zuix-zui/dom"),
     import("@zuccadev-labs/zuix-zout/dom"),
-  ]).then(([, , zui, zout]) => {
+  ]).then(([, zui, zout]) => {
     zui.init();
     zout.init();
     return { zui, zout };
