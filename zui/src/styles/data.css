@@ -926,10 +926,10 @@
     flex-shrink: 0;
   }
   /* Las estrellas son gráficos (WCAG 1.4.11, 3:1): vacías con el borde de control, rellenas con el tono de aviso. */
-  .z-rating__layer > .z-icon {
+  .z-rating__layer > :is(.z-icon, z-icon) {
     color: var(--z-control-border);
   }
-  .z-rating__layer--filled > .z-icon {
+  .z-rating__layer--filled > :is(.z-icon, z-icon) {
     color: var(--z-warning);
   }
   .z-rating__layer > svg {
@@ -994,10 +994,10 @@
     grid-area: 1 / 1;
   }
   /* Gráficos (3:1), como las estrellas de lectura. */
-  .z-rating__glyph > .z-icon {
+  .z-rating__glyph > :is(.z-icon, z-icon) {
     color: var(--z-control-border);
   }
-  .z-rating__glyph--filled > .z-icon {
+  .z-rating__glyph--filled > :is(.z-icon, z-icon) {
     color: var(--z-warning);
   }
   .z-rating__glyph--filled {

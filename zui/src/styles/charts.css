@@ -236,6 +236,7 @@
     inset-block-end: calc(var(--at) * 100%);
     inset-inline: 0 var(--z-space-2);
     overflow: hidden;
+    line-height: var(--z-leading-snug);
     text-align: end;
     text-overflow: ellipsis;
     translate: 0 50%;

@@ -664,6 +664,7 @@
   }
   .z-segmented__label {
     overflow: hidden;
+    line-height: var(--z-leading-snug);
     text-overflow: ellipsis;
   }
   @media (hover: hover) {

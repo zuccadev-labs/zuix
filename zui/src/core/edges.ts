@@ -14,14 +14,22 @@ export function scrollEdges(scrollStart: number, scrollSize: number, viewSize: n
   return [start ? "start" : "", end ? "end" : ""].filter(Boolean).join(" ");
 }
 
+const FOCUSABLE = "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]";
+
 /** Mantiene `data-scroll-edges` al día al desplazar y al cambiar de tamaño. Devuelve la función que deja de vigilar. */
 export function trackScrollEdges(el: HTMLElement): () => void {
   // Una tabla no tiene hueco final: su última columna llega al borde y 7 px escondidos ya cortan el texto de la celda.
-  const slack = el.classList.contains("z-table-wrap") ? 1 : EDGE_SLACK;
+  const table = el.classList.contains("z-table-wrap");
+  const slack = table ? 1 : EDGE_SLACK;
+  // Una tabla cortada y sin nada enfocable dentro no se podría desplazar con el teclado (WCAG 2.1.1).
+  const ownsTab = table && !el.hasAttribute("tabindex");
   const update = () => {
     const value = scrollEdges(Math.abs(el.scrollLeft), el.scrollWidth, el.clientWidth, slack);
     if (value) el.setAttribute("data-scroll-edges", value);
     else el.removeAttribute("data-scroll-edges");
+    if (!ownsTab) return;
+    if (value && !el.querySelector(FOCUSABLE)) el.tabIndex = 0;
+    else el.removeAttribute("tabindex");
   };
   update();
   el.addEventListener("scroll", update, { passive: true });

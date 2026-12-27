@@ -167,7 +167,7 @@
     align-items: center;
     gap: var(--z-space-0-5);
   }
-  .z-review-summary__star > .z-icon {
+  .z-review-summary__star > :is(.z-icon, z-icon) {
     color: var(--z-warning);
   }
   .z-review-summary__track {
