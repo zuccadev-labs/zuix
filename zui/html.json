@@ -1749,7 +1749,7 @@
     },
     {
      "title": "Sólido",
-     "html": "<aside role=\"note\" class=\"z-callout\" data-tone=\"warning\" data-variant=\"solid\">\n  <span class=\"z-callout__icon\">\n    <z-icon name=\"exclamation-triangle\" size=\"16\"></z-icon>\n  </span>\n  <div class=\"z-callout__body\">\n    <p class=\"z-callout__title\">Before you migrate</p>\n    Export a backup. See \n    <a href=\"#backup\">how to do it</a>\n    .\n  </div>\n</aside>",
+     "html": "<aside role=\"note\" class=\"z-callout\" data-tone=\"warning\" data-variant=\"solid\">\n  <span class=\"z-callout__icon\">\n    <z-icon name=\"exclamation-triangle\" size=\"16\"></z-icon>\n  </span>\n  <div class=\"z-callout__body\">\n    <p class=\"z-callout__title\">Before you migrate</p>\n    Export a backup. See \n    <a href=\"/docs/backups\">how to do it</a>\n    .\n  </div>\n</aside>",
      "source": "generated"
     },
     {
