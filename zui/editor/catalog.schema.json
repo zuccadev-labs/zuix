@@ -114,7 +114,13 @@
             "type": "object",
             "required": ["prop", "value", "label"],
             "additionalProperties": false,
-            "properties": { "prop": { "type": "string" }, "value": {}, "label": { "type": "string" } }
+            "properties": {
+              "prop": { "type": "string" },
+              "value": {},
+              "label": { "type": "string" },
+              "description": { "type": "string" },
+              "preset": { "type": "string" }
+            }
           }
         },
         "presets": {

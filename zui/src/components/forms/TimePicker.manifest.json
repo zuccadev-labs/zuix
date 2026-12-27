@@ -9,7 +9,19 @@
       "type": "enum",
       "values": ["columns", "list"],
       "default": "columns",
-      "description": "columns: una columna por segmento. list: franjas de `step` minutos dentro de min/max."
+      "description": "columns: una columna por segmento. list: franjas de `step` minutos dentro de min/max.",
+      "looks": {
+        "columns": {
+          "title": "Columnas",
+          "use": "Cualquier hora, al minuto",
+          "example": "Columnas con «Now»"
+        },
+        "list": {
+          "title": "Lista",
+          "use": "Horas cada cierto intervalo, como citas",
+          "example": "Franjas de 30 minutos en horario de oficina"
+        }
+      }
     },
     {
       "name": "step",

@@ -29,7 +29,19 @@
       "type": "enum",
       "values": ["outline", "ghost"],
       "default": "outline",
-      "description": "`outline` con canto; `ghost` sin canto hasta pasar el puntero o activarse."
+      "description": "`outline` con canto; `ghost` sin canto hasta pasar el puntero o activarse.",
+      "looks": {
+        "outline": {
+          "title": "Contorno",
+          "use": "Botón suelto que se queda pulsado",
+          "example": "Solo icono"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Dentro de una barra de herramientas",
+          "example": "Fantasma"
+        }
+      }
     },
     {
       "name": "icon",
@@ -89,6 +101,10 @@
     {
       "title": "Fantasma y contorno",
       "code": "<>\n  <Toggle icon=\"bold\" label=\"Bold\" variant=\"ghost\" />\n  <Toggle icon=\"italic\" label=\"Italic\" defaultPressed />\n</>"
+    },
+    {
+      "title": "Fantasma",
+      "code": "<Toggle variant=\"ghost\" icon=\"star\" label=\"Favourite\" defaultPressed />"
     }
   ],
   "origin": "Nuevo, con primitiva propia (patrón APG)."

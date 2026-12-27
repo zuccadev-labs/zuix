@@ -22,7 +22,21 @@
       "type": "enum",
       "values": ["ring", "dots", "bars"],
       "default": "ring",
-      "description": "Forma del indicador."
+      "description": "Forma del indicador.",
+      "looks": {
+        "ring": {
+          "title": "Anillo",
+          "use": "El caso normal"
+        },
+        "dots": {
+          "title": "Puntos",
+          "use": "Alguien escribe o responde"
+        },
+        "bars": {
+          "title": "Barras",
+          "use": "Audio o actividad en curso"
+        }
+      }
     },
     {
       "name": "label",

@@ -99,7 +99,29 @@
       "name": "variant",
       "type": "enum",
       "values": ["glass", "soft", "solid", "plain"],
-      "default": "glass"
+      "default": "glass",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Indicadores sobre el fondo de la marca",
+          "example": "Ingresos con variación, tendencia y meta"
+        },
+        "soft": {
+          "title": "Suave",
+          "use": "Indicador secundario o sin datos",
+          "example": "Sin datos"
+        },
+        "solid": {
+          "title": "Sólida",
+          "use": "El indicador que manda en el panel",
+          "example": "Sólida"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "Dentro de un grupo o de una tarjeta",
+          "example": "Sin fondo"
+        }
+      }
     },
     {
       "name": "size",
@@ -178,6 +200,14 @@
     {
       "title": "Sin datos",
       "code": "<MetricCard label=\"Refunds\" state=\"empty\" variant=\"soft\" />"
+    },
+    {
+      "title": "Sólida",
+      "code": "<MetricCard variant=\"solid\" label=\"Error rate\" icon=\"exclamation-triangle\" value={0.012} format={{ style: \"percent\", maximumFractionDigits: 1 }} delta={-0.21} positive=\"down\" period=\"last week\" trend={[3, 2.6, 2.8, 2.1, 1.9, 1.6, 1.4, 1.2]} trendType=\"line\" color={2} locale=\"en-US\" />"
+    },
+    {
+      "title": "Sin fondo",
+      "code": "<MetricCard variant=\"plain\" label=\"Error rate\" icon=\"exclamation-triangle\" value={0.012} format={{ style: \"percent\", maximumFractionDigits: 1 }} delta={-0.21} positive=\"down\" period=\"last week\" trend={[3, 2.6, 2.8, 2.1, 1.9, 1.6, 1.4, 1.2]} trendType=\"line\" color={2} locale=\"en-US\" />"
     }
   ],
   "origin": "StatisticCard de Ant Design Pro y las tarjetas KPI de Tremor y de los bloques dashboard de shadcn."

@@ -5,10 +5,46 @@
   "description": "Brillo que sigue al puntero sobre el borde, la superficie o ambos de lo que envuelve (spotlight de cristal). Solo con un puntero que pasa por encima; las capas son aria-hidden y sin puntero.",
   "import": "import { Glow } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
-    { "name": "variant", "type": "enum", "values": ["border", "surface", "both"], "default": "border" },
-    { "name": "tone", "type": "enum", "values": ["accent", "info", "success", "warning", "danger", "neutral"], "default": "accent" },
-    { "name": "size", "type": "number", "default": 220, "description": "Radio del foco de luz en px." },
-    { "name": "radius", "type": "string", "description": "Radio del contorno; por defecto, el de una tarjeta." }
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["border", "surface", "both"],
+      "default": "border",
+      "looks": {
+        "border": {
+          "title": "Borde",
+          "use": "Rejilla de tarjetas: la luz recorre el contorno",
+          "example": "Borde"
+        },
+        "surface": {
+          "title": "Superficie",
+          "use": "Una tarjeta grande: la luz va por dentro",
+          "example": "Superficie"
+        },
+        "both": {
+          "title": "Borde y superficie",
+          "use": "Una pieza protagonista",
+          "example": "Borde y superficie"
+        }
+      }
+    },
+    {
+      "name": "tone",
+      "type": "enum",
+      "values": ["accent", "info", "success", "warning", "danger", "neutral"],
+      "default": "accent"
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": 220,
+      "description": "Radio del foco de luz en px."
+    },
+    {
+      "name": "radius",
+      "type": "string",
+      "description": "Radio del contorno; por defecto, el de una tarjeta."
+    }
   ],
   "states": ["rest", "hover"],
   "tokens": ["accent", "info", "success", "warning", "danger", "fg", "card-radius", "duration-normal", "ease-standard"],
@@ -26,6 +62,10 @@
     {
       "title": "Borde y superficie",
       "code": "<Glow variant=\"both\" tone=\"info\" size={260}>\n  <Card>\n    <CardHeader title=\"Storage\" subtitle=\"Buckets with versioning.\" />\n  </Card>\n</Glow>"
+    },
+    {
+      "title": "Superficie",
+      "code": "<Glow variant=\"surface\">\n  <Card>\n    <CardHeader title=\"Analytics\" subtitle=\"Events, funnels and retention.\" />\n  </Card>\n</Glow>"
     }
   ]
 }

@@ -20,7 +20,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["segments", "inline", "flip"],
-      "default": "segments"
+      "default": "segments",
+      "looks": {
+        "segments": {
+          "title": "Bloques",
+          "use": "Lanzamiento u oferta, en grande",
+          "example": "Cajas hasta el lanzamiento"
+        },
+        "inline": {
+          "title": "En línea",
+          "use": "Dentro de una frase o de un botón",
+          "example": "En línea, sin segundos"
+        },
+        "flip": {
+          "title": "Fichas",
+          "use": "Portada de un evento",
+          "example": "Cifras que giran"
+        }
+      }
     },
     {
       "name": "announceEvery",

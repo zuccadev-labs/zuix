@@ -47,7 +47,19 @@
       "type": "enum",
       "values": ["rect", "circle"],
       "default": "rect",
-      "description": "Con `circle`, `cropImage` deja transparente lo de fuera."
+      "description": "Con `circle`, `cropImage` deja transparente lo de fuera.",
+      "looks": {
+        "rect": {
+          "title": "Rectángulo",
+          "use": "Portadas y fotos de producto",
+          "example": "Relación 16:9 con rejilla"
+        },
+        "circle": {
+          "title": "Círculo",
+          "use": "Foto de perfil",
+          "example": "Avatar circular"
+        }
+      }
     },
     {
       "name": "minSize",

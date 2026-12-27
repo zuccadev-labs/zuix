@@ -53,7 +53,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["default", "muted", "outline"],
-      "default": "default"
+      "default": "default",
+      "looks": {
+        "default": {
+          "title": "Sin fondo",
+          "use": "Filas de un grupo que ya tiene marco",
+          "example": "Sin fondo"
+        },
+        "muted": {
+          "title": "Atenuado",
+          "use": "Fila suelta con poco peso",
+          "example": "Atenuado y compacto"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Fila suelta que se puede pulsar",
+          "example": "Con icono y enlace"
+        }
+      }
     },
     {
       "name": "size",
@@ -140,6 +157,10 @@
     {
       "title": "Atenuado y compacto",
       "code": "<Item size=\"sm\" variant=\"muted\" icon=\"bell\" title=\"Notifications\" description=\"3 unread\" />"
+    },
+    {
+      "title": "Sin fondo",
+      "code": "<Item icon=\"bell\" title=\"Notifications\" description=\"3 unread\" />"
     }
   ],
   "origin": "Item de Shark; ListRow y MemberRow de zutool. Enlace de fila con el patrón Link Overlay.",

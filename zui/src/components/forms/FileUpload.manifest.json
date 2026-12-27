@@ -112,7 +112,19 @@
       "type": "enum",
       "values": ["list", "grid"],
       "default": "list",
-      "description": "`grid`: rejilla de miniaturas grandes para fotos (implica `showFiles`). Las miniaturas se dibujan en un lienzo: el archivo no pasa por ninguna URL."
+      "description": "`grid`: rejilla de miniaturas grandes para fotos (implica `showFiles`). Las miniaturas se dibujan en un lienzo: el archivo no pasa por ninguna URL.",
+      "looks": {
+        "list": {
+          "title": "Lista",
+          "use": "Documentos: importa el nombre",
+          "example": "Imágenes, con lista"
+        },
+        "grid": {
+          "title": "Rejilla",
+          "use": "Imágenes: importa la miniatura",
+          "example": "Fotos ordenables con portada"
+        }
+      }
     },
     {
       "name": "sortable",

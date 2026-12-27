@@ -33,7 +33,19 @@
       "name": "layout",
       "type": "enum",
       "values": ["bleed", "inset"],
-      "default": "bleed"
+      "default": "bleed",
+      "looks": {
+        "bleed": {
+          "title": "A sangre",
+          "use": "Fotos de ambiente que llenan la tarjeta",
+          "example": "A sangre con precio y CTA de cristal"
+        },
+        "inset": {
+          "title": "Con margen",
+          "use": "Producto recortado sobre fondo liso",
+          "example": "Inset con datos y reserva"
+        }
+      }
     },
     {
       "name": "tone",

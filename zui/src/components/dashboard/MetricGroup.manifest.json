@@ -13,7 +13,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["glass", "split"],
-      "default": "glass"
+      "default": "glass",
+      "looks": {
+        "glass": {
+          "title": "Banda",
+          "use": "Indicadores que se leen juntos",
+          "example": "Cuatro KPI en una banda"
+        },
+        "split": {
+          "title": "Separado",
+          "use": "Cada indicador en su propia tarjeta",
+          "example": "Separado"
+        }
+      }
     },
     {
       "name": "columns",
@@ -35,6 +47,10 @@
     {
       "title": "Cuatro KPI en una banda",
       "code": "<MetricGroup label=\"This month\" columns={4}>\n  <MetricCard variant=\"plain\" label=\"Revenue\" value=\"$128.4k\" delta={0.124} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"New customers\" value={1284} delta={0.061} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"Churn\" value=\"2.1%\" delta={-0.08} positive=\"down\" period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"NPS\" value={62} delta={0} period=\"last month\" locale=\"en-US\" />\n</MetricGroup>"
+    },
+    {
+      "title": "Separado",
+      "code": "<MetricGroup variant=\"split\" label=\"This month\" columns={4}>\n  <MetricCard variant=\"glass\" label=\"Revenue\" value=\"$128.4k\" delta={0.124} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"New customers\" value={1284} delta={0.061} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"Churn\" value=\"2.1%\" delta={-0.08} positive=\"down\" period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"NPS\" value={62} delta={0} period=\"last month\" locale=\"en-US\" />\n</MetricGroup>"
     }
   ],
   "origin": "Fila de KPI de los bloques dashboard-01 de shadcn y de las plantillas de Tremor."

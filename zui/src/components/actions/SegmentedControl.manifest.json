@@ -53,7 +53,19 @@
       "type": "enum",
       "values": ["default", "underline"],
       "default": "default",
-      "description": "`underline`: sin pista; la opción elegida lleva una barra de acento (abajo, o al inicio en vertical)."
+      "description": "`underline`: sin pista; la opción elegida lleva una barra de acento (abajo, o al inicio en vertical).",
+      "looks": {
+        "default": {
+          "title": "Con pista",
+          "use": "De dos a cinco opciones dentro de un panel",
+          "example": "Periodo, ancho completo"
+        },
+        "underline": {
+          "title": "Subrayado",
+          "use": "Cabecera de una página, sin caja",
+          "example": "Subrayado"
+        }
+      }
     },
     {
       "name": "disabled",

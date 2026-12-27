@@ -6,19 +6,64 @@
   "behavior": "dom",
   "apg": "disclosure",
   "props": [
-    { "name": "title", "type": "ReactNode", "required": true, "description": "Contenido del botón." },
-    { "name": "id", "type": "string", "description": "Id del bloque; la región lleva `<id>-content`. Sin valor, uno generado." },
-    { "name": "icon", "type": "IconName", "description": "Icono antes del título." },
-    { "name": "open", "type": "boolean", "description": "Controlado." },
-    { "name": "defaultOpen", "type": "boolean", "default": false },
-    { "name": "onOpenChange", "type": "(open: boolean) => void" },
-    { "name": "disabled", "type": "boolean", "default": false },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Contenido del botón."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "description": "Id del bloque; la región lleva `<id>-content`. Sin valor, uno generado."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "description": "Icono antes del título."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlado."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false
+    },
     {
       "name": "peek",
       "type": "number",
       "description": "Colapso parcial: alto en px que se sigue viendo plegado, con fundido. El botón va tras el texto."
     },
-    { "name": "variant", "type": "enum", "values": ["plain", "card"], "default": "plain" }
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["plain", "card"],
+      "default": "plain",
+      "looks": {
+        "plain": {
+          "title": "Sin caja",
+          "use": "Detalles dentro de un texto o una tarjeta",
+          "example": "Detalle opcional"
+        },
+        "card": {
+          "title": "Tarjeta",
+          "use": "Una sección suelta de la página",
+          "example": "Tarjeta abierta"
+        }
+      }
+    }
   ],
   "states": ["rest", "hover", "focus", "open", "disabled"],
   "tokens": ["item-radius", "row-hover", "line", "card-bg", "card-radius", "fg-muted", "fg-prose", "accent-ring", "focus-width"],

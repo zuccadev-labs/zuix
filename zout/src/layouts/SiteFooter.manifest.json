@@ -40,13 +40,47 @@
       "name": "variant",
       "type": "enum",
       "values": ["columns", "centered", "minimal"],
-      "default": "columns"
+      "default": "columns",
+      "looks": {
+        "columns": {
+          "title": "Columnas",
+          "use": "Sitio con varias secciones que enlazar",
+          "example": "Columnas"
+        },
+        "centered": {
+          "title": "Centrado",
+          "use": "Página de producto con pocos enlaces",
+          "example": "Centrado"
+        },
+        "minimal": {
+          "title": "Mínimo",
+          "use": "Aplicación o aterrizaje: una línea con lo legal",
+          "example": "Mínimo"
+        }
+      }
     },
     {
       "name": "surface",
       "type": "enum",
       "values": ["glass", "solid", "plain"],
-      "default": "glass"
+      "default": "glass",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Sobre el fondo de la marca",
+          "example": "Columnas"
+        },
+        "solid": {
+          "title": "Sólido",
+          "use": "Separa el pie de una página con mucho color",
+          "example": "Sólido"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "El pie continúa la página, sin caja",
+          "example": "Mínimo"
+        }
+      }
     },
     {
       "name": "label",
@@ -96,6 +130,14 @@
     {
       "title": "Mínimo",
       "code": "<SiteFooter\n  variant=\"minimal\"\n  surface=\"plain\"\n  brand=\"Acme\"\n  columns={[{ title: \"Links\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Blog\", href: \"/blog\" }] }]}\n  legal=\"© 2026 Acme Inc.\"\n/>"
+    },
+    {
+      "title": "Centrado",
+      "code": "<SiteFooter\n  variant=\"centered\"\n  brand=\"Acme\"\n  tagline=\"Interfaces that feel native, on any brand.\"\n  social={[\n    { label: \"Source code\", href: \"https://example.com/acme\", icon: \"code-bracket\" },\n    { label: \"Contact\", href: \"mailto:hello@example.com\", icon: \"envelope\" },\n  ]}\n  columns={[\n    { title: \"Product\", links: [{ label: \"Components\", href: \"/components\" }, { label: \"Pricing\", href: \"/pricing\" }] },\n    { title: \"Resources\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Status\", href: \"https://status.example.com\", external: true }] },\n    { title: \"Company\", links: [{ label: \"About\", href: \"/about\" }, { label: \"Careers\", href: \"/careers\" }] },\n  ]}\n  legal=\"© 2026 Acme Inc.\"\n  bottomLinks={[{ label: \"Privacy\", href: \"/privacy\" }, { label: \"Terms\", href: \"/terms\" }]}\n/>"
+    },
+    {
+      "title": "Sólido",
+      "code": "<SiteFooter\n  surface=\"solid\"\n  brand=\"Acme\"\n  tagline=\"Interfaces that feel native, on any brand.\"\n  social={[\n    { label: \"Source code\", href: \"https://example.com/acme\", icon: \"code-bracket\" },\n    { label: \"Contact\", href: \"mailto:hello@example.com\", icon: \"envelope\" },\n  ]}\n  columns={[\n    { title: \"Product\", links: [{ label: \"Components\", href: \"/components\" }, { label: \"Pricing\", href: \"/pricing\" }] },\n    { title: \"Resources\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Status\", href: \"https://status.example.com\", external: true }] },\n    { title: \"Company\", links: [{ label: \"About\", href: \"/about\" }, { label: \"Careers\", href: \"/careers\" }] },\n  ]}\n  legal=\"© 2026 Acme Inc.\"\n  bottomLinks={[{ label: \"Privacy\", href: \"/privacy\" }, { label: \"Terms\", href: \"/terms\" }]}\n/>"
     }
   ]
 }

@@ -170,6 +170,26 @@ describe("catálogo", () => {
     assert.ok(catalog.tokens.tokens.some((tk) => tk.name === "space-4" && tk.type === "length" && tk.max === 256));
   });
 
+  test("cada tipo dice cuándo usarlo y, en un bloque por preset, cuál insertar", () => {
+    const tabs = catalog.blocks.find((b) => b.type === "Tabs");
+    assert.deepEqual(
+      tabs?.variants.find((v) => v.value === "underline"),
+      {
+        prop: "variant",
+        value: "underline",
+        label: "Subrayado",
+        description: "Secciones de una página, con muchas pestañas",
+        preset: "subrayado",
+      },
+    );
+    for (const b of catalog.blocks.filter((x) => x.html === "preset"))
+      for (const v of b.variants)
+        assert.ok(
+          b.presets.some((p) => p.id === v.preset),
+          `${b.type} ${v.prop}=${String(v.value)}`,
+        );
+  });
+
   test("los presets con nodo validan y salen en HTML", () => {
     let n = 0;
     for (const b of catalog.blocks) {

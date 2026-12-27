@@ -126,6 +126,10 @@ export interface BlockVariant {
   prop: string;
   value: JsonValue;
   label: string;
+  /** Cuándo usar este tipo. */
+  description?: string;
+  /** En un bloque por preset, el que hay que insertar para tener este tipo. Sin él, se cambia la prop. */
+  preset?: string;
 }
 
 export interface CatalogBlock {

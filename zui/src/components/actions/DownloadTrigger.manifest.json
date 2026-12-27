@@ -15,13 +15,58 @@
       "type": "string | Blob | ArrayBuffer | Uint8Array | (() => … | Promise<…>)",
       "description": "Contenido; una función se llama al pulsar."
     },
-    { "name": "href", "type": "string", "description": "URL que se descarga tal cual (mismo origen, `blob:` o `data:`)." },
-    { "name": "mimeType", "type": "string", "description": "Por defecto, el de la extensión (svg, png, json, csv, txt, ics…)." },
-    { "name": "variant", "type": "enum", "values": ["primary", "secondary", "ghost"], "default": "secondary" },
-    { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md" },
-    { "name": "icon", "type": "IconName | null", "default": "\"arrow-down-tray\"" },
-    { "name": "onDownload", "type": "(blob: Blob | null) => void" },
-    { "name": "onError", "type": "(error: unknown) => void" }
+    {
+      "name": "href",
+      "type": "string",
+      "description": "URL que se descarga tal cual (mismo origen, `blob:` o `data:`)."
+    },
+    {
+      "name": "mimeType",
+      "type": "string",
+      "description": "Por defecto, el de la extensión (svg, png, json, csv, txt, ics…)."
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["primary", "secondary", "ghost"],
+      "default": "secondary",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "Descargar es la acción de la vista",
+          "example": "Principal"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "Una descarga más entre otras acciones",
+          "example": "Texto de una plantilla"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "En cada fila de una lista de archivos",
+          "example": "Fantasma"
+        }
+      }
+    },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md"
+    },
+    {
+      "name": "icon",
+      "type": "IconName | null",
+      "default": "\"arrow-down-tray\""
+    },
+    {
+      "name": "onDownload",
+      "type": "(blob: Blob | null) => void"
+    },
+    {
+      "name": "onError",
+      "type": "(error: unknown) => void"
+    }
   ],
   "states": ["rest", "hover", "focus", "loading", "disabled"],
   "tokens": ["button-radius", "control-height-md", "surface-2", "surface-3", "glass-border", "accent-ring", "focus-width"],
@@ -29,7 +74,10 @@
   "a11y": "Un button nativo con texto. Mientras genera el archivo lleva aria-busy y aria-disabled (conserva el foco) y un indicador de carga. Sin React (`@zuccadev-labs/zuix-zui/dom`): un botón con data-z-download=\"#id\" y data-file-name descarga el contenido de ese elemento (un .z-qrcode en SVG o PNG, un .z-signature, un <canvas>, o el texto de un <template> o de cualquier elemento); data-href descarga una URL; avisa con z:download { name, size, type } o z:downloaderror.",
   "behavior": "dom",
   "examples": [
-    { "title": "Texto", "code": "<DownloadTrigger fileName=\"notes.txt\" data=\"Ship on Friday.\">Download notes</DownloadTrigger>" },
+    {
+      "title": "Texto",
+      "code": "<DownloadTrigger fileName=\"notes.txt\" data=\"Ship on Friday.\">Download notes</DownloadTrigger>"
+    },
     {
       "title": "Código QR en SVG",
       "code": "<DownloadTrigger fileName=\"zuix-qr.svg\" data={() => qrcodeSvg({ value: \"https://zuccadev-labs.github.io/zuix/\" }) ?? \"\"} variant=\"ghost\">\n  Download QR\n</DownloadTrigger>"
@@ -48,6 +96,14 @@
     {
       "title": "Texto de una plantilla",
       "code": "<template id=\"release-notes\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--secondary z-download\" data-size=\"md\" data-z-download=\"#release-notes\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
+    },
+    {
+      "title": "Principal",
+      "code": "<template id=\"release-notes-primary\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--primary z-download\" data-size=\"md\" data-z-download=\"#release-notes-primary\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
+    },
+    {
+      "title": "Fantasma",
+      "code": "<template id=\"release-notes-ghost\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--ghost z-download\" data-size=\"md\" data-z-download=\"#release-notes-ghost\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
     }
   ],
   "origin": "Inspirado en el comportamiento del Download Trigger de shark-ui (MIT), sin su código."

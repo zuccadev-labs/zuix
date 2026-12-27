@@ -13,7 +13,24 @@
       "type": "enum",
       "values": ["row", "grid", "list"],
       "default": "row",
-      "description": "`list`: panel de cristal en columna con flecha delante, ↑ ↓ para recorrer y Esc para cerrar."
+      "description": "`list`: panel de cristal en columna con flecha delante, ↑ ↓ para recorrer y Esc para cerrar.",
+      "looks": {
+        "row": {
+          "title": "Fila",
+          "use": "Respuestas rápidas sobre la caja del chat",
+          "example": "Fila"
+        },
+        "grid": {
+          "title": "Rejilla",
+          "use": "Pantalla de inicio de una conversación",
+          "example": "Rejilla de inicio"
+        },
+        "list": {
+          "title": "Lista",
+          "use": "Preguntas de seguimiento, con frases largas",
+          "example": "Lista"
+        }
+      }
     },
     {
       "name": "label",
@@ -62,6 +79,14 @@
     {
       "title": "Rejilla de inicio",
       "code": "<div class=\"z-suggestions\" data-layout=\"grid\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
+    },
+    {
+      "title": "Fila",
+      "code": "<div class=\"z-suggestions\" data-layout=\"row\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
+    },
+    {
+      "title": "Lista",
+      "code": "<div class=\"z-suggestions\" data-layout=\"list\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
     }
   ],
   "origin": "Diseño propio; referencias: ChatGPT y Vercel AI Elements (Suggestion). Fundido según la guía scrollability-affordance-hints."

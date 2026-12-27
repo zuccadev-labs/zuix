@@ -31,7 +31,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["floating", "bar"],
-      "default": "floating"
+      "default": "floating",
+      "looks": {
+        "floating": {
+          "title": "Flotante",
+          "use": "Aplicación con contenido a sangre: la barra queda por encima",
+          "example": "Con enlaces"
+        },
+        "bar": {
+          "title": "Barra",
+          "use": "Aplicación con listas largas: pegada al borde y a todo el ancho",
+          "example": "Solo la actual con etiqueta"
+        }
+      }
     },
     {
       "name": "position",

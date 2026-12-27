@@ -8,7 +8,21 @@
       "name": "variant",
       "type": "enum",
       "values": ["elevated", "outlined", "filled"],
-      "default": "elevated"
+      "default": "elevated",
+      "looks": {
+        "elevated": {
+          "title": "Elevada",
+          "use": "Tarjeta suelta sobre el fondo"
+        },
+        "outlined": {
+          "title": "Contorno",
+          "use": "Muchas tarjetas juntas: una rejilla o una lista"
+        },
+        "filled": {
+          "title": "Rellena",
+          "use": "Tarjeta dentro de un panel"
+        }
+      }
     },
     {
       "name": "padding",
@@ -27,7 +41,33 @@
       "type": "enum",
       "values": ["plain", "elevated", "glass", "tinted", "neon", "metal"],
       "default": "plain",
-      "description": "Material: `elevated` opaca con elevación por capas y canto luminoso; `glass` cristal líquido; `tinted` teñida; `neon` borde y halo del tono; `metal` relleno pleno cepillado con texto claro."
+      "description": "Material: `elevated` opaca con elevación por capas y canto luminoso; `glass` cristal líquido; `tinted` teñida; `neon` borde y halo del tono; `metal` relleno pleno cepillado con texto claro.",
+      "looks": {
+        "plain": {
+          "title": "Lisa",
+          "use": "El caso normal: manda la variante"
+        },
+        "elevated": {
+          "title": "Elevada",
+          "use": "Una tarjeta que debe despegarse del resto"
+        },
+        "glass": {
+          "title": "Cristal",
+          "use": "Sobre una foto o un fondo con color"
+        },
+        "tinted": {
+          "title": "Teñida",
+          "use": "Distinguir un estado o una categoría por su tono"
+        },
+        "neon": {
+          "title": "Neón",
+          "use": "Un solo elemento promocional por vista"
+        },
+        "metal": {
+          "title": "Metal",
+          "use": "Planes, tarjetas de pago o logros"
+        }
+      }
     },
     {
       "name": "tone",

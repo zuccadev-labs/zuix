@@ -6,7 +6,13 @@
   "import": "import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText, InputGroupTextarea } from \"@zuccadev-labs/zuix-zui\"",
   "behavior": "dom",
   "props": [
-    { "name": "size", "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "InputGroup." },
+    {
+      "name": "size",
+      "type": "enum",
+      "values": ["sm", "md", "lg"],
+      "default": "md",
+      "description": "InputGroup."
+    },
     {
       "name": "invalid",
       "type": "boolean",
@@ -31,7 +37,19 @@
       "type": "enum",
       "values": ["plain", "segment"],
       "default": "plain",
-      "description": "InputGroupAddon. `segment`: tramo con fondo y separador hasta el canto (prefijos como `https://`)."
+      "description": "InputGroupAddon. `segment`: tramo con fondo y separador hasta el canto (prefijos como `https://`).",
+      "looks": {
+        "plain": {
+          "title": "Integrado",
+          "use": "Iconos, unidades y atajos",
+          "example": "Icono y atajo"
+        },
+        "segment": {
+          "title": "Tramo",
+          "use": "Texto fijo que forma parte del valor, como un dominio",
+          "example": "Prefijo y sufijo en tramo"
+        }
+      }
     },
     {
       "name": "...rest",

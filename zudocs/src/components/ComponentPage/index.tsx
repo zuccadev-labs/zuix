@@ -25,6 +25,7 @@ interface Prop {
   values?: (string | number)[];
   default?: unknown;
   description?: string;
+  looks?: Record<string, { title: string; use: string; example?: string }>;
 }
 interface ExampleData {
   title: string;
@@ -194,6 +195,7 @@ export default function ComponentPage({
   const used = new Set<string>([
     "vista-previa",
     "instalacion",
+    "tipos",
     "ejemplos",
     "api",
     "accesibilidad",
@@ -207,9 +209,11 @@ export default function ComponentPage({
     used.add(id);
     return id;
   });
+  const looks = data.props.filter((p) => p.looks);
   const toc: TocEntry[] = [
     ...(Preview ? [{ id: "vista-previa", value: "Vista previa", level: 2 }] : []),
     { id: "instalacion", value: "Instalación", level: 2 },
+    ...(looks.length ? [{ id: "tipos", value: "Tipos", level: 2 }] : []),
     ...(examples.length
       ? [{ id: "ejemplos", value: "Ejemplos", level: 2 }, ...examples.map((e, i) => ({ id: ids[i], value: escapeHtml(e.title), level: 3 }))]
       : []),
@@ -344,6 +348,45 @@ export default function ComponentPage({
               <PackageInstall packages={[data.package]} />
               {data.import ? <CodeBlock language="tsx">{data.import}</CodeBlock> : null}
             </section>
+
+            {looks.length ? (
+              <section className="zd-section" aria-labelledby="tipos">
+                <Heading as="h2" id="tipos">
+                  Tipos
+                </Heading>
+                {looks.map((p) => (
+                  // biome-ignore lint/a11y/noNoninteractiveTabindex: región desplazable en pantallas estrechas
+                  <div key={p.name} className="zd-table" role="region" aria-label={`Tipos de ${data.name}: ${p.name}`} tabIndex={0}>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Tipo</th>
+                          <th scope="col">Cuándo usarlo</th>
+                          <th scope="col">
+                            <code>{p.name}</code>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(p.looks ?? {}).map(([value, look]) => {
+                          const at = examples.findIndex((e) => e.title === look.example);
+                          return (
+                            <tr key={value}>
+                              <td>{at < 0 ? look.title : <a href={`#${ids[at]}`}>{look.title}</a>}</td>
+                              <td>{look.use}</td>
+                              <td>
+                                <code>{value}</code>
+                                {value === p.default ? " (por defecto)" : ""}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ))}
+              </section>
+            ) : null}
 
             {examples.length ? (
               <section className="zd-section" aria-labelledby="ejemplos">

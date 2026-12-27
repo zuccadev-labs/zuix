@@ -33,7 +33,44 @@
       "type": "enum",
       "values": ["strip", "multi-browse", "uncontained", "hero", "hero-center", "fullscreen", "stack"],
       "default": "strip",
-      "description": "Cómo se reparte el espacio: tira, layouts de Material 3 (multi-browse y hero con máscaras por keylines, uncontained, pantalla completa) o mazo de tarjetas apiladas que se descartan deslizando."
+      "description": "Cómo se reparte el espacio: tira, layouts de Material 3 (multi-browse y hero con máscaras por keylines, uncontained, pantalla completa) o mazo de tarjetas apiladas que se descartan deslizando.",
+      "looks": {
+        "strip": {
+          "title": "Tira",
+          "use": "Tarjetas del mismo ancho, una al centro",
+          "example": "Lente con bucle: un hijo por slide; zui/dom monta la tira, las flechas y el contador"
+        },
+        "multi-browse": {
+          "title": "Exploración",
+          "use": "Álbumes o fotos: una grande y las siguientes asomando",
+          "example": "Multi-browse de Material 3: máscaras por keylines sobre el desplazamiento nativo"
+        },
+        "uncontained": {
+          "title": "Sin contener",
+          "use": "Tarjetas con texto que no deben recortarse",
+          "example": "Sin contener"
+        },
+        "hero": {
+          "title": "Destacado",
+          "use": "Una pieza protagonista con la siguiente a la vista",
+          "example": "Destacado"
+        },
+        "hero-center": {
+          "title": "Destacado al centro",
+          "use": "Como el destacado, con vecinas a los dos lados",
+          "example": "Destacado al centro"
+        },
+        "fullscreen": {
+          "title": "Pantalla completa",
+          "use": "Historias o portada con foto y fundido",
+          "example": "Pantalla completa"
+        },
+        "stack": {
+          "title": "Mazo",
+          "use": "Pasos o tarjetas que se descartan una a una",
+          "example": "Mazo de tarjetas que se descartan deslizando"
+        }
+      }
     },
     {
       "name": "slidesPerMove",
@@ -378,6 +415,22 @@
     {
       "title": "Rueda (cilindro vertical)",
       "code": "<div id=\"wheel\" class=\"z-carousel\" data-z-carousel data-effect=\"wheel\" data-indicators=\"none\" aria-label=\"Hour\">\n  <div class=\"z-carousel__slide\">00:00</div>\n  <div class=\"z-carousel__slide\">02:00</div>\n  <div class=\"z-carousel__slide\">04:00</div>\n  <div class=\"z-carousel__slide\">06:00</div>\n  <div class=\"z-carousel__slide\">08:00</div>\n  <div class=\"z-carousel__slide\">10:00</div>\n  <div class=\"z-carousel__slide\">12:00</div>\n  <div class=\"z-carousel__slide\">14:00</div>\n  <div class=\"z-carousel__slide\">16:00</div>\n  <div class=\"z-carousel__slide\">18:00</div>\n  <div class=\"z-carousel__slide\">20:00</div>\n  <div class=\"z-carousel__slide\">22:00</div>\n</div>"
+    },
+    {
+      "title": "Sin contener",
+      "code": "<div id=\"uncontained\" class=\"z-carousel\" data-z-carousel data-layout=\"uncontained\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "title": "Destacado",
+      "code": "<div id=\"hero\" class=\"z-carousel\" data-z-carousel data-layout=\"hero\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "title": "Destacado al centro",
+      "code": "<div id=\"hero-center\" class=\"z-carousel\" data-z-carousel data-layout=\"hero-center\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+      "title": "Pantalla completa",
+      "code": "<div id=\"fullscreen\" class=\"z-carousel\" data-z-carousel data-layout=\"fullscreen\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
     }
   ]
 }

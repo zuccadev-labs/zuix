@@ -38,7 +38,19 @@
       "name": "layout",
       "type": "enum",
       "values": ["stacked", "inline"],
-      "default": "stacked"
+      "default": "stacked",
+      "looks": {
+        "stacked": {
+          "title": "Apilado",
+          "use": "Formularios y móvil",
+          "example": "Con ayuda"
+        },
+        "inline": {
+          "title": "En línea",
+          "use": "Ajustes: etiqueta a un lado y control al otro",
+          "example": "En línea"
+        }
+      }
     },
     {
       "name": "labelPlacement",

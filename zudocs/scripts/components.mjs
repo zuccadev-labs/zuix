@@ -190,6 +190,14 @@ export function componentMarkdown(c, { href = (p) => p } = {}) {
   lines.push(`Paquete: \`${c.package}\` · Grupo: ${GROUPS[c.group]?.label ?? c.group} · ${behaviorLabel(c.behavior)}`, "");
   lines.push("## Instalación", "", "```bash", `pnpm add ${c.package}`, "```", "");
   if (c.import) lines.push("```tsx", c.import, "```", "");
+  const looks = c.props.filter((p) => p.looks);
+  if (looks.length) lines.push("## Tipos", "");
+  for (const p of looks) {
+    lines.push(`| Tipo | Cuándo usarlo | \`${p.name}\` |`, "|---|---|---|");
+    for (const [value, look] of Object.entries(p.looks))
+      lines.push(`| ${cell(look.title)} | ${cell(look.use)} | \`${value}\`${value === p.default ? " (por defecto)" : ""} |`);
+    lines.push("");
+  }
   if (c.examples.length || c.htmlOnly.length) {
     lines.push("## Ejemplos", "");
     for (const e of c.examples) {

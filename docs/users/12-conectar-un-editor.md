@@ -48,13 +48,14 @@ Cada bloque trae:
 | `props` | JSON Schema del objeto de props, con `default` y el control sugerido en `x-control`: `text`, `number`, `select`, `token-color`, `icon`, `switch`, `image`, `link` o `json` |
 | `children`, `slots` | Qué admite cada hueco: categorías (`flow`, `phrasing`, `interactive`, `heading`, `sectioning`), tipos, texto y máximo |
 | `parents` | Dentro de qué tipos puede ir (`ListItem` solo en `List`) |
-| `variants`, `presets` | Variantes de sus props de intención y presets sacados de los ejemplos del manifiesto, ya como nodos |
+| `variants` | Tipos del bloque para el selector: `label` (nombre), `description` (cuándo usarlo), y `prop` y `value` que lo eligen. En un bloque `preset` trae además `preset`, el que hay que insertar para tener ese tipo |
+| `presets` | Sacados de los ejemplos del manifiesto, ya como nodos |
 | `events` | Props de evento del binding y su evento `z:*` del modo DOM cuando lo hay |
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 294 bloques: 36 se serializan desde sus props (los del conector, los de contenido de zui y los de
-maquetación de zout), 234 por preset y 24 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 351 bloques: 36 se serializan desde sus props (los del conector, los de contenido de zui y los de
+maquetación de zout), 289 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Bloques del conector

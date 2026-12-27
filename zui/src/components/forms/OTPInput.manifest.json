@@ -91,7 +91,24 @@
       "type": "enum",
       "values": ["default", "matrix", "glass"],
       "default": "default",
-      "description": "`matrix`: cada casilla es una matriz de 5×7 puntos; el carácter se enciende siguiendo su trazo y `verified` reúne los puntos en un check. `glass`: casillas de cristal (fondo translúcido con desenfoque) con movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con un cursor propio, entrada de cada carácter (escalonada al pegar) y un barrido de luz al completar."
+      "description": "`matrix`: cada casilla es una matriz de 5×7 puntos; el carácter se enciende siguiendo su trazo y `verified` reúne los puntos en un check. `glass`: casillas de cristal (fondo translúcido con desenfoque) con movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con un cursor propio, entrada de cada carácter (escalonada al pegar) y un barrido de luz al completar.",
+      "looks": {
+        "default": {
+          "title": "Casillas",
+          "use": "El caso normal",
+          "example": "Seis dígitos"
+        },
+        "matrix": {
+          "title": "Matriz",
+          "use": "Pantalla de acceso con carácter técnico",
+          "example": "Matriz de puntos con verificación"
+        },
+        "glass": {
+          "title": "Cristal",
+          "use": "Sobre una foto o el fondo de la marca",
+          "example": "Cristal con verificación"
+        }
+      }
     },
     {
       "name": "status",

@@ -12,7 +12,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["month", "week"],
-      "default": "month"
+      "default": "month",
+      "looks": {
+        "month": {
+          "title": "Mes",
+          "use": "Ver la racha con perspectiva",
+          "example": "Racha del mes"
+        },
+        "week": {
+          "title": "Semana",
+          "use": "Resumen en una tarjeta o en el móvil",
+          "example": "Semana"
+        }
+      }
     },
     {
       "name": "subtitle",
@@ -81,6 +93,10 @@
     {
       "title": "Racha del mes",
       "code": "<div class=\"z-habit\" id=\"reading-habit\" data-subtitle=\"Read 20 minutes\" data-today=\"2026-11-19\" data-locale=\"en-GB\" data-week-start=\"1\">\n  <script type=\"application/json\" data-props>{ \"states\": { \"2026-11-12\": \"done\", \"2026-11-13\": \"done\", \"2026-11-14\": \"missed\", \"2026-11-15\": \"rest\", \"2026-11-16\": \"done\", \"2026-11-17\": \"done\", \"2026-11-18\": \"done\", \"2026-11-19\": { \"progress\": 60 } } }</script>\n</div>"
+    },
+    {
+      "title": "Semana",
+      "code": "<div class=\"z-habit\" data-variant=\"week\" id=\"reading-habit-week\" data-subtitle=\"Read 20 minutes\" data-today=\"2026-11-19\" data-locale=\"en-GB\" data-week-start=\"1\">\n  <script type=\"application/json\" data-props>{ \"states\": { \"2026-11-12\": \"done\", \"2026-11-13\": \"done\", \"2026-11-14\": \"missed\", \"2026-11-15\": \"rest\", \"2026-11-16\": \"done\", \"2026-11-17\": \"done\", \"2026-11-18\": \"done\", \"2026-11-19\": { \"progress\": 60 } } }</script>\n</div>"
     }
   ],
   "origin": "Diseño propio para la agenda; referencias: Duolingo y Streaks."

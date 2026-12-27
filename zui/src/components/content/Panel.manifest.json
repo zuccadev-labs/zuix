@@ -15,7 +15,17 @@
       "type": "enum",
       "values": ["glass", "solid"],
       "default": "glass",
-      "description": "`glass` para cromo; `solid` para texto denso."
+      "description": "`glass` para cromo; `solid` para texto denso.",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Panel sobre el fondo de la marca"
+        },
+        "solid": {
+          "title": "Sólido",
+          "use": "Panel con tablas o mucho texto"
+        }
+      }
     },
     {
       "name": "title",

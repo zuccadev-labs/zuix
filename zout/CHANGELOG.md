@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Los tipos de `Shell`, `AppBar`, `Navbar`, `SiteFooter`, `AuthLayout`, `BottomNavigation` y `AdaptiveToolbar` llevan en
+  `manifest.json` nombre, cuándo usarlos y su ejemplo (`looks`).
+
 ## [0.6.4] - 2026-12-26
 
 ### Corregido

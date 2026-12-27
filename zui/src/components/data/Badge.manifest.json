@@ -14,7 +14,21 @@
       "name": "variant",
       "type": "enum",
       "values": ["soft", "solid", "outline"],
-      "default": "soft"
+      "default": "soft",
+      "looks": {
+        "soft": {
+          "title": "Suave",
+          "use": "Estados en tablas y tarjetas"
+        },
+        "solid": {
+          "title": "Sólida",
+          "use": "Un aviso que tiene que verse"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Etiquetas neutras, como una versión"
+        }
+      }
     },
     {
       "name": "size",

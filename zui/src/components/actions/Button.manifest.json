@@ -9,7 +9,41 @@
       "type": "enum",
       "values": ["primary", "secondary", "tonal", "outline", "ghost", "link", "danger", "glass"],
       "default": "secondary",
-      "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`). `glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
+      "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`). `glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada.",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "La acción que esperas: una por vista"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "El resto de acciones junto a la principal"
+        },
+        "tonal": {
+          "title": "Tonal",
+          "use": "Acción destacada que no compite con la principal"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Acción neutra sobre un fondo de color o una imagen"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Acciones repetidas en barras, tablas y tarjetas"
+        },
+        "link": {
+          "title": "Enlace",
+          "use": "Acción menor dentro de un texto"
+        },
+        "danger": {
+          "title": "Peligro",
+          "use": "Borrar o algo que no se puede deshacer"
+        },
+        "glass": {
+          "title": "Cristal",
+          "use": "Sobre fotos o vídeo"
+        }
+      }
     },
     {
       "name": "size",

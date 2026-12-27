@@ -46,7 +46,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["soft", "plain"],
-      "default": "soft"
+      "default": "soft",
+      "looks": {
+        "soft": {
+          "title": "Suave",
+          "use": "Variación junto a una cifra grande",
+          "example": "Ventas que suben"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "Dentro de una tabla o de una frase",
+          "example": "Sin fondo"
+        }
+      }
     },
     {
       "name": "locale",
@@ -85,6 +97,10 @@
     {
       "title": "Sin cambio",
       "code": "<DeltaBadge value={50} previous={50} size=\"sm\" />"
+    },
+    {
+      "title": "Sin fondo",
+      "code": "<DeltaBadge variant=\"plain\" value={128400} previous={114200} period=\"last month\" locale=\"en-US\" />"
     }
   ],
   "origin": "BadgeDelta de Tremor; el sentido de la variación (`positive`) como en Statistic de Ant Design Pro."

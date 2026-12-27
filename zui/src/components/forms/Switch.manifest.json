@@ -72,7 +72,19 @@
       "type": "enum",
       "values": ["default", "card"],
       "default": "default",
-      "description": "`card`: etiqueta y descripción al inicio y el interruptor al final, en un recuadro."
+      "description": "`card`: etiqueta y descripción al inicio y el interruptor al final, en un recuadro.",
+      "looks": {
+        "default": {
+          "title": "Sencillo",
+          "use": "Ajustes en una lista",
+          "example": "Con etiqueta"
+        },
+        "card": {
+          "title": "Tarjeta",
+          "use": "Un ajuste importante que necesita explicación",
+          "example": "Tarjeta con descripción"
+        }
+      }
     }
   ],
   "states": ["rest", "hover", "focus", "active", "checked", "disabled"],

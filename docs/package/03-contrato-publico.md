@@ -23,7 +23,7 @@ Escribí este documento para obligarme: antes de fusionar un cambio miro esta ta
 | Eventos | `@zuccadev-labs/zuix-zui/dom`, `@zuccadev-labs/zuix-zout/dom` | `z:open`, `z:close`, `z:change`, `z:select`, `z:sort`, `z:input`, `z:add`, `z:resize`, `z:modechange` y su `detail` |
 | Nombres de icono | `zicon/manifest.json`, tipo `IconName` | `bell`, `magnifying-glass`; identificadores del sprite `#bell`, `#bell-solid` |
 | Elemento `<z-icon>` | `@zuccadev-labs/zuix-zicon/element` | Atributos `name`, `variant`, `size`, `label` |
-| Componentes y props | `props` de cada componente en `manifest.json`, tipos `*Props` | `Button`, `ButtonProps` |
+| Componentes y props | `props` de cada componente en `manifest.json` (con `looks`: `title`, `use` y `example` de cada tipo), tipos `*Props` | `Button`, `ButtonProps` |
 | Funciones | Lo exportado por cada entrada | `init`, `use`, `destroy`, `hydrate`, `toast`, `confirm`, `registerIcons`, `iconSvg`, `iconElement`, `cx`, y los módulos de familia de `zui/dom` (`datesModule`, `agendaModule`…) |
 | Política de Trusted Types | `@zuccadev-labs/zuix-zui/dom` | El nombre `zuix-zui` |
 | Conector de editores | `@zuccadev-labs/zuix-zui/editor`, `editor/catalog.schema.json`, `editor/document.schema.json` | La forma del catálogo y del documento (cada una con su `schemaVersion`), los mensajes del puente (`PROTOCOL_VERSION`), los tipos de bloque, los campos de `adaptive` y los códigos de `validateDocument` |

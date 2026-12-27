@@ -31,7 +31,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["primary", "secondary", "ghost"],
-      "default": "primary"
+      "default": "primary",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "La acción de la vista, con alternativas",
+          "example": "Publicar"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "Acción con alternativas junto a una principal",
+          "example": "Secundario"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Dentro de una barra de herramientas",
+          "example": "Fantasma"
+        }
+      }
     },
     {
       "name": "size",
@@ -58,6 +75,14 @@
     {
       "title": "Publicar",
       "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"primary\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--primary z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--primary z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
+    },
+    {
+      "title": "Secundario",
+      "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"secondary\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--secondary z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--secondary z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more-secondary\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more-secondary\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
+    },
+    {
+      "title": "Fantasma",
+      "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"ghost\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--ghost z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--ghost z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more-ghost\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more-ghost\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
     }
   ],
   "origin": "Split button de Material 3 Expressive y SplitButton de Fluent UI."

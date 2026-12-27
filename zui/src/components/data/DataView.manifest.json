@@ -27,7 +27,19 @@
       "name": "layout",
       "type": "enum",
       "values": ["list", "grid"],
-      "description": "Controlado."
+      "description": "Controlado.",
+      "looks": {
+        "list": {
+          "title": "Lista",
+          "use": "Comparar datos fila a fila",
+          "example": "Lista"
+        },
+        "grid": {
+          "title": "Rejilla",
+          "use": "Reconocer cada elemento por su imagen",
+          "example": "Proyectos en lista o rejilla"
+        }
+      }
     },
     {
       "name": "defaultLayout",
@@ -83,6 +95,10 @@
     {
       "title": "Proyectos en lista o rejilla",
       "code": "<DataView label=\"Projects\" defaultLayout=\"grid\" min={180} items={[{ id: \"atlas\", name: \"Atlas\" }, { id: \"borealis\", name: \"Borealis\" }, { id: \"cirrus\", name: \"Cirrus\" }]} renderItem={(p) => <Card padding=\"sm\">{p.name}</Card>} />"
+    },
+    {
+      "title": "Lista",
+      "code": "<DataView layout=\"list\" label=\"Projects\" defaultLayout=\"grid\" min={180} items={[{ id: \"atlas\", name: \"Atlas\" }, { id: \"borealis\", name: \"Borealis\" }, { id: \"cirrus\", name: \"Cirrus\" }]} renderItem={(p) => <Card padding=\"sm\">{p.name}</Card>} />"
     }
   ],
   "origin": "Nuevo. Referencias: el DataView de PrimeReact y los conmutadores lista/rejilla de los gestores de archivos."

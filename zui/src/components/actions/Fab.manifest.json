@@ -35,7 +35,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["primary", "secondary", "surface"],
-      "default": "primary"
+      "default": "primary",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "La acción de la pantalla: crear o redactar",
+          "example": "Principal"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "Acción frecuente sin tanto peso",
+          "example": "Secundario"
+        },
+        "surface": {
+          "title": "Superficie",
+          "use": "Sobre un mapa o una imagen con mucho color",
+          "example": "Superficie"
+        }
+      }
     },
     {
       "name": "position",
@@ -77,6 +94,18 @@
     {
       "title": "Extendido en tres tallas",
       "code": "<div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 16, alignItems: \"center\" }}>\n  <Fab icon=\"pencil\" label=\"Compose\" extended size=\"sm\" />\n  <Fab icon=\"pencil\" label=\"Compose\" extended />\n  <Fab icon=\"pencil\" label=\"Compose\" extended size=\"lg\" />\n</div>"
+    },
+    {
+      "title": "Principal",
+      "code": "<Fab icon=\"pencil\" label=\"Compose\" />"
+    },
+    {
+      "title": "Secundario",
+      "code": "<Fab variant=\"secondary\" icon=\"pencil\" label=\"Compose\" />"
+    },
+    {
+      "title": "Superficie",
+      "code": "<Fab variant=\"surface\" icon=\"pencil\" label=\"Compose\" />"
     }
   ],
   "origin": "FAB, medium/large FAB y extended FAB de Material 3; FloatButton de Ant Design."
