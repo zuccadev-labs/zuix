@@ -26,15 +26,18 @@
       "looks": {
         "ring": {
           "title": "Anillo",
-          "use": "El caso normal"
+          "use": "El caso normal",
+          "example": "Básico"
         },
         "dots": {
           "title": "Puntos",
-          "use": "Alguien escribe o responde"
+          "use": "Alguien escribe o responde",
+          "example": "Puntos y barras"
         },
         "bars": {
           "title": "Barras",
-          "use": "Audio o actividad en curso"
+          "use": "Audio o actividad en curso",
+          "example": "Puntos y barras"
         }
       }
     },

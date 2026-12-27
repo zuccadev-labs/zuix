@@ -19,15 +19,18 @@
       "looks": {
         "soft": {
           "title": "Suave",
-          "use": "El caso normal en documentación y ayuda"
+          "use": "El caso normal en documentación y ayuda",
+          "example": "Consejo"
         },
         "solid": {
           "title": "Sólido",
-          "use": "Una sola advertencia que no se puede pasar por alto"
+          "use": "Una sola advertencia que no se puede pasar por alto",
+          "example": "Sólido"
         },
         "outline": {
           "title": "Contorno",
-          "use": "Notas frecuentes, para que no llenen la página de color"
+          "use": "Notas frecuentes, para que no llenen la página de color",
+          "example": "Contorno"
         }
       }
     },

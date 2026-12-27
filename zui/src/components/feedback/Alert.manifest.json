@@ -19,15 +19,18 @@
       "looks": {
         "soft": {
           "title": "Suave",
-          "use": "El caso normal: el resultado de una acción junto a lo que la provocó"
+          "use": "El caso normal: el resultado de una acción junto a lo que la provocó",
+          "example": "Éxito"
         },
         "solid": {
           "title": "Sólido",
-          "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido"
+          "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido",
+          "example": "Sólido"
         },
         "outline": {
           "title": "Contorno",
-          "use": "Dentro de una tarjeta o un panel con color propio"
+          "use": "Dentro de una tarjeta o un panel con color propio",
+          "example": "Contorno"
         }
       }
     },

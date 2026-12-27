@@ -18,15 +18,18 @@
       "looks": {
         "soft": {
           "title": "Suave",
-          "use": "Estados en tablas y tarjetas"
+          "use": "Estados en tablas y tarjetas",
+          "example": "Estado"
         },
         "solid": {
           "title": "Sólida",
-          "use": "Un aviso que tiene que verse"
+          "use": "Un aviso que tiene que verse",
+          "example": "Sólido con icono"
         },
         "outline": {
           "title": "Contorno",
-          "use": "Etiquetas neutras, como una versión"
+          "use": "Etiquetas neutras, como una versión",
+          "example": "Contorno pequeño"
         }
       }
     },

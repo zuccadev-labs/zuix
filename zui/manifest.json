@@ -9986,15 +9986,18 @@
      "looks": {
       "soft": {
        "title": "Suave",
-       "use": "El caso normal en documentación y ayuda"
+       "use": "El caso normal en documentación y ayuda",
+       "example": "Consejo"
       },
       "solid": {
        "title": "Sólido",
-       "use": "Una sola advertencia que no se puede pasar por alto"
+       "use": "Una sola advertencia que no se puede pasar por alto",
+       "example": "Sólido"
       },
       "outline": {
        "title": "Contorno",
-       "use": "Notas frecuentes, para que no llenen la página de color"
+       "use": "Notas frecuentes, para que no llenen la página de color",
+       "example": "Contorno"
       }
      }
     },
@@ -11631,11 +11634,13 @@
      "looks": {
       "glass": {
        "title": "Cristal",
-       "use": "Panel sobre el fondo de la marca"
+       "use": "Panel sobre el fondo de la marca",
+       "example": "Con título y acciones"
       },
       "solid": {
        "title": "Sólido",
-       "use": "Panel con tablas o mucho texto"
+       "use": "Panel con tablas o mucho texto",
+       "example": "Lateral opaco"
       }
      }
     },
@@ -14449,15 +14454,18 @@
      "looks": {
       "soft": {
        "title": "Suave",
-       "use": "Estados en tablas y tarjetas"
+       "use": "Estados en tablas y tarjetas",
+       "example": "Estado"
       },
       "solid": {
        "title": "Sólida",
-       "use": "Un aviso que tiene que verse"
+       "use": "Un aviso que tiene que verse",
+       "example": "Sólido con icono"
       },
       "outline": {
        "title": "Contorno",
-       "use": "Etiquetas neutras, como una versión"
+       "use": "Etiquetas neutras, como una versión",
+       "example": "Contorno pequeño"
       }
      }
     },
@@ -18502,15 +18510,18 @@
      "looks": {
       "soft": {
        "title": "Suave",
-       "use": "El caso normal: el resultado de una acción junto a lo que la provocó"
+       "use": "El caso normal: el resultado de una acción junto a lo que la provocó",
+       "example": "Éxito"
       },
       "solid": {
        "title": "Sólido",
-       "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido"
+       "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido",
+       "example": "Sólido"
       },
       "outline": {
        "title": "Contorno",
-       "use": "Dentro de una tarjeta o un panel con color propio"
+       "use": "Dentro de una tarjeta o un panel con color propio",
+       "example": "Contorno"
       }
      }
     },
@@ -19791,15 +19802,18 @@
      "looks": {
       "ring": {
        "title": "Anillo",
-       "use": "El caso normal"
+       "use": "El caso normal",
+       "example": "Básico"
       },
       "dots": {
        "title": "Puntos",
-       "use": "Alguien escribe o responde"
+       "use": "Alguien escribe o responde",
+       "example": "Puntos y barras"
       },
       "bars": {
        "title": "Barras",
-       "use": "Audio o actividad en curso"
+       "use": "Audio o actividad en curso",
+       "example": "Puntos y barras"
       }
      }
     },
