@@ -635,6 +635,18 @@ describe("marca", () => {
     for (const name of catalog.tokens.brands) assert.ok(checkContrast(catalog.tokens.brandFiles[name] as never, catalog.tokens).ok, name);
   });
 
+  test("mide también los acentos con nombre y vuelve a medir tras un cambio", () => {
+    const from = structuredClone(catalog.tokens.brandFiles.zuccadev) as { accents?: unknown };
+    from.accents = { app: { dark: "#22C55E", light: "#15803D" } };
+    const report = createBrandEditor(catalog.tokens, from as never).contrast();
+    assert.equal(report.ok, false);
+    assert.ok(report.failures.every((f) => f.accent === "app" && f.theme === "dark"));
+    from.accents = { app: { dark: "#22C55E", light: "#15803D", solid: { dark: "#15803D" } } };
+    assert.ok(createBrandEditor(catalog.tokens, from as never).contrast().ok);
+    from.accents = { app: { dark: "hsl(0 0% 50%)", light: "#15803D" } };
+    assert.throws(() => createBrandEditor(catalog.tokens, from as never).contrast(), /acento "app"/);
+  });
+
   test("leer, escribir con tipo y rango, CSS en vivo, contraste y exportar", () => {
     const brand = createBrandEditor(catalog.tokens);
     assert.ok(brand.get("accent", "dark"));
