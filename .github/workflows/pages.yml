@@ -103,8 +103,8 @@ jobs:
     timeout-minutes: 10
     # Los dos permisos que pide actions/deploy-pages: escribir en Pages y un token OIDC que prueba el origen.
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Crear el despliegue en GitHub Pages.
+      id-token: write # OIDC: prueba a Pages que el artefacto sale de este flujo.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
