@@ -1,0 +1,2 @@
+/* Solo las primitivas de maquetación de zout. Sustituye a su hoja entera; va después de tokens.css y de las hojas de zui. */
+@import "@zuccadev-labs/zuix-zout/styles/layout.css";

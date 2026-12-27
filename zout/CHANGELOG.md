@@ -7,6 +7,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- Hojas por familia: `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css` y
+  `./styles/adaptive.css`. Se cargan solo las que hagan falta, en cualquier orden. `./styles.css` sigue siendo la hoja entera
+  y se ve igual.
 - Los tipos de `Shell`, `AppBar`, `Navbar`, `SiteFooter`, `AuthLayout`, `BottomNavigation` y `AdaptiveToolbar` llevan en
   `manifest.json` nombre, cuándo usarlos y su ejemplo (`looks`).
 

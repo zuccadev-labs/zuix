@@ -183,6 +183,11 @@
     "./styles.css": "./styles.css",
     "./styles.compat.css": "./styles.compat.css",
     "./styles/components/*": "./styles/components/*",
+    "./styles/shell.css": "./styles-shell.css",
+    "./styles/layout.css": "./styles-layout.css",
+    "./styles/pages.css": "./styles-pages.css",
+    "./styles/site.css": "./styles-site.css",
+    "./styles/adaptive.css": "./styles-adaptive.css",
     "./zui/locales/en": {
       "types": "./zui-locales-en.d.ts",
       "default": "./zui-locales-en.js"

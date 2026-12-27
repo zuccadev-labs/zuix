@@ -54,6 +54,9 @@ import { Shell, Sidebar, SidebarSection, Page, PageHeader, Grid } from "@zuccade
 </Shell>
 ```
 
+Si solo usas parte de `zout`, carga [las hojas de su familia](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)
+en lugar de `styles.css`.
+
 El `Shell` ocupa el alto de su contenedor (`height: 100%`) y no lo calcula él. Si el contenedor no tiene un alto
 fijado, el `Shell` crece con su contenido: se desplaza el documento entero en lugar del área principal, y la
 `Sidebar` se estira hasta el alto de la tabla más larga. En una app de pantalla completa, da alto a toda la cadena,

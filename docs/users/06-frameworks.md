@@ -137,6 +137,28 @@ import "@zuccadev-labs/zuix/styles/components/button.css";
 import "@zuccadev-labs/zuix/styles/components/date-picker.css";
 ```
 
+`zout` se reparte en cinco hojas por familia:
+
+| Hoja | Qué lleva |
+|---|---|
+| `@zuccadev-labs/zuix-zout/styles/shell.css` | `Shell`, `Rail`, `Sidebar`, `SidePanel`, `SplitPane`, `PaneLayout`, `PaneHeader`, `TabStrip`, `TitleBar`, `FloatingPanel`, `ResizeHandle` |
+| `@zuccadev-labs/zuix-zout/styles/layout.css` | `Stack`, `Inline`, `Grid`, `Container`, `Page`, `PageHeader`, `Section`, `Float` |
+| `@zuccadev-labs/zuix-zout/styles/pages.css` | `AppBar` y los layouts de página: `DashboardLayout`, `SettingsLayout`, `AuthLayout`, `ProfileLayout`, `DocsLayout`, `LandingLayout`, `KanbanLayout`, `MailLayout`, `ChatLayout` |
+| `@zuccadev-labs/zuix-zout/styles/site.css` | `Navbar`, `NavigationMenu`, `BottomNavigation`, `SiteFooter`, `SkipLink` |
+| `@zuccadev-labs/zuix-zout/styles/adaptive.css` | `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`, `AdaptiveTable`, `AdaptiveToolbar` |
+
+```js
+import "@zuccadev-labs/zuix-tokens/tokens.css";
+import "@zuccadev-labs/zuix-zui/styles.css";
+import "@zuccadev-labs/zuix-zout/styles/shell.css";
+import "@zuccadev-labs/zuix-zout/styles/layout.css";
+```
+
+Van después de las de `zui`. Entre ellas el orden da igual: cada una declara el mismo orden de capas. No se importan unas a
+otras: si metes un `Page` dentro de un `Shell`, carga las dos. En el paraguas son `@zuccadev-labs/zuix/styles/shell.css`,
+`@zuccadev-labs/zuix/styles/layout.css`, `@zuccadev-labs/zuix/styles/pages.css`, `@zuccadev-labs/zuix/styles/site.css` y
+`@zuccadev-labs/zuix/styles/adaptive.css`.
+
 Las hojas por componente no tienen fuente propia: `pnpm dist` las genera regla a regla a partir de las hojas por
 familia, y cada regla va a la hoja del componente cuya clase nombra (el manifiesto dice qué clases son de quién).
 Algunas piezas que pintan varios componentes sin un dueño claro tienen una hoja compartida con el nombre del
