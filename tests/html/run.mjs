@@ -215,7 +215,14 @@ for (const browserName of wanted) {
     if (!cond) throw new Error(msg);
   };
   const card = (name) => page.locator(`[data-component="${name}"]`);
-  const settle = () => page.waitForTimeout(350);
+  // 350 ms y, si la máquina va lenta, lo que falte para que acaben las animaciones cortas: medir a media entrada fallaba.
+  const settle = async () => {
+    await page.waitForTimeout(350);
+    await page.evaluate(() => {
+      const short = document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().endTime <= 1000);
+      return Promise.race([Promise.allSettled(short.map((a) => a.finished)), new Promise((r) => setTimeout(r, 2000))]).then(() => {});
+    });
+  };
 
   // Un archivo de casos que se cuelga o falla fuera de un caso (el motor deja de responder y a veces arrastra al proceso entero: en la CI, WebKit
   // ha parado la máquina minutos) se diagnostica, el navegador se relanza y el archivo se repite una vez, con aviso.
