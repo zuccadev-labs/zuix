@@ -51,6 +51,32 @@ export default async function ({ page, test, ok }) {
   const active = (root) => root.locator(".z-carousel__slide[data-active]").first().getAttribute("data-index");
   const live = (root) => root.locator(".z-carousel__live").textContent();
 
+  await test("Sin React: con «reducir movimiento», las tarjetas de multi-browse no se montan al cargar", async () => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    try {
+      const box = await inject(html("Carousel", "Multi-browse"));
+      const root = box.locator(".z-carousel");
+      await until(async () => (await root.getAttribute("data-mode")) === "snap", "modo nativo");
+      const gaps = () =>
+        root.locator(".z-carousel__face").evaluateAll((faces) => {
+          const seen = faces.map((face) => {
+            const { left, right } = face.getBoundingClientRect();
+            const inset = Number.parseFloat(getComputedStyle(face.parentElement).getPropertyValue("--z-kl-inset")) || 0;
+            return [left + inset, right - inset];
+          });
+          return seen.slice(1, 3).map(([start], i) => Math.round(start - seen[i][1]));
+        });
+      await page.waitForTimeout(400);
+      const got = await gaps();
+      ok(
+        got.every((gap) => gap >= 7 && gap <= 9),
+        `separación entre las tres primeras: ${got.join(", ")} px`,
+      );
+    } finally {
+      await page.emulateMedia({ reducedMotion: null });
+    }
+  });
+
   await test("Sin React: Prisma da la vuelta sin réplicas (order), anuncia tras asentarse y el punto progress crece", async () => {
     const box = await inject(html("Carousel", "Prisma"));
     const root = box.locator(".z-carousel");

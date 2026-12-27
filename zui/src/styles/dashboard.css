@@ -300,6 +300,24 @@
     background: color-mix(in srgb, currentColor 22%, transparent);
     color: inherit;
   }
+  /* Sin fondo: aclarar el acento bajo un texto pequeño lo deja por debajo de 4,5:1. */
+  .z-metric[data-variant="solid"] .z-delta {
+    padding-inline: 0;
+    background: none;
+    color: inherit;
+  }
+  .z-metric[data-variant="solid"] .z-sparkline {
+    --z-chart-c: var(--z-fg-on-accent);
+  }
+  .z-metric[data-variant="solid"] :is(.z-progress-goal__label, .z-progress-goal__amount, .z-progress-goal__status, .z-progress-goal__pace) {
+    color: inherit;
+  }
+  .z-metric[data-variant="solid"] .z-progress-goal__track {
+    background: color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .z-metric[data-variant="solid"] :is(.z-progress-goal__fill, .z-progress-goal__expected) {
+    background: currentColor;
+  }
 
   /* ---- MetricGroup (fila de KPI) ---- */
   .z-metric-group {
