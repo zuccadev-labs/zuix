@@ -7,6 +7,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- Entradas `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css` y `./styles/adaptive.css`: las
+  hojas por familia de `@zuccadev-labs/zuix-zout`.
 - Entrada `./brand` (`compileBrand`) y comando `zuix-brand`, los de `@zuccadev-labs/zuix-tokens`.
 
 ## [0.6.4] - 2026-12-26

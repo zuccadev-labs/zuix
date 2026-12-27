@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Empaqueta lo necesario para usar la suite sin bundler ni framework (un <link> y un <script type="module">):
 //   zui/dist/zui.css            estilos de componentes        zout/dist/zout.css   estilos de layouts
+//   zout/dist/styles/           una hoja por familia de layouts (shell, layout, pages, site y adaptive)
 //   zui/dist/zui.dom.js         comportamiento (@zuccadev-labs/zuix-zui/dom)
 //   zui/dist/zui.dom.carousel-gl.js  modo WebGL del Carousel; zui.dom.js lo importa solo si un carrusel lo pide
 //   zui/dist/zui.locale.<id>.js textos de un idioma; zui.dom.js lo importa al pedirlo setLocale() o loadLocale()
@@ -20,6 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const targets = [
   ["zui/src/styles/index.css", "zui/dist/zui.css"],
   ["zout/src/styles/index.css", "zout/dist/zout.css"],
+  ...["shell", "layout", "pages", "site", "adaptive"].map((f) => [`zout/src/styles/${f}.css`, `zout/dist/styles/${f}.css`]),
   ["zui/src/dom/index.ts", "zui/dist/zui.dom.js"],
   ["zui/src/dom/carousel-gl.ts", "zui/dist/zui.dom.carousel-gl.js"],
   ...["es", "pt", "fr", "de"].map((id) => [`zui/src/locales/${id}.ts`, `zui/dist/zui.locale.${id}.js`]),

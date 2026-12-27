@@ -67,6 +67,7 @@ These subpaths do not import React, and a project that only uses them does not i
 | `@zuccadev-labs/zuix/tokens.css` | `@zuccadev-labs/zuix-tokens/tokens.css` |
 | `@zuccadev-labs/zuix/styles.compat.css`, `/tokens.compat.css` | The same sheets for Chromium 109, Firefox 115 and Safari 15.4 ([compat mode](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/10-compatibilidad.md#modo-compat)) |
 | `@zuccadev-labs/zuix/styles/components/<component>.css` | One component and what it renders (`button.css`, `date-picker.css`…), re-exported from `@zuccadev-labs/zuix-zui`. Use with `tokens.css` instead of `styles.css` to load only what the app uses |
+| `@zuccadev-labs/zuix/styles/shell.css`, `/layout.css`, `/pages.css`, `/site.css`, `/adaptive.css` | One family of layouts, re-exported from `@zuccadev-labs/zuix-zout` |
 | `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css`, `/tokens/zuccadev.css` | A single brand on `:root` |
 | `@zuccadev-labs/zuix/tokens/fonts/dazlabs.css`, `/tokens/fonts/zutool.css`, `/tokens/fonts/zenith.css`, `/tokens/fonts/zuccadev.css` | The fonts of a brand (optional) |
 | `@zuccadev-labs/zuix/brand` | `compileBrand`: your own brand file to CSS. Also as a command, `zuix-brand` ([guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/19-marca-propia.md)) |

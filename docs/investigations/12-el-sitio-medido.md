@@ -223,8 +223,7 @@ añadidas, y no lleva ningún icono en blanco.
 
 Quedan dos cosas:
 
-- `zout` solo publica su hoja entera (unos 15 kB con gzip, en la hoja común); le faltan hojas por familia. Son
-  entradas públicas nuevas.
+- `zout` va entera en la hoja común (unos 15 kB con gzip). Ya publica hojas por familia; el sitio aún no las usa.
 - Cada página de componente registra el set completo de iconos: 140 de los 157 kB del módulo que comparten.
 
 ## Lo que dejé sin arreglar

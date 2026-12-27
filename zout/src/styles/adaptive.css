@@ -5,7 +5,9 @@
    colocado y la hidratación no mueve nada.
    Los cortes son los tokens `--z-size-*` (600, 840, 1200 y 1600 px). Una consulta no admite `var()` en la
    condición: si cambian los tokens, cambian aquí. */
-@layer zout {
+@layer zout.site, zout.pages, zout.adaptive, zout.shell, zout.layout;
+
+@layer zout.adaptive {
   .z-adaptive {
     container: z-adaptive / inline-size;
     /* Con contención de tamaño su ancho intrínseco es 0: en una fila flex o en algo que se ajusta al contenido se
@@ -382,5 +384,43 @@
     .z-adaptive-toolbar[data-measure="window"]:not([data-measured]) .z-adaptive-toolbar__more:not([data-more-in~="xlarge"]) {
       display: none;
     }
+  }
+
+  /* Las mismas separaciones que Stack, Inline y Grid: van aquí para que esta hoja se baste sola. */
+  .z-adaptive__grid[data-gap="0"] {
+    gap: var(--z-space-0);
+  }
+  .z-adaptive__grid[data-gap="1"] {
+    gap: var(--z-space-1);
+  }
+  .z-adaptive__grid[data-gap="2"] {
+    gap: var(--z-space-2);
+  }
+  .z-adaptive__grid[data-gap="3"] {
+    gap: var(--z-space-3);
+  }
+  .z-adaptive__grid[data-gap="4"] {
+    gap: var(--z-space-4);
+  }
+  .z-adaptive__grid[data-gap="5"] {
+    gap: var(--z-space-5);
+  }
+  .z-adaptive__grid[data-gap="6"] {
+    gap: var(--z-space-6);
+  }
+  .z-adaptive__grid[data-gap="8"] {
+    gap: var(--z-space-8);
+  }
+  .z-adaptive__grid[data-gap="10"] {
+    gap: var(--z-space-10);
+  }
+  .z-adaptive__grid[data-gap="12"] {
+    gap: var(--z-space-12);
+  }
+  .z-adaptive__grid[data-gap="16"] {
+    gap: var(--z-space-16);
+  }
+  .z-adaptive__grid[data-gap="20"] {
+    gap: var(--z-space-20);
   }
 }
