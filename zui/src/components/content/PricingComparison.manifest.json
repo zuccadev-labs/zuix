@@ -1,0 +1,99 @@
+{
+  "name": "PricingComparison",
+  "group": "content",
+  "status": "new",
+  "description": "Tabla que compara planes característica por característica: un plan por columna, con precio, acción y destacado, y filas por secciones con check, raya o su valor.",
+  "import": "import { PricingComparison } from \"@zuccadev-labs/zuix-zui\"",
+  "props": [
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Título de la tabla. `captionHidden` lo deja solo para lectores."
+    },
+    {
+      "name": "plans",
+      "type": "PricingComparisonPlan[]",
+      "required": true,
+      "description": "`{ id, name, price?, action?, featured?, badge? }`, una columna cada uno. `price` es el de PricingCard."
+    },
+    {
+      "name": "groups",
+      "type": "PricingComparisonGroup[]",
+      "required": true,
+      "description": "`{ title?, features }`. Cada característica es `{ label, hint?, values }`, y `values` va por `id` de plan: `true`, `false` (o ausente) o el valor que se lee."
+    },
+    {
+      "name": "density",
+      "type": "enum",
+      "values": ["compact", "comfortable"],
+      "default": "comfortable"
+    },
+    {
+      "name": "stickyHeader",
+      "type": "boolean",
+      "default": false,
+      "description": "Los planes quedan fijos al desplazar dentro del contenedor."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<PricingComparisonLabels>",
+      "default": {
+        "included": "Included",
+        "excluded": "Not included",
+        "feature": "Feature"
+      },
+      "description": "Textos para lectores."
+    }
+  ],
+  "tokens": [
+    "space-1",
+    "space-2",
+    "space-3",
+    "space-4",
+    "accent-soft",
+    "accent-solid",
+    "fg-on-accent",
+    "fg",
+    "fg-muted",
+    "fg-subtle",
+    "success-text",
+    "surface",
+    "surface-solid",
+    "radius-xs",
+    "text-small",
+    "text-caption",
+    "text-body",
+    "text-heading",
+    "weight-semibold",
+    "layer-raised"
+  ],
+  "classes": [
+    "z-pricing-comparison",
+    "z-pricing-comparison__wrap",
+    "z-pricing-comparison__corner",
+    "z-pricing-comparison__plan",
+    "z-pricing-comparison__name",
+    "z-pricing-comparison__badge",
+    "z-pricing-comparison__price",
+    "z-pricing-comparison__amount",
+    "z-pricing-comparison__period",
+    "z-pricing-comparison__action",
+    "z-pricing-comparison__group",
+    "z-pricing-comparison__title",
+    "z-pricing-comparison__feature",
+    "z-pricing-comparison__hint"
+  ],
+  "a11y": "Tabla nativa con título: cada plan es la cabecera de su columna (`scope=\"col\"`), cada característica la de su fila (`scope=\"row\"`) y cada sección la de su grupo (`scope=\"rowgroup\"`). El check y la raya se leen («Included», «Not included»). Si no cabe, se desplaza en horizontal con la primera columna fija.",
+  "examples": [
+    {
+      "title": "Tres planes por secciones",
+      "code": "<PricingComparison\n  caption=\"Compare plans\"\n  plans={[\n    { id: \"basic\", name: \"Basic\", price: { amount: 29, currency: \"USD\", locale: \"en-US\", period: \"/ month\" }, action: <Button>Choose Basic</Button> },\n    { id: \"pro\", name: \"Professional\", featured: true, badge: \"Most popular\", price: { amount: 39, currency: \"USD\", locale: \"en-US\", period: \"/ month\" }, action: <Button variant=\"primary\">Choose Professional</Button> },\n    { id: \"business\", name: \"Business\", price: { amount: 49, currency: \"USD\", locale: \"en-US\", period: \"/ month\" }, action: <Button>Choose Business</Button> },\n  ]}\n  groups={[\n    {\n      title: \"Workspace\",\n      features: [\n        { label: \"Projects\", values: { basic: \"3\", pro: \"Unlimited\", business: \"Unlimited\" } },\n        { label: \"Storage\", hint: \"Shared by the whole team\", values: { basic: \"10 GB\", pro: \"100 GB\", business: \"1 TB\" } },\n        { label: \"Custom brands\", values: { pro: true, business: true } },\n      ],\n    },\n    {\n      title: \"Security\",\n      features: [\n        { label: \"Two-factor sign-in\", values: { basic: true, pro: true, business: true } },\n        { label: \"Audit log\", values: { business: true } },\n      ],\n    },\n  ]}\n/>"
+    },
+    {
+      "title": "Compacta, sin precios",
+      "code": "<PricingComparison\n  caption=\"Editions\"\n  captionHidden\n  density=\"compact\"\n  plans={[{ id: \"free\", name: \"Free\" }, { id: \"team\", name: \"Team\" }]}\n  groups={[{ features: [\n    { label: \"Private pages\", values: { team: true } },\n    { label: \"Version history\", values: { free: \"7 days\", team: \"1 year\" } },\n  ] }]}\n/>"
+    }
+  ],
+  "origin": "Tablas de planes de Stripe, GitHub y Linear."
+}

@@ -54,8 +54,8 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 351 bloques: 36 se serializan desde sus props (los del conector, los de contenido de zui y los de
-maquetación de zout), 289 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 352 bloques: 36 se serializan desde sus props (los del conector, los de contenido de zui y los de
+maquetación de zout), 290 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Bloques del conector

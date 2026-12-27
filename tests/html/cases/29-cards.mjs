@@ -44,6 +44,62 @@ export default async function ({ page, test, ok, card, settle }) {
     ok(hit.includes("z-card__link"), `la portada pertenece al enlace (${hit})`);
   });
 
+  await test("PricingComparison sin React: cabeceras por plan, fila y sección, y la primera columna queda fija al desplazar", async () => {
+    const wrap = card("PricingComparison").locator(".z-pricing-comparison__wrap").first();
+    await wrap.scrollIntoViewIfNeeded();
+    const result = await wrap.evaluate((el) => {
+      const width = el.style.width;
+      el.style.width = "340px";
+      el.scrollLeft = 120;
+      const feature = el.querySelector(".z-pricing-comparison__feature");
+      const out = {
+        scopes: ["col", "row", "rowgroup"].map((s) => el.querySelectorAll(`th[scope="${s}"]`).length),
+        moved: el.scrollLeft,
+        offset: Math.round(feature.getBoundingClientRect().left - el.getBoundingClientRect().left - el.clientLeft),
+        opaque: getComputedStyle(feature).backgroundColor,
+        excluded: el.querySelector("td:not([data-included]) .z-sr-only")?.textContent,
+      };
+      el.scrollLeft = 0;
+      el.style.width = width;
+      return out;
+    });
+    ok(result.scopes.join() === "4,5,2", `cabeceras: ${result.scopes}`);
+    ok(result.moved === 120 && result.offset === 0, `columna fija: ${JSON.stringify(result)}`);
+    ok(/^rgb\(/.test(result.opaque), `columna opaca: ${result.opaque}`);
+    ok(result.excluded === "Not included", "la raya se lee");
+  });
+
+  await test("tabla cortada: entra en el orden de tabulación solo si esconde columnas y no tiene nada enfocable dentro", async () => {
+    const wrap = card("PricingComparison").locator(".z-pricing-comparison__wrap").first();
+    await wrap.scrollIntoViewIfNeeded();
+    const tab = async (width) => {
+      await wrap.evaluate((el, w) => {
+        el.style.width = w;
+      }, width);
+      await settle();
+      return wrap.getAttribute("tabindex");
+    };
+    ok((await tab("340px")) === null, "con botones dentro, sin parada propia");
+    await wrap.evaluate((el) => {
+      for (const action of el.querySelectorAll(".z-pricing-comparison__action")) action.remove();
+    });
+    ok((await tab("341px")) === "0", "sin nada enfocable, se enfoca");
+    await wrap.evaluate((el) => {
+      el.style.minWidth = "1200px";
+    });
+    ok((await tab("1200px")) === null, "al caber, deja de enfocarse");
+  });
+
+  await test("Rating, ReviewSummary y PricingCard sin React: el icono lleva su color y no el del texto", async () => {
+    const same = await page.evaluate(() =>
+      [".z-rating__layer--filled", ".z-review-summary__star", ".z-pricing-card__feature[data-included]"].filter((selector) => {
+        const icon = document.querySelector(`${selector} > z-icon`);
+        return !icon || getComputedStyle(icon).color === getComputedStyle(icon.parentElement).color;
+      }),
+    );
+    ok(!same.length, `con el color del texto: ${same}`);
+  });
+
   await test("ModelPicker sin React: Espacio cambia un interruptor sin cerrar y la opción elegida lleva la marca al final", async () => {
     await page.reload();
     await page.waitForFunction(() => customElements.get("z-icon") && document.querySelector('[data-component="ModelPicker"]'));

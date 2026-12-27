@@ -5,6 +5,18 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- `PricingComparison`: los planes en una tabla, uno por columna y una característica por fila, con check, raya o su valor,
+  secciones y plan destacado.
+
+### Corregido
+
+- Sin React, las estrellas de `Rating` y `ReviewSummary` y los checks de `PricingCard` llevan su color. Antes salían con el
+  del texto.
+- `Table`: una tabla más ancha que su sitio y sin botones ni enlaces dentro se puede enfocar y desplazar con el teclado.
+- `SegmentedControl` y las etiquetas del eje vertical de los gráficos ya no cortan la parte baja de la g, la p o la y.
+
 ## [0.6.5] - 2026-12-27
 
 ### Añadido

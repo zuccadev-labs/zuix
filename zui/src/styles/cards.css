@@ -610,14 +610,14 @@
     font-size: var(--z-text-small);
     line-height: var(--z-leading-ui);
   }
-  .z-pricing-card__feature > .z-icon {
+  .z-pricing-card__feature > :is(.z-icon, z-icon) {
     flex: none;
     color: var(--z-fg-subtle);
   }
   .z-pricing-card__feature[data-included] {
     color: var(--z-fg);
   }
-  .z-pricing-card__feature[data-included] > .z-icon {
+  .z-pricing-card__feature[data-included] > :is(.z-icon, z-icon) {
     color: var(--z-card-text);
   }
   .z-pricing-card__feature:not([data-included]) > span {
@@ -679,6 +679,122 @@
     .z-pricing-table__plans {
       padding: var(--z-space-4) var(--z-space-3);
     }
+  }
+
+  /* ---- PricingComparison ---- */
+  /* Opaca: la primera columna queda fija y los planes pasan por debajo. */
+  .z-table-wrap.z-pricing-comparison__wrap {
+    background: var(--z-surface-solid);
+  }
+  /* Solo se difumina el borde final: en el inicial está la columna fija. */
+  .z-pricing-comparison__wrap[data-scroll-edges="start"] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .z-pricing-comparison__wrap[data-scroll-edges="start end"] {
+    -webkit-mask-image: linear-gradient(to left, transparent, var(--z-fg) var(--z-space-6));
+    mask-image: linear-gradient(to left, transparent, var(--z-fg) var(--z-space-6));
+  }
+  [dir="rtl"] .z-pricing-comparison__wrap[data-scroll-edges="start end"] {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--z-fg) var(--z-space-6));
+    mask-image: linear-gradient(to right, transparent, var(--z-fg) var(--z-space-6));
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    .z-pricing-comparison__wrap[data-scroll-edges] {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+  .z-pricing-comparison__plan {
+    min-inline-size: 11rem;
+  }
+  .z-pricing-comparison :is(.z-pricing-comparison__plan, td) {
+    text-align: center;
+  }
+  .z-pricing-comparison .z-pricing-comparison__plan {
+    padding-block: var(--z-space-4);
+    color: var(--z-fg);
+    vertical-align: top;
+  }
+  .z-pricing-comparison__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--z-space-1) var(--z-space-2);
+    font-size: var(--z-text-body);
+    font-weight: var(--z-weight-semibold);
+  }
+  .z-pricing-comparison__badge {
+    padding: var(--z-space-0-5) var(--z-space-2);
+    border-radius: var(--z-radius-xs);
+    background: var(--z-accent-solid);
+    color: var(--z-fg-on-accent);
+    font-size: var(--z-text-caption);
+  }
+  .z-pricing-comparison__price {
+    display: block;
+    margin-block-start: var(--z-space-1);
+  }
+  .z-pricing-comparison__amount {
+    font-family: var(--z-font-display);
+    font-size: var(--z-text-heading);
+    font-weight: var(--z-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+  .z-pricing-comparison__period {
+    color: var(--z-fg-muted);
+  }
+  .z-pricing-comparison__action {
+    display: flex;
+    justify-content: center;
+    margin-block-start: var(--z-space-3);
+  }
+  .z-pricing-comparison .z-pricing-comparison__group {
+    background: var(--z-surface);
+    color: var(--z-fg);
+    font-weight: var(--z-weight-semibold);
+  }
+  .z-pricing-comparison__title {
+    position: sticky;
+    inset-inline-start: var(--z-table-pad-x);
+  }
+  .z-pricing-comparison .z-pricing-comparison__feature {
+    min-inline-size: 9rem;
+    color: var(--z-fg);
+    font-size: var(--z-text-body);
+    white-space: normal;
+  }
+  .z-pricing-comparison__hint {
+    display: block;
+    color: var(--z-fg-muted);
+    font-size: var(--z-text-caption);
+    font-weight: var(--z-weight-regular);
+  }
+  .z-pricing-comparison td {
+    color: var(--z-fg-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+  .z-pricing-comparison td[data-included] {
+    color: var(--z-fg);
+  }
+  .z-pricing-comparison td[data-included] > :is(.z-icon, z-icon) {
+    color: var(--z-success-text);
+  }
+  .z-table-wrap.z-pricing-comparison__wrap .z-pricing-comparison :is(.z-pricing-comparison__corner, .z-pricing-comparison__feature) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: var(--z-layer-raised);
+    background: var(--z-surface-solid);
+  }
+  .z-table-wrap.z-pricing-comparison__wrap .z-pricing-comparison .z-pricing-comparison__corner {
+    background: linear-gradient(var(--z-surface) 0 0), var(--z-surface-solid);
+  }
+  .z-table-wrap.z-pricing-comparison__wrap .z-pricing-comparison [data-featured] {
+    background: linear-gradient(var(--z-accent-soft) 0 0), var(--z-surface-solid);
+  }
+  .z-pricing-comparison tbody > tr:last-child > th {
+    border-block-end: 0;
   }
 
   /* ---- OfferCard ---- */
