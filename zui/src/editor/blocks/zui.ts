@@ -186,13 +186,14 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     categories: BLOCK,
     children: FLOW,
     slots: { title: PHRASING },
-    props: { tone: true, icon: true },
+    props: { tone: true, variant: true, icon: true },
     render: ({ props, children, slot, has }) => {
       const tone = oneOf(props.tone, TONES, "neutral");
+      const variant = oneOf(props.variant, ["soft", "solid", "outline"], "soft");
       const name = props.icon === null ? null : (s(props.icon) ?? TONE_ICON[tone]);
       return h(
         "aside",
-        { role: "note", class: "z-callout", "data-tone": tone },
+        { role: "note", class: "z-callout", "data-tone": tone, "data-variant": variant === "soft" ? undefined : variant },
         name ? h("span", { class: "z-callout__icon" }, zicon(name, 16)) : null,
         h("div", { class: "z-callout__body" }, has("title") ? h("p", { class: "z-callout__title" }, ...slot("title")) : null, ...children),
       );
@@ -205,8 +206,9 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     categories: BLOCK,
     children: FLOW,
     slots: { title: PHRASING, actions: { accepts: ["phrasing"], text: false } },
-    props: { tone: true, icon: true },
+    props: { tone: true, variant: true, icon: true },
     render: ({ props, children, slot, has }) => {
+      const variant = oneOf(props.variant, ["soft", "solid", "outline"], "soft");
       const tone = oneOf(props.tone, ["info", "success", "warning", "danger"], "info");
       const fallback: Record<string, string> = {
         info: "information-circle",
@@ -216,7 +218,12 @@ export const ZUI_BLOCKS: BlockSpec[] = [
       };
       return h(
         "div",
-        { role: tone === "danger" || tone === "warning" ? "alert" : "status", class: "z-alert", "data-tone": tone },
+        {
+          role: tone === "danger" || tone === "warning" ? "alert" : "status",
+          class: "z-alert",
+          "data-tone": tone,
+          "data-variant": variant === "soft" ? undefined : variant,
+        },
         h("span", { class: "z-alert__icon" }, zicon(s(props.icon) ?? fallback[tone], 18)),
         h(
           "div",

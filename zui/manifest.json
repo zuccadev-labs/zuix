@@ -9974,6 +9974,31 @@
      "default": "neutral"
     },
     {
+     "name": "variant",
+     "type": "enum",
+     "values": [
+      "soft",
+      "solid",
+      "outline"
+     ],
+     "default": "soft",
+     "description": "Fondo tenue, pleno o solo borde.",
+     "looks": {
+      "soft": {
+       "title": "Suave",
+       "use": "El caso normal en documentación y ayuda"
+      },
+      "solid": {
+       "title": "Sólido",
+       "use": "Una sola advertencia que no se puede pasar por alto"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Notas frecuentes, para que no llenen la página de color"
+      }
+     }
+    },
+    {
      "name": "title",
      "type": "ReactNode"
     },
@@ -10027,6 +10052,14 @@
     {
      "title": "Advertencia sin icono",
      "code": "<Callout tone=\"warning\" icon={null}>This action cannot be undone.</Callout>"
+    },
+    {
+     "title": "Sólido",
+     "code": "<Callout variant=\"solid\" tone=\"warning\" title=\"Before you migrate\">Export a backup. See <a href=\"#backup\">how to do it</a>.</Callout>"
+    },
+    {
+     "title": "Contorno",
+     "code": "<Callout variant=\"outline\" tone=\"accent\" title=\"Note\">Works without a framework too.</Callout>"
     }
    ],
    "origin": "Nuevo.",
@@ -18457,6 +18490,31 @@
      "default": "info"
     },
     {
+     "name": "variant",
+     "type": "enum",
+     "values": [
+      "soft",
+      "solid",
+      "outline"
+     ],
+     "default": "soft",
+     "description": "Fondo tenue, pleno o solo borde.",
+     "looks": {
+      "soft": {
+       "title": "Suave",
+       "use": "El caso normal: el resultado de una acción junto a lo que la provocó"
+      },
+      "solid": {
+       "title": "Sólido",
+       "use": "Lo que hay que ver antes de seguir: un corte o un pago fallido"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Dentro de una tarjeta o un panel con color propio"
+      }
+     }
+    },
+    {
      "name": "title",
      "type": "ReactNode"
     },
@@ -18534,6 +18592,14 @@
     {
      "title": "Aviso con acción y cierre",
      "code": "<Alert tone=\"warning\" title=\"Storage almost full\" onDismiss={() => setHidden(true)} actions={<Button size=\"sm\">Manage storage</Button>}>You have used 92% of your quota.</Alert>"
+    },
+    {
+     "title": "Sólido",
+     "code": "<Alert variant=\"solid\" tone=\"danger\" title=\"Payment failed\" actions={<Button size=\"sm\">Update card</Button>}>Your plan ends in 3 days.</Alert>"
+    },
+    {
+     "title": "Contorno",
+     "code": "<Alert variant=\"outline\" tone=\"info\" title=\"Scheduled maintenance\">Sunday, 02:00 to 03:00 UTC.</Alert>"
     }
    ],
    "origin": "Nuevo; versión genérica del panel de alertas del design system base.",
@@ -30716,6 +30782,40 @@
      "default": "horizontal"
     },
     {
+     "name": "variant",
+     "type": "enum",
+     "values": [
+      "default",
+      "circle",
+      "bar",
+      "compact"
+     ],
+     "default": "default",
+     "description": "Tipo de pasos. `bar` y `compact` son de la orientación horizontal; en vertical se ven como `default`.",
+     "looks": {
+      "default": {
+       "title": "Marcadores",
+       "use": "El caso normal: de tres a cinco pasos con su nombre",
+       "example": "Alta en tres pasos"
+      },
+      "circle": {
+       "title": "Círculos",
+       "use": "Como los marcadores, en una marca de formas redondas",
+       "example": "Círculos"
+      },
+      "bar": {
+       "title": "Barra",
+       "use": "Encabezar un formulario por pasos a todo el ancho",
+       "example": "Barra"
+      },
+      "compact": {
+       "title": "Compacto",
+       "use": "Móvil, un diálogo o muchos pasos: solo el actual y la cuenta",
+       "example": "Compacto"
+      }
+     }
+    },
+    {
      "name": "onStepSelect",
      "type": "(index: number) => void",
      "description": "Hace pulsables los pasos completados."
@@ -30816,6 +30916,18 @@
     {
      "title": "Con paneles, iconos y carga",
      "code": "const [step, setStep] = useState(0);\n\n<Stepper\n  current={step}\n  onStepChange={setStep}\n  steps={[\n    { label: \"Account\", icon: \"user\", content: <AccountForm /> },\n    { label: \"Plan\", icon: \"credit-card\", content: <PlanPicker /> },\n    { label: \"Deploy\", icon: \"rocket-launch\", loading: deploying, content: <DeployLog /> },\n  ]}\n  completed={<p>All set.</p>}\n/>"
+    },
+    {
+     "title": "Círculos",
+     "code": "<Stepper\n  variant=\"circle\"\n  current={1}\n  steps={[\n    { label: \"Account\", description: \"Email and password\" },\n    { label: \"Profile\" },\n    { label: \"Confirm\" },\n  ]}\n/>"
+    },
+    {
+     "title": "Barra",
+     "code": "<Stepper\n  variant=\"bar\"\n  current={1}\n  steps={[\n    { label: \"Account\", description: \"Email and password\" },\n    { label: \"Profile\" },\n    { label: \"Confirm\" },\n  ]}\n/>"
+    },
+    {
+     "title": "Compacto",
+     "code": "<Stepper\n  variant=\"compact\"\n  current={1}\n  steps={[\n    { label: \"Account\", description: \"Email and password\" },\n    { label: \"Profile\" },\n    { label: \"Confirm\" },\n  ]}\n/>"
     }
    ],
    "origin": "Nuevo.",
@@ -30828,6 +30940,18 @@
     {
      "title": "Con paneles (Anterior/Siguiente; el foco va al panel nuevo; emite z:change)",
      "code": "<div class=\"z-stepper-panels\" data-orientation=\"horizontal\" data-current=\"0\">\n  <ol class=\"z-stepper\" data-orientation=\"horizontal\" aria-label=\"Progress\">\n    <li class=\"z-stepper__step\" data-state=\"current\" aria-current=\"step\">\n      <span class=\"z-stepper__body\">\n        <span class=\"z-stepper__marker\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"14\"></z-icon></span>\n        <span class=\"z-stepper__text\"><span class=\"z-stepper__label\" id=\"signup-label-0\">Account</span><span class=\"z-sr-only\">Current</span></span>\n      </span>\n    </li>\n    <li class=\"z-stepper__step\" data-state=\"upcoming\">\n      <span class=\"z-stepper__body\">\n        <span class=\"z-stepper__marker\" aria-hidden=\"true\"><z-icon name=\"credit-card\" size=\"14\"></z-icon></span>\n        <span class=\"z-stepper__text\"><span class=\"z-stepper__label\" id=\"signup-label-1\">Plan</span><span class=\"z-sr-only\">Upcoming</span></span>\n      </span>\n    </li>\n    <li class=\"z-stepper__step\" data-state=\"upcoming\">\n      <span class=\"z-stepper__body\">\n        <span class=\"z-stepper__marker\" aria-hidden=\"true\">3</span>\n        <span class=\"z-stepper__text\"><span class=\"z-stepper__label\" id=\"signup-label-2\">Review</span><span class=\"z-sr-only\">Upcoming</span></span>\n      </span>\n    </li>\n  </ol>\n  <div class=\"z-stepper__panels\">\n    <div class=\"z-stepper__panel\" role=\"group\" aria-labelledby=\"signup-label-0\" tabindex=\"-1\"><p>Create your account.</p></div>\n    <div class=\"z-stepper__panel\" role=\"group\" aria-labelledby=\"signup-label-1\" tabindex=\"-1\" hidden><p>Pick a plan.</p></div>\n    <div class=\"z-stepper__panel\" role=\"group\" aria-labelledby=\"signup-label-2\" tabindex=\"-1\" hidden><p>Review and confirm.</p></div>\n    <div class=\"z-stepper__panel\" data-completed tabindex=\"-1\" hidden><p>All set.</p></div>\n  </div>\n  <div class=\"z-stepper__nav\">\n    <button type=\"button\" class=\"z-btn z-btn--secondary\" data-size=\"md\" data-step=\"prev\" disabled>Back</button>\n    <button type=\"button\" class=\"z-btn z-btn--primary\" data-size=\"md\" data-step=\"next\">Next</button>\n  </div>\n</div>"
+    },
+    {
+     "title": "Círculos",
+     "code": "<ol class=\"z-stepper\" data-orientation=\"horizontal\" data-variant=\"circle\" aria-label=\"Progress\">\n  <li class=\"z-stepper__step\" data-state=\"complete\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">\n        <z-icon name=\"check\" size=\"14\"></z-icon>\n      </span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Account</span>\n        <span class=\"z-stepper__description\">Email and password</span>\n        <span class=\"z-sr-only\">Completed</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"current\" aria-current=\"step\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">2</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Profile</span>\n        <span class=\"z-sr-only\">Current</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"upcoming\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">3</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Confirm</span>\n        <span class=\"z-sr-only\">Upcoming</span>\n      </span>\n    </span>\n  </li>\n</ol>"
+    },
+    {
+     "title": "Barra",
+     "code": "<ol class=\"z-stepper\" data-orientation=\"horizontal\" data-variant=\"bar\" aria-label=\"Progress\">\n  <li class=\"z-stepper__step\" data-state=\"complete\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">\n        <z-icon name=\"check\" size=\"14\"></z-icon>\n      </span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Account</span>\n        <span class=\"z-stepper__description\">Email and password</span>\n        <span class=\"z-sr-only\">Completed</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"current\" aria-current=\"step\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">2</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Profile</span>\n        <span class=\"z-sr-only\">Current</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"upcoming\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">3</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Confirm</span>\n        <span class=\"z-sr-only\">Upcoming</span>\n      </span>\n    </span>\n  </li>\n</ol>"
+    },
+    {
+     "title": "Compacto",
+     "code": "<ol class=\"z-stepper\" data-orientation=\"horizontal\" data-variant=\"compact\" aria-label=\"Progress\">\n  <li class=\"z-stepper__step\" data-state=\"complete\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">\n        <z-icon name=\"check\" size=\"14\"></z-icon>\n      </span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Account</span>\n        <span class=\"z-stepper__description\">Email and password</span>\n        <span class=\"z-sr-only\">Completed</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"current\" aria-current=\"step\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">2</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Profile</span>\n        <span class=\"z-sr-only\">Current</span>\n      </span>\n    </span>\n  </li>\n  <li class=\"z-stepper__step\" data-state=\"upcoming\">\n    <span class=\"z-stepper__body\">\n      <span class=\"z-stepper__marker\" aria-hidden=\"true\">3</span>\n      <span class=\"z-stepper__text\">\n        <span class=\"z-stepper__label\">Confirm</span>\n        <span class=\"z-sr-only\">Upcoming</span>\n      </span>\n    </span>\n  </li>\n</ol>"
     }
    ],
    "file": "zui/src/components/navigation/Stepper.manifest.json"

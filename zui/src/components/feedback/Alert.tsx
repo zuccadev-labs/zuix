@@ -14,6 +14,8 @@ const TONE_ICON: Record<AlertTone, IconName> = {
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   tone?: AlertTone;
+  /** `soft` (por defecto) fondo tenue, `solid` fondo pleno del tono, `outline` solo borde. */
+  variant?: "soft" | "solid" | "outline";
   title?: ReactNode;
   /** Sustituye el icono del tono. */
   icon?: IconName;
@@ -28,6 +30,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"
 /** Aviso en línea sobre el resultado de una acción o el estado del sistema. */
 export function Alert({
   tone = "info",
+  variant = "soft",
   title,
   icon,
   actions,
@@ -40,7 +43,13 @@ export function Alert({
   // Lo urgente interrumpe (alert); lo informativo se anuncia con cortesía (status).
   const role = tone === "danger" || tone === "warning" ? "alert" : "status";
   return (
-    <div role={role} {...rest} className={cx("z-alert", className)} data-tone={tone}>
+    <div
+      role={role}
+      {...rest}
+      className={cx("z-alert", className)}
+      data-tone={tone}
+      data-variant={variant === "soft" ? undefined : variant}
+    >
       <span className="z-alert__icon">
         <Icon name={icon ?? TONE_ICON[tone]} size={18} />
       </span>

@@ -11,6 +11,27 @@
       "default": "neutral"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "values": ["soft", "solid", "outline"],
+      "default": "soft",
+      "description": "Fondo tenue, pleno o solo borde.",
+      "looks": {
+        "soft": {
+          "title": "Suave",
+          "use": "El caso normal en documentación y ayuda"
+        },
+        "solid": {
+          "title": "Sólido",
+          "use": "Una sola advertencia que no se puede pasar por alto"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Notas frecuentes, para que no llenen la página de color"
+        }
+      }
+    },
+    {
       "name": "title",
       "type": "ReactNode"
     },
@@ -60,6 +81,14 @@
     {
       "title": "Advertencia sin icono",
       "code": "<Callout tone=\"warning\" icon={null}>This action cannot be undone.</Callout>"
+    },
+    {
+      "title": "Sólido",
+      "code": "<Callout variant=\"solid\" tone=\"warning\" title=\"Before you migrate\">Export a backup. See <a href=\"#backup\">how to do it</a>.</Callout>"
+    },
+    {
+      "title": "Contorno",
+      "code": "<Callout variant=\"outline\" tone=\"accent\" title=\"Note\">Works without a framework too.</Callout>"
     }
   ],
   "origin": "Nuevo."

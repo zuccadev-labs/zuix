@@ -19,6 +19,8 @@ export interface StepperProps {
   /** Índice del paso actual, desde 0. Igual a `steps.length` deja todos completos. */
   current: number;
   orientation?: "horizontal" | "vertical";
+  /** Tipo: `default` marcador numerado, `circle` el mismo en círculo y, en horizontal, `bar` (tramos con el nombre debajo) o `compact` (tramos, el paso actual y la cuenta). */
+  variant?: "default" | "circle" | "bar" | "compact";
   /** Si se pasa, los pasos ya completados se pueden pulsar. */
   onStepSelect?: (index: number) => void;
   /** Nombre accesible de la lista. */
@@ -43,6 +45,7 @@ export function Stepper({
   steps,
   current,
   orientation = "horizontal",
+  variant = "default",
   onStepSelect,
   label = "Progress",
   statusLabels = DEFAULT_STATUS,
@@ -65,7 +68,12 @@ export function Stepper({
   }, [current]);
 
   const list = (
-    <ol className={cx("z-stepper", !panels && className)} data-orientation={orientation} aria-label={label}>
+    <ol
+      className={cx("z-stepper", !panels && className)}
+      data-orientation={orientation}
+      data-variant={variant === "default" ? undefined : variant}
+      aria-label={label}
+    >
       {steps.map((step, i) => {
         const state = i < current ? "complete" : i === current ? "current" : "upcoming";
         const body = (

@@ -535,6 +535,98 @@
   .z-stepper .z-stepper__step[data-state="complete"]::after {
     background: var(--z-accent);
   }
+  /* ---- Tipos ---- */
+  .z-stepper[data-variant="circle"] .z-stepper__marker {
+    border-radius: var(--z-radius-full);
+  }
+  /* Tramos: cada paso es una parte de la barra. El marcador solo asoma mientras un paso está en proceso. */
+  .z-stepper[data-orientation="horizontal"]:is([data-variant="bar"], [data-variant="compact"]) {
+    flex-wrap: nowrap;
+    gap: var(--z-space-2);
+  }
+  .z-stepper[data-orientation="horizontal"]:is([data-variant="bar"], [data-variant="compact"]) .z-stepper__step {
+    flex: 1 1 0;
+    align-items: stretch;
+  }
+  .z-stepper[data-orientation="horizontal"]:is([data-variant="bar"], [data-variant="compact"]) .z-stepper__step::after {
+    content: none;
+  }
+  .z-stepper[data-orientation="horizontal"]:is([data-variant="bar"], [data-variant="compact"]) .z-stepper__marker:not([data-loading]) {
+    display: none;
+  }
+  .z-stepper[data-orientation="horizontal"]:is([data-variant="bar"], [data-variant="compact"]) .z-stepper__body {
+    --z-stepper-line: var(--z-line-strong);
+    flex: 1 1 auto;
+    align-items: flex-start;
+  }
+  .z-stepper[data-variant] .z-stepper__step:is([data-state="complete"], [data-state="current"]) .z-stepper__body.z-stepper__body {
+    --z-stepper-line: var(--z-accent);
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="bar"] .z-stepper__body {
+    padding-block-start: var(--z-space-2);
+    border-block-start: 3px solid var(--z-stepper-line);
+    border-radius: 0;
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="bar"] .z-stepper__step[data-state="current"] .z-stepper__label {
+    font-weight: var(--z-weight-semibold);
+  }
+  /* Compacto: la fila de tramos y, debajo, el nombre del paso actual y la cuenta («2 / 5»). Los demás nombres siguen ahí
+     para el lector de pantalla, y un paso completado se pulsa en su tramo. */
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] {
+    position: relative;
+    padding-block-end: calc(var(--z-text-body) * 1.5);
+    counter-reset: z-steps z-reached;
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__step {
+    position: static;
+    counter-increment: z-steps;
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__step:not([data-state="upcoming"]) {
+    counter-increment: z-steps z-reached;
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__body {
+    align-items: center;
+    block-size: 24px;
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__body::before {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 4px;
+    border-radius: var(--z-radius-xs);
+    background: var(--z-stepper-line);
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__step:not([data-state="current"]) .z-stepper__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"] .z-stepper__step[data-state="current"] .z-stepper__text {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--z-space-2);
+    max-inline-size: calc(100% - var(--z-space-12));
+  }
+  .z-stepper[data-orientation="horizontal"][data-variant="compact"]::after {
+    content: counter(z-reached) " / " counter(z-steps);
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    color: var(--z-fg-muted);
+    font-size: var(--z-text-small);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--z-leading-ui);
+  }
+  /* En un teléfono la barra enseña solo el nombre del paso actual, que se queda con más ancho. */
+  @media (max-width: 480px) {
+    .z-stepper[data-orientation="horizontal"][data-variant="bar"] .z-stepper__step[data-state="current"] {
+      flex: 3 1 0;
+    }
+  }
   /* Paso en proceso: anillo que gira dentro del marcador (sin giro con movimiento reducido: queda el arco fijo). */
   .z-stepper__spinner {
     width: 14px;
