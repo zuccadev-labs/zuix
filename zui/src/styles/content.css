@@ -305,22 +305,15 @@
     background: var(--z-callout-solid);
     color: var(--z-callout-on);
   }
-  .z-callout[data-variant="solid"] > * {
-    --z-fg: var(--z-callout-on);
-    --z-fg-muted: var(--z-callout-on);
-    --z-fg-prose: var(--z-callout-on);
-    --z-accent-text: var(--z-callout-on);
-    --z-accent-ring: var(--z-callout-on);
-  }
-  .z-callout[data-variant="solid"] .z-callout__icon {
+  .z-callout[data-variant="solid"] :is(.z-callout__icon, .z-callout__title, .z-callout__body, .z-kbd, a:not(.z-btn)) {
     color: inherit;
+  }
+  .z-callout[data-variant="solid"] :focus-visible {
+    outline-color: var(--z-callout-on);
   }
   .z-callout[data-variant="solid"] .z-kbd {
     border-color: currentColor;
     box-shadow: none;
-  }
-  .z-callout[data-variant="solid"] a:not(.z-btn) {
-    color: inherit;
   }
   .z-callout[data-variant="solid"] .z-btn {
     --z-btn-bg: var(--z-callout-on);

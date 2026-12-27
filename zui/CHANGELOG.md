@@ -22,6 +22,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 - `Carousel` con `layout="multi-browse"`, `hero` o `hero-center`: con «reducir movimiento» activado, las tarjetas se
   montaban unas sobre otras hasta el primer desplazamiento.
+- `UserCard` con portada: el nombre queda debajo de la imagen; antes la pisaba unos píxeles.
 - `Carousel`: si el navegador no avisa del final del desplazamiento, el cambio de tarjeta termina igual y se anuncia a los
   lectores de pantalla. Antes se quedaba a medias.
 - `MetricCard` sólida: la variación, la tendencia y la meta se leen sobre el color de acento. Antes conservaban sus
