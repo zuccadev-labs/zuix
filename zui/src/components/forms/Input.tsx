@@ -6,8 +6,13 @@ import { ICON_SIZE, type ControlSize } from "../actions/types";
 import { useFieldControl, useFieldFloating } from "./Field";
 import { withRef } from "../../react-compat";
 
+/** Aspecto de un campo de texto: contorno, relleno con línea de base o solo la línea. */
+export type FieldVariant = "outline" | "filled" | "underline";
+
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
   size?: ControlSize;
+  /** Tipo de campo: `outline` (por defecto), `filled` o `underline`. */
+  variant?: FieldVariant;
   invalid?: boolean;
   /** Icono decorativo a la izquierda. */
   icon?: IconName;
@@ -22,6 +27,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 export const Input = withRef(function Input({
   size = "md",
+  variant = "outline",
   invalid,
   icon,
   trailing,
@@ -40,6 +46,7 @@ export const Input = withRef(function Input({
     <span
       className={cx("z-input", className)}
       data-size={size}
+      data-variant={variant === "outline" ? undefined : variant}
       data-invalid={isInvalid || undefined}
       data-disabled={rest.disabled || undefined}
       data-mono={mono || undefined}
