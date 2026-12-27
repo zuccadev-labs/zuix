@@ -1060,7 +1060,7 @@ import { UmbrellaShell } from "./shell";
 export default function UmbrellaPage() {
   return (
     <div style={{ height: "100vh" }}>
-      <span data-testid="server-icons"><Icon name="star" /><PackageIcon name="folder" /></span>
+      <span data-testid="server-icons"><Icon name="star" /><Icon name="calendar" size={48} effect="glass" /><PackageIcon name="folder" /></span>
       <UmbrellaShell />
     </div>
   );
@@ -1204,6 +1204,10 @@ export function UmbrellaShell() {
           return `${found.length} iconos`;
         });
       }
+      await check("un icono de cristal en un Server Component llega dibujado", async () => {
+        const html = await (await fetch(`${base}/umbrella`)).text();
+        must(/<svg[^>]*data-icon="calendar"[^>]*data-effect="glass"[^>]*>.*?<path/.test(html), "sin capas de cristal en el HTML de servidor");
+      });
       await check("el HTML de servidor trae el marcado del contrato y las hojas de estilo", async () => {
         const html = await (await fetch(base)).text();
         for (const cls of [
