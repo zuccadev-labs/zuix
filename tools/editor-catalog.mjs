@@ -16,6 +16,7 @@ import { closeSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, read
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createEngine } from "../tokens/src/engine.mjs";
 import { extractUses, parseRules } from "../tokens/src/pairs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -508,26 +509,7 @@ const brandFiles = Object.fromEntries(
 );
 const defaultBrand = brandFiles[tokensJson.defaultBrand] ? tokensJson.defaultBrand : Object.keys(brandFiles)[0];
 const baseTokens = { scale: base.scale, semantic: base.semantic, component: base.component };
-function rawToken(name, brand, theme) {
-  if (/^font-(display|sans|mono)$/.test(name))
-    return name === "font-display" ? (brand.fonts.display ?? brand.fonts.sans) : brand.fonts[name.slice(5)];
-  return (
-    brand.themes[theme][name] ??
-    base.semantic[name] ??
-    brand.component?.[name] ??
-    base.component[name] ??
-    brand.scale?.[name] ??
-    base.scale[name]
-  );
-}
-function expand(name, brand, theme, trail = []) {
-  const raw = rawToken(name, brand, theme);
-  if (raw == null) return null;
-  if (trail.includes(name)) throw new Error(`ciclo: ${[...trail, name].join(" → ")}`);
-  return String(raw).replace(/\{([a-z0-9.-]+)\}/gi, (all, ref) =>
-    ref.startsWith("p.") ? (brand.primitives[ref.slice(2)] ?? all) : (expand(ref, brand, theme, [...trail, name]) ?? all),
-  );
-}
+const { expandToken: expand } = createEngine({ base });
 const isColor = (v) => /^(#|rgba?\(|color-mix\(|transparent$|white$|black$)/i.test(String(v).trim());
 function tokenType(name, value) {
   const v = String(value).trim();
@@ -699,7 +681,7 @@ let contrastRows = 0;
 for (const [name, b] of Object.entries(brandFiles)) {
   const r = E.checkContrast(b, catalog.tokens, { rows: true });
   for (const row of r.rows) {
-    const id = `${name}/${row.theme} · ${row.what}`;
+    const id = `${name}${row.accent ? `·${row.accent}` : ""}/${row.theme} · ${row.what}`;
     if (!reference.has(id)) errors.push(`contraste: tokens no mide «${id}»`);
     else if (reference.get(id) !== row.ratio)
       errors.push(`contraste: «${id}» da ${row.ratio} en el navegador y ${reference.get(id)} en tokens`);

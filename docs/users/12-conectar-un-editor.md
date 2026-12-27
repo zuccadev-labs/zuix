@@ -277,7 +277,8 @@ download(brand.export());                     // archivo de marca validado con b
 Cada token del catálogo trae su tipo (color, longitud, duración, número, fuente, sombra, curva…), su ámbito (de
 tema, de escala o de componente) y, si es una medida, su rango. La medida de contraste es la de `pnpm tokens`
 sobre los mismos datos: la matriz de texto sobre superficies, los pares declarados, el no texto y los usos reales
-de las hojas de zui y zout. `pnpm check` comprueba que da las mismas 1362 medidas que tokens.
+de las hojas de zui y zout, también con cada acento con nombre (`accent` en la medida). `pnpm check` comprueba que da las
+mismas medidas que tokens. El archivo exportado se convierte en CSS con [`zuix-brand`](./19-marca-propia.md).
 
 ## Escribir un adaptador
 

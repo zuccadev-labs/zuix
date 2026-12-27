@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `checkContrast` y `BrandEditor.contrast()` miden también los acentos con nombre de la marca, como `pnpm tokens`. Antes una
+  marca con un acento ilegible salía correcta en el editor. Cada fallo de un acento lleva su nombre en `accent`.
+
 ## [0.6.4] - 2026-12-26
 
 ### Corregido

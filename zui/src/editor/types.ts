@@ -278,9 +278,13 @@ export interface BrandFile {
   name: string;
   label?: string;
   primitives: Record<string, string>;
-  fonts: { display?: string; sans: string; mono: string };
+  fonts: { display?: string; sans: string; mono: string; faces?: { family: string; src: string; weight: string }[] };
   scale?: Record<string, string>;
   component?: Record<string, string>;
+  accents?: Record<
+    string,
+    { dark: string; light: string; solid?: { dark?: string; light?: string }; text?: { dark?: string; light?: string } }
+  >;
   themes: { dark: Record<string, string>; light: Record<string, string> };
 }
 

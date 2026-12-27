@@ -139,7 +139,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
   // Las fuentes van en `fonts`, sin el prefijo del token (`font-sans` es `fonts.sans`): en `scale` nadie las lee.
   const keyOf = (spec: TokenSpec) => (spec.type === "font" ? spec.name.slice("font-".length) : spec.name);
   const bucket = (spec: TokenSpec, theme: Theme): Record<string, string> => {
-    if (spec.type === "font") return brand.fonts as Record<string, string>;
+    if (spec.type === "font") return brand.fonts as unknown as Record<string, string>;
     if (spec.scope === "theme") return brand.themes[theme];
     const key = spec.scope === "scale" ? "scale" : "component";
     if (!brand[key]) brand[key] = {};
@@ -147,7 +147,7 @@ export function createBrandEditor(tokens: CatalogTokens, from: string | BrandFil
   };
   const original = (spec: TokenSpec, theme: Theme, name: string) =>
     spec.type === "font"
-      ? (initial.fonts as Record<string, string>)[name]
+      ? (initial.fonts as unknown as Record<string, string>)[name]
       : spec.scope === "theme"
         ? initial.themes[theme][name]
         : spec.scope === "scale"
