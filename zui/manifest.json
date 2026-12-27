@@ -10058,7 +10058,7 @@
     },
     {
      "title": "Sólido",
-     "code": "<Callout variant=\"solid\" tone=\"warning\" title=\"Before you migrate\">Export a backup. See <a href=\"#backup\">how to do it</a>.</Callout>"
+     "code": "<Callout variant=\"solid\" tone=\"warning\" title=\"Before you migrate\">Export a backup. See <a href=\"/docs/backups\">how to do it</a>.</Callout>"
     },
     {
      "title": "Contorno",
