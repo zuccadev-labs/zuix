@@ -356,8 +356,19 @@ for (const browserName of wanted) {
               // Los trozos que se cargan después (Mermaid, el índice del buscador) deben terminar antes de medir
               // y antes de pasar a la página siguiente: una carga cortada a medias aparece como error en Firefox y WebKit.
               await page.waitForLoadState("networkidle").catch(() => {});
-              // <z-icon> se define con el resto del modo HTML, después de hidratar: se espera a que dibuje.
-              await page.waitForFunction(() => !document.querySelector("z-icon:not(:has(svg))"), null, { timeout: 10000 }).catch(() => {});
+              // El modo HTML arranca después de hidratar: se espera a que los iconos se dibujen y a que las tablas que no
+              // caben midan sus bordes, que es cuando se pueden enfocar. Si no llega, lo dicen las comprobaciones de abajo.
+              await page
+                .waitForFunction(
+                  () =>
+                    !document.querySelector("z-icon:not(:has(svg))") &&
+                    [...document.querySelectorAll("[data-z-dom] .z-table-wrap:not([data-scroll-edges])")].every(
+                      (el) => el.scrollWidth <= el.clientWidth + 1,
+                    ),
+                  null,
+                  { timeout: 10000 },
+                )
+                .catch(() => {});
               const info = await page.evaluate(() => {
                 const doc = document.documentElement;
                 const over = doc.scrollWidth - doc.clientWidth;
