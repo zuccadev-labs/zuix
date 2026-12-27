@@ -53,6 +53,8 @@ export interface SnapController {
 }
 
 const SLIDES = ":scope > .z-carousel__slide";
+/** Lo que se espera a que un desplazamiento animado llegue a su sitio (ms). */
+const TRAVEL = 1500;
 
 interface Item {
   el: HTMLElement;
@@ -99,6 +101,7 @@ export function createSnap(o: SnapOptions): SnapController {
   let settled = 0;
   let frame = 0;
   let settleTimer: ReturnType<typeof setTimeout> | undefined;
+  let travelTimer: ReturnType<typeof setTimeout> | undefined;
   let compensating = false;
   let disposed = false;
   /** Valor de `--z-carousel-current` aplicado (null: sin aparcar, orden del DOM). */
@@ -276,6 +279,25 @@ export function createSnap(o: SnapOptions): SnapController {
     o.onIndex(index);
   };
 
+  /**
+   * Apunta el desplazamiento animado en curso, con un límite: si el `scrollend` se pierde o llega a medio camino y no
+   * hay otro, el cambio termina igual. Sin él, el slide cambiaba pero no se anunciaba ni volvía a aparcarse.
+   */
+  const travel = (to: { target: number; from: number; to: number } | null) => {
+    clearTimeout(travelTimer);
+    pending = to && { ...to, until: performance.now() + TRAVEL };
+    if (!to) return;
+    travelTimer = setTimeout(() => {
+      if (disposed || !pending) return;
+      pending = null;
+      if (!touched) realign();
+      win.requestAnimationFrame(() => {
+        touched = true;
+        settle();
+      });
+    }, TRAVEL);
+  };
+
   /** Lleva el slide `target` (índice original) a su punto de ajuste. */
   const scrollToSlide = (target: number, smooth: boolean) => {
     const g = geometry();
@@ -283,7 +305,7 @@ export function createSnap(o: SnapOptions): SnapController {
     if (!it) return;
     const animated = smooth && !o.reducedMotion();
     const to = Math.max(g.min, Math.min(g.max, it.snap));
-    pending = animated ? { target, from: g.win, to, until: performance.now() + 1500 } : null;
+    travel(animated ? { target, from: g.win, to } : null);
     scrollByU(g, to - g.win, animated);
     setIndex(target);
   };
@@ -301,7 +323,7 @@ export function createSnap(o: SnapOptions): SnapController {
     const clamped = Math.min(g.points.length - 1, Math.max(0, Math.round(target)));
     const animated = smooth && !o.reducedMotion();
     const to = g.points[clamped]!.at + g.min;
-    pending = animated ? { target: clamped, from: g.win, to, until: performance.now() + 1500 } : null;
+    travel(animated ? { target: clamped, from: g.win, to } : null);
     scrollByU(g, to - g.win, animated);
     setIndex(clamped);
   };
@@ -472,6 +494,7 @@ export function createSnap(o: SnapOptions): SnapController {
     },
     dispose() {
       disposed = true;
+      clearTimeout(travelTimer);
       win.cancelAnimationFrame(frame);
       clearTimeout(settleTimer);
       vp.removeEventListener("scroll", onScroll);

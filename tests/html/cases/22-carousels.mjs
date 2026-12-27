@@ -51,6 +51,24 @@ export default async function ({ page, test, ok }) {
   const active = (root) => root.locator(".z-carousel__slide[data-active]").first().getAttribute("data-index");
   const live = (root) => root.locator(".z-carousel__live").textContent();
 
+  await test("Sin React: si el navegador no avisa del final del desplazamiento, el cambio se anuncia igual", async () => {
+    const box = await inject(html("Carousel", "Prisma"));
+    const root = box.locator(".z-carousel");
+    await until(async () => (await root.getAttribute("data-mode")) === "snap", "modo nativo");
+    await root.locator(".z-carousel__play").click();
+    await page.evaluate(() => {
+      window.__swallow = (event) => event.stopImmediatePropagation();
+      window.addEventListener("scrollend", window.__swallow, true);
+    });
+    try {
+      await root.locator('.z-carousel__arrow[aria-label="Next slide"]').click();
+      await until(async () => (await active(root)) === "1", "cambia de slide");
+      await until(async () => (await live(root)).startsWith("Slide 2"), "anuncia sin scrollend");
+    } finally {
+      await page.evaluate(() => window.removeEventListener("scrollend", window.__swallow, true));
+    }
+  });
+
   await test("Sin React: con «reducir movimiento», las tarjetas de multi-browse no se montan al cargar", async () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     try {
