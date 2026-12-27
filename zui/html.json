@@ -2118,6 +2118,38 @@
     }
    ]
   },
+  "PricingComparison": {
+   "group": "content",
+   "classes": [
+    "z-pricing-comparison",
+    "z-pricing-comparison__wrap",
+    "z-pricing-comparison__corner",
+    "z-pricing-comparison__plan",
+    "z-pricing-comparison__name",
+    "z-pricing-comparison__badge",
+    "z-pricing-comparison__price",
+    "z-pricing-comparison__amount",
+    "z-pricing-comparison__period",
+    "z-pricing-comparison__action",
+    "z-pricing-comparison__group",
+    "z-pricing-comparison__title",
+    "z-pricing-comparison__feature",
+    "z-pricing-comparison__hint"
+   ],
+   "behavior": "none",
+   "examples": [
+    {
+     "title": "Tres planes por secciones",
+     "html": "<div class=\"z-table-wrap z-pricing-comparison__wrap\" data-framed=\"true\">\n  <table class=\"z-table z-pricing-comparison\" data-density=\"comfortable\">\n    <caption class=\"z-table__caption\">Compare plans</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\" class=\"z-pricing-comparison__corner\">\n          <span class=\"z-sr-only\">Feature</span>\n        </th>\n        <th scope=\"col\" class=\"z-pricing-comparison__plan\">\n          <span class=\"z-pricing-comparison__name\">Basic</span>\n          <span class=\"z-pricing-comparison__price\">\n            <span class=\"z-pricing-comparison__amount\">$29</span>\n            <span class=\"z-pricing-comparison__period\"> / month</span>\n          </span>\n          <span class=\"z-pricing-comparison__action\">\n            <button type=\"button\" class=\"z-btn z-btn--secondary\" data-size=\"md\">Choose Basic</button>\n          </span>\n        </th>\n        <th scope=\"col\" class=\"z-pricing-comparison__plan\" data-featured=\"true\">\n          <span class=\"z-pricing-comparison__name\">Professional\n            <span class=\"z-pricing-comparison__badge\">Most popular</span>\n          </span>\n          <span class=\"z-pricing-comparison__price\">\n            <span class=\"z-pricing-comparison__amount\">$39</span>\n            <span class=\"z-pricing-comparison__period\"> / month</span>\n          </span>\n          <span class=\"z-pricing-comparison__action\">\n            <button type=\"button\" class=\"z-btn z-btn--primary\" data-size=\"md\">Choose Professional</button>\n          </span>\n        </th>\n        <th scope=\"col\" class=\"z-pricing-comparison__plan\">\n          <span class=\"z-pricing-comparison__name\">Business</span>\n          <span class=\"z-pricing-comparison__price\">\n            <span class=\"z-pricing-comparison__amount\">$49</span>\n            <span class=\"z-pricing-comparison__period\"> / month</span>\n          </span>\n          <span class=\"z-pricing-comparison__action\">\n            <button type=\"button\" class=\"z-btn z-btn--secondary\" data-size=\"md\">Choose Business</button>\n          </span>\n        </th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"rowgroup\" colSpan=\"4\" class=\"z-pricing-comparison__group\">\n          <span class=\"z-pricing-comparison__title\">Workspace</span>\n        </th>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Projects</th>\n        <td data-included=\"\">3</td>\n        <td data-featured=\"true\" data-included=\"\">Unlimited</td>\n        <td data-included=\"\">Unlimited</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Storage\n          <span class=\"z-pricing-comparison__hint\">Shared by the whole team</span>\n        </th>\n        <td data-included=\"\">10 GB</td>\n        <td data-featured=\"true\" data-included=\"\">100 GB</td>\n        <td data-included=\"\">1 TB</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Custom brands</th>\n        <td>\n          <z-icon name=\"minus\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Not included</span>\n        </td>\n        <td data-featured=\"true\" data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n        <td data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n      </tr>\n    </tbody>\n    <tbody>\n      <tr>\n        <th scope=\"rowgroup\" colSpan=\"4\" class=\"z-pricing-comparison__group\">\n          <span class=\"z-pricing-comparison__title\">Security</span>\n        </th>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Two-factor sign-in</th>\n        <td data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n        <td data-featured=\"true\" data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n        <td data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Audit log</th>\n        <td>\n          <z-icon name=\"minus\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Not included</span>\n        </td>\n        <td data-featured=\"true\">\n          <z-icon name=\"minus\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Not included</span>\n        </td>\n        <td data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+     "source": "generated"
+    },
+    {
+     "title": "Compacta, sin precios",
+     "html": "<div class=\"z-table-wrap z-pricing-comparison__wrap\" data-framed=\"true\">\n  <table class=\"z-table z-pricing-comparison\" data-density=\"compact\">\n    <caption class=\"z-table__caption z-sr-only\">Editions</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\" class=\"z-pricing-comparison__corner\">\n          <span class=\"z-sr-only\">Feature</span>\n        </th>\n        <th scope=\"col\" class=\"z-pricing-comparison__plan\">\n          <span class=\"z-pricing-comparison__name\">Free</span>\n        </th>\n        <th scope=\"col\" class=\"z-pricing-comparison__plan\">\n          <span class=\"z-pricing-comparison__name\">Team</span>\n        </th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Private pages</th>\n        <td>\n          <z-icon name=\"minus\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Not included</span>\n        </td>\n        <td data-included=\"\">\n          <z-icon name=\"check\" size=\"18\"></z-icon>\n          <span class=\"z-sr-only\">Included</span>\n        </td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"z-pricing-comparison__feature\">Version history</th>\n        <td data-included=\"\">7 days</td>\n        <td data-included=\"\">1 year</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+     "source": "generated"
+    }
+   ]
+  },
   "PricingTable": {
    "group": "content",
    "classes": [

@@ -34,6 +34,14 @@ export {
   type PricingFeature,
   type PricingTableProps,
 } from "./PricingCard";
+export {
+  PricingComparison,
+  type PricingComparisonFeature,
+  type PricingComparisonGroup,
+  type PricingComparisonLabels,
+  type PricingComparisonPlan,
+  type PricingComparisonProps,
+} from "./PricingComparison";
 export { OfferCard, type OfferCardProps, type OfferCardMeta } from "./OfferCard";
 export { CardBanner, type CardBannerProps } from "./CardBanner";
 export { CategoryTile, type CategoryTileProps } from "./CategoryTile";

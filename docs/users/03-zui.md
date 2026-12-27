@@ -1,6 +1,6 @@
 # Zui
 
-`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 275 componentes en 19 grupos. Cada
+`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 276 componentes en 19 grupos. Cada
 componente es un contrato de HTML y CSS que solo lee tokens, así que una marca nueva no modifica componentes
 y el mismo marcado sirve en cualquier framework. El paquete trae dos formas de darle vida: el binding de
 React y `@zuccadev-labs/zuix-zui/dom`, sin framework ([Frameworks](./06-frameworks.md)). Sin framework se puede
@@ -22,7 +22,7 @@ El catálogo en vivo, con el código de cada ejemplo, está en [Componentes](/co
 | Datos | Avatar, AvatarGroup, Badge, Chip, CircularProgress, DataTable, DataView, DescriptionList, FilterBar, Item, Kbd, Meter, OverflowList, PriceBreakdown, PriceTag, Progress, RangeHistogram, Rating, ReviewCard, ReviewSummary, StatGroup, StatTile, StatusDot, SummaryList, Table, Timeline |
 | Gráficos | AnimatedNumber, AreaChart, BarChart, BulletChart, CategoryBar, ComboChart, DonutChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, Sparkline |
 | Estado | Alert, Banner, DotMatrix, EmptyState, ErrorBoundary, ErrorState, LoadingOverlay, NotificationBadge, NotificationCenter, Skeleton, Spinner, TopProgress |
-| Contenido | AspectRatio, Callout, Card, CardBanner, CardFooter, CardHeader, CardMedia, CategoryTile, CodeBlock, Divider, FeatureCard, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, OfferCard, Panel, PricingCard, PricingTable, ProductCard, Prose, RelativeTime, ScrollArea, Timer |
+| Contenido | AspectRatio, Callout, Card, CardBanner, CardFooter, CardHeader, CardMedia, CategoryTile, CodeBlock, Divider, FeatureCard, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, OfferCard, Panel, PricingCard, PricingComparison, PricingTable, ProductCard, Prose, RelativeTime, ScrollArea, Timer |
 | Medios | AudioPlayer, CompareSlider, ImageCropper, ImageList, Masonry, QRCode, SignaturePad, Waveform |
 | Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect, Wallpaper |
 | Capas | ActionBar, Command, CommandPalette, ConfirmDialog, ContextMenu, Drawer, HoverCard, Menu, Modal, Popconfirm, Popover, SearchView, Toast, Toggletip, Tooltip, Tour |
@@ -41,7 +41,7 @@ Cada componente declara en el contrato qué necesita para funcionar:
 
 | `behavior` | Significado | Cuántos |
 |---|---|---|
-| `none` | Solo CSS. Basta el marcado | 90 |
+| `none` | Solo CSS. Basta el marcado | 91 |
 | `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 184 |
 | `react` | Solo funciona con el binding de React. Hoy ninguno | 0 |
 
@@ -952,6 +952,7 @@ temas.
 | FeatureCard | Portada con patrón (o imagen) y el texto centrado abajo sobre un fundido. |
 | ProductCard | Foto a sangre teñida con el precio grande y CTA de cristal, o foto inset con datos y CTA a todo el ancho. |
 | PricingCard, PricingTable | Planes de cristal sobre una mancha de color, con checks y cruces dichos en texto y el plan destacado. Los planes van en filas parejas: tres planes, en una columna o en tres. |
+| PricingComparison | Los planes en una tabla, uno por columna y una característica por fila, con check, raya o su valor. Para decidir entre planes parecidos; con pocas diferencias basta PricingTable. En estrecho se desplaza con la primera columna fija. |
 | OfferCard | Oferta o perfil profesional: avatar, datos con icono, fichas, tarifa, descripción y acciones. |
 | CardBanner | Cinta de color que asoma por detrás de una tarjeta, con un mensaje o un Countdown. |
 | CategoryTile | Mosaico de categoría: enlace con relleno de color, icono en ficha, flecha y cifra. |
