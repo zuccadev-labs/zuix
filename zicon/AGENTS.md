@@ -44,7 +44,7 @@ Tamaños: 16 dentro de texto y botones, 20 a 22 en recuadros, 28 en estados vac�
 
 ```html
 <z-icon name="calendar" size="48" effect="glass" tone="info"></z-icon>
-<section style="--z-icon-effect: glass">…</section>             <!-- hereda: solo <z-icon> -->
+<section style="--z-icon-effect: glass; --z-icon-tone: info">…</section>   <!-- hereda: solo <z-icon> -->
 ```
 
 `effect="glass"` es un acabado decorativo para tarjetas, estados vacíos y portadas, a 32 px o más. En texto,

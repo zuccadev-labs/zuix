@@ -88,7 +88,8 @@ The gradient comes from the `--z-icon-glass-*` tokens, so it follows the brand a
 
 `flat` keeps the exact markup it had before. Glass is pure SVG (no `backdrop-filter`, no inline styles), uses
 unique ids per instance, drops the blur at 20 px or less, and turns back into the flat icon under
-`forced-colors: active`. `--z-icon-effect` is read by `<z-icon>` only; in React pass `effect` to each `<Icon>`.
+`forced-colors: active`. `--z-icon-effect` and `--z-icon-tone` (the tone
+of glass icons without their own `tone`) are read by `<z-icon>` only; in React pass `effect` and `tone` to each `<Icon>`.
 
 ## Shipping only some icons
 

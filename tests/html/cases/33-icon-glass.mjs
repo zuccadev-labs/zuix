@@ -63,6 +63,17 @@ export default async function ({ page, test, ok, browserName, Unverifiable }) {
     await page.waitForFunction(() => document.querySelector("#glass-host #late svg")?.getAttribute("data-effect") === "glass");
   });
 
+  await test("cristal · --z-icon-tone da el tono a los iconos sin tone propio, hereden o pidan el cristal", async () => {
+    await host(`<div style="--z-icon-effect: glass; --z-icon-tone: success">
+        <z-icon id="t-in" name="clock" size="48"></z-icon>
+        <z-icon id="t-own" name="clock" size="48" tone="danger"></z-icon>
+        <z-icon id="t-effect" name="clock" size="48" effect="glass"></z-icon>
+      </div>`);
+    await page.waitForFunction(() => document.querySelector("#glass-host #t-effect svg")?.getAttribute("data-tone") === "success");
+    ok((await byId("t-in")).tone === "success", "hereda el tono");
+    ok((await byId("t-own")).tone === "danger", "el atributo manda");
+  });
+
   await test("cristal · cambiar effect y tone en vivo vuelve a dibujar", async () => {
     await host('<z-icon id="live" name="camera" size="48"></z-icon>');
     ok((await byId("live")).effect === "flat", "empieza plano");
