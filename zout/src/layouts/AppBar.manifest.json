@@ -47,7 +47,19 @@
       "name": "surface",
       "type": "enum",
       "values": ["glass", "plain"],
-      "default": "glass"
+      "default": "glass",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Cabecera que deja ver el contenido al desplazar",
+          "example": "Pequeña"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "Pantalla con una imagen o un fondo propio detrás",
+          "example": "Sin fondo"
+        }
+      }
     },
     {
       "name": "headingLevel",
@@ -105,6 +117,10 @@
     {
       "title": "Pequeña",
       "code": "<AppBar title=\"Settings\" leading={<IconButton icon=\"arrow-left\" label=\"Back\" variant=\"ghost\" />} />"
+    },
+    {
+      "title": "Sin fondo",
+      "code": "<AppBar surface=\"plain\" title=\"Settings\" leading={<IconButton icon=\"arrow-left\" label=\"Back\" variant=\"ghost\" />} />"
     }
   ],
   "origin": "Top app bar (small, medium, large) de Material 3 y AppBar de MUI; pliegue con animaciones ligadas al desplazamiento."

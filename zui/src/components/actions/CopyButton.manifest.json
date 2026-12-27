@@ -41,7 +41,39 @@
       "name": "variant",
       "type": "enum",
       "values": ["primary", "secondary", "tonal", "outline", "ghost", "danger"],
-      "default": "ghost"
+      "default": "ghost",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "Copiar es la acción de la vista, como en un enlace de invitación",
+          "example": "Principal"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "Junto a una acción principal",
+          "example": "Secundario"
+        },
+        "tonal": {
+          "title": "Tonal",
+          "use": "Destacado sin competir con la principal",
+          "example": "Tonal"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Al lado de un campo o de un comando",
+          "example": "Con texto"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Dentro de una tabla o de un bloque de código",
+          "example": "Solo icono"
+        },
+        "danger": {
+          "title": "Peligro",
+          "use": "Copiar algo delicado, como una clave",
+          "example": "Peligro"
+        }
+      }
     },
     {
       "name": "size",
@@ -97,6 +129,22 @@
     {
       "title": "Copiar otro elemento",
       "code": "<>\n  <code id=\"invite-link\">https://example.com/i/8d2k</code>\n  <CopyButton target=\"invite-link\" label=\"Copy invite link\" />\n</>"
+    },
+    {
+      "title": "Principal",
+      "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"primary\">Copy command</CopyButton>"
+    },
+    {
+      "title": "Secundario",
+      "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"secondary\">Copy command</CopyButton>"
+    },
+    {
+      "title": "Tonal",
+      "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"tonal\">Copy command</CopyButton>"
+    },
+    {
+      "title": "Peligro",
+      "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"danger\">Copy command</CopyButton>"
     }
   ],
   "origin": "Nuevo. Patrón habitual de botón de copiar accesible (burbuja como región viva, sin deshabilitar el botón, con el caso de VoiceOver en cuenta). Referencia de variantes: Clipboard de Shark UI."

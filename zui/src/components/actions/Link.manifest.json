@@ -9,7 +9,21 @@
       "type": "enum",
       "values": ["inline", "subtle", "standalone"],
       "default": "inline",
-      "description": "`inline` subrayado; `subtle` atenuado, se subraya al pasar; `standalone` en negrita sin subrayado."
+      "description": "`inline` subrayado; `subtle` atenuado, se subraya al pasar; `standalone` en negrita sin subrayado.",
+      "looks": {
+        "inline": {
+          "title": "En el texto",
+          "use": "Dentro de un párrafo: subrayado"
+        },
+        "subtle": {
+          "title": "Discreto",
+          "use": "Listas de enlaces, pies y metadatos"
+        },
+        "standalone": {
+          "title": "Suelto",
+          "use": "Un enlace por su cuenta, como «Ver todo»"
+        }
+      }
     },
     {
       "name": "external",

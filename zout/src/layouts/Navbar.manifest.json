@@ -23,7 +23,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["floating", "dock", "bar"],
-      "default": "floating"
+      "default": "floating",
+      "looks": {
+        "floating": {
+          "title": "Flotante",
+          "use": "Página de producto o de inicio, con menús desplegables",
+          "example": "Flotante"
+        },
+        "dock": {
+          "title": "Dock",
+          "use": "Sitio pequeño con pocos enlaces: se encoge a su contenido",
+          "example": "Dock"
+        },
+        "bar": {
+          "title": "Barra",
+          "use": "Documentación o tienda: a todo el ancho y pegada arriba",
+          "example": "Barra"
+        }
+      }
     },
     {
       "name": "position",
@@ -94,6 +111,10 @@
     {
       "title": "Dock",
       "code": "<Navbar\n  id=\"dock-nav\"\n  variant=\"dock\"\n  position=\"static\"\n  brand={<a href=\"/\">Acme</a>}\n  items={[\n    { label: \"Docs\", href: \"/docs\", current: true },\n    { label: \"Blog\", href: \"/blog\" },\n    { label: \"Pricing\", href: \"/pricing\" },\n  ]}\n  actions={<IconButton icon=\"magnifying-glass\" label=\"Search\" variant=\"ghost\" size=\"sm\" />}\n/>"
+    },
+    {
+      "title": "Barra",
+      "code": "<Navbar\n  id=\"dock-nav\"\n  variant=\"bar\"\n  position=\"static\"\n  brand={<a href=\"/\">Acme</a>}\n  items={[\n    { label: \"Docs\", href: \"/docs\", current: true },\n    { label: \"Blog\", href: \"/blog\" },\n    { label: \"Pricing\", href: \"/pricing\" },\n  ]}\n  actions={<IconButton icon=\"magnifying-glass\" label=\"Search\" variant=\"ghost\" size=\"sm\" />}\n/>"
     }
   ]
 }

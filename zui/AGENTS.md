@@ -176,6 +176,15 @@ Cada miembro propio de `<Nombre>Props` va en `props` (los atributos reenviados, 
 tabla de su grupo de `docs/users/03-zui.md`, y una función nueva de `/dom/<familia>` en «Todas las funciones» de
 `docs/users/06-frameworks.md`.
 
+Una prop que elige el aspecto (`variant`, `layout`, `surface`, `material` o `shape`) lleva `looks`: por cada valor,
+`title` (el nombre del tipo), `use` (cuándo usarlo, en una frase) y `example` (el título del ejemplo que lo enseña).
+`pnpm manifest` falla si falta un valor y `pnpm editor`, si un bloque por preset no tiene el ejemplo. De ahí salen el
+selector de tipos del editor y la tabla «Tipos» de la página del componente.
+
+```json
+"looks": { "pill": { "title": "Pastilla", "use": "Filtros o vistas sin pista de fondo", "example": "Pastilla" } }
+```
+
 Campos del contrato HTML: `behavior` (`none` | `dom` | `react`; se deduce si falta) y `html` (lista de
 `{ title, code, script? }`) cuando el marcado no sale del render estático.
 

@@ -60,7 +60,19 @@
       "type": "enum",
       "values": ["flat", "wavy"],
       "default": "flat",
-      "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos."
+      "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos.",
+      "looks": {
+        "flat": {
+          "title": "Lisa",
+          "use": "El caso normal",
+          "example": "Lisa"
+        },
+        "wavy": {
+          "title": "Ondulada",
+          "use": "Una espera protagonista, en una pantalla con carácter",
+          "example": "Ondulada con valor"
+        }
+      }
     }
   ],
   "states": ["loading", "complete", "indeterminate"],
@@ -119,6 +131,14 @@
     {
       "title": "Ondulada",
       "code": "<div style={{ display: \"grid\", gap: 16 }}>\n  <Progress label=\"Exporting\" value={64} variant=\"wavy\" showValue />\n  <Progress label=\"Syncing\" variant=\"wavy\" />\n</div>"
+    },
+    {
+      "title": "Lisa",
+      "code": "<Progress label=\"Exporting\" value={64} showValue />"
+    },
+    {
+      "title": "Ondulada con valor",
+      "code": "<Progress variant=\"wavy\" label=\"Exporting\" value={64} showValue />"
     }
   ],
   "origin": "Barra de progreso de zutool."

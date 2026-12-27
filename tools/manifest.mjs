@@ -38,6 +38,17 @@ const known = new Set([
 ]);
 for (const b of Object.values(tokens.brands)) for (const t of Object.values(b.themes)) for (const k of Object.keys(t)) known.add(k);
 const icons = new Set(read(join(root, "zicon/manifest.json")).icons.map((i) => i.name));
+// Props que cambian cómo se ve o se coloca un componente. Cada valor es un tipo de UI: lleva nombre y cuándo usarlo en
+// `looks`, y de ahí salen el catálogo del editor y la página del componente.
+const LOOK_PROPS = new Set(["variant", "layout", "surface", "material", "shape"]);
+function lookProblems(p) {
+  if (!p.looks) return LOOK_PROPS.has(p.name) && p.values ? [`la prop "${p.name}" elige el aspecto y no declara "looks"`] : [];
+  const out = [];
+  for (const v of p.values ?? []) if (!p.looks[v]?.title || !p.looks[v]?.use) out.push(`looks de "${p.name}": falta title o use en "${v}"`);
+  for (const v of Object.keys(p.looks)) if (!p.values?.includes(v)) out.push(`looks de "${p.name}": "${v}" no es un valor de la prop`);
+  return out;
+}
+
 const REQUIRED = ["name", "group", "description", "import", "props", "tokens", "classes", "examples"];
 const errors = [];
 let total = 0;
@@ -55,6 +66,7 @@ for (const pkg of ["zui", "zout"]) {
     for (const k of REQUIRED)
       if (m[k] === undefined || (Array.isArray(m[k]) && k !== "props" && m[k].length === 0)) errors.push(`${m.file}: falta "${k}"`);
     for (const t of m.tokens ?? []) if (!known.has(t)) errors.push(`${m.file}: el token "${t}" no existe`);
+    for (const p of m.props ?? []) for (const e of lookProblems(p)) errors.push(`${m.file}: ${e}`);
     for (const ex of m.examples ?? []) {
       if (!ex.title || !ex.code) errors.push(`${m.file}: ejemplo sin title o code`);
       for (const hit of (ex.code ?? "").matchAll(/\b(?:icon|name|leadingIcon|trailingIcon|iconRight|iconLeft)=["']([a-z0-9-]+)["']/g))

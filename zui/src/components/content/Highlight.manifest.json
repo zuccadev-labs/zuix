@@ -34,7 +34,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["fill", "underline"],
-      "default": "fill"
+      "default": "fill",
+      "looks": {
+        "fill": {
+          "title": "Relleno",
+          "use": "Resultados de búsqueda",
+          "example": "Varias consultas sin acentos"
+        },
+        "underline": {
+          "title": "Subrayado",
+          "use": "Texto largo en el que un fondo distraería",
+          "example": "Subrayado"
+        }
+      }
     }
   ],
   "tokens": ["accent-soft", "accent-text", "accent", "radius-xs"],
@@ -45,6 +57,10 @@
     {
       "title": "Varias consultas sin acentos",
       "code": "<Highlight text=\"Un café en Málaga con vistas al mar\" query={[\"cafe\", \"malaga\"]} ignoreAccents />"
+    },
+    {
+      "title": "Subrayado",
+      "code": "<Highlight variant=\"underline\" text=\"Un café en Málaga con vistas al mar\" query={[\"cafe\", \"malaga\"]} ignoreAccents />"
     }
   ]
 }

@@ -59,7 +59,19 @@
       "type": "enum",
       "values": ["default", "card"],
       "default": "default",
-      "description": "`card`: casilla, etiqueta y descripción en un recuadro que se pulsa y se marca entero. Dentro de un CheckboxGroup la toma del grupo."
+      "description": "`card`: casilla, etiqueta y descripción en un recuadro que se pulsa y se marca entero. Dentro de un CheckboxGroup la toma del grupo.",
+      "looks": {
+        "default": {
+          "title": "Sencilla",
+          "use": "Opciones de un formulario",
+          "example": "Con descripción"
+        },
+        "card": {
+          "title": "Tarjeta",
+          "use": "Pocas opciones que necesitan explicación",
+          "example": "Tarjeta"
+        }
+      }
     },
     {
       "name": "value",

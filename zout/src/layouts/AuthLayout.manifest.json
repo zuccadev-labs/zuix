@@ -21,7 +21,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["centered", "split"],
-      "default": "centered"
+      "default": "centered",
+      "looks": {
+        "centered": {
+          "title": "Centrado",
+          "use": "Acceso de una aplicación interna o con poco que contar",
+          "example": "Entrar"
+        },
+        "split": {
+          "title": "Dividido",
+          "use": "Registro público: el formulario comparte pantalla con tu mensaje",
+          "example": "Dividido"
+        }
+      }
     },
     {
       "name": "media",
@@ -84,6 +96,10 @@
     {
       "title": "Entrar",
       "code": "<AuthLayout title=\"Welcome back\" description=\"Sign in to continue to your workspace.\" footer={<>No account? <a href=\"#\">Create one</a></>} legal={<><a href=\"#\">Terms</a><a href=\"#\">Privacy</a></>}>\n  <Field label=\"Email\"><Input type=\"email\" autoComplete=\"email\" /></Field>\n  <Field label=\"Password\"><PasswordInput autoComplete=\"current-password\" /></Field>\n  <Button variant=\"primary\" fullWidth>Sign in</Button>\n</AuthLayout>"
+    },
+    {
+      "title": "Dividido",
+      "code": "<AuthLayout variant=\"split\" media={<img src=\"/img/carousel/dunes.svg\" alt=\"\" />} title=\"Welcome back\" description=\"Sign in to continue to your workspace.\" footer={<>No account? <a href=\"#\">Create one</a></>} legal={<><a href=\"#\">Terms</a><a href=\"#\">Privacy</a></>}>\n  <Field label=\"Email\"><Input type=\"email\" autoComplete=\"email\" /></Field>\n  <Field label=\"Password\"><PasswordInput autoComplete=\"current-password\" /></Field>\n  <Button variant=\"primary\" fullWidth>Sign in</Button>\n</AuthLayout>"
     }
   ],
   "origin": "LoginForm de Ant Design Pro y los bloques login-01 a login-05 de shadcn."

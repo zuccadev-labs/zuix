@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Cada prop que elige el aspecto de un componente declara sus tipos en `manifest.json` (`looks`): nombre, cuándo usarlo y
+  el ejemplo que lo enseña. Hay ejemplo de todos los tipos de los bloques que se insertan por preset, 55 de ellos nuevos.
+- El catálogo del editor trae los tipos de todos esos componentes en `variants`, con `description` y, en los bloques por
+  preset, `preset`. Antes solo los tenían los bloques con serialización propia.
+
 ### Corregido
 
 - `Carousel` con `layout="multi-browse"`, `hero` o `hero-center`: con «reducir movimiento» activado, las tarjetas se

@@ -24,7 +24,19 @@
       "type": "enum",
       "values": ["glass", "plain"],
       "default": "glass",
-      "description": "`glass`: barra de cromo de cristal. `plain`: sin fondo, para la cabecera de un panel."
+      "description": "`glass`: barra de cromo de cristal. `plain`: sin fondo, para la cabecera de un panel.",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Barra suelta sobre el contenido",
+          "example": "Formato de texto con grupos"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "Dentro de un panel que ya tiene fondo",
+          "example": "Barra de un panel (plain, sm)"
+        }
+      }
     },
     {
       "name": "size",

@@ -5,27 +5,83 @@
   "import": "import { CheckboxGroup } from \"@zuccadev-labs/zuix-zui\"",
   "behavior": "dom",
   "props": [
-    { "name": "label", "type": "ReactNode", "description": "Título del grupo (legend)." },
-    { "name": "description", "type": "ReactNode" },
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "description": "Título del grupo (legend)."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode"
+    },
     {
       "name": "options",
       "type": "CheckboxGroupOption[]",
       "description": "{ value, label, description?, disabled? }. También valen hijos <Checkbox value=\"…\">."
     },
-    { "name": "value", "type": "string[]" },
-    { "name": "defaultValue", "type": "string[]", "default": [] },
-    { "name": "onValueChange", "type": "(value: string[]) => void" },
-    { "name": "name", "type": "string", "description": "Cada casilla marcada envía su valor con este nombre." },
+    {
+      "name": "value",
+      "type": "string[]"
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "default": []
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": "Cada casilla marcada envía su valor con este nombre."
+    },
     {
       "name": "selectAll",
       "type": "ReactNode",
       "description": "Texto de una casilla «todas» encima de las opciones; indeterminada si solo hay algunas."
     },
-    { "name": "orientation", "type": "enum", "values": ["vertical", "horizontal"], "default": "vertical" },
-    { "name": "variant", "type": "enum", "values": ["default", "card"], "default": "default" },
-    { "name": "disabled", "type": "boolean", "default": false, "description": "Deshabilita el fieldset entero." },
-    { "name": "invalid", "type": "boolean", "default": false },
-    { "name": "error", "type": "ReactNode", "description": "Mensaje bajo el grupo; lo marca como no válido." }
+    {
+      "name": "orientation",
+      "type": "enum",
+      "values": ["vertical", "horizontal"],
+      "default": "vertical"
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["default", "card"],
+      "default": "default",
+      "looks": {
+        "default": {
+          "title": "Sencillo",
+          "use": "Listas de opciones cortas",
+          "example": "Notificaciones con «todas»"
+        },
+        "card": {
+          "title": "Tarjetas",
+          "use": "Pocas opciones que necesitan explicación",
+          "example": "Tarjetas en horizontal"
+        }
+      }
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "description": "Deshabilita el fieldset entero."
+    },
+    {
+      "name": "invalid",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "description": "Mensaje bajo el grupo; lo marca como no válido."
+    }
   ],
   "states": ["rest", "checked", "indeterminate", "invalid", "disabled"],
   "tokens": [

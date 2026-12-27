@@ -20,7 +20,37 @@
       "type": "enum",
       "values": ["primary", "secondary", "tonal", "outline", "ghost", "danger", "glass"],
       "default": "ghost",
-      "description": "`glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
+      "description": "`glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada.",
+      "looks": {
+        "primary": {
+          "title": "Principal",
+          "use": "La acción de la vista cuando el icono basta"
+        },
+        "secondary": {
+          "title": "Secundario",
+          "use": "Acción suelta junto a un campo o un título"
+        },
+        "tonal": {
+          "title": "Tonal",
+          "use": "Acción destacada que no compite con la principal"
+        },
+        "outline": {
+          "title": "Contorno",
+          "use": "Acción neutra que necesita verse como botón"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Barras, tablas y cabeceras"
+        },
+        "danger": {
+          "title": "Peligro",
+          "use": "Borrar o algo que no se puede deshacer"
+        },
+        "glass": {
+          "title": "Cristal",
+          "use": "Sobre fotos o vídeo"
+        }
+      }
     },
     {
       "name": "size",

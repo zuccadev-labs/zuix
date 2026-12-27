@@ -15,7 +15,24 @@
       "name": "variant",
       "type": "enum",
       "values": ["tiles", "divided", "plain"],
-      "default": "tiles"
+      "default": "tiles",
+      "looks": {
+        "tiles": {
+          "title": "Fichas",
+          "use": "Cifras de un perfil o una portada",
+          "example": "Fichas"
+        },
+        "divided": {
+          "title": "Con separadores",
+          "use": "Cifras en una línea, sin cajas",
+          "example": "Con separadores"
+        },
+        "plain": {
+          "title": "Sin fondo",
+          "use": "Cifras dentro de una tarjeta",
+          "example": "Sin fondo"
+        }
+      }
     },
     {
       "name": "align",
@@ -40,6 +57,10 @@
     {
       "title": "Con separadores",
       "code": "<StatGroup variant=\"divided\" align=\"start\" items={[{ label: \"Followers\", value: \"12.4k\" }, { label: \"Following\", value: 380 }]} />"
+    },
+    {
+      "title": "Sin fondo",
+      "code": "<StatGroup variant=\"plain\" items={[{ label: \"Countries\", value: 28 }, { label: \"Exhibitions\", value: 10 }, { label: \"Rating\", value: \"4.9\" }]} />"
     }
   ]
 }

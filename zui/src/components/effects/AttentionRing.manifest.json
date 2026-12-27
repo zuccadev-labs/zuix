@@ -5,11 +5,46 @@
   "description": "Anillo o halo de atención alrededor de un control o un panel (actividad nueva, paso de un recorrido): late unas veces y queda fijo. Tono, variante, repeticiones y radio.",
   "import": "import { AttentionRing } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
-    { "name": "active", "type": "boolean", "default": true },
-    { "name": "variant", "type": "enum", "values": ["ring", "glow"], "default": "ring" },
-    { "name": "tone", "type": "enum", "values": ["accent", "info", "success", "warning", "danger"], "default": "accent" },
-    { "name": "repeat", "type": "number", "default": 3, "description": "Pulsos antes de quedar fijo (Infinity: sin fin)." },
-    { "name": "radius", "type": "string", "description": "Radio del contorno; por defecto, el de un control." }
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "variant",
+      "type": "enum",
+      "values": ["ring", "glow"],
+      "default": "ring",
+      "looks": {
+        "ring": {
+          "title": "Anillo",
+          "use": "Un botón o un avatar con actividad",
+          "example": "Botón con actividad"
+        },
+        "glow": {
+          "title": "Halo",
+          "use": "Una tarjeta entera que pide atención",
+          "example": "Halo de aviso"
+        }
+      }
+    },
+    {
+      "name": "tone",
+      "type": "enum",
+      "values": ["accent", "info", "success", "warning", "danger"],
+      "default": "accent"
+    },
+    {
+      "name": "repeat",
+      "type": "number",
+      "default": 3,
+      "description": "Pulsos antes de quedar fijo (Infinity: sin fin)."
+    },
+    {
+      "name": "radius",
+      "type": "string",
+      "description": "Radio del contorno; por defecto, el de un control."
+    }
   ],
   "states": ["rest", "active", "offscreen"],
   "tokens": ["accent", "info", "success", "warning", "danger", "control-radius", "space-1", "ease-standard"],

@@ -337,7 +337,41 @@
       "glass"
      ],
      "default": "secondary",
-     "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`). `glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
+     "description": "Intención. `outline`: contorno sin relleno. `link`: aspecto de enlace para una acción secundaria dentro de un texto o una barra (sigue siendo un botón; para navegar, `Link`). `glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada.",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "La acción que esperas: una por vista"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "El resto de acciones junto a la principal"
+      },
+      "tonal": {
+       "title": "Tonal",
+       "use": "Acción destacada que no compite con la principal"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Acción neutra sobre un fondo de color o una imagen"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Acciones repetidas en barras, tablas y tarjetas"
+      },
+      "link": {
+       "title": "Enlace",
+       "use": "Acción menor dentro de un texto"
+      },
+      "danger": {
+       "title": "Peligro",
+       "use": "Borrar o algo que no se puede deshacer"
+      },
+      "glass": {
+       "title": "Cristal",
+       "use": "Sobre fotos o vídeo"
+      }
+     }
     },
     {
      "name": "size",
@@ -608,7 +642,39 @@
       "ghost",
       "danger"
      ],
-     "default": "ghost"
+     "default": "ghost",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "Copiar es la acción de la vista, como en un enlace de invitación",
+       "example": "Principal"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Junto a una acción principal",
+       "example": "Secundario"
+      },
+      "tonal": {
+       "title": "Tonal",
+       "use": "Destacado sin competir con la principal",
+       "example": "Tonal"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Al lado de un campo o de un comando",
+       "example": "Con texto"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Dentro de una tabla o de un bloque de código",
+       "example": "Solo icono"
+      },
+      "danger": {
+       "title": "Peligro",
+       "use": "Copiar algo delicado, como una clave",
+       "example": "Peligro"
+      }
+     }
     },
     {
      "name": "size",
@@ -681,6 +747,22 @@
     {
      "title": "Copiar otro elemento",
      "code": "<>\n  <code id=\"invite-link\">https://example.com/i/8d2k</code>\n  <CopyButton target=\"invite-link\" label=\"Copy invite link\" />\n</>"
+    },
+    {
+     "title": "Principal",
+     "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"primary\">Copy command</CopyButton>"
+    },
+    {
+     "title": "Secundario",
+     "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"secondary\">Copy command</CopyButton>"
+    },
+    {
+     "title": "Tonal",
+     "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"tonal\">Copy command</CopyButton>"
+    },
+    {
+     "title": "Peligro",
+     "code": "<CopyButton value=\"pnpm add @zuccadev-labs/zuix\" variant=\"danger\">Copy command</CopyButton>"
     }
    ],
    "origin": "Nuevo. Patrón habitual de botón de copiar accesible (burbuja como región viva, sin deshabilitar el botón, con el caso de VoiceOver en cuenta). Referencia de variantes: Clipboard de Shark UI.",
@@ -721,7 +803,24 @@
       "secondary",
       "ghost"
      ],
-     "default": "secondary"
+     "default": "secondary",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "Descargar es la acción de la vista",
+       "example": "Principal"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Una descarga más entre otras acciones",
+       "example": "Texto de una plantilla"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "En cada fila de una lista de archivos",
+       "example": "Fantasma"
+      }
+     }
     },
     {
      "name": "size",
@@ -791,6 +890,14 @@
     {
      "title": "Texto de una plantilla",
      "code": "<template id=\"release-notes\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--secondary z-download\" data-size=\"md\" data-z-download=\"#release-notes\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
+    },
+    {
+     "title": "Principal",
+     "code": "<template id=\"release-notes-primary\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--primary z-download\" data-size=\"md\" data-z-download=\"#release-notes-primary\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
+    },
+    {
+     "title": "Fantasma",
+     "code": "<template id=\"release-notes-ghost\">zuix 0.3: color picker, carousel autoplay and QR codes.</template>\n<button type=\"button\" class=\"z-btn z-btn--ghost z-download\" data-size=\"md\" data-z-download=\"#release-notes-ghost\" data-file-name=\"notes.txt\"><z-icon name=\"arrow-down-tray\" size=\"16\"></z-icon>Download notes</button>"
     }
    ],
    "origin": "Inspirado en el comportamiento del Download Trigger de shark-ui (MIT), sin su código.",
@@ -841,7 +948,24 @@
       "secondary",
       "surface"
      ],
-     "default": "primary"
+     "default": "primary",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "La acción de la pantalla: crear o redactar",
+       "example": "Principal"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Acción frecuente sin tanto peso",
+       "example": "Secundario"
+      },
+      "surface": {
+       "title": "Superficie",
+       "use": "Sobre un mapa o una imagen con mucho color",
+       "example": "Superficie"
+      }
+     }
     },
     {
      "name": "position",
@@ -898,6 +1022,18 @@
     {
      "title": "Extendido en tres tallas",
      "code": "<div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 16, alignItems: \"center\" }}>\n  <Fab icon=\"pencil\" label=\"Compose\" extended size=\"sm\" />\n  <Fab icon=\"pencil\" label=\"Compose\" extended />\n  <Fab icon=\"pencil\" label=\"Compose\" extended size=\"lg\" />\n</div>"
+    },
+    {
+     "title": "Principal",
+     "code": "<Fab icon=\"pencil\" label=\"Compose\" />"
+    },
+    {
+     "title": "Secundario",
+     "code": "<Fab variant=\"secondary\" icon=\"pencil\" label=\"Compose\" />"
+    },
+    {
+     "title": "Superficie",
+     "code": "<Fab variant=\"surface\" icon=\"pencil\" label=\"Compose\" />"
     }
    ],
    "origin": "FAB, medium/large FAB y extended FAB de Material 3; FloatButton de Ant Design.",
@@ -942,7 +1078,24 @@
       "secondary",
       "surface"
      ],
-     "default": "primary"
+     "default": "primary",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "Crear varias cosas desde el mismo sitio",
+       "example": "Crear"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Acciones frecuentes sin tanto peso",
+       "example": "Secundario"
+      },
+      "surface": {
+       "title": "Superficie",
+       "use": "Sobre un mapa o una imagen con mucho color",
+       "example": "Superficie"
+      }
+     }
     },
     {
      "name": "position",
@@ -1000,6 +1153,14 @@
     {
      "title": "Crear",
      "code": "<button type=\"button\" title=\"Create\" aria-label=\"Create\" class=\"z-fab\" data-size=\"md\" data-variant=\"primary\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#fab-actions\" data-z-placement=\"top-end\"><z-icon name=\"plus\" size=\"22\"></z-icon></button>\n\n<div id=\"fab-actions\" popover class=\"z-liquid z-menu z-fab-menu\" role=\"menu\" aria-label=\"Create\" data-size=\"lg\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-text\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Document</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"photo\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Image</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"folder-plus\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Folder</span></button>\n</div>"
+    },
+    {
+     "title": "Secundario",
+     "code": "<button type=\"button\" title=\"Create\" aria-label=\"Create\" class=\"z-fab\" data-size=\"md\" data-variant=\"secondary\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#fab-actions-secondary\" data-z-placement=\"top-end\"><z-icon name=\"plus\" size=\"22\"></z-icon></button>\n\n<div id=\"fab-actions-secondary\" popover class=\"z-liquid z-menu z-fab-menu\" role=\"menu\" aria-label=\"Create\" data-size=\"lg\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-text\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Document</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"photo\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Image</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"folder-plus\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Folder</span></button>\n</div>"
+    },
+    {
+     "title": "Superficie",
+     "code": "<button type=\"button\" title=\"Create\" aria-label=\"Create\" class=\"z-fab\" data-size=\"md\" data-variant=\"surface\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#fab-actions-surface\" data-z-placement=\"top-end\"><z-icon name=\"plus\" size=\"22\"></z-icon></button>\n\n<div id=\"fab-actions-surface\" popover class=\"z-liquid z-menu z-fab-menu\" role=\"menu\" aria-label=\"Create\" data-size=\"lg\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-text\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Document</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"photo\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Image</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"folder-plus\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Folder</span></button>\n</div>"
     }
    ],
    "origin": "FAB menu de Material 3 Expressive y SpeedDial de MUI.",
@@ -1035,7 +1196,37 @@
       "glass"
      ],
      "default": "ghost",
-     "description": "`glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada."
+     "description": "`glass`: velo oscuro desenfocado con texto claro, para ir sobre una foto o una portada.",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "La acción de la vista cuando el icono basta"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Acción suelta junto a un campo o un título"
+      },
+      "tonal": {
+       "title": "Tonal",
+       "use": "Acción destacada que no compite con la principal"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Acción neutra que necesita verse como botón"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Barras, tablas y cabeceras"
+      },
+      "danger": {
+       "title": "Peligro",
+       "use": "Borrar o algo que no se puede deshacer"
+      },
+      "glass": {
+       "title": "Cristal",
+       "use": "Sobre fotos o vídeo"
+      }
+     }
     },
     {
      "name": "size",
@@ -1170,7 +1361,21 @@
       "standalone"
      ],
      "default": "inline",
-     "description": "`inline` subrayado; `subtle` atenuado, se subraya al pasar; `standalone` en negrita sin subrayado."
+     "description": "`inline` subrayado; `subtle` atenuado, se subraya al pasar; `standalone` en negrita sin subrayado.",
+     "looks": {
+      "inline": {
+       "title": "En el texto",
+       "use": "Dentro de un párrafo: subrayado"
+      },
+      "subtle": {
+       "title": "Discreto",
+       "use": "Listas de enlaces, pies y metadatos"
+      },
+      "standalone": {
+       "title": "Suelto",
+       "use": "Un enlace por su cuenta, como «Ver todo»"
+      }
+     }
     },
     {
      "name": "external",
@@ -1309,7 +1514,19 @@
       "underline"
      ],
      "default": "default",
-     "description": "`underline`: sin pista; la opción elegida lleva una barra de acento (abajo, o al inicio en vertical)."
+     "description": "`underline`: sin pista; la opción elegida lleva una barra de acento (abajo, o al inicio en vertical).",
+     "looks": {
+      "default": {
+       "title": "Con pista",
+       "use": "De dos a cinco opciones dentro de un panel",
+       "example": "Periodo, ancho completo"
+      },
+      "underline": {
+       "title": "Subrayado",
+       "use": "Cabecera de una página, sin caja",
+       "example": "Subrayado"
+      }
+     }
     },
     {
      "name": "disabled",
@@ -1418,7 +1635,24 @@
       "secondary",
       "ghost"
      ],
-     "default": "primary"
+     "default": "primary",
+     "looks": {
+      "primary": {
+       "title": "Principal",
+       "use": "La acción de la vista, con alternativas",
+       "example": "Publicar"
+      },
+      "secondary": {
+       "title": "Secundario",
+       "use": "Acción con alternativas junto a una principal",
+       "example": "Secundario"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Dentro de una barra de herramientas",
+       "example": "Fantasma"
+      }
+     }
     },
     {
      "name": "size",
@@ -1457,6 +1691,14 @@
     {
      "title": "Publicar",
      "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"primary\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--primary z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--primary z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
+    },
+    {
+     "title": "Secundario",
+     "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"secondary\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--secondary z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--secondary z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more-secondary\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more-secondary\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
+    },
+    {
+     "title": "Fantasma",
+     "code": "<div class=\"z-split-button\" role=\"group\" data-variant=\"ghost\" data-size=\"md\">\n  <button type=\"button\" class=\"z-btn z-btn--ghost z-split-button__main\" data-size=\"md\"><z-icon name=\"paper-airplane\" size=\"16\"></z-icon>Publish</button>\n  <button type=\"button\" class=\"z-btn z-btn--icon z-btn--ghost z-split-button__toggle\" data-size=\"md\" aria-label=\"More options\" title=\"More options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#publish-more-ghost\" data-z-placement=\"bottom-end\"><z-icon name=\"chevron-down\" size=\"16\"></z-icon></button>\n</div>\n\n<div id=\"publish-more-ghost\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Schedule</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Save as draft</span></button>\n</div>"
     }
    ],
    "origin": "Split button de Material 3 Expressive y SplitButton de Fluent UI.",
@@ -1565,7 +1807,19 @@
       "ghost"
      ],
      "default": "outline",
-     "description": "`outline` con canto; `ghost` sin canto hasta pasar el puntero o activarse."
+     "description": "`outline` con canto; `ghost` sin canto hasta pasar el puntero o activarse.",
+     "looks": {
+      "outline": {
+       "title": "Contorno",
+       "use": "Botón suelto que se queda pulsado",
+       "example": "Solo icono"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Dentro de una barra de herramientas",
+       "example": "Fantasma"
+      }
+     }
     },
     {
      "name": "icon",
@@ -1634,6 +1888,10 @@
     {
      "title": "Fantasma y contorno",
      "code": "<>\n  <Toggle icon=\"bold\" label=\"Bold\" variant=\"ghost\" />\n  <Toggle icon=\"italic\" label=\"Italic\" defaultPressed />\n</>"
+    },
+    {
+     "title": "Fantasma",
+     "code": "<Toggle variant=\"ghost\" icon=\"star\" label=\"Favourite\" defaultPressed />"
     }
    ],
    "origin": "Nuevo, con primitiva propia (patrón APG).",
@@ -1691,7 +1949,19 @@
       "outline",
       "ghost"
      ],
-     "default": "outline"
+     "default": "outline",
+     "looks": {
+      "outline": {
+       "title": "Contorno",
+       "use": "Grupo suelto en un formulario o un panel",
+       "example": "Formato de texto (múltiple)"
+      },
+      "ghost": {
+       "title": "Fantasma",
+       "use": "Dentro de una barra de herramientas",
+       "example": "Alineación (una, fantasma)"
+      }
+     }
     },
     {
      "name": "size",
@@ -1802,7 +2072,19 @@
       "plain"
      ],
      "default": "glass",
-     "description": "`glass`: barra de cromo de cristal. `plain`: sin fondo, para la cabecera de un panel."
+     "description": "`glass`: barra de cromo de cristal. `plain`: sin fondo, para la cabecera de un panel.",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Barra suelta sobre el contenido",
+       "example": "Formato de texto con grupos"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Dentro de un panel que ya tiene fondo",
+       "example": "Barra de un panel (plain, sm)"
+      }
+     }
     },
     {
      "name": "size",
@@ -2371,7 +2653,19 @@
       "month",
       "week"
      ],
-     "default": "month"
+     "default": "month",
+     "looks": {
+      "month": {
+       "title": "Mes",
+       "use": "Ver la racha con perspectiva",
+       "example": "Racha del mes"
+      },
+      "week": {
+       "title": "Semana",
+       "use": "Resumen en una tarjeta o en el móvil",
+       "example": "Semana"
+      }
+     }
     },
     {
      "name": "subtitle",
@@ -2449,6 +2743,10 @@
     {
      "title": "Racha del mes",
      "code": "<div class=\"z-habit\" id=\"reading-habit\" data-subtitle=\"Read 20 minutes\" data-today=\"2026-11-19\" data-locale=\"en-GB\" data-week-start=\"1\">\n  <script type=\"application/json\" data-props>{ \"states\": { \"2026-11-12\": \"done\", \"2026-11-13\": \"done\", \"2026-11-14\": \"missed\", \"2026-11-15\": \"rest\", \"2026-11-16\": \"done\", \"2026-11-17\": \"done\", \"2026-11-18\": \"done\", \"2026-11-19\": { \"progress\": 60 } } }</script>\n</div>"
+    },
+    {
+     "title": "Semana",
+     "code": "<div class=\"z-habit\" data-variant=\"week\" id=\"reading-habit-week\" data-subtitle=\"Read 20 minutes\" data-today=\"2026-11-19\" data-locale=\"en-GB\" data-week-start=\"1\">\n  <script type=\"application/json\" data-props>{ \"states\": { \"2026-11-12\": \"done\", \"2026-11-13\": \"done\", \"2026-11-14\": \"missed\", \"2026-11-15\": \"rest\", \"2026-11-16\": \"done\", \"2026-11-17\": \"done\", \"2026-11-18\": \"done\", \"2026-11-19\": { \"progress\": 60 } } }</script>\n</div>"
     }
    ],
    "origin": "Diseño propio para la agenda; referencias: Duolingo y Streaks.",
@@ -4146,7 +4444,24 @@
       "list"
      ],
      "default": "row",
-     "description": "`list`: panel de cristal en columna con flecha delante, ↑ ↓ para recorrer y Esc para cerrar."
+     "description": "`list`: panel de cristal en columna con flecha delante, ↑ ↓ para recorrer y Esc para cerrar.",
+     "looks": {
+      "row": {
+       "title": "Fila",
+       "use": "Respuestas rápidas sobre la caja del chat",
+       "example": "Fila"
+      },
+      "grid": {
+       "title": "Rejilla",
+       "use": "Pantalla de inicio de una conversación",
+       "example": "Rejilla de inicio"
+      },
+      "list": {
+       "title": "Lista",
+       "use": "Preguntas de seguimiento, con frases largas",
+       "example": "Lista"
+      }
+     }
     },
     {
      "name": "label",
@@ -4207,6 +4522,14 @@
     {
      "title": "Rejilla de inicio",
      "code": "<div class=\"z-suggestions\" data-layout=\"grid\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
+    },
+    {
+     "title": "Fila",
+     "code": "<div class=\"z-suggestions\" data-layout=\"row\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
+    },
+    {
+     "title": "Lista",
+     "code": "<div class=\"z-suggestions\" data-layout=\"list\">\n  <script type=\"application/json\" data-props>{\"items\": [{\"text\": \"Summarize this thread\", \"icon\": \"document-text\", \"description\": \"Key points and decisions\"}, {\"text\": \"Draft release notes\", \"icon\": \"pencil\", \"description\": \"From the last 20 commits\"}, {\"text\": \"Plan the week\", \"icon\": \"calendar-days\", \"description\": \"With the team's calendar\"}]}</script>\n</div>"
     }
    ],
    "origin": "Diseño propio; referencias: ChatGPT y Vercel AI Elements (Suggestion). Fundido según la guía scrollability-affordance-hints.",
@@ -4670,7 +4993,44 @@
       "stack"
      ],
      "default": "strip",
-     "description": "Cómo se reparte el espacio: tira, layouts de Material 3 (multi-browse y hero con máscaras por keylines, uncontained, pantalla completa) o mazo de tarjetas apiladas que se descartan deslizando."
+     "description": "Cómo se reparte el espacio: tira, layouts de Material 3 (multi-browse y hero con máscaras por keylines, uncontained, pantalla completa) o mazo de tarjetas apiladas que se descartan deslizando.",
+     "looks": {
+      "strip": {
+       "title": "Tira",
+       "use": "Tarjetas del mismo ancho, una al centro",
+       "example": "Lente con bucle: un hijo por slide; zui/dom monta la tira, las flechas y el contador"
+      },
+      "multi-browse": {
+       "title": "Exploración",
+       "use": "Álbumes o fotos: una grande y las siguientes asomando",
+       "example": "Multi-browse de Material 3: máscaras por keylines sobre el desplazamiento nativo"
+      },
+      "uncontained": {
+       "title": "Sin contener",
+       "use": "Tarjetas con texto que no deben recortarse",
+       "example": "Sin contener"
+      },
+      "hero": {
+       "title": "Destacado",
+       "use": "Una pieza protagonista con la siguiente a la vista",
+       "example": "Destacado"
+      },
+      "hero-center": {
+       "title": "Destacado al centro",
+       "use": "Como el destacado, con vecinas a los dos lados",
+       "example": "Destacado al centro"
+      },
+      "fullscreen": {
+       "title": "Pantalla completa",
+       "use": "Historias o portada con foto y fundido",
+       "example": "Pantalla completa"
+      },
+      "stack": {
+       "title": "Mazo",
+       "use": "Pasos o tarjetas que se descartan una a una",
+       "example": "Mazo de tarjetas que se descartan deslizando"
+      }
+     }
     },
     {
      "name": "slidesPerMove",
@@ -5037,6 +5397,22 @@
     {
      "title": "Rueda (cilindro vertical)",
      "code": "<div id=\"wheel\" class=\"z-carousel\" data-z-carousel data-effect=\"wheel\" data-indicators=\"none\" aria-label=\"Hour\">\n  <div class=\"z-carousel__slide\">00:00</div>\n  <div class=\"z-carousel__slide\">02:00</div>\n  <div class=\"z-carousel__slide\">04:00</div>\n  <div class=\"z-carousel__slide\">06:00</div>\n  <div class=\"z-carousel__slide\">08:00</div>\n  <div class=\"z-carousel__slide\">10:00</div>\n  <div class=\"z-carousel__slide\">12:00</div>\n  <div class=\"z-carousel__slide\">14:00</div>\n  <div class=\"z-carousel__slide\">16:00</div>\n  <div class=\"z-carousel__slide\">18:00</div>\n  <div class=\"z-carousel__slide\">20:00</div>\n  <div class=\"z-carousel__slide\">22:00</div>\n</div>"
+    },
+    {
+     "title": "Sin contener",
+     "code": "<div id=\"uncontained\" class=\"z-carousel\" data-z-carousel data-layout=\"uncontained\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Destacado",
+     "code": "<div id=\"hero\" class=\"z-carousel\" data-z-carousel data-layout=\"hero\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Destacado al centro",
+     "code": "<div id=\"hero-center\" class=\"z-carousel\" data-z-carousel data-layout=\"hero-center\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Pantalla completa",
+     "code": "<div id=\"fullscreen\" class=\"z-carousel\" data-z-carousel data-layout=\"fullscreen\" data-effect=\"none\" data-indicators=\"dots\" aria-label=\"Projects\">\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Atlas</h3>\n        <p class=\"z-card__subtitle\">Maps and routing</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Beacon</h3>\n        <p class=\"z-card__subtitle\">Status pages</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Cinder</h3>\n        <p class=\"z-card__subtitle\">Build cache</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Drift</h3>\n        <p class=\"z-card__subtitle\">Schema migrations</p>\n      </div>\n    </div>\n  </div>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Ember</h3>\n        <p class=\"z-card__subtitle\">Realtime sync</p>\n      </div>\n    </div>\n  </div>\n</div>"
     }
    ],
    "file": "zui/src/components/carousel/Carousel.manifest.json"
@@ -9670,7 +10046,21 @@
       "outlined",
       "filled"
      ],
-     "default": "elevated"
+     "default": "elevated",
+     "looks": {
+      "elevated": {
+       "title": "Elevada",
+       "use": "Tarjeta suelta sobre el fondo"
+      },
+      "outlined": {
+       "title": "Contorno",
+       "use": "Muchas tarjetas juntas: una rejilla o una lista"
+      },
+      "filled": {
+       "title": "Rellena",
+       "use": "Tarjeta dentro de un panel"
+      }
+     }
     },
     {
      "name": "padding",
@@ -9701,7 +10091,33 @@
       "metal"
      ],
      "default": "plain",
-     "description": "Material: `elevated` opaca con elevación por capas y canto luminoso; `glass` cristal líquido; `tinted` teñida; `neon` borde y halo del tono; `metal` relleno pleno cepillado con texto claro."
+     "description": "Material: `elevated` opaca con elevación por capas y canto luminoso; `glass` cristal líquido; `tinted` teñida; `neon` borde y halo del tono; `metal` relleno pleno cepillado con texto claro.",
+     "looks": {
+      "plain": {
+       "title": "Lisa",
+       "use": "El caso normal: manda la variante"
+      },
+      "elevated": {
+       "title": "Elevada",
+       "use": "Una tarjeta que debe despegarse del resto"
+      },
+      "glass": {
+       "title": "Cristal",
+       "use": "Sobre una foto o un fondo con color"
+      },
+      "tinted": {
+       "title": "Teñida",
+       "use": "Distinguir un estado o una categoría por su tono"
+      },
+      "neon": {
+       "title": "Neón",
+       "use": "Un solo elemento promocional por vista"
+      },
+      "metal": {
+       "title": "Metal",
+       "use": "Planes, tarjetas de pago o logros"
+      }
+     }
     },
     {
      "name": "tone",
@@ -10815,7 +11231,19 @@
       "fill",
       "underline"
      ],
-     "default": "fill"
+     "default": "fill",
+     "looks": {
+      "fill": {
+       "title": "Relleno",
+       "use": "Resultados de búsqueda",
+       "example": "Varias consultas sin acentos"
+      },
+      "underline": {
+       "title": "Subrayado",
+       "use": "Texto largo en el que un fondo distraería",
+       "example": "Subrayado"
+      }
+     }
     }
    ],
    "tokens": [
@@ -10834,6 +11262,10 @@
     {
      "title": "Varias consultas sin acentos",
      "code": "<Highlight text=\"Un café en Málaga con vistas al mar\" query={[\"cafe\", \"malaga\"]} ignoreAccents />"
+    },
+    {
+     "title": "Subrayado",
+     "code": "<Highlight variant=\"underline\" text=\"Un café en Málaga con vistas al mar\" query={[\"cafe\", \"malaga\"]} ignoreAccents />"
     }
    ],
    "file": "zui/src/components/content/Highlight.manifest.json"
@@ -11162,7 +11594,17 @@
       "solid"
      ],
      "default": "glass",
-     "description": "`glass` para cromo; `solid` para texto denso."
+     "description": "`glass` para cromo; `solid` para texto denso.",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Panel sobre el fondo de la marca"
+      },
+      "solid": {
+       "title": "Sólido",
+       "use": "Panel con tablas o mucho texto"
+      }
+     }
     },
     {
      "name": "title",
@@ -11441,7 +11883,19 @@
       "bleed",
       "inset"
      ],
-     "default": "bleed"
+     "default": "bleed",
+     "looks": {
+      "bleed": {
+       "title": "A sangre",
+       "use": "Fotos de ambiente que llenan la tarjeta",
+       "example": "A sangre con precio y CTA de cristal"
+      },
+      "inset": {
+       "title": "Con margen",
+       "use": "Producto recortado sobre fondo liso",
+       "example": "Inset con datos y reserva"
+      }
+     }
     },
     {
      "name": "tone",
@@ -12424,7 +12878,19 @@
       "soft",
       "plain"
      ],
-     "default": "soft"
+     "default": "soft",
+     "looks": {
+      "soft": {
+       "title": "Suave",
+       "use": "Variación junto a una cifra grande",
+       "example": "Ventas que suben"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Dentro de una tabla o de una frase",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "locale",
@@ -12474,6 +12940,10 @@
     {
      "title": "Sin cambio",
      "code": "<DeltaBadge value={50} previous={50} size=\"sm\" />"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<DeltaBadge variant=\"plain\" value={128400} previous={114200} period=\"last month\" locale=\"en-US\" />"
     }
    ],
    "origin": "BadgeDelta de Tremor; el sentido de la variación (`positive`) como en Statistic de Ant Design Pro.",
@@ -13058,7 +13528,29 @@
       "solid",
       "plain"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Indicadores sobre el fondo de la marca",
+       "example": "Ingresos con variación, tendencia y meta"
+      },
+      "soft": {
+       "title": "Suave",
+       "use": "Indicador secundario o sin datos",
+       "example": "Sin datos"
+      },
+      "solid": {
+       "title": "Sólida",
+       "use": "El indicador que manda en el panel",
+       "example": "Sólida"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Dentro de un grupo o de una tarjeta",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "size",
@@ -13147,6 +13639,14 @@
     {
      "title": "Sin datos",
      "code": "<MetricCard label=\"Refunds\" state=\"empty\" variant=\"soft\" />"
+    },
+    {
+     "title": "Sólida",
+     "code": "<MetricCard variant=\"solid\" label=\"Error rate\" icon=\"exclamation-triangle\" value={0.012} format={{ style: \"percent\", maximumFractionDigits: 1 }} delta={-0.21} positive=\"down\" period=\"last week\" trend={[3, 2.6, 2.8, 2.1, 1.9, 1.6, 1.4, 1.2]} trendType=\"line\" color={2} locale=\"en-US\" />"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<MetricCard variant=\"plain\" label=\"Error rate\" icon=\"exclamation-triangle\" value={0.012} format={{ style: \"percent\", maximumFractionDigits: 1 }} delta={-0.21} positive=\"down\" period=\"last week\" trend={[3, 2.6, 2.8, 2.1, 1.9, 1.6, 1.4, 1.2]} trendType=\"line\" color={2} locale=\"en-US\" />"
     }
    ],
    "origin": "StatisticCard de Ant Design Pro y las tarjetas KPI de Tremor y de los bloques dashboard de shadcn.",
@@ -13170,7 +13670,19 @@
       "glass",
       "split"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Banda",
+       "use": "Indicadores que se leen juntos",
+       "example": "Cuatro KPI en una banda"
+      },
+      "split": {
+       "title": "Separado",
+       "use": "Cada indicador en su propia tarjeta",
+       "example": "Separado"
+      }
+     }
     },
     {
      "name": "columns",
@@ -13204,6 +13716,10 @@
     {
      "title": "Cuatro KPI en una banda",
      "code": "<MetricGroup label=\"This month\" columns={4}>\n  <MetricCard variant=\"plain\" label=\"Revenue\" value=\"$128.4k\" delta={0.124} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"New customers\" value={1284} delta={0.061} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"Churn\" value=\"2.1%\" delta={-0.08} positive=\"down\" period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"plain\" label=\"NPS\" value={62} delta={0} period=\"last month\" locale=\"en-US\" />\n</MetricGroup>"
+    },
+    {
+     "title": "Separado",
+     "code": "<MetricGroup variant=\"split\" label=\"This month\" columns={4}>\n  <MetricCard variant=\"glass\" label=\"Revenue\" value=\"$128.4k\" delta={0.124} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"New customers\" value={1284} delta={0.061} period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"Churn\" value=\"2.1%\" delta={-0.08} positive=\"down\" period=\"last month\" locale=\"en-US\" />\n  <MetricCard variant=\"glass\" label=\"NPS\" value={62} delta={0} period=\"last month\" locale=\"en-US\" />\n</MetricGroup>"
     }
    ],
    "origin": "Fila de KPI de los bloques dashboard-01 de shadcn y de las plantillas de Tremor.",
@@ -13565,7 +14081,19 @@
       "glass",
       "solid"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Tablero sobre el fondo de la marca",
+       "example": "Con menú"
+      },
+      "solid": {
+       "title": "Sólido",
+       "use": "Tablero con tablas o gráficos densos",
+       "example": "Sólido"
+      }
+     }
     },
     {
      "name": "labels",
@@ -13612,6 +14140,10 @@
     {
      "title": "Error con reintento",
      "code": "<section class=\"z-dashboard-grid__item z-liquid z-widget\" data-id=\"errors\" data-name=\"Errors\" aria-labelledby=\"widget-error-title\" style=\"max-width: 360px\">\n  <header class=\"z-dashboard-grid__head\">\n    <div class=\"z-dashboard-grid__titles\">\n      <h2 class=\"z-dashboard-grid__title\" id=\"widget-error-title\">Errors</h2>\n    </div>\n  </header>\n  <div class=\"z-dashboard-grid__body\">\n    <div class=\"z-widget__body\" data-status=\"error\">\n      <div class=\"z-widget__state\" data-status=\"error\" role=\"alert\">\n        <z-icon name=\"exclamation-triangle\" size=\"20\"></z-icon>\n        <p class=\"z-widget__message\">Couldn't load this widget</p>\n        <button type=\"button\" class=\"z-btn z-btn--secondary z-widget__retry\" data-size=\"sm\">\n          <z-icon name=\"arrow-path\" size=\"14\"></z-icon>\n          Retry\n        </button>\n      </div>\n    </div>\n  </div>\n</section>"
+    },
+    {
+     "title": "Sólido",
+     "code": "<section class=\"z-dashboard-grid__item z-solid z-widget\" data-id=\"revenue-solid\" data-name=\"Revenue\" aria-labelledby=\"widget-demo-title-solid\" style=\"max-width: 360px\">\n  <header class=\"z-dashboard-grid__head\">\n    <div class=\"z-dashboard-grid__titles\">\n      <h2 class=\"z-dashboard-grid__title\" id=\"widget-demo-title-solid\">Revenue</h2>\n      <p class=\"z-dashboard-grid__description\">Last 30 days</p>\n    </div>\n    <div class=\"z-dashboard-grid__actions\">\n      <button type=\"button\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" aria-label=\"Revenue options\" title=\"Revenue options\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#widget-demo-menu-solid\" data-z-placement=\"bottom-end\">\n        <z-icon name=\"ellipsis-horizontal\" size=\"16\"></z-icon>\n      </button>\n    </div>\n  </header>\n  <div class=\"z-dashboard-grid__body\">\n    <div class=\"z-widget__body\" data-status=\"ready\">\n      <div class=\"z-stat z-liquid\" data-variant=\"glass\">\n        <span class=\"z-stat__head\"><span class=\"z-stat__label\">Revenue</span></span>\n        <span class=\"z-stat__value\">$48.2k</span>\n      </div>\n    </div>\n  </div>\n</section>\n\n<div id=\"widget-demo-menu-solid\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"Revenue options\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"arrow-path\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Refresh</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-danger><span class=\"z-menu__icon\"><z-icon name=\"trash\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Remove</span></button>\n</div>"
     }
    ],
    "origin": "Nuevo; compone DashboardGridItem, Menu y Spinner. Referencias: los marcos de widget de Grafana y Datadog.",
@@ -13656,7 +14188,19 @@
       "circle",
       "rounded"
      ],
-     "default": "circle"
+     "default": "circle",
+     "looks": {
+      "circle": {
+       "title": "Círculo",
+       "use": "Personas",
+       "example": "Con imagen y estado"
+      },
+      "rounded": {
+       "title": "Redondeado",
+       "use": "Equipos, empresas y aplicaciones",
+       "example": "Iniciales"
+      }
+     }
     },
     {
      "name": "status",
@@ -13868,7 +14412,21 @@
       "solid",
       "outline"
      ],
-     "default": "soft"
+     "default": "soft",
+     "looks": {
+      "soft": {
+       "title": "Suave",
+       "use": "Estados en tablas y tarjetas"
+      },
+      "solid": {
+       "title": "Sólida",
+       "use": "Un aviso que tiene que verse"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Etiquetas neutras, como una versión"
+      }
+     }
     },
     {
      "name": "size",
@@ -14181,7 +14739,19 @@
       "wavy"
      ],
      "default": "flat",
-     "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible."
+     "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible.",
+     "looks": {
+      "flat": {
+       "title": "Liso",
+       "use": "El caso normal",
+       "example": "Con valor"
+      },
+      "wavy": {
+       "title": "Ondulado",
+       "use": "Una espera protagonista, en una pantalla con carácter",
+       "example": "Ondulado (variant=\"wavy\")"
+      }
+     }
     }
    ],
    "states": [
@@ -14224,6 +14794,10 @@
     {
      "title": "Ondulado",
      "code": "<div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <CircularProgress label=\"Upload\" value={72} variant=\"wavy\" size=\"lg\" showValue />\n  <CircularProgress label=\"Loading\" variant=\"wavy\" size=\"lg\" />\n</div>"
+    },
+    {
+     "title": "Ondulado (variant=\"wavy\")",
+     "code": "<CircularProgress variant=\"wavy\" label=\"Upload\" value={72} showValue size=\"lg\" />"
     }
    ],
    "origin": "Circular Progress de Shark y NeonBlade; anillo hecho con `<progress>` nativo, conic-gradient y máscara.",
@@ -14797,7 +15371,19 @@
       "list",
       "grid"
      ],
-     "description": "Controlado."
+     "description": "Controlado.",
+     "looks": {
+      "list": {
+       "title": "Lista",
+       "use": "Comparar datos fila a fila",
+       "example": "Lista"
+      },
+      "grid": {
+       "title": "Rejilla",
+       "use": "Reconocer cada elemento por su imagen",
+       "example": "Proyectos en lista o rejilla"
+      }
+     }
     },
     {
      "name": "defaultLayout",
@@ -14863,6 +15449,10 @@
     {
      "title": "Proyectos en lista o rejilla",
      "code": "<DataView label=\"Projects\" defaultLayout=\"grid\" min={180} items={[{ id: \"atlas\", name: \"Atlas\" }, { id: \"borealis\", name: \"Borealis\" }, { id: \"cirrus\", name: \"Cirrus\" }]} renderItem={(p) => <Card padding=\"sm\">{p.name}</Card>} />"
+    },
+    {
+     "title": "Lista",
+     "code": "<DataView layout=\"list\" label=\"Projects\" defaultLayout=\"grid\" min={180} items={[{ id: \"atlas\", name: \"Atlas\" }, { id: \"borealis\", name: \"Borealis\" }, { id: \"cirrus\", name: \"Cirrus\" }]} renderItem={(p) => <Card padding=\"sm\">{p.name}</Card>} />"
     }
    ],
    "origin": "Nuevo. Referencias: el DataView de PrimeReact y los conmutadores lista/rejilla de los gestores de archivos.",
@@ -15115,7 +15705,24 @@
       "muted",
       "outline"
      ],
-     "default": "default"
+     "default": "default",
+     "looks": {
+      "default": {
+       "title": "Sin fondo",
+       "use": "Filas de un grupo que ya tiene marco",
+       "example": "Sin fondo"
+      },
+      "muted": {
+       "title": "Atenuado",
+       "use": "Fila suelta con poco peso",
+       "example": "Atenuado y compacto"
+      },
+      "outline": {
+       "title": "Contorno",
+       "use": "Fila suelta que se puede pulsar",
+       "example": "Con icono y enlace"
+      }
+     }
     },
     {
      "name": "size",
@@ -15209,6 +15816,10 @@
     {
      "title": "Atenuado y compacto",
      "code": "<Item size=\"sm\" variant=\"muted\" icon=\"bell\" title=\"Notifications\" description=\"3 unread\" />"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<Item icon=\"bell\" title=\"Notifications\" description=\"3 unread\" />"
     }
    ],
    "origin": "Item de Shark; ListRow y MemberRow de zutool. Enlace de fila con el patrón Link Overlay.",
@@ -15772,7 +16383,19 @@
       "wavy"
      ],
      "default": "flat",
-     "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos."
+     "description": "`wavy` (Material 3 Expressive): lo hecho es una onda que avanza mientras hay trabajo y lo que falta, una línea plana tras un hueco. Quieta con movimiento reducido. Solo en horizontal y sin tramos.",
+     "looks": {
+      "flat": {
+       "title": "Lisa",
+       "use": "El caso normal",
+       "example": "Lisa"
+      },
+      "wavy": {
+       "title": "Ondulada",
+       "use": "Una espera protagonista, en una pantalla con carácter",
+       "example": "Ondulada con valor"
+      }
+     }
     }
    ],
    "states": [
@@ -15841,6 +16464,14 @@
     {
      "title": "Ondulada",
      "code": "<div style={{ display: \"grid\", gap: 16 }}>\n  <Progress label=\"Exporting\" value={64} variant=\"wavy\" showValue />\n  <Progress label=\"Syncing\" variant=\"wavy\" />\n</div>"
+    },
+    {
+     "title": "Lisa",
+     "code": "<Progress label=\"Exporting\" value={64} showValue />"
+    },
+    {
+     "title": "Ondulada con valor",
+     "code": "<Progress variant=\"wavy\" label=\"Exporting\" value={64} showValue />"
     }
    ],
    "origin": "Barra de progreso de zutool.",
@@ -16247,7 +16878,24 @@
       "divided",
       "plain"
      ],
-     "default": "tiles"
+     "default": "tiles",
+     "looks": {
+      "tiles": {
+       "title": "Fichas",
+       "use": "Cifras de un perfil o una portada",
+       "example": "Fichas"
+      },
+      "divided": {
+       "title": "Con separadores",
+       "use": "Cifras en una línea, sin cajas",
+       "example": "Con separadores"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Cifras dentro de una tarjeta",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "align",
@@ -16288,6 +16936,10 @@
     {
      "title": "Con separadores",
      "code": "<StatGroup variant=\"divided\" align=\"start\" items={[{ label: \"Followers\", value: \"12.4k\" }, { label: \"Following\", value: 380 }]} />"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<StatGroup variant=\"plain\" items={[{ label: \"Countries\", value: 28 }, { label: \"Exhibitions\", value: 10 }, { label: \"Rating\", value: \"4.9\" }]} />"
     }
    ],
    "file": "zui/src/components/data/StatGroup.manifest.json"
@@ -16344,7 +16996,29 @@
       "elevated"
      ],
      "default": "glass",
-     "description": "`glass` cristal líquido, `solid` acento pleno, `soft` superficie de tarjeta, `elevated` opaca con elevación por capas."
+     "description": "`glass` cristal líquido, `solid` acento pleno, `soft` superficie de tarjeta, `elevated` opaca con elevación por capas.",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Cifras sobre el fondo de la marca",
+       "example": "Cristal"
+      },
+      "solid": {
+       "title": "Sólida",
+       "use": "La cifra que manda, o un aviso",
+       "example": "Destacada y activable"
+      },
+      "soft": {
+       "title": "Suave",
+       "use": "Cifras teñidas con su tono",
+       "example": "Suave"
+      },
+      "elevated": {
+       "title": "Elevada",
+       "use": "Cifras sobre un fondo liso",
+       "example": "Ficha de icono apilada"
+      }
+     }
     },
     {
      "name": "trend",
@@ -16381,7 +17055,19 @@
       "stacked"
      ],
      "default": "inline",
-     "description": "`stacked`: el icono en ficha arriba y la etiqueta debajo."
+     "description": "`stacked`: el icono en ficha arriba y la etiqueta debajo.",
+     "looks": {
+      "inline": {
+       "title": "En línea",
+       "use": "Cifra y, al otro lado, su icono: ocupa poco alto",
+       "example": "Cristal"
+      },
+      "stacked": {
+       "title": "Apilada",
+       "use": "Icono grande encima: fichas de un panel",
+       "example": "Ficha de icono apilada"
+      }
+     }
     }
    ],
    "states": [
@@ -16478,6 +17164,10 @@
     {
      "title": "Ficha de icono apilada",
      "code": "<StatTile variant=\"elevated\" layout=\"stacked\" tone=\"success\" icon=\"banknotes\" label=\"Income\" value=\"$12,850\" />"
+    },
+    {
+     "title": "Suave",
+     "code": "<StatTile variant=\"soft\" label=\"Requests\" value=\"18,240\" hint=\"last 24 h\" delta=\"+12%\" deltaTone=\"success\" icon=\"chart-bar\" />"
     }
    ],
    "origin": "StatTile de ui-glass y tarjeta KPI de zutool.",
@@ -16951,7 +17641,19 @@
       "ring",
       "glow"
      ],
-     "default": "ring"
+     "default": "ring",
+     "looks": {
+      "ring": {
+       "title": "Anillo",
+       "use": "Un botón o un avatar con actividad",
+       "example": "Botón con actividad"
+      },
+      "glow": {
+       "title": "Halo",
+       "use": "Una tarjeta entera que pide atención",
+       "example": "Halo de aviso"
+      }
+     }
     },
     {
      "name": "tone",
@@ -17398,7 +18100,24 @@
       "surface",
       "both"
      ],
-     "default": "border"
+     "default": "border",
+     "looks": {
+      "border": {
+       "title": "Borde",
+       "use": "Rejilla de tarjetas: la luz recorre el contorno",
+       "example": "Borde"
+      },
+      "surface": {
+       "title": "Superficie",
+       "use": "Una tarjeta grande: la luz va por dentro",
+       "example": "Superficie"
+      },
+      "both": {
+       "title": "Borde y superficie",
+       "use": "Una pieza protagonista",
+       "example": "Borde y superficie"
+      }
+     }
     },
     {
      "name": "tone",
@@ -17463,6 +18182,10 @@
     {
      "title": "Borde y superficie",
      "code": "<Glow variant=\"both\" tone=\"info\" size={260}>\n  <Card>\n    <CardHeader title=\"Storage\" subtitle=\"Buckets with versioning.\" />\n  </Card>\n</Glow>"
+    },
+    {
+     "title": "Superficie",
+     "code": "<Glow variant=\"surface\">\n  <Card>\n    <CardHeader title=\"Analytics\" subtitle=\"Events, funnels and retention.\" />\n  </Card>\n</Glow>"
     }
    ],
    "file": "zui/src/components/effects/Glow.manifest.json"
@@ -17844,7 +18567,19 @@
       "inline"
      ],
      "default": "page",
-     "description": "`page`: franja arriba de la página o del shell. `inline`: dentro de un panel."
+     "description": "`page`: franja arriba de la página o del shell. `inline`: dentro de un panel.",
+     "looks": {
+      "page": {
+       "title": "De página",
+       "use": "Aviso que afecta a todo el sitio, arriba",
+       "example": "Novedad con enlace y cierre"
+      },
+      "inline": {
+       "title": "En su sitio",
+       "use": "Aviso que afecta a una sección",
+       "example": "En un panel (inline)"
+      }
+     }
     },
     {
      "name": "title",
@@ -18731,7 +19466,29 @@
       "rectangular",
       "rounded"
      ],
-     "default": "text"
+     "default": "text",
+     "looks": {
+      "text": {
+       "title": "Texto",
+       "use": "Líneas de un párrafo",
+       "example": "Párrafo"
+      },
+      "circular": {
+       "title": "Círculo",
+       "use": "Avatares",
+       "example": "Círculo"
+      },
+      "rectangular": {
+       "title": "Rectángulo",
+       "use": "Imágenes a sangre",
+       "example": "Rectángulo"
+      },
+      "rounded": {
+       "title": "Redondeado",
+       "use": "Tarjetas y miniaturas",
+       "example": "Redondeado"
+      }
+     }
     },
     {
      "name": "animation",
@@ -18895,6 +19652,18 @@
     {
      "title": "Envolver el contenido",
      "code": "<Skeleton loading>\n  <Button>Save changes</Button>\n</Skeleton>"
+    },
+    {
+     "title": "Círculo",
+     "code": "<Skeleton variant=\"circular\" width={48} />"
+    },
+    {
+     "title": "Rectángulo",
+     "code": "<Skeleton variant=\"rectangular\" height={120} />"
+    },
+    {
+     "title": "Redondeado",
+     "code": "<Skeleton variant=\"rounded\" height={120} />"
     }
    ],
    "origin": "Skeleton del design system base.",
@@ -18952,7 +19721,21 @@
       "bars"
      ],
      "default": "ring",
-     "description": "Forma del indicador."
+     "description": "Forma del indicador.",
+     "looks": {
+      "ring": {
+       "title": "Anillo",
+       "use": "El caso normal"
+      },
+      "dots": {
+       "title": "Puntos",
+       "use": "Alguien escribe o responde"
+      },
+      "bars": {
+       "title": "Barras",
+       "use": "Audio o actividad en curso"
+      }
+     }
     },
     {
      "name": "label",
@@ -19927,7 +20710,19 @@
       "card"
      ],
      "default": "default",
-     "description": "`card`: casilla, etiqueta y descripción en un recuadro que se pulsa y se marca entero. Dentro de un CheckboxGroup la toma del grupo."
+     "description": "`card`: casilla, etiqueta y descripción en un recuadro que se pulsa y se marca entero. Dentro de un CheckboxGroup la toma del grupo.",
+     "looks": {
+      "default": {
+       "title": "Sencilla",
+       "use": "Opciones de un formulario",
+       "example": "Con descripción"
+      },
+      "card": {
+       "title": "Tarjeta",
+       "use": "Pocas opciones que necesitan explicación",
+       "example": "Tarjeta"
+      }
+     }
     },
     {
      "name": "value",
@@ -20057,7 +20852,19 @@
       "default",
       "card"
      ],
-     "default": "default"
+     "default": "default",
+     "looks": {
+      "default": {
+       "title": "Sencillo",
+       "use": "Listas de opciones cortas",
+       "example": "Notificaciones con «todas»"
+      },
+      "card": {
+       "title": "Tarjetas",
+       "use": "Pocas opciones que necesitan explicación",
+       "example": "Tarjetas en horizontal"
+      }
+     }
     },
     {
      "name": "disabled",
@@ -23133,7 +23940,19 @@
       "stacked",
       "inline"
      ],
-     "default": "stacked"
+     "default": "stacked",
+     "looks": {
+      "stacked": {
+       "title": "Apilado",
+       "use": "Formularios y móvil",
+       "example": "Con ayuda"
+      },
+      "inline": {
+       "title": "En línea",
+       "use": "Ajustes: etiqueta a un lado y control al otro",
+       "example": "En línea"
+      }
+     }
     },
     {
      "name": "labelPlacement",
@@ -23233,7 +24052,19 @@
       "card"
      ],
      "default": "plain",
-     "description": "Fieldset: sin recuadro o en una tarjeta."
+     "description": "Fieldset: sin recuadro o en una tarjeta.",
+     "looks": {
+      "plain": {
+       "title": "Sin caja",
+       "use": "Grupos dentro de un formulario corto",
+       "example": "Deshabilitado"
+      },
+      "card": {
+       "title": "Tarjeta",
+       "use": "Secciones de un formulario largo",
+       "example": "Dirección en tarjeta"
+      }
+     }
     },
     {
      "name": "disabled",
@@ -23415,7 +24246,19 @@
       "grid"
      ],
      "default": "list",
-     "description": "`grid`: rejilla de miniaturas grandes para fotos (implica `showFiles`). Las miniaturas se dibujan en un lienzo: el archivo no pasa por ninguna URL."
+     "description": "`grid`: rejilla de miniaturas grandes para fotos (implica `showFiles`). Las miniaturas se dibujan en un lienzo: el archivo no pasa por ninguna URL.",
+     "looks": {
+      "list": {
+       "title": "Lista",
+       "use": "Documentos: importa el nombre",
+       "example": "Imágenes, con lista"
+      },
+      "grid": {
+       "title": "Rejilla",
+       "use": "Imágenes: importa la miniatura",
+       "example": "Fotos ordenables con portada"
+      }
+     }
     },
     {
      "name": "sortable",
@@ -23768,7 +24611,19 @@
       "segment"
      ],
      "default": "plain",
-     "description": "InputGroupAddon. `segment`: tramo con fondo y separador hasta el canto (prefijos como `https://`)."
+     "description": "InputGroupAddon. `segment`: tramo con fondo y separador hasta el canto (prefijos como `https://`).",
+     "looks": {
+      "plain": {
+       "title": "Integrado",
+       "use": "Iconos, unidades y atajos",
+       "example": "Icono y atajo"
+      },
+      "segment": {
+       "title": "Tramo",
+       "use": "Texto fijo que forma parte del valor, como un dominio",
+       "example": "Prefijo y sufijo en tramo"
+      }
+     }
     },
     {
      "name": "...rest",
@@ -24721,7 +25576,24 @@
       "glass"
      ],
      "default": "default",
-     "description": "`matrix`: cada casilla es una matriz de 5×7 puntos; el carácter se enciende siguiendo su trazo y `verified` reúne los puntos en un check. `glass`: casillas de cristal (fondo translúcido con desenfoque) con movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con un cursor propio, entrada de cada carácter (escalonada al pegar) y un barrido de luz al completar."
+     "description": "`matrix`: cada casilla es una matriz de 5×7 puntos; el carácter se enciende siguiendo su trazo y `verified` reúne los puntos en un check. `glass`: casillas de cristal (fondo translúcido con desenfoque) con movimiento: entrada en cascada, un halo que se desliza hasta la casilla con foco con un cursor propio, entrada de cada carácter (escalonada al pegar) y un barrido de luz al completar.",
+     "looks": {
+      "default": {
+       "title": "Casillas",
+       "use": "El caso normal",
+       "example": "Seis dígitos"
+      },
+      "matrix": {
+       "title": "Matriz",
+       "use": "Pantalla de acceso con carácter técnico",
+       "example": "Matriz de puntos con verificación"
+      },
+      "glass": {
+       "title": "Cristal",
+       "use": "Sobre una foto o el fondo de la marca",
+       "example": "Cristal con verificación"
+      }
+     }
     },
     {
      "name": "status",
@@ -25298,7 +26170,19 @@
       "card"
      ],
      "default": "default",
-     "description": "`card`: cada opción es un recuadro que se marca entero (planes, temas, envío). En horizontal, rejilla adaptable."
+     "description": "`card`: cada opción es un recuadro que se marca entero (planes, temas, envío). En horizontal, rejilla adaptable.",
+     "looks": {
+      "default": {
+       "title": "Sencillo",
+       "use": "Listas de opciones cortas",
+       "example": "Vertical"
+      },
+      "card": {
+       "title": "Tarjetas",
+       "use": "Elegir un plan o un método, con explicación",
+       "example": "Tarjetas de plan"
+      }
+     }
     }
    ],
    "states": [
@@ -26117,7 +27001,19 @@
       "card"
      ],
      "default": "default",
-     "description": "`card`: etiqueta y descripción al inicio y el interruptor al final, en un recuadro."
+     "description": "`card`: etiqueta y descripción al inicio y el interruptor al final, en un recuadro.",
+     "looks": {
+      "default": {
+       "title": "Sencillo",
+       "use": "Ajustes en una lista",
+       "example": "Con etiqueta"
+      },
+      "card": {
+       "title": "Tarjeta",
+       "use": "Un ajuste importante que necesita explicación",
+       "example": "Tarjeta con descripción"
+      }
+     }
     }
    ],
    "states": [
@@ -26820,7 +27716,19 @@
       "list"
      ],
      "default": "columns",
-     "description": "columns: una columna por segmento. list: franjas de `step` minutos dentro de min/max."
+     "description": "columns: una columna por segmento. list: franjas de `step` minutos dentro de min/max.",
+     "looks": {
+      "columns": {
+       "title": "Columnas",
+       "use": "Cualquier hora, al minuto",
+       "example": "Columnas con «Now»"
+      },
+      "list": {
+       "title": "Lista",
+       "use": "Horas cada cierto intervalo, como citas",
+       "example": "Franjas de 30 minutos en horario de oficina"
+      }
+     }
     },
     {
      "name": "step",
@@ -27207,7 +28115,19 @@
       "list"
      ],
      "default": "columns",
-     "description": "Panel de cada hora."
+     "description": "Panel de cada hora.",
+     "looks": {
+      "columns": {
+       "title": "Columnas",
+       "use": "Cualquier hora, al minuto",
+       "example": "Horario de oficina"
+      },
+      "list": {
+       "title": "Lista",
+       "use": "Horas cada cierto intervalo, como reservas",
+       "example": "Lista"
+      }
+     }
     },
     {
      "name": "step",
@@ -27329,6 +28249,10 @@
      "title": "Turno de noche",
      "code": "<div class=\"z-timerange\" role=\"group\" aria-label=\"Night shift\" data-size=\"md\" data-allow-overnight data-name=\"shift\">\n  <div class=\"z-input z-datefield z-timefield z-timepicker\" id=\"shift-start\" role=\"group\" aria-label=\"Start time\" data-size=\"md\" data-locale=\"en-GB\" data-hour-cycle=\"24\" data-granularity=\"minute\" data-value=\"22:00\">\n    <button type=\"button\" class=\"z-input__action z-timepicker__trigger\" aria-label=\"Start time\" title=\"Start time\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"shift-start-panel\"><z-icon name=\"clock\" size=\"16\"></z-icon></button>\n  </div>\n  <div id=\"shift-start-panel\" popover=\"manual\" class=\"z-liquid z-popover z-timepicker__panel\" role=\"dialog\" aria-label=\"Start time\"></div>\n  <span class=\"z-timerange__sep\" aria-hidden=\"true\"><z-icon name=\"arrow-right\" size=\"16\"></z-icon></span>\n  <div class=\"z-input z-datefield z-timefield z-timepicker\" id=\"shift-end\" role=\"group\" aria-label=\"End time\" data-size=\"md\" data-locale=\"en-GB\" data-hour-cycle=\"24\" data-granularity=\"minute\" data-value=\"06:00\">\n    <button type=\"button\" class=\"z-input__action z-timepicker__trigger\" aria-label=\"End time\" title=\"End time\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"shift-end-panel\"><z-icon name=\"clock\" size=\"16\"></z-icon></button>\n  </div>\n  <div id=\"shift-end-panel\" popover=\"manual\" class=\"z-liquid z-popover z-timepicker__panel\" role=\"dialog\" aria-label=\"End time\"></div>\n  <span class=\"z-timerange__meta\" aria-live=\"polite\"></span>\n  <input type=\"text\" class=\"z-native-input\" aria-hidden=\"true\" tabindex=\"-1\" name=\"shift\" value=\"22:00/06:00\">\n</div>",
      "script": "document.querySelector(\".z-timerange\").addEventListener(\"z:change\", (event) => { if (event.target.matches(\".z-timerange\")) console.log(event.detail.value, event.detail.info); });"
+    },
+    {
+     "title": "Lista",
+     "code": "<div class=\"z-timerange\" role=\"group\" aria-label=\"Opening hours\" data-size=\"md\" data-name=\"hours\">\n  <div class=\"z-input z-datefield z-timefield z-timepicker\" id=\"hours-start-list\" role=\"group\" aria-label=\"Start time\" data-size=\"md\" data-locale=\"en-US\" data-granularity=\"minute\" data-variant=\"list\" data-step=\"30\" data-value=\"09:00\">\n    <button type=\"button\" class=\"z-input__action z-timepicker__trigger\" aria-label=\"Start time\" title=\"Start time\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"hours-start-panel-list\"><z-icon name=\"clock\" size=\"16\"></z-icon></button>\n  </div>\n  <div id=\"hours-start-panel-list\" popover=\"manual\" class=\"z-liquid z-popover z-timepicker__panel\" role=\"dialog\" aria-label=\"Start time\"></div>\n  <span class=\"z-timerange__sep\" aria-hidden=\"true\"><z-icon name=\"arrow-right\" size=\"16\"></z-icon></span>\n  <div class=\"z-input z-datefield z-timefield z-timepicker\" id=\"hours-end-list\" role=\"group\" aria-label=\"End time\" data-size=\"md\" data-locale=\"en-US\" data-granularity=\"minute\" data-variant=\"list\" data-step=\"30\" data-value=\"17:30\">\n    <button type=\"button\" class=\"z-input__action z-timepicker__trigger\" aria-label=\"End time\" title=\"End time\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"hours-end-panel-list\"><z-icon name=\"clock\" size=\"16\"></z-icon></button>\n  </div>\n  <div id=\"hours-end-panel-list\" popover=\"manual\" class=\"z-liquid z-popover z-timepicker__panel\" role=\"dialog\" aria-label=\"End time\"></div>\n  <span class=\"z-timerange__meta\" aria-live=\"polite\"></span>\n  <input type=\"text\" class=\"z-native-input\" aria-hidden=\"true\" tabindex=\"-1\" name=\"hours\" value=\"09:00/17:30\">\n</div>"
     }
    ],
    "origin": "Nuevo. Referencias: TimeRangePicker de Mantine y RangePicker con `picker=\"time\"` de Ant Design.",
@@ -28223,7 +29147,19 @@
       "circle"
      ],
      "default": "rect",
-     "description": "Con `circle`, `cropImage` deja transparente lo de fuera."
+     "description": "Con `circle`, `cropImage` deja transparente lo de fuera.",
+     "looks": {
+      "rect": {
+       "title": "Rectángulo",
+       "use": "Portadas y fotos de producto",
+       "example": "Relación 16:9 con rejilla"
+      },
+      "circle": {
+       "title": "Círculo",
+       "use": "Foto de perfil",
+       "example": "Avatar circular"
+      }
+     }
     },
     {
      "name": "minSize",
@@ -28334,7 +29270,29 @@
       "woven",
       "masonry"
      ],
-     "default": "standard"
+     "default": "standard",
+     "looks": {
+      "standard": {
+       "title": "Uniforme",
+       "use": "Fotos con la misma proporción",
+       "example": "Uniforme"
+      },
+      "quilted": {
+       "title": "Acolchada",
+       "use": "Destacar unas fotos sobre otras",
+       "example": "Acolchada"
+      },
+      "woven": {
+       "title": "Entrelazada",
+       "use": "Ritmo en una galería sin destacar ninguna",
+       "example": "Entrelazada"
+      },
+      "masonry": {
+       "title": "Mampostería",
+       "use": "Fotos de proporciones distintas, sin recortar",
+       "example": "Mampostería"
+      }
+     }
     },
     {
      "name": "columns",
@@ -28394,6 +29352,18 @@
     {
      "title": "Acolchada",
      "code": "<ImageList variant=\"quilted\" columns={4} rowHeight={120} label=\"Trips\" items={[{ src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8b26a'/%3E%3Cstop offset='1' stop-color='%23e0598b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Mountain lake at dawn\", title: \"Lake\", cols: 2, rows: 2 }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ac3f8'/%3E%3Cstop offset='1' stop-color='%233b5bdb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Desert dunes\", title: \"Dunes\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239be15d'/%3E%3Cstop offset='1' stop-color='%2300a3a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"City at night\", title: \"City\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5d76e'/%3E%3Cstop offset='1' stop-color='%23f08a5d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Forest path\", title: \"Forest\", cols: 2 }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b388eb'/%3E%3Cstop offset='1' stop-color='%236a4c93'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Coastline\", title: \"Coast\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ec5fc'/%3E%3Cstop offset='1' stop-color='%23e0c3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Snowy peaks\", title: \"Peaks\" }]} />"
+    },
+    {
+     "title": "Uniforme",
+     "code": "<ImageList variant=\"standard\" columns={4} rowHeight={120} label=\"Trips\" items={[{ src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8b26a'/%3E%3Cstop offset='1' stop-color='%23e0598b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Mountain lake at dawn\", title: \"Lake\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ac3f8'/%3E%3Cstop offset='1' stop-color='%233b5bdb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Desert dunes\", title: \"Dunes\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239be15d'/%3E%3Cstop offset='1' stop-color='%2300a3a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"City at night\", title: \"City\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5d76e'/%3E%3Cstop offset='1' stop-color='%23f08a5d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Forest path\", title: \"Forest\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b388eb'/%3E%3Cstop offset='1' stop-color='%236a4c93'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Coastline\", title: \"Coast\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ec5fc'/%3E%3Cstop offset='1' stop-color='%23e0c3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Snowy peaks\", title: \"Peaks\" }]} />"
+    },
+    {
+     "title": "Entrelazada",
+     "code": "<ImageList variant=\"woven\" columns={4} rowHeight={120} label=\"Trips\" items={[{ src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8b26a'/%3E%3Cstop offset='1' stop-color='%23e0598b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Mountain lake at dawn\", title: \"Lake\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ac3f8'/%3E%3Cstop offset='1' stop-color='%233b5bdb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Desert dunes\", title: \"Dunes\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239be15d'/%3E%3Cstop offset='1' stop-color='%2300a3a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"City at night\", title: \"City\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5d76e'/%3E%3Cstop offset='1' stop-color='%23f08a5d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Forest path\", title: \"Forest\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b388eb'/%3E%3Cstop offset='1' stop-color='%236a4c93'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Coastline\", title: \"Coast\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ec5fc'/%3E%3Cstop offset='1' stop-color='%23e0c3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Snowy peaks\", title: \"Peaks\" }]} />"
+    },
+    {
+     "title": "Mampostería",
+     "code": "<ImageList variant=\"masonry\" columns={4} rowHeight={120} label=\"Trips\" items={[{ src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f8b26a'/%3E%3Cstop offset='1' stop-color='%23e0598b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Mountain lake at dawn\", title: \"Lake\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236ac3f8'/%3E%3Cstop offset='1' stop-color='%233b5bdb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Desert dunes\", title: \"Dunes\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239be15d'/%3E%3Cstop offset='1' stop-color='%2300a3a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"City at night\", title: \"City\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f5d76e'/%3E%3Cstop offset='1' stop-color='%23f08a5d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Forest path\", title: \"Forest\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b388eb'/%3E%3Cstop offset='1' stop-color='%236a4c93'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Coastline\", title: \"Coast\" }, { src: \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238ec5fc'/%3E%3Cstop offset='1' stop-color='%23e0c3fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='400' fill='url(%23g)'/%3E%3Ccircle cx='430' cy='120' r='70' fill='%23ffffff' fill-opacity='.35'/%3E%3C/svg%3E\", alt: \"Snowy peaks\", title: \"Peaks\" }]} />"
     }
    ],
    "origin": "Image List (standard, quilted, woven, masonry) de MUI y Material.",
@@ -28805,7 +29775,19 @@
       "card"
      ],
      "default": "plain",
-     "description": "`card`: cada sección es una tarjeta separada."
+     "description": "`card`: cada sección es una tarjeta separada.",
+     "looks": {
+      "plain": {
+       "title": "Sin caja",
+       "use": "Preguntas frecuentes en una página",
+       "example": "Preguntas frecuentes (una abierta a la vez; data-type=\"multiple\" permite varias)"
+      },
+      "card": {
+       "title": "Tarjetas",
+       "use": "Secciones de ajustes",
+       "example": "Tarjeta, siempre una abierta e item deshabilitado (data-variant=\"card\", data-collapsible=\"false\")"
+      }
+     }
     },
     {
      "name": "collapsible",
@@ -29183,7 +30165,19 @@
       "plain",
       "card"
      ],
-     "default": "plain"
+     "default": "plain",
+     "looks": {
+      "plain": {
+       "title": "Sin caja",
+       "use": "Detalles dentro de un texto o una tarjeta",
+       "example": "Detalle opcional"
+      },
+      "card": {
+       "title": "Tarjeta",
+       "use": "Una sección suelta de la página",
+       "example": "Tarjeta abierta"
+      }
+     }
     }
    ],
    "states": [
@@ -29259,7 +30253,19 @@
       "plain"
      ],
      "default": "glass",
-     "description": "`plain`: sin fondo, dentro de una TitleBar."
+     "description": "`plain`: sin fondo, dentro de una TitleBar.",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Barra suelta sobre el contenido",
+       "example": "Barra de aplicación"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Dentro de una barra de título",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "size",
@@ -29306,6 +30312,10 @@
      "title": "Barra de aplicación",
      "code": "<div class=\"z-menubar z-liquid\" role=\"menubar\" aria-label=\"Application\" aria-orientation=\"horizontal\" data-variant=\"glass\" data-size=\"sm\">\n  <button type=\"button\" role=\"menuitem\" id=\"mb-file-trigger\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-file\" tabindex=\"0\">File</button>\n  <button type=\"button\" role=\"menuitem\" id=\"mb-edit-trigger\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-edit\" tabindex=\"-1\">Edit</button>\n  <button type=\"button\" role=\"menuitem\" id=\"mb-view-trigger\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-view\" tabindex=\"-1\">View</button>\n</div>\n\n<div id=\"mb-file\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-file-trigger\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-plus\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">New file</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl N</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"folder-open\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Open…</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl O</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"mb-recent\" data-z-submenu=\"#mb-recent\">\n    <span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Open recent</span>\n    <span class=\"z-menu__chevron\"><z-icon name=\"chevron-right\" size=\"14\"></z-icon></span>\n  </button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-down-tray\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Save</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl S</kbd>\n  </button>\n</div>\n\n<div id=\"mb-recent\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"Open recent\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"></span>\n    <span class=\"z-menu__text\">atlas/README.md</span>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"></span>\n    <span class=\"z-menu__text\">borealis/tokens.json</span>\n  </button>\n</div>\n\n<div id=\"mb-edit\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-edit-trigger\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-uturn-up-left\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Undo</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl Z</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-uturn-up-right\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Redo</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl Y</kbd>\n  </button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"scissors\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Cut</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl X</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Copy</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl C</kbd>\n  </button>\n</div>\n\n<div id=\"mb-view\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-view-trigger\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon z-menu__check\" data-kind=\"checkbox\" aria-hidden=\"true\"><z-icon name=\"check\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Sidebar</span>\n  </button>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon z-menu__check\" data-kind=\"checkbox\" aria-hidden=\"true\"><z-icon name=\"check\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Status bar</span>\n  </button>\n</div>",
      "script": "// z:select en la entrada elegida; z:change en las casillas.\ndocument.addEventListener(\"z:select\", (event) => { if (event.target.closest(\"[id^=mb-]\")) console.log(event.target.textContent.trim()); });"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<div class=\"z-menubar\" role=\"menubar\" aria-label=\"Application\" aria-orientation=\"horizontal\" data-variant=\"plain\" data-size=\"sm\">\n  <button type=\"button\" role=\"menuitem\" id=\"mb-file-trigger-plain\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-file-plain\" tabindex=\"0\">File</button>\n  <button type=\"button\" role=\"menuitem\" id=\"mb-edit-trigger-plain\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-edit-plain\" tabindex=\"-1\">Edit</button>\n  <button type=\"button\" role=\"menuitem\" id=\"mb-view-trigger-plain\" class=\"z-menubar__trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#mb-view-plain\" tabindex=\"-1\">View</button>\n</div>\n\n<div id=\"mb-file-plain\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-file-trigger-plain\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-plus\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">New file</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl N</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"folder-open\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Open…</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl O</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"mb-recent-plain\" data-z-submenu=\"#mb-recent-plain\">\n    <span class=\"z-menu__icon\"><z-icon name=\"clock\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Open recent</span>\n    <span class=\"z-menu__chevron\"><z-icon name=\"chevron-right\" size=\"14\"></z-icon></span>\n  </button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-down-tray\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Save</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl S</kbd>\n  </button>\n</div>\n\n<div id=\"mb-recent-plain\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"Open recent\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"></span>\n    <span class=\"z-menu__text\">atlas/README.md</span>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"></span>\n    <span class=\"z-menu__text\">borealis/tokens.json</span>\n  </button>\n</div>\n\n<div id=\"mb-edit-plain\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-edit-trigger-plain\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-uturn-up-left\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Undo</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl Z</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"arrow-uturn-up-right\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Redo</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl Y</kbd>\n  </button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"scissors\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Cut</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl X</kbd>\n  </button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon\"><z-icon name=\"document-duplicate\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Copy</span>\n    <kbd class=\"z-menu__shortcut\">Ctrl C</kbd>\n  </button>\n</div>\n\n<div id=\"mb-view-plain\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-labelledby=\"mb-view-trigger-plain\" data-size=\"md\">\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon z-menu__check\" data-kind=\"checkbox\" aria-hidden=\"true\"><z-icon name=\"check\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Sidebar</span>\n  </button>\n  <button type=\"button\" role=\"menuitemcheckbox\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\">\n    <span class=\"z-menu__icon z-menu__check\" data-kind=\"checkbox\" aria-hidden=\"true\"><z-icon name=\"check\" size=\"14\"></z-icon></span>\n    <span class=\"z-menu__text\">Status bar</span>\n  </button>\n</div>"
     }
    ],
    "file": "zui/src/components/navigation/Menubar.manifest.json"
@@ -29863,7 +30873,24 @@
       "pill",
       "underline"
      ],
-     "default": "segmented"
+     "default": "segmented",
+     "looks": {
+      "segmented": {
+       "title": "Segmentado",
+       "use": "De dos a cinco vistas cortas dentro de un panel",
+       "example": "Pestañas segmentadas"
+      },
+      "pill": {
+       "title": "Pastilla",
+       "use": "Filtros o vistas sin pista de fondo",
+       "example": "Pastilla"
+      },
+      "underline": {
+       "title": "Subrayado",
+       "use": "Secciones de una página, con muchas pestañas",
+       "example": "Subrayado"
+      }
+     }
     },
     {
      "name": "size",
@@ -29986,6 +31013,14 @@
     {
      "title": "Pestañas segmentadas",
      "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"segmented\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview\" id=\"tab-overview\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity\" id=\"tab-activity\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings\" id=\"tab-settings\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview\" aria-labelledby=\"tab-overview\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity\" aria-labelledby=\"tab-activity\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings\" aria-labelledby=\"tab-settings\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
+    },
+    {
+     "title": "Pastilla",
+     "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"pill\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-pill\" id=\"tab-overview-pill\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-pill\" id=\"tab-activity-pill\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-pill\" id=\"tab-settings-pill\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-pill\" aria-labelledby=\"tab-overview-pill\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-pill\" aria-labelledby=\"tab-activity-pill\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-pill\" aria-labelledby=\"tab-settings-pill\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
+    },
+    {
+     "title": "Subrayado",
+     "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"underline\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-underline\" id=\"tab-overview-underline\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-underline\" id=\"tab-activity-underline\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-underline\" id=\"tab-settings-underline\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-underline\" aria-labelledby=\"tab-overview-underline\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-underline\" aria-labelledby=\"tab-activity-underline\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-underline\" aria-labelledby=\"tab-settings-underline\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
     }
    ],
    "file": "zui/src/components/navigation/Tabs.manifest.json"
@@ -33750,7 +34785,19 @@
       "avatar",
       "full"
      ],
-     "default": "avatar"
+     "default": "avatar",
+     "looks": {
+      "avatar": {
+       "title": "Avatar",
+       "use": "Cabecera de la aplicación",
+       "example": "Cuenta con tema"
+      },
+      "full": {
+       "title": "Completo",
+       "use": "Pie de una barra lateral: nombre y correo a la vista",
+       "example": "Completo"
+      }
+     }
     },
     {
      "name": "side",
@@ -33812,6 +34859,10 @@
      "title": "Cuenta con tema",
      "code": "<button type=\"button\" class=\"z-account-menu\" data-variant=\"avatar\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#account\">\n  <span class=\"z-sr-only\">Account of Ana López</span>\n  <span class=\"z-avatar\" data-size=\"md\" data-shape=\"circle\" role=\"img\" aria-label=\"\" aria-hidden=\"true\"><span class=\"z-avatar__initials\" aria-hidden=\"true\">AL</span></span>\n</button>\n\n<div id=\"account\" popover class=\"z-liquid z-menu z-account-menu__menu\" role=\"menu\" aria-label=\"Account of Ana López\" data-size=\"md\">\n  <div class=\"z-menu__label\"><div class=\"z-persona z-account-menu__persona\" data-size=\"sm\" data-orientation=\"horizontal\"><span class=\"z-persona__media\"><span class=\"z-avatar\" data-size=\"sm\" data-shape=\"circle\" role=\"img\" aria-label=\"\" aria-hidden=\"true\"><span class=\"z-avatar__initials\" aria-hidden=\"true\">AL</span></span></span><span class=\"z-persona__text\"><span class=\"z-persona__name\">Ana López</span><span class=\"z-persona__secondary\">ana@example.com</span></span></div></div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <div class=\"z-menu__group\" role=\"group\" aria-labelledby=\"account-switch\">\n    <div class=\"z-menu__label\" id=\"account-switch\">Switch account</div>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\" value=\"ana\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Ana López · ana@example.com</span></button>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\" value=\"work\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Ana López · ana@work.example</span></button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"user\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Profile</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"cog\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Settings</span></button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <div class=\"z-menu__group\" role=\"group\" aria-labelledby=\"account-theme\">\n    <div class=\"z-menu__label\" id=\"account-theme\">Theme</div>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\" value=\"light\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Light</span></button>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\" value=\"dark\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Dark</span></button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"arrow-right-start-on-rectangle\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Sign out</span></button>\n</div>",
      "script": "document.querySelector(\"#account\").addEventListener(\"z:select\", (event) => console.log(event.target.textContent.trim()));"
+    },
+    {
+     "title": "Completo",
+     "code": "<button type=\"button\" class=\"z-account-menu\" data-variant=\"full\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#account-full\">\n  <span class=\"z-sr-only\">Account of Ana López</span>\n  <span class=\"z-avatar\" data-size=\"sm\" data-shape=\"circle\" role=\"img\" aria-label=\"\" aria-hidden=\"true\"><span class=\"z-avatar__initials\" aria-hidden=\"true\">AL</span></span>\n  <span class=\"z-account-menu__text\" aria-hidden=\"true\"><span class=\"z-account-menu__name\">Ana López</span><span class=\"z-account-menu__email\">ana@example.com</span></span>\n  <z-icon name=\"chevron-up-down\" size=\"14\"></z-icon>\n</button>\n\n<div id=\"account-full\" popover class=\"z-liquid z-menu z-account-menu__menu\" role=\"menu\" aria-label=\"Account of Ana López\" data-size=\"md\">\n  <div class=\"z-menu__label\"><div class=\"z-persona z-account-menu__persona\" data-size=\"sm\" data-orientation=\"horizontal\"><span class=\"z-persona__media\"><span class=\"z-avatar\" data-size=\"sm\" data-shape=\"circle\" role=\"img\" aria-label=\"\" aria-hidden=\"true\"><span class=\"z-avatar__initials\" aria-hidden=\"true\">AL</span></span></span><span class=\"z-persona__text\"><span class=\"z-persona__name\">Ana López</span><span class=\"z-persona__secondary\">ana@example.com</span></span></div></div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <div class=\"z-menu__group\" role=\"group\" aria-labelledby=\"account-switch-full\">\n    <div class=\"z-menu__label\" id=\"account-switch-full\">Switch account</div>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\" value=\"ana\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Ana López · ana@example.com</span></button>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\" value=\"work\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Ana López · ana@work.example</span></button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"user\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Profile</span></button>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"cog\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Settings</span></button>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <div class=\"z-menu__group\" role=\"group\" aria-labelledby=\"account-theme-full\">\n    <div class=\"z-menu__label\" id=\"account-theme-full\">Theme</div>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"false\" class=\"z-menu__item\" tabindex=\"-1\" value=\"light\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Light</span></button>\n    <button type=\"button\" role=\"menuitemradio\" aria-checked=\"true\" class=\"z-menu__item\" tabindex=\"-1\" value=\"dark\"><span class=\"z-menu__icon z-menu__check\" data-kind=\"radio\" aria-hidden=\"true\"></span><span class=\"z-menu__text\">Dark</span></button>\n  </div>\n  <div class=\"z-menu__separator\" role=\"separator\"></div>\n  <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\"><span class=\"z-menu__icon\"><z-icon name=\"arrow-right-start-on-rectangle\" size=\"14\"></z-icon></span><span class=\"z-menu__text\">Sign out</span></button>\n</div>"
     }
    ],
    "origin": "nav-user de los bloques de sidebar de shadcn y avatarProps de ProLayout (Ant Design Pro).",
@@ -34525,7 +35576,34 @@
       "portrait"
      ],
      "default": "cover",
-     "description": "`profile` limpia y elevada con foto de esquinas redondeadas, estadísticas en fichas y dos acciones; `neon` de color vivo con halo, ficha de rol con check y nombre en mayúsculas; `portrait` la foto entera con el nombre abajo sobre un desenfoque."
+     "description": "`profile` limpia y elevada con foto de esquinas redondeadas, estadísticas en fichas y dos acciones; `neon` de color vivo con halo, ficha de rol con check y nombre en mayúsculas; `portrait` la foto entera con el nombre abajo sobre un desenfoque.",
+     "looks": {
+      "cover": {
+       "title": "Portada",
+       "use": "Perfil con cifras y acciones",
+       "example": "Con portada"
+      },
+      "compact": {
+       "title": "Compacta",
+       "use": "Listas de equipo o ficha al pasar el puntero",
+       "example": "Compacta"
+      },
+      "profile": {
+       "title": "Perfil",
+       "use": "Presentación de una persona, sin portada",
+       "example": "Perfil limpio"
+      },
+      "neon": {
+       "title": "Neón",
+       "use": "Un ponente o un premiado: una por vista",
+       "example": "Neón"
+      },
+      "portrait": {
+       "title": "Retrato",
+       "use": "La foto manda y el texto va encima",
+       "example": "Retrato disponible"
+      }
+     }
     },
     {
      "name": "headingLevel",
@@ -34641,6 +35719,10 @@
     {
      "title": "Retrato disponible",
      "code": "<UserCard\n  variant=\"portrait\"\n  user={{ name: \"Emily Carter\", role: \"UI/UX Designer\", cover: \"/img/people/ana.svg\" }}\n  status={<Badge tone=\"success\" dot>Available</Badge>}\n  action={<IconButton variant=\"primary\" icon=\"paper-airplane\" label=\"Message Emily Carter\" />}\n/>"
+    },
+    {
+     "title": "Compacta",
+     "code": "<UserCard variant=\"compact\" user={{ name: \"Ana López\", handle: \"ana\", role: \"Design\", presence: \"online\" }} action={<Button size=\"sm\" icon=\"user-plus\">Follow</Button>} />"
     }
    ],
    "origin": "Card.Meta de Ant Design, User de HeroUI y las tarjetas de perfil de los bloques de shadcn.",
@@ -35488,7 +36570,24 @@
       "inline",
       "flip"
      ],
-     "default": "segments"
+     "default": "segments",
+     "looks": {
+      "segments": {
+       "title": "Bloques",
+       "use": "Lanzamiento u oferta, en grande",
+       "example": "Cajas hasta el lanzamiento"
+      },
+      "inline": {
+       "title": "En línea",
+       "use": "Dentro de una frase o de un botón",
+       "example": "En línea, sin segundos"
+      },
+      "flip": {
+       "title": "Fichas",
+       "use": "Portada de un evento",
+       "example": "Cifras que giran"
+      }
+     }
     },
     {
      "name": "announceEvery",
@@ -35858,7 +36957,19 @@
       "list",
       "grid"
      ],
-     "default": "list"
+     "default": "list",
+     "looks": {
+      "list": {
+       "title": "Lista",
+       "use": "Panel lateral con muchas ciudades",
+       "example": "Lista con esferas"
+      },
+      "grid": {
+       "title": "Rejilla",
+       "use": "Pocas ciudades, en grande",
+       "example": "Rejilla de ciudades"
+      }
+     }
     },
     {
      "name": "reference",
@@ -35872,7 +36983,19 @@
       "digital",
       "analog"
      ],
-     "default": "digital"
+     "default": "digital",
+     "looks": {
+      "digital": {
+       "title": "Digital",
+       "use": "Leer la hora exacta",
+       "example": "Rejilla de ciudades"
+      },
+      "analog": {
+       "title": "Analógico",
+       "use": "Ver de un vistazo si es de día",
+       "example": "Lista con esferas"
+      }
+     }
     },
     {
      "name": "seconds",

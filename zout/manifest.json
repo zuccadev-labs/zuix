@@ -445,7 +445,19 @@
       "glass",
       "plain"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Barra suelta sobre el contenido",
+       "example": "Acciones secundarias al menú en compacto"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Dentro de un panel o una cabecera que ya tiene fondo",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "size",
@@ -488,6 +500,10 @@
     {
      "title": "Acciones secundarias al menú en compacto",
      "code": "<div class=\"z-adaptive-toolbar\">\n  <div role=\"toolbar\" aria-label=\"Document\" aria-orientation=\"horizontal\" class=\"z-toolbar z-liquid\" data-variant=\"glass\" data-size=\"md\">\n    <button type=\"button\" title=\"Bold\" aria-label=\"Bold\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"bold\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Italic\" aria-label=\"Italic\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"italic\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Link\" data-menu-in=\"compact\" aria-label=\"Link\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"link\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Share\" data-menu-in=\"compact medium\" aria-label=\"Share\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"share\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"More actions\" data-more-in=\"compact medium\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#document-more\" aria-label=\"More actions\" class=\"z-btn z-btn--icon z-btn--ghost z-adaptive-toolbar__more\" data-size=\"md\">\n      <z-icon name=\"ellipsis-horizontal\" size=\"16\"></z-icon>\n    </button>\n  </div>\n  <div id=\"document-more\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More actions\" data-size=\"md\">\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-menu-in=\"medium expanded large xlarge\">\n      <span class=\"z-menu__icon\"><z-icon name=\"link\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Link</span>\n    </button>\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-menu-in=\"expanded large xlarge\">\n      <span class=\"z-menu__icon\"><z-icon name=\"share\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Share</span>\n    </button>\n  </div>\n</div>"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<div class=\"z-adaptive-toolbar\">\n  <div role=\"toolbar\" aria-label=\"Document\" aria-orientation=\"horizontal\" class=\"z-toolbar\" data-variant=\"plain\" data-size=\"md\">\n    <button type=\"button\" title=\"Bold\" aria-label=\"Bold\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"bold\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Italic\" aria-label=\"Italic\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"italic\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Link\" data-menu-in=\"compact\" aria-label=\"Link\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"link\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"Share\" data-menu-in=\"compact medium\" aria-label=\"Share\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"md\">\n      <z-icon name=\"share\" size=\"16\"></z-icon>\n    </button>\n    <button type=\"button\" title=\"More actions\" data-more-in=\"compact medium\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-z-open=\"#document-more-plain\" aria-label=\"More actions\" class=\"z-btn z-btn--icon z-btn--ghost z-adaptive-toolbar__more\" data-size=\"md\">\n      <z-icon name=\"ellipsis-horizontal\" size=\"16\"></z-icon>\n    </button>\n  </div>\n  <div id=\"document-more-plain\" popover class=\"z-liquid z-menu\" role=\"menu\" aria-label=\"More actions\" data-size=\"md\">\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-menu-in=\"medium expanded large xlarge\">\n      <span class=\"z-menu__icon\"><z-icon name=\"link\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Link</span>\n    </button>\n    <button type=\"button\" role=\"menuitem\" class=\"z-menu__item\" tabindex=\"-1\" data-menu-in=\"expanded large xlarge\">\n      <span class=\"z-menu__icon\"><z-icon name=\"share\" size=\"14\"></z-icon></span>\n      <span class=\"z-menu__text\">Share</span>\n    </button>\n  </div>\n</div>"
     }
    ],
    "file": "zout/src/layouts/AdaptiveToolbar.manifest.json"
@@ -548,7 +564,19 @@
       "glass",
       "plain"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Cabecera que deja ver el contenido al desplazar",
+       "example": "Pequeña"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "Pantalla con una imagen o un fondo propio detrás",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "headingLevel",
@@ -613,6 +641,10 @@
     {
      "title": "Pequeña",
      "code": "<AppBar title=\"Settings\" leading={<IconButton icon=\"arrow-left\" label=\"Back\" variant=\"ghost\" />} />"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<AppBar surface=\"plain\" title=\"Settings\" leading={<IconButton icon=\"arrow-left\" label=\"Back\" variant=\"ghost\" />} />"
     }
    ],
    "origin": "Top app bar (small, medium, large) de Material 3 y AppBar de MUI; pliegue con animaciones ligadas al desplazamiento.",
@@ -644,7 +676,19 @@
       "centered",
       "split"
      ],
-     "default": "centered"
+     "default": "centered",
+     "looks": {
+      "centered": {
+       "title": "Centrado",
+       "use": "Acceso de una aplicación interna o con poco que contar",
+       "example": "Entrar"
+      },
+      "split": {
+       "title": "Dividido",
+       "use": "Registro público: el formulario comparte pantalla con tu mensaje",
+       "example": "Dividido"
+      }
+     }
     },
     {
      "name": "media",
@@ -711,6 +755,10 @@
     {
      "title": "Entrar",
      "code": "<AuthLayout title=\"Welcome back\" description=\"Sign in to continue to your workspace.\" footer={<>No account? <a href=\"#\">Create one</a></>} legal={<><a href=\"#\">Terms</a><a href=\"#\">Privacy</a></>}>\n  <Field label=\"Email\"><Input type=\"email\" autoComplete=\"email\" /></Field>\n  <Field label=\"Password\"><PasswordInput autoComplete=\"current-password\" /></Field>\n  <Button variant=\"primary\" fullWidth>Sign in</Button>\n</AuthLayout>"
+    },
+    {
+     "title": "Dividido",
+     "code": "<AuthLayout variant=\"split\" media={<img src=\"/img/carousel/dunes.svg\" alt=\"\" />} title=\"Welcome back\" description=\"Sign in to continue to your workspace.\" footer={<>No account? <a href=\"#\">Create one</a></>} legal={<><a href=\"#\">Terms</a><a href=\"#\">Privacy</a></>}>\n  <Field label=\"Email\"><Input type=\"email\" autoComplete=\"email\" /></Field>\n  <Field label=\"Password\"><PasswordInput autoComplete=\"current-password\" /></Field>\n  <Button variant=\"primary\" fullWidth>Sign in</Button>\n</AuthLayout>"
     }
    ],
    "origin": "LoginForm de Ant Design Pro y los bloques login-01 a login-05 de shadcn.",
@@ -756,7 +804,19 @@
       "floating",
       "bar"
      ],
-     "default": "floating"
+     "default": "floating",
+     "looks": {
+      "floating": {
+       "title": "Flotante",
+       "use": "Aplicación con contenido a sangre: la barra queda por encima",
+       "example": "Con enlaces"
+      },
+      "bar": {
+       "title": "Barra",
+       "use": "Aplicación con listas largas: pegada al borde y a todo el ancho",
+       "example": "Solo la actual con etiqueta"
+      }
+     }
     },
     {
      "name": "position",
@@ -1772,7 +1832,24 @@
       "dock",
       "bar"
      ],
-     "default": "floating"
+     "default": "floating",
+     "looks": {
+      "floating": {
+       "title": "Flotante",
+       "use": "Página de producto o de inicio, con menús desplegables",
+       "example": "Flotante"
+      },
+      "dock": {
+       "title": "Dock",
+       "use": "Sitio pequeño con pocos enlaces: se encoge a su contenido",
+       "example": "Dock"
+      },
+      "bar": {
+       "title": "Barra",
+       "use": "Documentación o tienda: a todo el ancho y pegada arriba",
+       "example": "Barra"
+      }
+     }
     },
     {
      "name": "position",
@@ -1856,6 +1933,10 @@
     {
      "title": "Dock",
      "code": "<Navbar\n  id=\"dock-nav\"\n  variant=\"dock\"\n  position=\"static\"\n  brand={<a href=\"/\">Acme</a>}\n  items={[\n    { label: \"Docs\", href: \"/docs\", current: true },\n    { label: \"Blog\", href: \"/blog\" },\n    { label: \"Pricing\", href: \"/pricing\" },\n  ]}\n  actions={<IconButton icon=\"magnifying-glass\" label=\"Search\" variant=\"ghost\" size=\"sm\" />}\n/>"
+    },
+    {
+     "title": "Barra",
+     "code": "<Navbar\n  id=\"dock-nav\"\n  variant=\"bar\"\n  position=\"static\"\n  brand={<a href=\"/\">Acme</a>}\n  items={[\n    { label: \"Docs\", href: \"/docs\", current: true },\n    { label: \"Blog\", href: \"/blog\" },\n    { label: \"Pricing\", href: \"/pricing\" },\n  ]}\n  actions={<IconButton icon=\"magnifying-glass\" label=\"Search\" variant=\"ghost\" size=\"sm\" />}\n/>"
     }
    ],
    "file": "zout/src/layouts/Navbar.manifest.json"
@@ -2666,7 +2747,24 @@
       "none"
      ],
      "default": "glass",
-     "description": "`solid` para lectura o edición de texto denso."
+     "description": "`solid` para lectura o edición de texto denso.",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Aplicación con el fondo de la marca a la vista",
+       "example": "Shell con barra de título, rail, sidebar redimensionable e inspector"
+      },
+      "solid": {
+       "title": "Sólida",
+       "use": "Herramienta de trabajo con mucho texto o equipos modestos",
+       "example": "Sólida"
+      },
+      "none": {
+       "title": "Sin fondo",
+       "use": "El contenido pone sus propios paneles",
+       "example": "Sin fondo"
+      }
+     }
     },
     {
      "name": "sidebarBreakpoint",
@@ -2796,6 +2894,14 @@
     {
      "title": "Shell con barra de título, rail, sidebar redimensionable e inspector",
      "code": "<div style=\"width:100%;height:360px\">\n  <div class=\"z-shell z-canvas z-root\" id=\"shell-demo\">\n    <a class=\"z-shell__skip\" href=\"#shell-demo-main\">Skip to content</a>\n    <header class=\"z-titlebar\">\n      <div class=\"z-titlebar__brand\">\n        <button type=\"button\" title=\"Toggle navigation\" aria-label=\"Toggle navigation\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"sidebar\">\n          <z-icon name=\"bars-3\" size=\"16\"></z-icon>\n        </button>\n      </div>\n      <div class=\"z-titlebar__center\"></div>\n      <div class=\"z-titlebar__actions\">\n        <button type=\"button\" title=\"Toggle details panel\" aria-label=\"Toggle details panel\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"inspector\">\n          <z-icon name=\"adjustments-horizontal\" size=\"16\"></z-icon>\n        </button>\n      </div>\n    </header>\n    <div class=\"z-shell__body\">\n      <div class=\"z-shell__rail\">\n        <nav class=\"z-rail z-liquid\" aria-label=\"Primary\">\n          <div class=\"z-rail__items\">\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Home\" title=\"Home\" aria-current=\"page\">\n              <z-icon name=\"home\" variant=\"solid\" size=\"20\"></z-icon>\n            </button>\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Settings\" title=\"Settings\">\n              <z-icon name=\"gear\" size=\"20\"></z-icon>\n            </button>\n          </div>\n        </nav>\n      </div>\n      <aside class=\"z-liquid z-shell__side\" aria-label=\"Navigation\" data-side=\"left\">\n        <div class=\"z-shell__panel-body\">\n          <div class=\"z-sidebar\">\n            <div class=\"z-sidebar__sections\">\n              <section class=\"z-sidebar__section\" data-open=\"true\">\n                <div class=\"z-sidebar__head\">\n                  <button type=\"button\" class=\"z-sidebar__fold\" aria-expanded=\"true\" aria-controls=\"shell-demo-projects\">\n                    <z-icon name=\"chevron-down-small\" size=\"12\"></z-icon>\n                    <span class=\"z-sidebar__title\">Projects</span>\n                    <span class=\"z-sidebar__count\">2</span>\n                  </button>\n                </div>\n                <div class=\"z-sidebar__body\" id=\"shell-demo-projects\">\n                  <nav aria-label=\"Projects\" class=\"z-navlist\">\n                    <button type=\"button\" class=\"z-navlink\" aria-current=\"page\" data-active=\"true\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" variant=\"solid\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Atlas</span>\n                    </button>\n                    <button type=\"button\" class=\"z-navlink\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Borealis</span>\n                    </button>\n                  </nav>\n                </div>\n              </section>\n            </div>\n          </div>\n        </div>\n        <div role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-label=\"Resize Navigation\" aria-valuenow=\"224\" aria-valuemin=\"180\" aria-valuemax=\"360\" class=\"z-resize\" data-side=\"end\" data-default-size=\"224\"></div>\n      </aside>\n      <main class=\"z-shell__main z-liquid\" id=\"shell-demo-main\" tabindex=\"-1\">\n        <div class=\"z-shell__content\">\n          <div class=\"z-page\" role=\"region\" aria-label=\"Page content\" tabindex=\"0\">\n            <div class=\"z-container\" data-width=\"content\">\n              <header class=\"z-pagehead\">\n                <div class=\"z-pagehead__row\">\n                  <div class=\"z-pagehead__text\">\n                    <h1 class=\"z-pagehead__title\">Overview</h1>\n                    <p class=\"z-pagehead__description\">Panels dock when the shell is wide enough and become drawers when it is not.</p>\n                  </div>\n                </div>\n              </header>\n            </div>\n          </div>\n        </div>\n      </main>\n      <aside class=\"z-liquid z-shell__inspector\" aria-label=\"Details\" data-side=\"right\">\n        <div class=\"z-shell__panel-body\">\n          <section class=\"z-sidepanel\">\n            <div class=\"z-sidepanel__head\">\n              <div class=\"z-sidepanel__titles\">\n                <div class=\"z-sidepanel__title\">Details</div>\n              </div>\n              <div class=\"z-sidepanel__actions\">\n                <button type=\"button\" title=\"Close details\" aria-label=\"Close details\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-close>\n                  <z-icon name=\"x-mark\" size=\"16\"></z-icon>\n                </button>\n              </div>\n            </div>\n            <div class=\"z-sidepanel__body\" data-padded=\"true\">Atlas, updated two hours ago.</div>\n          </section>\n        </div>\n      </aside>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Sólida",
+     "code": "<div style=\"width:100%;height:360px\">\n  <div class=\"z-shell z-canvas z-root\" id=\"shell-demo-solid\">\n    <a class=\"z-shell__skip\" href=\"#shell-demo-main-solid\">Skip to content</a>\n    <header class=\"z-titlebar\">\n      <div class=\"z-titlebar__brand\">\n        <button type=\"button\" title=\"Toggle navigation\" aria-label=\"Toggle navigation\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"sidebar\">\n          <z-icon name=\"bars-3\" size=\"16\"></z-icon>\n        </button>\n      </div>\n      <div class=\"z-titlebar__center\"></div>\n      <div class=\"z-titlebar__actions\">\n        <button type=\"button\" title=\"Toggle details panel\" aria-label=\"Toggle details panel\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"inspector\">\n          <z-icon name=\"adjustments-horizontal\" size=\"16\"></z-icon>\n        </button>\n      </div>\n    </header>\n    <div class=\"z-shell__body\">\n      <div class=\"z-shell__rail\">\n        <nav class=\"z-rail z-liquid\" aria-label=\"Primary\">\n          <div class=\"z-rail__items\">\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Home\" title=\"Home\" aria-current=\"page\">\n              <z-icon name=\"home\" variant=\"solid\" size=\"20\"></z-icon>\n            </button>\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Settings\" title=\"Settings\">\n              <z-icon name=\"gear\" size=\"20\"></z-icon>\n            </button>\n          </div>\n        </nav>\n      </div>\n      <aside class=\"z-liquid z-shell__side\" aria-label=\"Navigation\" data-side=\"left\">\n        <div class=\"z-shell__panel-body\">\n          <div class=\"z-sidebar\">\n            <div class=\"z-sidebar__sections\">\n              <section class=\"z-sidebar__section\" data-open=\"true\">\n                <div class=\"z-sidebar__head\">\n                  <button type=\"button\" class=\"z-sidebar__fold\" aria-expanded=\"true\" aria-controls=\"shell-demo-projects-solid\">\n                    <z-icon name=\"chevron-down-small\" size=\"12\"></z-icon>\n                    <span class=\"z-sidebar__title\">Projects</span>\n                    <span class=\"z-sidebar__count\">2</span>\n                  </button>\n                </div>\n                <div class=\"z-sidebar__body\" id=\"shell-demo-projects-solid\">\n                  <nav aria-label=\"Projects\" class=\"z-navlist\">\n                    <button type=\"button\" class=\"z-navlink\" aria-current=\"page\" data-active=\"true\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" variant=\"solid\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Atlas</span>\n                    </button>\n                    <button type=\"button\" class=\"z-navlink\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Borealis</span>\n                    </button>\n                  </nav>\n                </div>\n              </section>\n            </div>\n          </div>\n        </div>\n        <div role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-label=\"Resize Navigation\" aria-valuenow=\"224\" aria-valuemin=\"180\" aria-valuemax=\"360\" class=\"z-resize\" data-side=\"end\" data-default-size=\"224\"></div>\n      </aside>\n      <main class=\"z-shell__main z-solid\" id=\"shell-demo-main-solid\" tabindex=\"-1\">\n        <div class=\"z-shell__content\">\n          <div class=\"z-page\" role=\"region\" aria-label=\"Page content\" tabindex=\"0\">\n            <div class=\"z-container\" data-width=\"content\">\n              <header class=\"z-pagehead\">\n                <div class=\"z-pagehead__row\">\n                  <div class=\"z-pagehead__text\">\n                    <h1 class=\"z-pagehead__title\">Overview</h1>\n                    <p class=\"z-pagehead__description\">Panels dock when the shell is wide enough and become drawers when it is not.</p>\n                  </div>\n                </div>\n              </header>\n            </div>\n          </div>\n        </div>\n      </main>\n      <aside class=\"z-liquid z-shell__inspector\" aria-label=\"Details\" data-side=\"right\">\n        <div class=\"z-shell__panel-body\">\n          <section class=\"z-sidepanel\">\n            <div class=\"z-sidepanel__head\">\n              <div class=\"z-sidepanel__titles\">\n                <div class=\"z-sidepanel__title\">Details</div>\n              </div>\n              <div class=\"z-sidepanel__actions\">\n                <button type=\"button\" title=\"Close details\" aria-label=\"Close details\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-close>\n                  <z-icon name=\"x-mark\" size=\"16\"></z-icon>\n                </button>\n              </div>\n            </div>\n            <div class=\"z-sidepanel__body\" data-padded=\"true\">Atlas, updated two hours ago.</div>\n          </section>\n        </div>\n      </aside>\n    </div>\n  </div>\n</div>"
+    },
+    {
+     "title": "Sin fondo",
+     "code": "<div style=\"width:100%;height:360px\">\n  <div class=\"z-shell z-canvas z-root\" id=\"shell-demo-none\">\n    <a class=\"z-shell__skip\" href=\"#shell-demo-main-none\">Skip to content</a>\n    <header class=\"z-titlebar\">\n      <div class=\"z-titlebar__brand\">\n        <button type=\"button\" title=\"Toggle navigation\" aria-label=\"Toggle navigation\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"sidebar\">\n          <z-icon name=\"bars-3\" size=\"16\"></z-icon>\n        </button>\n      </div>\n      <div class=\"z-titlebar__center\"></div>\n      <div class=\"z-titlebar__actions\">\n        <button type=\"button\" title=\"Toggle details panel\" aria-label=\"Toggle details panel\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-shell-toggle=\"inspector\">\n          <z-icon name=\"adjustments-horizontal\" size=\"16\"></z-icon>\n        </button>\n      </div>\n    </header>\n    <div class=\"z-shell__body\">\n      <div class=\"z-shell__rail\">\n        <nav class=\"z-rail z-liquid\" aria-label=\"Primary\">\n          <div class=\"z-rail__items\">\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Home\" title=\"Home\" aria-current=\"page\">\n              <z-icon name=\"home\" variant=\"solid\" size=\"20\"></z-icon>\n            </button>\n            <button type=\"button\" class=\"z-rail__item\" aria-label=\"Settings\" title=\"Settings\">\n              <z-icon name=\"gear\" size=\"20\"></z-icon>\n            </button>\n          </div>\n        </nav>\n      </div>\n      <aside class=\"z-liquid z-shell__side\" aria-label=\"Navigation\" data-side=\"left\">\n        <div class=\"z-shell__panel-body\">\n          <div class=\"z-sidebar\">\n            <div class=\"z-sidebar__sections\">\n              <section class=\"z-sidebar__section\" data-open=\"true\">\n                <div class=\"z-sidebar__head\">\n                  <button type=\"button\" class=\"z-sidebar__fold\" aria-expanded=\"true\" aria-controls=\"shell-demo-projects-none\">\n                    <z-icon name=\"chevron-down-small\" size=\"12\"></z-icon>\n                    <span class=\"z-sidebar__title\">Projects</span>\n                    <span class=\"z-sidebar__count\">2</span>\n                  </button>\n                </div>\n                <div class=\"z-sidebar__body\" id=\"shell-demo-projects-none\">\n                  <nav aria-label=\"Projects\" class=\"z-navlist\">\n                    <button type=\"button\" class=\"z-navlink\" aria-current=\"page\" data-active=\"true\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" variant=\"solid\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Atlas</span>\n                    </button>\n                    <button type=\"button\" class=\"z-navlink\" data-z-close>\n                      <span class=\"z-navlink__icon\">\n                        <z-icon name=\"folder\" size=\"16\"></z-icon>\n                      </span>\n                      <span class=\"z-navlink__label\">Borealis</span>\n                    </button>\n                  </nav>\n                </div>\n              </section>\n            </div>\n          </div>\n        </div>\n        <div role=\"separator\" tabindex=\"0\" aria-orientation=\"vertical\" aria-label=\"Resize Navigation\" aria-valuenow=\"224\" aria-valuemin=\"180\" aria-valuemax=\"360\" class=\"z-resize\" data-side=\"end\" data-default-size=\"224\"></div>\n      </aside>\n      <main class=\"z-shell__main\" id=\"shell-demo-main-none\" tabindex=\"-1\">\n        <div class=\"z-shell__content\">\n          <div class=\"z-page\" role=\"region\" aria-label=\"Page content\" tabindex=\"0\">\n            <div class=\"z-container\" data-width=\"content\">\n              <header class=\"z-pagehead\">\n                <div class=\"z-pagehead__row\">\n                  <div class=\"z-pagehead__text\">\n                    <h1 class=\"z-pagehead__title\">Overview</h1>\n                    <p class=\"z-pagehead__description\">Panels dock when the shell is wide enough and become drawers when it is not.</p>\n                  </div>\n                </div>\n              </header>\n            </div>\n          </div>\n        </div>\n      </main>\n      <aside class=\"z-liquid z-shell__inspector\" aria-label=\"Details\" data-side=\"right\">\n        <div class=\"z-shell__panel-body\">\n          <section class=\"z-sidepanel\">\n            <div class=\"z-sidepanel__head\">\n              <div class=\"z-sidepanel__titles\">\n                <div class=\"z-sidepanel__title\">Details</div>\n              </div>\n              <div class=\"z-sidepanel__actions\">\n                <button type=\"button\" title=\"Close details\" aria-label=\"Close details\" class=\"z-btn z-btn--icon z-btn--ghost\" data-size=\"sm\" data-z-close>\n                  <z-icon name=\"x-mark\" size=\"16\"></z-icon>\n                </button>\n              </div>\n            </div>\n            <div class=\"z-sidepanel__body\" data-padded=\"true\">Atlas, updated two hours ago.</div>\n          </section>\n        </div>\n      </aside>\n    </div>\n  </div>\n</div>"
     }
    ],
    "origin": "AppShell de zutool.",
@@ -3148,7 +3254,24 @@
       "centered",
       "minimal"
      ],
-     "default": "columns"
+     "default": "columns",
+     "looks": {
+      "columns": {
+       "title": "Columnas",
+       "use": "Sitio con varias secciones que enlazar",
+       "example": "Columnas"
+      },
+      "centered": {
+       "title": "Centrado",
+       "use": "Página de producto con pocos enlaces",
+       "example": "Centrado"
+      },
+      "minimal": {
+       "title": "Mínimo",
+       "use": "Aplicación o aterrizaje: una línea con lo legal",
+       "example": "Mínimo"
+      }
+     }
     },
     {
      "name": "surface",
@@ -3158,7 +3281,24 @@
       "solid",
       "plain"
      ],
-     "default": "glass"
+     "default": "glass",
+     "looks": {
+      "glass": {
+       "title": "Cristal",
+       "use": "Sobre el fondo de la marca",
+       "example": "Columnas"
+      },
+      "solid": {
+       "title": "Sólido",
+       "use": "Separa el pie de una página con mucho color",
+       "example": "Sólido"
+      },
+      "plain": {
+       "title": "Sin fondo",
+       "use": "El pie continúa la página, sin caja",
+       "example": "Mínimo"
+      }
+     }
     },
     {
      "name": "label",
@@ -3210,6 +3350,14 @@
     {
      "title": "Mínimo",
      "code": "<SiteFooter\n  variant=\"minimal\"\n  surface=\"plain\"\n  brand=\"Acme\"\n  columns={[{ title: \"Links\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Blog\", href: \"/blog\" }] }]}\n  legal=\"© 2026 Acme Inc.\"\n/>"
+    },
+    {
+     "title": "Centrado",
+     "code": "<SiteFooter\n  variant=\"centered\"\n  brand=\"Acme\"\n  tagline=\"Interfaces that feel native, on any brand.\"\n  social={[\n    { label: \"Source code\", href: \"https://example.com/acme\", icon: \"code-bracket\" },\n    { label: \"Contact\", href: \"mailto:hello@example.com\", icon: \"envelope\" },\n  ]}\n  columns={[\n    { title: \"Product\", links: [{ label: \"Components\", href: \"/components\" }, { label: \"Pricing\", href: \"/pricing\" }] },\n    { title: \"Resources\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Status\", href: \"https://status.example.com\", external: true }] },\n    { title: \"Company\", links: [{ label: \"About\", href: \"/about\" }, { label: \"Careers\", href: \"/careers\" }] },\n  ]}\n  legal=\"© 2026 Acme Inc.\"\n  bottomLinks={[{ label: \"Privacy\", href: \"/privacy\" }, { label: \"Terms\", href: \"/terms\" }]}\n/>"
+    },
+    {
+     "title": "Sólido",
+     "code": "<SiteFooter\n  surface=\"solid\"\n  brand=\"Acme\"\n  tagline=\"Interfaces that feel native, on any brand.\"\n  social={[\n    { label: \"Source code\", href: \"https://example.com/acme\", icon: \"code-bracket\" },\n    { label: \"Contact\", href: \"mailto:hello@example.com\", icon: \"envelope\" },\n  ]}\n  columns={[\n    { title: \"Product\", links: [{ label: \"Components\", href: \"/components\" }, { label: \"Pricing\", href: \"/pricing\" }] },\n    { title: \"Resources\", links: [{ label: \"Docs\", href: \"/docs\" }, { label: \"Status\", href: \"https://status.example.com\", external: true }] },\n    { title: \"Company\", links: [{ label: \"About\", href: \"/about\" }, { label: \"Careers\", href: \"/careers\" }] },\n  ]}\n  legal=\"© 2026 Acme Inc.\"\n  bottomLinks={[{ label: \"Privacy\", href: \"/privacy\" }, { label: \"Terms\", href: \"/terms\" }]}\n/>"
     }
    ],
    "file": "zout/src/layouts/SiteFooter.manifest.json"

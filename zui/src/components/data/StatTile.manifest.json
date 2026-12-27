@@ -38,7 +38,29 @@
       "type": "enum",
       "values": ["glass", "solid", "soft", "elevated"],
       "default": "glass",
-      "description": "`glass` cristal líquido, `solid` acento pleno, `soft` superficie de tarjeta, `elevated` opaca con elevación por capas."
+      "description": "`glass` cristal líquido, `solid` acento pleno, `soft` superficie de tarjeta, `elevated` opaca con elevación por capas.",
+      "looks": {
+        "glass": {
+          "title": "Cristal",
+          "use": "Cifras sobre el fondo de la marca",
+          "example": "Cristal"
+        },
+        "solid": {
+          "title": "Sólida",
+          "use": "La cifra que manda, o un aviso",
+          "example": "Destacada y activable"
+        },
+        "soft": {
+          "title": "Suave",
+          "use": "Cifras teñidas con su tono",
+          "example": "Suave"
+        },
+        "elevated": {
+          "title": "Elevada",
+          "use": "Cifras sobre un fondo liso",
+          "example": "Ficha de icono apilada"
+        }
+      }
     },
     {
       "name": "trend",
@@ -66,7 +88,19 @@
       "type": "enum",
       "values": ["inline", "stacked"],
       "default": "inline",
-      "description": "`stacked`: el icono en ficha arriba y la etiqueta debajo."
+      "description": "`stacked`: el icono en ficha arriba y la etiqueta debajo.",
+      "looks": {
+        "inline": {
+          "title": "En línea",
+          "use": "Cifra y, al otro lado, su icono: ocupa poco alto",
+          "example": "Cristal"
+        },
+        "stacked": {
+          "title": "Apilada",
+          "use": "Icono grande encima: fichas de un panel",
+          "example": "Ficha de icono apilada"
+        }
+      }
     }
   ],
   "states": ["rest", "hover", "focus", "active"],
@@ -155,6 +189,10 @@
     {
       "title": "Ficha de icono apilada",
       "code": "<StatTile variant=\"elevated\" layout=\"stacked\" tone=\"success\" icon=\"banknotes\" label=\"Income\" value=\"$12,850\" />"
+    },
+    {
+      "title": "Suave",
+      "code": "<StatTile variant=\"soft\" label=\"Requests\" value=\"18,240\" hint=\"last 24 h\" delta=\"+12%\" deltaTone=\"success\" icon=\"chart-bar\" />"
     }
   ],
   "origin": "StatTile de ui-glass y tarjeta KPI de zutool."

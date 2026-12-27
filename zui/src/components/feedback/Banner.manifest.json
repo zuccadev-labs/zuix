@@ -5,22 +5,71 @@
   "import": "import { Banner } from \"@zuccadev-labs/zuix-zui\"",
   "behavior": "dom",
   "props": [
-    { "name": "tone", "type": "enum", "values": ["neutral", "accent", "info", "success", "warning", "danger"], "default": "info" },
+    {
+      "name": "tone",
+      "type": "enum",
+      "values": ["neutral", "accent", "info", "success", "warning", "danger"],
+      "default": "info"
+    },
     {
       "name": "layout",
       "type": "enum",
       "values": ["page", "inline"],
       "default": "page",
-      "description": "`page`: franja arriba de la página o del shell. `inline`: dentro de un panel."
+      "description": "`page`: franja arriba de la página o del shell. `inline`: dentro de un panel.",
+      "looks": {
+        "page": {
+          "title": "De página",
+          "use": "Aviso que afecta a todo el sitio, arriba",
+          "example": "Novedad con enlace y cierre"
+        },
+        "inline": {
+          "title": "En su sitio",
+          "use": "Aviso que afecta a una sección",
+          "example": "En un panel (inline)"
+        }
+      }
     },
-    { "name": "title", "type": "ReactNode" },
-    { "name": "badge", "type": "ReactNode", "description": "Insignia corta antes del texto («New»)." },
-    { "name": "icon", "type": "IconName | null", "description": "Sustituye el icono del tono; `null` lo quita." },
-    { "name": "action", "type": "ReactNode", "description": "Enlace o botón a la derecha del texto." },
-    { "name": "onDismiss", "type": "() => void", "description": "Muestra el botón de cierre." },
-    { "name": "dismissible", "type": "boolean", "default": false, "description": "Botón de cierre sin manejador: se oculta solo." },
-    { "name": "open", "type": "boolean", "description": "Controlado." },
-    { "name": "dismissLabel", "type": "string", "default": "Dismiss" },
+    {
+      "name": "title",
+      "type": "ReactNode"
+    },
+    {
+      "name": "badge",
+      "type": "ReactNode",
+      "description": "Insignia corta antes del texto («New»)."
+    },
+    {
+      "name": "icon",
+      "type": "IconName | null",
+      "description": "Sustituye el icono del tono; `null` lo quita."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "description": "Enlace o botón a la derecha del texto."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "description": "Muestra el botón de cierre."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "default": false,
+      "description": "Botón de cierre sin manejador: se oculta solo."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": "Controlado."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "Dismiss"
+    },
     {
       "name": "live",
       "type": "boolean",

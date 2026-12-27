@@ -22,7 +22,34 @@
       "type": "enum",
       "values": ["cover", "compact", "profile", "neon", "portrait"],
       "default": "cover",
-      "description": "`profile` limpia y elevada con foto de esquinas redondeadas, estadísticas en fichas y dos acciones; `neon` de color vivo con halo, ficha de rol con check y nombre en mayúsculas; `portrait` la foto entera con el nombre abajo sobre un desenfoque."
+      "description": "`profile` limpia y elevada con foto de esquinas redondeadas, estadísticas en fichas y dos acciones; `neon` de color vivo con halo, ficha de rol con check y nombre en mayúsculas; `portrait` la foto entera con el nombre abajo sobre un desenfoque.",
+      "looks": {
+        "cover": {
+          "title": "Portada",
+          "use": "Perfil con cifras y acciones",
+          "example": "Con portada"
+        },
+        "compact": {
+          "title": "Compacta",
+          "use": "Listas de equipo o ficha al pasar el puntero",
+          "example": "Compacta"
+        },
+        "profile": {
+          "title": "Perfil",
+          "use": "Presentación de una persona, sin portada",
+          "example": "Perfil limpio"
+        },
+        "neon": {
+          "title": "Neón",
+          "use": "Un ponente o un premiado: una por vista",
+          "example": "Neón"
+        },
+        "portrait": {
+          "title": "Retrato",
+          "use": "La foto manda y el texto va encima",
+          "example": "Retrato disponible"
+        }
+      }
     },
     {
       "name": "headingLevel",
@@ -120,6 +147,10 @@
     {
       "title": "Retrato disponible",
       "code": "<UserCard\n  variant=\"portrait\"\n  user={{ name: \"Emily Carter\", role: \"UI/UX Designer\", cover: \"/img/people/ana.svg\" }}\n  status={<Badge tone=\"success\" dot>Available</Badge>}\n  action={<IconButton variant=\"primary\" icon=\"paper-airplane\" label=\"Message Emily Carter\" />}\n/>"
+    },
+    {
+      "title": "Compacta",
+      "code": "<UserCard variant=\"compact\" user={{ name: \"Ana López\", handle: \"ana\", role: \"Design\", presence: \"online\" }} action={<Button size=\"sm\" icon=\"user-plus\">Follow</Button>} />"
     }
   ],
   "origin": "Card.Meta de Ant Design, User de HeroUI y las tarjetas de perfil de los bloques de shadcn."

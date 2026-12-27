@@ -13,7 +13,19 @@
       "name": "layout",
       "type": "enum",
       "values": ["list", "grid"],
-      "default": "list"
+      "default": "list",
+      "looks": {
+        "list": {
+          "title": "Lista",
+          "use": "Panel lateral con muchas ciudades",
+          "example": "Lista con esferas"
+        },
+        "grid": {
+          "title": "Rejilla",
+          "use": "Pocas ciudades, en grande",
+          "example": "Rejilla de ciudades"
+        }
+      }
     },
     {
       "name": "reference",
@@ -24,7 +36,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["digital", "analog"],
-      "default": "digital"
+      "default": "digital",
+      "looks": {
+        "digital": {
+          "title": "Digital",
+          "use": "Leer la hora exacta",
+          "example": "Rejilla de ciudades"
+        },
+        "analog": {
+          "title": "Analógico",
+          "use": "Ver de un vistazo si es de día",
+          "example": "Lista con esferas"
+        }
+      }
     },
     {
       "name": "seconds",

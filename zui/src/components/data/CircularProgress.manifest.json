@@ -59,7 +59,19 @@
       "type": "enum",
       "values": ["flat", "wavy"],
       "default": "flat",
-      "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible."
+      "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible.",
+      "looks": {
+        "flat": {
+          "title": "Liso",
+          "use": "El caso normal",
+          "example": "Con valor"
+        },
+        "wavy": {
+          "title": "Ondulado",
+          "use": "Una espera protagonista, en una pantalla con carácter",
+          "example": "Ondulado (variant=\"wavy\")"
+        }
+      }
     }
   ],
   "states": ["loading", "complete", "indeterminate"],
@@ -94,6 +106,10 @@
     {
       "title": "Ondulado",
       "code": "<div style={{ display: \"flex\", gap: 16, alignItems: \"center\" }}>\n  <CircularProgress label=\"Upload\" value={72} variant=\"wavy\" size=\"lg\" showValue />\n  <CircularProgress label=\"Loading\" variant=\"wavy\" size=\"lg\" />\n</div>"
+    },
+    {
+      "title": "Ondulado (variant=\"wavy\")",
+      "code": "<CircularProgress variant=\"wavy\" label=\"Upload\" value={72} showValue size=\"lg\" />"
     }
   ],
   "origin": "Circular Progress de Shark y NeonBlade; anillo hecho con `<progress>` nativo, conic-gradient y máscara.",

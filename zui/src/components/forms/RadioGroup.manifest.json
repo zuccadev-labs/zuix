@@ -53,7 +53,19 @@
       "type": "enum",
       "values": ["default", "card"],
       "default": "default",
-      "description": "`card`: cada opción es un recuadro que se marca entero (planes, temas, envío). En horizontal, rejilla adaptable."
+      "description": "`card`: cada opción es un recuadro que se marca entero (planes, temas, envío). En horizontal, rejilla adaptable.",
+      "looks": {
+        "default": {
+          "title": "Sencillo",
+          "use": "Listas de opciones cortas",
+          "example": "Vertical"
+        },
+        "card": {
+          "title": "Tarjetas",
+          "use": "Elegir un plan o un método, con explicación",
+          "example": "Tarjetas de plan"
+        }
+      }
     }
   ],
   "states": ["rest", "invalid", "disabled"],

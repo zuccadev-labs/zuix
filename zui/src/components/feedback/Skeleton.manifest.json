@@ -16,7 +16,29 @@
       "name": "variant",
       "type": "enum",
       "values": ["text", "circular", "rectangular", "rounded"],
-      "default": "text"
+      "default": "text",
+      "looks": {
+        "text": {
+          "title": "Texto",
+          "use": "Líneas de un párrafo",
+          "example": "Párrafo"
+        },
+        "circular": {
+          "title": "Círculo",
+          "use": "Avatares",
+          "example": "Círculo"
+        },
+        "rectangular": {
+          "title": "Rectángulo",
+          "use": "Imágenes a sangre",
+          "example": "Rectángulo"
+        },
+        "rounded": {
+          "title": "Redondeado",
+          "use": "Tarjetas y miniaturas",
+          "example": "Redondeado"
+        }
+      }
     },
     {
       "name": "animation",
@@ -154,6 +176,18 @@
     {
       "title": "Envolver el contenido",
       "code": "<Skeleton loading>\n  <Button>Save changes</Button>\n</Skeleton>"
+    },
+    {
+      "title": "Círculo",
+      "code": "<Skeleton variant=\"circular\" width={48} />"
+    },
+    {
+      "title": "Rectángulo",
+      "code": "<Skeleton variant=\"rectangular\" height={120} />"
+    },
+    {
+      "title": "Redondeado",
+      "code": "<Skeleton variant=\"rounded\" height={120} />"
     }
   ],
   "origin": "Skeleton del design system base.",

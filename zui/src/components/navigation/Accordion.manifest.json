@@ -40,7 +40,19 @@
       "type": "enum",
       "values": ["plain", "card"],
       "default": "plain",
-      "description": "`card`: cada sección es una tarjeta separada."
+      "description": "`card`: cada sección es una tarjeta separada.",
+      "looks": {
+        "plain": {
+          "title": "Sin caja",
+          "use": "Preguntas frecuentes en una página",
+          "example": "Preguntas frecuentes (una abierta a la vez; data-type=\"multiple\" permite varias)"
+        },
+        "card": {
+          "title": "Tarjetas",
+          "use": "Secciones de ajustes",
+          "example": "Tarjeta, siempre una abierta e item deshabilitado (data-variant=\"card\", data-collapsible=\"false\")"
+        }
+      }
     },
     {
       "name": "collapsible",

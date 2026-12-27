@@ -28,7 +28,19 @@
       "name": "shape",
       "type": "enum",
       "values": ["circle", "rounded"],
-      "default": "circle"
+      "default": "circle",
+      "looks": {
+        "circle": {
+          "title": "Círculo",
+          "use": "Personas",
+          "example": "Con imagen y estado"
+        },
+        "rounded": {
+          "title": "Redondeado",
+          "use": "Equipos, empresas y aplicaciones",
+          "example": "Iniciales"
+        }
+      }
     },
     {
       "name": "status",

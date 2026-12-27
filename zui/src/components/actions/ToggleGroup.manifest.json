@@ -44,7 +44,19 @@
       "name": "variant",
       "type": "enum",
       "values": ["outline", "ghost"],
-      "default": "outline"
+      "default": "outline",
+      "looks": {
+        "outline": {
+          "title": "Contorno",
+          "use": "Grupo suelto en un formulario o un panel",
+          "example": "Formato de texto (múltiple)"
+        },
+        "ghost": {
+          "title": "Fantasma",
+          "use": "Dentro de una barra de herramientas",
+          "example": "Alineación (una, fantasma)"
+        }
+      }
     },
     {
       "name": "size",

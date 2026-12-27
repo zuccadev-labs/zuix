@@ -6,14 +6,34 @@
   "import": "import { Fieldset, FieldGroup } from \"@zuccadev-labs/zuix-zui\"",
   "behavior": "none",
   "props": [
-    { "name": "legend", "type": "ReactNode", "description": "Fieldset: título del grupo (primer hijo)." },
-    { "name": "description", "type": "ReactNode", "description": "Fieldset: texto bajo el título." },
+    {
+      "name": "legend",
+      "type": "ReactNode",
+      "description": "Fieldset: título del grupo (primer hijo)."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "description": "Fieldset: texto bajo el título."
+    },
     {
       "name": "variant",
       "type": "enum",
       "values": ["plain", "card"],
       "default": "plain",
-      "description": "Fieldset: sin recuadro o en una tarjeta."
+      "description": "Fieldset: sin recuadro o en una tarjeta.",
+      "looks": {
+        "plain": {
+          "title": "Sin caja",
+          "use": "Grupos dentro de un formulario corto",
+          "example": "Deshabilitado"
+        },
+        "card": {
+          "title": "Tarjeta",
+          "use": "Secciones de un formulario largo",
+          "example": "Dirección en tarjeta"
+        }
+      }
     },
     {
       "name": "disabled",

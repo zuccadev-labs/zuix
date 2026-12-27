@@ -333,12 +333,19 @@ function blockFrom({ type, pkg, manifest, spec }) {
           return { name, react, ...dom, type: p.type, ...(p.description ? { description: p.description } : {}) };
         })
     : [];
+  // En un bloque con serialización propia se elige cambiando la prop; en uno por preset, insertando el del tipo, y ahí solo
+  // entran las props con `looks`, que garantizan ese preset.
   const variants = [];
-  if (html === "template")
-    for (const prop of VARIANT_PROPS) {
-      const s = properties[prop];
-      if (s?.enum) for (const value of s.enum) variants.push({ prop, value, label: `${prop}: ${value}` });
+  const looksOf = (prop) => (isMain ? manifest?.props.find((p) => p.name === prop)?.looks : undefined);
+  for (const prop of VARIANT_PROPS) {
+    const looks = looksOf(prop);
+    if (html !== "template" && !(html === "preset" && looks)) continue;
+    for (const value of properties[prop]?.enum ?? []) {
+      const look = looks?.[value];
+      const preset = html === "preset" && look?.example ? { _example: look.example } : {};
+      variants.push({ prop, value, label: look?.title ?? `${prop}: ${value}`, ...(look ? { description: look.use } : {}), ...preset });
     }
+  }
   const icon = spec?.icon ?? GROUP_ICON[manifest?.group] ?? "cube";
   if (!iconSet.has(icon)) errors.push(`${type}: el icono de paleta "${icon}" no existe en zicon`);
   const desc = spec?.description ?? manifest?.description ?? "";
@@ -436,6 +443,12 @@ for (const block of blocks) {
         html: ex.html,
         ...(ex.script ? { script: ex.script } : {}),
       });
+    }
+    for (const v of block.variants) {
+      const preset = block.presets.find((p) => p.title === v._example);
+      delete v._example;
+      if (preset) v.preset = preset.id;
+      else errors.push(`${block.type}: el tipo ${v.prop}="${v.value}" necesita en "looks" un "example" con marcado en html.json`);
     }
     continue;
   }
