@@ -7,6 +7,10 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.5] - 2026-12-27
+
+Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
+
 ## [0.6.4] - 2026-12-26
 
 ### Cambiado

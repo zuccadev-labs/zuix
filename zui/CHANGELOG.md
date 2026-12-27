@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.5] - 2026-12-27
+
 ### Añadido
 
 - `Input`, `Select` y `Textarea` tienen tipos: `variant="outline"` (el de siempre, por defecto), `filled` (relleno con la

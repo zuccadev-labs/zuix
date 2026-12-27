@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.5] - 2026-12-27
+
 ### Añadido
 
 - Marca propia desde tu proyecto: el comando `zuix-brand <marca.json> --out <carpeta>` comprueba el archivo, mide su
