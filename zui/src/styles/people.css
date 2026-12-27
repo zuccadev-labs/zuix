@@ -283,7 +283,8 @@
     gap: var(--z-space-2) var(--z-space-3);
   }
   .z-user-card[data-variant="cover"] .z-user-card__identity {
-    margin-block-start: calc(var(--z-space-10) * -1);
+    /* Lo que sube el avatar deja sitio a dos líneas de texto debajo de la portada: el nombre no la pisa. */
+    margin-block-start: calc(var(--z-space-8) * -1);
   }
   .z-user-card__avatar {
     position: relative;
