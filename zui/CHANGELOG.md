@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.6] - 2026-12-27
+
 ### Añadido
 
 - `PricingComparison`: los planes en una tabla, uno por columna y una característica por fila, con check, raya o su valor,

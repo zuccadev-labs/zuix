@@ -4,7 +4,7 @@ zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación c
 marca replica el sistema cambiando un archivo. El estándar es HTML, CSS y tokens: sirve con cualquier
 framework o sin ninguno, y trae un binding de React.
 
-Esta documentación describe la `0.6.5`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de
+Esta documentación describe la `0.6.6`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de
 componentes, el modo compat para navegadores anteriores a la Popover API y el binding con React 18, y la
 `0.5.0` trajo layouts adaptativos, textos en cinco idiomas, el conector para editores visuales, diagramas de
 infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos; las `0.5.1` a `0.5.3`
