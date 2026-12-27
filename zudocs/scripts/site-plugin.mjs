@@ -2,9 +2,10 @@
 //   · Una ruta por componente (`/components/<grupo>/<slug>`), generada de los manifiestos (scripts/components.mjs).
 //   · Datos globales: áreas con sus documentos en el orden de su barra lateral, grupos y componentes para la
 //     barra lateral, y por documento el tiempo de lectura y la fecha de actualización.
-//   · Las hojas de zui de cada página de componente, como módulo de su ruta (scripts/styles.mjs): el HTML
+//   · Las hojas de zui y zout de cada página de componente, en un módulo de su ruta (scripts/styles.mjs): el HTML
 //     estático las enlaza y la navegación en el navegador las carga con la página.
-//   · Los iconos de cada página de la plantilla, como módulo que ella importa (scripts/icons.mjs).
+//   · Los iconos de cada página de la plantilla, como módulo que ella importa, y los de cada página de componente, en el
+//     módulo de sus hojas (scripts/icons.mjs).
 //   · La copia de la configuración que llega al navegador, sin rutas locales (scripts/client-config-loader.cjs).
 // Corre en `allContentLoaded`, cuando el plugin de documentación ya ha calculado rutas, títulos y barras.
 import { execFileSync } from "node:child_process";
@@ -13,7 +14,7 @@ import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentMarkdown, groupsOf, loadCatalog } from "./components.mjs";
 import { realDocPath } from "./config.mjs";
-import { iconsModule, siteIcons } from "./icons.mjs";
+import { componentIcons, iconsModule, siteIcons } from "./icons.mjs";
 import { componentSheets, demoFiles, exampleFiles, linkRouteStyles, sheetsModule } from "./styles.mjs";
 import { stripCode, parseFrontMatter } from "./docs.mjs";
 
@@ -99,7 +100,8 @@ export function zudocsSite(ctx) {
         meta[doc.permalink] = { minutes: minutesOf(body), updated: declaredDate(data) ?? dateOf?.(file) };
       }
 
-      for (const [page, names] of Object.entries(siteIcons(ctx).pages)) await actions.createData(`icons-${page}.js`, iconsModule(names));
+      const icons = siteIcons(ctx);
+      for (const [page, names] of Object.entries(icons.pages)) await actions.createData(`icons-${page}.js`, iconsModule(names));
 
       const base = `${ctx.baseUrl}components`.replace(/\/{2,}/g, "/");
       const catalog = ctx.pages.components ? loadCatalog({ base: "/components" }) : [];
@@ -107,6 +109,9 @@ export function zudocsSite(ctx) {
       const sheets = catalog.length ? await componentSheets(catalog) : new Map();
       const demos = demoFiles();
       const exampleFile = exampleFiles();
+      const componentIcon = componentIcons({ catalog, demos, examples: exampleFile, common: icons.common });
+      // Siempre: la página de componente lo importa aunque el sitio no tenga catálogo.
+      await actions.createData("icons-component-page.js", iconsModule(componentIcon.shared));
       const generated = (file) => `@generated/${relative(context.generatedFilesDir, file).split(/[\\/]/).join("/")}`;
       for (const [i, c] of catalog.entries()) {
         const neighbour = (n) => (n ? { title: n.name, path: n.path } : undefined);
@@ -123,7 +128,11 @@ export function zudocsSite(ctx) {
             markdown: componentMarkdown(c, { href: ctx.href }),
           }),
         );
-        const styles = await actions.createData(`component-${c.slug}.styles.js`, sheetsModule(sheets.get(c.name) ?? []));
+        // Hojas e iconos en un solo módulo: cada módulo de ruta suma su nombre y su huella al arranque de todas las páginas.
+        const assets = await actions.createData(
+          `component-${c.slug}.assets.js`,
+          `${sheetsModule(sheets.get(c.name) ?? [])}${iconsModule(componentIcon.pages.get(c.name))}export default {};\n`,
+        );
         // Rutas con alias (@site, @generated), no absolutas: el registro de módulos de la ruta llega al
         // navegador con cada ruta tal cual se escribe aquí.
         actions.addRoute({
@@ -133,7 +142,7 @@ export function zudocsSite(ctx) {
           // contenido, capas…): cada página carga solo los suyos, y no el código de lo que pintan los demás.
           modules: {
             data: generated(data),
-            styles: generated(styles),
+            assets: generated(assets),
             ...(demos.has(c.name) ? { demo: `@site/src/components/ComponentPage/demos/${c.name}.tsx` } : {}),
             ...(exampleFile.has(c.name)
               ? { exampleDemos: `@site/src/components/ComponentPage/examples/${exampleFile.get(c.name)}.tsx` }

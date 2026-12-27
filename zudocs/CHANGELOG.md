@@ -7,6 +7,12 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Cambiado
+
+- Cada página de componente registra solo los iconos de sus ejemplos, no el set completo: 100 kB menos de JavaScript por
+  página, con gzip.
+- La hoja común lleva de zout solo la maquetación; las demás familias van con las páginas que las pintan.
+
 ## [0.6.5] - 2026-12-27
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

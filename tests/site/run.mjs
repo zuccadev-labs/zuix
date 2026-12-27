@@ -356,6 +356,8 @@ for (const browserName of wanted) {
               // Los trozos que se cargan después (Mermaid, el índice del buscador) deben terminar antes de medir
               // y antes de pasar a la página siguiente: una carga cortada a medias aparece como error en Firefox y WebKit.
               await page.waitForLoadState("networkidle").catch(() => {});
+              // <z-icon> se define con el resto del modo HTML, después de hidratar: se espera a que dibuje.
+              await page.waitForFunction(() => !document.querySelector("z-icon:not(:has(svg))"), null, { timeout: 10000 }).catch(() => {});
               const info = await page.evaluate(() => {
                 const doc = document.documentElement;
                 const over = doc.scrollWidth - doc.clientWidth;
@@ -375,6 +377,8 @@ for (const browserName of wanted) {
                 return {
                   over,
                   wide,
+                  // Un <z-icon> sin dibujo es un icono que la página no registró.
+                  blankIcons: [...new Set([...document.querySelectorAll("z-icon:not(:has(svg))")].map((el) => el.getAttribute("name")))],
                   theme: doc.dataset.theme,
                   lang: doc.lang,
                   title: document.title,
@@ -398,6 +402,7 @@ for (const browserName of wanted) {
                 failures.push(
                   `${label}: desbordamiento horizontal de ${info.over}px (${info.wide.join(", ") || "sin elemento identificado"})`,
                 );
+              if (info.blankIcons.length) failures.push(`${label}: iconos sin registrar (${info.blankIcons.join(", ")})`);
               if (!info.lang) failures.push(`${label}: <html> sin lang`);
               if (!info.title.trim()) failures.push(`${label}: sin título`);
               if (info.h1 !== 1) failures.push(`${label}: ${info.h1} elementos h1 (debe haber uno)`);

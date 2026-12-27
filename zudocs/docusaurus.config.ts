@@ -127,7 +127,8 @@ const config: Config = {
             // las páginas de componente reciben las de sus ejemplos (scripts/styles.mjs). La base va antes que zout:
             // fija el orden de las capas de zui, que la hoja completa declaraba antes que las de zout.
             require.resolve("@zuccadev-labs/zuix-zui/styles/components/base.css"),
-            require.resolve("@zuccadev-labs/zuix-zout/styles.css"),
+            // De zout, la familia que usa MDX (Grid, Stack, Inline); las demás van con las páginas que las pintan.
+            require.resolve("@zuccadev-labs/zuix-zout/styles/layout.css"),
             "./src/css/zudocs.css",
           ],
         },

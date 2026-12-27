@@ -221,10 +221,24 @@ después):
 El HTML estático de las 368 páginas es el mismo antes y después, salvo los identificadores de React y las migas
 añadidas, y no lleva ningún icono en blanco.
 
-Quedan dos cosas:
+Quedaban dos cosas y el 27 de diciembre las cerré:
 
-- `zout` va entera en la hoja común (unos 15 kB con gzip). Ya publica hojas por familia; el sitio aún no las usa.
-- Cada página de componente registra el set completo de iconos: 140 de los 157 kB del módulo que comparten.
+- **Iconos de los componentes.** Cada página de componente registraba el set completo: 140 de los 157 kB del módulo que
+  comparten. Ahora ese módulo lleva los que pintan la plantilla y los módulos sin framework, y cada página añade los de
+  sus ejemplos y su demo.
+- **Hojas de zout.** La hoja común solo lleva la de maquetación, que usa MDX; las otras cuatro van con las páginas que las
+  pintan.
+
+| Con gzip, en kB | JavaScript | CSS |
+|---|---|---|
+| Media de las páginas de componente | 484 → 384 | 58 → 46 |
+| Button | 476 → 375 | 54 → 42 |
+| DataTable | 571 → 472 | 61 → 49 |
+| Shell | 538 → 443 | 56 → 49 |
+| Portada | 360 → 361 | 68 → 56 |
+
+Los iconos van en el mismo módulo que las hojas de cada página. Mi primera versión les daba uno propio, y los 311 módulos
+nuevos sumaban 18 kB al arranque de todas las páginas.
 
 ## Lo que dejé sin arreglar
 
