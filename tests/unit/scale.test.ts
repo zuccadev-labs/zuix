@@ -143,7 +143,8 @@ describe("virtual: conectado al documento", () => {
     );
     el.scrollTop = 500;
     el.dispatchEvent(new Event("scroll"));
-    await new Promise((r) => setTimeout(r, 60));
+    // El fotograma siguiente al que pidió el scroll, y no un tiempo fijo: con la máquina cargada, 60 ms no bastan.
+    await new Promise((r) => el.ownerDocument.defaultView?.requestAnimationFrame(r));
     stop();
     assert.deepEqual(seen, [0, 460]);
   });
