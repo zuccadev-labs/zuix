@@ -621,6 +621,7 @@ export function connectCanvas(iframe: HTMLIFrameElement, o: ConnectOptions): Pro
   return new Promise((resolve, reject) => {
     const channels: MessageChannel[] = [];
     let done = false;
+    let answered = false;
     const started = Date.now();
     const attempt = () => {
       if (done) return;
@@ -630,11 +631,17 @@ export function connectCanvas(iframe: HTMLIFrameElement, o: ConnectOptions): Pro
         reject(new Error(`el lienzo no respondió en ${timeout} ms (¿origen ${o.origin} admitido en allowedOrigins?)`));
         return;
       }
+      setTimeout(attempt, 250);
+      if (answered) return;
       const channel = new MessageChannel();
       channels.push(channel);
       channel.port1.onmessage = (event) => {
         const problem = envelopeProblem(event.data, "canvas");
         if (done || problem || (event.data as CanvasEnvelope).type !== "ready") return;
+        // Un lienzo que tarda en cargar contesta seguidos a todos los saludos que se acumularon, y se queda con el canal
+        // del último: resolver con el primero dejaría al editor hablando por uno que el lienzo ya cerró.
+        answered = true;
+        if (channel !== channels.at(-1)) return;
         done = true;
         for (const c of channels) if (c !== channel) c.port1.close();
         resolve(connection(channel.port1, (event.data as Envelope<"ready">).payload));
@@ -643,7 +650,6 @@ export function connectCanvas(iframe: HTMLIFrameElement, o: ConnectOptions): Pro
       iframe.contentWindow?.postMessage(envelope("hello", { zuix: o.zuix ?? "", protocolVersion: PROTOCOL_VERSION }), target, [
         channel.port2,
       ]);
-      setTimeout(attempt, 250);
     };
     attempt();
   });
