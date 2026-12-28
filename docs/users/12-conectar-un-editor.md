@@ -295,7 +295,9 @@ Un adaptador traduce entre el modelo del editor y este. Lo que tiene que hacer:
 
 El ejemplo [`examples/editor-canvas`](https://github.com/zuccadev-labs/zuix/tree/main/examples/editor-canvas) hace
 todo esto en unas 370 líneas, sin estilo de producto: `node examples/editor-canvas/build.mjs` y abrir su
-`index.html` desde un servidor.
+`index.html` desde un servidor. El editor del propio repositorio,
+[`editor/`](https://github.com/zuccadev-labs/zuix/tree/main/editor), usa el mismo puente con una interfaz completa y
+guarda en un archivo del proyecto.
 
 ## Lo que no he comprobado
 
