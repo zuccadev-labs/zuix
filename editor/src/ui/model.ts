@@ -12,19 +12,32 @@ import {
   type Location,
   type PageDocument,
   type PageNode,
+  pathTo,
   slotOf,
   slotsOf,
 } from "@zuccadev-labs/zuix-zui/editor";
 import data from "@zuccadev-labs/zuix-zui/editor/catalog.json";
+import { namedBlocks } from "./names";
 
 export const catalog = data as unknown as Catalog;
 const byType = new Map(catalog.blocks.map((b) => [b.type, b]));
 export const blockOf = (type: string) => byType.get(type);
 
+export const titleOf = (type: string) =>
+  type === "#text" ? "Texto suelto" : (namedBlocks.get(type)?.title ?? blockOf(type)?.title ?? type);
+export const iconOf = (type: string) => (namedBlocks.get(type)?.icon ?? blockOf(type)?.icon ?? "puzzle-piece") as IconName;
+
+/** Lo que más se usa va delante, como grupo propio, y no se repite en el suyo. */
+const FIRST: Record<string, string[]> = {
+  structure: ["Section", "Container", "Grid", "Stack", "Inline"],
+  basic: ["Heading", "Paragraph", "Image", "Button", "Icon", "List", "Card", "Divider", "Quote"],
+};
 const GROUPS: Record<string, string> = {
-  text: "Texto",
+  structure: "Diseño",
+  basic: "Básico",
+  text: "Más textos",
   media: "Imagen y medios",
-  layout: "Maquetación",
+  layout: "Páginas y armazones",
   actions: "Acciones",
   content: "Contenido",
   data: "Datos",
@@ -45,40 +58,57 @@ const GROUPS: Record<string, string> = {
   effects: "Efectos",
 };
 
+/** Sin mayúsculas ni tildes: «boton» encuentra «Botón». */
+const plain = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
 /**
  * Bloques que se pueden insertar, por grupo y en el orden de `GROUPS`; con `query`, los que coinciden. `within` son los
  * tipos en los que se está: una pieza que solo va dentro de otra (un elemento de lista) sale cuando toca.
  */
 export function palette(query = "", within: readonly string[] = []): { id: string; label: string; blocks: CatalogBlock[] }[] {
-  const q = query.trim().toLowerCase();
+  const q = plain(query.trim());
   const groups = new Map<string, CatalogBlock[]>(Object.keys(GROUPS).map((id) => [id, []]));
   for (const block of catalog.blocks) {
     if (block.html === "none" || !block.presets.some((p) => p.node)) continue;
     if (block.parents && !block.parents.some((type) => within.includes(type))) continue;
-    if (q && !`${block.type} ${block.title} ${block.description}`.toLowerCase().includes(q)) continue;
-    const list = groups.get(block.group);
+    if (q && !plain(`${block.type} ${block.title} ${titleOf(block.type)} ${block.description}`).includes(q)) continue;
+    const group = Object.keys(FIRST).find((id) => FIRST[id]?.includes(block.type)) ?? block.group;
+    const list = groups.get(group);
     if (list) list.push(block);
-    else groups.set(block.group, [block]);
+    else groups.set(group, [block]);
   }
+  for (const [id, order] of Object.entries(FIRST)) groups.get(id)?.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
   return [...groups].filter(([, blocks]) => blocks.length).map(([id, blocks]) => ({ id, label: GROUPS[id] ?? id, blocks }));
 }
 
 const parentAllows = (block: CatalogBlock, parent: string | null) => !block.parents || (parent !== null && block.parents.includes(parent));
 
+const inBody = (block: CatalogBlock) => !block.parents && accepts({ accepts: ["flow"] }, block);
+
+/** Si el bloque puede ir en la misma lista que lo que está en `at`. */
+function besides(doc: PageDocument, at: Location & { slot: string }, block: CatalogBlock): boolean {
+  if (at.parent === null) return inBody(block);
+  const parent = findNode(doc, at.parent) as ElementNode;
+  const spec = blockOf(parent.type);
+  return accepts(at.slot === CHILDREN ? spec?.children : spec?.slots[at.slot], block) && parentAllows(block, parent.type);
+}
+
+/** Si soltar o insertar sobre `parent` mete el bloque dentro. Un título admite un botón, pero no es lo que se quiere al soltarlo encima. */
+export function holds(parent: string, block: CatalogBlock): boolean {
+  const rule = blockOf(parent)?.children;
+  return accepts(rule, block) && parentAllows(block, parent) && Boolean(rule?.accepts?.includes("flow") || block.parents?.includes(parent));
+}
+
 /** Dónde insertar: dentro del elegido si lo admite; si no, detrás del antecesor más cercano que lo permita; si no, al final. */
 export function insertionPoint(doc: PageDocument, selected: string | null, block: CatalogBlock): Location {
   const node = selected ? findNode(doc, selected) : null;
-  if (node && !isText(node) && accepts(blockOf(node.type)?.children, block) && parentAllows(block, node.type))
-    return { parent: node.id, slot: CHILDREN, index: slotOf(node).length };
+  if (node && !isText(node) && holds(node.type, block)) return { parent: node.id, slot: CHILDREN, index: slotOf(node).length };
   let id = selected;
   while (id) {
     const at = locate(doc, id);
     if (!at) break;
     if (at.parent === null) return { ...at, index: at.index + 1 };
-    const parent = findNode(doc, at.parent) as ElementNode;
-    const spec = blockOf(parent.type);
-    const rule = at.slot === CHILDREN ? spec?.children : spec?.slots[at.slot];
-    if (accepts(rule, block) && parentAllows(block, parent.type)) return { ...at, index: at.index + 1 };
+    if (besides(doc, at, block)) return { ...at, index: at.index + 1 };
     id = at.parent;
   }
   return { parent: null, slot: CHILDREN, index: doc.body.length };
@@ -91,20 +121,37 @@ export interface StructureNode {
   children?: StructureNode[];
 }
 
-const short = (text: string) => (text.length > 40 ? `${text.slice(0, 39)}…` : text);
+const short = (text: string) => (text.length > 24 ? `${text.slice(0, 23)}…` : text);
 
-/** El árbol de la estructura: cada bloque con el hueco en que está, si no es el de los hijos. */
+const SLOTS: Record<string, string> = {
+  action: "Acción",
+  actions: "Acciones",
+  media: "Imagen",
+  title: "Título",
+  header: "Cabecera",
+  footer: "Pie",
+};
+
+/**
+ * El árbol de la estructura: los bloques, con el comienzo de su texto para distinguirlos y el hueco en que están si no es
+ * el de los hijos. Los textos no son filas aparte: se editan en su bloque.
+ */
 export function structure(list: readonly PageNode[], slot: string = CHILDREN): StructureNode[] {
-  const prefix = slot === CHILDREN ? "" : `${slot}: `;
-  return list.map((node) => {
-    if (isText(node)) return { id: node.id, label: `${prefix}«${short(node.text)}»` };
-    const children = slotsOf(node).flatMap(([name, kids]) => structure(kids, name));
-    return {
-      id: node.id,
-      label: prefix + node.type,
-      icon: blockOf(node.type)?.icon as IconName | undefined,
-      ...(children.length ? { children } : {}),
-    };
+  const prefix = slot === CHILDREN ? "" : `${SLOTS[slot] ?? slot}: `;
+  return list.flatMap((node) => {
+    if (isText(node)) return [];
+    const slots = slotsOf(node);
+    const text = slots.flatMap(([, kids]) => kids).find((kid) => isText(kid));
+    const children = slots.flatMap(([name, kids]) => structure(kids, name));
+    const label = prefix + titleOf(node.type);
+    return [
+      {
+        id: node.id,
+        label: text && isText(text) && text.text.trim() ? `${label} «${short(text.text.trim())}»` : label,
+        icon: iconOf(node.type),
+        ...(children.length ? { children } : {}),
+      },
+    ];
   });
 }
 
@@ -135,4 +182,92 @@ export function textFields(node: ElementNode): TextField[] {
     const texts = kids.filter(isText).map((kid) => ({ slot, id: kid.id, text: kid.text }));
     return kids.length || !rule.text ? texts : [{ slot, id: null, text: "" }];
   });
+}
+
+// ── Soltar en el lienzo ──────────────────────────────────────────────────────────────────────────────────
+
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+export interface Drop {
+  at: Location;
+  /** La línea que marca dónde quedará; sin alto ni ancho según vaya entre filas o entre columnas. */
+  line: Box;
+  /** Contenedor en el que cae, para resaltarlo. */
+  parent: string | null;
+}
+export interface DropQuery {
+  /** Bloque bajo el puntero, o `null` fuera de todos. */
+  over: string | null;
+  block: CatalogBlock;
+  x: number;
+  y: number;
+  /** Id del que se mueve, si no es nuevo. */
+  moving?: string;
+  rtl?: boolean;
+  /** Caja de un bloque, o de la página con `null`. */
+  boxOf: (id: string | null) => Box | null;
+}
+
+/** Cerca del borde de un contenedor se suelta a su lado y no dentro. */
+const EDGE = 8;
+const distance = (b: Box, x: number, y: number) =>
+  Math.hypot(Math.max(b.x - x, 0, x - b.x - b.width), Math.max(b.y - y, 0, y - b.y - b.height));
+
+function among(list: readonly PageNode[], at: { parent: string | null; slot: string }, q: DropQuery): Drop | null {
+  const boxes = list.flatMap((node, index) => {
+    const box = isText(node) ? null : q.boxOf(node.id);
+    return box ? [{ box, index }] : [];
+  });
+  const nearest = boxes.slice().sort((a, b) => distance(a.box, q.x, q.y) - distance(b.box, q.x, q.y))[0];
+  if (!nearest) {
+    const box = q.boxOf(at.parent);
+    return box && { at: { ...at, index: list.length }, parent: at.parent, line: { ...box, y: box.y + box.height / 2, height: 0 } };
+  }
+  const { box, index } = nearest;
+  // Van en fila si algún hermano comparte altura con el más cercano y está a su lado.
+  const row = boxes.some(
+    ({ box: b }) =>
+      b !== box &&
+      Math.min(b.y + b.height, box.y + box.height) - Math.max(b.y, box.y) > Math.min(b.height, box.height) / 2 &&
+      (b.x >= box.x + box.width - 1 || b.x + b.width <= box.x + 1),
+  );
+  const first = row ? q.x < box.x + box.width / 2 : q.y < box.y + box.height / 2;
+  const before = row && q.rtl ? !first : first;
+  return {
+    at: { ...at, index: index + (before ? 0 : 1) },
+    parent: at.parent,
+    line: row ? { ...box, x: first ? box.x : box.x + box.width, width: 0 } : { ...box, y: first ? box.y : box.y + box.height, height: 0 },
+  };
+}
+
+/** Dónde cae lo que se arrastra: dentro del contenedor bajo el puntero o entre los hermanos de lo que haya debajo. */
+export function dropTarget(doc: PageDocument, q: DropQuery): Drop | null {
+  if (q.moving && q.over && pathTo(doc, q.over)?.includes(q.moving)) return null;
+  let id = q.over;
+  while (id) {
+    const node = findNode(doc, id);
+    const at = locate(doc, id);
+    if (!node || !at) break;
+    const beside = besides(doc, at, q.block);
+    const box = q.boxOf(id);
+    const edge = box ? Math.min(EDGE, box.height / 4) : 0;
+    const onEdge = box !== null && (q.y < box.y + edge || q.y > box.y + box.height - edge);
+    if (!isText(node) && holds(node.type, q.block) && !(onEdge && beside)) return among(slotOf(node), { parent: id, slot: CHILDREN }, q);
+    if (beside) {
+      const list = at.parent === null ? doc.body : slotOf(findNode(doc, at.parent) as ElementNode, at.slot);
+      return among(list, { parent: at.parent, slot: at.slot }, q);
+    }
+    id = at.parent;
+  }
+  return !inBody(q.block) ? null : among(doc.body, { parent: null, slot: CHILDREN }, q);
+}
+
+/** Si mover ahí deja la página igual. */
+export function staysPut(doc: PageDocument, id: string, at: Location): boolean {
+  const from = locate(doc, id);
+  return from?.parent === at.parent && from.slot === (at.slot ?? CHILDREN) && (at.index === from.index || at.index === from.index + 1);
 }

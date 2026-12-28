@@ -5,10 +5,24 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { createDocument, type PageDocument } from "../../zui/src/editor/index.ts";
+import { createDocument, idGenerator, type PageDocument, validateDocument, withNewIds } from "../../zui/src/editor/index.ts";
 import { readPage, savePage } from "../../editor/src/page-file.ts";
 import { serve } from "../../editor/src/server.ts";
-import { blockOf, dropLocation, insertionPoint, palette, structure, textFields } from "../../editor/src/ui/model.ts";
+import {
+  type Box,
+  blockOf,
+  catalog,
+  dropLocation,
+  dropTarget,
+  insertionPoint,
+  palette,
+  staysPut,
+  structure,
+  textFields,
+} from "../../editor/src/ui/model.ts";
+import { namedBlocks } from "../../editor/src/ui/names.ts";
+import { freshNode, STRUCTURES, TEMPLATES } from "../../editor/src/ui/starters.ts";
+import { follow, opened, record } from "../../editor/src/ui/timeline.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "zuix-editor-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
@@ -136,14 +150,20 @@ describe("lógica de la interfaz", () => {
     assert.ok(types.includes("Button") && types.length > 200);
     assert.ok(palette().every((g) => g.blocks.every((b) => b.html !== "none")));
     assert.deepEqual(palette("zzzz"), []);
+    assert.deepEqual(palette("boton")[0]?.blocks[0]?.type, "Button");
+    const all = palette().flatMap((g) => g.blocks);
+    assert.equal(new Set(all).size, all.length, "un bloque sale en dos grupos");
     const has = (within: string[]) => palette("list item", within).some((g) => g.blocks.some((b) => b.type === "ListItem"));
     assert.deepEqual([has([]), has(["List"])], [false, true]);
   });
 
   it("estructura, destinos de soltar y textos editables", () => {
     const [section, callout] = structure(doc.body);
-    assert.equal(section?.children?.[0]?.children?.[0]?.label, "«Hello»");
-    assert.equal(callout?.children?.[0]?.label, "title: «Tip»");
+    assert.deepEqual(
+      [section?.label, section?.children?.[0]?.label, section?.children?.[0]?.children],
+      ["Sección", "Texto «Hello»", undefined],
+    );
+    assert.equal(callout?.label, "Nota destacada «Tip»");
     assert.deepEqual(dropLocation(doc, "c", "after"), { parent: null, slot: "children", index: 2 });
     assert.deepEqual(dropLocation(doc, "s", "inside"), { parent: "s", slot: "children", index: 1 });
     assert.equal(dropLocation(doc, "t", "inside"), null);
@@ -151,5 +171,104 @@ describe("lógica de la interfaz", () => {
       { slot: "children", id: null, text: "" },
       { slot: "title", id: "ct", text: "Tip" },
     ]);
+  });
+
+  it("los nombres propios son de bloques que existen, con iconos que existen", () => {
+    for (const [type, { title, icon }] of namedBlocks) {
+      assert.ok(blockOf(type), `${type} no está en el catálogo`);
+      assert.ok(title && catalog.icons.includes(icon), `${type}: icono ${icon}`);
+    }
+  });
+
+  it("las estructuras, las plantillas y los bloques recién puestos son páginas válidas", () => {
+    const nodes = [...STRUCTURES, ...TEMPLATES].map((s) => [s.id, s.node] as const);
+    for (const { blocks } of palette()) for (const b of blocks) if (!b.parents) nodes.push([b.type, freshNode(b) as never]);
+    for (const [id, node] of nodes) {
+      const { errors } = validateDocument(page(withNewIds(node, idGenerator("x"))), catalog);
+      // Una imagen sin dirección o un botón de icono sin nombre avisan al ponerlos: se rellenan después.
+      assert.deepEqual(
+        errors.filter((e) => !e.code.startsWith("a11y.")).map((e) => e.message),
+        [],
+        id,
+      );
+    }
+  });
+});
+
+describe("soltar en el lienzo", () => {
+  // Una sección con dos tarjetas en fila y, debajo, un título suelto.
+  const doc = page(
+    {
+      id: "grid",
+      type: "Grid",
+      children: [
+        { id: "a", type: "Card", children: [] },
+        { id: "b", type: "Card", children: [{ id: "bp", type: "Paragraph" }] },
+      ],
+    },
+    { id: "h", type: "Heading", children: [text("ht", "Hello")] },
+    {
+      id: "hero",
+      type: "LandingHero",
+      slots: { title: [text("lt", "Hi")], actions: [{ id: "act", type: "Button", children: [text("at", "Go")] }] },
+    },
+  );
+  const boxes: Record<string, Box> = {
+    grid: { x: 0, y: 0, width: 200, height: 100 },
+    a: { x: 0, y: 0, width: 90, height: 100 },
+    b: { x: 110, y: 0, width: 90, height: 100 },
+    bp: { x: 120, y: 40, width: 70, height: 20 },
+    h: { x: 0, y: 120, width: 200, height: 40 },
+    hero: { x: 0, y: 180, width: 200, height: 100 },
+    act: { x: 10, y: 240, width: 50, height: 20 },
+  };
+  const drop = (over: string | null, type: string, x: number, y: number, more: object = {}) =>
+    dropTarget(doc, { over, block: blockOf(type) as never, x, y, boxOf: (id) => boxes[id ?? ""] ?? null, ...more });
+
+  it("dentro de un contenedor, vacío o no, y a su lado si se apunta al borde", () => {
+    assert.deepEqual(drop("a", "Paragraph", 45, 50)?.at, { parent: "a", slot: "children", index: 0 });
+    assert.deepEqual(drop("b", "Paragraph", 150, 80)?.at, { parent: "b", slot: "children", index: 1 });
+    assert.deepEqual(drop("a", "Card", 80, 2)?.at, { parent: "grid", slot: "children", index: 1 });
+  });
+
+  it("entre hermanos: delante o detrás según la mitad, en fila y en columna", () => {
+    assert.deepEqual(drop("h", "Paragraph", 50, 125)?.at, { parent: null, slot: "children", index: 1 });
+    const below = drop("h", "Paragraph", 50, 155);
+    assert.deepEqual([below?.at.index, below?.line], [2, { x: 0, y: 160, width: 200, height: 0 }]);
+    // En fila la línea es vertical, y de derecha a izquierda «delante» es la otra mitad.
+    assert.deepEqual(drop("a", "Card", 10, 2)?.line, { x: 0, y: 0, width: 0, height: 100 });
+    assert.equal(drop("a", "Card", 10, 2, { rtl: true })?.at.index, 1);
+  });
+
+  it("un botón sobre un título va a su lado y no dentro; junto a otro botón, a su hueco", () => {
+    assert.deepEqual(drop("h", "Button", 50, 125)?.at, { parent: null, slot: "children", index: 1 });
+    assert.deepEqual(insertionPoint(doc, "h", blockOf("Button") as never), { parent: null, slot: "children", index: 2 });
+    assert.deepEqual(drop("act", "Button", 50, 250)?.at, { parent: "hero", slot: "actions", index: 1 });
+  });
+
+  it("nada cae dentro de sí mismo, ni una pieza fuera de su bloque; soltar donde estaba no es mover", () => {
+    assert.equal(drop("bp", "Card", 150, 50, { moving: "b" }), null);
+    assert.equal(drop("h", "ListItem", 50, 125), null);
+    assert.deepEqual(
+      [1, 2, 3].map((index) => staysPut(doc, "h", { parent: null, index })),
+      [true, true, false],
+    );
+  });
+});
+
+describe("historial", () => {
+  const at = (value: string) => page({ id: "h", type: "Heading", children: [text("t", value)] });
+
+  it("funde lo seguido, tira lo rehacible y se coloca al deshacer", () => {
+    let line = opened(at("a"), 0);
+    line = record(line, { label: "x", key: "k", document: at("b") }, 100);
+    line = record(line, { label: "x", key: "k", document: at("c") }, 900);
+    assert.deepEqual([line.steps.length, line.index], [2, 1]);
+    line = record(line, { label: "y", key: "k", document: at("d") }, 9000);
+    line = follow(line, at("c"), "undo");
+    assert.deepEqual([line.steps.length, line.index], [3, 1]);
+    // Un punto intermedio que aquí no tiene nombre no mueve la marca.
+    assert.equal(follow(line, at("b"), "undo").index, 1);
+    assert.equal(record(line, { label: "z", document: at("e") }, 9999).steps.length, 3);
   });
 });

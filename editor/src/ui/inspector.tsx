@@ -1,8 +1,20 @@
 "use client";
 // Panel del bloque elegido, generado del catálogo: textos, ajustes, estilo con tokens y lo que cambia por tamaño.
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { IconName } from "@zuccadev-labs/zuix-zicon";
-import { Accordion, Combobox, Field, IconButton, Input, Select, Switch, Textarea } from "@zuccadev-labs/zuix-zui";
+import {
+  Accordion,
+  Combobox,
+  Field,
+  IconButton,
+  Input,
+  SegmentedControl,
+  Select,
+  Slider,
+  Switch,
+  Tabs,
+  Textarea,
+} from "@zuccadev-labs/zuix-zui";
 import {
   type AdaptiveTemplates,
   type CatalogBlock,
@@ -17,10 +29,10 @@ import {
   resolveAdaptive,
   resolveTemplate,
   type SizeClass,
-  slotOf,
   templateAreas,
 } from "@zuccadev-labs/zuix-zui/editor";
 import { blockOf, catalog, textFields } from "./model";
+import { PROP_LABELS, VALUE_LABELS } from "./names";
 
 export type Send = <K extends "insert" | "move" | "remove" | "update" | "adapt" | "undo" | "redo">(
   type: K,
@@ -132,7 +144,7 @@ function Control({
   names?: Map<string, string>;
 }) {
   const kind = schema["x-control"];
-  const name = (v: unknown) => names?.get(String(v)) ?? String(v);
+  const name = (v: unknown) => names?.get(String(v)) ?? VALUE_LABELS[String(v)] ?? String(v);
   if (schema.enum) {
     const values = schema.enum;
     const fallback = schema.default === undefined ? "Sin definir" : `${name(schema.default)} (por defecto)`;
@@ -152,7 +164,7 @@ function Control({
   }
   if (kind === "switch")
     return (
-      <Switch size="sm" disabled={schema.readOnly} checked={(value ?? schema.default) === true} onCheckedChange={onCommit}>
+      <Switch disabled={schema.readOnly} checked={(value ?? schema.default) === true} onCheckedChange={onCommit}>
         {label}
       </Switch>
     );
@@ -185,6 +197,127 @@ function Control({
         onCommit={(next) => onCommit(next === "" ? null : number ? Number(next) : next)}
       />
     </Field>
+  );
+}
+
+const spaces = new Map(catalog.tokens.tokens.map((t) => [t.name, Number.parseFloat(String(t.default)) || 0]));
+const unset = "Sin definir";
+
+/** Una propiedad cuyos valores son una escala (espacios, esquinas, anchos): un deslizador que salta de token en token. */
+function ScaleControl({
+  label,
+  tokens,
+  value,
+  onCommit,
+}: {
+  label: string;
+  tokens: string[];
+  value?: string;
+  onCommit: (value: string | null) => void;
+}) {
+  const scale = tokens.slice().sort((a, b) => (spaces.get(a) ?? 0) - (spaces.get(b) ?? 0));
+  const index = value ? scale.indexOf(value) : -1;
+  const text = index < 0 ? unset : `${spaces.get(scale[index] as string)} px`;
+  return (
+    <div className="ze-scale">
+      <div className="ze-row">
+        <span>{label}</span>
+        <span className="ze-scale__value">
+          {text}
+          <IconButton
+            size="xs"
+            variant="ghost"
+            icon="arrow-uturn-up-left"
+            label={`Quitar ${label.toLowerCase()}`}
+            disabled={index < 0}
+            onClick={() => onCommit(null)}
+          />
+        </span>
+      </div>
+      <Slider
+        size="sm"
+        aria-label={label}
+        min={0}
+        max={scale.length - 1}
+        value={[Math.max(0, index)]}
+        thumbLabels={[`${label}: ${text}`]}
+        onValueChange={([next]) => onCommit(scale[next as number] ?? null)}
+      />
+    </div>
+  );
+}
+
+/** Los colores que admite una propiedad, con la muestra que dan en esta página. */
+function SwatchControl({
+  label,
+  tokens,
+  value,
+  colors,
+  onCommit,
+}: {
+  label: string;
+  tokens: string[];
+  value?: string;
+  colors: Record<string, string>;
+  onCommit: (value: string | null) => void;
+}) {
+  return (
+    <fieldset className="ze-swatches">
+      <legend>
+        {label}
+        <span>{value ? (VALUE_LABELS[value] ?? value) : unset}</span>
+      </legend>
+      {tokens.map((token) => (
+        <button
+          key={token}
+          type="button"
+          className="ze-swatch"
+          aria-pressed={value === token}
+          aria-label={VALUE_LABELS[token] ?? token}
+          title={VALUE_LABELS[token] ?? token}
+          // Muchos colores dejan ver el fondo de la página: sin él, en el editor claro no se distinguirían.
+          style={{ background: `linear-gradient(${colors[token]}, ${colors[token]}), ${colors.canvas}` }}
+          // Pulsar el elegido lo quita.
+          onClick={() => onCommit(value === token ? null : token)}
+        />
+      ))}
+    </fieldset>
+  );
+}
+
+const ALIGN = [
+  { value: "start", label: "", ariaLabel: "Al inicio", icon: "bars-3-bottom-left" as IconName },
+  { value: "center", label: "", ariaLabel: "Al centro", icon: "bars-3" as IconName },
+  { value: "end", label: "", ariaLabel: "Al final", icon: "bars-3-bottom-right" as IconName },
+];
+
+function StyleControls({ node, keys, colors, send }: { node: ElementNode; keys: string[]; colors: Record<string, string>; send: Send }) {
+  return (
+    <div className="ze-fields">
+      {keys.map((key) => {
+        const spec = catalog.style[key];
+        const label = STYLE_LABELS[key] ?? key;
+        const value = node.style?.[key];
+        const onCommit = (next: string | null) => void send("update", { id: node.id, style: { [key]: next } });
+        if (!spec) return null;
+        if (key === "background" || key === "color")
+          return <SwatchControl key={key} label={label} tokens={spec.tokens ?? []} value={value} colors={colors} onCommit={onCommit} />;
+        if (key === "textAlign")
+          return (
+            <div key={key} className="ze-row">
+              <span>{label}</span>
+              <SegmentedControl
+                size="sm"
+                label={label}
+                value={value ?? ""}
+                onValueChange={(next) => onCommit(next === value ? null : next)}
+                items={ALIGN}
+              />
+            </div>
+          );
+        return <ScaleControl key={key} label={label} tokens={spec.tokens ?? []} value={value} onCommit={onCommit} />;
+      })}
+    </div>
   );
 }
 
@@ -267,143 +400,138 @@ function AdaptiveSection({ doc, node, sizeClass, send }: { doc: PageDocument; no
   );
 }
 
+export type InspectorTab = "content" | "style" | "advanced";
+/** Props que cambian el aspecto y no lo que dice el bloque: van en la pestaña Estilo. */
+const LOOK = new Set([
+  "variant",
+  "tone",
+  "size",
+  "emphasis",
+  "material",
+  "shape",
+  "iconVariant",
+  "fullWidth",
+  "padding",
+  "align",
+  "justify",
+]);
+
 export interface InspectorProps {
   doc: PageDocument;
   id: string;
+  tab: InspectorTab;
+  onTab: (tab: InspectorTab) => void;
   sizeClass: SizeClass;
   sizeLabel: string;
+  colors: Record<string, string>;
   send: Send;
   nextId: () => string;
-  onDuplicate: () => void;
   onPreset: (preset: string) => void;
 }
 
-export function Inspector({ doc, id, sizeClass, sizeLabel, send, nextId, onDuplicate, onPreset }: InspectorProps) {
+export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, send, nextId, onPreset }: InspectorProps) {
   const node = findNode(doc, id);
-  const at = locate(doc, id);
-  if (!node || !at) return null;
-  const shift = (delta: 1 | -1) => send("move", { id, at: { ...at, index: at.index + (delta > 0 ? 2 : -1) } });
-  const siblings = at.parent === null ? doc.body : slotOf(findNode(doc, at.parent) as ElementNode, at.slot);
-
-  const actions = (
-    <div className="ze-actions">
-      <IconButton size="sm" variant="ghost" icon="arrow-up" label="Subir" disabled={at.index === 0} onClick={() => shift(-1)} />
-      <IconButton
-        size="sm"
-        variant="ghost"
-        icon="arrow-down"
-        label="Bajar"
-        disabled={at.index >= siblings.length - 1}
-        onClick={() => shift(1)}
-      />
-      <IconButton size="sm" variant="ghost" icon="document-duplicate" label="Duplicar" onClick={onDuplicate} />
-      <IconButton size="sm" variant="ghost" icon="trash" label="Borrar" onClick={() => send("remove", { id })} />
-    </div>
-  );
-
+  if (!node) return null;
   if (isText(node))
     return (
-      <div className="ze-fields">
-        {actions}
-        <Field label="Texto">
-          <TextControl multiline value={node.text} onCommit={(text) => send("update", { id, text })} />
-        </Field>
-      </div>
+      <Field label="Texto">
+        <TextControl multiline value={node.text} onCommit={(text) => send("update", { id, text })} />
+      </Field>
     );
 
   const block = blockOf(node.type);
   if (!block) return null;
-  const props = Object.entries(block.props.properties);
   const editable = block.html === "template";
+  const props = editable ? Object.entries(block.props.properties) : [];
   const presets = block.presets.filter((p) => p.node);
   const texts = textFields(node);
-  const items = [
-    ...(texts.length
-      ? [
-          {
-            value: "text",
-            title: "Contenido",
-            content: (
-              <div className="ze-fields">
-                <TextSection node={node} send={send} nextId={nextId} />
-              </div>
-            ),
-          },
-        ]
-      : []),
-    ...(!editable && presets.length > 1
-      ? [
-          {
-            value: "preset",
-            title: "Ejemplo",
-            content: (
-              <Field label="Punto de partida" hint="Este bloque se inserta ya montado: aquí se cambia por otro de sus ejemplos.">
-                <Select
-                  size="sm"
-                  block
-                  value={node.preset}
-                  onValueChange={onPreset}
-                  options={presets.map((p) => ({ value: (p.node as ElementNode).preset ?? p.id, label: p.title }))}
-                />
-              </Field>
-            ),
-          },
-        ]
-      : []),
-    ...(editable && props.length
-      ? [
-          {
-            value: "props",
-            title: "Ajustes",
-            content: (
-              <div className="ze-fields">
-                {props.map(([name, schema]) => (
-                  <Control
-                    key={name}
-                    label={name}
-                    schema={schema}
-                    names={variantNames(block, name)}
-                    value={node.props?.[name]}
-                    onCommit={(value) => send("update", { id, props: { [name]: value } })}
-                  />
-                ))}
-              </div>
-            ),
-          },
-        ]
-      : []),
-    {
-      value: "style",
-      title: "Estilo",
-      content: (
-        <div className="ze-fields">
-          {Object.entries(catalog.style).map(([key, spec]) => (
-            <Control
-              key={key}
-              label={STYLE_LABELS[key] ?? key}
-              schema={{ enum: [...(spec.tokens ?? []), ...(spec.keywords ?? [])] }}
-              value={node.style?.[key]}
-              onCommit={(value) => send("update", { id, style: { [key]: value as string | null } })}
-            />
-          ))}
-        </div>
-      ),
-    },
-    {
-      value: "adaptive",
-      title: `En ${sizeLabel.toLowerCase()}`,
-      content: (
-        <div className="ze-fields">
-          <AdaptiveSection doc={doc} node={node} sizeClass={sizeClass} send={send} />
-        </div>
-      ),
-    },
-  ];
+  const fields = (list: typeof props) =>
+    list.map(([name, schema]) => (
+      <Control
+        key={name}
+        label={PROP_LABELS[name] ?? name}
+        schema={schema}
+        names={variantNames(block, name)}
+        value={node.props?.[name]}
+        onCommit={(value) => send("update", { id, props: { [name]: value } })}
+      />
+    ));
+  const look = props.filter(([name]) => LOOK.has(name));
+  const rest = props.filter(([name]) => !LOOK.has(name));
+  const group = (value: string, title: string, content: ReactNode) => ({ value, title, content });
+  const styles = (...keys: string[]) => <StyleControls node={node} keys={keys} colors={colors} send={send} />;
+
   return (
-    <>
-      {actions}
-      <p className="ze-note">{block.description}</p>
-      <Accordion items={items} type="multiple" defaultValue={["text", "preset", "props"]} headingLevel={3} />
-    </>
+    <Tabs
+      label="Ajustes del bloque"
+      size="sm"
+      value={tab}
+      onValueChange={(value) => onTab(value as InspectorTab)}
+      items={[
+        {
+          value: "content",
+          label: "Contenido",
+          icon: "pencil",
+          content: (
+            <div className="ze-fields">
+              <p className="ze-note">{block.description}</p>
+              {texts.length ? <TextSection node={node} send={send} nextId={nextId} /> : null}
+              {!editable && presets.length > 1 ? (
+                <Field label="Punto de partida" hint="Este bloque se inserta ya montado: aquí se cambia por otro de sus ejemplos.">
+                  <Select
+                    size="sm"
+                    block
+                    value={node.preset}
+                    onValueChange={onPreset}
+                    options={presets.map((p) => ({ value: (p.node as ElementNode).preset ?? p.id, label: p.title }))}
+                  />
+                </Field>
+              ) : null}
+              {fields(rest)}
+              {editable ? null : <p className="ze-note">El contenido de este bloque se cambia en el archivo de la página.</p>}
+            </div>
+          ),
+        },
+        {
+          value: "style",
+          label: "Estilo",
+          icon: "paint-brush",
+          content: (
+            <Accordion
+              type="multiple"
+              headingLevel={3}
+              defaultValue={["look", "color", "box"]}
+              items={[
+                ...(look.length ? [group("look", "Aspecto", <div className="ze-fields">{fields(look)}</div>)] : []),
+                group("color", "Color", styles("color", "background")),
+                group("box", "Texto y forma", styles("textAlign", "radius", "maxWidth", "gap")),
+              ]}
+            />
+          ),
+        },
+        {
+          value: "advanced",
+          label: "Avanzado",
+          icon: "cog",
+          content: (
+            <Accordion
+              type="multiple"
+              headingLevel={3}
+              defaultValue={["space", "adaptive"]}
+              items={[
+                group("space", "Espacio", styles("margin", "marginBlock", "marginInline", "padding", "paddingBlock", "paddingInline")),
+                group(
+                  "adaptive",
+                  `Solo en ${sizeLabel.toLowerCase()}`,
+                  <div className="ze-fields">
+                    <AdaptiveSection doc={doc} node={node} sizeClass={sizeClass} send={send} />
+                  </div>,
+                ),
+              ]}
+            />
+          ),
+        },
+      ]}
+    />
   );
 }
