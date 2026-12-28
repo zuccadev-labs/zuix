@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- `connectCanvas` ya no pierde la conexión si el lienzo tarda en cargar. Con varios saludos acumulados, el editor se quedaba
+  con el primer canal y el lienzo con el último, y nada de lo que se pedía recibía respuesta.
+
 ### Documentación
 
 - `README.md`: las familias `forms`, `nodes` y `page`, los paquetes de idioma, el conector de editores y `./adaptive`.
