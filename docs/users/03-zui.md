@@ -12,6 +12,9 @@ No depende de ninguna biblioteca de UI. En ejecución solo necesita `@zuccadev-l
 
 El catálogo en vivo, con el código de cada ejemplo, está en [Componentes](/components).
 
+Relacionado: [conectar un editor visual](./12-conectar-un-editor.md), [layouts adaptativos](./13-layouts-adaptativos.md) y
+[enlaces rastreables en `Pagination`](./18-seo.md).
+
 ## Catálogo
 
 | Grupo | Componentes |
@@ -102,7 +105,17 @@ escribir `dialog.z-modal`, no `.z-modal[role=dialog]`.
 
 ## Variantes y estados
 
-- Intención: `primary`, `secondary`, `ghost`, `danger`. Tamaño: `sm`, `md`, `lg`.
+- Intención: `primary`, `secondary`, `ghost`, `danger`. `Button` suma `tonal`, `outline`, `link` y `glass` (`IconButton`,
+  todas menos `link`). Tamaño: `sm`, `md`, `lg`; `Button` e `IconButton`, además `xs` (24 px) y `xl` (48 px).
+- Otros componentes eligen su tipo con `variant`; el primero es el de por defecto. Sin React es `data-variant` en la
+  raíz, y el de por defecto no lo lleva:
+
+  | Componente | `variant` |
+  |---|---|
+  | `Input`, `Select`, `Textarea` | `outline`, `filled` (relleno con línea de base), `underline` (solo la línea) |
+  | `Alert`, `Callout` | `soft`, `solid` (fondo pleno del tono), `outline` (solo borde) |
+  | `Stepper` | `default` (marcador numerado), `circle` y, en horizontal, `bar` y `compact` |
+
 - Todo componente interactivo define reposo, hover, foco, activo y deshabilitado.
 - `Button` e `IconButton` con `loading` llevan `aria-disabled="true"`, no `disabled`: no ejecutan `onClick`
   ni envían el formulario, pero conservan el foco del teclado.
@@ -513,6 +526,9 @@ export function Ask({ ask }: { ask: (text: string) => void }) {
 Sin React, enviar emite `z:send` (en React es `onSubmit`). Una respuesta que llega por partes se pinta con
 `createTextStream` y `provisional`, que cierran la valla de código o el énfasis que aún no ha llegado.
 
+En `AgentStatus` con `state="tool"`, `tool` da el nombre de la herramienta («Using …») y `detail` va debajo; sin `tool`,
+`detail` ocupa la etiqueta.
+
 ### Dashboard y tableros
 
 `MetricCard`, `MetricGroup`, `DeltaBadge`, `Gauge`, `ProgressGoal`, `BarList`, `FunnelChart`, `Tracker`,
@@ -542,6 +558,12 @@ export function Cpu({ value }: { value: number }) {
 
 La disposición de `DashboardGrid` se lee y se escribe con `getDashboardLayout` y `setDashboardLayout`, y se guarda
 como texto con `serializeLayout`.
+
+En `KanbanBoard`, un clic en una tarjeta o Intro la abre (`onOpen`, `z:open`). Con `columnsMovable`
+(`data-columns-movable`) las columnas se reordenan arrastrando la cabecera o con su asa y el teclado (`onColumnMove`,
+`z:columnmove`); con `columnsRenamable` (`data-columns-renamable`) el título se edita con doble clic, F2 o Intro
+(`onColumnRename`, `z:columnrename`). Una tarjeta admite `status` (`{ text, tone, icon, busy }`), una insignia distinta de
+las etiquetas, y una persona asignada con `kind: "agent"` se pinta y se anuncia como agente.
 
 ### Usuarios y perfiles
 
@@ -848,7 +870,9 @@ repinta un gráfico con datos nuevos.
 
 Los textos propios de los componentes salen en inglés salvo que los cambies. `labels` por prop sigue mandando; por
 debajo, `LocaleProvider` (React) o `setLocale()` (sin React) ponen los de un paquete de idioma: `en`, `es`, `pt`,
-`fr` y `de`, en `@zuccadev-labs/zuix-zui/locales/<id>`.
+`fr` y `de`, en `@zuccadev-labs/zuix-zui/locales/<id>`. No llegan a todo: los textos que se pasan sueltos por prop
+(`closeLabel` en `Modal`, `todayLabel` en `Calendar`…) siguen en inglés si no los cambias
+([Lo que no cubre](./14-idiomas.md#lo-que-no-cubre)).
 
 ```tsx
 import { LocaleProvider, useLocale } from "@zuccadev-labs/zuix-zui";
@@ -1061,6 +1085,13 @@ Con `prefers-reduced-transparency` o `prefers-contrast: more` el cristal pasa a 
   renderItem={(p, i, { active }) => <ProjectCard project={p} highlighted={active} />}
 />
 ```
+
+`layout` reparte el espacio: `strip` (por defecto), `multi-browse`, `hero`, `hero-center`, `uncontained`, `fullscreen` y
+`stack` (mazo). `effect` transforma cada diapositiva: `lens` (por defecto), `none`, `prism`, `coverflow`, `parallax`,
+`wheel` y `fade`. También hay `autoplay` (con botón de pausa), `indicators`, `slidesPerPage` y `orientation="vertical"`.
+
+La tira horizontal de una en una, con `lens` o `none`, tiene motor propio y tres modos. `stack` y `fade` se superponen sin
+desplazar, y todo lo demás usa el desplazamiento nativo con scroll-snap.
 
 | Modo | Cuándo |
 |---|---|
@@ -1457,12 +1488,14 @@ cargando (`aria-busy` y un Spinner con nombre), vacío o error con `onRetry`. De
 piezas, así que se mueve y se redimensiona con la rejilla, con su teclado; fuera, una tarjeta.
 
 ```tsx
-<DashboardGrid layout={layout} onLayoutChange={setLayout}>
+<DashboardGrid editable layout={layout} onLayoutChange={setLayout}>
   <Widget id="revenue" title="Revenue" status={revenue.status} onRetry={revenue.retry} menu={[{ id: "refresh", label: "Refresh" }]}>
     <StatTile label="Revenue" value={revenue.value} />
   </Widget>
 </DashboardGrid>
 ```
+
+Sin `editable` la rejilla es de solo lectura: no hay asas y `onLayoutChange` no se llama.
 
 ## Reglas de uso
 
@@ -1506,8 +1539,8 @@ fuera de ellos. Son funciones puras salvo los hooks; las firmas están en las de
 
 ## Manifiestos
 
-Cada componente tiene un `*.manifest.json` con props, valores permitidos, tokens que lee, clases y ejemplos
-completos. `pnpm manifest` los valida y los reúne en `zui/manifest.json`; `pnpm html` genera `zui/html.json`
+Cada componente tiene un `*.manifest.json` con props, valores permitidos, tokens que lee, clases, ejemplos
+completos y, en las props que eligen el aspecto, `looks`: nombre, cuándo usarlo y ejemplo de cada tipo. `pnpm manifest` los valida y los reúne en `zui/manifest.json`; `pnpm html` genera `zui/html.json`
 con el marcado de cada ejemplo. Los dos se publican con el paquete.
 
 ## De dónde sale cada cosa

@@ -143,7 +143,8 @@ con `@zuccadev-labs/zuix-zout/dom` se mide la clase y se reordena el DOM.
 </div>
 ```
 
-Las variables de las cinco clases salen de `templateVars(templates)` y de `nodeStyle(templates, pieza)`: una
+Las variables de las cinco clases salen de `templateVars(templates)` y de `nodeStyle(templates, pieza)`, que sin React
+se importan de `@zuccadev-labs/zuix-zui/adaptive`: una
 plantilla de servidor las escribe igual que el binding.
 
 | Atributo | Dónde | Qué hace |

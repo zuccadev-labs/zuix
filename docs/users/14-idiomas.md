@@ -5,8 +5,8 @@ de cierre, «Hoy», «3 resultados». El texto de la aplicación (títulos, opci
 aplicación.
 
 Los componentes no fijan idioma. Cada uno tiene sus textos en inglés en una constante `*_LABELS` y acepta `labels`
-por prop. Desde la 0.5 hay además paquetes de idioma para `en`, `es`, `pt`, `fr` y `de` que cubren todas esas
-constantes de zui y de zout. El orden es siempre el mismo:
+por prop. Desde la 0.5 hay además paquetes de idioma para `en`, `es`, `pt`, `fr` y `de` que cubren esas
+constantes de zui y de zout ([lo que queda fuera](#lo-que-no-cubre)). El orden es siempre el mismo:
 
 1. `labels` por prop;
 2. el paquete del idioma vigente;
@@ -19,7 +19,7 @@ Así que lo que ya pasabas por `labels` sigue mandando: no hay que tocar nada pa
 | Entrada | Qué trae |
 |---|---|
 | `@zuccadev-labs/zuix-zui/locales/<id>` | Los textos de zui: `/locales/en`, `/locales/es`, `/locales/pt` (de Brasil), `/locales/fr` y `/locales/de` |
-| `@zuccadev-labs/zuix-zout/locales/<id>` | Los de zout (`ChatLayout`, `DocsLayout`), con los mismos cinco idiomas |
+| `@zuccadev-labs/zuix-zout/locales/<id>` | Los de zout (`ChatLayout`, `DocsLayout`, el nombre de la región de `Page` y el del velo de `Shell`), con los mismos cinco idiomas |
 | `@zuccadev-labs/zuix/zui/locales/<id>` | Los de zui desde el paraguas: `/zui/locales/en`, `/zui/locales/es`, `/zui/locales/pt`, `/zui/locales/fr`, `/zui/locales/de` |
 | `@zuccadev-labs/zuix/zout/locales/<id>` | Los de zout desde el paraguas: `/zout/locales/en`, `/zout/locales/es`, `/zout/locales/pt`, `/zout/locales/fr`, `/zout/locales/de` |
 
@@ -65,8 +65,12 @@ Los componentes de solo marcado (los que se pueden pintar como Server Components
 `labels` con `localize(espacio, textos en inglés, idioma)`:
 
 ```tsx
-import { localize } from "@zuccadev-labs/zuix-zui";
+import { localize, registerLocale } from "@zuccadev-labs/zuix-zui";
 import en from "@zuccadev-labs/zuix-zui/locales/en";
+import es from "@zuccadev-labs/zuix-zui/locales/es";
+import fr from "@zuccadev-labs/zuix-zui/locales/fr";
+
+registerLocale(es, fr); // una vez, al cargar el módulo: sin registrar, sale en inglés
 
 <MetricCard label="Ventas" value={1280} labels={localize("metricCard", en.messages.metricCard, lang)} />
 ```
@@ -144,6 +148,8 @@ El contrato HTML (`html.json`) y los ejemplos de los manifiestos siguen en ingl�
 ## Lo que no cubre
 
 - Los componentes que reciben sus textos sueltos por prop (`closeLabel`, `searchLabel`…) en lugar de una constante
-  `*_LABELS` siguen con su valor en inglés si no se lo pasas.
+  `*_LABELS` siguen con su valor en inglés si no se lo pasas. Lo mismo `Widget`, `PricingCard`, `PricingComparison` y
+  otros con `labels` propias que no están en los paquetes.
+- `@zuccadev-labs/zuix-zout/dom` no traduce: sus textos van en tu marcado.
 - Ningún paquete es de un idioma que se escriba de derecha a izquierda. La dirección la pone la aplicación con
   `dir` ([Zui](./03-zui.md#dirección-de-escritura)).

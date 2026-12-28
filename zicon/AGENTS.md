@@ -13,6 +13,8 @@ línea. Formato: reglas → patrones → verificación.
    otra biblioteca. Un icono nuevo sale de una de las dos fuentes: Dazicon o los dibujos propios del
    mantenedor en `own/`, y solo lo añade él. Tampoco se retoca un trazado generado en `svg/`, `icons.json` o
    `icons-own.json`: se corrige en su origen (Dazicon o `own/`) y se regenera.
+   Un logotipo de la aplicación no entra en el set: se registra en ejecución con `registerAppIcons([{ name, svg }])`,
+   de `/core` o `/dom`, con el archivo que dé la aplicación.
 4. **El color se hereda.** El icono usa `currentColor`; el color lo pone el texto que lo rodea, con tokens.
 5. **Decorativo o informativo.** Sin `label` el icono se oculta a lectores de pantalla. Si comunica algo por
    sí solo (un botón sin texto), lleva `label`.

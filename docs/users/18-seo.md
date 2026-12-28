@@ -111,8 +111,8 @@ Un bloque JSON-LD no se ejecuta: una CSP sin `'unsafe-inline'` no lo bloquea ni 
 
 La plantilla ya hace lo de la lista anterior por cada página: título y descripción (la del front matter o la
 entradilla, recortada a 160 caracteres), canónica, `og:*` con la imagen para compartir y sus medidas, `lang`,
-`sitemap.xml` sin la búsqueda ni el 404 (que llevan `noindex`), `robots.txt`, `llms.txt`, JSON-LD `WebSite` en
-la portada y `BreadcrumbList` en las páginas con migas. Lo que necesita es `url` y `baseUrl` en
+`sitemap.xml` sin la búsqueda ni el 404 (que llevan `noindex`), `robots.txt`, `llms.txt`, JSON-LD `WebSite`
+(y `SoftwareSourceCode`, si la configuración declara `repository`) en la portada y `BreadcrumbList` en las páginas con migas. Lo que necesita es `url` y `baseUrl` en
 `zudocs.config.json`: sin `url`, el sitio se compila con `noindex` ([Zudocs](./05-zudocs.md)).
 
 ## Verificación
@@ -125,8 +125,8 @@ quedan fuera del sitemap.
 
 - No he pasado las páginas por la prueba de resultados enriquecidos de Google: el JSON-LD lo valida la prueba
   del sitio contra las migas que se ven, no contra la herramienta de Google.
-- No he medido el sitio con Lighthouse. Las cifras de rendimiento las tomo con Playwright y Chrome, con la red y
-  la CPU limitadas a mano.
+- No he repetido Lighthouse con la versión actual: sus cifras son de una auditoría anterior, en móvil simulado
+  ([El sitio, medido](../investigations/12-el-sitio-medido.md)).
 
 ## Relacionado
 

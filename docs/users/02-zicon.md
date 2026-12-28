@@ -22,6 +22,13 @@ los añadí cuando eché en falta esos conceptos en Dazicon.
 | Seguridad | `shield`, `siren` |
 | Otros | `first-aid`, `fish`, `utensils` |
 | Gráficos, Símbolos, Dispositivos | `gauge`, `target`, `tv` |
+| Flechas | `arrow-up-right`, `arrow-up-left`, `arrow-down-right`, `arrow-down-left` |
+| Matemática | `plus`, `minus`, `equal`, `divide`, `x-mark` |
+| Multimedia | `play`, `pause`, `stop` |
+| Símbolos | `ellipsis-vertical`, `ellipsis-horizontal` |
+
+Los 14 de las cuatro últimas filas sustituyen desde la 0.6.2 a los de Dazicon con el mismo nombre, que se veían
+pequeños: si los ampliabas, quita la ampliación.
 
 Los dibujé con trazo. Para que encajen con Dazicon los convertí a forma rellena con el mismo grosor (1,5 en la
 caja de 24) y los escalé a su mismo tamaño. Los comparé a 16, 20 y 24 px con iconos de Dazicon, en claro y
@@ -242,8 +249,8 @@ declare module "@zuccadev-labs/zuix-zicon" {
 - La variante `outline` está dibujada como forma rellena. El grosor del trazo no se puede ajustar.
 - Hay una sola caja de 24 px; no existen versiones optimizadas para 16 o 20.
 - **107 de los 366 iconos son iguales en `outline` y en `solid`**: el dibujo de origen no distingue las dos
-  variantes en ellos (101 de Dazicon; de los propios, `snowflake`, `utensils`, `waves` y `wind`, que no tienen
-  un macizo natural). Algunos `solid` no están rellenos (`magnifying-glass`, `power`). No lo corrijo en el
+  variantes en ellos (91 de Dazicon y 16 propios: `snowflake`, `utensils`, `waves` y `wind`, que no tienen un
+  macizo natural, y 12 de los signos y flechas). Algunos `solid` no están rellenos (`magnifying-glass`, `power`). No lo corrijo en el
   código porque la regla del paquete es no dibujar SVG a mano: se arregla en el archivo de Figma y se vuelve a
   extraer.
 - Algunas categorías son muy cortas (Tiempo tiene un icono, Diseño dos).

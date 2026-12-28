@@ -39,6 +39,8 @@ No hace falta compilar para desarrollar: dentro del workspace cada paquete expor
 | `editor/` | Editor visual de páginas: comando, servidor local e interfaz. Privado |
 | `examples/app/` | Aplicación de React que ejercita la suite; base de `pnpm test:browser` |
 | `examples/react18/` | La misma aplicación servida con React 18 (solo dependencias y `vite.config.ts`); base de `REACT=18 pnpm test:browser` |
+| `examples/editor-canvas/` | Editor mínimo sobre el conector de `zui`; lo recorre `pnpm test:html` |
+| `examples/fonts/` | Fuentes locales de los ejemplos |
 | `examples/html/` | El contrato HTML en una página sin framework; base de `pnpm test:html` |
 | `tools/` | Herramientas del repositorio: auditoría, manifiestos, contrato HTML, build, empaquetado, versión |
 | `tests/` | Pruebas unitarias, de navegador y del sitio |
@@ -46,7 +48,7 @@ No hace falta compilar para desarrollar: dentro del workspace cada paquete expor
 
 ## Reglas que no se discuten en cada cambio
 
-- Lo generado no se edita a mano; se regenera con `pnpm check` y entra en el mismo cambio.
+- Lo generado no se edita a mano; se regenera con `pnpm check` y, si está en git, entra en el mismo cambio.
 - `zui` no gana dependencias. Lo que comparten React y el modo sin framework va en `zui/src/core/`.
 - Un cambio visible se anota en "Sin publicar" del `CHANGELOG.md` de su paquete.
 - La versión solo se toca con `pnpm bump`, en su propio pull request ([Versionado](../package/01-versionado.md)).

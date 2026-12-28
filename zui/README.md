@@ -53,8 +53,8 @@ import { datesModule } from "@zuccadev-labs/zuix-zui/dom/dates"; // Calendar, Da
 init(datesModule); // later: use(agendaModule) from "@zuccadev-labs/zuix-zui/dom/agenda"
 ```
 
-Families: `dates`, `data`, `content`, `agenda`, `charts`, `color`, `media`, `effects`, `time`, `terminal`, `chat`,
-`ai`, `dashboard`, `people`. Which one covers what, and the sizes, in the [frameworks guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/06-frameworks.md).
+Families: `dates`, `forms`, `data`, `content`, `agenda`, `charts`, `color`, `media`, `effects`, `time`, `terminal`, `chat`,
+`ai`, `dashboard`, `people`, `nodes`, `page`. Which one covers what, and the sizes, in the [frameworks guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/06-frameworks.md).
 
 ```html
 <body class="z-root z-canvas" data-z-dom>
@@ -118,12 +118,15 @@ markup (`Button`, `Badge`, `Card`…) do not, so they render as Server Component
 | `@zuccadev-labs/zuix-zui` | React components and their `*Props` types |
 | `@zuccadev-labs/zuix-zui/dom` | Framework-free behavior, everything: `init`, `destroy`, `hydrate`, `toast`, `confirm`… |
 | `@zuccadev-labs/zuix-zui/dom/core` | Framework-free core (`init`, `use`, dialogs, popovers, menus, `toast`, basic forms), extended per family |
-| `@zuccadev-labs/zuix-zui/dom/dates`, `/dom/data`, `/dom/content`, `/dom/agenda`, `/dom/charts`, `/dom/color`, `/dom/media`, `/dom/effects`, `/dom/time`, `/dom/terminal`, `/dom/chat`, `/dom/ai`, `/dom/dashboard`, `/dom/people`, `/dom/nodes`, `/dom/page` | One behavior family each, registered with `init(module)` or `use(module)` |
+| `@zuccadev-labs/zuix-zui/dom/dates`, `/dom/forms`, `/dom/data`, `/dom/content`, `/dom/agenda`, `/dom/charts`, `/dom/color`, `/dom/media`, `/dom/effects`, `/dom/time`, `/dom/terminal`, `/dom/chat`, `/dom/ai`, `/dom/dashboard`, `/dom/people`, `/dom/nodes`, `/dom/page` | One behavior family each, registered with `init(module)` or `use(module)` |
 | `@zuccadev-labs/zuix-zui/dom/carousel-gl` | WebGL mode of the carousel, loaded on demand |
 | `@zuccadev-labs/zuix-zui/styles.css` | All the styles |
 | `@zuccadev-labs/zuix-zui/styles.compat.css` | The same styles for Chromium 109, Firefox 115 and Safari 15.4, with `tokens.compat.css` ([compat mode](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/10-compatibilidad.md#modo-compat)) |
 | `@zuccadev-labs/zuix-zui/styles/*` | Single stylesheets per group |
 | `@zuccadev-labs/zuix-zui/styles/components/*` | One stylesheet per component, kebab-case (`button.css`, `date-picker.css`), with what it draws through `@import` |
+| `@zuccadev-labs/zuix-zui/locales/<id>` | Language packs: `en`, `es`, `pt`, `fr`, `de` |
+| `@zuccadev-labs/zuix-zui/editor`, `/editor/react`, `/editor/catalog.json` | Connector for visual page editors (React only in `/editor/react`) and its block catalog |
+| `@zuccadev-labs/zuix-zui/adaptive` | Core of the adaptive layouts, without React or DOM |
 | `@zuccadev-labs/zuix-zui/manifest.json` | Components, props, classes and examples, for tools and agents |
 | `@zuccadev-labs/zuix-zui/html.json` | The markup of every example |
 | `@zuccadev-labs/zuix-zui/dist/zui.css`, `@zuccadev-labs/zuix-zui/dist/zui.dom.js` | Bundles to link without a bundler |
@@ -140,6 +143,7 @@ The guides are written in Spanish.
 
 - [Components guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/03-zui.md)
 - [Using zuix with other frameworks, or with none](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/06-frameworks.md)
+- [Upgrading from 0.5 to 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md)
 - [Upgrading from 0.1 to 0.2](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/08-actualizar-de-0-1-a-0-2.md)
 - [Accessibility](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/09-accesibilidad.md) and [CSP and Trusted Types](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/11-csp-y-trusted-types.md)
 - [Public contract](https://github.com/zuccadev-labs/zuix/blob/main/docs/package/03-contrato-publico.md): what counts as public surface

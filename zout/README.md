@@ -62,8 +62,13 @@ export function App() {
   return (
     <div style={{ height: "100vh" }}>
       <Shell
-        sidebar={{ label: "Navigation", open, content: <Sidebar><SidebarSection title="Projects">…</SidebarSection></Sidebar> }}
-        onCloseOverlay={() => setOpen(false)}
+        closeWhenOverlay
+        sidebar={{
+          label: "Navigation",
+          open,
+          onOpenChange: setOpen,
+          content: <Sidebar><SidebarSection title="Projects">…</SidebarSection></Sidebar>,
+        }}
       >
         <Page header={<PageHeader title="Overview" />}>
           <Grid min={200}>…</Grid>
@@ -73,6 +78,8 @@ export function App() {
   );
 }
 ```
+
+On a narrow shell the sidebar becomes a drawer and starts closed: add a button that calls `setOpen(true)`.
 
 The `Shell` needs a container with a defined height. `skipLinkLabel` adds a "skip to content" link, and
 `mainAs` lets a nested shell avoid a second `<main>`.
@@ -86,10 +93,14 @@ work tabs) comes from `@zuccadev-labs/zuix-zout/dom`:
 import "@zuccadev-labs/zuix-tokens/tokens.css";
 import "@zuccadev-labs/zuix-zui/styles.css";
 import "@zuccadev-labs/zuix-zout/styles.css";
-import { init } from "@zuccadev-labs/zuix-zout/dom";
+import { init } from "@zuccadev-labs/zuix-zui/dom";
+import { init as initLayouts } from "@zuccadev-labs/zuix-zout/dom";
 
-init();
+init();         // menus, tooltips and popovers the layouts use
+initLayouts();
 ```
+
+It only acts inside a container with `data-z-dom`, for example `<body class="z-root z-canvas" data-z-dom>`.
 
 Without a bundler, link `dist/zout.css` and `dist/zout.dom.js`, both included in the package.
 
@@ -103,6 +114,8 @@ The `Shell` measures its own width, not the screen:
 | 880 to 1179 px | Docked | Drawer |
 | Less than 880 px | Drawer | Drawer |
 
+Below 600 px, if the sidebar is a drawer, the `Rail` leaves its column and moves inside it (`railBreakpoint`).
+
 ## Adaptive layouts
 
 Responsive stretches or folds the same layout. Adaptive picks a different one per size class: which regions
@@ -112,8 +125,8 @@ optional layer on top of the responsive behavior above. See
 
 ## Keyboard, pointer and direction
 
-- `SplitPane` dividers and `ResizeHandle` move with the arrow keys; Home and End take them to their minimum
-  and maximum. Double-click resets a handle or splits two panes evenly.
+- `SplitPane` dividers and `ResizeHandle` move with the arrow keys. On a divider, Home and End go to its minimum and
+  maximum; on a `ResizeHandle`, Home returns to `defaultSize`. Double-click resets a handle or splits two panes evenly.
 - `TabStrip` switches tabs with the arrow keys, Home and End, and closes the active tab with Delete.
 - With `dir="rtl"`, drawers, handles and arrow keys follow the writing direction. Handle sides are named
   `start` and `end`.

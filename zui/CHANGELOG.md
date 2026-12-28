@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Documentación
+
+- `README.md`: las familias `forms`, `nodes` y `page`, los paquetes de idioma, el conector de editores y `./adaptive`.
+- `AGENTS.md`: todas las columnas de `pnpm style-audit`, `pnpm locales` y la estructura al día.
+
 ## [0.6.6] - 2026-12-27
 
 ### Añadido

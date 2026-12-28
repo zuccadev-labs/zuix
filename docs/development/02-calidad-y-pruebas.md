@@ -7,7 +7,7 @@ puede comprobar, lo comprueba en cada cambio y hace fallar la verificación.
 
 | Comando | Qué comprueba |
 |---|---|
-| `pnpm check` | Tokens y contraste, iconos, auditoría de estilo, manifiestos, exportaciones, contrato HTML, cobertura de la documentación, bundles de navegador, matriz de compatibilidad, `llms.txt` y tipos |
+| `pnpm check` | Tokens y contraste, iconos, auditoría de estilo, manifiestos, idiomas, exportaciones, contrato HTML, catálogo del editor, cobertura de la documentación, bundles de navegador, matriz de compatibilidad, `llms.txt` y tipos |
 | `pnpm lint` | Biome con errores y avisos bloqueantes, y la regla de `"use client"` |
 | `pnpm format:check` | Formato de TypeScript, CSS y JSON |
 | `pnpm test:unit` | Lógica pura, con umbral de cobertura |
@@ -18,7 +18,7 @@ puede comprobar, lo comprueba en cada cambio y hace fallar la verificación.
 | `pnpm audit:visual` | Medidas en navegador: márgenes, fuentes, escala, radios, alturas, alineación, foco, objetivo táctil y axe |
 | `pnpm build` | El `dist/` de publicación |
 | `pnpm test:pack` | Los cinco tarballs, consumidos fuera del workspace |
-| `pnpm verify` | Todo lo anterior, en orden, en Chromium |
+| `pnpm verify` | Todo lo anterior menos `audit:visual`, en orden, en Chromium |
 
 `pnpm verify` es la puerta antes de una versión. La integración continua ejecuta lo mismo y añade Firefox,
 WebKit, Node 22 y 24 y el consumidor Next.js ([CI](./03-ci-y-cadena-de-suministro.md)).
@@ -92,12 +92,12 @@ sin framework sin nombrar en ninguna guía.
 | Comprueba | Dónde |
 |---|---|
 | Cada componente de zui y cada pieza de zout aparece en la guía de su paquete | `docs/users/03-zui.md`, `04-zout.md` |
-| Cada entrada de `exports` de los cinco paquetes está documentada | Documentación de usuario o README del paquete |
+| Cada entrada de `exports` de los cinco paquetes está documentada, y en la fila de su paquete en el contrato público | Documentación de usuario o README del paquete; `docs/package/03-contrato-publico.md` |
 | Cada familia `/dom/<nombre>` tiene su fila, y cada función que exporta está en «Todas las funciones» bajo esa entrada (y ninguna de más) | `docs/users/06-frameworks.md` |
 | Las funciones de la raíz de zui y zout, de `zout/dom` y de `zicon` están nombradas | La guía de su paquete |
 | Cada miembro propio de `<Nombre>Props` está en las props de su manifiesto, del que salen las páginas del catálogo | `*.manifest.json` |
 | Los recuentos de componentes, grupos, layouts, iconos y categorías, y la tabla de `behavior` | Documentación vigente |
-| La lista de grupos de `zui/AGENTS.md`, la versión que dice describir la portada de usuarios y cada comando de `package.json` | — |
+| La lista de grupos de `zui/AGENTS.md`, la versión que dicen la portada de usuarios y los dos README de la raíz, y cada comando de `package.json` | — |
 | Los enlaces relativos y los de `blob/main/…` de los README, `AGENTS.md` y `CHANGELOG.md` | Los de `docs/` los comprueba el build de zudocs |
 
 Una línea que compara versiones («pasa de 144 a 224», `0.3.0`) habla del pasado y no cuenta como recuento.

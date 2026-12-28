@@ -5,6 +5,11 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Documentación
+
+- `README.md`: el ejemplo del `Shell` cierra su cajón en una ventana estrecha, el uso sin React pide `data-z-dom` e `init()` de
+  zui, y las teclas de un `ResizeHandle` son las que hay.
+
 ## [0.6.6] - 2026-12-27
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

@@ -65,8 +65,8 @@ pnpm --filter @zuccadev-labs/zuix-zudocs new -- guia users "Cómo cambiar de mar
 | `headers [--out-dir <ruta>]` | Escribe `_headers` (política de contenido y caché) en el sitio compilado |
 | `info` | Muestra las rutas y la URL que usará el proyecto |
 
-Códigos de salida: 0 correcto, 1 fallo de verificación o de compilación, 2 uso incorrecto. Una opción mal
-escrita o un `--config` sin valor son un error de uso, no se ignoran.
+Códigos de salida: 0 correcto; 1 fallo de verificación o de compilación, también `new` con argumentos incorrectos; 2
+comando u opción desconocidos. `build`, `start` y `serve` pasan a Docusaurus las opciones que no son suyas.
 
 ### Usarla en otro proyecto
 
@@ -142,7 +142,7 @@ se señala con su número de línea. El del sitio de zuix:
     "path": "../docs",
     "areas": [{ "id": "users", "label": "Uso", "icon": "book", "description": "Qué es cada paquete y cómo se usa." }]
   },
-  "pages": { "components": true, "icons": true, "tokens": true },
+  "pages": { "components": true, "icons": true, "tokens": true, "loaders": true, "effects": true, "carousels": true },
   "home": { "eyebrow": "Suite de UI/UX de código abierto", "title": "Un estándar.", "emphasis": "Cualquier marca.", "suite": true },
   "llms": { "append": "llms.append.md" },
   "search": { "enabled": true, "languages": ["es", "en"] },
@@ -155,7 +155,8 @@ se señala con su número de línea. El del sitio de zuix:
 Las rutas (`docs.path`, `static`, `outDir`, `llms.append`, las hojas locales de `fonts`) son relativas al
 archivo de configuración. La tabla de campos está en [Documentar con zudocs](../agents/03-documentacion.md).
 
-`pages` activa las páginas de catálogo de la suite (componentes, iconos y tokens). Están desactivadas por
+`pages` activa las páginas de catálogo de la suite (`components`, `icons`, `tokens`, `loaders`, `effects` y
+`carousels`). Están desactivadas por
 defecto: un proyecto que solo documenta no las declara y el sitio no las genera. `home.suite` hace lo
 mismo con las cifras y el carrusel de la portada. Sin `home`, la portada muestra el nombre, la frase y
 las áreas.
@@ -217,7 +218,7 @@ Los colores salen de los tokens de la marca y la portada no añade JavaScript: l
 
 `url` y `baseUrl` dicen dónde vivirá el sitio; con ellos se escriben las canónicas, el sitemap, `robots.txt`
 y los enlaces de `llms.txt`. `ZUDOCS_URL` y `ZUDOCS_BASE_URL` los sustituyen en una ejecución. Sin `url`,
-`verify` avisa y el sitio se compila con `https://example.com`.
+`verify` avisa y el sitio se compila con `https://example.com`, con `noindex` y sin `sitemap.xml`: no sale en buscadores.
 
 `trailingSlash` vale `false` por defecto: genera `docs/guia.html` y sirve `/docs/guia` sin redirección en
 GitHub Pages y en cualquier alojamiento estático.
@@ -300,7 +301,7 @@ Cada build regenera tres cosas, con el formato de [llmstxt.org](https://llmstxt.
 | Archivo | Contenido |
 |---|---|
 | `llms.txt` | Mapa de la documentación: una sección por área, la portada primero, cada documento con su URL absoluta y su primera frase |
-| `llms-full.txt` | Toda la documentación en un archivo. Se desactiva con `llms.full: false` |
+| `llms-full.txt` | Toda la documentación en un archivo. `llms.full: false` lo desactiva junto con las copias `.md`: `llms.txt` enlaza entonces a las páginas y «Copiar página» copia el texto visible |
 | `<ruta>.md` | Copia en Markdown de cada documento junto a su página, y de cada página de componente si el sitio publica el catálogo. Es lo que copia el botón «Copiar página» |
 
 `llms.append` añade un archivo propio al final de `llms.txt`. El de zuix está versionado en
@@ -349,9 +350,10 @@ mal escrito no rompe el build: la página muestra el error de Mermaid en su luga
 | [Componentes](/components) | Índice con tarjetas por categoría y buscador, y una página por componente de `zui` y `zout` (`/components/<grupo>/<componente>`), generada desde los manifiestos. Opcional: `pages.components` |
 | [Iconos](/icons) | Buscador de `zicon` por forma o concepto. Opcional: `pages.icons` |
 | [Tokens](/tokens) | Tokens de la marca activa, en vivo. Opcional: `pages.tokens` |
+| [Cargadores](/loaders), [Efectos](/effects), [Carruseles](/carousels) | Galerías en vivo. Opcionales: `pages.loaders`, `pages.effects` y `pages.carousels` |
 | Buscador | Índice local de toda la documentación |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` | Generados en cada build |
-| Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./18-seo.md#un-sitio-de-documentación-con-zudocs) |
+| Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` (y `SoftwareSourceCode`, si hay `repository`) en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./18-seo.md#un-sitio-de-documentación-con-zudocs) |
 
 ### Estilo
 
@@ -375,15 +377,18 @@ componentes de `zui`.
 - Formas en rectángulo de esquinas redondeadas con radios concéntricos; ningún control en píldora.
 - Temas claro y oscuro, estilos de impresión, `prefers-reduced-motion`, `prefers-reduced-transparency`,
   `prefers-contrast` y `forced-colors`.
-- En archivos `.mdx`, los componentes de `zui`, `zout` y `zicon` están disponibles sin importarlos.
+- En archivos `.mdx` se usan sin importar `Alert`, `Badge`, `Button`, `Callout`, `Card`, `CardHeader`, `Carousel`, `Kbd`,
+  `Panel`, `StatTile`, `Stepper`, `Tabs`, `Grid`, `Inline`, `Stack`, `Icon`, `DocMeta` y `PackageInstall`. Cualquier otro se
+  importa, con su hoja (ver «CSS por página»).
 - El paquete común del sitio solo registra los iconos que el marco y los documentos pueden dibujar; cada página de la
-  plantilla registra los suyos, y las de iconos y de componente cargan el set completo.
-- CSS por página. La hoja común lleva la base de `zui` (`styles/components/base.css`), `zout`, el tema y las
+  plantilla registra los suyos y cada página de componente, los de sus ejemplos. Solo `/icons` carga el set completo.
+- CSS por página. La hoja común lleva la base de `zui` (`styles/components/base.css`), la maquetación de `zout` (`styles/layout.css`), el tema y las
   hojas de lo que pinta el marco y de los componentes de MDX; cada página de componente añade las de sus
   ejemplos, que el plugin del sitio calcula del marcado de html.json y de las demos de React
   (`scripts/styles.mjs`). El HTML estático enlaza las hojas de la página, así que se pinta con su estilo antes
   del JavaScript. Un `.mdx` o una página que importa otro componente de `zui` importa también su hoja:
-  `import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";`. `tests/site` falla si una página pinta
+  `import "@zuccadev-labs/zuix-zui/styles/components/date-picker.css";`. Una pieza de `zout` que no sea de maquetación, la
+  de su familia: `import "@zuccadev-labs/zuix-zout/styles/shell.css";` (o `pages`, `site`, `adaptive`). `tests/site` falla si una página pinta
   un bloque `z-*` sin su hoja.
 
 ### Base técnica
@@ -402,16 +407,13 @@ conflicto con el tema clásico. Por qué Docusaurus y qué medí en el sitio:
 4. Escribir el `zudocs.config.json` del proyecto y apuntar `docs.path` a la carpeta.
 5. Ejecutar `verify` y `build` con `--config`.
 
-Lo probé con la documentación de Zenith, en un piloto que vive solo en mi máquina: Zenith es un repositorio
-privado y el piloto no se versiona aquí. De él salió la marca `zenith` de los tokens.
+Lo probé con la documentación de Zenith, en un piloto que no se versiona aquí: su documentación vive en su repositorio. De él salió la marca `zenith` de los tokens.
 
 ## Lo que no he comprobado
 
-- El despliegue en GitHub Pages lo verifiqué sirviendo el sitio compilado bajo `/zuix/` en local, no en el
-  alojamiento real.
 - El rendimiento del desenfoque en hardware real: las mediciones son de Lighthouse en móvil simulado.
 - Safari real y lectores de pantalla. El sitio se recorre en Chromium, Firefox y el WebKit de Playwright.
-- `prefers-reduced-transparency` solo se puede emular en Chromium.
+- `prefers-reduced-transparency` en el sitio solo lo pruebo en Chromium.
 - El resaltado del índice con `scroll-target-group` (sin JavaScript) solo existe en Chromium 140+; en el resto
   lo hace un IntersectionObserver.
 - Un sitio con `locale: "en"` muestra en español los textos de las páginas propias (portada y catálogos):

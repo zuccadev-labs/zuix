@@ -19,7 +19,7 @@ Cinco paquetes, siempre con la misma versión y en este orden (cada uno después
 | 4 | `@zuccadev-labs/zuix-zout` | `zout/` | `zuccadev-labs-zuix-zout-X.Y.Z.tgz` |
 | 5 | `@zuccadev-labs/zuix` (paraguas) | `suite/` | `zuccadev-labs-zuix-X.Y.Z.tgz` |
 
-La raíz, `zudocs` y `examples/app` llevan `"private": true` y no se publican. Los cinco de la tabla no lo
+La raíz, `zudocs`, `editor` y los paquetes de `examples/` llevan `"private": true` y no se publican. Los cinco de la tabla no lo
 llevan: `pnpm publish` en una de esas carpetas publica de verdad.
 
 En npm: [`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix),
@@ -27,7 +27,7 @@ En npm: [`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zui
 [`-zicon`](https://www.npmjs.com/package/@zuccadev-labs/zuix-zicon),
 [`-zui`](https://www.npmjs.com/package/@zuccadev-labs/zuix-zui) y
 [`-zout`](https://www.npmjs.com/package/@zuccadev-labs/zuix-zout). En el registro cada uno tiene además una
-versión `0.0.0-stage`, anterior a `0.1.0`; `latest` apunta a `0.1.0`.
+versión `0.0.0-stage`, anterior a `0.1.0`; `latest` apunta a la última versión estable.
 
 ## Decisiones
 
@@ -55,7 +55,7 @@ pnpm install --frozen-lockfile
 pnpm audit                                       # sin vulnerabilidades conocidas
 pnpm lint && pnpm format:check                   # Biome y la regla de "use client"
 pnpm test:unit                                   # lógica pura, con umbral de cobertura
-pnpm check                                       # tokens, iconos, auditoría, manifiestos, contrato HTML, tipos
+pnpm check                                       # todo lo generado al día, auditoría, cobertura de la documentación y tipos
 pnpm --filter @zuccadev-labs/zuix-zudocs build   # el sitio compila y no tiene enlaces rotos
 pnpm test:site:all                               # el sitio compilado en Chrome, Firefox y WebKit
 pnpm test:html:all                               # contrato HTML en Chrome, Firefox y WebKit
@@ -81,6 +81,8 @@ etiquetas ni lanzar nada a mano.
 ```
 pnpm bump minor            # o patch, major, X.Y.Z: sube los cinco y cierra "Sin publicar"
 pnpm install               # actualiza el lockfile
+# poner la versión en docs/users/README.md, README.md y README.es.md
+pnpm check                 # regenera el catálogo del editor, que lleva la versión
 git switch -c release/vX.Y.Z && git commit -am "release: vX.Y.Z"
 # pull request → ci en verde → fusionar en main
 ```
@@ -374,7 +376,7 @@ El último caso no lo evita ningún diseño: quien usa el paraguas importa los i
 
 ## Lo que no he comprobado
 
-- **Reintentar una publicación que falló a medias.** La `0.2.0` y la `0.3.0` salieron por el workflow
+- **Reintentar una publicación que falló a medias.** Desde la `0.2.0` todas salen por el workflow
   `release`, con procedencia SLSA en npm, etiqueta, Release con los tarballs y atestaciones. Si npm acepta
   unos paquetes y rechaza otros, el reintento salta los que ya están en el registro; no lo he visto ocurrir.
 - **Versiones preliminares**: el cálculo de `next` como etiqueta de distribución no se ha estrenado.

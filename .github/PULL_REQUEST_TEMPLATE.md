@@ -10,6 +10,7 @@
 - [ ] `@zuccadev-labs/zuix-zui`
 - [ ] `@zuccadev-labs/zuix-zout`
 - [ ] `@zuccadev-labs/zuix-zudocs`
+- [ ] `@zuccadev-labs/zuix-editor` (privado, `editor/`)
 - [ ] Solo documentación, pruebas o herramientas
 
 ## Verificación

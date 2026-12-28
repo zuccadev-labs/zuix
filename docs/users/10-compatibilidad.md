@@ -146,7 +146,7 @@ Límites que conozco:
   especificidad (0,6,0): `:root` con la marca y el tema, rellenos con `:root` repetido para que todos pesen igual.
   Para pisar uno desde la aplicación hace falta más.
 - **Container queries** en Safari 15.4 a 15.6 y el resto de filas de degradación de la matriz.
-- **Peso.** `tokens.compat.css` pesa unas 2,3 veces `tokens.css` (cada marca por tema y preferencia); las de
+- **Peso.** `tokens.compat.css` pesa unas 3 veces `tokens.css` (cada marca por tema y preferencia); las de
   componentes, lo mismo que las normales.
 
 ### Popover API en navegadores anteriores

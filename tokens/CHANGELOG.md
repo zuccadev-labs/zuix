@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Documentación
+
+- Las notas de las capas de compatibilidad (`compat/*.json`) dicen las opacidades de la marca `zutool` desde la 0.6.2.
+
 ## [0.6.6] - 2026-12-27
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

@@ -15,7 +15,8 @@ zuix es una suite de UI con un solo estándar:
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Estándar de documentación y plantilla Docusaurus. Privado |
 | `@zuccadev-labs/zuix-editor` | `editor/` | Editor visual de páginas `zuix.page`: `pnpm edit:page <página.json>`. Privado, con su propia versión |
 
-Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/agents/README.md`.
+Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/agents/README.md`. Para editar una página
+`zuix.page`, `docs/agents/05-paginas.md`.
 
 ## Reglas
 
@@ -49,7 +50,8 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
    los `manifest.json` y `html.json` de la raíz de cada paquete, `zui/editor/catalog.json`,
   `zui/editor/document.schema.json`, `zui/src/editor/blocks.generated.ts` (los genera `pnpm editor`), `*/dist/`, `zicon/sprite.svg`,
    `examples/html/index.html`, `zudocs/static/llms.txt` y `tokens/dist/compat/`. Las capas de compatibilidad
-   salen de `tokens/compat/*.json`. Se regeneran con `pnpm check` y entran en el mismo cambio.
+   salen de `tokens/compat/*.json`. `suite/styles/` también se genera. Se regeneran con `pnpm check`; los
+   versionados entran en el mismo cambio (`dist/` y `suite/styles/` están en `.gitignore`).
 10. **Cada cambio visible se anota** en "Sin publicar" del `CHANGELOG.md` de su paquete.
 11. **Un agente no publica.** Ni `pnpm publish` ni `npm publish` sin `--dry-run`, ni etiquetas, ni `git push`
     a `main`. Publica el workflow `release` cuando una subida de versión llega a `main`
@@ -62,7 +64,7 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
     `investigations`), con el estándar de `docs/agents/03-documentacion.md`. Los ejemplos de código llevan la
     interfaz en inglés. El `README.md` de la raíz y los de los paquetes van en inglés.
 14. **Un pull request por tanda, no por cambio.** `main` exige estar al día y el historial lineal, así que cada
-    fusión deja atrás a los demás pull requests y obliga a repetir la CI entera (unos 40 minutos). El trabajo se
+    fusión deja atrás a los demás pull requests y obliga a repetir la CI entera (más de una hora). El trabajo se
     hace en ramas separadas, pero se entrega junto: una rama con **un commit por cambio**, cada uno con un asunto
     convencional y un cuerpo que cuente qué cambia y por qué, y se fusiona con **Rebase and merge** para que cada
     commit entre en `main` por separado. Antes de abrirlo, la tanda pasa la verificación local completa para que
@@ -94,7 +96,7 @@ informa.
 
 | Comando | Cuándo |
 |---|---|
-| `pnpm check` | Siempre. Tokens, iconos, auditoría de estilo, manifiestos, exportaciones, contrato HTML, cobertura de la documentación (`pnpm docs:coverage`), `dist`, matriz de compatibilidad, `llms.txt` y tipos |
+| `pnpm check` | Siempre. Tokens, iconos, auditoría de estilo, manifiestos, idiomas, exportaciones, contrato HTML, catálogo del editor, cobertura de la documentación (`pnpm docs:coverage`), `dist`, matriz de compatibilidad, `llms.txt` y tipos |
 | `pnpm --filter @zuccadev-labs/zuix-zudocs build` | Siempre. El sitio compila sin enlaces ni anclas rotos |
 | `pnpm lint` y `pnpm format:check` | Siempre que se toque código |
 | `pnpm test:unit` | Si toca lógica de `core/`, `logic.ts`, `tokens/src/` o `tools/` |

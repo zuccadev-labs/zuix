@@ -41,6 +41,7 @@ y el modo sin framework.
 | `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 276 componentes accesibles que solo leen tokens | Sí |
 | `@zuccadev-labs/zuix-zout` | [`zout/`](./zout/README.md) | 35 layouts: shell, paneles divididos, pestañas de trabajo, rejillas, layouts de página | Sí |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Estándar de documentación y plantilla Docusaurus | No |
+| `@zuccadev-labs/zuix-editor` | [`editor/`](./editor/README.md) | Editor visual de páginas `zuix.page`, con `pnpm edit:page` | No |
 
 Los cinco paquetes publicados comparten número de versión y se instalan y actualizan juntos.
 
@@ -128,7 +129,7 @@ los dos en cada cambio ([Compatibilidad](./docs/users/10-compatibilidad.md#react
 | Área | Estado |
 |---|---|
 | Accesibilidad | WCAG 2.2 AA se mide, no se supone: la generación de tokens comprueba cada par de texto y superficie que las hojas usan de verdad (4.5:1) y el contraste de lo que no es texto (3:1). Se atienden `forced-colors`, `prefers-contrast`, `prefers-reduced-motion` y `prefers-reduced-transparency`, la escritura de derecha a izquierda funciona con propiedades lógicas y los objetivos táctiles crecen a 40 px con puntero grueso |
-| Navegadores | Chrome y Edge 116, Firefox 125, Safari 17, Safari de iOS 18.3. El mínimo lo marca la Popover API |
+| Navegadores | Chrome y Edge 116, Firefox 125, Safari 17, Safari de iOS 18.3. El mínimo lo marca la Popover API. Con la [hoja compat](./docs/users/10-compatibilidad.md#modo-compat) y un polyfill baja a Chromium 109, Firefox 115 y Safari 15.4 |
 | Entorno | Node 22.12 o posterior para los paquetes; React y React DOM 18.2 o posterior, o 19, como peers opcionales |
 | Seguridad | El código sin framework escribe texto con `textContent`, funciona con Trusted Types y con una política de seguridad de contenido estricta, y `<z-icon>` no usa `innerHTML`. Las versiones se publican desde CI con publicación de confianza de npm y procedencia |
 
@@ -177,7 +178,13 @@ El sitio se publica en <https://zuccadev-labs.github.io/zuix/> y sus fuentes est
 | [`docs/package/`](./docs/package/README.md) | Versionado, empaquetado y publicación |
 | [`docs/investigations/`](./docs/investigations/README.md) | Mis notas de investigación y las decisiones que explican el diseño |
 
-Para actualizar desde la 0.1: [guía de actualización](./docs/users/08-actualizar-de-0-1-a-0-2.md). Para
+Para modelos de lenguaje, el sitio sirve un mapa de la documentación en
+[`llms.txt`](https://zuccadev-labs.github.io/zuix/llms.txt), toda en un archivo en
+[`llms-full.txt`](https://zuccadev-labs.github.io/zuix/llms-full.txt) y cada documento y página de componente en
+Markdown, en su dirección más `.md`.
+
+Para actualizar: [de 0.5 a 0.6](./docs/users/17-actualizar-de-0-5-a-0-6.md) y
+[de 0.1 a 0.2](./docs/users/08-actualizar-de-0-1-a-0-2.md). Para
 contribuir: [`CONTRIBUTING.md`](./CONTRIBUTING.md). Para reportar una vulnerabilidad:
 [`SECURITY.md`](./SECURITY.md). Código de conducta: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
@@ -185,13 +192,11 @@ contribuir: [`CONTRIBUTING.md`](./CONTRIBUTING.md). Para reportar una vulnerabil
 
 La suite está en npm bajo la organización `@zuccadev-labs`
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). La versión actual es la
-`0.5.0`: el catálogo pasa de 224 a 274 componentes y de 30 a 35 layouts, y llegan los layouts adaptativos por
-clase de tamaño, los textos de los componentes en cinco idiomas (`en`, `es`, `pt`, `fr`, `de`), el conector para
-editores visuales de páginas, los diagramas de infraestructura, las tarjetas con portadas de patrón y fondos
-animados, gráficos nuevos, piezas de formulario (Cascader, TreeSelect, MaskedInput) y `DataTable` como rejilla
-editable y virtualizada. Desde la `0.2.0` no he retirado nada; la `0.3.0` cambió la base visual de todos los
-componentes. La que rompió fue la `0.2.0`: quité la biblioteca de UI de terceros sobre la que estaba hecho el
-binding de React, pasé los diálogos al `<dialog>` nativo y subí la versión mínima de Node. Mientras la versión sea `0.x`, una
+`0.6.6`, con 276 componentes y 35 layouts. La línea `0.6` trae una hoja de estilos por componente, acentos con nombre
+y fuentes por marca, un comando que compila tu propia marca (`zuix-brand`), iconos de cristal y una pasada de
+seguridad, accesibilidad y SEO. La `0.6.0` cambió el marcado de dos piezas por accesibilidad
+([guía de actualización](./docs/users/17-actualizar-de-0-5-a-0-6.md)); aparte de eso no he retirado nada desde la
+`0.2.0`, la que rompió con la `0.1.0`. Lo que trae cada versión está en el `CHANGELOG.md` de cada paquete. Mientras la versión sea `0.x`, una
 subida de `MENOR` puede romper ([Versionado](./docs/package/01-versionado.md)). Las versiones se publican solas cuando una subida de versión
 llega a `main` ([Publicación](./docs/package/02-publicacion.md)).
 

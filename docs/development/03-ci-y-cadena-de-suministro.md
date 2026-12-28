@@ -12,8 +12,8 @@ una versión publicada salió de aquí. El procedimiento de publicación está e
 | `codeql` | Push a `main`, pull requests y una vez por semana | Análisis estático de seguridad del TypeScript y JavaScript y de los propios workflows, con las consultas `security-extended` |
 | `dependency-review` | Cada pull request | Falla si el cambio introduce una dependencia con un aviso de gravedad moderada o superior, o con licencia copyleft fuerte |
 | `scorecard` | Push a `main` y una vez por semana | [OpenSSF Scorecard](https://scorecard.dev/): evalúa las prácticas de seguridad del repositorio, publica el resultado en scorecard.dev y lo guarda como artefacto |
-| `pages` | Push a `main` que toque la documentación, la plantilla o los paquetes del catálogo | Compila el sitio con `--strict`, lo recorre y lo publica en GitHub Pages, si Pages está activado |
-| `release` | Cada push a `main` | Publica en npm si la versión de los `package.json` no está en el registro |
+| `pages` | Push a `main` que toque la documentación, la plantilla, los paquetes del catálogo o el lockfile, y a mano | Compila el sitio con `--strict`, lo recorre y lo publica en GitHub Pages, si Pages está activado |
+| `release` | Cada push a `main`, y a mano (como ensayo por defecto) | Publica en npm si la versión de los `package.json` no está en el registro |
 
 ### `ci`
 
@@ -48,24 +48,19 @@ como una alerta abierta, mezclada con las de CodeQL. Varias no miden el código 
 cambio en el repositorio las cierra: solo se podían descartar a mano. Prefiero que esa pestaña contenga
 únicamente lo que se corrige con un cambio y que la evaluación del proyecto se lea donde está completa.
 
-Lo que el proyecto no cumple hoy, con la puntuación del 2026-11-18 (Scorecard 5.6.0, total 7 sobre 10):
+Lo que el proyecto no cumple hoy, con la puntuación del 2026-12-28 (total 8 sobre 10; lo que no está aquí tiene un 10):
 
 | Comprobación | Puntuación | Por qué | Qué la cambia |
 |---|---|---|---|
 | `Maintained` | 0 | El repositorio se creó el 2026-11-14 y Scorecard puntúa con 0 a todo repositorio con menos de 90 días | El tiempo: a partir del 2027-02-12 cuenta la actividad semanal |
-| `Code-Review` | 0 | Ningún cambio fusionado tiene la aprobación de otra persona (0 de 7): soy el único mantenedor | Una segunda persona que revise |
-| `CII-Best-Practices` | 0 | El proyecto no está registrado en [bestpractices.dev](https://www.bestpractices.dev/) | Registrarlo y completar el cuestionario; no lo he hecho todavía |
-| `SAST` | 7 | Cuenta los pull requests fusionados cuyo último commit pasó un análisis estático, y `codeql` entró en el sexto (1 de 6) | Cada pull request nuevo: `codeql` ya se ejecuta en todos |
-| `Fuzzing` | 0 | No había ninguna prueba con entradas generadas | Las [pruebas basadas en propiedades](02-calidad-y-pruebas.md#pruebas-basadas-en-propiedades): Scorecard las reconoce por la importación de `fast-check` en un archivo `.ts` o `.js` ([`fuzzing.go`](https://github.com/ossf/scorecard/blob/main/checks/raw/fuzzing.go)) |
+| `Code-Review` | 0 | Ningún cambio fusionado tiene la aprobación de otra persona: soy el único mantenedor | Una segunda persona que revise |
+| `Contributors` | 3 | Solo contribuye una organización | Contribuciones de otras |
+| `CII-Best-Practices` | 5 | El proyecto tiene la insignia *Passing* de [bestpractices.dev](https://www.bestpractices.dev/) | Las insignias siguientes, *Silver* y *Gold* |
+| `Signed-Releases` | 8 | Los Releases llevan firma, pero no un archivo de procedencia SLSA | Adjuntar la procedencia al Release |
 
-Tres comprobaciones salen sin puntuación: `Branch-Protection`, porque el `GITHUB_TOKEN` del workflow no puede
-leer las reglas de protección de rama; `Packaging` y `Signed-Releases`, porque todavía no hay ninguna
-publicación hecha desde un workflow. La definición de cada una está en la
+`Branch-Protection` sale sin puntuación: el `GITHUB_TOKEN` del workflow no puede leer las reglas de protección de rama.
+La definición de cada comprobación está en la
 [documentación de Scorecard](https://github.com/ossf/scorecard/blob/main/docs/checks.md).
-
-Esa tabla es del 2026-11-18. Después registré el proyecto en bestpractices.dev (el distintivo está en el
-`README.md`) y la `0.2.0` y la `0.3.0` salieron desde el workflow `release`. No he vuelto a apuntar aquí la
-puntuación.
 
 ### Endurecimiento de los workflows
 
@@ -94,7 +89,8 @@ lockfile congelado ([seguridad de la cadena de suministro en pnpm](https://pnpm.
 | Antigüedad mínima | 1440 minutos (un día), escrita de forma explícita para que sea estricta | Instalar una versión recién publicada, que es donde aparecen los paquetes comprometidos |
 | `trustPolicy: no-downgrade` | Una versión que pierde la procedencia o la publicación de confianza que tenían las anteriores no se instala | Una publicación hecha con credenciales robadas, fuera del flujo habitual del paquete |
 | `blockExoticSubdeps` | Las dependencias transitivas solo pueden venir del registro | Dependencias por URL o por git |
-| `overrides` | Tres rangos corregidos de dependencias transitivas del sitio de documentación | Avisos de seguridad que Docusaurus 3.10.2 todavía arrastra por fijar rangos antiguos |
+| `overrides` | Rangos corregidos de dependencias transitivas, casi todas del sitio de documentación | Avisos de seguridad que Docusaurus 3.10.2 todavía arrastra por fijar rangos antiguos |
+| `patchedDependencies` | `domutils`, con el parche de `patches/` | La versión que corrige sus avisos retiró funciones que `css-select` 4 y 5 aún piden; el parche las devuelve |
 
 Las excepciones a `trustPolicy` están escritas por versión exacta, cada una con la comprobación que la
 justifica (qué mantenedor la publicó y a qué commit del repositorio de origen corresponde). Cada `override`
@@ -110,7 +106,7 @@ Además:
   marcaba ese día, y quito la línea en cuanto deje de hacerlo.
 - Dependabot propone actualizaciones una vez por semana, agrupadas, y espera siete días desde que una versión
   se publica (catorce para una versión mayor). Las de seguridad no esperan.
-- Todas las dependencias están en su última versión estable. Los paquetes publicados no tienen dependencias
+- `examples/react18` se queda en React 18 a propósito y Dependabot no lo toca. Los paquetes publicados no tienen dependencias
   de terceros en ejecución; estas políticas protegen las herramientas con las que se construyen.
 
 ### `canvaskit-wasm`
@@ -142,7 +138,7 @@ Publica solo el workflow `release`, cuando llega a `main` una versión que no es
 | Atestación | Un trabajo aparte firma los cinco tarballs con `actions/attest` |
 | Guardas de `latest` | Una versión preliminar no puede publicarse como `latest`, y una versión anterior a la que ya es `latest` tampoco |
 | Dónde | Solo desde `main` y solo en `zuccadev-labs/zuix`: un fork no publica |
-| Release | Etiqueta `vX.Y.Z`, notas tomadas de los `CHANGELOG.md`, y como adjuntos los tarballs, `SHA256SUMS` y los SBOM |
+| Release | Etiqueta `vX.Y.Z`, notas tomadas de los `CHANGELOG.md`, y como adjuntos los tarballs, `SHA256SUMS`, los SBOM y la firma (`zuix-X.Y.Z.sigstore.json`) |
 
 ## Verificar una versión desde fuera
 
@@ -178,9 +174,5 @@ de contenido que genera `zudocs headers` no tiene efecto allí; sirve en un aloj
 
 ## Lo que no he comprobado
 
-- El trabajo de Windows no ha corrido todavía en ningún runner: repasé los scripts que ejecuta (rutas,
-  finales de línea, procesos hijos) sin tener un Windows donde probarlos. Por eso se ve en el pull request
-  y no forma parte de la verificación de una publicación.
 - La rama de `pages` que omite el despliegue cuando Pages está desactivado. Pages ya está activado y el
   sitio se despliega con cada cambio en `main`; esa consulta solo la probé en local contra la API.
-- La puntuación de Scorecard con estos cambios ya en `main`; en particular, que `Fuzzing` pase a 10.

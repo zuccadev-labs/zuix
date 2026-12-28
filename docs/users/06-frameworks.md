@@ -142,7 +142,7 @@ import "@zuccadev-labs/zuix/styles/components/date-picker.css";
 | Hoja | Qué lleva |
 |---|---|
 | `@zuccadev-labs/zuix-zout/styles/shell.css` | `Shell`, `Rail`, `Sidebar`, `SidePanel`, `SplitPane`, `PaneLayout`, `PaneHeader`, `TabStrip`, `TitleBar`, `FloatingPanel`, `ResizeHandle` |
-| `@zuccadev-labs/zuix-zout/styles/layout.css` | `Stack`, `Inline`, `Grid`, `Container`, `Page`, `PageHeader`, `Section`, `Float` |
+| `@zuccadev-labs/zuix-zout/styles/layout.css` | `Stack`, `Inline`, `Grid`, `Container`, `Page`, `PageHeader`, `PageSection`, `Float` |
 | `@zuccadev-labs/zuix-zout/styles/pages.css` | `AppBar` y los layouts de página: `DashboardLayout`, `SettingsLayout`, `AuthLayout`, `ProfileLayout`, `DocsLayout`, `LandingLayout`, `KanbanLayout`, `MailLayout`, `ChatLayout` |
 | `@zuccadev-labs/zuix-zout/styles/site.css` | `Navbar`, `NavigationMenu`, `BottomNavigation`, `SiteFooter`, `SkipLink` |
 | `@zuccadev-labs/zuix-zout/styles/adaptive.css` | `AdaptiveLayout`, `AdaptiveSwitch`, `AdaptiveTabs`, `AdaptiveTable`, `AdaptiveToolbar` |
@@ -323,7 +323,7 @@ init(datesModule, chartsModule);
 | `/dom/agenda` | EventCalendar, TimelineView, PerpetualYear, FreeBusy, SlotPicker, CalendarHeatmap, HabitCalendar (trae `/dom/dates`) | `agendaModule`, `setAgendaEvents`… |
 | `/dom/charts` | AnimatedNumber, AreaChart, BarChart, BulletChart, CategoryBar, ComboChart, DonutChart, HeatmapChart, LineChart, PieChart, RadarChart, ScatterChart, Sparkline | `chartsModule`, `setWidgetProps` |
 | `/dom/color` | ColorPicker, ColorArea, ColorSlider, ColorSwatchPicker, ColorField, ColorPickerTrigger | `colorModule`, `setColorValue` |
-| `/dom/media` | Carousel, CompareSlider, ImageCropper, QRCode, SignaturePad, CircularSlider, ShortcutInput, Confetti, AudioPlayer, Waveform | `mediaModule`, `carousel`… |
+| `/dom/media` | Carousel, Stories, Gallery, Lightbox, CompareSlider, ImageCropper, QRCode, SignaturePad, CircularSlider, ShortcutInput, Confetti, AudioPlayer, Waveform | `mediaModule`, `carousel`… |
 | `/dom/effects` | DotMatrix, Backdrop, BorderBeam, Glow, AttentionRing, TextEffect | `effectsModule`, `setBackdropPattern`, `setDotMatrixPattern` |
 | `/dom/time` | Clock, AnalogClock, WorldClock, Countdown, DurationField, TimeZoneSelect (sobre el Combobox del núcleo) | `timeModule`, `refreshTimeZoneSelect`, `formatDuration` |
 | `/dom/terminal` | Terminal, LogConsole, CodeViewer, DiffViewer | `terminalModule`, `terminal(el)`, `appendLogEntries`, `setWidgetProps` |
@@ -396,6 +396,8 @@ escribe siempre como texto, nunca como HTML.
 | `data-z-submenu="#id"` | En un `.z-menu__item`: abre ese `.z-menu[popover]` como submenú |
 | `data-z-tooltip="texto"` | Tooltip al pasar el puntero o enfocar. La burbuja admite el puntero y Escape la cierra |
 | `data-z-placement` | `bottom-start` (por defecto), `bottom`, `bottom-end`, `top-start`, `top`, `top-end`, `right`, `left` |
+| `data-z-anchor="#id"` | En un disparador `data-z-open`: coloca el popover junto a ese otro elemento |
+| `data-arrow` | En un `.z-popover`: flecha hacia el centro del ancla |
 | `data-z-static` | En un `<dialog>`: Escape y clic fuera no lo cierran |
 
 ```html

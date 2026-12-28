@@ -340,7 +340,7 @@ fallido y que con `announce: "log"` la lista tiene `role="log"`.
 
 ## Lo que no he comprobado
 
-El caso de prueba corre en Chromium sin cabeza. No he escuchado el hilo con NVDA, JAWS ni VoiceOver de verdad, y no
+El caso de prueba corre en Chromium, Firefox y WebKit sin cabeza. No he escuchado el hilo con NVDA, JAWS ni VoiceOver de verdad, y no
 he medido el anuncio de llegada con `announce="log"` frente al del anunciador en un lector real.
 
 ## Relacionado

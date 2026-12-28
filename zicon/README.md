@@ -128,11 +128,17 @@ the console warns. That is why `@zuccadev-labs/zuix-zui` and `@zuccadev-labs/zui
 `peerDependency` and use the application's copy. The suite packages are installed and upgraded together, at
 the same version.
 
+## Your own logos and glyphs
+
+`registerAppIcons([{ name: "acme-logo", svg }])`, from `/core` or `/dom`, validates and registers icons that belong to your
+application, so `<Icon>` and `<z-icon>` draw them by name
+([guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/02-zicon.md)).
+
 ## Known limits
 
 - The `outline` variant is drawn as a filled shape: stroke width cannot be adjusted.
 - There is a single 24 px box.
-- 105 of the 366 icons are identical in `outline` and `solid`: the source drawing does not distinguish them.
+- 107 of the 366 icons are identical in `outline` and `solid`: the source drawing does not distinguish them.
 - `<use>` pointing at an external `sprite.svg` only works when the sprite is served from the same origin as
   the page.
 

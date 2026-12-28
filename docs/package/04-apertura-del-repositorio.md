@@ -24,8 +24,8 @@ En un archivo versionado no puede haber:
 - credenciales, direcciones IP reales, dominios de despliegue ni correos personales.
 
 Mis proyectos propios (zutool, `ui-glass`, analizador-trafico, Barrits, DAZLABS) se pueden nombrar, y sus
-archivos se citan con la ruta dentro de su propio repositorio. De Zenith, que es privado, solo se nombra que
-existe y que hice un piloto local con su documentación. El proyecto privado del que salieron el design
+archivos se citan con la ruta dentro de su propio repositorio. Zenith era privado cuando abrí este
+repositorio y hoy es público; su documentación vive en su repositorio y aquí no se versiona el piloto. El proyecto privado del que salieron el design
 system base y el carousel se cita como "proyecto de origen", sin nombre ni ruta.
 
 Una herramienta que lee archivos de fuera del repositorio recibe la ruta por argumento o por variable de

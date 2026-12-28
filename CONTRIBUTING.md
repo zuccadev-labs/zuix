@@ -39,8 +39,10 @@ añadir una dependencia, el pull request lo explica; no se desactiva la polític
 1. Crear una rama desde `main`.
 2. Hacer el cambio en el fuente. No se editan a mano los archivos generados: `tokens/dist/`,
    `zicon/src/icons/`, `zicon/src/names.ts`, `zicon/src/all.ts`, los `manifest.json` y `html.json` de la
-   raíz de cada paquete, `*/dist/`, `zicon/sprite.svg`, `examples/html/index.html` ni
-   `zudocs/static/llms.txt`. Se regeneran con `pnpm check` y se incluyen en el mismo cambio.
+   raíz de cada paquete, `zui/editor/catalog.json`, `zui/editor/document.schema.json`,
+   `zui/src/editor/blocks.generated.ts`, `*/dist/`, `suite/styles/`, `zicon/sprite.svg`,
+   `examples/html/index.html` ni `zudocs/static/llms.txt`. Se regeneran con `pnpm check`; los que están en git se
+   incluyen en el mismo cambio.
 3. Anotar el cambio en el `CHANGELOG.md` del paquete afectado, bajo "Sin publicar".
 4. Ejecutar la verificación.
 5. Abrir el pull request y completar su lista.
@@ -50,7 +52,7 @@ añadir una dependencia, el pull request lo explica; no se desactiva la polític
 Un cambio está terminado cuando pasan estos cuatro:
 
 ```
-pnpm check                                        # tokens, iconos, auditoría de estilo, manifiestos, exportaciones, contrato HTML, llms.txt, tipos
+pnpm check                                        # todo lo generado al día, auditoría de estilo, cobertura de la documentación y tipos
 pnpm lint && pnpm format:check                    # Biome y la regla de "use client"
 pnpm test:unit                                    # lógica pura, con umbral de cobertura
 pnpm --filter @zuccadev-labs/zuix-zudocs build    # el sitio compila sin enlaces ni anclas rotos

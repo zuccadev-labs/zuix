@@ -41,18 +41,23 @@ pantalla; no dibuja contenido. Usa los tokens para medidas y material, y depende
 
 ```tsx
 import "@zuccadev-labs/zuix-zout/styles.css";
-import { Shell, Sidebar, SidebarSection, Page, PageHeader, Grid } from "@zuccadev-labs/zuix-zout";
+import { useState } from "react";
+import { Shell, Sidebar, Page, PageHeader, Grid } from "@zuccadev-labs/zuix-zout";
+
+const [navOpen, setNavOpen] = useState(true);
 
 <Shell
   skipLinkLabel="Skip to content"
-  sidebar={{ label: "Navigation", content: <Sidebar>…</Sidebar> }}
-  onCloseOverlay={closePanels}
+  closeWhenOverlay
+  sidebar={{ label: "Navigation", open: navOpen, onOpenChange: setNavOpen, content: <Sidebar>…</Sidebar> }}
 >
   <Page header={<PageHeader title="Overview" />}>
     <Grid min={200}>…</Grid>
   </Page>
 </Shell>
 ```
+
+En una ventana estrecha la sidebar es un cajón y empieza cerrada: pon un botón que llame a `setNavOpen(true)`.
 
 Si solo usas parte de `zout`, carga [las hojas de su familia](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)
 en lugar de `styles.css`.
@@ -108,7 +113,9 @@ Con `mode: "auto"` (por defecto) el `Shell` mide su propio ancho:
 | De 880 a 1179 px | Acoplada | Cajón |
 | Menos de 880 px | Cajón | Cajón |
 
-Los cortes se cambian con `sidebarBreakpoint` e `inspectorBreakpoint`. En modo cajón el resto de la
+Los cortes se cambian con `sidebarBreakpoint` e `inspectorBreakpoint`. Por debajo de 600 px, si la sidebar es un
+cajón, el `Rail` deja su columna y se muestra dentro de él; ese corte es `railBreakpoint` (`data-rail-breakpoint` sin
+React). En modo cajón el resto de la
 pantalla queda inerte y Escape o el velo lo cierran. Escape no cierra el cajón si hay un `<dialog>` o un
 popover abierto por encima: lo gestiona esa capa.
 
@@ -129,25 +136,6 @@ const [detailsOpen, setDetailsOpen] = useState(true);
   closeWhenOverlay
   sidebar={{ label: "Navigation", open: navOpen, onOpenChange: setNavOpen, content: <Sidebar>…</Sidebar> }}
   inspector={{ label: "Details", open: detailsOpen, onOpenChange: setDetailsOpen, content: <SidePanel title="Details">…</SidePanel> }}
-### Un cajón que empieza cerrado
-
-En React, `open` lo lleva la aplicación: el `Shell` no cierra un panel por pasar a cajón. Para que en un móvil el
-inspector no tape la pantalla al entrar, ciérralo en `onModeChange`, que avisa antes del primer pintado y en cada
-cambio de modo. El panel sigue en `auto`: al volver a caber se acopla y, si quieres, se reabre.
-
-```tsx
-const [inspectorOpen, setInspectorOpen] = useState(true);
-const lastMode = useRef<ShellPanelMode | null>(null);
-
-const onModeChange = useCallback(({ inspector }: { sidebar: ShellPanelMode; inspector: ShellPanelMode }) => {
-  if (inspector !== lastMode.current) setInspectorOpen(inspector === "docked");
-  lastMode.current = inspector;
-}, []);
-
-<Shell
-  inspector={{ label: "Inspector", content: <Inspector />, open: inspectorOpen }}
-  onModeChange={onModeChange}
-  onCloseOverlay={() => setInspectorOpen(false)}
 >
   …
 </Shell>
@@ -173,17 +161,30 @@ const onModeChange = (next: { sidebar: ShellPanelMode; inspector: ShellPanelMode
 En el modo sin framework es el comportamiento por defecto y no tiene atributo: un panel que pasa a cajón se
 cierra y recupera su estado al volver a caber, salvo que la aplicación cancele `z:modechange` (ver
 [Eventos](#eventos)).
-Sin framework no hace falta: un panel que pasa a cajón se cierra solo, también al medir por primera vez, y
-recupera cómo estaba al volver a caber. `preventDefault()` en `z:modechange` lo desactiva (ver [Eventos](#eventos)).
 
 Un panel con `adaptive` (ajustes por clase de tamaño) deja de usar los cortes en px: cada clase dice si es
 `docked`, `drawer` o `rail` (acoplado y con la `Sidebar` plegada a iconos), o si se oculta. El `Shell` escribe la
 clase medida en `data-size-class`. Está en [Layouts adaptativos](./13-layouts-adaptativos.md#las-que-vienen-hechas).
 
+## Opciones de cada pieza que conviene conocer
+
+- **`Container`**: `width` (`sm`, `md`, `lg`, `xl`, `content`, `prose` o `full`) y `gutter` (`fluid`, `stage` o `none`).
+- **`ChatLayout`**: `history` (`data-history`) une la pila de vistas con el botón Atrás; sin React, un botón con
+  `data-z-chat-view="list"` cambia de vista. F6 salta entre paneles.
+- **`PaneLayout`**: cada panel admite `banner`, `dock` (un panel acoplado abajo, de `dockSize` px, 160 por defecto), `tone`
+  y `header: false`. `onDockSizeChange` avisa de su alto, `onDropExternal(id, data, edge)` acepta archivos y texto
+  soltados, y `maximizedId` con `onMaximizedChange` añade maximizar al menú.
+- **`TitleBar` en una ventana sin marco**: `dragRegion="data-tauri-drag-region"` marca la raíz y sus huecos para que
+  arrastren la ventana. `regionProps` pone atributos en cada región; `bodyProps` y `mainProps`, en el cuerpo y el área
+  principal del `Shell`.
+- **`SidebarSection`**: `icon`, `chevron`, `countWhen`, `foldProps` y `unmountWhenClosed`.
+
+Los valores de cada prop están en su página de [Componentes](/components).
+
 ## Teclado y puntero
 
-- Los divisores de `SplitPane` y los `ResizeHandle` se enfocan y se mueven con las flechas; Inicio y Fin los
-  llevan a su mínimo y a su máximo. Cada uno declara con `aria-controls` el panel que redimensiona.
+- Los divisores de `SplitPane` y los `ResizeHandle` se enfocan y se mueven con las flechas. En un divisor, Inicio y Fin
+  lo llevan a su mínimo y a su máximo; en un `ResizeHandle`, Inicio vuelve a `defaultSize`, si lo tiene. Cada uno declara con `aria-controls` el panel que redimensiona.
 - Doble clic en un `ResizeHandle` lo devuelve a su tamaño por defecto; en un divisor de `SplitPane`, reparte
   a partes iguales los dos paneles vecinos. Es la alternativa de un solo toque al arrastre (WCAG 2.5.7); un
   tamaño arbitrario sigue pidiendo arrastre o teclado.
@@ -204,9 +205,10 @@ clase medida en `data-size-class`. Está en [Layouts adaptativos](./13-layouts-a
 
 ## Idiomas
 
-`ChatLayout`, `DocsLayout` y el nombre accesible de `Page` («Page content» si no pasas `label`) tienen sus textos en
+`ChatLayout`, `DocsLayout`, el velo del `Shell` y el nombre accesible de `Page` («Page content» si no pasas `label`) tienen sus textos en
 `@zuccadev-labs/zuix-zout/locales/<id>` (`en`, `es`, `pt`, `fr`, `de`). Dentro de un `LocaleProvider` de zui los cargan solos; para que salgan desde el primer pintado, pasa el
-paquete en `messages` junto al de zui. `loadZoutLocale(id)` los carga y registra sin React. Ver
+paquete en `messages` junto al de zui. `loadZoutLocale(id)` los carga y registra por adelantado, fuera de un componente; sale de la raíz de
+React. `zout/dom` no traduce: los textos van en tu marcado, y el del velo, en `data-close-label`. Ver
 [Idiomas](./14-idiomas.md).
 
 ## Relación con zudocs
@@ -239,7 +241,7 @@ Solo actúa dentro de un contenedor `[data-z-dom]`. Aplicación completa de ejem
 
 | Pieza | Marcado | Atributos |
 |---|---|---|
-| `Shell` | `.z-shell >` `header.z-titlebar` (opcional) y `.z-shell__body >` `.z-shell__rail`, `aside.z-shell__side`, `main.z-shell__main`, `aside.z-shell__inspector` | En `.z-shell`: `data-sidebar-breakpoint`, `data-inspector-breakpoint` (880 y 1180), `data-close-label`. En cada `<aside>`: `hidden` (cerrado), `data-panel-mode="auto\|docked\|overlay"` |
+| `Shell` | `.z-shell >` `header.z-titlebar` (opcional) y `.z-shell__body >` `.z-shell__rail`, `aside.z-shell__side`, `main.z-shell__main`, `aside.z-shell__inspector` | En `.z-shell`: `data-sidebar-breakpoint`, `data-inspector-breakpoint` y `data-rail-breakpoint` (880, 1180 y 600), `data-close-label`. En cada `<aside>`: `hidden` (cerrado), `data-panel-mode="auto\|docked\|overlay"` |
 | Abrir y cerrar | Cualquier botón | `data-z-shell-toggle="sidebar\|inspector"` (más `data-z-shell="#id"` si está fuera del shell); `data-z-close` dentro de un panel lo cierra solo cuando es cajón |
 | `ResizeHandle` | `.z-resize[role=separator][data-side]`, hijo del panel | `data-side="start\|end"` (sigue la dirección de escritura) o `top`, `bottom`; `aria-valuemin`, `aria-valuemax`, `aria-controls`, `data-default-size`, `data-step`; `data-z-resize="#id"` si el panel no es su padre; `data-var="--x"` para escribir una variable. `hydrate()` completa un `.z-resize` escrito solo con su clase |
 | `SplitPane` | `.z-split[data-direction] >` `.z-split__pane` (con `flex-grow`) y `.z-split__divider` | `data-min-fraction` (0.1) |
@@ -292,7 +294,8 @@ sizeClassOf(layout);                         // { sizeClass: "medium", width: 71
 setAdaptiveItem(item, { area: "aside", adaptive: { compact: { hidden: true } } });
 ```
 
-Los layouts adaptativos tienen su núcleo en la raíz del paquete, sin React ni DOM, para el editor o el servidor:
+Los layouts adaptativos tienen su núcleo en la raíz del paquete y, para usarlo sin React ni DOM (el editor, el
+servidor), en `@zuccadev-labs/zuix-zui/adaptive`:
 `SIZE_CLASSES`, `SIZE_CLASS_NAMES`, `sizeClassFor`, `sizeClassIndex`, `isSizeClass`, `inputClassOf`,
 `resolveAdaptive`, `resolveAll`, `pickForClass`, `resolveTemplate`, `resolveNodes`, `areaRows`, `areaRects`,
 `validateTemplate`, `validateAdaptive`, `visualOrder`, `readingOrder`, `domOrderFor`, `orderMismatch`,
@@ -336,7 +339,8 @@ aplicación.
 | `z:reorder` | `.z-tabstrip` | `{ ids }` | No cambia el orden |
 | `z:grouptoggle` | `.z-tabstrip` | `{ id, collapsed }` | (informativo) |
 | `z:change` | `.z-floatpanel` | `{ x, y, width, height }` | (informativo) |
-| `z:close` | `.z-floatpanel` | | (informativo) |
+| `z:open` | `.z-floatpanel` | | (informativo) |
+| `z:close` | `.z-floatpanel` | | El panel no se cierra |
 | `z:layout` | `.z-panelayout` | `{ layout }` | (informativo) |
 | `z:split` | `.z-panelayout` | `{ id, direction }` | La aplicación llama a `splitLayoutPane` con el panel nuevo |
 | `z:close` | `.z-panelayout` | `{ id }` | No se cierra el panel |

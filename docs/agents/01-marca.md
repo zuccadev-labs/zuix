@@ -105,7 +105,12 @@ El tema se elige con `data-theme="dark"` o `"light"` en `<html>`.
 
 Una marca nueva necesita sus entradas explícitas en `tokens/package.json` (`./css/<nombre>.css` y
 `./fonts/<nombre>.css`) y en `suite/` (`tokens-<nombre>.css`, `tokens-fonts-<nombre>.css` y `exports`).
-`pnpm tokens` falla si falta la de `fonts/` o alguna del paraguas.
+`pnpm tokens` falla si falta la de `fonts/` o alguna del paraguas. Añádela también a la lista de `tools/compat.mjs`
+(su hoja `<nombre>.compat.css`), a las dos de `tools/visual-audit.mjs` y a `tokens/package.json` como
+`./css/<nombre>.compat.css`: eso no lo comprueba `pnpm tokens`.
+
+Para una marca de otro proyecto no hace falta nada de esto: se compila desde fuera con `zuix-brand`
+([Marca propia](../users/19-marca-propia.md)).
 
 ## Lo que una marca puede cambiar además del color
 

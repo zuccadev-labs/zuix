@@ -127,7 +127,10 @@ El inventario describe el laboratorio, no el dibujo. Su esquema es `INVENTORY_SC
 | `devices` | `id`, `name`, `role` (`modem`, `router`, `firewall`, `switch`, `ap`, `workstation`, `server`, `nas`, `kvm`, `iot`, `other`), `model`, `os`, `ip`, `hostname`, `network`, `icon`, `color`, `ports`, `hardware`, `guests`, `pools`, `ssids` |
 | `ports` | `id`, `label`, `connector`, `speed`, `untagged`, `tagged`, `state`, `to` (si falta, el nombre del equipo enlazado) |
 | `links` | `from` y `to` como `equipo` o `equipo:puerto` (`internet` es la nube), `speed`, `kind` (`trunk`, `access`, `wan`, `console`, `internet`, `vpn`), `network`, `label` |
-| `services` | `name`, `host` (un equipo o un invitado), `ports`, `protocol`, `public`, `note` |
+| `guests` | `id`, `name`, `type` (`vm`, `ct`, `container`), `ref`, `ip`, `hostname`, `network`, `note`, `icon`, `hosts`. Se dibujan en la zona de su red si esta lleva `zone`; si no, llegan en `data.guests` de su equipo |
+| `internet` | `label`, `note`, `down`, `up`: la nube. También aparece si un enlace sale de `internet` |
+| `externals` | `id`, `name`, `note`, `icon`: servicios de fuera, junto a la nube |
+| `services` | `name`, `host` (un equipo o un invitado), `ports`, `protocol`, `public`, `note`. `diagramFromInventory` no los dibuja: `validateInventory` comprueba su `host` y la aplicación los pinta, por ejemplo con `SpecList` |
 
 Cada enlace sale del equipo de nivel más alto y entra por arriba en el otro; un puerto cuyo enlace sube lleva su
 conector anclado arriba. El estilo sale de `kind`: `trunk` es doble, `access` toma el color de su red, `wan` va en
