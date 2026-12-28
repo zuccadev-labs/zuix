@@ -68,21 +68,23 @@ export default async function ({ page, test, ok }) {
       await editor.getByRole("textbox", { name: "Texto", exact: true }).fill("Get started");
       await until("el texto en el archivo", () => read()[1].children[0].text === "Get started");
       // Cerrar un desplegable con Esc no quita la selección, y deshacer funciona con el foco en él.
-      await editor.getByRole("combobox", { name: "variant" }).click();
+      await editor.getByRole("tab", { name: "Estilo" }).click();
+      await editor.getByRole("combobox", { name: "Tipo" }).click();
       await editor.keyboard.press("Escape");
-      await editor.getByRole("combobox", { name: "variant" }).click();
+      await editor.getByRole("combobox", { name: "Tipo" }).click();
       await editor.getByRole("option", { name: "Fantasma" }).click();
       await until("la variante en el archivo", () => read()[1].props.variant === "ghost");
       await editor.keyboard.press("Control+z");
       await until("deshacer la variante", () => read()[1].props.variant === "primary");
-      await editor.getByRole("button", { name: "Duplicar" }).click();
+      await editor.keyboard.press("Control+d");
       await until("la copia en el archivo", () => read().length === 3 && read()[2].id !== "cta");
       // El foco estaba en el panel; tras elegir en el lienzo, los atajos siguen llegando al editor.
       await node("title").click();
       await until("el foco en el editor", () => editor.evaluate(() => document.activeElement?.className === "ze-stage"));
       await editor.keyboard.press("Control+z");
       await until("deshacer en el archivo", () => read().length === 2);
-      await editor.getByRole("button", { name: "Paragraph", exact: true }).click();
+      await editor.getByRole("button", { name: "Volver a los elementos" }).click();
+      await editor.getByRole("button", { name: "Texto", exact: true }).click();
       await until("el párrafo detrás del título", () => read()[1].type === "Paragraph");
     });
 
@@ -94,6 +96,7 @@ export default async function ({ page, test, ok }) {
           .then((t) => t === "Hello"),
       );
       await node("cta").click();
+      await editor.getByRole("tab", { name: "Contenido" }).click();
       await until("el panel del botón", () => editor.getByRole("textbox", { name: "Texto", exact: true }).isVisible());
       write([PAGE.body[0], { ...PAGE.body[1], children: [text("cta-t", "From the agent")] }]);
       await until("el texto del agente en el lienzo", () =>
@@ -139,10 +142,93 @@ export default async function ({ page, test, ok }) {
       await status("Guardado");
     });
 
+    const centre = async (target) => {
+      const box = await target.boundingBox();
+      return [box.x + box.width / 2, box.y + box.height / 2, box];
+    };
+    const dragTo = async (from, [x, y]) => {
+      const [fx, fy] = await centre(from);
+      await editor.mouse.move(fx, fy);
+      await editor.mouse.down();
+      await editor.mouse.move(fx + 12, fy + 12, { steps: 2 });
+      await editor.mouse.move(x, y, { steps: 6 });
+      await until("la línea de soltar", () => canvas().locator(".ze-line").isVisible());
+      await editor.mouse.up();
+    };
+
+    await test("editor de páginas: arrastrar del panel a la página y mover un bloque por ella", async () => {
+      write(PAGE.body);
+      await until("la página del agente", async () => (await node("title").textContent()) === "Hello" && (await node("cta").count()) === 1);
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      const [x, , title] = await centre(node("title"));
+      await dragTo(editor.getByRole("button", { name: "Imagen", exact: true }), [x, title.y + title.height - 3]);
+      await until(
+        "la imagen entre los dos",
+        () =>
+          read()
+            .map((n) => n.type)
+            .join() === "Heading,Image,Button",
+      );
+      const [tx, , top] = await centre(node("title"));
+      await dragTo(node("cta"), [tx, top.y + 3]);
+      await until("el botón el primero", () => read()[0].type === "Button");
+      // Soltar fuera de la página no añade nada.
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      const [bx, by] = await centre(editor.getByRole("button", { name: "Botón", exact: true }));
+      await editor.mouse.move(bx, by);
+      await editor.mouse.down();
+      await editor.mouse.move(bx + 30, by + 30, { steps: 3 });
+      await editor.mouse.up();
+      await new Promise((r) => setTimeout(r, 500));
+      ok(read().length === 3, "se añadió al soltar fuera");
+    });
+
+    await test("editor de páginas: escribir sobre la página, con Intro y con Esc", async () => {
+      const typeOver = async (value, key) => {
+        await node("title").dblclick();
+        await until("el texto editable", () => canvas().evaluate(() => document.activeElement?.isContentEditable === true));
+        await editor.keyboard.type(value);
+        await editor.keyboard.press(key);
+      };
+      const title = () => read().find((n) => n.id === "title").children[0].text;
+      await typeOver("Written here", "Enter");
+      await until("lo escrito en el archivo", () => title() === "Written here");
+      await typeOver("Never mind", "Escape");
+      await until("el texto de antes", async () => (await node("title").textContent()) === "Written here");
+      ok(title() === "Written here", "Esc guardó el cambio");
+      // Con el foco de vuelta, los atajos son del editor.
+      await until("el foco en el editor", () => editor.evaluate(() => document.activeElement?.className === "ze-stage"));
+      await editor.keyboard.press("Control+z");
+      await until("deshacer lo escrito", () => title() === "Hello");
+    });
+
+    await test("editor de páginas: menú del bloque, historial y secciones ya montadas", async () => {
+      const before = read().length;
+      await node("title").click({ button: "right" });
+      await editor.getByRole("menuitem", { name: "Duplicar" }).click();
+      await until("la copia", () => read().length === before + 1);
+      await canvas().getByRole("button", { name: "Usar una plantilla" }).click();
+      await editor.getByRole("dialog").getByRole("button", { name: "Portada" }).click();
+      await until("la portada al final", () => read().at(-1).type === "LandingHero");
+      await editor.getByRole("button", { name: "Historial", exact: true }).click();
+      await editor.getByRole("button", { name: /Encabezado: añadido/ }).click();
+      await until("volver a antes de la portada", () => read().length === before + 1);
+      await editor.getByRole("button", { name: /Portada: añadido/ }).click();
+      await until("y rehacerla", () => read().at(-1).type === "LandingHero");
+      ok((await editor.locator(".ze-step[aria-current]").textContent()).startsWith("Portada"), "la marca no está en el paso actual");
+    });
+
+    await test("editor de páginas: la vista previa es la página sola", async () => {
+      await editor.getByRole("button", { name: "Vista previa" }).click();
+      const view = () => editor.frames().find((f) => f.url().includes("?preview"));
+      await until("la página en la vista previa", () => view().getByRole("heading", { name: "Hello" }).first().isVisible());
+      ok((await view().locator(".ze-layer, .ze-add").count()) === 0, "quedan piezas del editor");
+      await editor.getByRole("button", { name: "Volver a editar" }).click();
+      ok((await editor.locator(".ze-preview").count()) === 0, "no se cerró");
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
-      await node("cta").click();
-      for (const tab of ["Bloques", "Estructura"]) {
-        await editor.getByRole("tab", { name: tab }).click();
+      const audit = async (where) => {
         await editor.evaluate(axe);
         const found = await editor.evaluate(async () =>
           (
@@ -150,9 +236,23 @@ export default async function ({ page, test, ok }) {
               iframes: false,
               runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
             })
-          ).violations.map((v) => `${v.id}: ${v.nodes[0].target.join(" ")}`),
+          ).violations.map((v) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes[0].failureSummary})`),
         );
-        ok(!found.length, `${tab}: ${found.join(" · ")}`);
+        ok(!found.length, `${where}: ${found.join(" · ")}`);
+      };
+      for (const theme of ["dark", "light"]) {
+        await editor.evaluate((t) => {
+          document.documentElement.dataset.theme = t;
+        }, theme);
+        await node("cta").click();
+        for (const tab of ["Contenido", "Estilo", "Avanzado"]) {
+          await editor.getByRole("tab", { name: tab }).click();
+          await audit(`${theme} ${tab}`);
+        }
+        for (const view of ["Añadir elementos", "Ajustes de la página", "Historial"]) {
+          await editor.getByRole("button", { name: view, exact: true }).click();
+          await audit(`${theme} ${view}`);
+        }
       }
       ok(!problems.length, problems.join(" · "));
     });

@@ -18,6 +18,22 @@ It prints a local address to open in the browser. A page that does not exist yet
 
 After the first `pnpm edit:page`, the command is `node <this repository>/editor/dist/cli.mjs`.
 
+## Editing on screen
+
+| To | Do this |
+|---|---|
+| Add a block | Drag it from the left panel onto the page, or click it to add it next to the selected one |
+| Add a section | `+` below the page for empty columns, the folder for ready-made sections |
+| Change text | Double-click it. `Enter` keeps the change, `Esc` cancels |
+| Move a block | Drag its hand on the page, drag it in Structure, or use the arrows in its right-click menu |
+| Change a block | Select it and use the Content, Style and Advanced tabs |
+| Adjust one screen size | Pick the size in the top bar; the Advanced tab then has a section for that size |
+| Go back | Undo, or pick any step in History. History is emptied on reload |
+| See the page alone | Preview (the eye) |
+| Page title, language, brand and theme | Page settings (the cog) |
+
+`Ctrl+E` finds any block or action, and the menu lists every shortcut. The interface is in Spanish.
+
 ## For agents
 
 1. `blocks` to see what exists and `blocks <Type>` before using one: do not guess props.
@@ -35,10 +51,12 @@ right before each edit. If the file is broken, the editor keeps showing the last
 ## Limits
 
 - It edits page files, not existing `.tsx` components.
-- Text is edited in the side panel, and blocks are inserted with a click, not dragged onto the page.
+- Colors, spacing and corners come from the tokens: there are no free pixel values or custom CSS.
+- Text formatted in pieces (a bold word inside a paragraph) is edited in the side panel, not on the page.
+- Dragging needs a mouse; the click, the menu and Structure do the same without dragging.
 - Interactive blocks that ship as a ready-made example (`Tabs`, `Modal`…) can be placed, styled and swapped for another
   example, but their content is not editable.
-- Brand values, page title and language are changed in their files.
+- Brand values are changed in their own file.
 - Relative `url()` in a `--css` sheet are not served.
 
 ## Security

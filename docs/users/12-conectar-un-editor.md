@@ -294,13 +294,17 @@ pnpm edit:page ../my-app/home.json --css ../my-app/brand.css
 Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
 se crea con el primer cambio si no existía. `--css` añade la hoja de tu marca y `--port` fija el puerto.
 
+- **Sobre la página.** Se arrastran bloques desde el panel, se mueven por su asa y el texto se escribe con doble clic.
+  Al final de la página, `+` añade columnas vacías y la carpeta, secciones ya montadas. Cada bloque tiene sus pestañas de
+  contenido, estilo y ajustes avanzados; hay historial, vista previa por tamaños y un menú con el botón derecho.
+- **Sin arrastrar.** Un clic en el panel inserta el bloque, y el menú y la estructura lo mueven.
 - **A la vez que un agente.** Los dos editáis el mismo archivo y cada uno ve lo que guarda el otro; si coincidís, el
   editor pregunta qué versión conservar. No hay servidor MCP. Las instrucciones del agente están en
   [Editar una página](../agents/05-paginas.md).
 - **Comprobar sin abrirlo.** `node editor/dist/cli.mjs check home.json` valida la página, por ejemplo en CI, y
   `node editor/dist/cli.mjs blocks` lista los bloques.
-- **Lo que no hace.** No edita componentes `.tsx` existentes, no se arrastra desde la paleta y el texto se cambia en el
-  panel lateral. Los bloques de preset (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
+- **Lo que no hace.** No edita componentes `.tsx` existentes ni admite píxeles o CSS sueltos: los valores son los de los
+  tokens. Los bloques de preset (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
 
 ## Escribir un adaptador
 

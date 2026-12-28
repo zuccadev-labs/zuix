@@ -12,6 +12,186 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--z-space-4);
-  min-block-size: 100vh;
   padding: var(--z-space-6);
+}
+/* Con un tamaño elegido arriba se ve dónde acaba la pantalla. */
+#page[style*="inline-size"] {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  outline: 1px solid var(--z-line-strong);
+}
+/* Las marcas las dibuja chrome.ts, con asas: las del conector sobran. */
+.z-editor-overlay {
+  display: none;
+}
+[hidden] {
+  display: none;
+}
+
+/* Huecos vacíos */
+[data-ze-empty] {
+  position: relative;
+  min-block-size: 96px;
+  border-radius: var(--z-radius-sm);
+  outline: 1px dashed var(--z-line-strong);
+  outline-offset: -1px;
+}
+[data-ze-empty]:not(img)::before {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--z-fg-muted);
+  font: var(--z-weight-medium) var(--z-text-title) / 1 var(--z-font-sans);
+  pointer-events: none;
+}
+/* Dentro de otro vacío no se repite el aviso. */
+[data-ze-empty] [data-ze-empty] {
+  min-block-size: var(--z-space-8);
+}
+img[data-ze-empty] {
+  inline-size: 100%;
+  min-block-size: 180px;
+  background: var(--z-surface-2);
+}
+
+/* Contornos y asas */
+.ze-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-top);
+  pointer-events: none;
+}
+.ze-box {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--z-accent);
+}
+.ze-box[data-kind="select"] {
+  border-width: 2px;
+}
+.ze-box[data-kind="parent"] {
+  border-style: dashed;
+}
+.ze-box__name {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: -2px;
+  padding: var(--z-space-0-5) var(--z-space-1-5);
+  background: var(--z-accent-solid);
+  color: var(--z-fg-on-accent);
+  font: var(--z-weight-medium) var(--z-text-caption) / var(--z-leading-snug) var(--z-font-sans);
+  white-space: nowrap;
+}
+.ze-box:not([data-kind="select"]) .ze-box__name {
+  display: none;
+}
+.ze-box__bar {
+  position: absolute;
+  inset-block-start: -13px;
+  inset-inline-end: -1px;
+  display: flex;
+  overflow: clip;
+  border-radius: var(--z-radius-xs);
+  background: var(--z-accent-solid);
+  pointer-events: auto;
+}
+/* Un contenedor lleva las asas en el centro, con más y borrar; un bloque, solo la de arrastrar, en su esquina. */
+.ze-box[data-layout="true"] .ze-box__bar {
+  inset-inline: 0;
+  inline-size: max-content;
+  margin-inline: auto;
+}
+.ze-box[data-layout="false"] :is([data-act="add"], [data-act="remove"]) {
+  display: none;
+}
+.ze-box[data-flush="true"] .ze-box__bar {
+  inset-block-start: 0;
+}
+.ze-box[data-flush="true"] .ze-box__name {
+  inset-block: 0 auto;
+}
+.ze-box__bar button {
+  display: grid;
+  place-items: center;
+  inline-size: 26px;
+  block-size: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--z-fg-on-accent);
+  cursor: pointer;
+}
+.ze-box__bar button:hover {
+  background: color-mix(in srgb, var(--z-fg-on-accent) 18%, transparent);
+}
+.ze-box__bar [data-act="drag"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Arrastrar */
+.ze-line {
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-start: -2px;
+  box-sizing: content-box;
+  min-inline-size: 4px;
+  min-block-size: 4px;
+  border-radius: var(--z-radius-xs);
+  background: var(--z-accent);
+}
+[data-ze-dragging],
+[data-ze-dragging] * {
+  cursor: grabbing;
+}
+[data-ze-moving] {
+  opacity: 0.4;
+}
+[data-ze-into] {
+  outline: 2px solid var(--z-accent-ring);
+  outline-offset: 2px;
+}
+
+/* Zona de añadir */
+.ze-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--z-space-3);
+  margin: var(--z-space-6);
+  padding: var(--z-space-10) var(--z-space-4);
+  border: 1px dashed var(--z-line-strong);
+  border-radius: var(--z-radius-md);
+  color: var(--z-fg-muted);
+  font: var(--z-text-small) / var(--z-leading-snug) var(--z-font-sans);
+}
+[data-ze-blank] .ze-add {
+  min-block-size: 60vh;
+}
+[data-ze-blank] #page {
+  padding-block: 0;
+}
+.ze-add p {
+  margin: 0;
+}
+.ze-add__actions {
+  display: flex;
+  gap: var(--z-space-2);
+}
+.ze-add__actions .z-btn {
+  background: var(--z-surface-3);
+  color: var(--z-fg);
+}
+
+/* Escribir sobre la página */
+[contenteditable] {
+  outline: 2px solid var(--z-accent);
+  outline-offset: 4px;
+  cursor: text;
+  user-select: text;
 }

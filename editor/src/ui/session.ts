@@ -113,6 +113,11 @@ export function createSession({ onPage, onState }: SessionOptions) {
       clearTimeout(timer);
       timer = setTimeout(push, DELAY);
     },
+    /** Guarda ya, sin esperar a que se deje de cambiar. */
+    flush() {
+      clearTimeout(timer);
+      void push();
+    },
     get dirty() {
       return pending !== null;
     },
