@@ -48,7 +48,7 @@ editor o un agente ven los campos válidos; un campo desconocido es un error. El
 | `fonts` | Hojas de estilo de las fuentes. Una ruta local se empaqueta con el sitio; una URL remota funciona, con aviso |
 | `docs.path` | Carpeta de documentación |
 | `docs.areas` | Áreas: cada una es una subcarpeta, una entrada de navbar y una sidebar. `id`, `label`, `icon` y `description` |
-| `pages` | Páginas de catálogo de la suite: `components` (índice y una página por componente, generadas de los manifiestos), `icons`, `tokens`. Desactivadas por defecto |
+| `pages` | Páginas de catálogo de la suite: `components` (índice y una página por componente, generadas de los manifiestos), `icons`, `tokens`, `loaders`, `effects` y `carousels`. Desactivadas por defecto |
 | `home` | Portada: `eyebrow`, `title`, `emphasis`, `subtitle`, `actions` (hasta tres botones), `install` (orden copiable), `sections` y `suite` (cifras y carrusel de la suite zuix). Ver [Portada](../users/05-zudocs.md#portada) |
 | `llms` | `append`: archivo que se añade al final de `llms.txt`. `full`: genera `llms-full.txt` y una copia `.md` por documento (activo por defecto) |
 | `markdown` | `mermaid: true` dibuja los bloques <code>```mermaid</code>. `untrusted: true` rechaza `.mdx` y HTML activo |
@@ -120,7 +120,8 @@ descarté. Las cifras llevan su fecha y cómo se obtuvieron. Las fuentes externa
 ### Componentes dentro de un documento
 
 En archivos `.mdx` están disponibles sin importar: `Icon`, `Alert`, `Badge`, `Button`, `Callout`, `Card`,
-`CardHeader`, `Carousel`, `Kbd`, `Panel`, `StatTile`, `Stepper`, `Tabs`, `Grid`, `Inline` y `Stack`.
+`CardHeader`, `Carousel`, `Kbd`, `Panel`, `StatTile`, `Stepper`, `Tabs`, `Grid`, `Inline`,
+`Stack`, `DocMeta` y `PackageInstall`.
 
 Los archivos `.md` se leen como Markdown normal; los `.mdx` admiten JSX. En `.mdx`, `<Icon name="…">` lleva
 el nombre literal: el sitio solo empaqueta los iconos que encuentra escritos así.

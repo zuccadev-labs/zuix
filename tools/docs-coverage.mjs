@@ -4,6 +4,7 @@
 // Falla (código 1) cuando:
 //   - un componente de zui o una pieza de zout no aparece en la guía de su paquete (docs/users/03-zui.md, 04-zout.md);
 //   - una entrada de `exports` de un paquete publicable no aparece en la documentación de usuario ni en su README;
+//   - una entrada de `exports` no está en la fila de su paquete en docs/package/03-contrato-publico.md;
 //   - una familia `/dom/<nombre>` de zui no tiene fila en la tabla de familias de docs/users/06-frameworks.md, o una
 //     función que exporta no está en «Todas las funciones» bajo esa entrada (o la tabla pone una que no exporta);
 //   - una función de la raíz de zui o zout, de zout/dom o de zicon no aparece en la guía de su paquete;
@@ -12,7 +13,7 @@
 //   - la tabla de `behavior` de 03-zui.md no coincide con html.json;
 //   - la lista de grupos de zui/AGENTS.md no es la de zui/manifest.json;
 //   - un comando de package.json no aparece como `pnpm <comando>` en la documentación;
-//   - la portada de usuarios dice describir otra versión que la de package.json;
+//   - la portada de usuarios o un README de la raíz dice otra versión que la de package.json;
 //   - un enlace relativo de un README, un AGENTS.md o un CHANGELOG, o un enlace a `blob/main/<ruta>` del
 //     repositorio, apunta a un archivo que no existe (los de docs/ los comprueba el build de zudocs).
 //
@@ -53,6 +54,7 @@ const current = [
   ...["suite", "tokens", "zicon", "zui", "zout"].map((p) => `${p}/README.md`),
   "zui/AGENTS.md",
   "zicon/AGENTS.md",
+  "editor/README.md",
   ...md("docs/users"),
   ...md("docs/agents"),
   ...md("docs/development"),
@@ -96,6 +98,15 @@ for (const dir of Object.values(packages)) {
     if (!literal && !abbreviated && !byPattern) missing.push(key);
   }
   if (missing.length) fail(`${pkg.name}: entradas sin documentar: ${missing.join(", ")}`);
+
+  // 2b. Y en la fila de su paquete en el contrato público: lo que no está allí se declara interno.
+  const contract = "docs/package/03-contrato-publico.md";
+  const row = text[contract].split("\n").find((l) => l.startsWith(`| \`${pkg.name}\``) && l.includes("`./")) ?? "";
+  const listed = [...row.matchAll(/`(\.[^`]*)`/g)].map((m) => m[1]);
+  // «./css/*» cubre las entradas de cada marca; `./brand/*` de tokens está fuera del contrato a propósito.
+  const covered = (key) => listed.some((l) => l === key || (l.endsWith("*") && key.startsWith(l.slice(0, -1))));
+  const outside = Object.keys(pkg.exports).filter((k) => k !== "./package.json" && !/^\.\/brand\//.test(k) && !covered(k));
+  if (outside.length) fail(`${contract}: la fila de ${pkg.name} no lista ${outside.join(", ")}`);
 }
 
 // 3. Familias de /dom en la tabla de 06-frameworks.md.
@@ -210,10 +221,16 @@ function sameDrawing() {
   if (missing.length) fail(`comandos de package.json sin documentar: ${missing.join(", ")}`);
 }
 
-// 8. Versión que dice describir la portada de usuarios.
+// 8. Versión que dicen la portada de usuarios y los README de la raíz.
 {
-  const m = /Esta documentación describe la `([\d.]+)`/.exec(text["docs/users/README.md"]);
-  if (m && m[1] !== version) fail(`docs/users/README.md: dice describir la ${m[1]}; la versión es ${version}`);
+  for (const [file, re] of [
+    ["docs/users/README.md", /Esta documentación describe la\s+`([\d.]+)`/],
+    ["README.md", /current version is\s+`([\d.]+)`/],
+    ["README.es.md", /versión actual es la\s+`([\d.]+)`/],
+  ]) {
+    const said = re.exec(text[file])?.[1];
+    if (said !== version) fail(`${file}: dice que la versión es la ${said ?? "(no la dice)"}; es la ${version}`);
+  }
 }
 
 // 9. Enlaces de los README, AGENTS.md y CHANGELOG (los de docs/ los comprueba zudocs).

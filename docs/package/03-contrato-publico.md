@@ -36,9 +36,9 @@ Escribí este documento para obligarme: antes de fusionar un cambio miro esta ta
 |---|---|
 | `@zuccadev-labs/zuix-tokens` | `./tokens.css`, `./tokens.compat.css`, `./tailwind.css`, `./docusaurus.css`, `./tokens.json`, `./dtcg/*`, `./css/*` y `./fonts/*` (y cada marca incluida, de forma explícita), `./brands/*`, `./schema/*`, `./compat/*`, `./brand` |
 | `@zuccadev-labs/zuix-zicon` | `.`, `./core`, `./all`, `./dom`, `./element`, `./icons/*`, `./manifest.json`, `./sprite.svg`, `./svg/*`, `./dist/zicon.element.js` |
-| `@zuccadev-labs/zuix-zui` | `.`, `./dom`, `./dom/core`, `./dom/dates`, `./dom/forms`, `./dom/data`, `./dom/content`, `./dom/agenda`, `./dom/charts`, `./dom/color`, `./dom/media`, `./dom/effects`, `./dom/time`, `./dom/terminal`, `./dom/chat`, `./dom/ai`, `./dom/dashboard`, `./dom/people`, `./dom/nodes`, `./dom/page`, `./styles.css`, `./styles.compat.css`, `./styles/*`, `./styles/components/*`, `./manifest.json`, `./html.json`, `./dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog.json`, `./editor/catalog.schema.json`, `./editor/document.schema.json`, `./dist/zui.css`, `./dist/zui.compat.css`, `./dist/zui.dom.js`, `./dist/zui.dom.carousel-gl.js` |
-| `@zuccadev-labs/zuix-zout` | `.`, `./dom`, `./styles.css`, `./styles.compat.css`, `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css`, `./styles/adaptive.css`, `./manifest.json`, `./html.json`, `./dist/zout.css`, `./dist/zout.compat.css`, `./dist/zout.dom.js` |
-| `@zuccadev-labs/zuix` (paraguas) | `.`, `./zui`, `./zui/dom`, `./zui/dom/core`, `./zui/dom/dates`, `./zui/dom/forms`, `./zui/dom/data`, `./zui/dom/content`, `./zui/dom/agenda`, `./zui/dom/charts`, `./zui/dom/color`, `./zui/dom/media`, `./zui/dom/effects`, `./zui/dom/time`, `./zui/dom/terminal`, `./zui/dom/chat`, `./zui/dom/ai`, `./zui/dom/dashboard`, `./zui/dom/people`, `./zui/dom/nodes`, `./zui/dom/page`, `./zui/dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog`, `./zout`, `./zout/dom`, `./zicon`, `./zicon/core`, `./zicon/dom`, `./zicon/all`, `./zicon/element`, `./styles.css`, `./styles.compat.css`, `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css`, `./styles/adaptive.css`, `./tokens.css`, `./tokens.compat.css`, `./tokens/dazlabs.css`, `./tokens/zutool.css`, `./tokens/zenith.css`, `./tokens/zuccadev.css`, `./tokens/fonts/dazlabs.css`, `./tokens/fonts/zutool.css`, `./tokens/fonts/zenith.css`, `./tokens/fonts/zuccadev.css`, `./tailwind.css`, `./docusaurus.css`, `./brand` |
+| `@zuccadev-labs/zuix-zui` | `.`, `./dom`, `./dom/core`, `./dom/dates`, `./dom/forms`, `./dom/data`, `./dom/content`, `./dom/agenda`, `./dom/charts`, `./dom/color`, `./dom/media`, `./dom/effects`, `./dom/time`, `./dom/terminal`, `./dom/chat`, `./dom/ai`, `./dom/dashboard`, `./dom/people`, `./dom/nodes`, `./dom/page`, `./styles.css`, `./styles.compat.css`, `./styles/*`, `./styles/components/*`, `./manifest.json`, `./html.json`, `./dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog.json`, `./editor/catalog.schema.json`, `./editor/document.schema.json`, `./dist/zui.css`, `./dist/zui.compat.css`, `./dist/zui.dom.js`, `./dist/zui.dom.carousel-gl.js`, `./adaptive`, `./locales/en`, `./locales/es`, `./locales/pt`, `./locales/fr`, `./locales/de` |
+| `@zuccadev-labs/zuix-zout` | `.`, `./dom`, `./styles.css`, `./styles.compat.css`, `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css`, `./styles/adaptive.css`, `./manifest.json`, `./html.json`, `./dist/zout.css`, `./dist/zout.compat.css`, `./dist/zout.dom.js`, `./locales/en`, `./locales/es`, `./locales/pt`, `./locales/fr`, `./locales/de` |
+| `@zuccadev-labs/zuix` (paraguas) | `.`, `./zui`, `./zui/dom`, `./zui/dom/core`, `./zui/dom/dates`, `./zui/dom/forms`, `./zui/dom/data`, `./zui/dom/content`, `./zui/dom/agenda`, `./zui/dom/charts`, `./zui/dom/color`, `./zui/dom/media`, `./zui/dom/effects`, `./zui/dom/time`, `./zui/dom/terminal`, `./zui/dom/chat`, `./zui/dom/ai`, `./zui/dom/dashboard`, `./zui/dom/people`, `./zui/dom/nodes`, `./zui/dom/page`, `./zui/dom/carousel-gl`, `./editor`, `./editor/react`, `./editor/catalog`, `./zout`, `./zout/dom`, `./zicon`, `./zicon/core`, `./zicon/dom`, `./zicon/all`, `./zicon/element`, `./styles.css`, `./styles.compat.css`, `./styles/shell.css`, `./styles/layout.css`, `./styles/pages.css`, `./styles/site.css`, `./styles/adaptive.css`, `./tokens.css`, `./tokens.compat.css`, `./tokens/dazlabs.css`, `./tokens/zutool.css`, `./tokens/zenith.css`, `./tokens/zuccadev.css`, `./tokens/fonts/dazlabs.css`, `./tokens/fonts/zutool.css`, `./tokens/fonts/zenith.css`, `./tokens/fonts/zuccadev.css`, `./tailwind.css`, `./docusaurus.css`, `./brand`, `./zui/adaptive`, `./styles/components/*`, `./zui/locales/en`, `./zui/locales/es`, `./zui/locales/pt`, `./zui/locales/fr`, `./zui/locales/de`, `./zout/locales/en`, `./zout/locales/es`, `./zout/locales/pt`, `./zout/locales/fr`, `./zout/locales/de` |
 
 Todos exponen además `./package.json`. El paraguas no añade superficie: cada entrada reexporta la del paquete
 que nombra, y `./styles.css` importa las hojas de `tokens`, `zui` y `zout` en ese orden.
@@ -93,7 +93,7 @@ Tres casos que parecen menores y no lo son:
 - De las cinco hojas por familia de `zout`, qué regla va en cada una y los nombres de sus subcapas. Es contrato que existan
   con ese nombre y que las cinco juntas, en cualquier orden, equivalgan a `styles.css`.
 - El contenido de los bundles minificados, más allá de sus exportaciones.
-- `zudocs`, `examples/` y `tools/`.
+- `zudocs`, `editor/`, `examples/` y `tools/`.
 
 ## Cómo se detecta un cambio incompatible
 
@@ -102,12 +102,12 @@ Tres casos que parecen menores y no lo son:
 | `git diff` de `zui/html.json` y `zout/html.json` | Cambios en marcado, clases y atributos |
 | `git diff` de `zui/manifest.json`, `zout/manifest.json` | Props, clases y tokens declarados |
 | `git diff` de `zicon/manifest.json` | Iconos añadidos, eliminados o renombrados |
-| `git diff` de `tokens/dist/tokens.json` | Tokens |
+| `git diff` de `tokens/src/base.json` y `tokens/brands/` | Tokens. `tokens/dist/` no se versiona: su diferencia no aparece en la revisión |
 | `pnpm test:html`, `pnpm test:browser` | Comportamiento, eventos y accesibilidad |
 | `pnpm test:unit` | La lógica que comparten React y el modo sin framework |
 | `pnpm test:pack` | Entradas de `exports`, tipos y marcado renderizado en servidor |
 
-Estos archivos son generados: su diferencia en una revisión es el resumen del cambio de contrato.
+Salvo los de `tokens/`, estos archivos son generados: su diferencia en una revisión es el resumen del cambio de contrato.
 
 ## Lo que falta
 

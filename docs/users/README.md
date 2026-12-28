@@ -17,7 +17,8 @@ completa esas hojas y arregla piezas que se salían de una columna estrecha; la 
 desplegables y la lectura de derecha a izquierda; la `0.6.4` pule el visor de fotos, los importes, los
 avatares en grupo y el panel, comprueba los valores de una marca y aligera este sitio; la `0.6.5` compila
 [tu propia marca](./19-marca-propia.md) desde fuera, da nombre y uso a los tipos de cada componente, añade los de
-campos, avisos y pasos, y reparte los estilos de `zout` por familias. Si sobrescribes
+campos, avisos y pasos, y reparte los estilos de `zout` por familias; la `0.6.6` añade
+`PricingComparison`, la tabla que compara planes. Si sobrescribes
 variables de algún componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
 
 Desde la `0.2.0` solo he retirado dos cosas, las dos en la `0.6.0` y por accesibilidad: el rol del campo de
@@ -81,10 +82,13 @@ pnpm add react react-dom
 | `@zuccadev-labs/zuix/styles.compat.css`, `/tokens.compat.css` | Las mismas hojas para Chromium 109, Firefox 115 y Safari 15.4 ([Modo compat](./10-compatibilidad.md#modo-compat)) |
 | `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css`, `/tokens/zuccadev.css` | Una sola marca en `:root` |
 | `@zuccadev-labs/zuix/tokens/fonts/dazlabs.css`, `/tokens/fonts/zutool.css`, `/tokens/fonts/zenith.css`, `/tokens/fonts/zuccadev.css` | Las fuentes de una marca, opcionales ([Cargar las fuentes](./01-tokens.md#cargar-las-fuentes)) |
+| `@zuccadev-labs/zuix/styles/components/<componente>.css`, `/styles/shell.css`, `/styles/layout.css`, `/styles/pages.css`, `/styles/site.css`, `/styles/adaptive.css` | Una hoja por componente de `zui` y por familia de `zout` ([Estilos](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)) |
+| `@zuccadev-labs/zuix/brand` y el comando `zuix-brand` | Compilar [tu propia marca](./19-marca-propia.md) |
+| `@zuccadev-labs/zuix/zui/locales/<id>`, `/zout/locales/<id>` | Los paquetes de idioma ([Idiomas](./14-idiomas.md)) |
 | `@zuccadev-labs/zuix/tailwind.css`, `/docusaurus.css` | Puentes de los tokens a Tailwind 4 y a Docusaurus |
 | `@zuccadev-labs/zuix/zui`, `/zui/dom`, `/zui/dom/carousel-gl` | Las mismas entradas de `@zuccadev-labs/zuix-zui` |
 | `@zuccadev-labs/zuix/zui/adaptive` | El núcleo de los layouts adaptativos, sin React ni DOM ([Layouts adaptativos](./13-layouts-adaptativos.md)) |
-| `@zuccadev-labs/zuix/zui/dom/core`, `/zui/dom/<familia>` | El núcleo y cada familia del modo sin framework: `dates`, `data`, `content`, `agenda`, `charts`, `color`, `media`, `effects`, `time`, `terminal`, `chat`, `ai`, `dashboard`, `people` y `nodes` ([Elegir entrada](./06-frameworks.md#elegir-entrada-todo-o-por-familias)) |
+| `@zuccadev-labs/zuix/zui/dom/core`, `/zui/dom/<familia>` | El núcleo y cada familia del modo sin framework: `dates`, `forms`, `data`, `content`, `agenda`, `charts`, `color`, `media`, `effects`, `time`, `terminal`, `chat`, `ai`, `dashboard`, `people`, `nodes` y `page` ([Elegir entrada](./06-frameworks.md#elegir-entrada-todo-o-por-familias)) |
 | `@zuccadev-labs/zuix/editor`, `/editor/react`, `/editor/catalog` | El conector de editores visuales de `@zuccadev-labs/zuix-zui/editor` y su catálogo como módulo ([Conectar un editor](./12-conectar-un-editor.md)) |
 | `@zuccadev-labs/zuix/zout`, `/zout/dom` | `@zuccadev-labs/zuix-zout`, `@zuccadev-labs/zuix-zout/dom` |
 | `@zuccadev-labs/zuix/zicon`, `/zicon/core`, `/zicon/dom`, `/zicon/element`, `/zicon/all` | Las mismas entradas de `@zuccadev-labs/zuix-zicon` |
@@ -154,5 +158,8 @@ Sin React, en HTML plano o en otro framework: [Frameworks](./06-frameworks.md).
 
 ## Para agentes de IA
 
-La guía está en [Kit de agente](../agents/README.md). Cada paquete trae un `manifest.json` legible por
-máquina, y `zui` y `zicon` incluyen su `AGENTS.md` en el paquete publicado.
+La guía está en [Kit de agente](../agents/README.md). `zui`, `zout` y `zicon` traen un `manifest.json`
+legible por máquina, y `tokens`, su `tokens.json`. `zui` y `zicon` incluyen además su `AGENTS.md` en el paquete publicado.
+
+El sitio sirve un mapa de la documentación en [`llms.txt`](https://zuccadev-labs.github.io/zuix/llms.txt) y toda en un
+archivo en [`llms-full.txt`](https://zuccadev-labs.github.io/zuix/llms-full.txt).

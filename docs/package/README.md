@@ -3,7 +3,7 @@
 Cómo se versionan, se construyen y se publican los paquetes de la suite.
 
 Los paquetes están en npmjs.com desde el 2026-11-14, bajo el scope `@zuccadev-labs`, con licencia MIT y
-acceso público. La `0.1.0` la publiqué a mano, con 2FA y sin procedencia. La `0.2.0` y la `0.3.0` las publicó
+acceso público. La `0.1.0` la publiqué a mano, con 2FA y sin procedencia. Desde la `0.2.0`, todas las publica
 el workflow `release` al fusionar en `main` la subida de versión
 ([Publicación automática](./02-publicacion.md#publicación-automática-desde-main)).
 
@@ -55,7 +55,7 @@ Ninguno incluye `src/`, pruebas ni `compat/*.inventory.json`; todos llevan `READ
 `LICENSE`. `zui` lleva además `AGENTS.md` y `THIRD_PARTY_NOTICES.md`, y `zicon`, `AGENTS.md`.
 
 `@zuccadev-labs/zuix-zudocs` es la plantilla del sitio: lleva `"private": true` y no se publica. Tampoco
-`examples/app` ni la raíz.
+`editor/`, los paquetes de `examples/` ni la raíz.
 
 ## Comandos
 
@@ -87,7 +87,7 @@ zui/dist/
 `zicon.element.js`. `tokens/dist/` lo genera `pnpm tokens`, salvo `tokens.compat.css` y `brands/*.compat.css`, que
 salen del mismo paso que `zui.compat.css` porque llevan resueltos los colores que mezclan los componentes
 ([Modo compat](../users/10-compatibilidad.md#modo-compat)). El paraguas no tiene `dist/`: sus archivos (`suite/*.js`, `*.d.ts`,
-`*.css`) son reexportaciones de una línea escritas a mano. `dist/` está en `.gitignore`: se genera, no se edita.
+`*.css`) son reexportaciones de una línea escritas a mano, salvo `suite/styles/components/`, que genera `pnpm dist` y no se versiona. `dist/` está en `.gitignore`: se genera, no se edita.
 
 Los bundles de navegador se quedan en la raíz de `dist/`: sus rutas se enlazan por URL
 (`…/@zuccadev-labs/zuix-zui/dist/zui.css`) y son parte del contrato público.
@@ -131,7 +131,7 @@ El build no necesita ninguna dependencia propia: usa `typescript` y `esbuild`, q
 ### `"use client"`
 
 Va en el fuente, en la primera línea, y `tsc` lo conserva. El build falla si un archivo lo declara y su
-salida no. Lo llevan unos sesenta módulos: los que usan hooks, contexto, clases de React o manejadores de
+salida no. Lo llevan más de doscientos módulos: los que usan hooks, contexto, clases de React o manejadores de
 eventos propios. No lo llevan los componentes que solo producen marcado (`Button`, `Badge`, `Card`, `Icon`,
 `Page`, `Rail`…), que así pueden renderizarse en un Server Component.
 
@@ -150,9 +150,10 @@ Consecuencias en Next.js App Router, comprobadas en cada cambio con `pnpm test:p
 | Paquete | Con efectos | Por qué |
 |---|---|---|
 | `zicon` | `index`, `all`, `element` y `dist/zicon.element.js` | Registran el set o definen `<z-icon>` al importarse |
-| `zui`, `zout` | Todo `.css`, los módulos de `dom/` y `dist/*.dom.js` | Los estilos se importan por su efecto; los módulos `dom` registran sus iconos al cargarse |
+| `zui` | Todo `.css` y `dist/zui.dom.js` | Los módulos de `dom/` no se declaran: importar solo `toast()` no arrastra las demás familias |
+| `zout` | Todo `.css`, los módulos de `dom/` y `dist/zout.dom.js` | Los estilos se importan por su efecto; los módulos `dom` registran sus iconos al cargarse |
 | `tokens` | Todo `.css` | Solo publica CSS y JSON |
-| Paraguas | `zicon.js`, `zicon-all.js`, `zicon-element.js`, `zui-dom.js`, `zout-dom.js` y todo `.css` | Reexportan entradas que tienen efectos |
+| Paraguas | `zicon.js`, `zicon-all.js`, `zicon-element.js`, `zout-dom.js` y todo `.css` | Reexportan entradas que tienen efectos |
 
 El resto se declara sin efectos para que el bundler descarte los componentes que no se usan. La lista
 nombra las rutas de `src/` y las de `dist/` porque `publishConfig` no puede reescribir este campo.
@@ -208,12 +209,14 @@ pnpm test:pack
    sueltos y con `@zuccadev-labs/zuix/styles.css` y las subrutas del paraguas. Falla si el set completo de
    iconos entra en el bundle. Una tercera compilación importa `@zuccadev-labs/zuix/styles.compat.css` y falla si
    la hoja resultante conserva `@import`, `@layer` o `color-mix()`.
-5. Un proyecto sin React: instala los tarballs e importa los módulos `dom`, sueltos y por el paraguas, en
+5. Un proyecto con solo el paraguas: `zuix-brand` compila una marca propia, `--check` la da por buena y rechaza otra
+   sin contraste.
+6. Un proyecto sin React: instala los tarballs e importa los módulos `dom`, sueltos y por el paraguas, en
    Node.
-6. Con `--next`, un proyecto Next.js (última versión estable, App Router): `next build`, `next start` y una
+7. Con `--next`, un proyecto Next.js (última versión estable, App Router): `next build`, `next start` y una
    pasada en Chrome con marcado de servidor, hidratación e interacción, incluida una ruta que lo importa todo
    por el paraguas.
-7. `publint` en los cinco y `@arethetypeswrong/cli` en los cuatro con JavaScript, con `pnpm dlx`. Sin red se
+8. `publint` en los cinco y `@arethetypeswrong/cli` en los cuatro con JavaScript, con `pnpm dlx`. Sin red se
    avisa y no cuenta como fallo; `--skip-lint` los omite.
 
 Los proyectos de prueba tienen su propio `pnpm-workspace.yaml`, que los convierte en raíz independiente.

@@ -69,9 +69,13 @@ pnpm bump minor            # o patch, major, 0.3.0
 pnpm install               # actualiza el lockfile
 ```
 
-`pnpm bump` cambia `version` en los cinco `package.json` y convierte "Sin publicar" en
+`pnpm bump` cambia `version` en los `package.json` de los cinco paquetes y de `zudocs` (privado, mismo número) y convierte "Sin publicar" en
 `## [X.Y.Z] - fecha`. Un paquete sin cambios anotados recibe la línea "Sin cambios en este paquete". Si
 ningún paquete tiene cambios anotados, se niega a subir. No acepta una versión anterior a la actual.
+
+Después se pone la versión nueva, con lo que trae, en `docs/users/README.md`, `README.md` y `README.es.md`:
+`pnpm docs:coverage` falla si alguno dice otra. Al final, `pnpm check`: el catálogo del editor lleva la versión dentro y la
+CI falla si no está regenerado.
 
 No crea commits ni etiquetas, ni publica.
 
@@ -83,8 +87,9 @@ pnpm bump minor → commit "release: vX.Y.Z" en una rama → pull request → ci
               workflow release: detecta la versión nueva → verifica → publica en npm → etiqueta vX.Y.Z y Release
 ```
 
-1. `pnpm bump …` y `pnpm install` en una rama, un commit `release: vX.Y.Z` y un pull request. El pull
-   request solo lleva la subida: los cinco `package.json`, los cinco `CHANGELOG.md` y el lockfile.
+1. En una rama, los pasos de arriba, un commit `release: vX.Y.Z` y un pull request. Solo lleva la subida: los
+   `package.json` y `CHANGELOG.md` de los cinco paquetes y de `zudocs`, las tres portadas, `zui/editor/catalog.json`,
+   `zui/src/editor/blocks.generated.ts` y el lockfile si cambió.
 2. El workflow `ci` lo verifica como cualquier cambio.
 3. Al fusionarlo en `main`, el workflow `release` ve que la versión de los `package.json` no está en el
    registro, repite la verificación, publica los cinco paquetes y crea la etiqueta `vX.Y.Z` y el GitHub
@@ -111,8 +116,8 @@ versión es única. `tools/version.mjs` no tiene dependencias, tiene pruebas uni
 CI solo necesita comparar esa versión con el registro. Si la suite pasa algún día a versiones
 independientes, Changesets es el reemplazo natural.
 
-El flujo completo (subida, pull request, fusión y publicación automática) lo he recorrido dos veces, con
-la `0.2.0` el 2026-11-19 y con la `0.3.0` el 2026-11-21.
+El flujo completo (subida, pull request, fusión y publicación automática) es el de todas las versiones desde la
+`0.2.0`.
 
 ## Lo que no he comprobado
 

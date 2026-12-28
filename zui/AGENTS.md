@@ -37,6 +37,8 @@ verificación. Un cambio está terminado cuando la verificación pasa.
     `src/locales/en.ts` con su espacio de nombres y en los paquetes `es`, `pt`, `fr` y `de` (`pnpm locales` lo
     exige); el componente la mezcla con `localize(espacio, CONSTANTE)` (core y solo marcado) o
     `useLocale().messages(espacio, CONSTANTE)` (cliente), siempre por debajo de `labels`.
+    `pnpm locales` solo ve constantes con nombre `*_LABELS`: una `LABELS` local o un texto suelto por prop se queda en
+    inglés. Algún componente antiguo los tiene; uno nuevo, no.
 12. **`"use client"`** en la primera línea de un módulo con hooks, contexto o manejadores de eventos propios.
     Un componente de solo marcado no lo lleva: así se renderiza en un Server Component.
 
@@ -46,13 +48,16 @@ verificación. Un cambio está terminado cuando la verificación pasa.
 src/components/<grupo>/<Componente>.tsx            implementación
 src/components/<grupo>/<Componente>.manifest.json  contrato legible por máquina
 src/components/<grupo>/index.ts                    exportaciones del grupo
-src/styles/<grupo>.css                             estilos del grupo, dentro de @layer zui.<grupo>
+src/styles/*.css                                   estilos, cada regla en la capa de su grupo (@layer zui.<grupo>); un
+                                                   grupo puede ocupar varias hojas y index.css las reúne
 src/styles/native.css                              neutraliza <dialog>, [popover] y <button> para el contrato HTML
 src/core/*.ts                                      lógica compartida, sin React ni efectos al importar: colocación,
                                                    foco itinerante, búsqueda por letra, capas, foco, presencia, fechas…
 src/primitives/*                                   primitivas de React sobre core: diálogo (<dialog>), capa
                                                    (popover), menú, slot, hooks, campo nativo oculto
 src/dom/*.ts                                       comportamiento sin framework (@zuccadev-labs/zuix-zui/dom), sobre core
+src/locales/*.ts                                   paquetes de idioma
+src/editor/*                                       conector de editores visuales
 ```
 
 Grupos: `actions`, `forms`, `agenda`, `data`, `charts`, `feedback`, `content`, `media`, `effects`, `overlay`, `navigation`, `carousel`, `time`, `terminal`, `chat`, `ai`, `dashboard`, `people`, `nodes`.
@@ -225,9 +230,10 @@ Desde la raíz de zuix:
 
 ```
 pnpm tokens       # el contraste de los pares que usan las hojas
-pnpm style-audit  # color, prim, token, emoji, inline: todo en 0
+pnpm style-audit  # color, prim, token, emoji, inline, named, important, zindex, px, sides: todo en 0
 pnpm lint         # Biome y la regla de "use client"
 pnpm typecheck    # sin errores
+pnpm locales      # si añadiste o cambiaste textos (*_LABELS)
 pnpm manifest     # todo componente exportado tiene manifiesto válido
 pnpm barrels      # todo componente con manifiesto se exporta desde la raíz del paquete
 pnpm html         # el contrato HTML se regenera

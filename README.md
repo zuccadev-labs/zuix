@@ -41,6 +41,7 @@ and the framework-free mode.
 | `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 276 accessible components that only read tokens | Yes |
 | `@zuccadev-labs/zuix-zout` | [`zout/`](./zout/README.md) | 35 layouts: shell, split panes, work tabs, grids, page layouts | Yes |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Documentation standard and Docusaurus template | No |
+| `@zuccadev-labs/zuix-editor` | [`editor/`](./editor/README.md) | Visual editor for `zuix.page` files, run with `pnpm edit:page` | No |
 
 The five published packages share one version number and are installed and upgraded together.
 
@@ -128,7 +129,7 @@ both on every change ([Compatibility](./docs/users/10-compatibilidad.md#react)).
 | Area | State |
 |---|---|
 | Accessibility | WCAG 2.2 AA is measured, not assumed: the token build checks every text and surface pair the stylesheets actually use (4.5:1) and non-text contrast (3:1). `forced-colors`, `prefers-contrast`, `prefers-reduced-motion` and `prefers-reduced-transparency` are handled, right-to-left works through logical properties, and touch targets grow to 40 px with a coarse pointer |
-| Browsers | Chrome and Edge 116, Firefox 125, Safari 17, iOS Safari 18.3. The Popover API sets the floor |
+| Browsers | Chrome and Edge 116, Firefox 125, Safari 17, iOS Safari 18.3. The Popover API sets the floor. A [compat stylesheet](./docs/users/10-compatibilidad.md#modo-compat) plus a polyfill goes down to Chromium 109, Firefox 115 and Safari 15.4 |
 | Runtime | Node 22.12 or later for the packages; React and React DOM 18.2 or later, or 19, as optional peers |
 | Security | Framework-free code writes text with `textContent`, works under Trusted Types and a strict Content Security Policy, and `<z-icon>` never uses `innerHTML`. Releases are published from CI with npm trusted publishing and provenance |
 
@@ -176,7 +177,13 @@ The site is published at <https://zuccadev-labs.github.io/zuix/> and its sources
 | [`docs/package/`](./docs/package/README.md) | Versioning, packaging and publishing |
 | [`docs/investigations/`](./docs/investigations/README.md) | My research notes and the decisions behind the design |
 
-Upgrading from 0.1: [upgrade guide](./docs/users/08-actualizar-de-0-1-a-0-2.md). To contribute:
+For language models, the site serves a map of the documentation in
+[`llms.txt`](https://zuccadev-labs.github.io/zuix/llms.txt), all of it in one file in
+[`llms-full.txt`](https://zuccadev-labs.github.io/zuix/llms-full.txt), and every document and component page as
+Markdown at its own address plus `.md`.
+
+Upgrading: [from 0.5 to 0.6](./docs/users/17-actualizar-de-0-5-a-0-6.md) and
+[from 0.1 to 0.2](./docs/users/08-actualizar-de-0-1-a-0-2.md). To contribute:
 [`CONTRIBUTING.md`](./CONTRIBUTING.md). To report a vulnerability: [`SECURITY.md`](./SECURITY.md).
 Code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
@@ -184,13 +191,11 @@ Code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 The suite is on npm under the `@zuccadev-labs` organization
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). The current version is
-`0.5.0`. It grows the catalog from 224 to 274 components and from 30 to 35 layouts and adds adaptive layouts
-by size class, component texts in five languages (`en`, `es`, `pt`, `fr`, `de`), a connector for visual page
-editors, infrastructure diagrams, cards with generated pattern covers and animated backgrounds, new charts, form
-pieces (Cascader, TreeSelect, MaskedInput) and `DataTable` as an editable, virtualized grid. Nothing was
-removed since `0.2.0`; `0.3.0` gave every component a new visual base. `0.2.0` was the one that broke
-with `0.1.0`: I dropped the third-party UI library the React binding was built on, moved dialogs to the
-native `<dialog>` and raised the minimum Node version. While the version is `0.x`, a `MINOR` bump may break
+`0.6.6`, with 276 components and 35 layouts. The `0.6` line adds one stylesheet per component, named accents and
+fonts per brand, a command that compiles your own brand (`zuix-brand`), glass icons and a pass over security,
+accessibility and SEO. `0.6.0` changed the markup of two pieces for accessibility
+([upgrade guide](./docs/users/17-actualizar-de-0-5-a-0-6.md)); nothing else has been removed since `0.2.0`, the
+version that broke with `0.1.0`. What each version brings is in the `CHANGELOG.md` of each package. While the version is `0.x`, a `MINOR` bump may break
 ([Versioning](./docs/package/01-versionado.md)). Releases are published automatically when a version bump
 reaches `main` ([Publishing](./docs/package/02-publicacion.md)).
 

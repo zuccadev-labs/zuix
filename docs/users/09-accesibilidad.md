@@ -54,7 +54,7 @@ Cada componente interactivo sigue el patrón de APG que le corresponde. Lo que m
 | Árbol | Flechas para moverse, expandir y plegar; letra para saltar |
 | Avisos | F8 lleva el foco al más reciente; Escape lo descarta; el cierre automático se detiene con el foco o el puntero encima |
 | Tooltip | Aparece al enfocar; la burbuja admite el puntero; Escape la cierra |
-| Divisores y tiradores de `zout` | Flechas, Inicio y Fin |
+| Divisores y tiradores de `zout` | Flechas. Inicio y Fin llevan un divisor a sus límites; en un tirador, Inicio vuelve a su tamaño por defecto |
 
 Escape cierra solo la capa de arriba. En escritura de derecha a izquierda las flechas horizontales se
 invierten.
@@ -85,8 +85,9 @@ por el lado que toca. No hay prop ni proveedor: la dirección se lee del DOM.
 
 - **Nombres accesibles.** Un `IconButton`, un `Popover` o un `Icon` informativo necesitan su `label`. Los tipos
   lo exigen donde pueden.
-- **Idioma de los textos.** Los componentes traen etiquetas por defecto en inglés (`Close`, `Next slide`,
-  `Notifications (F8)`); se traducen por props.
+- **Idioma de los textos.** Las etiquetas salen en inglés (`Close`, `Next slide`, `Notifications (F8)`) si no eliges
+  otro idioma. Hay paquetes en `en`, `es`, `pt`, `fr` y `de`, con `LocaleProvider` en React o `setLocale()` sin él
+  ([Idiomas](./14-idiomas.md)); una prop manda sobre el paquete.
 - **Jerarquía de encabezados.** `PageHeader`, `PageSection`, `Accordion` y los componentes con título propio
   (`CalendarHeatmap`, `HabitCalendar`, `SlotPicker`, `Artifact`, `KanbanBoard`, `ApprovalCard`, `MessageList`,
   `ActivityFeed`, `ReviewSummary`…) aceptan `headingLevel`; sin React, `data-heading-level`. Elige el nivel según

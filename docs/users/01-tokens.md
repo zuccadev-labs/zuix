@@ -1,7 +1,8 @@
 # Tokens
 
 `@zuccadev-labs/zuix-tokens` es la fuente única de los valores de diseño. Iconos, componentes, layouts y
-documentación leen de aquí. Cambiar de marca es añadir o editar un archivo en `tokens/brands/`.
+documentación leen de aquí. Una marca es un archivo JSON: en tu proyecto lo compila el comando `zuix-brand`
+([Marca propia](./19-marca-propia.md)); en este repositorio va en `tokens/brands/`.
 
 ## Tres niveles
 
@@ -29,9 +30,9 @@ comprueba.
 | Elevación | `shadow-sm`, `md`, `lg` |
 | Movimiento | `duration-press`, `fast`, `normal`, `slow`; `ease-standard`, `out`, `emphasized`, `exit`, `spring` |
 | Capas | `layer-sticky`, `overlay`, `menu`, `dialog`, `popover`, `tooltip`, `toast`, `top`; y `layer-below` y `layer-raised` para el apilamiento dentro de un componente |
-| Layout | `rail-width`, `sidebar-width`, `inspector-width`, `header-height`, `shell-gap`, `stage-pad-x`, `stage-pad-y`, `content-max`, `prose-max`, `touch-target`; y los del sitio de documentación, `docs-*` |
+| Layout | `rail-width`, `sidebar-width`, `inspector-width`, `header-height`, `shell-gap`, `stage-pad-x`, `stage-pad-y`, `content-max`, `prose-max`, `touch-target`; los anchos y las clases de tamaño, `container-*` y `size-*` ([Layouts adaptativos](./13-layouts-adaptativos.md)); y los del sitio de documentación, `docs-*` |
 | Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*`, `icon-glass-*` (el acabado de cristal de los iconos, [Zicon](./02-zicon.md#acabado-de-cristal)) |
-| Componente | `focus-width`, `focus-offset`, `focus-ring`, `scrim`, `control-height-xs`, `sm`, `md`, `lg`, `control-radius-sm`, `control-radius`, `control-radius-lg`, `control-bg`, `control-bg-hover`, `control-border`, `control-border-hover`, `field-radius-multiline`, `item-radius`, `button-*`, `card-*`, `panel-radius`, `popup-*`, `tooltip-bg`, `glass-rim`, `reading-bg`, `code-*`, `calendar-*`, `theme-switch-*` |
+| Componente, por pieza | `elevation-1` a `elevation-3`, `media-*`, `wallpaper-*`, `chart-*`, `heatmap-*`, `event-*`, `timegrid-*`, `otp-matrix-*`, `port-*`, `node-canvas-min-height`, `theme-switch-*` |
 
 La lista completa, con su valor por marca y tema, está en `tokens.json` y en la página [Tokens](/tokens).
 
@@ -82,7 +83,8 @@ Para conservar los tamaños de ratón en táctil: `:root { --z-touch-target: 0px
 | `zenith` | Índigo | Geist, Geist Mono | La creé para el piloto local de zudocs sobre Zenith; usa la familia base |
 | `zuccadev` | `#4AB9E7` (cian) | Unbounded, Hanken Grotesk, JetBrains Mono | Marca personal de zuccadev, tomada de su letrero de neón: cian, lavanda y rojo sobre azul noche |
 
-La marca por defecto se fija en `tokens/config.json`. Cómo crear una: [Cambiar de marca](../agents/01-marca.md).
+La marca por defecto se fija en `tokens/config.json`. Cómo crear una: en tu proyecto,
+[Marca propia](./19-marca-propia.md); en este repositorio, [Cambiar de marca](../agents/01-marca.md).
 
 ### Fuentes
 
@@ -260,7 +262,7 @@ otra herramienta que lea el formato; no los he importado en ninguna.
 
 ## Validación
 
-`pnpm tokens` falla, con la marca, el tema y el par exactos, si:
+`pnpm tokens` (o `zuix-brand`, con tu propia marca) falla, con la marca, el tema y el par exactos, si:
 
 - a una marca le falta un token obligatorio, define uno que solo existe en un tema o tiene una referencia
   circular; cada marca se comprueba además contra `schema/brand.schema.json`;

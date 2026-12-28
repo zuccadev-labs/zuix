@@ -74,7 +74,9 @@ These subpaths do not import React, and a project that only uses them does not i
 | `@zuccadev-labs/zuix/tailwind.css`, `/docusaurus.css` | Token bridges to Tailwind 4 and Docusaurus |
 | `@zuccadev-labs/zuix/zui`, `/zui/dom`, `/zui/dom/carousel-gl` | `@zuccadev-labs/zuix-zui`, its framework-free behavior and the WebGL carousel mode |
 | `@zuccadev-labs/zuix/zui/adaptive` | The adaptive layout core (size classes, per-class settings, templates), without React or DOM |
-| `@zuccadev-labs/zuix/zui/dom/core`, `/zui/dom/dates`, `/zui/dom/data`, `/zui/dom/content`, `/zui/dom/agenda`, `/zui/dom/charts`, `/zui/dom/color`, `/zui/dom/media`, `/zui/dom/effects`, `/zui/dom/time`, `/zui/dom/terminal`, `/zui/dom/chat`, `/zui/dom/ai`, `/zui/dom/dashboard`, `/zui/dom/people`, `/zui/dom/nodes`, `/zui/dom/page` | The framework-free behavior of `@zuccadev-labs/zuix-zui` split by family |
+| `@zuccadev-labs/zuix/zui/dom/core`, `/zui/dom/dates`, `/zui/dom/forms`, `/zui/dom/data`, `/zui/dom/content`, `/zui/dom/agenda`, `/zui/dom/charts`, `/zui/dom/color`, `/zui/dom/media`, `/zui/dom/effects`, `/zui/dom/time`, `/zui/dom/terminal`, `/zui/dom/chat`, `/zui/dom/ai`, `/zui/dom/dashboard`, `/zui/dom/people`, `/zui/dom/nodes`, `/zui/dom/page` | The framework-free behavior of `@zuccadev-labs/zuix-zui` split by family |
+| `@zuccadev-labs/zuix/editor`, `/editor/react`, `/editor/catalog` | The connector for visual page editors and its block catalog ([guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/12-conectar-un-editor.md)) |
+| `@zuccadev-labs/zuix/zui/locales/<id>`, `/zout/locales/<id>` | Component texts in `en`, `es`, `pt`, `fr` and `de` ([guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/14-idiomas.md)) |
 | `@zuccadev-labs/zuix/zout`, `/zout/dom` | `@zuccadev-labs/zuix-zout` and its framework-free behavior |
 | `@zuccadev-labs/zuix/zicon`, `/zicon/core`, `/zicon/dom`, `/zicon/element`, `/zicon/all` | The entry points of `@zuccadev-labs/zuix-zicon` |
 | `@zuccadev-labs/zuix` | The `zui`, `zout` and `zicon` namespaces (requires React) |
@@ -114,6 +116,7 @@ The guides are written in Spanish.
 
 - [User guide](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/README.md)
 - [Using zuix with other frameworks, or with none](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/06-frameworks.md)
+- [Upgrading from 0.5 to 0.6](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/17-actualizar-de-0-5-a-0-6.md)
 - [Upgrading from 0.1 to 0.2](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/08-actualizar-de-0-1-a-0-2.md)
 - [Changelog](https://github.com/zuccadev-labs/zuix/blob/main/suite/CHANGELOG.md)
 

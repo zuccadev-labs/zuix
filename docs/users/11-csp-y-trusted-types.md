@@ -19,9 +19,11 @@ Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'
 | `script-src` | Solo el origen que sirve los módulos. No hay `eval`, ni scripts en línea, ni carga desde terceros |
 | `style-src` | `'self'` basta para el comportamiento: las posiciones y medidas calculadas se escriben por la API de estilos del DOM, que la política no bloquea |
 | `style-src-attr` | `'unsafe-inline'` solo si el HTML que llega del servidor trae atributos `style`. Algunos ejemplos del contrato los usan para fijar una variable (`style="--z-grid-min:200px"`), y React los emite al renderizar en servidor. Lo que dibuja el modo sin framework no los necesita: los píxeles de `ThemeSwitch` y los huesos de un patrón de `Skeleton` vacío se crean con sus variables por la API de estilos del DOM |
-| `img-src` | `data:` no hace falta para los iconos: son SVG en línea |
+| `img-src` | Los iconos no necesitan nada: son SVG en línea. `blob:` para las miniaturas de `Composer` y la foto de `ProfileEditor`; `data:` para exportar a PNG |
 | `trusted-types` | `zuix-zui`, la política que crea `@zuccadev-labs/zuix-zui/dom` |
-| `font-src`, `connect-src` | Nada: la suite no carga fuentes ni hace peticiones |
+| `font-src` | `'self'` si cargas las fuentes de una marca (`fonts/<marca>.css`) o la hoja de `zuix-brand`. Sin ellas, nada |
+| `connect-src` | El origen del audio, si `AudioPlayer` calcula la onda (`analyze`), y el de las fuentes e imágenes que incrusta la exportación de un diagrama. El resto de la suite no hace peticiones |
+| `frame-src` | El origen de la página que enseñas con `WebPreview` |
 
 ## Trusted Types
 
@@ -32,7 +34,7 @@ Con `require-trusted-types-for 'script'` el navegador rechaza cualquier asignaci
 |---|---|
 | `@zuccadev-labs/zuix-zui/dom` | Su marcado propio (la estructura de un aviso, de un calendario) pasa por un único punto y por la política `zuix-zui`. La política no filtra: solo recibe marcado fijo del paquete y el documento de la vista previa de `Artifact` |
 | Vista previa HTML de `Artifact` | El código del artefacto va al `srcdoc` de un iframe con `sandbox=""` (sin scripts, sin formularios, sin el origen de la página), por la política `zuix-zui`, en `/dom` y en React. Es contenido de la aplicación, pero el iframe no lo deja ejecutar nada ni leer la página |
-| `@zuccadev-labs/zuix-zui/editor` | `renderToDOM` construye los nodos con la API del DOM; solo el marcado fijo de un bloque `preset` pasa por la política. `toTrustedHTML` devuelve el documento por la política `zuix-zui`: es seguro por construcción (etiquetas y atributos fijos, texto escapado, URL filtradas por esquema) |
+| `@zuccadev-labs/zuix-zui/editor` | `renderToDOM` construye los nodos con la API del DOM; solo el marcado fijo de un bloque `preset` pasa por la política. `toTrustedHTML` devuelve el documento por la política `zuix-zui`: es seguro por construcción (etiquetas y atributos fijos, texto escapado, URL filtradas por esquema). `toReact` inserta el marcado fijo de un bloque `preset` con `dangerouslySetInnerHTML`, sin pasar por la política: con Trusted Types, píntalo en el servidor o usa `renderToDOM` |
 | `@zuccadev-labs/zuix-zout/dom` | Crea sus elementos y sus iconos con el DOM. No necesita política |
 | `<z-icon>`, `iconElement()` | Construyen el SVG con el DOM. No necesitan política |
 | `iconSvg()` | Devuelve una cadena. Si tu código la asigna a `innerHTML`, necesita tu propia política |
@@ -58,7 +60,6 @@ No hace falta `'allow-duplicates'`.
   devuelve `false`, `DownloadTrigger` llama a `onError` y el modo sin framework no emite `z:download`. El nombre del
   archivo pierde separadores de ruta y caracteres de control.
 - **React.** Los componentes no insertan HTML a partir de props.
-
 - **Los enlaces que llegan como dato se filtran.** El `href` de un aviso de `NotificationCenter` y su
   `viewAllHref`, el de un elemento de `ActivityFeed`, el de los enlaces de `ProfileHeader` y el de una fila de
   `BarList` admiten una ruta de la aplicación, http(s), mailto o tel. Con otro esquema (`javascript:`, `data:`) el

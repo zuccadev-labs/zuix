@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Documentación
+
+- `README.md`: `/zui/dom/forms`, `/editor` y los paquetes de idioma en la tabla de subrutas.
+
 ## [0.6.6] - 2026-12-27
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

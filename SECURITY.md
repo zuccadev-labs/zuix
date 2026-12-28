@@ -57,7 +57,7 @@ Cómo se construye y se publica, y cómo comprobarlo desde fuera:
   `npm audit signatures` en un proyecto que la instale, o la insignia de procedencia en npmjs.com.
   `0.1.0` la publiqué a mano, antes de existir ese flujo, y no la lleva.
 - **Tarballs.** El GitHub Release de cada versión adjunta los cinco tarballs publicados, sus huellas
-  (`SHA256SUMS`) y un SBOM CycloneDX por paquete. La atestación de cada tarball se comprueba con
+  (`SHA256SUMS`), un SBOM CycloneDX por paquete y la firma (`zuix-X.Y.Z.sigstore.json`). La atestación de cada tarball se comprueba con
   `gh attestation verify <archivo>.tgz --repo zuccadev-labs/zuix`.
 - **Dependencias.** Lockfile congelado en CI; ninguna dependencia ejecuta scripts de instalación; no se
   instala una versión con menos de un día en el registro ni una que pierda la procedencia que tenían las

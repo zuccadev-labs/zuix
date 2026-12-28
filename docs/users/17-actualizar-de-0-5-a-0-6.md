@@ -2,8 +2,9 @@
 
 La `0.6.0` trae dos cambios de marcado que pueden romper a quien escribió selectores o pruebas sobre él. Los dos
 salen de la auditoría de accesibilidad de la versión ([Accesibilidad](./09-accesibilidad.md)): el marcado anterior
-no era conforme y no había forma de corregirlo sin cambiarlo. Con React no hay que tocar nada; lo que cambia es el
-HTML que el binding produce. El detalle de cada cambio está en el `CHANGELOG.md` de su paquete.
+no era conforme y no había forma de corregirlo sin cambiarlo. El HTML que cambia es el que
+produce el binding, así que con React solo se revisan pruebas y selectores. La línea 0.6 trae además cambios de
+comportamiento y de aspecto: [Otros cambios que se notan](#otros-cambios-que-se-notan). El detalle de cada cambio está en el `CHANGELOG.md` de su paquete.
 
 ## Lista rápida
 
@@ -70,6 +71,19 @@ mismo que hace la hoja de zout desde la `0.6.1`.
 /* Ahora */
 .site-nav[data-collapsed] .site-nav__cta { display: none; }
 ```
+
+## Otros cambios que se notan
+
+| Desde | Qué cambia | Qué revisar |
+|---|---|---|
+| 0.6.0 | Un clic en una tarjeta de `KanbanBoard` la abre (`onOpen`, `z:open`); antes solo Intro | Si ya la abrías con tu propio clic, quítalo |
+| 0.6.0 | El encuadre inicial de `NodeCanvas` no pasa de 1 y se repite si cambia el tamaño del lienzo | Capturas y grafos de pocos nodos, que se ven algo más pequeños |
+| 0.6.0 | En `Breadcrumb` plegado, una miga con `href` es un enlace | Pruebas que la buscaban como botón |
+| 0.6.0 | El nombre por defecto de `Page` y del velo de `Shell` sigue el idioma de `LocaleProvider` | Pruebas que buscan «Page content» o «Close panel» |
+| 0.6.0 | Los enlaces que llegan como dato y las descargas descartan esquemas como `javascript:` | Enlaces con un esquema propio |
+| 0.6.2 | `arrow-top-right-on-square` y `arrow-top-left-on-square` tenían el dibujo cruzado, y 14 iconos se ven más grandes | Si usabas uno por el dibujo del otro, cámbialo; quita tus ampliaciones |
+| 0.6.2 | La marca `zutool` pasa a DM Sans | Si cargas tú las fuentes, carga DM Sans Variable |
+| 0.6.4 | El esquema de marca rechaza `url()` y las funciones fuera de su lista | Tus propios archivos de marca |
 
 ## Lo que se añade sin romper nada
 

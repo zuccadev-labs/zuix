@@ -68,8 +68,8 @@ escritorio sin las capas `--z-*`). Marca: `zutool`.
 | Con alias a un token | 74 |
 | Sin equivalente (se quedan en la app) | 51 |
 | A renombrar en el código | 1 |
-| Comparaciones de valor iguales | 105 |
-| Con diferencia visible (oscuro y claro) | 46 |
+| Comparaciones de valor iguales | 93 |
+| Con diferencia visible (oscuro y claro) | 59 |
 
 ### Pasos
 
@@ -110,14 +110,15 @@ La lista completa, variable a variable, está en `compat/zutool.report.md`. Por 
 | Familia | Qué cambia | Por qué |
 |---|---|---|
 | Texto atenuado y sutil | `--fg-muted` y `--fg-subtle` son más opacos en los dos temas | Para que el texto llegue a 4.5:1 sobre todas las superficies |
-| Cristal | `--glass-bg`, `--panel` y `--side-bg` pasan de 0.66 a 0.82 de opacidad en oscuro; el degradado del fondo se atenúa | El texto sobre cristal no llegaba al mínimo sobre las manchas claras del degradado |
+| Cristal | `--glass-bg`, `--panel` y `--side-bg` pasan a 0.94 de opacidad (antes 0.66 en oscuro y 0.72 en claro) y `--overlay`, a 0.98; el degradado del fondo se atenúa | El texto sobre cristal no llegaba al mínimo sobre las manchas claras del degradado |
+| Letra | `--font-sans` pasa de Plus Jakarta Sans a DM Sans | La marca cambió en la 0.6.2 |
 | Acento en tema claro | `--accent` pasa de `#ff6118` a `#c2410c`, y con él `-hover`, `-soft` y el relleno de progreso | El naranja 500 no da contraste sobre blanco |
 | Anillo de foco | `--accent-ring` deja de ser el acento al 45 % y pasa a un color opaco | Un indicador de foco necesita 3:1 |
 | Botón primario y elemento activo del rail | De naranja 500 a naranja 700 en los dos temas | Llevan texto blanco: el 500 no da 4.5:1 |
 | Estados en tema claro | `--success`, `--warning`, `--danger` e `--info` oscurecen; sus `-soft` los siguen | La hoja antigua conservaba en claro los valores del tema oscuro |
 | Azul informativo | `--sky-500` e `--info` son algo más claros en oscuro | Para que la insignia informativa llegue a 4.5:1 |
 | Lienzo y sombras en tema claro | El lienzo es claro y las sombras, más ligeras | La hoja antigua no redefinía el lienzo en claro: lo fijaba un preset en tiempo de ejecución |
-| Tarjetas | Fondo, borde y sombra se unen a `surface`, `line` y `shadow-md` | Diferencias de un punto de opacidad |
+| Tarjetas | Fondo y borde pasan a `surface` y `line`; la sombra baja a `shadow-sm` y el radio sube a 20 px | En el estándar las tarjetas no flotan |
 
 ### Sin equivalente
 
@@ -137,8 +138,8 @@ Solo tiene tema oscuro.
 | Con alias a un token | 66 |
 | Sin equivalente (se quedan en la app) | 36 |
 | A renombrar en el código | 0 |
-| Comparaciones de valor iguales | 49 |
-| Con diferencia visible (oscuro) | 17 |
+| Comparaciones de valor iguales | 45 |
+| Con diferencia visible (oscuro) | 21 |
 
 ### Pasos
 
@@ -164,9 +165,9 @@ Solo tiene tema oscuro.
 5. Verificar: compilar el dashboard y repasar las diferencias del informe.
 
 No hay nada que renombrar. Las diferencias visibles son las mismas familias que en zutool, solo en oscuro:
-texto atenuado, cristal, anillo de foco, azul informativo, tarjetas, botón primario y elemento activo del
+texto atenuado, cristal, letra, anillo de foco, azul informativo, tarjetas, botón primario y elemento activo del
 rail. Sin equivalente quedan los tokens de dominio y, propios de este proyecto, la paleta de gráficos de
-tráfico (`--chart-*`; zuix no tiene tokens de gráficos) y `--sidebar-width` (el dashboard usa 264 px y el
+tráfico (`--chart-*`; las series de zuix, `--z-chart-1` a `--z-chart-8`, no son equivalentes) y `--sidebar-width` (el dashboard usa 264 px y el
 token vale 224).
 
 ## Riesgos

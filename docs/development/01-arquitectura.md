@@ -87,7 +87,10 @@ ni toca el documento al cargarse, así que se prueban en Node.
 | `menu` | Menú y submenús según el patrón de APG, sobre `popup` |
 | `native-input` | El campo nativo oculto que lleva el valor de un control propio al formulario |
 | `slot` | Fusión de props y `ref` con un elemento hijo (`asChild`, disparadores) |
-| `hooks`, `radio-context` | Hooks comunes y el estado que comparte un `RadioGroup` con sus `Radio` |
+| `interest` | Capa ligera que se abre con el puntero o el foco y no lo atrapa: `HoverCard` y `Toggletip` |
+| `async-options`, `virtual` | La carga asíncrona de opciones y la virtualización de `core/`, para React |
+| `offscreen` | `ref` que pausa las animaciones de un elemento fuera de pantalla |
+| `hooks`, `radio-context`, `checkbox-context` | Hooks comunes y el estado que comparten un `RadioGroup` y un `CheckboxGroup` con sus opciones |
 
 No hay portales ni `z-index`: `<dialog>` y `popover` viven en la capa superior del navegador.
 
@@ -114,7 +117,7 @@ Una hoja por grupo dentro de su `@layer zui.<grupo>`, más tres de base:
 ## `zout` por dentro
 
 `src/logic.ts` es la lógica pura (modo de cada panel según el ancho, límites de un tirador, reparto de un
-`SplitPane`). La consumen `src/layouts/*.tsx` (React) y `src/dom/index.ts` (sin framework). Toda la hoja está
+`SplitPane`); la acompañan `adaptive-runtime.ts`, `edges.ts`, `pages.ts`, `popover.ts` y `chat-layout.ts`. La consumen `src/layouts/*.tsx` (React) y `src/dom/index.ts` (sin framework). Toda la hoja está
 en un `@layer zout`, y `.z-shell` es un contenedor de consultas para que el CSS decida qué paneles caben antes
 de que el comportamiento mida.
 
@@ -147,7 +150,7 @@ necesité Style Dictionary.
 
 ## El paraguas
 
-`suite/` no tiene build: son archivos de una línea escritos a mano (`zui.js`, `zui.d.ts`, `styles.css`…) que
+Salvo `suite/styles/components/`, que genera `pnpm dist` y no se versiona, `suite/` no tiene build: son archivos de una línea escritos a mano (`zui.js`, `zui.d.ts`, `styles.css`…) que
 reexportan una entrada de otro paquete. `pnpm build` comprueba que cada reexportación apunta a una entrada
 publicada, y `pnpm test:pack` que cada subruta del paraguas es el mismo módulo que la del paquete suelto.
 
@@ -175,17 +178,19 @@ el editor pregunta: así ni la persona ni el agente pierden un cambio sin saberl
 | `zicon/src/icons/`, `names.ts`, `all.ts`, `svg/`, `manifest.json`, `sprite.svg` | `zicon/scripts/` | `pnpm icons` |
 | `zui/manifest.json`, `zout/manifest.json` | `tools/manifest.mjs`, desde los `*.manifest.json` | `pnpm manifest` |
 | `zui/html.json`, `zout/html.json` | `tools/html.mjs` | `pnpm html` |
+| `zui/editor/catalog.json`, `zui/editor/document.schema.json`, `zui/src/editor/blocks.generated.ts` | `tools/editor-catalog.mjs` | `pnpm editor` |
 | `*/dist/*.css`, `*/dist/*.js` (bundles de navegador) | `tools/dist.mjs` | `pnpm dist` |
 | `*/dist/*.compat.css`, `tokens/dist/**/*.compat.css` (modo compat) | `tools/compat.mjs`, desde `tools/dist.mjs` | `pnpm dist` |
-| `zui/dist/styles/components/` (una hoja por componente) | `tools/component-styles.mjs`, desde `tools/dist.mjs`, a partir de `zui/src/styles/` y `zui/manifest.json` | `pnpm dist` |
+| `zui/dist/styles/components/` y `suite/styles/components/` (una hoja por componente) | `tools/component-styles.mjs`, desde `tools/dist.mjs`, a partir de `zui/src/styles/` y `zui/manifest.json` | `pnpm dist` |
 | `zout/dist/styles/` (una hoja por familia) | `tools/dist.mjs`, desde `zout/src/styles/` | `pnpm dist` |
 | Matriz de soporte de `docs/users/10-compatibilidad.md` | `tools/compat-matrix.mjs` | `pnpm matrix` |
 | `examples/html/index.html` | `examples/html/build.mjs` | `pnpm dist` |
 | `zudocs/static/llms.txt` | `zudocs/scripts/llms.mjs` | `pnpm llms` (también lo regenera el build de zudocs) |
 | `*/dist/esm/` (publicación) | `tools/build.mjs` | `pnpm build` |
+| `editor/dist/` (sin versionar) | `editor/build.mjs` | `pnpm edit:page` |
 
-`pnpm check` encadena los seis primeros, la auditoría de estilo, la comprobación de exportaciones y la de
-tipos. La CI comprueba después que el árbol de trabajo sigue limpio: un archivo generado que no esté al día,
+`pnpm check` los regenera todos menos los dos últimos, y añade la auditoría de estilo, los idiomas (`tools/locales.mjs`),
+las exportaciones, la cobertura de la documentación y los tipos. La CI comprueba después que el árbol de trabajo sigue limpio: un archivo generado que no esté al día,
 o uno nuevo sin añadir, hace fallar el pull request.
 
 ## Dos mapas de entradas

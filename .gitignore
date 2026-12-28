@@ -17,7 +17,7 @@ __pycache__/
 
 # Material interno: no entra en un repositorio que puede hacerse público.
 docs/*.pptx
-# Piloto de zudocs sobre Zenith: Zenith es un repositorio privado, así que el piloto entero (script de
-# migración, configuración y copia migrada) vive solo en local.
+# Piloto de zudocs sobre Zenith: su documentación vive en su repositorio, así que el piloto entero (script de
+# migración, configuración y copia migrada) se queda en local.
 examples/zenith-docs/
 # Informe de la migración: lista archivos y enlaces del proyecto de origen.
