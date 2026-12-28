@@ -1,8 +1,10 @@
-/* Editor: las hojas de la suite y la maquetación propia. Solo tokens. */
+/* Editor: las hojas de la suite, su marca (editor/brand.json) y la maquetación propia. Solo tokens.
+   Una retícula para todo: 20 px de margen en los paneles, 12 entre piezas y 4 entre botones de un mismo grupo. */
 @import "@zuccadev-labs/zuix-tokens/tokens.css";
 @import "@zuccadev-labs/zuix-zui/styles.css";
 @import "@zuccadev-labs/zuix-zout/styles.css";
 @import "../../../examples/fonts/fonts.css";
+@import "virtual:editor-brand.css";
 
 html,
 body,
@@ -10,29 +12,94 @@ body,
   block-size: 100%;
 }
 body {
+  --ze-edge: var(--z-space-5);
+  --ze-gap: var(--z-space-3);
   margin: 0;
   overflow: hidden;
+  background: var(--z-canvas);
 }
-/* Herramienta de trabajo: barra y paneles pegados a los bordes, y la página ocupa todo lo demás. */
-body {
-  background: var(--z-surface-solid);
-}
-.ze-bar {
-  --z-titlebar-height: 48px;
-  padding-inline: var(--z-space-2);
+
+/* ── Barra: tres zonas, con los tamaños siempre en el centro ── */
+.ze-top {
+  --z-titlebar-height: 64px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--z-space-4);
+  padding-inline: var(--ze-edge);
   border-block-end: 1px solid var(--z-line);
   background: var(--z-surface-solid);
 }
-.ze-bar .z-titlebar__center {
-  flex: 1;
+.ze-top .z-titlebar__brand {
   gap: var(--z-space-4);
-  justify-content: center;
+  min-inline-size: 0;
 }
+.ze-top .z-titlebar__center {
+  overflow: visible;
+}
+.ze-top .z-titlebar__actions {
+  gap: var(--z-space-4);
+  justify-content: flex-end;
+}
+.ze-group {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-1);
+}
+.ze-group + .ze-group {
+  padding-inline-start: var(--z-space-4);
+  border-inline-start: 1px solid var(--z-line);
+}
+.ze-id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-0-5);
+  min-inline-size: 0;
+}
+.ze-file {
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--z-font-display);
+  font-size: var(--z-text-title);
+  font-weight: var(--z-weight-medium);
+  line-height: var(--z-leading-snug);
+  letter-spacing: var(--z-tracking-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ze-status {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-1-5);
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-caption);
+  line-height: var(--z-leading-snug);
+  white-space: nowrap;
+}
+.ze-status::before {
+  content: "";
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--z-fg-subtle);
+}
+.ze-status[data-tone="success"]::before {
+  background: var(--z-success);
+}
+.ze-status[data-tone="warning"]::before {
+  background: var(--z-warning);
+}
+.ze-status[data-tone="danger"]::before {
+  background: var(--z-danger);
+}
+
+/* ── Armazón ── */
 .ze-shell .z-shell__body {
   gap: 0;
   padding: 0;
 }
 .ze-shell .z-shell__main {
+  overflow: visible;
   border-radius: 0;
 }
 .ze-shell :is(.z-shell__side, .z-shell__inspector, .z-shell__panel-body, .z-sidepanel) {
@@ -47,136 +114,323 @@ body {
 .ze-shell .z-shell__inspector {
   border-inline-start: 1px solid var(--z-line);
 }
-[data-ze-dragging] iframe {
-  pointer-events: none;
+.ze-shell .z-shell__drawer {
+  box-shadow: var(--z-shadow-lg);
 }
-[data-ze-dragging],
-[data-ze-dragging] * {
-  cursor: grabbing;
+.ze-shell .z-sidepanel__head {
+  min-block-size: 64px;
+  padding-inline: var(--ze-edge);
 }
-.ze-file {
-  margin: 0;
-  font-family: var(--z-font-sans);
-  font-size: var(--z-text-body);
-  letter-spacing: normal;
-  font-weight: var(--z-weight-semibold);
+.ze-shell .z-sidepanel__title {
+  font-size: var(--z-text-heading);
+  font-weight: var(--z-weight-medium);
 }
-.ze-fields {
+.ze-shell .z-sidepanel__actions {
+  gap: var(--z-space-1);
+  margin-inline-end: calc(var(--z-space-2) * -1);
+}
+.ze-shell .z-sidepanel__body {
+  padding: var(--ze-edge);
+  scrollbar-width: thin;
+  scrollbar-color: var(--z-line-strong) transparent;
+}
+
+/* ── Carril: qué se ve en el panel, con su nombre ── */
+.ze-rail {
   display: flex;
   flex-direction: column;
-  gap: var(--z-space-3);
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 84px;
+  padding: var(--ze-gap) var(--z-space-2);
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--z-line);
+  background: var(--z-surface-solid);
+  scrollbar-width: none;
 }
-.ze-panel {
+.ze-rail div {
   display: flex;
   flex-direction: column;
-  gap: var(--z-space-3);
+  gap: var(--z-space-1);
+}
+.ze-rail button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--z-space-1-5);
+  min-block-size: 60px;
+  padding: var(--z-space-2) var(--z-space-1);
+  border: 0;
+  border-radius: var(--z-radius-sm);
+  background: none;
+  color: var(--z-fg-muted);
+  font: var(--z-weight-medium) var(--z-text-caption) / 1 var(--z-font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--z-duration-normal) var(--z-ease-out),
+    color var(--z-duration-normal) var(--z-ease-out);
+}
+@media (hover: hover) {
+  .ze-rail button:hover {
+    background: var(--z-surface-2);
+    color: var(--z-fg);
+  }
+}
+.ze-rail button[aria-pressed="true"] {
+  color: var(--z-accent-text);
+}
+.ze-rail button::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--z-space-4);
+  inset-inline-start: calc(var(--z-space-2) * -1);
+  inline-size: 2px;
+  border-radius: 1px;
+  background: var(--z-accent);
+  opacity: 0;
+  scale: 1 0;
+  transition:
+    opacity var(--z-duration-normal) var(--z-ease-out),
+    scale var(--z-duration-normal) var(--z-ease-out);
+}
+.ze-rail button[aria-pressed="true"]::before {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ── Piezas comunes de los paneles ── */
+:is(.ze-fields, .ze-panel) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-5);
 }
 .ze-note {
   margin: 0;
   color: var(--z-fg-muted);
   font-size: var(--z-text-small);
+  line-height: var(--z-leading-normal);
 }
 .ze-heading {
   margin: 0;
-  color: var(--z-fg-muted);
-  font-size: var(--z-text-small);
-  font-weight: var(--z-weight-semibold);
+  color: var(--z-fg);
+  font-size: var(--z-text-body);
+  font-weight: var(--z-weight-medium);
 }
 .ze-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--z-space-2);
+  min-block-size: var(--z-space-7);
   font-size: var(--z-text-small);
 }
+/* Los grupos plegables comparten borde con todo lo demás del panel. */
+.ze-shell .z-accordion__trigger {
+  min-block-size: 48px;
+  padding-inline: 0;
+  font-weight: var(--z-weight-medium);
+}
+@media (hover: hover) {
+  .ze-shell .z-accordion__trigger:hover:not([data-disabled]) {
+    background: none;
+    color: var(--z-accent-text);
+  }
+}
+.ze-shell .z-accordion__body {
+  padding: var(--z-space-1) 0 var(--ze-edge);
+}
+.ze-shell .z-tabs__list {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-self: stretch;
+}
+.ze-shell .z-tabs__tab {
+  justify-content: center;
+}
+.ze-shell .z-tabs__panel {
+  padding-block-start: var(--z-space-2);
+}
 
-/* Elementos */
+/* ── Elementos ── */
 .ze-search {
   position: sticky;
-  inset-block-start: 0;
+  inset-block-start: calc(var(--ze-edge) * -1);
   z-index: var(--z-layer-raised);
-  padding-block-end: var(--z-space-3);
+  margin: calc(var(--ze-edge) * -1) calc(var(--ze-edge) * -1) 0;
+  padding: var(--ze-edge) var(--ze-edge) var(--z-space-2);
   background: var(--z-surface-solid);
 }
-:is(.ze-tiles, .ze-starters) {
+:is(.ze-tiles, .ze-starters, .ze-media) {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--z-space-2);
+  gap: var(--ze-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.ze-starters {
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  padding-block: var(--z-space-4) var(--z-space-6);
+:is(.ze-tiles, .ze-starters) li {
+  display: grid;
 }
 .ze-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--z-space-2);
+  gap: var(--z-space-2-5);
   box-sizing: border-box;
-  inline-size: 100%;
-  min-block-size: 84px;
-  padding: var(--z-space-3) var(--z-space-1-5);
+  min-block-size: 92px;
+  padding: var(--ze-gap) var(--z-space-2);
   border: 1px solid var(--z-line);
-  border-radius: var(--z-radius-xs);
-  background: var(--z-surface);
-  color: var(--z-fg-muted);
+  border-radius: var(--z-radius-md);
+  background: linear-gradient(180deg, var(--z-surface-2), var(--z-surface));
+  color: var(--z-accent-text);
   font: inherit;
-  font-size: var(--z-text-caption);
+  font-size: var(--z-text-small);
   line-height: var(--z-leading-snug);
   text-align: center;
   overflow-wrap: anywhere;
   user-select: none;
-  cursor: pointer;
-  transition:
-    border-color var(--z-duration-fast) var(--z-ease-out),
-    color var(--z-duration-fast) var(--z-ease-out);
-}
-.ze-tiles .ze-tile {
   cursor: grab;
+  transition:
+    border-color var(--z-duration-normal) var(--z-ease-out),
+    background-color var(--z-duration-normal) var(--z-ease-out);
+}
+.ze-tile svg {
+  transition: translate var(--z-duration-normal) var(--z-ease-out);
 }
 .ze-tile span {
   color: var(--z-fg);
 }
+/* El realce se queda dentro de la pieza: ni crece ni echa sombra sobre la de al lado. */
 @media (hover: hover) {
   .ze-tile:hover {
     border-color: var(--z-accent);
-    color: var(--z-accent-text);
+    background-color: var(--z-accent-soft);
+  }
+  .ze-tile:hover svg {
+    translate: 0 -2px;
   }
 }
 /* Lo que sigue al puntero al arrastrar. */
 .ze-ghost {
   position: fixed;
-  inset-block-start: var(--z-space-2);
-  inset-inline-start: var(--z-space-2);
+  inset-block-start: var(--z-space-3);
+  inset-inline-start: var(--z-space-3);
   z-index: var(--z-layer-top);
   display: flex;
   align-items: center;
   gap: var(--z-space-2);
-  padding: var(--z-space-2) var(--z-space-3);
-  border-radius: var(--z-radius-xs);
+  padding: var(--z-space-2-5) var(--z-space-4);
+  border-radius: var(--z-radius-sm);
   background: var(--z-accent-solid);
+  box-shadow: var(--z-shadow-lg);
   color: var(--z-fg-on-accent);
   font-size: var(--z-text-small);
+  font-weight: var(--z-weight-medium);
   pointer-events: none;
 }
-.ze-structure {
-  display: flex;
-  gap: var(--z-space-1);
-  inline-size: 72px;
-  block-size: 36px;
+
+/* ── Secciones ya montadas: la miniatura es la sección de verdad, a escala ── */
+.ze-starters {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--z-space-4);
+  padding-block: var(--z-space-4) var(--z-space-2);
 }
-.ze-structure span {
-  flex: 1;
-  border: 1px solid var(--z-line-strong);
-  border-radius: var(--z-radius-xs);
+.ze-starter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border: 1px solid var(--z-line);
+  border-radius: var(--z-radius-md);
+  background: var(--z-surface);
+  transition: border-color var(--z-duration-normal) var(--z-ease-out);
+}
+.ze-starter > button {
+  padding: var(--ze-gap) var(--z-space-4);
+  border: 0;
+  border-block-start: 1px solid var(--z-line);
+  background: none;
+  color: var(--z-fg);
+  font: inherit;
+  font-size: var(--z-text-small);
+  font-weight: var(--z-weight-medium);
+  text-align: start;
+  cursor: pointer;
+}
+/* El botón ocupa la tarjeta entera; la miniatura no es más que un dibujo. */
+.ze-starter > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.ze-starter > button:focus-visible {
+  outline: none;
+}
+.ze-starter:has(> button:focus-visible) {
+  outline: var(--z-focus-width) solid var(--z-accent-ring);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .ze-starter:hover {
+    border-color: var(--z-accent);
+  }
+  .ze-starter:hover > button {
+    color: var(--z-accent-text);
+  }
+}
+.ze-thumb {
+  position: relative;
+  overflow: clip;
+  block-size: 148px;
+  background: var(--z-canvas);
+  pointer-events: none;
+}
+.ze-thumb__page {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 960px;
+  transform-origin: 0 50%;
+  translate: 0 -50%;
+}
+/* Una sección más alta que la miniatura se ve desde arriba, no por la mitad. */
+.ze-thumb[data-tall] .ze-thumb__page {
+  inset-block-start: 0;
+  transform-origin: 0 0;
+  translate: none;
+}
+.ze-thumb img {
+  inline-size: 100%;
+  min-block-size: 280px;
+  border-radius: var(--z-radius-md);
   background: var(--z-surface-3);
 }
+.ze-columns {
+  display: flex;
+  box-sizing: border-box;
+  gap: var(--z-space-2);
+  padding: var(--z-space-5);
+}
+/* Una fila: piezas una tras otra, sin columnas fijas. */
+.ze-columns[data-row] {
+  align-items: center;
+}
+.ze-columns[data-row] span {
+  block-size: 32px;
+}
+.ze-columns span {
+  flex: 1;
+  border: 1px dashed var(--z-line-strong);
+  border-radius: var(--z-radius-xs);
+  background: var(--z-surface-2);
+}
 
-/* Estilo */
+/* ── Estilo ── */
 .ze-scale__value {
   display: flex;
   align-items: center;
@@ -184,9 +438,13 @@ body {
   color: var(--z-fg-muted);
   font-variant-numeric: tabular-nums;
 }
+/* Sin valor no hay nada que quitar: el botón solo sale cuando hace algo, sin mover el texto. */
+.ze-scale__value .z-btn:disabled {
+  display: none;
+}
 .ze-swatches {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
   gap: var(--z-space-2);
   margin: 0;
   padding: 0;
@@ -197,26 +455,74 @@ body {
   display: flex;
   justify-content: space-between;
   inline-size: 100%;
-  margin-block-end: var(--z-space-2);
+  margin-block-end: var(--z-space-2-5);
   padding: 0;
 }
 .ze-swatches legend span {
   color: var(--z-fg-muted);
 }
 .ze-swatch {
-  inline-size: 28px;
-  block-size: 28px;
+  aspect-ratio: 1;
   padding: 0;
   border: 1px solid var(--z-line-strong);
-  border-radius: var(--z-radius-xs);
+  border-radius: 50%;
   cursor: pointer;
+}
+@media (hover: hover) {
+  .ze-swatch:hover {
+    border-color: var(--z-accent);
+  }
 }
 .ze-swatch[aria-pressed="true"] {
   outline: 2px solid var(--z-accent);
   outline-offset: 2px;
 }
+/* Justo bajo el título de un grupo, el interruptor necesita los 24 px de zona propia. */
+.ze-fields .z-switch {
+  min-block-size: var(--z-space-7);
+}
+.ze-media {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--z-space-2);
+  margin-block-start: var(--z-space-2);
+}
+.ze-media button {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  overflow: clip;
+  padding: 0;
+  border: 1px solid var(--z-line);
+  border-radius: var(--z-radius-sm);
+  background: var(--z-surface-2);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ze-media button:hover {
+    border-color: var(--z-accent);
+  }
+}
+.ze-media button[aria-pressed="true"] {
+  border-color: var(--z-accent);
+  outline: 1px solid var(--z-accent);
+}
+.ze-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.ze-color {
+  inline-size: 44px;
+  block-size: var(--z-space-7);
+  padding: var(--z-space-0-5);
+  border: 1px solid var(--z-line-strong);
+  border-radius: var(--z-radius-xs);
+  background: none;
+  cursor: pointer;
+}
 
-/* Historial y avisos */
+/* ── Historial, avisos y atajos ── */
 :is(.ze-history, .ze-warnings) {
   display: flex;
   flex-direction: column;
@@ -226,25 +532,29 @@ body {
   list-style: none;
 }
 .ze-history {
-  margin-block-start: var(--z-space-3);
+  margin: var(--z-space-4) calc(var(--ze-gap) * -1) 0;
 }
 .ze-step {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--z-space-2);
+  gap: var(--ze-gap);
   inline-size: 100%;
-  padding: var(--z-space-2) var(--z-space-3);
+  padding: var(--z-space-2-5) var(--ze-gap);
   border: 0;
-  border-radius: var(--z-radius-xs);
+  border-radius: var(--z-radius-sm);
   background: none;
   color: var(--z-fg);
   font: inherit;
   font-size: var(--z-text-small);
   text-align: start;
   cursor: pointer;
+  transition: background-color var(--z-duration-fast) var(--z-ease-out);
 }
-.ze-step:hover {
-  background: var(--z-surface-2);
+@media (hover: hover) {
+  .ze-step:hover {
+    background: var(--z-surface-2);
+  }
 }
 .ze-step[aria-current] {
   background: var(--z-accent-soft);
@@ -255,6 +565,7 @@ body {
 }
 .ze-step time {
   color: var(--z-fg-muted);
+  font-size: var(--z-text-caption);
   font-variant-numeric: tabular-nums;
 }
 .ze-shortcuts {
@@ -264,19 +575,24 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: var(--z-space-2);
+  min-block-size: 44px;
   border-block-end: 1px solid var(--z-line);
+}
+.ze-shortcuts div:last-child {
+  border-block-end: 0;
 }
 .ze-shortcuts dd {
   margin: 0;
 }
 
-/* Página */
+/* ── Página: enmarcada, es la pieza que se está montando ── */
 .ze-stage {
   display: flex;
   flex-direction: column;
-  gap: var(--z-space-3);
+  gap: var(--ze-gap);
+  box-sizing: border-box;
   block-size: 100%;
+  padding: var(--z-space-4);
 }
 /* Recibe el foco al elegir en el lienzo, no con el tabulador: lo elegido ya se marca dentro de la página. */
 .ze-stage:focus {
@@ -284,9 +600,19 @@ body {
 }
 .ze-canvas {
   flex: 1;
+  box-sizing: border-box;
   inline-size: 100%;
   min-block-size: 0;
-  border: 0;
+  border: 1px solid var(--z-line-strong);
+  border-radius: var(--z-radius-md);
+  box-shadow: var(--z-shadow-lg);
+}
+[data-ze-dragging] iframe {
+  pointer-events: none;
+}
+[data-ze-dragging],
+[data-ze-dragging] * {
+  cursor: grabbing;
 }
 /* Punto del que cuelga el menú de un bloque. */
 .ze-anchor {
@@ -310,19 +636,25 @@ body {
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--z-surface-solid);
+  background: var(--z-canvas);
   color: var(--z-fg);
 }
 .ze-preview[open] {
   display: flex;
 }
 .ze-preview__bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--z-space-3);
-  padding: var(--z-space-2) var(--z-space-3);
+  gap: var(--z-space-4);
+  box-sizing: border-box;
+  min-block-size: 64px;
+  padding-inline: var(--ze-edge);
   border-block-end: 1px solid var(--z-line);
+  background: var(--z-surface-solid);
+}
+.ze-preview__bar > :last-child {
+  justify-self: end;
 }
 .ze-preview iframe {
   flex: 1;
@@ -331,17 +663,34 @@ body {
   min-block-size: 0;
   border: 0;
 }
+
+/* ── Pantallas estrechas ── */
+@media (max-width: 1199px) {
+  .ze-status {
+    display: none;
+  }
+}
 @media (max-width: 1023px) {
-  .ze-bar .ze-file {
+  .ze-top {
+    grid-template-columns: auto 1fr auto;
+  }
+  .ze-top .z-titlebar__center {
+    justify-content: center;
+  }
+  .ze-id {
     display: none;
   }
 }
-@media (max-width: 719px) {
-  .ze-bar .z-titlebar__center {
+@media (max-width: 799px) {
+  .ze-top {
+    grid-template-columns: auto 1fr;
+  }
+  .ze-top .z-titlebar__center {
     display: none;
   }
 }
-/* Justo bajo el título de un grupo, el interruptor necesita los 24 px de zona propia. */
-.ze-fields .z-switch {
-  min-block-size: var(--z-space-7);
+@media (prefers-reduced-motion: reduce) {
+  .ze-tile:hover svg {
+    translate: none;
+  }
 }

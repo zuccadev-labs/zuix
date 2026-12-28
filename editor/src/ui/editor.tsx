@@ -3,12 +3,11 @@
 // panel del bloque, la estructura, los atajos y la sesión con el archivo del proyecto.
 import { type MouseEvent, useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import type { IconName } from "@zuccadev-labs/zuix-zicon";
+import { Icon, type IconName } from "@zuccadev-labs/zuix-zicon";
 import "@zuccadev-labs/zuix-zicon/all";
 import { Shell, SidePanel, TitleBar } from "@zuccadev-labs/zuix-zout";
 import {
   Alert,
-  Badge,
   Button,
   CommandPalette,
   EmptyState,
@@ -46,6 +45,7 @@ import {
   toHTML,
   withNewIds,
 } from "@zuccadev-labs/zuix-zui/editor";
+import { NO_COLOR } from "./accent";
 import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { Inspector, type InspectorTab, type Send } from "./inspector";
 import { blockOf, catalog, dropLocation, iconOf, insertionPoint, palette, structure, type StructureNode, titleOf } from "./model";
@@ -120,6 +120,10 @@ const narrow = matchMedia("(max-width: 1023px)");
 
 function Editor() {
   const { toast } = useToast();
+  // Por referencia: la conexión con el lienzo se abre una vez y no puede depender de una función que cambia.
+  const announce = useRef(() => {});
+  announce.current = () =>
+    toast({ title: "Página actualizada", description: "El archivo cambió fuera del editor: ya ves la última versión." });
   const frame = useRef<HTMLIFrameElement>(null);
   const preview = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -160,7 +164,7 @@ function Editor() {
     narrow.addEventListener("change", fold);
     return () => narrow.removeEventListener("change", fold);
   }, []);
-  const [widths, setWidths] = useState({ sidebar: 320, structure: 280 });
+  const [widths, setWidths] = useState({ sidebar: 340, structure: 300 });
   const [theme, setTheme] = useState(() => localStorage.getItem("zuix-editor-theme") ?? "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -177,6 +181,7 @@ function Editor() {
   useEffect(() => {
     let alive = true;
     let current: string | null = null;
+    let seen = false;
     // Elegir con un clic deja el foco dentro del iframe y los atajos no llegarían aquí. El foco y el aviso vienen por
     // caminos distintos, en cualquier orden: se mira con los dos. Entrar con el tabulador no es elegir y se respeta.
     let selectedAt = Number.NEGATIVE_INFINITY;
@@ -232,6 +237,8 @@ function Editor() {
           onPage: async (page) => {
             setName(page.name);
             document.title = `${page.name} · Editor de Zuix`;
+            if (seen) announce.current();
+            seen = true;
             const keep = current;
             const { title, lang, theme } = page.document;
             meta.current = { title, lang, theme };
@@ -242,7 +249,10 @@ function Editor() {
               ...(tokens ? { tokens } : {}),
             });
             await connection.request("load", { document: page.document });
-            if (keep && findNode(page.document, keep)) await connection.request("select", { id: keep });
+            if (keep && findNode(page.document, keep)) {
+              await connection.request("select", { id: keep });
+              tell({ t: "place" });
+            }
           },
         });
       })
@@ -258,7 +268,11 @@ function Editor() {
       session.current?.close();
       canvas.current?.close();
     };
-  }, []);
+  }, [tell]);
+  // Qué hay elegido, para que el agente pueda preguntarlo (`zuix-editor selection`).
+  useEffect(() => {
+    void fetch("/api/state", { method: "PUT", body: JSON.stringify({ selected, sizeClass }) }).catch(() => {});
+  }, [selected, sizeClass]);
 
   /** Pide un cambio al lienzo; si no lo admite (un bloque que no puede ir ahí), se dice por qué. */
   const send = useCallback<Send>(
@@ -284,7 +298,7 @@ function Editor() {
     },
     [doc, toast],
   );
-  const select = (id: string | null) => void canvas.current?.request("select", { id });
+  const select = (id: string | null) => void canvas.current?.request("select", { id }).then(() => tell({ t: "place" }));
   /** Lleva la página hasta el bloque y lo elige. */
   const reveal = (id: string) => {
     select(id);
@@ -354,7 +368,11 @@ function Editor() {
     const page = { ...doc, ...next };
     setDoc(page);
     session.current?.save(page);
-    void canvas.current?.request("theme", { brand: next.theme?.brand ?? "dazlabs", theme: next.theme?.theme ?? "dark" });
+    void canvas.current?.request("theme", {
+      brand: next.theme?.brand ?? "dazlabs",
+      theme: next.theme?.theme ?? "dark",
+      tokens: { ...NO_COLOR, ...next.theme?.tokens },
+    });
   };
   /** Vuelve a un paso del historial deshaciendo o rehaciendo hasta que la página coincide. */
   const jump = async (index: number) => {
@@ -376,6 +394,12 @@ function Editor() {
   const copyHtml = async () => {
     await navigator.clipboard.writeText(toHTML(doc, { catalog }));
     toast({ intent: "success", title: "HTML copiado" });
+  };
+  /** Lo que hace falta para pedirle al agente un cambio en un bloque sin describir dónde está. */
+  const copyReference = async (id: string) => {
+    const label = flat(structure(doc.body)).find((n) => n.id === id)?.label ?? "";
+    await navigator.clipboard.writeText(`${name}, bloque "${id}": ${label}`);
+    toast({ intent: "success", title: "Referencia copiada", description: "Pégasela al agente y dile qué quieres cambiar." });
   };
   const togglePanels = () =>
     setPanels((p) => (p.sidebar || p.structure ? { sidebar: false, structure: false } : { sidebar: true, structure: !narrow.matches }));
@@ -409,6 +433,8 @@ function Editor() {
       }
       case "remove":
         return void send("remove", { id: message.id });
+      case "duplicate":
+        return duplicate(message.id);
       case "add":
         return setLibrary({ tab: "structures", before: message.before });
       case "templates":
@@ -505,6 +531,7 @@ function Editor() {
         disabled: !clipboard.current || isText(clipboard.current),
         onSelect: () => pasteStyle(id),
       },
+      { id: "reference", label: "Copiar referencia para el agente", icon: "sparkles", onSelect: () => void copyReference(id) },
       { id: "reset-style", label: "Quitar el estilo", icon: "arrow-uturn-up-left", disabled: !styled, onSelect: () => setStyle(id, {}) },
       { type: "separator" },
       { id: "up", label: "Mover antes", icon: "arrow-up", disabled: !at?.index, onSelect: () => shift(id, -1) },
@@ -546,7 +573,6 @@ function Editor() {
 
   const icon = (label: string, name: IconName, onClick: () => void, more: { disabled?: boolean; pressed?: boolean } = {}) => (
     <IconButton
-      size="sm"
       variant="ghost"
       icon={name}
       label={label}
@@ -558,6 +584,14 @@ function Editor() {
     />
   );
 
+  const railItem = (label: string, text: string, name: IconName, onClick: () => void, pressed?: boolean) => (
+    <button type="button" aria-label={label} title={label} aria-pressed={pressed} onClick={onClick}>
+      <Icon name={name} size={20} />
+      {text}
+    </button>
+  );
+  const onView = (next: PanelView) => panels.sidebar && view === next;
+
   return (
     <>
       <Shell
@@ -565,40 +599,40 @@ function Editor() {
         surface="none"
         titlebar={
           <TitleBar
-            className="ze-bar"
+            className="ze-top"
             brand={
               <>
                 <Menu
                   label="Menú del editor"
                   items={commands}
-                  trigger={<IconButton size="sm" variant="ghost" icon="bars-3" label="Menú del editor" title="Menú del editor" />}
+                  trigger={<IconButton variant="ghost" icon="bars-3" label="Menú del editor" title="Menú del editor" />}
                 />
-                {icon("Añadir elementos", "plus", () => show("elements"), { pressed: panels.sidebar && view === "elements" })}
-                {icon("Ajustes de la página", "cog", () => show("page"), { pressed: panels.sidebar && view === "page" })}
-                {icon("Historial", "clock", () => show("history"), { pressed: panels.sidebar && view === "history" })}
+                <div className="ze-id">
+                  <h1 className="ze-file">{name || "Editor de Zuix"}</h1>
+                  <span className="ze-status" role="status" data-tone={status.tone}>
+                    {status.label}
+                  </span>
+                </div>
               </>
             }
             actions={
               <>
-                <span role="status">
-                  <Badge tone={status.tone} dot>
-                    {status.label}
-                  </Badge>
-                </span>
-                {icon("Deshacer", "arrow-uturn-up-left", () => void send("undo", {}), { disabled: !history.canUndo })}
-                {icon("Rehacer", "arrow-uturn-up-right", () => void send("redo", {}), { disabled: !history.canRedo })}
-                {icon("Buscar", "magnifying-glass", () => setFinder(true))}
-                {icon("Estructura", "square-3-stack-3d", toggleStructure, { pressed: panels.structure })}
-                {icon("Vista previa", "eye", () => setPreviewing(true))}
-                <Button size="sm" variant="primary" icon="code-bracket" onClick={() => void copyHtml()}>
+                <div className="ze-group">
+                  {icon("Deshacer", "arrow-uturn-up-left", () => void send("undo", {}), { disabled: !history.canUndo })}
+                  {icon("Rehacer", "arrow-uturn-up-right", () => void send("redo", {}), { disabled: !history.canRedo })}
+                </div>
+                <div className="ze-group">
+                  {icon("Buscar", "magnifying-glass", () => setFinder(true))}
+                  {icon("Vista previa", "eye", () => setPreviewing(true))}
+                  {icon("Estructura", "square-3-stack-3d", toggleStructure, { pressed: panels.structure })}
+                </div>
+                <Button variant="primary" onClick={() => void copyHtml()}>
                   Copiar HTML
                 </Button>
               </>
             }
           >
-            <h1 className="ze-file">{name || "Editor de Zuix"}</h1>
             <SegmentedControl
-              size="sm"
               label="Tamaño de pantalla"
               value={size}
               onValueChange={changeSize}
@@ -606,13 +640,33 @@ function Editor() {
             />
           </TitleBar>
         }
+        railBreakpoint={0}
+        rail={
+          <nav className="ze-rail" aria-label="Paneles">
+            <div>
+              {railItem("Añadir elementos", "Añadir", "plus", () => show("elements"), onView("elements"))}
+              {railItem("Plantillas", "Plantillas", "folder", () => setLibrary({ tab: "templates" }))}
+              {railItem("Ajustes de la página", "Página", "adjustments-horizontal", () => show("page"), onView("page"))}
+              {railItem("Historial", "Historial", "clock", () => show("history"), onView("history"))}
+            </div>
+            <div>
+              {railItem(
+                theme === "dark" ? "Editor en claro" : "Editor en oscuro",
+                theme === "dark" ? "Claro" : "Oscuro",
+                theme === "dark" ? "sun" : "moon",
+                () => setTheme(theme === "dark" ? "light" : "dark"),
+              )}
+              {railItem("Atajos de teclado", "Atajos", "command-line", () => setHelp(true))}
+            </div>
+          </nav>
+        }
         sidebar={{
           label: "Panel del editor",
           open: panels.sidebar,
           width: widths.sidebar,
           onResize: (sidebar) => setWidths((w) => ({ ...w, sidebar })),
-          minWidth: 280,
-          maxWidth: 460,
+          minWidth: 300,
+          maxWidth: 480,
           onOpenChange: (sidebar) => setPanels((p) => ({ ...p, sidebar })),
           content: (
             <SidePanel
@@ -622,7 +676,6 @@ function Editor() {
               actions={
                 view === "elements" ? undefined : (
                   <IconButton
-                    size="sm"
                     variant="ghost"
                     icon="squares-2x2"
                     label="Volver a los elementos"
@@ -649,6 +702,7 @@ function Editor() {
               ) : view === "page" ? (
                 <PageSettings
                   meta={{ title: doc.title, lang: doc.lang, theme: doc.theme }}
+                  brandAccent={colors.accent}
                   onChange={changeMeta}
                   warnings={warnings}
                   onShow={reveal}
@@ -678,7 +732,7 @@ function Editor() {
           open: panels.structure,
           width: widths.structure,
           onResize: (next) => setWidths((w) => ({ ...w, structure: next })),
-          minWidth: 220,
+          minWidth: 240,
           maxWidth: 420,
           onOpenChange: (next) => setPanels((p) => ({ ...p, structure: next })),
           content: (
@@ -826,15 +880,14 @@ function Editor() {
           onClose={() => setPreviewing(false)}
         >
           <div className="ze-preview__bar">
-            <span>Vista previa</span>
+            <span className="ze-file">Vista previa</span>
             <SegmentedControl
-              size="sm"
               label="Tamaño de pantalla"
               value={size}
               onValueChange={changeSize}
               items={SIZES.map((s) => ({ ...s, ariaLabel: s.label, label: "" }))}
             />
-            <Button size="sm" variant="primary" autoFocus icon="pencil" onClick={() => setPreviewing(false)}>
+            <Button variant="primary" autoFocus icon="pencil" onClick={() => setPreviewing(false)}>
               Volver a editar
             </Button>
           </div>

@@ -3,6 +3,7 @@
 @import "@zuccadev-labs/zuix-zui/styles.css";
 @import "@zuccadev-labs/zuix-zout/styles.css";
 @import "../../../examples/fonts/fonts.css";
+@import "virtual:editor-marks.css";
 
 body {
   margin: 0;
@@ -24,7 +25,9 @@ body {
 .z-editor-overlay {
   display: none;
 }
-[hidden] {
+[hidden],
+.ze-layer > [hidden],
+.ze-bar > [hidden] {
   display: none;
 }
 
@@ -56,79 +59,89 @@ img[data-ze-empty] {
   background: var(--z-surface-2);
 }
 
-/* Contornos y asas */
+/* Contornos y barra del bloque. Llevan la marca del editor, no la de la página: así no se confunden con ella. */
 .ze-layer {
   position: fixed;
   inset: 0;
   z-index: var(--z-layer-top);
+  color: var(--z-fg);
+  font: var(--z-weight-medium) var(--z-text-small) / var(--z-leading-snug) var(--z-font-sans);
   pointer-events: none;
 }
+/* Champán con un filo oscuro: se distingue sobre una página clara y sobre una oscura. */
 .ze-box {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
   box-sizing: border-box;
-  border: 1px solid var(--z-accent);
+  outline: 1px solid var(--z-accent);
+  box-shadow: 0 0 0 2px var(--z-inset);
 }
 .ze-box[data-kind="select"] {
-  border-width: 2px;
+  outline-width: 2px;
+  box-shadow: 0 0 0 3px var(--z-surface-solid);
 }
-.ze-box[data-kind="parent"] {
-  border-style: dashed;
-}
-.ze-box__name {
+.ze-tag {
   position: absolute;
-  inset-block-end: 100%;
-  inset-inline-start: -2px;
-  padding: var(--z-space-0-5) var(--z-space-1-5);
-  background: var(--z-accent-solid);
-  color: var(--z-fg-on-accent);
-  font: var(--z-weight-medium) var(--z-text-caption) / var(--z-leading-snug) var(--z-font-sans);
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  block-size: 24px;
+  padding: var(--z-space-1) var(--z-space-2);
+  border-radius: var(--z-radius-xs);
+  background: var(--z-surface-solid);
+  color: var(--z-accent-text);
+  font-size: var(--z-text-caption);
   white-space: nowrap;
 }
-.ze-box:not([data-kind="select"]) .ze-box__name {
-  display: none;
-}
-.ze-box__bar {
+.ze-bar {
   position: absolute;
-  inset-block-start: -13px;
-  inset-inline-end: -1px;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   display: flex;
-  overflow: clip;
-  border-radius: var(--z-radius-xs);
-  background: var(--z-accent-solid);
+  align-items: center;
+  box-sizing: border-box;
+  gap: var(--z-space-0-5);
+  block-size: 34px;
+  padding-inline: var(--z-space-0-5);
+  border: 1px solid var(--z-line-strong);
+  border-radius: var(--z-radius-sm);
+  background: var(--z-surface-solid);
+  box-shadow: var(--z-shadow-lg);
+  white-space: nowrap;
   pointer-events: auto;
 }
-/* Un contenedor lleva las asas en el centro, con más y borrar; un bloque, solo la de arrastrar, en su esquina. */
-.ze-box[data-layout="true"] .ze-box__bar {
-  inset-inline: 0;
-  inline-size: max-content;
-  margin-inline: auto;
+.ze-bar__name {
+  margin-inline-end: var(--z-space-1);
+  padding-inline: var(--z-space-2) var(--z-space-3);
+  border-inline-end: 1px solid var(--z-line-strong);
+  color: var(--z-accent-text);
 }
-.ze-box[data-layout="false"] :is([data-act="add"], [data-act="remove"]) {
-  display: none;
-}
-.ze-box[data-flush="true"] .ze-box__bar {
-  inset-block-start: 0;
-}
-.ze-box[data-flush="true"] .ze-box__name {
-  inset-block: 0 auto;
-}
-.ze-box__bar button {
+.ze-bar button {
   display: grid;
   place-items: center;
-  inline-size: 26px;
-  block-size: 26px;
+  inline-size: 28px;
+  block-size: 28px;
   padding: 0;
   border: 0;
+  border-radius: var(--z-radius-xs);
   background: none;
-  color: var(--z-fg-on-accent);
+  color: var(--z-fg-muted);
   cursor: pointer;
+  transition:
+    background-color var(--z-duration-fast) var(--z-ease-out),
+    color var(--z-duration-fast) var(--z-ease-out);
 }
-.ze-box__bar button:hover {
-  background: color-mix(in srgb, var(--z-fg-on-accent) 18%, transparent);
+@media (hover: hover) {
+  .ze-bar button:hover {
+    background: var(--z-surface-3);
+    color: var(--z-fg);
+  }
+  .ze-bar [data-act="remove"]:hover {
+    color: var(--z-danger-text);
+  }
 }
-.ze-box__bar [data-act="drag"] {
+.ze-bar [data-act="drag"] {
   cursor: grab;
   touch-action: none;
 }
@@ -143,6 +156,7 @@ img[data-ze-empty] {
   min-block-size: 4px;
   border-radius: var(--z-radius-xs);
   background: var(--z-accent);
+  box-shadow: 0 0 0 1px var(--z-surface-solid);
 }
 [data-ze-dragging],
 [data-ze-dragging] * {
@@ -162,30 +176,52 @@ img[data-ze-empty] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--z-space-3);
+  gap: var(--z-space-4);
   margin: var(--z-space-6);
-  padding: var(--z-space-10) var(--z-space-4);
+  padding: var(--z-space-10) var(--z-space-6);
   border: 1px dashed var(--z-line-strong);
-  border-radius: var(--z-radius-md);
-  color: var(--z-fg-muted);
+  border-radius: var(--z-radius-lg);
+  color: var(--z-canvas-fg-muted);
   font: var(--z-text-small) / var(--z-leading-snug) var(--z-font-sans);
 }
 [data-ze-blank] .ze-add {
-  min-block-size: 60vh;
+  min-block-size: 70vh;
 }
 [data-ze-blank] #page {
   padding-block: 0;
 }
 .ze-add p {
   margin: 0;
+  text-align: center;
 }
 .ze-add__actions {
   display: flex;
-  gap: var(--z-space-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--z-space-3);
 }
-.ze-add__actions .z-btn {
-  background: var(--z-surface-3);
+.ze-add__button {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  min-block-size: 44px;
+  padding-inline: var(--z-space-4) var(--z-space-5);
+  border: 1px solid var(--z-line-strong);
+  border-radius: var(--z-radius-sm);
+  background: var(--z-surface-solid);
   color: var(--z-fg);
+  font: var(--z-weight-medium) var(--z-text-body) / 1 var(--z-font-sans);
+  cursor: pointer;
+  transition: border-color var(--z-duration-normal) var(--z-ease-out);
+}
+@media (hover: hover) {
+  .ze-add__button:hover {
+    border-color: var(--z-canvas-fg);
+  }
+}
+.ze-add__button:focus-visible {
+  outline: 2px solid var(--z-accent-ring);
+  outline-offset: 2px;
 }
 
 /* Escribir sobre la página */

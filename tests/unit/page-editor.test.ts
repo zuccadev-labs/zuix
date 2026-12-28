@@ -1,6 +1,6 @@
 // Editor de páginas (editor/): el archivo no se pisa, el servidor solo atiende a su página y los bloques caen donde deben.
 import assert from "node:assert/strict";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -21,6 +21,7 @@ import {
   textFields,
 } from "../../editor/src/ui/model.ts";
 import { namedBlocks } from "../../editor/src/ui/names.ts";
+import { NO_COLOR, withAccent } from "../../editor/src/ui/accent.ts";
 import { freshNode, STRUCTURES, TEMPLATES } from "../../editor/src/ui/starters.ts";
 import { follow, opened, record } from "../../editor/src/ui/timeline.ts";
 
@@ -113,6 +114,41 @@ describe("servidor del editor", () => {
     assert.equal(status, 403);
   });
 
+  it("dice qué hay elegido y solo deja apuntarlo a su página", async () => {
+    const put = (origin: string) =>
+      fetch(`${app.url}api/state`, { method: "PUT", headers: { origin }, body: JSON.stringify({ selected: "a", sizeClass: 7 }) });
+    assert.equal((await put("http://evil.test")).status, 403);
+    assert.equal((await put(app.url.slice(0, -1))).status, 200);
+    assert.deepEqual(await (await fetch(`${app.url}api/state`)).json(), { selected: "a", sizeClass: null });
+  });
+
+  it("de la carpeta pública sirve imágenes y nada más", async () => {
+    const root = mkdtempSync(join(tmpdir(), "zuix-publica-"));
+    mkdirSync(join(root, "public/img"), { recursive: true });
+    for (const name of ["public/img/foto uno.png", "public/logo.svg", "public/.oculta.png", "public/notas.txt", "fuera.png"])
+      writeFileSync(join(root, name), "x");
+    symlinkSync(join(root, "fuera.png"), join(root, "public/enlace.png"));
+    const own = await serve({ file, assets: root, publicDir: join(root, "public") });
+    const status = async (path: string) => {
+      const response = await fetch(own.url + path);
+      await response.body?.cancel();
+      return response.status;
+    };
+    try {
+      assert.deepEqual(await (await fetch(`${own.url}api/media`)).json(), { files: ["/img/foto%20uno.png", "/logo.svg"] });
+      const svg = await fetch(`${own.url}logo.svg`);
+      assert.deepEqual([svg.status, svg.headers.get("content-type")], [200, "image/svg+xml"]);
+      assert.match(svg.headers.get("content-security-policy") ?? "", /default-src 'none'.*sandbox/);
+      assert.equal(await status("img/foto%20uno.png"), 200);
+      for (const path of ["notas.txt", "enlace.png", "..%2ffuera.png", "%2e%2e/fuera.png", "%ff.png", "img"])
+        assert.equal(await status(path), 404, path);
+      assert.deepEqual(await (await fetch(`${app.url}api/media`)).json(), { files: null });
+    } finally {
+      await own.close();
+      rmSync(root, { recursive: true });
+    }
+  });
+
   it("solo sirve sus páginas, con política de seguridad", async () => {
     assert.match((await fetch(app.url)).headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
     for (const path of ["cli.mjs", "servida.json", "..%2fservida.json", "nada.js"]) {
@@ -192,6 +228,28 @@ describe("lógica de la interfaz", () => {
         id,
       );
     }
+  });
+});
+
+describe("plantillas y color", () => {
+  it("todo lo que trae una plantilla se puede editar", () => {
+    const visit = (node: PageDocument["body"][number]) => {
+      if (node.type === "#text") return;
+      assert.equal(blockOf(node.type)?.html, "template", `${node.type} se inserta ya montado`);
+      const { children = [], slots = {} } = node as { children?: PageDocument["body"]; slots?: Record<string, PageDocument["body"]> };
+      for (const kid of [children, ...Object.values(slots)].flat()) visit(kid);
+    };
+    for (const { node } of [...STRUCTURES, ...TEMPLATES]) visit(node);
+  });
+
+  it("el color principal elige el texto que se lee encima y se quita sin tocar lo demás", () => {
+    const own = { "radius-md": "4px" };
+    assert.equal(withAccent(own, "#d9bd87")?.["fg-on-accent"], "#000000");
+    assert.equal(withAccent(undefined, "#1a3a6b")?.["fg-on-accent"], "#FFFFFF");
+    assert.deepEqual(withAccent(withAccent(own, "#1a3a6b"), null), own);
+    assert.equal(withAccent(withAccent(undefined, "#1a3a6b"), null), undefined);
+    const names = new Set(catalog.tokens.tokens.map((t) => t.name));
+    for (const name of Object.keys(NO_COLOR)) assert.ok(names.has(name), name);
   });
 });
 

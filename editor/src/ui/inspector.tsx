@@ -129,6 +129,39 @@ function JsonControl({ value, onCommit }: { value: JsonValue | undefined; onComm
   );
 }
 
+/** Las imágenes de la carpeta pública del proyecto. Se piden una vez por panel: el agente puede haber dejado otra. */
+function MediaControl({ value, onCommit }: { value: string; onCommit: (value: string) => void }) {
+  const [files, setFiles] = useState<string[] | null>([]);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/media")
+      .then((response) => response.json())
+      .then((found: { files: string[] | null }) => alive && setFiles(found.files))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <>
+      <TextControl value={value} placeholder="/img/foto.jpg o https://…" onCommit={onCommit} />
+      {files?.length ? (
+        <ul className="ze-media" aria-label="Imágenes del proyecto">
+          {files.map((file) => (
+            <li key={file}>
+              <button type="button" title={file} aria-pressed={file === value} onClick={() => onCommit(file)}>
+                <img src={file} alt={file} loading="lazy" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : files === null ? (
+        <p className="ze-note">Para elegir aquí las imágenes del proyecto, abre el editor con --public y su carpeta.</p>
+      ) : null}
+    </>
+  );
+}
+
 function Control({
   label,
   schema,
@@ -187,6 +220,12 @@ function Control({
         <JsonControl value={value} onCommit={onCommit} />
       </Field>
     );
+  if (kind === "image" && !schema.readOnly)
+    return (
+      <Field label={label}>
+        <MediaControl value={(value as string) ?? ""} onCommit={(next) => onCommit(next || null)} />
+      </Field>
+    );
   const number = kind === "number";
   return (
     <Field label={label}>
@@ -227,7 +266,7 @@ function ScaleControl({
           <IconButton
             size="xs"
             variant="ghost"
-            icon="arrow-uturn-up-left"
+            icon="x-mark"
             label={`Quitar ${label.toLowerCase()}`}
             disabled={index < 0}
             onClick={() => onCommit(null)}

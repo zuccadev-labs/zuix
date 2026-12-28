@@ -143,7 +143,12 @@ export default async function ({ page, test, ok }) {
     });
 
     const centre = async (target) => {
-      const box = await target.boundingBox();
+      // Cada cambio vuelve a pintar la página: en ese instante el bloque no tiene caja.
+      let box;
+      await until("la caja del bloque", async () => {
+        box = await target.boundingBox();
+        return box !== null;
+      });
       return [box.x + box.width / 2, box.y + box.height / 2, box];
     };
     const dragTo = async (from, [x, y]) => {
@@ -218,6 +223,97 @@ export default async function ({ page, test, ok }) {
       ok((await editor.locator(".ze-step[aria-current]").textContent()).startsWith("Portada"), "la marca no está en el paso actual");
     });
 
+    await test("editor de páginas: la barra del bloque no tapa nada suyo ni se monta con otro nombre", async () => {
+      const layout = () =>
+        canvas().evaluate(() => {
+          const box = (el) => {
+            const r = el?.hidden ? null : el?.getBoundingClientRect();
+            return r?.width ? { x: r.x, y: r.y, right: r.right, bottom: r.bottom } : null;
+          };
+          const bar = document.querySelector(".ze-bar");
+          return {
+            view: { width: innerWidth, height: innerHeight },
+            bars: [...document.querySelectorAll(".ze-bar")].filter((el) => !el.hidden).length,
+            bar: box(bar),
+            tag: box(document.querySelector(".ze-tag")),
+            buttons: [...bar.querySelectorAll("button")].map(box).filter(Boolean),
+          };
+        });
+      const cross = (a, b) => a && b && a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom;
+      for (const id of ["title", "cta"]) {
+        await node(id).click();
+        await until("una sola barra", async () => (await layout()).bars === 1);
+        const own = await node(id).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x, y: r.y, right: r.right, bottom: r.bottom };
+        });
+        await node(id === "title" ? "cta" : "title").hover({ force: true });
+        const { view, bar, tag, buttons } = await layout();
+        ok(!cross(bar, own), `la barra tapa «${id}»`);
+        ok(bar.x >= 0 && bar.y >= 0 && bar.right <= view.width && bar.bottom <= view.height, "la barra se sale");
+        ok(!cross(bar, tag), "el nombre se monta con la barra");
+        ok(
+          buttons.every((a, i) => buttons.every((b, j) => i === j || !cross(a, b))),
+          "dos botones se solapan",
+        );
+      }
+      // Elegir desde fuera del lienzo también la mueve.
+      await node("title").click({ button: "right" });
+      await until("la barra en el bloque del menú", async () => {
+        const name = await canvas().evaluate(() => document.querySelector(".ze-bar").textContent.trim());
+        return name.startsWith("Encabezado");
+      });
+      await editor.keyboard.press("Escape");
+    });
+
+    await test("editor de páginas: una retícula: título, buscador, grupos y bloques comparten borde", async () => {
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      const edges = await editor.evaluate(() =>
+        [".z-sidepanel__title", ".ze-search .z-input", ".z-accordion__title", ".ze-tiles"].map((s) => {
+          const side = document.querySelector(".z-shell__side");
+          return Math.round(side.querySelector(s).getBoundingClientRect().x - side.getBoundingClientRect().x);
+        }),
+      );
+      ok(new Set(edges).size === 1, `bordes: ${edges.join(", ")}`);
+      const overlaps = await editor.evaluate(() => {
+        const list = [...document.querySelectorAll(".ze-top button, .ze-rail button")].map((el) => [
+          el.title || el.textContent,
+          el.getBoundingClientRect(),
+        ]);
+        return list.flatMap(([a, r], i) =>
+          list
+            .slice(i + 1)
+            .filter(([, q]) => r.x < q.right && q.x < r.right && r.y < q.bottom && q.y < r.bottom)
+            .map(([b]) => `${a} / ${b}`),
+        );
+      });
+      ok(!overlaps.length, `se solapan: ${overlaps.join("; ")}`);
+    });
+
+    await test("editor de páginas: color principal de la página, y lo elegido a la vista del agente", async () => {
+      await editor.getByRole("button", { name: "Ajustes de la página" }).click();
+      await editor.getByLabel("Color principal").fill("#1a3a6b");
+      const theme = () => JSON.parse(readFileSync(file, "utf8")).theme;
+      await until("el color en el archivo", () => theme()?.tokens?.accent === "#1a3a6b");
+      const accent = () => canvas().evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--z-accent").trim());
+      ok((await accent()) === "#1a3a6b", "la página no cambió de color");
+      await editor.getByRole("button", { name: "Quitar", exact: true }).click();
+      await until("sin color propio", () => !theme()?.tokens);
+      ok((await accent()) !== "#1a3a6b", "el color no se quitó");
+      await node("title").click();
+      await until("lo elegido en el servidor", () =>
+        editor.evaluate(() =>
+          fetch("/api/state")
+            .then((r) => r.json())
+            .then((s) => s.selected === "title"),
+        ),
+      );
+      const { status: code, stdout } = spawnSync(process.execPath, [join(root, "editor/dist/cli.mjs"), "selection", file], {
+        encoding: "utf8",
+      });
+      ok(code === 0 && JSON.parse(stdout).node.id === "title", `selection: ${code} ${stdout}`);
+    });
+
     await test("editor de páginas: la vista previa es la página sola", async () => {
       await editor.getByRole("button", { name: "Vista previa" }).click();
       const view = () => editor.frames().find((f) => f.url().includes("?preview"));
@@ -230,6 +326,15 @@ export default async function ({ page, test, ok }) {
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);
+        // Un color a medio cambiar no es el que se lee: se mide cuando terminan las transiciones.
+        await editor.evaluate(() =>
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((a) => a.effect.getComputedTiming().endTime !== Infinity)
+              .map((a) => a.finished.catch(() => {})),
+          ),
+        );
         const found = await editor.evaluate(async () =>
           (
             await globalThis.axe.run(document, {
@@ -254,6 +359,9 @@ export default async function ({ page, test, ok }) {
           await audit(`${theme} ${view}`);
         }
       }
+      await editor.getByRole("button", { name: "Plantillas", exact: true }).click();
+      await audit("Plantillas");
+      await editor.keyboard.press("Escape");
       ok(!problems.length, problems.join(" · "));
     });
   } finally {
