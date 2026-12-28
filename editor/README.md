@@ -5,16 +5,18 @@ edits the same file, and each side sees the other's changes as they are saved. P
 
 ```
 pnpm install
-pnpm edit:page ../my-app/pages/home.json --css ../my-app/brand.css
+pnpm edit:page ../my-app/pages/home.json --css ../my-app/brand.css --public ../my-app/public
 ```
 
 It prints a local address to open in the browser. A page that does not exist yet is created on the first change.
 
 | Command | What it does |
 |---|---|
-| `zuix-editor <page.json> [--css <sheet.css>]… [--port <n>]` | Opens the editor. `--css` adds your brand sheet to the page |
+| `zuix-editor <page.json> [--css <sheet.css>]… [--public <folder>] [--port <n>]` | Opens the editor. `--css` adds your brand sheet to the page; `--public` lets you pick the images in that folder |
 | `zuix-editor check <page.json> [--json]` | Validates the page. Exits with 1 if it has errors |
 | `zuix-editor blocks [Type]` | Lists the blocks, or prints one as JSON: props, slots, nesting rules and presets |
+| `zuix-editor templates [id]` | Lists the ready-made sections, or prints one as a JSON node |
+| `zuix-editor selection <page.json>` | Prints the block the person has selected in the open editor, as JSON |
 
 After the first `pnpm edit:page`, the command is `node <this repository>/editor/dist/cli.mjs`.
 
@@ -25,12 +27,14 @@ After the first `pnpm edit:page`, the command is `node <this repository>/editor/
 | Add a block | Drag it from the left panel onto the page, or click it to add it next to the selected one |
 | Add a section | `+` below the page for empty columns, the folder for ready-made sections |
 | Change text | Double-click it. `Enter` keeps the change, `Esc` cancels |
-| Move a block | Drag its hand on the page, drag it in Structure, or use the arrows in its right-click menu |
+| Move a block | Drag it on the page or in Structure, or use Move before and Move after in its menu |
+| Duplicate, delete or select its container | Use the bar that floats over the selected block |
 | Change a block | Select it and use the Content, Style and Advanced tabs |
 | Adjust one screen size | Pick the size in the top bar; the Advanced tab then has a section for that size |
 | Go back | Undo, or pick any step in History. History is emptied on reload |
 | See the page alone | Preview (the eye) |
-| Page title, language, brand and theme | Page settings (the cog) |
+| Page title, language, brand, main color and theme | Page settings |
+| Ask your agent to change a block | Select it and tell the agent "the selected one", or copy its reference from the block menu |
 
 `Ctrl+E` finds any block or action, and the menu lists every shortcut. The interface is in Spanish.
 
@@ -38,10 +42,18 @@ After the first `pnpm edit:page`, the command is `node <this repository>/editor/
 
 1. `blocks` to see what exists and `blocks <Type>` before using one: do not guess props.
 2. Edit the JSON file directly. Give every node a unique `id` and keep the ids that are already there.
-3. `check --json` before you finish.
+3. If the person says "this block" or "the selected one", run `selection <page.json>`: it returns the node, its path from
+   the top and the screen size they are looking at. It exits with 1 if no editor is open on that page.
+4. To add a whole section, start from `templates <id>` and give its nodes new ids.
+5. `check --json` before you finish.
 
 If the person changed the page while you were writing, the editor asks them which version to keep, so read the file again
 right before each edit. If the file is broken, the editor keeps showing the last valid version until you fix it.
+
+## Images
+
+With `--public`, the editor lists the images in that folder and writes their path from the site root (`/img/photo.jpg`), the
+same one they will have once published. Hidden files and symbolic links are skipped, and nothing but images is served.
 
 ## Use the page
 

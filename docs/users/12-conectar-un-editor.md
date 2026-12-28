@@ -288,18 +288,20 @@ este conector. No está publicado en npm: se usa desde una copia del repositorio
 
 ```
 pnpm install
-pnpm edit:page ../my-app/home.json --css ../my-app/brand.css
+pnpm edit:page ../my-app/home.json --css ../my-app/brand.css --public ../my-app/public
 ```
 
 Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
-se crea con el primer cambio si no existía. `--css` añade la hoja de tu marca y `--port` fija el puerto.
+se crea con el primer cambio si no existía. `--css` añade la hoja de tu marca, `--public`
+permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
 
-- **Sobre la página.** Se arrastran bloques desde el panel, se mueven por su asa y el texto se escribe con doble clic.
-  Al final de la página, `+` añade columnas vacías y la carpeta, secciones ya montadas. Cada bloque tiene sus pestañas de
+- **Sobre la página.** Se arrastran bloques desde el panel, se mueven por la página y el texto se escribe con doble clic.
+  Al final de la página, un botón añade columnas vacías y otro, secciones ya montadas. Cada bloque tiene sus pestañas de
   contenido, estilo y ajustes avanzados; hay historial, vista previa por tamaños y un menú con el botón derecho.
 - **Sin arrastrar.** Un clic en el panel inserta el bloque, y el menú y la estructura lo mueven.
 - **A la vez que un agente.** Los dos editáis el mismo archivo y cada uno ve lo que guarda el otro; si coincidís, el
-  editor pregunta qué versión conservar. No hay servidor MCP. Las instrucciones del agente están en
+  editor pregunta qué versión conservar. El agente puede pedir el bloque que tienes elegido, así que basta con decirle
+  «cambia este». No hay servidor MCP. Las instrucciones del agente están en
   [Editar una página](../agents/05-paginas.md).
 - **Comprobar sin abrirlo.** `node editor/dist/cli.mjs check home.json` valida la página, por ejemplo en CI, y
   `node editor/dist/cli.mjs blocks` lista los bloques.

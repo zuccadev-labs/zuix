@@ -1,9 +1,9 @@
 // Servidor local del editor. Solo escucha en 127.0.0.1 y solo atiende a su propia página: el nombre del host se
 // comprueba (un dominio ajeno que resuelva a 127.0.0.1 no entra) y para escribir hace falta el origen del editor.
-import { createReadStream, readFileSync, unwatchFile, watchFile } from "node:fs";
+import { createReadStream, readdirSync, readFileSync, realpathSync, unwatchFile, watchFile } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
-import { basename, extname, join } from "node:path";
+import { basename, extname, join, sep } from "node:path";
 import type { PageDocument } from "@zuccadev-labs/zuix-zui/editor";
 import { readPage, savePage } from "./page-file";
 
@@ -14,6 +14,16 @@ const TYPES: Record<string, string> = {
   ".css": "text/css; charset=utf-8",
   ".woff2": "font/woff2",
 };
+const IMAGES: Record<string, string> = {
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
+  ".svg": "image/svg+xml",
+  ".webp": "image/webp",
+};
+const MAX_IMAGES = 300;
 const EDITOR_CSP =
   "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 // El lienzo pinta contenido del documento: sin conexiones, y con las imágenes que la página enlace. Su origen es opaco,
@@ -29,6 +39,30 @@ export interface ServeOptions {
   /** Hojas del proyecto que se añaden al lienzo (la marca, por ejemplo). */
   css?: string[];
   port?: number;
+  /** Carpeta pública del proyecto: sus imágenes se eligen en el editor y se ven en la página con la misma ruta que tendrán publicadas. */
+  publicDir?: string;
+}
+
+/** Las imágenes de la carpeta, como rutas desde la raíz del sitio. Sin ocultos ni enlaces simbólicos. */
+function images(root: string, folder = "", found: string[] = []): string[] {
+  for (const entry of readdirSync(join(root, folder), { withFileTypes: true })) {
+    if (found.length >= MAX_IMAGES) break;
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const path = `${folder}/${entry.name}`;
+    if (entry.isDirectory()) images(root, path, found);
+    else if (entry.isFile() && IMAGES[extname(entry.name).toLowerCase()]) found.push(path);
+  }
+  return found;
+}
+
+/** El archivo real de una ruta pedida, si es una imagen y está dentro de la carpeta. */
+function imageAt(root: string, pathname: string): string | null {
+  try {
+    const path = realpathSync(join(root, decodeURIComponent(pathname)));
+    return IMAGES[extname(path).toLowerCase()] && path.startsWith(realpathSync(root) + sep) ? path : null;
+  } catch {
+    return null;
+  }
 }
 
 async function body(request: IncomingMessage): Promise<string> {
@@ -42,8 +76,15 @@ async function body(request: IncomingMessage): Promise<string> {
   return Buffer.concat(chunks).toString("utf8");
 }
 
-export async function serve({ file, assets, css = [], port = 0 }: ServeOptions): Promise<{ url: string; close: () => Promise<void> }> {
+export async function serve({
+  file,
+  assets,
+  css = [],
+  port = 0,
+  publicDir,
+}: ServeOptions): Promise<{ url: string; close: () => Promise<void> }> {
   const listeners = new Set<ServerResponse>();
+  let state: { selected: string | null; sizeClass: string | null } = { selected: null, sizeClass: null };
   const json = (response: ServerResponse, status: number, value: unknown) => {
     response.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
     response.end(JSON.stringify(value));
@@ -71,6 +112,18 @@ export async function serve({ file, assets, css = [], port = 0 }: ServeOptions):
       const result = savePage(file, document, base);
       return json(response, result.ok ? 200 : result.reason === "conflict" ? 409 : 422, result);
     }
+    if (pathname === "/api/state" && request.method === "GET") return json(response, 200, state);
+    if (pathname === "/api/state" && request.method === "PUT") {
+      if (request.headers.origin !== `http://${host}`) return json(response, 403, { message: "origen no admitido" });
+      const { selected, sizeClass } = JSON.parse(await body(request)) as Record<string, unknown>;
+      state = {
+        selected: typeof selected === "string" ? selected : null,
+        sizeClass: typeof sizeClass === "string" ? sizeClass : null,
+      };
+      return json(response, 200, state);
+    }
+    if (pathname === "/api/media" && request.method === "GET")
+      return json(response, 200, { files: publicDir ? images(publicDir).map(encodeURI).sort() : null });
     if (pathname === "/api/events" && request.method === "GET") {
       response.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
       response.write(": listo\n\n");
@@ -84,6 +137,19 @@ export async function serve({ file, assets, css = [], port = 0 }: ServeOptions):
       // shortcut: las rutas relativas `url()` de estas hojas no se sirven; hace falta una carpeta pública del proyecto.
       response.writeHead(200, { "content-type": TYPES[".css"], "cache-control": "no-store" });
       return response.end(css.map((path) => readFileSync(path, "utf8")).join("\n"));
+    }
+    const image = publicDir && request.method === "GET" ? imageAt(publicDir, pathname) : null;
+    if (image) {
+      // Un SVG abierto en su propia pestaña podría traer un script: sin permisos y sin origen, no hace nada.
+      response.writeHead(200, {
+        "content-type": IMAGES[extname(image).toLowerCase()],
+        "cache-control": "no-cache",
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      });
+      createReadStream(image)
+        .on("error", () => response.destroy())
+        .pipe(response);
+      return;
     }
     const name = pathname === "/" ? "editor.html" : pathname.slice(1);
     const type = TYPES[extname(name)];
@@ -105,9 +171,10 @@ export async function serve({ file, assets, css = [], port = 0 }: ServeOptions):
   }
 
   // Por sondeo y no con fs.watch: aguanta que el archivo se cree, se borre o se sustituya, y las unidades de red.
-  watchFile(file, { interval: 300 }, () => {
+  const changed = () => {
     for (const listener of listeners) listener.write("event: change\ndata: {}\n\n");
-  });
+  };
+  watchFile(file, { interval: 300 }, changed);
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
@@ -116,7 +183,7 @@ export async function serve({ file, assets, css = [], port = 0 }: ServeOptions):
   return {
     url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`,
     close: () => {
-      unwatchFile(file);
+      unwatchFile(file, changed);
       for (const listener of listeners) listener.end();
       server.closeAllConnections();
       return new Promise((resolve) => server.close(() => resolve()));

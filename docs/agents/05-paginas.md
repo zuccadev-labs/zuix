@@ -1,8 +1,8 @@
 # Editar una página en `zuix.page`
 
 Una página `zuix.page` es un archivo JSON con bloques de la suite. La persona la edita en pantalla con el editor de
-este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas con el archivo y con dos comandos,
-`blocks` y `check`.
+este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas con el archivo y con cuatro comandos,
+`blocks`, `templates`, `selection` y `check`.
 
 ## Reglas
 
@@ -15,20 +15,30 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
 6. **Un bloque de preset no lleva props ni hijos.** `Tabs`, `Modal`, `ButtonGroup` y otros se ponen con `preset` y el
    id de uno de sus presets; su contenido no se edita.
 7. **No conviertas un `.tsx` en página** ni al revés si no te lo piden. El editor no toca componentes existentes.
-8. **Termina con `check`.** Con un código de salida distinto de 0, la página no está lista.
+8. **«Este bloque» es el elegido en el editor.** Si la persona dice «este» o «el seleccionado», ejecuta `selection` antes
+   de preguntar cuál es.
+9. **Una sección entera sale de `templates`.** Copia el nodo y dale `id` nuevos. Sus bloques son todos editables.
+10. **Termina con `check`.** Con un código de salida distinto de 0, la página no está lista.
 
 ## Patrones
 
 ### Los comandos
 
-Desde la raíz de zuix. El primero construye el editor; los otros dos necesitan que ya esté construido.
+Desde la raíz de zuix. El primero construye el editor; los demás necesitan que ya esté construido.
 
 ```
 node editor/build.mjs
 node editor/dist/cli.mjs blocks                       # tipo y descripción de cada bloque
 node editor/dist/cli.mjs blocks Card                  # el detalle de uno, en JSON
+node editor/dist/cli.mjs templates                    # secciones ya montadas
+node editor/dist/cli.mjs templates pricing            # el nodo de una, en JSON
+node editor/dist/cli.mjs selection ../my-app/home.json  # el bloque que la persona tiene elegido
 node editor/dist/cli.mjs check ../my-app/home.json --json
 ```
+
+`selection` devuelve `{ sizeClass, path, node }`: el tamaño de pantalla que ve la persona, los `id` desde la raíz hasta el
+bloque y el bloque. `node` es `null` si no hay nada elegido, y el comando sale con 1 si no hay un editor abierto sobre esa
+página.
 
 `check` sale con 0 si la página vale, con 1 si tiene errores y con 2 si el comando está mal escrito. Con `--json`
 devuelve `{ ok, error?, issues }`, y cada incidencia trae `code`, `severity`, `message` y `pointer`, la ruta exacta
