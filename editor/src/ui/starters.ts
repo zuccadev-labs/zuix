@@ -1,13 +1,10 @@
 // Con qué se empieza una sección: estructuras vacías y secciones ya montadas. Los ids son provisionales: quien inserta
 // los cambia con `withNewIds`.
-import type { IconName } from "@zuccadev-labs/zuix-zicon";
 import type { CatalogBlock, ElementNode, JsonValue, PageNode } from "@zuccadev-labs/zuix-zui/editor";
-import { blockOf } from "./model";
 
 export interface Starter {
   id: string;
   title: string;
-  icon: IconName;
   /** Cuántas columnas dibujar en su miniatura. */
   columns?: number;
   node: ElementNode;
@@ -28,9 +25,6 @@ const section = (...kids: PageNode[]): ElementNode => ({
   ...el("Section", {}, kids),
   style: { paddingBlock: "space-10", paddingInline: "space-6" },
 });
-/** El primer ejemplo del catálogo de un bloque que se inserta ya montado. */
-const example = (type: string) => blockOf(type)?.presets.find((p) => p.node)?.node as ElementNode;
-
 /** Con qué llega un bloque básico: el ejemplo del catálogo es de una aplicación en inglés. */
 const FRESH: Record<string, () => PageNode> = {
   Heading: () => el("Heading", { level: 2 }, "Escribe aquí el título"),
@@ -58,84 +52,194 @@ const columns = (count: number, min: number) =>
   );
 
 export const STRUCTURES: Starter[] = [
-  { id: "one", columns: 1, title: "Una columna", icon: "stop", node: section(el("Stack")) },
-  { id: "two", columns: 2, title: "Dos columnas", icon: "view-columns", node: columns(2, 320) },
-  { id: "three", columns: 3, title: "Tres columnas", icon: "table-cells", node: columns(3, 200) },
-  { id: "four", columns: 4, title: "Cuatro columnas", icon: "squares-2x2", node: columns(4, 150) },
-  { id: "row", title: "Fila", icon: "ellipsis-horizontal", node: section(el("Inline", { gap: 4 })) },
+  { id: "one", columns: 1, title: "Una columna", node: section(el("Stack")) },
+  { id: "two", columns: 2, title: "Dos columnas", node: columns(2, 320) },
+  { id: "three", columns: 3, title: "Tres columnas", node: columns(3, 200) },
+  { id: "four", columns: 4, title: "Cuatro columnas", node: columns(4, 150) },
+  { id: "row", columns: 6, title: "Fila", node: section(el("Inline", { gap: 4 })) },
 ];
 
-const feature = (icon: string, title: string, body: string) =>
-  el("Card", {}, [el("CardHeader", { icon }, undefined, { title }), el("Paragraph", {}, body)]);
+const h = (level: number, text: string, style?: ElementNode["style"]) => ({
+  ...el("Heading", { level }, text),
+  ...(style ? { style } : {}),
+});
+const p = (text: string, style?: ElementNode["style"]) => ({ ...el("Paragraph", {}, text), ...(style ? { style } : {}) });
+const muted = { color: "fg-muted" };
+const button = (text: string, variant = "primary") => el("Button", { variant, size: "lg" }, text);
+const link = (text: string, href = "#") => el("Link", { href, variant: "subtle" }, text);
+const card = (title: string, body: string, icon?: string) =>
+  el("Card", {}, [el("CardHeader", icon ? { icon } : {}, undefined, { title }), p(body)]);
+const grid = (min: number, ...kids: PageNode[]) => el("Grid", { min, gap: 6 }, kids);
+const titled = (title: string, content: PageNode) => section(el("Stack", { gap: 8 }, [h(2, title), content]));
+const plan = (name: string, price: string, points: string[], variant: string, badge?: string) =>
+  el("Card", { variant: badge ? "elevated" : "outlined", padding: "lg" }, [
+    el("CardHeader", {}, undefined, { title: name, ...(badge ? { action: [el("Badge", { tone: "accent" }, badge)] } : {}) }),
+    el("Stack", { gap: 5 }, [
+      h(3, price),
+      el(
+        "List",
+        {},
+        points.map((point) => el("ListItem", {}, point)),
+      ),
+      el("Button", { variant, fullWidth: true }, `Elegir ${name}`),
+    ]),
+  ]);
 
+/** Secciones ya montadas, solo con bloques cuyo contenido se edita: todo lo que traen se puede cambiar. */
 export const TEMPLATES: Starter[] = [
+  {
+    id: "header",
+    title: "Cabecera",
+    node: {
+      ...el("Section", { tag: "header" }, [
+        el("Inline", { justify: "between", align: "center", gap: 6 }, [
+          p("Tu marca"),
+          el("Inline", { gap: 6 }, [link("Servicios"), link("Precios"), link("Contacto")]),
+          el("Button", { variant: "primary" }, "Reservar"),
+        ]),
+      ]),
+      style: { paddingBlock: "space-5", paddingInline: "space-6" },
+    },
+  },
   {
     id: "hero",
     title: "Portada",
-    icon: "sparkles",
     node: el("LandingHero", {}, undefined, {
       title: "Cuenta en una frase qué ofreces",
       lead: "Explica para quién es y qué consigue. Dos líneas bastan.",
-      actions: [el("Button", { variant: "primary", size: "lg" }, "Empezar"), el("Button", { variant: "ghost", size: "lg" }, "Saber más")],
+      actions: [button("Empezar"), button("Saber más", "ghost")],
     }),
   },
   {
     id: "features",
     title: "Tres ventajas",
-    icon: "light-bulb",
-    node: section(
-      el("Stack", { gap: 6 }, [
-        el("Heading", { level: 2 }, "Por qué elegirnos"),
-        el("Grid", { min: 200, gap: 6 }, [
-          feature("bolt", "Rápido", "Di cuánto tiempo ahorra."),
-          feature("shield-check", "Seguro", "Di qué proteges y cómo."),
-          feature("users", "En equipo", "Di quién puede usarlo a la vez."),
-        ]),
-      ]),
+    node: titled(
+      "Por qué elegirnos",
+      grid(
+        200,
+        card("Rápido", "Di cuánto tiempo ahorra.", "bolt"),
+        card("Seguro", "Di qué proteges y cómo.", "shield-check"),
+        card("En equipo", "Di quién puede usarlo a la vez.", "users"),
+      ),
     ),
   },
   {
     id: "media",
     title: "Texto e imagen",
-    icon: "photo",
     node: section(
       el("Grid", { min: 320, gap: 8 }, [
         el("Stack", { gap: 4 }, [
-          el("Heading", { level: 2 }, "Una idea por sección"),
-          el("Paragraph", {}, "Acompaña la imagen con lo que no se ve en ella."),
-          el("Inline", {}, [el("Button", { variant: "primary" }, "Ver cómo")]),
+          h(2, "Una idea por sección"),
+          p("Acompaña la imagen con lo que no se ve en ella."),
+          el("Inline", {}, [button("Ver cómo")]),
         ]),
         el("Image", { src: "", alt: "" }),
       ]),
     ),
   },
   {
-    id: "cta",
-    title: "Llamada a la acción",
-    icon: "megaphone",
-    node: el("LandingSection", { variant: "cta" }, undefined, {
-      title: "¿Empezamos?",
-      description: "Di qué pasa al pulsar el botón.",
-      actions: [el("Button", { variant: "primary", size: "lg" }, "Crear cuenta")],
-    }),
+    id: "stats",
+    title: "Cifras",
+    node: section(
+      grid(
+        150,
+        ...[
+          ["120", "proyectos entregados"],
+          ["24 h", "para la primera respuesta"],
+          ["98 %", "de clientes que repiten"],
+        ].map(([figure = "", what = ""]) => ({
+          ...el("Stack", { gap: 1 }, [h(2, figure), p(what, muted)]),
+          style: { textAlign: "center" },
+        })),
+      ),
+    ),
+  },
+  {
+    id: "gallery",
+    title: "Galería",
+    node: titled("Nuestro trabajo", grid(200, ...Array.from({ length: 3 }, () => el("Image", { src: "", alt: "" })))),
+  },
+  {
+    id: "quotes",
+    title: "Opiniones",
+    node: titled(
+      "Lo que dicen de nosotros",
+      grid(
+        260,
+        el("Card", { padding: "lg" }, [el("Quote", {}, "Escribe aquí una opinión real, con sus palabras."), p("Nombre y cargo", muted)]),
+        el("Card", { padding: "lg" }, [el("Quote", {}, "Una frase concreta convence más que un elogio."), p("Nombre y cargo", muted)]),
+      ),
+    ),
   },
   {
     id: "pricing",
     title: "Precios",
-    icon: "currency-euro",
-    node: section(el("Heading", { level: 2 }, "Precios"), example("PricingTable")),
+    node: titled(
+      "Precios",
+      grid(
+        200,
+        plan("Básico", "19 € al mes", ["Un proyecto", "Ayuda por correo"], "secondary"),
+        plan("Estudio", "49 € al mes", ["Diez proyectos", "Ayuda en el día"], "primary", "Recomendado"),
+        plan("Empresa", "99 € al mes", ["Sin límite", "Persona asignada"], "secondary"),
+      ),
+    ),
   },
   {
     id: "faq",
     title: "Preguntas frecuentes",
-    icon: "question-mark-circle",
-    node: section(el("Heading", { level: 2 }, "Preguntas frecuentes"), example("Accordion")),
+    node: titled(
+      "Preguntas frecuentes",
+      grid(
+        320,
+        card("¿Cuánto se tarda?", "Responde con un plazo."),
+        card("¿Puedo cambiar de plan?", "Di cuándo y cómo."),
+        card("¿Qué incluye el precio?", "Enumera lo que incluye y lo que no."),
+        card("¿Y si no me convence?", "Explica cómo se cancela."),
+      ),
+    ),
   },
   {
-    id: "form",
-    title: "Formulario",
-    icon: "clipboard-document-list",
-    node: section(el("Heading", { level: 2 }, "Escríbenos"), example("Form")),
+    id: "cta",
+    title: "Llamada a la acción",
+    node: el("LandingSection", { variant: "cta" }, undefined, {
+      title: "¿Empezamos?",
+      description: "Di qué pasa al pulsar el botón.",
+      actions: [button("Crear cuenta")],
+    }),
   },
-  { id: "footer", title: "Pie del sitio", icon: "bars-3-center-left", node: example("SiteFooter") },
+  {
+    id: "contact",
+    title: "Contacto",
+    node: section(
+      el("Grid", { min: 280, gap: 8 }, [
+        el("Stack", { gap: 4 }, [h(2, "Hablemos"), p("Di cuándo contestas y por dónde prefieres que te escriban.")]),
+        el("Card", { padding: "lg" }, [
+          el("Stack", { gap: 4 }, [
+            link("hola@example.com", "mailto:hola@example.com"),
+            link("+34 900 000 000", "tel:+34900000000"),
+            p("Calle y número, ciudad"),
+          ]),
+        ]),
+      ]),
+    ),
+  },
+  {
+    id: "footer",
+    title: "Pie del sitio",
+    node: {
+      ...el("Section", { tag: "footer" }, [
+        el("Stack", { gap: 6 }, [
+          grid(
+            160,
+            el("Stack", { gap: 3 }, [h(3, "Tu marca"), p("Qué haces, en una línea.", muted)]),
+            el("Stack", { gap: 3 }, [h(3, "Empresa"), link("Quiénes somos"), link("Contacto")]),
+            el("Stack", { gap: 3 }, [h(3, "Legal"), link("Aviso legal"), link("Privacidad")]),
+          ),
+          el("Divider"),
+          p("© Tu marca", muted),
+        ]),
+      ]),
+      style: { paddingBlock: "space-10", paddingInline: "space-6" },
+    },
+  },
 ];

@@ -1,9 +1,10 @@
 "use client";
 // Paneles de la columna izquierda que no dependen de un bloque: los elementos que se añaden, los ajustes de la página y
 // el historial. Y el diálogo de estructuras y plantillas.
-import { type PointerEvent, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@zuccadev-labs/zuix-zicon";
+import "@zuccadev-labs/zuix-zicon/element";
 import {
   Accordion,
   Alert,
@@ -17,7 +18,15 @@ import {
   Select,
   Tabs,
 } from "@zuccadev-labs/zuix-zui";
-import type { CatalogBlock, ElementNode, Issue, PageDocument } from "@zuccadev-labs/zuix-zui/editor";
+import {
+  type CatalogBlock,
+  createDocument,
+  type ElementNode,
+  type Issue,
+  type PageDocument,
+  renderToDOM,
+} from "@zuccadev-labs/zuix-zui/editor";
+import { withAccent } from "./accent";
 import { catalog, iconOf, palette, titleOf } from "./model";
 import { type Starter, STRUCTURES, TEMPLATES } from "./starters";
 import type { Timeline } from "./timeline";
@@ -102,7 +111,7 @@ export function Elements({ within, onInsert, ...drag }: { within: string[]; onIn
   return (
     <>
       <div className="ze-search">
-        <SearchInput size="sm" placeholder="Buscar elemento" aria-label="Buscar elemento" value={query} onValueChange={setQuery} />
+        <SearchInput placeholder="Buscar elemento" aria-label="Buscar elemento" value={query} onValueChange={setQuery} />
       </div>
       {groups.length ? (
         <Accordion
@@ -136,11 +145,14 @@ export type PageMeta = Pick<PageDocument, "title" | "lang" | "theme">;
 
 export function PageSettings({
   meta,
+  brandAccent,
   onChange,
   warnings,
   onShow,
 }: {
   meta: PageMeta;
+  /** El color que se ve ahora en la página, de donde parte el selector. */
+  brandAccent?: string;
   onChange: (meta: PageMeta) => void;
   warnings: Issue[];
   onShow: (id: string) => void;
@@ -171,6 +183,29 @@ export function PageSettings({
           options={[{ value: "", label: "La del proyecto" }, ...catalog.tokens.brands.map((b) => ({ value: b, label: b }))]}
         />
       </Field>
+      <div className="ze-row">
+        <label htmlFor="ze-accent">Color principal</label>
+        <span className="ze-scale__value">
+          {theme.tokens?.accent ? (
+            <Button
+              size="xs"
+              variant="ghost"
+              onClick={() => onChange({ ...meta, theme: { ...theme, tokens: withAccent(theme.tokens, null) } })}
+            >
+              Quitar
+            </Button>
+          ) : (
+            "El de la marca"
+          )}
+          <input
+            id="ze-accent"
+            className="ze-color"
+            type="color"
+            value={[theme.tokens?.accent, brandAccent].find((c) => /^#[0-9a-f]{6}$/i.test(c ?? "")) ?? "#808080"}
+            onChange={(event) => onChange({ ...meta, theme: { ...theme, tokens: withAccent(theme.tokens, event.target.value) } })}
+          />
+        </span>
+      </div>
       <div className="ze-row">
         <span id="ze-theme">Tema</span>
         <SegmentedControl
@@ -241,6 +276,25 @@ export function History({ timeline, onJump }: { timeline: Timeline; onJump: (ind
 
 export type LibraryTab = "structures" | "templates";
 
+/** La sección de verdad, pintada a escala: se ve qué se va a añadir. */
+function Thumb({ node }: { node: ElementNode }) {
+  const page = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = page.current;
+    const frame = el?.parentElement;
+    if (!el || !frame) return;
+    renderToDOM({ ...createDocument(), body: [node] }, el, { catalog, hydrate: false });
+    const scale = frame.clientWidth / el.offsetWidth;
+    el.style.scale = String(scale);
+    frame.toggleAttribute("data-tall", el.offsetHeight * scale > frame.clientHeight);
+  }, [node]);
+  return (
+    <div className="ze-thumb" aria-hidden="true" inert>
+      <div className="ze-thumb__page" ref={page} />
+    </div>
+  );
+}
+
 /** Con qué empezar una sección: una estructura vacía o una sección ya montada. */
 export function Library({
   tab,
@@ -257,25 +311,27 @@ export function Library({
     <ul className="ze-starters">
       {items.map((item) => (
         <li key={item.id}>
-          <button type="button" className="ze-tile" onClick={() => onPick(item.node)}>
+          <div className="ze-starter">
             {item.columns ? (
-              <span className="ze-structure" aria-hidden="true">
+              <div className="ze-thumb ze-columns" data-row={item.id === "row" || undefined} aria-hidden="true">
                 {Array.from({ length: item.columns }, (_, i) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: columnas iguales de un dibujo fijo.
                   <span key={i} />
                 ))}
-              </span>
+              </div>
             ) : (
-              <Icon name={item.icon} size={24} />
+              <Thumb node={item.node} />
             )}
-            <span>{item.title}</span>
-          </button>
+            <button type="button" onClick={() => onPick(item.node)}>
+              {item.title}
+            </button>
+          </div>
         </li>
       ))}
     </ul>
   );
   return (
-    <Modal open={tab !== null} onOpenChange={(open) => open || onClose()} title="Añadir una sección" size="md">
+    <Modal open={tab !== null} onOpenChange={(open) => open || onClose()} title="Añadir una sección" size="lg">
       <Tabs
         label="Con qué empezar"
         value={tab ?? "structures"}

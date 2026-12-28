@@ -13,6 +13,7 @@ export type FromCanvas =
   | { t: "edited"; id: string; text?: string }
   | { t: "menu"; id: string; x: number; y: number }
   | { t: "remove"; id: string }
+  | { t: "duplicate"; id: string }
   /** Abrir las estructuras: delante de ese bloque, o al final. */
   | { t: "add"; before?: string }
   | { t: "templates" }
@@ -26,6 +27,8 @@ export type ToCanvas =
   | { t: "drag"; type: string; x: number; y: number }
   | { t: "drag-end"; drop: boolean }
   | { t: "edit" }
+  /** Lo elegido cambió desde el panel: recoloca la barra. */
+  | { t: "place" }
   /** Lleva la página hasta ese bloque. */
   | { t: "reveal"; id: string }
   | { t: "show"; document: PageDocument };

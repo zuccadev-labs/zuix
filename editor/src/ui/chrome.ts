@@ -6,9 +6,13 @@ import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages"
 import { blockOf, type Box, catalog, type Drop, dropTarget, staysPut, titleOf } from "./model";
 
 const THRESHOLD = 6;
-const COLOR_TOKENS = [...new Set(["canvas", ...(catalog.style.color?.tokens ?? []), ...(catalog.style.background?.tokens ?? [])])];
+const COLOR_TOKENS = [
+  ...new Set(["canvas", "accent", ...(catalog.style.color?.tokens ?? []), ...(catalog.style.background?.tokens ?? [])]),
+];
 
-type BoxKind = "parent" | "hover" | "select";
+type BoxKind = "hover" | "select";
+/** Aire entre un bloque y su barra, y entre la barra y el borde de la página. */
+const GAP = 6;
 
 export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const origin = new URL(location.href).origin;
@@ -20,13 +24,6 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
     const r = (id === null ? container : elementOf(id))?.getBoundingClientRect();
     return r && r.width + r.height > 0 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
   };
-  const layoutOf = (id: string | null): string | null =>
-    (id &&
-      pathTo(canvas.document, id)
-        ?.reverse()
-        .find((step) => blockOf(findNode(canvas.document, step)?.type ?? "")?.layout)) ||
-    null;
-
   // ── Capa de contornos ──
   const layer = document.createElement("div");
   layer.className = "ze-layer";
@@ -47,20 +44,29 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
     const box = document.createElement("div");
     box.className = "ze-box";
     box.dataset.kind = kind;
-    const name = document.createElement("span");
-    name.className = "ze-box__name";
-    const bar = document.createElement("div");
-    bar.className = "ze-box__bar";
-    bar.append(
-      handle("plus", "Añadir una sección delante", "add"),
-      handle("hand", "Arrastrar", "drag"),
-      handle("x-mark", "Borrar", "remove"),
-    );
-    box.append(name, bar);
     layer.append(box);
-    return { box, name, id: null as string | null };
+    return box;
   };
-  const boxes = { parent: makeBox("parent"), hover: makeBox("hover"), select: makeBox("select") };
+  const boxes: Record<BoxKind, HTMLElement> = { hover: makeBox("hover"), select: makeBox("select") };
+  // Una sola barra, la del bloque elegido: dos se montarían una sobre otra en cuanto un bloque llena su contenedor.
+  const bar = document.createElement("div");
+  bar.className = "ze-bar";
+  const barName = document.createElement("span");
+  barName.className = "ze-bar__name";
+  const addBefore = handle("plus", "Añadir una sección delante", "add");
+  const toParent = handle("arrow-turn-left-up", "Elegir el contenedor", "parent");
+  bar.append(
+    barName,
+    toParent,
+    handle("hand", "Arrastrar", "drag"),
+    addBefore,
+    handle("document-duplicate", "Duplicar", "duplicate"),
+    handle("trash", "Borrar", "remove"),
+    handle("ellipsis-horizontal", "Más acciones", "menu"),
+  );
+  const tag = document.createElement("span");
+  tag.className = "ze-tag";
+  layer.append(tag, bar);
   const line = document.createElement("div");
   line.className = "ze-line";
   line.hidden = true;
@@ -74,28 +80,56 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
 
   const place = () => {
     frame = 0;
-    const busy = drag?.moved || palette || editing;
-    const parent = layoutOf(hovered);
+    const busy = Boolean(drag?.moved || palette || editing);
     const targets: Record<BoxKind, string | null> = {
       select: editing ? null : canvas.selected,
       hover: busy || hovered === canvas.selected ? null : hovered,
-      parent: busy || parent === hovered || parent === canvas.selected ? null : parent,
     };
+    const rects = {} as Record<BoxKind, Box | null>;
     for (const kind of Object.keys(boxes) as BoxKind[]) {
-      const b = boxes[kind];
       const id = targets[kind];
-      const node = id ? findNode(canvas.document, id) : null;
-      const r = node && id ? boxOf(id) : null;
-      b.box.hidden = !r;
-      b.id = r ? id : null;
-      if (!r || !node) continue;
-      b.name.textContent = titleOf(node.type);
-      b.box.dataset.layout = String(Boolean(blockOf(node.type)?.layout));
-      // Pegado al borde de arriba no hay sitio para las asas encima: van por dentro.
-      b.box.dataset.flush = String(r.y < 24);
-      b.box.style.translate = `${r.x}px ${r.y}px`;
-      b.box.style.width = `${r.width}px`;
-      b.box.style.height = `${r.height}px`;
+      const r = id && findNode(canvas.document, id) ? boxOf(id) : null;
+      rects[kind] = r;
+      boxes[kind].hidden = !r;
+      if (!r) continue;
+      boxes[kind].style.translate = `${r.x}px ${r.y}px`;
+      boxes[kind].style.width = `${r.width}px`;
+      boxes[kind].style.height = `${r.height}px`;
+    }
+
+    const own = rects.select;
+    // Con su bloque fuera de la vista, la barra taparía a otro.
+    const seen = own && own.y < innerHeight && own.y + own.height > 0 && own.x < innerWidth && own.x + own.width > 0;
+    bar.hidden = !seen || busy;
+    let at = { x: 0, y: 0, width: 0, height: 0 };
+    if (own && !bar.hidden) {
+      const id = canvas.selected as string;
+      const type = findNode(canvas.document, id)?.type ?? "";
+      barName.textContent = titleOf(type);
+      addBefore.hidden = !blockOf(type)?.layout;
+      toParent.hidden = (pathTo(canvas.document, id)?.length ?? 1) < 2;
+      const { offsetWidth: width, offsetHeight: height } = bar;
+      const above = own.y - height - GAP;
+      const below = own.y + own.height + GAP;
+      // Encima; si no cabe, debajo; y si el bloque llena la pantalla, dentro y siempre a la vista.
+      const y = above >= GAP ? above : below + height + GAP <= innerHeight ? below : Math.max(own.y, 0) + GAP;
+      at = { x: Math.max(GAP, Math.min(own.x, innerWidth - width - GAP)), y: Math.min(y, innerHeight - height - GAP), width, height };
+      bar.style.translate = `${at.x}px ${at.y}px`;
+    }
+
+    const over = rects.hover;
+    tag.hidden = !over;
+    if (over && targets.hover) {
+      tag.textContent = titleOf(findNode(canvas.document, targets.hover)?.type ?? "");
+      const y = Math.max(over.y - tag.offsetHeight, 0);
+      // El nombre cede el sitio a la barra.
+      tag.hidden =
+        !bar.hidden &&
+        over.x < at.x + at.width + GAP &&
+        over.x + tag.offsetWidth + GAP > at.x &&
+        y < at.y + at.height + GAP &&
+        y + 24 > at.y;
+      tag.style.translate = `${over.x}px ${y}px`;
     }
   };
   const schedule = () => {
@@ -123,12 +157,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const addButton = (icon: string, label: string, message: FromCanvas) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "z-btn z-btn--icon z-btn--secondary";
-    button.dataset.size = "md";
-    button.setAttribute("aria-label", label);
-    button.title = label;
+    button.className = "ze-add__button";
     const svg = iconElement(icon as never, { size: 20 });
     if (svg) button.append(svg);
+    button.append(label);
     button.addEventListener("click", () => say(message));
     return button;
   };
@@ -136,7 +168,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   actions.className = "ze-add__actions";
   actions.append(addButton("plus", "Añadir una sección", { t: "add" }), addButton("folder", "Usar una plantilla", { t: "templates" }));
   const hint = document.createElement("p");
-  hint.textContent = "Arrastra un bloque aquí";
+  hint.textContent = "También puedes arrastrar un bloque hasta aquí";
   add.append(actions, hint);
   container.after(add);
 
@@ -249,12 +281,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
     swallow = false;
     const target = event.target as Element;
     if (event.button !== 0 || editing?.el.contains(target)) return;
-    const bar = target.closest<HTMLElement>("[data-act]");
-    if (bar) {
-      const box = Object.values(boxes).find((b) => b.box.contains(bar));
-      if (!box?.id) return;
+    if (bar.contains(target)) {
       event.preventDefault();
-      if (bar.dataset.act === "drag") drag = { id: box.id, x: event.clientX, y: event.clientY, moved: false };
+      if (target.closest('[data-act="drag"]') && canvas.selected)
+        drag = { id: canvas.selected, x: event.clientX, y: event.clientY, moved: false };
       return;
     }
     // Con el dedo se desplaza la página: ahí se arrastra desde el asa. Las piezas de un diseño adaptable van por áreas.
@@ -294,10 +324,19 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       swallow = false;
       event.preventDefault();
       event.stopImmediatePropagation();
-    } else if (act) {
-      const id = Object.values(boxes).find((b) => b.box.contains(act))?.id;
-      if (id)
-        say(act.dataset.act === "drag" ? { t: "select", id } : act.dataset.act === "add" ? { t: "add", before: id } : { t: "remove", id });
+    } else if (act && canvas.selected) {
+      const id = canvas.selected;
+      const parent = pathTo(canvas.document, id)?.at(-2);
+      const r = act.getBoundingClientRect();
+      const messages: Record<string, FromCanvas | undefined> = {
+        parent: parent ? { t: "select", id: parent } : undefined,
+        add: { t: "add", before: id },
+        duplicate: { t: "duplicate", id },
+        remove: { t: "remove", id },
+        menu: { t: "menu", id, x: r.x, y: r.bottom + 4 },
+      };
+      const message = messages[act.dataset.act ?? ""];
+      if (message) say(message);
     } else if (target.hasAttribute("data-ze-empty") && target.tagName !== "IMG") {
       const id = nodeAt(target);
       if (id) say({ t: "fill", id });
@@ -371,6 +410,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       const result = endDrag();
       if (message.drop) say({ t: "drop", at: result?.at ?? null });
     } else if (message?.t === "edit") startEditing();
+    else if (message?.t === "place") schedule();
     else if (message?.t === "reveal") elementOf(message.id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
 
