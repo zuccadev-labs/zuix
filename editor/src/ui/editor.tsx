@@ -182,6 +182,7 @@ function Editor() {
     let alive = true;
     let current: string | null = null;
     let seen = false;
+    let restoring = false;
     // Elegir con un clic deja el foco dentro del iframe y los atajos no llegarían aquí. El foco y el aviso vienen por
     // caminos distintos, en cualquier orden: se mira con los dos. Entrar con el tabulador no es elegir y se respeta.
     let selectedAt = Number.NEGATIVE_INFINITY;
@@ -226,6 +227,8 @@ function Editor() {
         connection.on("selected", ({ id }) => {
           current = id;
           setSelected(id);
+          // Volver a elegir lo mismo tras un cambio del agente no es un gesto: quien estaba arrastrando perdería el panel.
+          if (restoring) return;
           setView((v) => (id ? "block" : v === "block" ? "elements" : v));
           selectedAt = performance.now();
           reclaimFocus();
@@ -250,7 +253,10 @@ function Editor() {
             });
             await connection.request("load", { document: page.document });
             if (keep && findNode(page.document, keep)) {
-              await connection.request("select", { id: keep });
+              restoring = true;
+              await connection.request("select", { id: keep }).finally(() => {
+                restoring = false;
+              });
               tell({ t: "place" });
             }
           },
