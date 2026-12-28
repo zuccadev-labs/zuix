@@ -1,0 +1,107 @@
+/* Editor: las hojas de la suite y la maquetación propia. Solo tokens. */
+@import "@zuccadev-labs/zuix-tokens/tokens.css";
+@import "@zuccadev-labs/zuix-zui/styles.css";
+@import "@zuccadev-labs/zuix-zout/styles.css";
+@import "../../../examples/fonts/fonts.css";
+
+html,
+body,
+#root {
+  block-size: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+.ze-file {
+  margin: 0;
+  font-family: var(--z-font-sans);
+  font-size: var(--z-text-body);
+  letter-spacing: normal;
+  font-weight: var(--z-weight-semibold);
+}
+.ze-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-3);
+}
+.ze-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-3);
+}
+.ze-actions {
+  display: flex;
+  gap: var(--z-space-1);
+}
+.ze-note {
+  margin: 0;
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-small);
+}
+.ze-blocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--z-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ze-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--z-space-2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--z-space-3) var(--z-space-1);
+  border: 1px solid var(--z-line);
+  border-radius: var(--z-radius-md);
+  background: var(--z-surface);
+  color: var(--z-fg);
+  font: inherit;
+  font-size: var(--z-text-caption);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .ze-block:hover {
+    border-color: var(--z-line-strong);
+    background: var(--z-surface-2);
+  }
+}
+.ze-heading {
+  margin: 0;
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-small);
+  font-weight: var(--z-weight-semibold);
+}
+.ze-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ze-sizes {
+  align-self: center;
+  margin-block-start: var(--z-space-3);
+}
+.ze-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-3);
+  block-size: 100%;
+}
+/* Recibe el foco al elegir en el lienzo, no con el tabulador: lo elegido ya se marca dentro de la página. */
+.ze-stage:focus {
+  outline: none;
+}
+.ze-canvas {
+  flex: 1;
+  inline-size: 100%;
+  min-block-size: 0;
+  border: 0;
+  border-radius: var(--z-radius-md);
+}

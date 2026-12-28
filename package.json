@@ -39,7 +39,8 @@
     "test:site:all": "BROWSER=all node tests/site/run.mjs",
     "audit:visual": "node tools/visual-audit.mjs",
     "verify": "pnpm check && pnpm lint && pnpm format:check && pnpm test:unit && pnpm --filter @zuccadev-labs/zuix-zudocs build && pnpm test:site && pnpm build && pnpm test:pack --skip-build && pnpm test:html && pnpm test:browser",
-    "editor": "node tools/editor-catalog.mjs"
+    "editor": "node tools/editor-catalog.mjs",
+    "edit": "node editor/build.mjs && node editor/dist/cli.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

@@ -13,7 +13,7 @@ zicon (peer)      zui ──────────────┤
         ↓          ↓                │
         └────────  zout             │
                    ↓                ↓
-        suite (paraguas)      zudocs, examples
+        suite (paraguas)      zudocs, editor, examples
 ```
 
 | Paquete | `dependencies` | `peerDependencies` |
@@ -150,6 +150,22 @@ necesité Style Dictionary.
 `suite/` no tiene build: son archivos de una línea escritos a mano (`zui.js`, `zui.d.ts`, `styles.css`…) que
 reexportan una entrada de otro paquete. `pnpm build` comprueba que cada reexportación apunta a una entrada
 publicada, y `pnpm test:pack` que cada subruta del paraguas es el mismo módulo que la del paquete suelto.
+
+## `editor` por dentro
+
+Un cliente más de la suite: la interfaz son componentes de `zui` y `zout`, y la página se pinta con el puente de
+[Conectar un editor](../users/12-conectar-un-editor.md). No añade nada al contrato y no se publica.
+
+```
+editor/src/
+  cli.ts         el comando: abrir, check y blocks
+  page-file.ts   leer, validar y guardar el archivo sin pisar una versión más nueva
+  server.ts      servidor en 127.0.0.1: el archivo, sus cambios y las dos páginas
+  ui/            la interfaz (React) y el lienzo, que va en un iframe aislado
+```
+
+Quien guarda envía la huella del archivo sobre el que trabajó. Si en el disco ya hay otra, el servidor no escribe y
+el editor pregunta: así ni la persona ni el agente pierden un cambio sin saberlo.
 
 ## Qué se genera y quién lo genera
 

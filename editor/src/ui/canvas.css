@@ -1,0 +1,17 @@
+/* Página dentro del lienzo: las hojas de la suite, sus fuentes y el espacio entre bloques. */
+@import "@zuccadev-labs/zuix-tokens/tokens.css";
+@import "@zuccadev-labs/zuix-zui/styles.css";
+@import "@zuccadev-labs/zuix-zout/styles.css";
+@import "../../../examples/fonts/fonts.css";
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+}
+#page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-4);
+  min-block-size: 100vh;
+  padding: var(--z-space-6);
+}

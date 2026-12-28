@@ -1,0 +1,23 @@
+{
+  "name": "@zuccadev-labs/zuix-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Editor visual de páginas zuix: abre un documento zuix.page de un proyecto y lo guarda en el mismo archivo que edita el agente.",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@zuccadev-labs/zuix-tokens": "workspace:*",
+    "@zuccadev-labs/zuix-zicon": "workspace:*",
+    "@zuccadev-labs/zuix-zout": "workspace:*",
+    "@zuccadev-labs/zuix-zui": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2"
+  }
+}

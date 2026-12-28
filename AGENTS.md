@@ -13,6 +13,7 @@ zuix es una suite de UI con un solo estándar:
 | `@zuccadev-labs/zuix-zout` | `zout/` | Layouts y ventanas dinámicas |
 | `@zuccadev-labs/zuix` | `suite/` | Paraguas: reexporta los cuatro anteriores bajo subrutas |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Estándar de documentación y plantilla Docusaurus. Privado |
+| `@zuccadev-labs/zuix-editor` | `editor/` | Editor visual de páginas `zuix.page`: `pnpm edit <página.json>`. Privado, con su propia versión |
 
 Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/agents/README.md`.
 
@@ -35,7 +36,7 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
 4. **Propiedades lógicas.** `margin-inline-start`, `inset-inline-end`, `border-start-start-radius`. Nada de
    `left` o `right` en una hoja: la suite funciona en `dir="rtl"`.
 5. **Cinco paquetes, una versión.** Se publican `tokens`, `zicon`, `zui`, `zout` y el paraguas, siempre con
-   el mismo número. `zudocs/` y `examples/` son privados. La versión solo se toca en el pull request de la
+   el mismo número. `zudocs/`, `editor/` y `examples/` son privados. La versión solo se toca en el pull request de la
    subida (`pnpm bump`).
 6. **Dos mapas de entradas.** Cada `package.json` publicable tiene `exports` (fuente, para el workspace) y
    `publishConfig.exports` (`dist/`, para el paquete publicado). Una entrada nueva va en los dos y, si debe
@@ -83,7 +84,7 @@ Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/ag
 
 ### Espacio de trabajo
 
-pnpm 12 con `tokens/`, `zicon/`, `zui/`, `zout/`, `zudocs/`, `suite/` y `examples/*`. Node 22.12 o posterior;
+pnpm 12 con `tokens/`, `zicon/`, `zui/`, `zout/`, `zudocs/`, `editor/`, `suite/` y `examples/*`. Node 22.12 o posterior;
 la CI usa Node 26 y prueba además 22 y 24. `pnpm-workspace.yaml` fija las políticas de instalación: ninguna
 dependencia ejecuta scripts, no entra una versión con menos de un día en el registro ni una que pierda la
 procedencia que tenían las anteriores. Si `pnpm install` se detiene por una de ellas, no se esquiva: se

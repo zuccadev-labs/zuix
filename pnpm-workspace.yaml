@@ -4,6 +4,7 @@ packages:
   - zui
   - zout
   - zudocs
+  - editor
   - suite
   - examples/*
 
