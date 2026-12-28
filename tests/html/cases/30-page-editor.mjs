@@ -188,6 +188,19 @@ export default async function ({ page, test, ok }) {
       ok(read().length === 3, "se añadió al soltar fuera");
     });
 
+    await test("editor de páginas: lo que guarda el agente no cambia el panel que está usando la persona", async () => {
+      await node("cta").click();
+      const panel = (name) => editor.locator(".z-sidepanel__title").getByText(name, { exact: true });
+      await panel("Editar botón").waitFor();
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      await panel("Elementos").waitFor();
+      write([...PAGE.body, { id: "extra", type: "Paragraph", children: [text("extra-t", "From the agent")] }]);
+      await node("extra").waitFor();
+      // Vuelve a elegirse el bloque justo después de pintar.
+      await new Promise((r) => setTimeout(r, 500));
+      ok(await panel("Elementos").isVisible(), "el panel cambió solo");
+    });
+
     await test("editor de páginas: escribir sobre la página, con Intro y con Esc", async () => {
       const typeOver = async (value, key) => {
         await node("title").dblclick();
