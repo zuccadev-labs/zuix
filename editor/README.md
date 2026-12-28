@@ -5,7 +5,7 @@ edits the same file, and each side sees the other's changes as they are saved. P
 
 ```
 pnpm install
-pnpm edit ../my-app/pages/home.json --css ../my-app/brand.css
+pnpm edit:page ../my-app/pages/home.json --css ../my-app/brand.css
 ```
 
 It prints a local address to open in the browser. A page that does not exist yet is created on the first change.
@@ -16,7 +16,7 @@ It prints a local address to open in the browser. A page that does not exist yet
 | `zuix-editor check <page.json> [--json]` | Validates the page. Exits with 1 if it has errors |
 | `zuix-editor blocks [Type]` | Lists the blocks, or prints one as JSON: props, slots, nesting rules and presets |
 
-After the first `pnpm edit`, the command is `node <this repository>/editor/dist/cli.mjs`.
+After the first `pnpm edit:page`, the command is `node <this repository>/editor/dist/cli.mjs`.
 
 ## For agents
 
