@@ -72,22 +72,28 @@ export default async function ({ page, test, ok, card, settle }) {
   await test("tabla cortada: entra en el orden de tabulación solo si esconde columnas y no tiene nada enfocable dentro", async () => {
     const wrap = card("PricingComparison").locator(".z-pricing-comparison__wrap").first();
     await wrap.scrollIntoViewIfNeeded();
-    const tab = async (width) => {
+    // Con la máquina cargada el ResizeObserver llega después de `settle`: espera al valor y, si no llega, da las medidas.
+    const tab = async (width, expected, message) => {
       await wrap.evaluate((el, w) => {
         el.style.width = w;
       }, width);
       await settle();
-      return wrap.getAttribute("tabindex");
+      const handle = await wrap.elementHandle();
+      const reached = await page
+        .waitForFunction(([el, value]) => el.getAttribute("tabindex") === value, [handle, expected], { timeout: 3000 })
+        .catch(() => null);
+      const seen = await wrap.evaluate((el) => [el.getAttribute("tabindex"), el.scrollWidth, el.clientWidth]);
+      ok(reached, `${message}: tabindex, contenido y ancho ${JSON.stringify(seen)}`);
     };
-    ok((await tab("340px")) === null, "con botones dentro, sin parada propia");
+    await tab("340px", null, "con botones dentro, sin parada propia");
     await wrap.evaluate((el) => {
       for (const action of el.querySelectorAll(".z-pricing-comparison__action")) action.remove();
     });
-    ok((await tab("341px")) === "0", "sin nada enfocable, se enfoca");
+    await tab("341px", "0", "sin nada enfocable, se enfoca");
     await wrap.evaluate((el) => {
       el.style.minWidth = "1200px";
     });
-    ok((await tab("1200px")) === null, "al caber, deja de enfocarse");
+    await tab("1200px", null, "al caber, deja de enfocarse");
   });
 
   await test("Rating, ReviewSummary y PricingCard sin React: el icono lleva su color y no el del texto", async () => {
