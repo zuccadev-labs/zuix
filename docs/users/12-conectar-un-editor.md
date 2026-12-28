@@ -281,6 +281,27 @@ sobre los mismos datos: la matriz de texto sobre superficies, los pares declarad
 de las hojas de zui y zout, también con cada acento con nombre (`accent` en la medida). `pnpm check` comprueba que da las
 mismas medidas que tokens. El archivo exportado se convierte en CSS con [`zuix-brand`](./19-marca-propia.md).
 
+## El editor del repositorio
+
+Si no quieres escribir un editor, [`editor/`](https://github.com/zuccadev-labs/zuix/tree/main/editor) es uno completo sobre
+este conector. No está publicado en npm: se usa desde una copia del repositorio.
+
+```
+pnpm install
+pnpm edit:page ../my-app/home.json --css ../my-app/brand.css
+```
+
+Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
+se crea con el primer cambio si no existía. `--css` añade la hoja de tu marca y `--port` fija el puerto.
+
+- **A la vez que un agente.** Los dos editáis el mismo archivo y cada uno ve lo que guarda el otro; si coincidís, el
+  editor pregunta qué versión conservar. No hay servidor MCP. Las instrucciones del agente están en
+  [Editar una página](../agents/05-paginas.md).
+- **Comprobar sin abrirlo.** `node editor/dist/cli.mjs check home.json` valida la página, por ejemplo en CI, y
+  `node editor/dist/cli.mjs blocks` lista los bloques.
+- **Lo que no hace.** No edita componentes `.tsx` existentes, no se arrastra desde la paleta y el texto se cambia en el
+  panel lateral. Los bloques de preset (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
+
 ## Escribir un adaptador
 
 Un adaptador traduce entre el modelo del editor y este. Lo que tiene que hacer:
@@ -301,8 +322,8 @@ guarda en un archivo del proyecto.
 
 ## Lo que no he comprobado
 
-- Un editor real encima: el adaptador está por escribir y puede pedir mensajes que aquí no están.
-- El puente fuera de Chromium.
+- Un editor de terceros encima. El del repositorio usa el puente en Chromium, Firefox y WebKit, pero otro puede pedir
+  mensajes que aquí no están.
 - Las áreas como zonas de soltar se miden sobre las pistas resueltas de la rejilla (`gridTemplateColumns` y
   `gridTemplateRows` calculados); con `measure: "viewport"` la vista previa por clase no cambia el ancho de la
   ventana del lienzo, solo el del contenedor, y ese layout sigue a la ventana.
