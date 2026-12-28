@@ -13,6 +13,7 @@ cuando la verificación pasa.
 | Elegir un icono | `zicon/AGENTS.md` | `zicon/manifest.json` |
 | Cambiar de marca | [Marca](./01-marca.md) | `tokens/dist/tokens.json` |
 | Documentar | [Documentación](./03-documentacion.md) | `zudocs/zudocs.schema.json` |
+| Editar una página `zuix.page` | [Páginas](./05-paginas.md) | `zui/editor/catalog.json`, `zui/editor/document.schema.json` |
 | Trabajar sin React | [Otros frameworks](./04-otros-frameworks.md) | `zui/html.json`, `zout/html.json` |
 | Tocar la lógica compartida o las pruebas | [Arquitectura](../development/01-arquitectura.md), [Calidad y pruebas](../development/02-calidad-y-pruebas.md) | `tests/unit/run.mjs` (lista `COVERED`) |
 | Cambiar lo que se publica | [Empaquetado](../package/README.md), [Contrato público](../package/03-contrato-publico.md) | `publishConfig.exports` de cada `package.json` |
@@ -45,9 +46,11 @@ Desde la raíz de zuix:
 | `pnpm locales` | Cada paquete de idioma tiene las claves y los huecos del inglés; marca los textos sin traducir | Sin fallos |
 | `pnpm barrels` | Cada componente con manifiesto se puede importar desde la raíz de su paquete | Sin fallos |
 | `pnpm html` | El contrato HTML se genera desde los componentes | Sin fallos |
+| `pnpm editor` | El catálogo de bloques se genera y cada bloque coincide con el contrato HTML | Sin fallos |
 | `pnpm docs:coverage` | Cada componente, prop, entrada, familia, función y comando aparece en la documentación; recuentos al día | Sin huecos |
 | `pnpm dist` | CSS y módulos para usar sin bundler | Sin fallos |
 | `pnpm matrix` | La matriz de compatibilidad sigue al código | Sin fallos |
+| `pnpm llms` | `zudocs/static/llms.txt` se regenera desde la documentación | Sin fallos |
 | `pnpm typecheck` | Tipos, incluidos los nombres de icono | Sin errores |
 | `pnpm check` | Todo lo anterior | Sin fallos |
 | `pnpm lint` | Biome (TypeScript, React, accesibilidad, CSS, JSON) y la regla de `"use client"` | 0 errores y 0 avisos |
