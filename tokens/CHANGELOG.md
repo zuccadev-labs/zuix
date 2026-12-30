@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.7] - 2026-12-30
+
 ### Corregido
 
 - Un nombre de familia con una fila muy larga de espacios ya no bloquea `zuix-brand`: 80.000 tabuladores tardaban 4 segundos.
