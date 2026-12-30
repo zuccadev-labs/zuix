@@ -361,6 +361,57 @@ export default async function ({ page, test, ok }) {
       ok((await editor.locator(".ze-preview").count()) === 0, "no se cerró");
     });
 
+    await test("editor de páginas: el contenido de un gráfico se cambia en el panel: valor, fila nueva, orden y texto", async () => {
+      const bars = {
+        id: "bars",
+        type: "BarList",
+        props: {
+          label: "Top",
+          items: [
+            { label: "A", value: 1 },
+            { label: "B", value: 2 },
+          ],
+        },
+      };
+      write([PAGE.body[0], bars]);
+      await until("la lista en el lienzo", () => node("bars").isVisible());
+      await node("bars").click();
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+      const list = editor.getByRole("group", { name: "Elementos" });
+      await list.getByRole("button", { name: "A", exact: true }).click();
+      await list.getByRole("textbox", { name: "Etiqueta", exact: true }).fill("Alpha");
+      await list.getByRole("spinbutton", { name: "Valor", exact: true }).fill("30");
+      await until("los datos en el archivo", () => JSON.stringify(read()[1].props.items[0]) === '{"label":"Alpha","value":30}');
+      await until("los datos en el lienzo", () =>
+        node("bars")
+          .innerText()
+          .then((t) => t.includes("Alpha") && t.includes("30")),
+      );
+      await list.getByRole("button", { name: "Bajar: Alpha" }).click();
+      await until(
+        "el orden",
+        () =>
+          read()[1]
+            .props.items.map((i) => i.label)
+            .join() === "B,Alpha",
+      );
+      await list.getByRole("button", { name: "Añadir" }).click();
+      await until("la fila nueva", () => read()[1].props.items.length === 3);
+      await editor.keyboard.press("Control+z");
+      await until("deshacer la fila", () => read()[1].props.items.length === 2);
+      // Una página guardada con un ejemplo enseña su ficha y al cambiarla la lleva entera.
+      write([PAGE.body[0], { id: "bars", type: "BarList", preset: "fuentes-de-trafico" }]);
+      await until("la ficha del ejemplo", () => list.getByRole("button", { name: "Google", exact: true }).isVisible());
+      await list.getByRole("button", { name: "Google", exact: true }).click();
+      await list.getByRole("region", { name: "Google" }).getByRole("textbox", { name: "Etiqueta", exact: true }).fill("Search");
+      await until(
+        "la ficha completa en el archivo",
+        () => read()[1].props?.items?.[0].label === "Search" && read()[1].preset === undefined,
+      );
+      ok(read()[1].props.items.length === 3, "se perdieron elementos");
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);
