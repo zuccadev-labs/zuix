@@ -8,6 +8,7 @@
 
 import { type ComponentType, Fragment, type ReactElement, type ReactNode, cloneElement, createElement, isValidElement } from "react";
 import type { VNode } from "../core/vnode";
+import { trustedHTML } from "../trusted";
 import { BUILTIN_BLOCKS } from "./blocks";
 import { type BlockSpec, type HtmlOptions, type RawHtml, RenderError, registry, styleOf, toTrees, withDefaults, decorate } from "./render";
 import { CHILDREN, slotOf } from "./tree";
@@ -31,6 +32,15 @@ const ATTR: Record<string, string> = {
   rowspan: "rowSpan",
 };
 
+// El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
+// perdiera lo que zui/dom le puso. Solo hay tantas entradas como presets usa la página.
+const markups = new Map<string, { __html: string }>();
+function presetMarkup(html: string): { __html: string } {
+  const markup = markups.get(html) ?? { __html: trustedHTML(html) };
+  markups.set(html, markup);
+  return markup;
+}
+
 type Ctx = { blocks: Map<string, BlockSpec>; o: ReactOptions };
 
 function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): ReactNode {
@@ -48,7 +58,7 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
         key,
         className: "z-editor-preset",
         style: { display: "contents" },
-        dangerouslySetInnerHTML: { __html: node.html },
+        dangerouslySetInnerHTML: presetMarkup(node.html),
       });
     }
     if (node.slot === "icon")

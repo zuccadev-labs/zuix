@@ -189,7 +189,8 @@ toReact(doc, { catalog, components: { ...zui, ...zout } });
 - **Comportamiento.** `renderToDOM` llama a `init()` y `hydrate()` de `zui/dom`. Para los layouts de zout con
   comportamiento: `hydrate: [defaultHydrator, () => zoutInit()]`.
 - **React.** Sin `components`, los bloques `template` salen con el mismo árbol que `toHTML`. Con ellos, cada
-  bloque sale con su componente del binding. `toReact` no usa hooks: sirve en un Server Component.
+  bloque sale con su componente del binding. `toReact` no usa hooks: sirve en un Server Component. Con Trusted Types,
+  el marcado de un `preset` pasa por la política `zuix-zui`.
 
 `fromHTML(html)` hace el camino contrario para los bloques del conector: importa texto pegado o una página
 sencilla y lista lo que no reconoce en lugar de inventarlo.
