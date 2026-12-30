@@ -9,6 +9,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 - `connectCanvas` ya no pierde la conexión si el lienzo tarda en cargar. Con varios saludos acumulados, el editor se quedaba
   con el primer canal y el lienzo con el último, y nada de lo que se pedía recibía respuesta.
+- `toReact` funciona en una página con Trusted Types: el marcado de un bloque `preset` pasa por la política `zuix-zui`. Antes el
+  navegador lo rechazaba. Además, repintar la página ya no reescribe esos bloques.
 
 ### Documentación
 

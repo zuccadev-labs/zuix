@@ -26,40 +26,57 @@ function App() {
 }
 createRoot(document.getElementById("root")).render(createElement(App));
 window.__ready = true;`;
+// Un bloque `preset` de toReact, pintado otra vez con un documento nuevo.
+const PRESET_ENTRY = `import { createElement, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { toReact } from "./zui/src/editor/react.ts";
+window.__csp = [];
+document.addEventListener("securitypolicyviolation", (e) => window.__csp.push(e.violatedDirective + " " + (e.sample || "")));
+const catalog = { blocks: [{ type: "Fixed", html: "preset", presets: [{ id: "one", html: "<p class=fixed>Fixed</p>" }] }] };
+function App() {
+  const [turn, setTurn] = useState(0);
+  const page = { format: "zuix.page", schemaVersion: 1, body: [{ id: "f", type: "Fixed", preset: "one" }] };
+  return createElement("div", null, createElement("button", { onClick: () => setTurn(turn + 1) }, "turn " + turn), toReact(page, { catalog }));
+}
+createRoot(document.getElementById("root")).render(createElement(App));`;
 
 export default function ({ t, assert, poll }) {
   const announced = (page) =>
     page.evaluate(() => [...document.querySelectorAll("[data-z-announcer] [aria-live]")].map((r) => r.textContent).join(" | "));
+
+  // Página propia servida desde el mismo origen con la cabecera CSP del documento de CSP y Trusted Types; `entry`, con el
+  // binding de React, se empaqueta aquí mismo con esbuild.
+  const underCsp = async (page, entry) => {
+    const origin = new URL(page.url()).origin;
+    const bundle = await build({
+      stdin: { contents: entry, resolveDir: root, loader: "js" },
+      bundle: true,
+      write: false,
+      format: "esm",
+      jsx: "automatic",
+      nodePaths: [reactModules],
+      alias: { react: join(reactModules, "react"), "react-dom": join(reactModules, "react-dom") },
+      define: { "process.env.NODE_ENV": '"development"' },
+      logLevel: "silent",
+    });
+    await page.route(`${origin}/__csp/**`, (route) => {
+      const path = new URL(route.request().url()).pathname;
+      if (path.endsWith(".js")) return route.fulfill({ contentType: "text/javascript", body: bundle.outputFiles[0].text });
+      return route.fulfill({
+        contentType: "text/html",
+        headers: { "content-security-policy": CSP },
+        body: '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>csp</title></head><body><div id="root"></div><script type="module" src="/__csp/app.js"></script></body></html>',
+      });
+    });
+    await page.goto(`${origin}/__csp/index.html`);
+  };
 
   return [
     {
       name: "Artifact (React) bajo CSP estricta y Trusted Types: la vista previa HTML pasa por la política zuix-zui y sigue aislada",
       async run({ open }) {
         const page = await open("overview");
-        const origin = new URL(page.url()).origin;
-        // Página propia servida desde el mismo origen con la cabecera CSP del documento de CSP y Trusted Types; el
-        // binding de React y Artifact, empaquetados aquí mismo con esbuild.
-        const bundle = await build({
-          stdin: { contents: CSP_ENTRY, resolveDir: root, loader: "js" },
-          bundle: true,
-          write: false,
-          format: "esm",
-          jsx: "automatic",
-          nodePaths: [reactModules],
-          alias: { react: join(reactModules, "react"), "react-dom": join(reactModules, "react-dom") },
-          define: { "process.env.NODE_ENV": '"development"' },
-          logLevel: "silent",
-        });
-        await page.route(`${origin}/__csp/**`, (route) => {
-          const path = new URL(route.request().url()).pathname;
-          if (path.endsWith(".js")) return route.fulfill({ contentType: "text/javascript", body: bundle.outputFiles[0].text });
-          return route.fulfill({
-            contentType: "text/html",
-            headers: { "content-security-policy": CSP },
-            body: '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>csp</title></head><body><div id="root"></div><script type="module" src="/__csp/app.js"></script></body></html>',
-          });
-        });
-        await page.goto(`${origin}/__csp/index.html`);
+        await underCsp(page, CSP_ENTRY);
         await page.waitForSelector("#art iframe.z-artifact__frame");
         await page.locator("#art .z-artifact__versions button").first().click();
         await page.waitForFunction(() => document.querySelector("#art iframe")?.getAttribute("srcdoc") === "<h1>Pro</h1>");
@@ -76,6 +93,20 @@ export default function ({ t, assert, poll }) {
         assert(state.csp.length === 0, `violaciones de CSP: ${state.csp.join(" | ")}`);
         assert(state.sandbox === "" && state.tokens === 0, `el iframe debe llevar sandbox vacío: ${state.sandbox}`);
         assert(state.frames === 1, "una sola vista previa");
+      },
+    },
+    {
+      name: "toReact bajo CSP estricta y Trusted Types: un bloque preset sale por la política zuix-zui y no se reescribe al repintar",
+      async run({ open }) {
+        const page = await open("overview");
+        await underCsp(page, PRESET_ENTRY);
+        await page.waitForSelector(".fixed");
+        await page.evaluate(() => document.querySelector(".fixed").setAttribute("data-kept", ""));
+        await page.locator("button").click();
+        await page.waitForFunction(() => document.querySelector("button")?.textContent === "turn 1");
+        const state = await page.evaluate(() => ({ csp: window.__csp, kept: document.querySelector(".fixed").hasAttribute("data-kept") }));
+        assert(state.csp.length === 0, `violaciones de CSP: ${state.csp.join(" | ")}`);
+        assert(state.kept, "React reescribió el marcado del bloque");
       },
     },
     {
