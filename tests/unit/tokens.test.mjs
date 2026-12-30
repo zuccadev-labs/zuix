@@ -449,6 +449,11 @@ describe("fuentes por marca (fonts/<marca>.css)", () => {
   test("nombre del paquete y primera familia de una pila", () => {
     assert.equal(fontSlug("Geist Mono Variable"), "geist-mono");
     assert.equal(fontSlug("DM Sans"), "dm-sans");
+    assert.equal(fontSlug("  Geist \t Mono  Variable "), "geist-mono");
+    // Con la expresión de antes, este nombre tardaba más de un minuto.
+    const start = performance.now();
+    assert.equal(fontSlug(`a${"\t".repeat(400_000)}b`), "a-b");
+    assert.ok(performance.now() - start < 2000);
     assert.equal(firstFamily('"Plus Jakarta Sans Variable", "Inter Variable", system-ui'), "Plus Jakarta Sans Variable");
     assert.equal(firstFamily("system-ui, sans-serif"), "system-ui");
   });
