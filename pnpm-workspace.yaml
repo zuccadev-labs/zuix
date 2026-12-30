@@ -81,9 +81,16 @@ patchedDependencies:
 # fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).
 auditConfig:
   ignoreGhsas:
-    # picomatch <= 4.0.7 (ReDoS con un patrón glob malicioso). GitHub retiró el aviso el 2026-11-18: el autor de la
-    # librería no lo considera una vulnerabilidad (un glob es una expresión regular) y no habrá versión corregida.
-    # `pnpm audit` aún lo marcaba ese día; la línea se quita en cuanto deje de hacerlo. Llega solo por herramientas
-    # de desarrollo (Docusaurus, webpack-dev-server, chokidar, fast-glob, Vite), que evalúan patrones escritos en
-    # este repositorio, nunca entrada de terceros. Ningún paquete publicado depende de picomatch.
-    - GHSA-fc5q-39xc-vjpf
+    # html-minifier-terser <= 8.0.0 (dos altos y seis moderados, publicados el 2026-12-30). No hay versión corregida; el
+    # arreglo está en otro paquete, html-minifier 5.6.4, que solo es ESM y Docusaurus lo pide con require(). El sitio lo
+    # carga pero no lo ejecuta: `faster` minifica con SWC, y html-webpack-plugin solo se usa en el servidor de
+    # desarrollo, sin minificar. Lo comprobé compilando con el paquete sustituido por uno que lanza un error. Ningún
+    # paquete publicado depende de él.
+    - GHSA-8hjf-fpv2-qp3w
+    - GHSA-fqqw-8w82-9whr
+    - GHSA-rhj3-8v7v-9x9v
+    - GHSA-64vc-xmc6-68xc
+    - GHSA-w94h-pxwq-2r67
+    - GHSA-8qm5-hj8f-2jcg
+    - GHSA-xj2w-hgmw-33h3
+    - GHSA-xwg2-h89f-j6f4
