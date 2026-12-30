@@ -451,9 +451,9 @@ describe("fuentes por marca (fonts/<marca>.css)", () => {
     assert.equal(fontSlug("DM Sans"), "dm-sans");
     assert.equal(fontSlug("  Geist \t Mono  Variable "), "geist-mono");
     // Con la expresión de antes, este nombre tardaba más de un minuto.
-    const start = performance.now();
+    const start = process.cpuUsage();
     assert.equal(fontSlug(`a${"\t".repeat(400_000)}b`), "a-b");
-    assert.ok(performance.now() - start < 2000);
+    assert.ok(process.cpuUsage(start).user < 2_000_000);
     assert.equal(firstFamily('"Plus Jakarta Sans Variable", "Inter Variable", system-ui'), "Plus Jakarta Sans Variable");
     assert.equal(firstFamily("system-ui, sans-serif"), "system-ui");
   });
