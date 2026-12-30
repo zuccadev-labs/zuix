@@ -15,7 +15,7 @@
     },
     {
       "name": "models",
-      "type": "{ id, label, description? }[]"
+      "type": "{ id: string; label: string; description?: string }[]"
     },
     {
       "name": "model",
@@ -23,11 +23,11 @@
     },
     {
       "name": "tools",
-      "type": "{ id, label, icon?, active? }[]"
+      "type": "{ id: string; label: string; icon?: string; active?: boolean }[]"
     },
     {
       "name": "usage",
-      "type": "{ used, limit }"
+      "type": "{ used: number; limit: number }"
     },
     {
       "name": "attach",

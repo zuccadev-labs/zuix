@@ -5,6 +5,11 @@
   "import": "import { SignaturePad, signatureBlob, signatureValue } from \"@zuccadev-labs/zuix-zui\"",
   "props": [
     {
+      "name": "name",
+      "type": "string",
+      "description": "Nombre del campo oculto con el que la firma viaja en un formulario."
+    },
+    {
       "name": "onChange",
       "type": "(value: SignatureValue) => void",
       "description": "Tras cada trazo, deshacer, borrar, cambio de modo o al escribir: { empty, mode, strokes, typed, svg }."

@@ -15,6 +15,7 @@ import type { PageDocument } from "./types";
 
 export * from "./types";
 export {
+  detachPreset,
   CHILDREN,
   createDocument,
   findNode,
@@ -40,7 +41,7 @@ export { validateSchema, type SchemaError } from "./json-schema";
 export { DOCUMENT_JSON_SCHEMA, DOCUMENT_SCHEMA_ID } from "./document-schema";
 export { validateDocument, type Issue, type IssueCode, type ValidateOptions, type ValidationResult } from "./validate";
 export { migrateDocument, versionOf, type MigrateOptions, type MigrationResult } from "./migrate";
-export { DEFAULT_STYLE, RenderError, accepts, safeUrl, type BlockSpec, type HtmlOptions, type RenderContext } from "./render";
+export { DEFAULT_STYLE, RenderError, accepts, presetProps, safeUrl, type BlockSpec, type HtmlOptions, type RenderContext } from "./render";
 export { BUILTIN_BLOCKS, CORE_BLOCKS, ZOUT_BLOCKS, ZUI_BLOCKS } from "./blocks";
 export { fromHTML, type ParseResult } from "./parse";
 export { defaultHydrator, renderToDOM, toDOM, type DomOptions, type DomView, type Hydrator } from "./dom";

@@ -6,6 +6,7 @@ import { localize } from "./locale";
 
 import { clampCrop, CROP_HANDLES, cropPixels, initialCrop, keyCrop, moveCrop, resizeCrop, type Crop, type CropHandle } from "./crop";
 import { isRtl } from "./dir";
+import { safeSrc } from "./linkify";
 import { fill, h, on, type VEl } from "./vnode";
 import { announceIn, num, type Widget, type WidgetHost } from "./widget";
 
@@ -88,7 +89,7 @@ function tree(c: Config, s: State, uid: string): VEl {
         "--z-crop-h": pct(crop.height),
       },
     },
-    h("img", { class: "z-cropper__image", src: c.src, alt: c.alt, draggable: "false", crossorigin: c.crossOrigin }),
+    h("img", { class: "z-cropper__image", src: safeSrc(c.src) ?? undefined, alt: c.alt, draggable: "false", crossorigin: c.crossOrigin }),
     h(
       "div",
       {

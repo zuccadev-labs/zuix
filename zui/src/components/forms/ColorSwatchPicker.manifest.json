@@ -25,7 +25,7 @@
     },
     {
       "name": "swatches",
-      "type": "(string | { value, label? })[]",
+      "type": "(string | { value: string; label?: string })[]",
       "description": "Muestras fijas; la que coincide con el valor queda marcada.",
       "required": true
     },

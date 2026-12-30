@@ -12,8 +12,9 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
 3. **Conserva los `id`.** Cada nodo lleva uno único. Cambiarlos rompe la selección y el deshacer de quien edita.
 4. **El texto es un nodo `#text`**, nunca una cadena suelta en `children`.
 5. **`style` solo admite nombres de token** (`"padding": "space-4"`). Ni `className`, ni CSS, ni medidas.
-6. **Un bloque de preset no lleva props ni hijos.** `Tabs`, `Modal`, `ButtonGroup` y otros se ponen con `preset` y el
-   id de uno de sus presets; su contenido no se edita.
+6. **Mira `html` en `blocks <Tipo>`.** Con `preset` (`Tabs`, `Modal`, `ButtonGroup` y otros) el bloque se pone con `preset`
+   y el id de uno de sus presets, sin props ni hijos. Con `template` lleva sus props: para un gráfico, un reloj o un tablero,
+   copia las props de uno de sus presets y cambia los datos. No escribas `data-z-props`: lo pone zuix.
 7. **No conviertas un `.tsx` en página** ni al revés si no te lo piden. El editor no toca componentes existentes.
 8. **«Este bloque» es el elegido en el editor.** Si la persona dice «este» o «el seleccionado», ejecuta `selection` antes
    de preguntar cuál es.

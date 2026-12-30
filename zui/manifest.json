@@ -4025,7 +4025,7 @@
     },
     {
      "name": "models",
-     "type": "{ id, label, description? }[]"
+     "type": "{ id: string; label: string; description?: string }[]"
     },
     {
      "name": "model",
@@ -4033,11 +4033,11 @@
     },
     {
      "name": "tools",
-     "type": "{ id, label, icon?, active? }[]"
+     "type": "{ id: string; label: string; icon?: string; active?: boolean }[]"
     },
     {
      "name": "usage",
-     "type": "{ used, limit }"
+     "type": "{ used: number; limit: number }"
     },
     {
      "name": "attach",
@@ -9142,7 +9142,7 @@
     },
     {
      "name": "defaultTone",
-     "type": "0–5",
+     "type": "0 | 1 | 2 | 3 | 4 | 5",
      "default": 0
     },
     {
@@ -21790,7 +21790,7 @@
     },
     {
      "name": "swatches",
-     "type": "(string | { value, label? })[]",
+     "type": "(string | { value: string; label?: string })[]",
      "description": "Muestras fijas; la que coincide con el valor queda marcada."
     },
     {
@@ -22092,7 +22092,7 @@
     },
     {
      "name": "swatches",
-     "type": "(string | { value, label? })[]",
+     "type": "(string | { value: string; label?: string })[]",
      "description": "Muestras fijas; la que coincide con el valor queda marcada.",
      "required": true
     },
@@ -29827,6 +29827,11 @@
    "description": "Lienzo de firma: trazos con el puntero (con presión si el dispositivo la da, trazado suavizado), deshacer y borrar, y la alternativa accesible de escribir el nombre. La firma se exporta en SVG (`signatureValue`) o PNG (`signatureBlob`).",
    "import": "import { SignaturePad, signatureBlob, signatureValue } from \"@zuccadev-labs/zuix-zui\"",
    "props": [
+    {
+     "name": "name",
+     "type": "string",
+     "description": "Nombre del campo oculto con el que la firma viaja en un formulario."
+    },
     {
      "name": "onChange",
      "type": "(value: SignatureValue) => void",

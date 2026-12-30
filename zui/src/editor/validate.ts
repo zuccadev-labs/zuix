@@ -12,7 +12,8 @@ import {
   templateAreas,
   templateProblems,
 } from "./adaptive";
-import { accepts } from "./render";
+import { WIDGET_BLOCKS } from "./blocks";
+import { accepts, presetProps } from "./render";
 import { CHILDREN, slotsOf, textOf, walk } from "./tree";
 import { type Catalog, type CatalogBlock, DOCUMENT_SCHEMA_VERSION, type JsonSchema, type PageNode, isText } from "./types";
 
@@ -184,7 +185,10 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
       if (node.props && Object.keys(node.props).length)
         add("prop.read-only", `${name(node, path)}: sus props no se editan, salen del preset`, where);
     } else {
-      const errors = validateSchema(node.props ?? {}, block.props);
+      const widget = WIDGET_BLOCKS.some((b) => b.type === node.type);
+      if (widget && node.preset && !block.presets.some((p) => p.id === node.preset))
+        add("node.preset", `${name(node, path)}: el preset «${node.preset}» no está en el catálogo`, where);
+      const errors = validateSchema(widget ? presetProps(node, catalog) : (node.props ?? {}), block.props);
       for (const e of collapse(errors))
         add("prop.invalid", `${name(node, path)}: ${propLabel(e)}${e.message}`, {
           ...where,

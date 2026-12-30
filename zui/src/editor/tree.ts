@@ -213,6 +213,11 @@ export function updateProps(doc: PageDocument, id: string, patch: Record<string,
   });
 }
 
+/** Quita el preset de un nodo y le deja sus props completas. */
+export function detachPreset(doc: PageDocument, id: string, props: Record<string, JsonValue>): PageDocument {
+  return editNode(doc, id, ({ preset: _preset, ...node }) => ({ ...node, props }));
+}
+
 /** Cambia el estilo (tokens) de un nodo: `undefined` quita la propiedad. */
 export function updateStyle(doc: PageDocument, id: string, patch: Record<string, string | undefined>): PageDocument {
   return editNode(doc, id, (node) => {

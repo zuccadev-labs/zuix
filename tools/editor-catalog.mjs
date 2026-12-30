@@ -14,6 +14,8 @@ import { build, transformSync } from "esbuild";
 import { spawnSync } from "node:child_process";
 import { closeSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { Window } from "happy-dom";
+import { declarations, typeSchema } from "./prop-types.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createEngine } from "../tokens/src/engine.mjs";
@@ -40,6 +42,7 @@ export { validateDocument } from "./src/editor/validate";
 export { CATALOG_SCHEMA_VERSION, DOCUMENT_SCHEMA_VERSION } from "./src/editor/types";
 export { PROTOCOL_VERSION } from "./src/editor/protocol";
 export { checkContrast } from "./src/editor/contrast";
+export { WIDGET_BLOCKS } from "./src/editor/blocks";
 export { ADAPTIVE_VARIANTS } from "./src/editor/adaptive";
 `,
     resolveDir: join(root, "zui"),
@@ -103,6 +106,50 @@ function propSchema(p) {
   if (t === "string[]") return def({ type: "array", items: { type: "string" }, "x-control": "json", ...d });
   if (t === "number[]") return def({ type: "array", items: { type: "number" }, "x-control": "json", ...d });
   return def({ "x-control": "json", description: `${p.description ? `${p.description} ` : ""}Tipo: ${t}.` });
+}
+
+// Props de los bloques de ficha: las de datos del manifiesto, con la forma de sus listas y objetos sacada de las fuentes.
+// Fuera quedan las del elemento y, si hay valor inicial (`defaultValue`), la controlada (`value`): en una página no hay
+// quien la actualice.
+const decls = new Map();
+for (const dir of ["zui/src/core", "zui/src/components"])
+  for (const f of readdirSync(join(root, dir), { recursive: true }).sort())
+    if (/\.tsx?$/.test(f)) declarations(readFileSync(join(root, dir, f), "utf8"), decls);
+const ELEMENT_PROPS = new Set(["className", "id", "style", "ref", "children"]);
+const initialOf = (name) => `default${name[0].toUpperCase()}${name.slice(1)}`;
+// `name` es el del campo del formulario; el `defaultName` de la firma es otra cosa.
+const isControlled = (name, names) => name !== "name" && names.has(name) && names.has(initialOf(name));
+const untyped = (s) =>
+  Boolean(s && typeof s === "object") &&
+  (Object.values(s.properties ?? {}).some((x) => !Object.keys(x).length || untyped(x)) ||
+    untyped(s.items) ||
+    (s.anyOf ?? []).some(untyped));
+
+function widgetProps(manifest, extra) {
+  // El manifiesto junta en una fila las props que van juntas (`startedAt · endedAt`, `children / text`).
+  const props = manifest.props
+    .flatMap((p) => p.name.split(/ [·/] /).map((name) => ({ ...p, name: name.replace("aria-label", "ariaLabel") })))
+    .filter((p) => !p.name.includes("-"));
+  const names = new Set(props.map((p) => p.name));
+  const properties = { ...extra };
+  const required = [];
+  // Un manifiesto puede escribir la forma corta (`{ id; title }`), que no dice los tipos: entonces manda la interfaz.
+  const source = typeSchema(`${manifest.name}Props`, decls)?.properties ?? {};
+  for (const p of props) {
+    if (p.name.includes(".") || ELEMENT_PROPS.has(p.name) || isControlled(p.name, names)) continue;
+    let s = p.type === "unknown" ? { "x-control": "json", ...(p.description ? { description: p.description } : {}) } : propSchema(p);
+    if (!s) continue;
+    if (s["x-control"] === "json") {
+      const written = typeSchema(p.type, decls);
+      const shape = written && untyped(written) && source[p.name] ? source[p.name] : written;
+      if (!shape) continue;
+      s = { ...shape, "x-control": "json", ...(p.description ? { description: p.description } : {}) };
+      if (p.default !== undefined && E.validateSchema(p.default, s).length === 0) s.default = p.default;
+    }
+    properties[p.name] = s;
+    if (p.required) required.push(p.name);
+  }
+  return { type: "object", additionalProperties: false, properties, ...(required.length ? { required } : {}) };
 }
 
 // ── Ejemplos JSX → nodos del documento ──────────────────────────────────────────────────────────────────────
@@ -238,7 +285,9 @@ function normalize(html) {
     else if (token.startsWith("<")) {
       const name = /^<([\w-]+)/.exec(token)[1].toLowerCase();
       const attrs = [...token.slice(name.length + 1).matchAll(/([^\s"'=/>]+)(?:="([^"]*)")?/g)]
-        .map(([, k, v = ""]) => {
+        .map(([, name, v = ""]) => {
+          // React escribe algunos nombres con mayúsculas (`autoComplete`): en HTML son el mismo atributo.
+          const k = name.toLowerCase();
           let value = decode(v);
           if (k === "style") value = value.replace(/\s*([:;])\s*/g, "$1").replace(/;$/, "");
           return `${k}="${value}"`;
@@ -303,8 +352,10 @@ function blockFrom({ type, pkg, manifest, spec }) {
   const isMain = !manifest || manifest.name === type;
   const contract = isMain && manifest ? contracts[pkg]?.[manifest.name] : undefined;
   const html = spec ? "template" : contract ? "preset" : "none";
-  const properties = {};
-  if (spec) {
+  let properties = {};
+  let required;
+  if (spec?.widget) ({ properties, required } = widgetProps(manifest, spec.props));
+  else if (spec) {
     for (const [name, s] of Object.entries(spec.props)) {
       const mp = manifestProp(manifest, type, name);
       if (spec.package !== "core" && s === true && !mp) errors.push(`${type}: la prop "${name}" no está en su manifiesto`);
@@ -346,7 +397,7 @@ function blockFrom({ type, pkg, manifest, spec }) {
       variants.push({ prop, value, label: look?.title ?? `${prop}: ${value}`, ...(look ? { description: look.use } : {}), ...preset });
     }
   }
-  const icon = spec?.icon ?? GROUP_ICON[manifest?.group] ?? "cube";
+  const icon = (spec?.widget ? undefined : spec?.icon) ?? GROUP_ICON[manifest?.group] ?? "cube";
   if (!iconSet.has(icon)) errors.push(`${type}: el icono de paleta "${icon}" no existe en zicon`);
   const desc = spec?.description ?? manifest?.description ?? "";
   return {
@@ -361,7 +412,7 @@ function blockFrom({ type, pkg, manifest, spec }) {
     behavior: (contract?.behavior ?? manifest?.behavior ?? "none") === "dom" ? "dom" : "none",
     layout: spec?.layout ?? false,
     categories: spec?.categories ?? ["flow"],
-    props: { type: "object", additionalProperties: false, properties },
+    props: { type: "object", additionalProperties: false, properties, ...(required ? { required } : {}) },
     ...(spec?.children ? { children: spec.children } : {}),
     slots: spec?.slots ?? {},
     ...(spec?.parents ? { parents: spec.parents } : {}),
@@ -430,9 +481,97 @@ function defaultPreset(block, used) {
   return { id: uniq(used, "default"), title: "Default", node };
 }
 
+/** Cuenta un ejemplo igual al contrato o anota dónde se separan. */
+function compare(what, a, b) {
+  if (a === b) {
+    verified += 1;
+    return;
+  }
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const near = (text) => text.slice(Math.max(0, i - 60), i + 120);
+  errors.push(`${what}: el marcado no coincide con html.json\n    conector: …${near(a)}\n    contrato: …${near(b)}`);
+}
+
+/**
+ * Presets de un bloque de ficha: las props de cada ejemplo de html.json, leídas como las lee el modo DOM y sin las que
+ * repiten el valor por defecto. Un ejemplo generado se compara además con su marcado.
+ */
+const page = new Window({ url: "http://localhost/" }).document;
+// Props que el modo DOM lee con otro nombre que el componente (el inverso de `toPiece`).
+const FROM_PIECE = {
+  ApprovalCard: { id: "requestId" },
+  PerpetualYear: { defaultHighlight: "highlight" },
+};
+/** Props JSON del componente en el ejemplo de React, o `null` si usa datos o estado que no caben en un documento. */
+function reactProps(block, title) {
+  const code = block._manifest.examples.find((e) => e.title === title)?.code;
+  try {
+    const el = evaluate(code)?.children.find((c) => c?.type?.$component === block.type);
+    const props = Object.entries(el?.props ?? {}).filter(([, v]) => typeof v !== "function" || v === STUB);
+    return el && props.every(([, v]) => v !== STUB && isJson(v))
+      ? Object.fromEntries(props.map(([k, v]) => [k.replace("aria-label", "ariaLabel"), v]))
+      : null;
+  } catch (error) {
+    if (error instanceof NotConvertible) return null;
+    throw error;
+  }
+}
+function widgetPresets(block, used) {
+  const { widget, toPiece } = block._spec;
+  const schema = block.props;
+  const names = new Set(block._manifest.props.map((p) => p.name));
+  // Con Set y Map por su contenido: JSON los deja en `{}` y parecerían iguales.
+  const config = (props) => JSON.stringify(widget.configure(toPiece(props)), (_, v) => (v instanceof Set || v instanceof Map ? [...v] : v));
+  const same = (a, b) => config(a) === config(b);
+  for (const ex of block._contract.examples) {
+    page.body.innerHTML = ex.html;
+    const el = page.querySelector(`.${widget.root}`);
+    const script = el?.querySelector(":scope > script[data-props]");
+    const read = JSON.parse(JSON.stringify(el ? widget.fromDom(el, script ? JSON.parse(script.textContent) : {}) : {}));
+    const generated = ex.source === "generated" ? reactProps(block, ex.title) : null;
+    const props = Object.fromEntries(
+      Object.entries(generated ?? read).map(([k, v]) => [(!generated && FROM_PIECE[block.type]?.[k]) || k, v]),
+    );
+    if (Array.isArray(props.series) && "valueLabel" in schema.properties && props.series[0]?.label)
+      props.valueLabel = props.series[0].label;
+    for (const name of Object.keys(props)) {
+      if (schema.required?.includes(name)) continue;
+      const { [name]: _, ...rest } = props;
+      if (Object.hasOwn(schema.properties, name)) {
+        // Lo que escribe el ejemplo de React se queda; de lo que lee el modo DOM, solo lo que cambia algo.
+        if (!generated && same(props, rest)) delete props[name];
+      } else {
+        // En una página, el valor de partida va en la prop sin controlar. `now` solo congela el reloj del ejemplo.
+        if (isControlled(name, names)) props[initialOf(name)] = props[name];
+        else if (name !== "now" && !same(props, rest))
+          errors.push(`${block.type} · "${ex.title}": la prop "${name}" no está en su manifiesto`);
+        delete props[name];
+      }
+    }
+    const id = uniq(used, slug(ex.title));
+    const node = { id: "p0", type: block.type, ...(Object.keys(props).length ? { props } : {}) };
+    if (generated) {
+      checkedExamples += 1;
+      const plain = (html) =>
+        normalize(html.replace(/ data-z-props="[^"]*"/, "")).replace(
+          / (id|for|data-name|data-locale|popovertarget|aria-(?:labelledby|describedby|controls|owns))="[^"]*"/g,
+          "",
+        );
+      const html = E.toHTML({ format: "zuix.page", schemaVersion: 1, body: [node] }, { builtins: E.BUILTIN_BLOCKS });
+      compare(`${block.type} · "${ex.title}"`, plain(html), plain(ex.html));
+    }
+    block.presets.push({ id, title: ex.title, node });
+  }
+}
+
 for (const block of blocks) {
   const used = new Set();
   const m = block._manifest;
+  if (block._spec?.widget) {
+    widgetPresets(block, used);
+    continue;
+  }
   if (block.html === "preset") {
     for (const ex of block._contract.examples) {
       const id = uniq(used, slug(ex.title));
@@ -482,15 +621,7 @@ for (const block of blocks) {
           errors.push(`${block.type} · "${ex.title}": ${error.message}`);
           continue;
         }
-        const [a, b] = [normalize(html), normalize(contract.html)];
-        if (a === b) verified += 1;
-        else {
-          let i = 0;
-          while (i < a.length && a[i] === b[i]) i++;
-          errors.push(
-            `${block.type} · "${ex.title}": el marcado no coincide con html.json\n    conector: …${a.slice(Math.max(0, i - 60), i + 120)}\n    contrato: …${b.slice(Math.max(0, i - 60), i + 120)}`,
-          );
-        }
+        compare(`${block.type} · "${ex.title}"`, normalize(html), normalize(contract.html));
       }
     }
     if (mine && nodes[0].type === block.type) block.presets.push({ id: uniq(used, slug(ex.title)), title: ex.title, node: nodes[0] });

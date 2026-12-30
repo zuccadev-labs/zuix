@@ -5,6 +5,20 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Conector de editores: 81 bloques pasan de `preset` a `template` y se describen con las props de su componente: gráficos,
+  medidores, relojes, calendarios, chat, asistente, código, tableros y selectores. Sus props traen su JSON Schema, también el
+  de las listas. Las páginas guardadas con `preset` siguen valiendo. Nuevas funciones `detachPreset` y `presetProps`.
+  A cambio, `toHTML` y `toReact` pesan más: unos 190 KB comprimidos si se cargan en el navegador.
+- Modo DOM: una pieza con `data-z-props` se monta con esa ficha.
+
+### Corregido
+
+- `renderToDOM` y `toDOM` crean los SVG en su espacio de nombres.
+- `ImageCropper` filtra la dirección de la imagen como los demás componentes: `javascript:` y otros esquemas no llegan a `src`.
+- Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
+
 ## [0.6.7] - 2026-12-30
 
 ### Corregido
