@@ -182,7 +182,9 @@ function Editor() {
     let alive = true;
     let current: string | null = null;
     let seen = false;
-    let restoring = false;
+    // Lo que se vuelve a elegir tras cargar la versión del agente, y lo que la persona eligió mientras tanto.
+    let restoring: string | null = null;
+    let picked: string | null = null;
     // Elegir con un clic deja el foco dentro del iframe y los atajos no llegarían aquí. El foco y el aviso vienen por
     // caminos distintos, en cualquier orden: se mira con los dos. Entrar con el tabulador no es elegir y se respeta.
     let selectedAt = Number.NEGATIVE_INFINITY;
@@ -225,10 +227,13 @@ function Editor() {
           if (reason !== "load") session.current?.save({ ...change.document, ...meta.current });
         });
         connection.on("selected", ({ id }) => {
+          const restored = restoring !== null && id === restoring;
+          if (restored && picked) return;
+          if (restoring !== null && !restored) picked = id;
           current = id;
           setSelected(id);
           // Volver a elegir lo mismo tras un cambio del agente no es un gesto: quien estaba arrastrando perdería el panel.
-          if (restoring) return;
+          if (restored) return;
           setView((v) => (id ? "block" : v === "block" ? "elements" : v));
           selectedAt = performance.now();
           reclaimFocus();
@@ -242,7 +247,6 @@ function Editor() {
             document.title = `${page.name} · Editor de Zuix`;
             if (seen) announce.current();
             seen = true;
-            const keep = current;
             const { title, lang, theme } = page.document;
             meta.current = { title, lang, theme };
             const { brand, theme: pageTheme, tokens } = theme ?? {};
@@ -252,11 +256,15 @@ function Editor() {
               ...(tokens ? { tokens } : {}),
             });
             await connection.request("load", { document: page.document });
+            // Después de cargar: si la persona eligió otro bloque mientras tanto, es ese el que se conserva.
+            const keep = current;
             if (keep && findNode(page.document, keep)) {
-              restoring = true;
+              restoring = keep;
+              picked = null;
               await connection.request("select", { id: keep }).finally(() => {
-                restoring = false;
+                restoring = null;
               });
+              if (picked) await connection.request("select", { id: picked });
               tell({ t: "place" });
             }
           },

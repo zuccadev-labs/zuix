@@ -112,6 +112,31 @@ export default async function ({ page, test, ok }) {
       );
     });
 
+    await test("editor de páginas: elegir otro bloque justo cuando llega la versión del agente abre su panel", async () => {
+      // El lienzo contesta despacio a la reelección del editor: el clic cae en medio.
+      await node("title").click();
+      await editor.getByRole("button", { name: "Volver a los elementos" }).click();
+      await canvas().evaluate(() => {
+        const { postMessage } = MessagePort.prototype;
+        MessagePort.prototype.postMessage = function (...args) {
+          if (args[0]?.type !== "selected" || window.__clicked) return postMessage.apply(this, args);
+          window.__held = true;
+          const wait = setInterval(() => {
+            if (!window.__clicked) return;
+            clearInterval(wait);
+            postMessage.apply(this, args);
+          }, 10);
+        };
+      });
+      write([PAGE.body[0], { ...PAGE.body[1], children: [text("cta-t", "Race")] }]);
+      await until("la reelección en curso", () => canvas().evaluate(() => window.__held === true));
+      await canvas().evaluate(() => {
+        window.__clicked = true;
+        document.querySelector('[data-z-node="cta"]').click();
+      });
+      await until("el panel del botón", () => editor.getByRole("textbox", { name: "Texto", exact: true }).isVisible());
+      ok((await editor.getByRole("textbox", { name: "Texto", exact: true }).inputValue()) === "Race", "el panel no es el del botón");
+    });
     await test("editor de páginas: un archivo a medias no borra lo que se ve", async () => {
       writeFileSync(file, '{ "format": "zuix.page", ');
       await status("Archivo con errores");
