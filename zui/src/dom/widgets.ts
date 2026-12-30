@@ -1,8 +1,9 @@
 // Piezas sin framework (agenda: año perpetuo, línea temporal, buscar hueco, franjas, mapa de calor, rachas; gráficos
 // y minigráficos): un elemento con la clase raíz de la pieza dentro de `[data-z-dom]` se pinta con el mismo árbol que
 // el binding de React (core/widget + core/vnode) y la misma interacción. Configuración en atributos `data-*` y en un hijo
-// `<script type="application/json" data-props>`; datos por propiedad con `setWidgetProps(el, props)`. Los avisos salen
-// como `z:<nombre>` (`z:select`, `z:taskchange`…). El texto de la aplicación entra siempre como texto.
+// `<script type="application/json" data-props>`, o entera en `data-z-props` (bloques del editor); datos por propiedad con
+// `setWidgetProps(el, props)`. Los avisos salen como `z:<nombre>` (`z:select`, `z:taskchange`…). El texto de la aplicación
+// entra siempre como texto.
 // Este archivo es solo el registro y el montaje: cada familia registra sus piezas (./widgets-agenda,
 // ./widgets-charts, ./color, ./media) y comparte `widgetsPart`.
 
@@ -52,8 +53,20 @@ function propsJSON(el: HTMLElement): Record<string, unknown> {
   }
 }
 
+/** La ficha completa de un bloque del editor (`data-z-props`): si está, manda sobre los atributos sueltos. */
+function fullProps(el: HTMLElement): Record<string, unknown> | null {
+  if (el.dataset.zProps === undefined) return null;
+  try {
+    const value = JSON.parse(el.dataset.zProps) as unknown;
+    return value && typeof value === "object" ? (value as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
 function configOf(el: HTMLElement, entry: Entry): unknown {
-  const props = { ...(entry.widget.fromDom(el, propsJSON(el)) as Record<string, unknown>), ...entry.extra };
+  const own = fullProps(el) ?? (entry.widget.fromDom(el, propsJSON(el)) as Record<string, unknown>);
+  const props: Record<string, unknown> = { ...own, ...entry.extra };
   // Idioma: el `lang` heredado con textos registrados o el de setLocale(). Con uno que no sea el inglés de siempre,
   // también es el formato de Intl de la pieza si no trae `data-locale`.
   const lang = localeOf(el);
@@ -180,7 +193,7 @@ export function destroyWidgets(): void {
  */
 export function mountWidgets(root: ParentNode, list: readonly AnyWidget[], inside?: string): void {
   for (const widget of list) {
-    const selector = `.${widget.root}`;
+    const selector = `.${widget.root}${widget.except ? `:not(${widget.except})` : ""}`;
     const found = [...root.querySelectorAll<HTMLElement>(selector)];
     if (root instanceof HTMLElement && root.matches(selector)) found.unshift(root);
     for (const el of found) if (inDom(el) && !(inside && !entries.has(el) && el.parentElement?.closest(inside))) mount(el, widget);

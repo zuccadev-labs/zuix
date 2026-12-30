@@ -11,6 +11,7 @@
 // su padre con un origen admitido).
 
 import { createUndoStack } from "../core/undo";
+import { WIDGET_BLOCKS } from "./blocks";
 import { safeTokenValue } from "./brand";
 import { type DomView, type Hydrator, renderToDOM } from "./dom";
 import { migrateDocument } from "./migrate";
@@ -30,9 +31,10 @@ import {
   envelopeProblem,
   originAllowed,
 } from "./protocol";
-import type { BlockSpec } from "./render";
+import { type BlockSpec, presetProps } from "./render";
 import {
   CHILDREN,
+  detachPreset,
   findNode,
   insertNode,
   locate,
@@ -341,6 +343,10 @@ export function createCanvas(o: CanvasOptions): Canvas {
         case "update": {
           const { id, props, style, text } = msg.payload;
           let next = document;
+          const node = findNode(document, id);
+          // Una ficha que parte de un preset pasa a llevar todas sus props al editarla: así también se pueden quitar.
+          const from = node && !isText(node) && node.preset && WIDGET_BLOCKS.some((b) => b.type === node.type) ? node : null;
+          if (props && from) next = detachPreset(next, id, presetProps(from, o.catalog));
           if (props)
             next = updateProps(
               next,

@@ -1090,6 +1090,7 @@ function tree(kind: "chat" | "prompt") {
 function makeWidget(root: "z-composer" | "z-prompt-input", kind: "chat" | "prompt"): Widget<ComposerProps, Config, State> {
   return {
     root,
+    except: root === "z-composer" ? ".z-prompt-input" : undefined,
     configure: (p) => {
       const labels = {
         ...(kind === "prompt" ? localize("promptInput", PROMPT_INPUT_LABELS) : localize("composer", COMPOSER_LABELS)),

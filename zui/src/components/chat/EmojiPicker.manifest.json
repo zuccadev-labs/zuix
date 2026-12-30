@@ -14,7 +14,7 @@
     },
     {
       "name": "defaultTone",
-      "type": "0–5",
+      "type": "0 | 1 | 2 | 3 | 4 | 5",
       "default": 0
     },
     {

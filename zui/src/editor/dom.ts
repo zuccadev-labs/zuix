@@ -2,7 +2,7 @@
 // del DOM (createElement, setAttribute, textContent y la API de estilos), así que no necesita Trusted Types ni
 // `style-src-attr`: solo el marcado de los bloques `preset` (fijo, del contrato) pasa por la política `zuix-zui`.
 
-import type { VNode } from "../core/vnode";
+import { type VNode, toHTML as vnodeHTML } from "../core/vnode";
 import { hydrate as hydrateAll, init as initAll } from "../dom/index";
 import { fragment } from "../dom/shared";
 import { BUILTIN_BLOCKS } from "./blocks";
@@ -39,7 +39,9 @@ export const defaultHydrator: Hydrator = (root) => {
 
 const isRaw = (n: unknown): n is RawHtml => typeof n === "object" && n !== null && (n as RawHtml).slot === "html";
 
-function build(node: VNode | RawHtml, doc: Document, ids: boolean): Node | null {
+const SVG = "http://www.w3.org/2000/svg";
+
+function build(node: VNode | RawHtml, doc: Document, ids: boolean, ns = ""): Node | null {
   if (node === null || node === undefined || node === false) return null;
   if (typeof node === "string") return doc.createTextNode(node);
   if (isRaw(node)) {
@@ -49,21 +51,24 @@ function build(node: VNode | RawHtml, doc: Document, ids: boolean): Node | null 
     return frag;
   }
   if ("slot" in node) {
-    if (node.slot !== "icon") return null;
+    // El calendario de una pieza sale vacío, como en toHTML: lo completa el modo DOM.
+    if (node.slot !== "icon") return fragment(vnodeHTML(node));
     const icon = doc.createElement("z-icon");
     icon.setAttribute("name", String(node.p.name));
     icon.setAttribute("size", String(node.p.size));
     if (node.p.variant === "solid") icon.setAttribute("variant", "solid");
     return icon;
   }
-  const el = doc.createElement(node.t);
+  // Un SVG y lo que lleva dentro van en su espacio de nombres: con `createElement` no se dibujan.
+  const space = node.t === "svg" ? SVG : ns;
+  const el = space ? (doc.createElementNS(space, node.t) as SVGElement) : doc.createElement(node.t);
   for (const [k, v] of Object.entries(node.a ?? {})) {
     if (v === null || v === undefined || v === false) continue;
     el.setAttribute(k, v === true ? "" : String(v));
   }
   for (const [k, v] of Object.entries(node.s ?? {})) el.style.setProperty(k, String(v));
   for (const child of node.c ?? []) {
-    const built = build(child as VNode | RawHtml, doc, ids);
+    const built = build(child as VNode | RawHtml, doc, ids, space);
     if (built) el.append(built);
   }
   return el;
@@ -73,7 +78,7 @@ function build(node: VNode | RawHtml, doc: Document, ids: boolean): Node | null 
 export function toDOM(doc: PageDocument, owner: Document, o: HtmlOptions = {}): DocumentFragment {
   const blocks = registry([...BUILTIN_BLOCKS, ...(o.blocks ?? [])]);
   const frag = owner.createDocumentFragment();
-  for (const tree of toTrees(doc.body, blocks, o)) {
+  for (const tree of toTrees(doc.body, blocks, { lang: doc.lang, ...o })) {
     const built = build(tree as VNode | RawHtml, owner, Boolean(o.ids));
     if (built) frag.append(built);
   }

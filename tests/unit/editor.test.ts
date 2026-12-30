@@ -54,6 +54,7 @@ import {
   withNewIds,
 } from "../../zui/src/editor/index.ts";
 import { safeTokenValue } from "../../zui/src/editor/brand.ts";
+import { WIDGET_BLOCKS } from "../../zui/src/editor/blocks/widgets.ts";
 import { toDOM } from "../../zui/src/editor/dom.ts";
 import { toReact } from "../../zui/src/editor/react.ts";
 
@@ -456,19 +457,28 @@ describe("HTML", () => {
   });
 
   test("no depende de la configuración regional ni de la zona horaria", () => {
+    // Un reloj o una agenda sin `timeZone` enseñan la hora local: es lo que hacen. El idioma no les cambia nada.
+    const ZONED = "AnalogClock,CalendarHeatmap,Clock,Countdown,FreeBusy,HabitCalendar,PerpetualYear,SlotPicker,TimelineView,WorldClock";
     const script = `import { readFileSync } from "node:fs"; import { toHTML } from "./zui/src/editor/index.ts";
 const c = JSON.parse(readFileSync("zui/editor/catalog.json", "utf8"));
-const out = c.blocks.flatMap((b) => b.presets.filter((p) => p.node && b.html === "template" && !b.parents).map((p) => toHTML({ format: "zuix.page", schemaVersion: 1, body: [p.node] }, { catalog: c })));
+const now = Date.UTC(2026, 10, 19, 9, 42);
+globalThis.Date = class extends Date { constructor(...a) { super(...(a.length ? a : [now])); } static now() { return now; } };
+const local = new Set(process.env.ZONED?.split(","));
+const out = c.blocks.filter((b) => !local.has(b.type)).flatMap((b) => b.presets.filter((p) => p.node && b.html === "template" && !b.parents).map((p) => toHTML({ format: "zuix.page", schemaVersion: 1, body: [p.node] }, { catalog: c })));
 process.stdout.write(out.join("\\n"));`;
     const run = (env: Record<string, string>) =>
       spawnSync(process.execPath, ["--import", "tsx", "--input-type=module", "-e", script], {
         encoding: "utf8",
         env: { ...process.env, ...env },
       }).stdout;
-    const a = run({ LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8", TZ: "UTC" });
-    const b = run({ LANG: "de_DE.UTF-8", LC_ALL: "de_DE.UTF-8", TZ: "Asia/Tokyo" });
+    const a = run({ LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8", TZ: "UTC", ZONED });
+    const b = run({ LANG: "de_DE.UTF-8", LC_ALL: "de_DE.UTF-8", TZ: "Asia/Tokyo", ZONED });
     assert.ok(a.length > 1000);
     assert.equal(a, b);
+    assert.equal(
+      run({ LANG: "en_US.UTF-8", LC_ALL: "en_US.UTF-8", TZ: "UTC" }),
+      run({ LANG: "de_DE.UTF-8", LC_ALL: "de_DE.UTF-8", TZ: "UTC" }),
+    );
   });
 
   test("safeUrl", () => {
@@ -491,8 +501,9 @@ process.stdout.write(out.join("\\n"));`;
 });
 
 describe("DOM y React", () => {
+  // Las fichas las compara en un navegador tests/html/cases/37-editor-widgets: happy-dom no trata igual los SVG.
   test("toDOM da el mismo marcado que toHTML", () => {
-    for (const b of catalog.blocks.filter((x) => x.html === "template" && !x.parents)) {
+    for (const b of catalog.blocks.filter((x) => x.html === "template" && !x.parents && !WIDGET_BLOCKS.some((w) => w.type === x.type))) {
       for (const p of b.presets) {
         const d = doc([p.node as PageNode]);
         const frag = toDOM(d, document, { catalog });
@@ -503,7 +514,8 @@ describe("DOM y React", () => {
     }
   });
 
-  test("toReact: el marcado de servidor coincide con toHTML; con componentes usa el binding", async () => {
+  test("toReact: el marcado de servidor coincide con toHTML; con componentes usa el binding", async (ctx) => {
+    ctx.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 10, 19, 9, 42) });
     const norm = (s: string) =>
       s
         .replace(/\s*\/>/g, ">")
@@ -514,7 +526,9 @@ describe("DOM y React", () => {
     for (const b of catalog.blocks.filter((x) => x.html === "template" && !x.parents)) {
       for (const p of b.presets) {
         const d = doc([p.node as PageNode]);
-        assert.equal(norm(renderToStaticMarkup(toReact(d, { catalog }))), norm(toHTML(d, { catalog })), `${b.type}/${p.id}`);
+        // Una ficha va en un envoltorio sin caja, porque React no inserta marcado suelto.
+        const html = renderToStaticMarkup(toReact(d, { catalog })).replace(/^<div class="z-editor-preset"[^>]*>(.*)<\/div>$/s, "$1");
+        assert.equal(norm(html), norm(toHTML(d, { catalog })), `${b.type}/${p.id}`);
       }
     }
     const zui = await import("../../zui/src/index.ts");

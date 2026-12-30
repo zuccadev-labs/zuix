@@ -18,6 +18,8 @@ export interface WidgetHost<C, S> {
 export interface Widget<P, C, S> {
   /** Clase de la raíz (`z-timeline`): el modo DOM monta los elementos que la llevan. */
   root: string;
+  /** Selector de otra pieza que también lleva esta clase raíz: esa se monta aparte. */
+  except?: string;
   configure(props: P): C;
   initial(config: C): S;
   /** Lo controlado por props que manda en cada pintado (React) o al cambiar atributos (DOM). */

@@ -10,7 +10,19 @@ import { type ComponentType, Fragment, type ReactElement, type ReactNode, cloneE
 import type { VNode } from "../core/vnode";
 import { trustedHTML } from "../trusted";
 import { BUILTIN_BLOCKS } from "./blocks";
-import { type BlockSpec, type HtmlOptions, type RawHtml, RenderError, registry, styleOf, toTrees, withDefaults, decorate } from "./render";
+import {
+  type BlockSpec,
+  type HtmlOptions,
+  type RawHtml,
+  RenderError,
+  registry,
+  styleOf,
+  toTrees,
+  treeHTML,
+  decorate,
+  presetProps,
+  propsOf,
+} from "./render";
 import { CHILDREN, slotOf } from "./tree";
 import { type PageDocument, type PageNode, isText } from "./types";
 import { type AdaptiveSpec, variantProp } from "./adaptive";
@@ -33,9 +45,11 @@ const ATTR: Record<string, string> = {
 };
 
 // El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
-// perdiera lo que zui/dom le puso. Solo hay tantas entradas como presets usa la página.
+// perdiera lo que zui/dom le puso.
+// shortcut: al pasar de 500 marcados se olvidan todos, si una página los supera los repinta; entonces, una caché por nodo.
 const markups = new Map<string, { __html: string }>();
 function presetMarkup(html: string): { __html: string } {
+  if (markups.size > 500) markups.clear();
   const markup = markups.get(html) ?? { __html: trustedHTML(html) };
   markups.set(html, markup);
   return markup;
@@ -53,11 +67,13 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
       return item ? placeItem(out, item) : out;
     }
     if (node.slot === "html") {
-      // Marcado fijo del contrato (bloques `preset`), no texto de la aplicación.
+      // Marcado fijo del contrato (bloques `preset`) o el de una ficha, ya escapado. zui/dom lo cambia después y un reloj no da
+      // la misma hora en el servidor: React no lo compara.
       return createElement("div", {
         key,
         className: "z-editor-preset",
         style: { display: "contents" },
+        suppressHydrationWarning: true,
         dangerouslySetInnerHTML: presetMarkup(node.html),
       });
     }
@@ -117,7 +133,7 @@ function adaptiveProps(node: { type: string; adaptive?: AdaptiveSpec }, props: R
 /** El documento como un elemento de React (un fragmento con los bloques del cuerpo). */
 export function toReact(doc: PageDocument, o: ReactOptions = {}): ReactElement {
   const blocks = registry([...BUILTIN_BLOCKS, ...(o.blocks ?? [])]);
-  return createElement(Fragment, null, ...nodes(doc.body, blocks, o));
+  return createElement(Fragment, null, ...nodes(doc.body, blocks, { lang: doc.lang, ...o }));
 }
 
 function nodes(list: readonly PageNode[], blocks: Map<string, BlockSpec>, o: ReactOptions): ReactNode[] {
@@ -126,6 +142,7 @@ function nodes(list: readonly PageNode[], blocks: Map<string, BlockSpec>, o: Rea
 
 function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): ReactNode {
   if (isText(node)) return node.text;
+  const spec = blocks.get(node.type);
   const component = o.components?.[node.type] as ComponentType<Record<string, unknown>> | undefined;
   const block = o.catalog?.blocks.find((b) => b.type === node.type);
   if (
@@ -134,7 +151,12 @@ function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): R
     block?.html !== "preset" &&
     block?.package !== "core"
   ) {
-    const props: Record<string, unknown> = { key: node.id, ...node.props };
+    const props: Record<string, unknown> = { key: node.id, ...(spec?.widget ? presetProps(node, o.catalog) : node.props) };
+    // Las props de un documento no llevan guiones.
+    if (props.ariaLabel !== undefined) {
+      props["aria-label"] = props.ariaLabel;
+      delete props.ariaLabel;
+    }
     for (const [name, list] of Object.entries(node.slots ?? {})) props[name] = createElement(Fragment, null, ...nodes(list, blocks, o));
     const style = styleOf(node.style, o.catalog?.style);
     if (Object.keys(style).length) props.style = style;
@@ -150,18 +172,18 @@ function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): R
         : nodes(kids, blocks, o);
     return createElement(component, props, ...(children.length ? children : []));
   }
-  const spec = blocks.get(node.type);
-  if (!spec) {
-    if (block?.html !== "preset")
+  if (!spec || spec.widget) {
+    if (!spec && block?.html !== "preset")
       throw new RenderError(`${node.type} «${node.id}»: sin componente en \`components\` ni marcado propio`, node.id);
+    // Una ficha sale como un bloque de marcado: quien la mueve es zui/dom, y React no debe tocar lo de dentro.
     const [tree] = toTrees([node], blocks, o);
-    return toElement(tree as RawHtml, node.id, { blocks, o });
+    return toElement({ slot: "html", html: treeHTML(tree ?? null), id: node.id }, node.id, { blocks, o });
   }
   // Bloque de marcado: el mismo árbol que toHTML; cada hijo es un hueco que se resuelve aquí (con su componente si lo hay).
   const hole = (list: PageNode[]) =>
     list.map((child) => (isText(child) ? child.text : ({ slot: "react", p: { node: child } } as unknown as VNode)));
   const el = spec.render({
-    props: withDefaults(spec, node.props, o.catalog),
+    props: propsOf(spec, node, o.catalog),
     children: hole(slotOf(node, CHILDREN)),
     slot: (name) => hole(slotOf(node, name)),
     has: (name) => slotOf(node, name).length > 0,

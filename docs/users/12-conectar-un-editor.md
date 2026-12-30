@@ -42,7 +42,7 @@ Cada bloque trae:
 | Campo | Qué es |
 |---|---|
 | `type`, `package`, `group`, `title`, `description`, `icon` | Identidad y paleta. `icon` es un nombre de zicon |
-| `html` | `template`: el conector lo serializa desde sus props. `preset`: solo con uno de sus presets, cuyo marcado sale de `html.json` (sus props no se editan). `none`: solo existe en React |
+| `html` | `template`: el conector lo serializa desde sus props, y sus presets son nodos con las props ya puestas. `preset`: solo con uno de sus presets, cuyo marcado sale de `html.json` (sus props no se editan). `none`: solo existe en React |
 | `behavior` | `none` (solo CSS) o `dom` (necesita `@zuccadev-labs/zuix-zui/dom`) |
 | `layout` | Contenedor de maquetación: zona de soltar |
 | `props` | JSON Schema del objeto de props, con `default` y el control sugerido en `x-control`: `text`, `number`, `select`, `token-color`, `icon`, `switch`, `image`, `link` o `json` |
@@ -54,9 +54,34 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 352 bloques: 36 se serializan desde sus props (los del conector, los de contenido de zui y los de
-maquetación de zout), 290 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 352 bloques: 117 se serializan desde sus props (los del conector, los de contenido de zui, los de
+maquetación de zout y las fichas de datos), 209 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
+
+### Fichas de datos
+
+Gráficos, medidores, relojes, calendarios, chat, asistente, código, tableros y selectores: 81 bloques que se describen con
+las mismas props que su componente de React. El nodo lleva los datos y zuix pinta el marcado.
+
+```json
+{
+  "id": "sales",
+  "type": "BarChart",
+  "props": {
+    "title": "Sales",
+    "data": [{ "month": "Jan", "sales": 42 }, { "month": "Feb", "sales": 51 }],
+    "xKey": "month",
+    "series": [{ "key": "sales", "label": "Sales" }]
+  }
+}
+```
+
+El marcado lleva la ficha en `data-z-props`, y el modo DOM la lee de ahí al montar la pieza. Los manejadores de eventos y los
+nodos de React no caben en un documento: escucha los eventos `z:*` o usa `toReact` con tus componentes.
+
+Pintar las fichas pesa: `toHTML`, `toDOM` y `toReact` ocupan unos 190 KB comprimidos en el navegador. Genera el HTML en el
+servidor o en la compilación, o llama a `toReact` desde un Server Component. Si lo necesitas en el cliente, cárgalo con
+`import()`.
 
 ### Bloques del conector
 
@@ -94,7 +119,9 @@ Además de los componentes, una página necesita títulos, párrafos e imágenes
   en `slots`.
 - `style` solo admite nombres de token, por propiedad: `padding`, `margin`, `gap` (`space-*`), `background`
   (superficies), `color` (tokens de texto), `radius`, `maxWidth` y `textAlign`. Sale como `var(--z-…)`.
-- Un bloque `preset` lleva `preset` con el id del preset y no lleva props.
+- Un bloque `preset` lleva `preset` con el id del preset y no lleva props. Una ficha de datos también lo admite, para que
+  las páginas ya guardadas sigan valiendo: el preset pone las props de partida y las del nodo las cambian. Al
+  editarla, el puente guarda la ficha entera y quita `preset`. Para hacerlo tú, `detachPreset(doc, id, props)`.
 - Las operaciones (`insertNode`, `moveNode`, `removeNode`, `updateProps`, `updateStyle`, `updateText`,
   `updateAdaptive`) son inmutables: comparten los nodos que no cambian, así que un historial de deshacer guarda
   instantáneas sin copiar el árbol.
@@ -184,13 +211,15 @@ toReact(doc, { catalog, components: { ...zui, ...zout } });
 - **CSP.** `toTrustedHTML` pasa por la política `zuix-zui`. `renderToDOM` no la necesita: construye los nodos con
   la API del DOM y escribe los estilos con la API de estilos, así que tampoco pide `style-src-attr`. Solo el
   marcado de un bloque `preset`, que es del paquete, entra por la política.
-- **Sin configuración regional.** Ningún bloque formatea con `Intl`: la salida es la misma con cualquier idioma y
-  zona horaria. Hay una prueba que lo compara entre `en-US`/UTC y `de-DE`/Asia/Tokyo.
+- **Idioma y hora.** La salida no depende del idioma de la máquina: las fichas dan formato con `locale` si la llevan y, si
+  no, con el `lang` del documento (`en-US` sin él). La zona horaria tampoco cambia nada, salvo en los relojes, las cuentas
+  atrás y las agendas sin `timeZone`, que enseñan la hora local. Hay una prueba que lo compara entre `en-US`/UTC y
+  `de-DE`/Asia/Tokyo.
 - **Comportamiento.** `renderToDOM` llama a `init()` y `hydrate()` de `zui/dom`. Para los layouts de zout con
   comportamiento: `hydrate: [defaultHydrator, () => zoutInit()]`.
 - **React.** Sin `components`, los bloques `template` salen con el mismo árbol que `toHTML`. Con ellos, cada
   bloque sale con su componente del binding. `toReact` no usa hooks: sirve en un Server Component. Con Trusted Types,
-  el marcado de un `preset` pasa por la política `zuix-zui`.
+  el marcado de un `preset` y el de una ficha de datos sin su componente pasan por la política `zuix-zui`.
 
 `fromHTML(html)` hace el camino contrario para los bloques del conector: importa texto pegado o una página
 sencilla y lista lo que no reconoce en lugar de inventarlo.
@@ -307,7 +336,8 @@ permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
 - **Comprobar sin abrirlo.** `node editor/dist/cli.mjs check home.json` valida la página, por ejemplo en CI, y
   `node editor/dist/cli.mjs blocks` lista los bloques.
 - **Lo que no hace.** No edita componentes `.tsx` existentes ni admite píxeles o CSS sueltos: los valores son los de los
-  tokens. Los bloques de preset (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
+  tokens. El contenido de un gráfico, un reloj o un tablero se cambia en el panel; los bloques de preset
+  (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
 
 ## Escribir un adaptador
 

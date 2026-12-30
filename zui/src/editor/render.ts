@@ -6,6 +6,7 @@
 
 import { trustedHTML } from "../trusted";
 import { type VEl, type VNode, toHTML as vnodeHTML } from "../core/vnode";
+import type { Widget } from "../core/widget";
 import type {
   A11yRule,
   BlockPreset,
@@ -38,6 +39,8 @@ export interface RenderContext {
   text: string;
   /** Id del nodo (para ids derivados estables). */
   id: string;
+  /** Idioma del documento. */
+  lang?: string;
 }
 
 /** Definición de un bloque del conector: metadatos de edición y su serialización. */
@@ -61,6 +64,12 @@ export interface BlockSpec {
    */
   props: Record<string, JsonSchema | true>;
   render(ctx: RenderContext): VEl;
+  /**
+   * Pieza de `core/` que pinta el bloque desde su ficha de datos: recibe las props tal como están en el nodo (la pieza pone
+   * sus valores por defecto) y su comportamiento lo monta `zui/dom`.
+   */
+  // biome-ignore lint/suspicious/noExplicitAny: cada pieza tiene sus propias props, configuración y estado.
+  widget?: Widget<any, any, any>;
   /** Adaptativo: variantes por clase y, en un layout adaptativo, sus plantillas por defecto. */
   adaptive?: CatalogBlock["adaptive"];
   /** Presets propios (si el bloque no tiene manifiesto del que sacarlos). */
@@ -141,6 +150,8 @@ export interface HtmlOptions {
   blocks?: readonly BlockSpec[];
   /** Escribe `data-z-node="<id>"` en la raíz de cada bloque (lo usa el lienzo). Por defecto no. */
   ids?: boolean;
+  /** Idioma de los textos propios de los componentes. Por defecto, el `lang` del documento. */
+  lang?: string;
 }
 
 export class RenderError extends Error {
@@ -167,6 +178,16 @@ export function registry(blocks: readonly BlockSpec[]): Map<string, BlockSpec> {
   return new Map(blocks.map((b) => [b.type, b]));
 }
 
+/** Props de un bloque de ficha: las del nodo sobre las del preset del que parte, si nombra uno. */
+export function presetProps(node: ElementNode, catalog?: Catalog): Record<string, JsonValue> {
+  const from = node.preset && catalog?.blocks.find((b) => b.type === node.type)?.presets.find((p) => p.id === node.preset)?.node;
+  return { ...(from && !isText(from) ? from.props : {}), ...node.props };
+}
+
+/** Lo que recibe `render` como props. */
+export const propsOf = (spec: BlockSpec, node: ElementNode, catalog?: Catalog) =>
+  spec.widget ? presetProps(node, catalog) : withDefaults(spec, node.props, catalog);
+
 /** Props del nodo con los valores por defecto del esquema del bloque. */
 export function withDefaults(spec: BlockSpec, props: Record<string, JsonValue> | undefined, catalog?: Catalog): Record<string, JsonValue> {
   const out: Record<string, JsonValue> = {};
@@ -188,8 +209,9 @@ export function toTrees(list: readonly PageNode[], blocks: Map<string, BlockSpec
 function toTree(node: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions): Out {
   if (isText(node)) return node.text;
   const spec = blocks.get(node.type);
-  if (!spec) {
-    const block = o.catalog?.blocks.find((b) => b.type === node.type);
+  const block = o.catalog?.blocks.find((b) => b.type === node.type);
+  // Un catálogo anterior a las fichas tiene el marcado del preset, y no sus props.
+  if (!spec || (spec.widget && block?.html === "preset")) {
     if (block?.html === "preset") {
       const preset = block.presets.find((p) => p.id === node.preset);
       if (!preset?.html) throw new RenderError(`${node.type}: el preset "${node.preset ?? ""}" no existe o no tiene marcado`, node.id);
@@ -202,7 +224,7 @@ function toTree(node: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions):
   }
   const kids = (slot: string) => toTrees(slotOf(node, slot), blocks, o) as VNode[];
   const ctx: RenderContext = {
-    props: withDefaults(spec, node.props, o.catalog),
+    props: propsOf(spec, node, o.catalog),
     children: kids(CHILDREN),
     slot: kids,
     has: (name) => slotOf(node, name).length > 0,
@@ -210,6 +232,7 @@ function toTree(node: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions):
       .map((c) => (isText(c) ? c.text : ""))
       .join(""),
     id: node.id,
+    lang: o.lang,
   };
   const el = spec.render(ctx);
   return decorate(el, node, o);
@@ -238,12 +261,15 @@ export function treeHTML(node: Out): string {
 }
 
 /**
- * Marcado estándar del documento (el de `html.json`). No depende de la configuración regional ni de la zona
- * horaria: ningún bloque formatea fechas ni números con `Intl`.
+ * Marcado estándar del documento (el de `html.json`). No depende de la configuración regional: los bloques de ficha
+ * (gráficos, relojes…) dan formato con el idioma del documento, o en inglés si no lo tiene. Un reloj sale con la hora de
+ * la llamada.
  */
 export function toHTML(doc: PageDocument, o: HtmlOptions & { builtins?: readonly BlockSpec[] } = {}): string {
   const blocks = registry([...(o.builtins ?? []), ...(o.blocks ?? [])]);
-  return toTrees(doc.body, blocks, o).map(treeHTML).join("\n");
+  return toTrees(doc.body, blocks, { lang: doc.lang, ...o })
+    .map(treeHTML)
+    .join("\n");
 }
 
 /** Comprueba que un subárbol solo usa categorías y tipos admitidos por un hueco. */
