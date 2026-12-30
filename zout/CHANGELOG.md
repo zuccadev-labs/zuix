@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.7] - 2026-12-30
+
 ### Documentación
 
 - `README.md`: el ejemplo del `Shell` cierra su cajón en una ventana estrecha, el uso sin React pide `data-z-dom` e `init()` de

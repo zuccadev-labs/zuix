@@ -4,7 +4,7 @@ zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación c
 marca replica el sistema cambiando un archivo. El estándar es HTML, CSS y tokens: sirve con cualquier
 framework o sin ninguno, y trae un binding de React.
 
-Esta documentación describe la `0.6.6`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de
+Esta documentación describe la `0.6.7`. La `0.3.0` cambió el aspecto, la `0.4.0` añadió familias de
 componentes, el modo compat para navegadores anteriores a la Popover API y el binding con React 18, y la
 `0.5.0` trajo layouts adaptativos, textos en cinco idiomas, el conector para editores visuales, diagramas de
 infraestructura, tarjetas con fondos de patrón, formularios y gráficos nuevos; las `0.5.1` a `0.5.3`
@@ -18,8 +18,8 @@ desplegables y la lectura de derecha a izquierda; la `0.6.4` pule el visor de fo
 avatares en grupo y el panel, comprueba los valores de una marca y aligera este sitio; la `0.6.5` compila
 [tu propia marca](./19-marca-propia.md) desde fuera, da nombre y uso a los tipos de cada componente, añade los de
 campos, avisos y pasos, y reparte los estilos de `zout` por familias; la `0.6.6` añade
-`PricingComparison`, la tabla que compara planes. Si sobrescribes
-variables de algún componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
+`PricingComparison`, la tabla que compara planes; la `0.6.7` arregla el puente del editor cuando el lienzo tarda en
+cargar y `toReact` con Trusted Types. Si sobrescribes variables de algún componente, repasa los apartados «Cambiado» del `CHANGELOG.md` de zui.
 
 Desde la `0.2.0` solo he retirado dos cosas, las dos en la `0.6.0` y por accesibilidad: el rol del campo de
 `Composer` y el `nav` de las carpetas de `MailLayout` cuando ya traen el suyo. Está contado en

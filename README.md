@@ -191,7 +191,7 @@ Code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 The suite is on npm under the `@zuccadev-labs` organization
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). The current version is
-`0.6.6`, with 276 components and 35 layouts. The `0.6` line adds one stylesheet per component, named accents and
+`0.6.7`, with 276 components and 35 layouts. The `0.6` line adds one stylesheet per component, named accents and
 fonts per brand, a command that compiles your own brand (`zuix-brand`), glass icons and a pass over security,
 accessibility and SEO. `0.6.0` changed the markup of two pieces for accessibility
 ([upgrade guide](./docs/users/17-actualizar-de-0-5-a-0-6.md)); nothing else has been removed since `0.2.0`, the
