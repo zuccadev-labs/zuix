@@ -12,11 +12,13 @@ export { firstFamily };
 export const SUBSETS = ["latin", "latin-ext"];
 /** Nombre del paquete de @fontsource-variable para una familia: «Geist Mono Variable» → geist-mono. */
 export const fontSlug = (family) =>
+  // Primero los espacios: `\s+Variable$` sobre el nombre sin tocar crece con el cuadrado de una fila de espacios.
   family
-    .replace(/\s+Variable$/i, "")
     .trim()
+    .replace(/\s+/g, " ")
+    .replace(/ Variable$/i, "")
     .toLowerCase()
-    .replace(/\s+/g, "-");
+    .replaceAll(" ", "-");
 
 /**
  * @font-face de una familia en el paquete instalado (`dir`), leídos de su wght.css: peso y unicode-range de cada

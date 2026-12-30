@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- Un nombre de familia con una fila muy larga de espacios ya no bloquea `zuix-brand`: 80.000 tabuladores tardaban 4 segundos.
+
 ### Documentación
 
 - Las notas de las capas de compatibilidad (`compat/*.json`) dicen las opacidades de la marca `zutool` desde la 0.6.2.
