@@ -146,12 +146,15 @@ export function Infra() {
   const redacted = useRedaction();
   const [busy, setBusy] = useState<"svg" | "png" | null>(null);
   const [diagram, setDiagram] = useState(() => buildDiagram());
+  const [settled, setSettled] = useState(false);
   // Segunda pasada: con las tarjetas ya pintadas, se recoloca con sus medidas reales.
   useEffect(() => {
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         const sizes = canvas.current?.sizes;
-        if (sizes?.size) setDiagram(buildDiagram(sizes));
+        if (!sizes?.size) return;
+        setDiagram(buildDiagram(sizes));
+        setSettled(true);
       });
     });
     return () => cancelAnimationFrame(frame);
@@ -345,6 +348,7 @@ export function Infra() {
 
   return (
     <Page>
+      {settled && <span hidden data-testid="infra-settled" />}
       <PageHeader
         title="Infrastructure"
         description="A home lab from a JSON inventory: networks, ports with VLANs, links by speed, storage and the DMZ."
