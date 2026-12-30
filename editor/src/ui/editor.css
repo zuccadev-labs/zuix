@@ -481,6 +481,31 @@ body {
 .ze-fields .z-switch {
   min-block-size: var(--z-space-7);
 }
+/* Listas de una ficha: el recuento junto al nombre y las acciones del elemento al final de sus campos. */
+.ze-list {
+  display: grid;
+  gap: var(--z-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ze-list legend {
+  display: flex;
+  gap: var(--z-space-2);
+  padding: 0;
+  margin-block-end: var(--z-space-2);
+  font-size: var(--z-text-small);
+  color: var(--z-fg);
+}
+.ze-list legend span {
+  color: var(--z-fg-muted);
+}
+.ze-list__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--z-space-1);
+}
 .ze-media {
   grid-template-columns: repeat(3, 1fr);
   gap: var(--z-space-2);

@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { IconName } from "@zuccadev-labs/zuix-zicon";
 import {
   Accordion,
+  Button,
   Combobox,
   Field,
   IconButton,
@@ -17,6 +18,7 @@ import {
 } from "@zuccadev-labs/zuix-zui";
 import {
   type AdaptiveTemplates,
+  BUILTIN_BLOCKS,
   type CatalogBlock,
   type EditorMessages,
   type ElementNode,
@@ -31,8 +33,9 @@ import {
   type SizeClass,
   templateAreas,
 } from "@zuccadev-labs/zuix-zui/editor";
+import { copyOf, fieldsOf, isObject, listItems, newItem, objectOf, plainSchema, titleOfItem } from "./data";
 import { blockOf, catalog, textFields } from "./model";
-import { PROP_LABELS, VALUE_LABELS } from "./names";
+import { DATA_LABELS, PROP_LABELS, VALUE_LABELS } from "./names";
 
 export type Send = <K extends "insert" | "move" | "remove" | "update" | "adapt" | "undo" | "redo">(
   type: K,
@@ -162,9 +165,97 @@ function MediaControl({ value, onCommit }: { value: string; onCommit: (value: st
   );
 }
 
+type Commit = (value: JsonValue | null) => void;
+const dataLabel = (name: string) => DATA_LABELS[name] ?? PROP_LABELS[name] ?? name;
+
+/** Los campos de un objeto de la ficha. Vaciar uno lo quita. */
+function ObjectFields({ fields, value, onCommit }: { fields: [string, JsonSchema][]; value: JsonValue | undefined; onCommit: Commit }) {
+  const own = isObject(value) ? value : {};
+  return (
+    <div className="ze-fields">
+      {fields.map(([name, schema]) => (
+        <Control
+          key={name}
+          label={dataLabel(name)}
+          schema={schema}
+          value={own[name]}
+          onCommit={(next) => {
+            const { [name]: _, ...rest } = own;
+            // En su sitio: el orden de las claves es el del archivo.
+            onCommit(next === null ? rest : { ...own, [name]: next });
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Una lista de la ficha: cada elemento se despliega con sus campos, y se añade, duplica, mueve y quita. */
+function ListControl({ label, items, value, onCommit }: { label: string; items: JsonSchema; value: JsonValue[]; onCommit: Commit }) {
+  const [open, setOpen] = useState<string[]>([]);
+  const swap = (from: number, to: number) => {
+    const next = [...value];
+    next.splice(to, 0, ...next.splice(from, 1));
+    onCommit(next);
+    setOpen([String(to)]);
+  };
+  const insert = (index: number, item: JsonValue) => {
+    onCommit(value.toSpliced(index, 0, item));
+    setOpen([String(index)]);
+  };
+  return (
+    <fieldset className="ze-list">
+      <legend>
+        {label} <span>{value.length}</span>
+      </legend>
+      {value.length ? (
+        <Accordion
+          type="multiple"
+          headingLevel={4}
+          value={open}
+          onValueChange={setOpen}
+          items={value.map((item, i) => {
+            const title = titleOfItem(item, i);
+            const fields = fieldsOf(items, item, value);
+            const set = (next: JsonValue | null) => onCommit(next === null ? value.toSpliced(i, 1) : value.with(i, next));
+            const action = (icon: IconName, name: string, disabled: boolean, onClick: () => void) => (
+              <IconButton size="sm" variant="ghost" icon={icon} label={`${name}: ${title}`} disabled={disabled} onClick={onClick} />
+            );
+            return {
+              value: String(i),
+              title,
+              content: (
+                <div className="ze-fields">
+                  {fields.length ? (
+                    <ObjectFields fields={fields} value={item} onCommit={set} />
+                  ) : (
+                    <Control label="Valor" schema={items} value={item} onCommit={(next) => set(next ?? "")} />
+                  )}
+                  <div className="ze-list__actions">
+                    {action("arrow-up", "Subir", i === 0, () => swap(i, i - 1))}
+                    {action("arrow-down", "Bajar", i === value.length - 1, () => swap(i, i + 1))}
+                    {action("document-duplicate", "Duplicar", false, () => insert(i + 1, copyOf(item, value)))}
+                    {action("trash", "Quitar", false, () => {
+                      onCommit(value.toSpliced(i, 1));
+                      setOpen([]);
+                    })}
+                  </div>
+                </div>
+              ),
+            };
+          })}
+        />
+      ) : null}
+      <Button size="sm" variant="outline" icon="plus" fullWidth onClick={() => insert(value.length, newItem(items, value))}>
+        Añadir
+      </Button>
+    </fieldset>
+  );
+}
+
 function Control({
   label,
-  schema,
+  schema: given,
   value,
   onCommit,
   names,
@@ -176,6 +267,7 @@ function Control({
   /** Nombre visible de cada valor de la lista, si lo tiene. */
   names?: Map<string, string>;
 }) {
+  const schema = given["x-control"] === "json" || !given["x-control"] ? plainSchema(given, value) : given;
   const kind = schema["x-control"];
   const name = (v: unknown) => names?.get(String(v)) ?? VALUE_LABELS[String(v)] ?? String(v);
   if (schema.enum) {
@@ -195,7 +287,7 @@ function Control({
       </Field>
     );
   }
-  if (kind === "switch")
+  if (kind === "switch" || schema.type === "boolean")
     return (
       <Switch disabled={schema.readOnly} checked={(value ?? schema.default) === true} onCheckedChange={onCommit}>
         {label}
@@ -214,7 +306,25 @@ function Control({
         />
       </Field>
     );
-  if (kind === "json")
+  const items = listItems(schema);
+  if (items && (value === undefined || value === null || Array.isArray(value)))
+    return <ListControl label={label} items={items} value={value ?? []} onCommit={onCommit} />;
+  const object = objectOf(schema, value ?? undefined);
+  if (object?.properties && (value === undefined || value === null || isObject(value)))
+    return (
+      <Accordion
+        type="multiple"
+        headingLevel={4}
+        items={[
+          {
+            value: "object",
+            title: label,
+            content: <ObjectFields fields={fieldsOf(object, value ?? {})} value={value ?? undefined} onCommit={onCommit} />,
+          },
+        ]}
+      />
+    );
+  if (kind === "json" || (!kind && !["string", "number", "boolean", "integer"].includes(String([schema.type].flat()[0]))))
     return (
       <Field label={label}>
         <JsonControl value={value} onCommit={onCommit} />
@@ -226,7 +336,7 @@ function Control({
         <MediaControl value={(value as string) ?? ""} onCommit={(next) => onCommit(next || null)} />
       </Field>
     );
-  const number = kind === "number";
+  const number = kind === "number" || schema.type === "number" || schema.type === "integer";
   return (
     <Field label={label}>
       <TextControl
@@ -482,21 +592,30 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   if (!block) return null;
   const editable = block.html === "template";
   const props = editable ? Object.entries(block.props.properties) : [];
+  const ficha = BUILTIN_BLOCKS.some((b) => b.type === node.type && b.widget);
+  // Una página guardada con un ejemplo enseña lo que ese ejemplo trae.
+  const from = ficha && node.preset ? block.presets.find((p) => p.id === node.preset)?.node : undefined;
+  const values = { ...(from && !isText(from) ? from.props : {}), ...node.props };
   const presets = block.presets.filter((p) => p.node);
   const texts = textFields(node);
   const fields = (list: typeof props) =>
     list.map(([name, schema]) => (
       <Control
         key={name}
-        label={PROP_LABELS[name] ?? name}
+        label={ficha ? dataLabel(name) : (PROP_LABELS[name] ?? name)}
         schema={schema}
         names={variantNames(block, name)}
-        value={node.props?.[name]}
+        value={values[name]}
         onCommit={(value) => send("update", { id, props: { [name]: value } })}
       />
     ));
   const look = props.filter(([name]) => LOOK.has(name));
-  const rest = props.filter(([name]) => !LOOK.has(name));
+  // De una ficha se ve primero lo que hace falta y lo que usan sus ejemplos. `labels` son los textos de la interfaz: ya salen
+  // en el idioma de la página.
+  const usual = new Set([...(block.props.required ?? []), ...presets.flatMap((p) => Object.keys((p.node as ElementNode).props ?? {}))]);
+  const content = props.filter(([name]) => !LOOK.has(name) && !(ficha && name === "labels"));
+  const rest = ficha ? content.filter(([name]) => usual.has(name)) : content;
+  const more = content.filter((prop) => !rest.includes(prop));
   const group = (value: string, title: string, content: ReactNode) => ({ value, title, content });
   const styles = (...keys: string[]) => <StyleControls node={node} keys={keys} colors={colors} send={send} />;
 
@@ -513,7 +632,7 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
           icon: "pencil",
           content: (
             <div className="ze-fields">
-              <p className="ze-note">{block.description}</p>
+              <p className="ze-note">{block.description?.replaceAll("`", "")}</p>
               {texts.length ? <TextSection node={node} send={send} nextId={nextId} /> : null}
               {!editable && presets.length > 1 ? (
                 <Field label="Punto de partida" hint="Este bloque se inserta ya montado: aquí se cambia por otro de sus ejemplos.">
@@ -527,6 +646,13 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
                 </Field>
               ) : null}
               {fields(rest)}
+              {more.length ? (
+                <Accordion
+                  type="multiple"
+                  headingLevel={3}
+                  items={[group("more", "Más opciones", <div className="ze-fields">{fields(more)}</div>)]}
+                />
+              ) : null}
               {editable ? null : <p className="ze-note">El contenido de este bloque se cambia en el archivo de la página.</p>}
             </div>
           ),
