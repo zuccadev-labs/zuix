@@ -234,6 +234,17 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
     ok((await bar.getAttribute("role")) === "search", "role=search");
     ok((await bar.locator(".z-chat-search__count").textContent()) === "1 of 2", "contador inicial");
     const input = bar.locator(".z-chat-search__input");
+    // La búsqueda sale con retardo (120 ms al escribir, 150 ms al llegar un mensaje): se espera al resultado, no un tiempo.
+    const root = await bar.elementHandle();
+    await root.evaluate((el) => el.addEventListener("z:querychange", (e) => (window.__searched = e.detail.query)));
+    const counts = async (text, what, query) =>
+      page
+        .waitForFunction(
+          ([el, t, q]) => (q === undefined || window.__searched === q) && el.querySelector(".z-chat-search__count").textContent === t,
+          [root, text, query],
+          { timeout: 5000 },
+        )
+        .catch(async () => ok(false, `${what}: ${await bar.locator(".z-chat-search__count").textContent()}`));
     await input.press("Enter");
     ok((await bar.locator(".z-chat-search__count").textContent()) === "2 of 2", "Intro avanza");
     await input.press("Shift+Enter");
@@ -243,11 +254,9 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
     );
     if (marks) ok(marks[0] === 1 && marks[1] === 1, `resaltado: ${marks}`);
     await input.fill("notes");
-    await page.waitForTimeout(300);
-    ok((await bar.locator(".z-chat-search__count").textContent()) === "1 of 2", "nueva consulta");
+    await counts("1 of 2", "nueva consulta", "notes");
     await input.fill("zzz");
-    await page.waitForTimeout(300);
-    ok((await bar.locator(".z-chat-search__count").textContent()) === "No results", "sin resultados");
+    await counts("No results", "sin resultados", "zzz");
     ok(await bar.locator(".z-chat-search__next").isDisabled(), "siguiente desactivado");
     // Un mensaje nuevo con la consulta: se vuelve a buscar sola.
     await page.evaluate(() => {
@@ -256,11 +265,10 @@ export default async function ({ page, test, ok, card, settle, browserName, Unve
       li.innerHTML = '<div class="z-message__text">zzz arrived</div>';
       document.getElementById("chat-search-demo").append(li);
     });
-    await page.waitForTimeout(400);
-    ok((await bar.locator(".z-chat-search__count").textContent()) === "1 of 1", "busca en lo que llega");
+    await counts("1 of 1", "busca en lo que llega");
     await page.evaluate(() => document.querySelector("#chat-search-demo li:last-child").remove());
     await input.fill("release");
-    await page.waitForTimeout(300);
+    await counts("1 of 2", "vuelve la primera consulta", "release");
   });
 
   await test("WebPreview: dirección no válida, navegar en el iframe aislado, atrás y anchos", async () => {
