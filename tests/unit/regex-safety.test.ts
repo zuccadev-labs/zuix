@@ -12,9 +12,11 @@ import { linkify, safeHref, safeSrc, type TextPart } from "../../zui/src/core/li
 const N = 100_000;
 const BUDGET = 1000;
 function fast(name: string, run: () => unknown) {
-  const start = performance.now();
+  // Tiempo de CPU y no de reloj: con la máquina cargada, el de reloj se dispara sin que el código sea más lento.
+  const start = process.cpuUsage();
   run();
-  const ms = performance.now() - start;
+  const { user, system } = process.cpuUsage(start);
+  const ms = (user + system) / 1000;
   assert.ok(ms < BUDGET, `${name}: ${Math.round(ms)} ms`);
 }
 const from = (chars: string, maxLength = 40) => fc.string({ unit: fc.constantFrom(...chars), maxLength });
