@@ -13,7 +13,11 @@ export default function ({ t, assert, poll }) {
   const open = async (o, options = {}) => {
     const page = await o("infra", options);
     await poll(async () => (await page.locator(`${canvas} .z-edge`).count()) >= 14, "aristas del inventario y del flujo pintadas");
-    // Segunda pasada con las medidas reales: las posiciones se asientan.
+    // Segunda pasada con las medidas reales. En una máquina lenta llega tarde: antes de ella, las aristas aún no casan.
+    await poll(
+      async () => (await page.locator('[data-testid="infra-settled"]').count()) === 1,
+      "tarjetas recolocadas con sus medidas reales",
+    );
     await page.waitForTimeout(300);
     return page;
   };
