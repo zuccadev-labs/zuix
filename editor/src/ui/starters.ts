@@ -1,6 +1,7 @@
 // Con qué se empieza una sección: estructuras vacías y secciones ya montadas. Los ids son provisionales: quien inserta
 // los cambia con `withNewIds`.
-import type { CatalogBlock, ElementNode, JsonValue, PageNode } from "@zuccadev-labs/zuix-zui/editor";
+import { accepts, type CatalogBlock, type ElementNode, type JsonValue, type PageNode } from "@zuccadev-labs/zuix-zui/editor";
+import { blockOf, type Zone } from "./model";
 
 export interface Starter {
   id: string;
@@ -51,6 +52,58 @@ const priced = (name: string, amount: number, features: string[], featured = fal
 const CHOICES = [
   { value: "one", label: "Primera opción" },
   { value: "two", label: "Segunda opción" },
+];
+const p = (text: string, style?: ElementNode["style"]) => ({ ...el("Paragraph", {}, text), ...(style ? { style } : {}) });
+const h = (level: number, text: string, style?: ElementNode["style"]) => ({
+  ...el("Heading", { level }, text),
+  ...(style ? { style } : {}),
+});
+const card = (title: string, body: string, icon?: string) =>
+  el("Card", {}, [el("CardHeader", icon ? { icon } : {}, undefined, { title }), p(body)]);
+const action = (label: string, icon: string) => el("IconButton", { icon, label });
+const toggle = (panel: string, icon: string, label: string) => el("ShellToggle", { panel, icon, label });
+const entry = (label: string, icon: string, props: Record<string, JsonValue> = {}) =>
+  el("SidebarItem", { label, icon, href: "#", ...props });
+const sidebar = () =>
+  el("Sidebar", {}, [entry("Inicio", "home", { active: true }), entry("Proyectos", "folder"), entry("Mensajes", "inbox")], {
+    footer: [entry("Ajustes", "cog")],
+  });
+const pane = (title: string) =>
+  el("Pane", {}, [{ ...el("Section", {}, [p("Escribe aquí el texto.")]), style: { padding: "space-4" } }], { header: title });
+const page = (title: string) => el("Page", { label: "Contenido" }, undefined, { header: [el("PageHeader", {}, undefined, { title })] });
+const links = (label: string, ...items: [string, string][]) =>
+  el(
+    "NavList",
+    { label },
+    (items.length ? items : [["Empezar", "book"] as const, ["Instalar", "arrow-down-tray"] as const]).map(([text, icon], i) =>
+      navLink(text, icon, i === 0),
+    ),
+  );
+const conversations = () =>
+  el("ConversationList", {
+    defaultSelectedId: "ana",
+    items: [
+      { id: "ana", title: "Ana", lastMessage: "¿Lo has podido mirar?", lastAt: "2026-01-15T09:24:00Z", unread: 1 },
+      { id: "leo", title: "Leo", lastMessage: "Te paso la factura.", lastAt: "2026-01-15T08:10:00Z" },
+    ],
+  });
+/** Los paneles del Shell, con su nombre en español. */
+const PANELS = { sidebarLabel: "Navegación", inspectorLabel: "Detalles", closeOverlayLabel: "Cerrar el panel" };
+const BOARD: JsonValue = [
+  { id: "todo", title: "Por hacer", cards: [{ id: "uno", title: "Primera tarea" }] },
+  { id: "doing", title: "En marcha", cards: [{ id: "dos", title: "Segunda tarea" }] },
+  { id: "done", title: "Hecho", cards: [] },
+];
+const MENU: JsonValue = [
+  { label: "Inicio", href: "#", current: true },
+  {
+    label: "Servicios",
+    links: [
+      { label: "Primer servicio", href: "#", description: "Qué consigue la persona." },
+      { label: "Segundo servicio", href: "#", description: "Qué consigue la persona." },
+    ],
+  },
+  { label: "Contacto", href: "#" },
 ];
 /** Con qué llega un bloque básico: el ejemplo del catálogo es de una aplicación en inglés. */
 const FRESH: Record<string, () => PageNode> = {
@@ -197,7 +250,229 @@ const FRESH: Record<string, () => PageNode> = {
   // Sin valor, se envía el id del bloque: dos opciones nuevas no se marcan a la vez.
   Radio: () => el("Radio", {}, "Otra opción"),
   Switch: () => el("Switch", {}, "Recibir novedades"),
+  Shell: () =>
+    el("Shell", { ...PANELS, skipLinkLabel: "Saltar al contenido" }, [page("Título de la pantalla")], {
+      titlebar: [
+        el("TitleBar", {}, undefined, {
+          brand: [toggle("sidebar", "bars-3", "Mostrar u ocultar la navegación"), el("InlineText", {}, "Tu marca")],
+          actions: [toggle("inspector", "adjustments-horizontal", "Mostrar u ocultar los detalles")],
+        }),
+      ],
+      sidebar: [sidebar()],
+      inspector: [el("SidePanel", {}, [p("Lo que acompaña a la pantalla.")], { title: "Detalles" })],
+    }),
+  ShellToggle: () => toggle("sidebar", "bars-3", "Mostrar u ocultar la navegación"),
+  Sidebar: () => sidebar(),
+  SidebarSection: () => el("SidebarSection", {}, [entry("Primera", "folder"), entry("Segunda", "folder")], { title: "Sección" }),
+  SidebarItem: () => entry("Otra entrada", "document"),
+  SidebarTrigger: () => el("SidebarTrigger", { controls: "sidebar", label: "Plegar la barra lateral" }),
+  Rail: () =>
+    el("Rail", { label: "Áreas" }, [
+      el("RailItem", { icon: "home", label: "Inicio", active: true }),
+      el("RailItem", { icon: "bell", label: "Avisos" }),
+    ]),
+  RailItem: () => el("RailItem", { icon: "star", label: "Otra área" }),
+  TitleBar: () => el("TitleBar", {}, undefined, { brand: "Tu marca", actions: [action("Ajustes", "cog")] }),
+  SidePanel: () => el("SidePanel", {}, [p("Escribe aquí el texto.")], { title: "Detalles" }),
+  SplitPane: () => el("SplitPane", { dividerLabel: "Cambiar el tamaño" }, [pane("Primero"), pane("Segundo")]),
+  Pane: () => pane("Otro panel"),
+  PaneHeader: () => el("PaneHeader", { actionsLabel: "Acciones del panel" }, undefined, { title: "Título", subtitle: "Dato secundario" }),
+  Float: () => el("Float", {}, [action("Avisos", "bell")], { content: [el("Badge", { tone: "danger", variant: "solid" }, "3")] }),
+  Page: () => page("Título de la página"),
+  DashboardLayout: () =>
+    el(
+      "DashboardLayout",
+      { navLabel: "Apartados", asideLabel: "Detalles" },
+      [
+        el("Grid", { min: 200 }, [
+          card("Primera cifra", "Qué mide."),
+          card("Segunda cifra", "Qué mide."),
+          card("Tercera cifra", "Qué mide."),
+        ]),
+      ],
+      {
+        title: "Panel de control",
+        description: "Lo que ha pasado esta semana.",
+        actions: [el("Button", { variant: "primary" }, "Exportar")],
+      },
+    ),
+  SettingsLayout: () =>
+    el(
+      "SettingsLayout",
+      {
+        navLabel: "Ajustes",
+        dirtyLabel: "Hay cambios sin guardar",
+        nav: [
+          { label: "Perfil", href: "#perfil", icon: "user", current: true },
+          { label: "Avisos", href: "#avisos", icon: "bell" },
+        ],
+      },
+      [
+        el("PageSection", {}, [el("Switch", { defaultChecked: true }, "Perfil público")], { title: "Perfil" }),
+        el("PageSection", {}, [el("Switch", {}, "Menciones")], { title: "Avisos" }),
+      ],
+      { title: "Ajustes", description: "Tu cuenta y tu espacio de trabajo." },
+    ),
+  DocsLayout: () =>
+    el(
+      "DocsLayout",
+      {
+        labels: {
+          nav: "Documentación",
+          toc: "En esta página",
+          onThisPage: "En esta página",
+          previous: "Anterior",
+          next: "Siguiente",
+          pager: "Páginas",
+        },
+        next: { label: "Página siguiente", href: "#" },
+      },
+      [
+        el("Prose", {}, [
+          h(1, "Título de la página"),
+          p("Escribe aquí la introducción."),
+          h(2, "Primer apartado"),
+          p("Escribe aquí el texto."),
+        ]),
+      ],
+      { sidebar: [links("Guías")] },
+    ),
+  AuthLayout: () =>
+    el(
+      "AuthLayout",
+      {},
+      [
+        el("Form", { method: "post", ariaLabel: "Entrar" }, [
+          field("Correo", el("Input", { type: "email", name: "email", autoComplete: "email" }), { required: true }),
+          field(
+            "Contraseña",
+            el("PasswordInput", {
+              name: "password",
+              autoComplete: "current-password",
+              toggleLabel: "Mostrar la contraseña",
+              toggleHint: "La enseña en la pantalla",
+            }),
+            { required: true },
+          ),
+          el("Button", { variant: "primary", type: "submit", fullWidth: true }, "Entrar"),
+        ]),
+      ],
+      { title: "Bienvenido de nuevo", description: "Entra con tu cuenta.", brand: "Tu marca" },
+    ),
+  ProfileLayout: () =>
+    el("ProfileLayout", { asideLabel: "Sobre esta persona" }, [card("Trabajo reciente", "Lo último que ha hecho.")], {
+      header: [el("PageHeader", {}, undefined, { title: "Nombre de la persona", description: "A qué se dedica." })],
+      aside: [card("Equipos", "Con quién trabaja.")],
+    }),
+  MailLayout: () =>
+    el("MailLayout", { foldersLabel: "Carpetas", listLabel: "Mensajes", readerLabel: "Mensaje" }, undefined, {
+      folders: [links("Carpetas", ["Recibidos", "inbox"], ["Enviados", "paper-airplane"])],
+      list: [conversations()],
+      reader: [el("Prose", {}, [h(2, "Asunto del mensaje"), p("Escribe aquí el mensaje.")])],
+    }),
+  KanbanLayout: () =>
+    el("KanbanLayout", {}, [el("KanbanBoard", { label: "Tablero", columns: BOARD })], {
+      title: "Tablero",
+      description: "Lo que está en marcha.",
+      actions: [el("Button", { variant: "primary" }, "Añadir")],
+    }),
+  ChatLayout: () =>
+    el(
+      "ChatLayout",
+      { labels: { list: "Conversaciones", conversation: "Conversación", details: "Detalles" } },
+      [
+        el("MessageList", {
+          currentUserId: "yo",
+          messages: [
+            { id: "m1", authorId: "ana", author: { name: "Ana" }, createdAt: "2026-01-15T09:20:00Z", text: "¿Lo has podido mirar?" },
+            { id: "m2", authorId: "yo", createdAt: "2026-01-15T09:24:00Z", text: "Estoy en ello." },
+          ],
+        }),
+        el("Composer"),
+      ],
+      { list: [conversations()] },
+    ),
+  AppBar: () =>
+    el("AppBar", {}, undefined, {
+      title: "Título",
+      leading: [action("Volver", "arrow-left")],
+      actions: [action("Buscar", "magnifying-glass")],
+    }),
+  Navbar: () =>
+    el("Navbar", { label: "Principal", menuLabel: "Menú", closeLabel: "Cerrar el menú", items: MENU }, undefined, {
+      brand: "Tu marca",
+      actions: [el("Button", { variant: "primary" }, "Entrar")],
+    }),
+  NavigationMenu: () => el("NavigationMenu", { label: "Principal", items: MENU }),
+  BottomNavigation: () =>
+    el("BottomNavigation", {
+      label: "Principal",
+      value: "inicio",
+      position: "static",
+      items: [
+        { value: "inicio", label: "Inicio", icon: "home", href: "#" },
+        { value: "buscar", label: "Buscar", icon: "magnifying-glass", href: "#" },
+        { value: "perfil", label: "Perfil", icon: "user", href: "#" },
+      ],
+    }),
+  SiteFooter: () =>
+    el(
+      "SiteFooter",
+      {
+        label: "Pie del sitio",
+        columns: [
+          {
+            title: "Empresa",
+            links: [
+              { label: "Quiénes somos", href: "#" },
+              { label: "Contacto", href: "#" },
+            ],
+          },
+          {
+            title: "Ayuda",
+            links: [
+              { label: "Preguntas frecuentes", href: "#" },
+              { label: "Escríbenos", href: "#" },
+            ],
+          },
+        ],
+        bottomLinks: [{ label: "Privacidad", href: "#" }],
+      },
+      undefined,
+      { brand: "Tu marca", tagline: "Qué haces, en una línea.", legal: "© Tu marca" },
+    ),
+  SkipLink: () => el("SkipLink", {}, "Saltar al contenido"),
 };
+/** Con qué se llena cada zona; si no la admite o no está aquí, una sección vacía o un botón. */
+const ZONES: Record<string, string> = {
+  sidebar: "Sidebar",
+  "DocsLayout.sidebar": "NavList",
+  "Sidebar.footer": "SidebarItem",
+  titlebar: "TitleBar",
+  rail: "Rail",
+  inspector: "SidePanel",
+  header: "PageHeader",
+  nav: "NavList",
+  folders: "NavList",
+  tabs: "Tabs",
+  leading: "IconButton",
+  brand: "InlineText",
+};
+export function zoneNode(parent: string, { slot, rule }: Zone): PageNode | undefined {
+  const types = [ZONES[`${parent}.${slot}`] ?? ZONES[slot], rule.types?.[0], "Section", "Button"];
+  const block = types.map((type) => (type ? blockOf(type) : undefined)).find((b) => b && accepts(rule, b));
+  if (block?.type === "Section") return el("Section");
+  if (block?.type === "IconButton") return action("Menú", "bars-3");
+  return block && freshNode(block);
+}
+/** Lo que hay que cambiar en el bloque para que esa zona se vea. */
+const NEEDS: Record<string, Record<string, JsonValue>> = {
+  "AuthLayout.media": { variant: "split" },
+  "ChatLayout.details": { detailsOpen: true },
+  "SettingsLayout.saveBar": { dirty: true },
+};
+export const zoneNeeds = (parent: string, slot: string) => NEEDS[`${parent}.${slot}`];
+
 export const freshNode = (block: CatalogBlock): PageNode | undefined => FRESH[block.type]?.() ?? block.presets.find((p) => p.node)?.node;
 
 const columns = (count: number, min: number) =>
@@ -217,16 +492,9 @@ export const STRUCTURES: Starter[] = [
   { id: "row", columns: 6, title: "Fila", node: section(el("Inline", { gap: 4 })) },
 ];
 
-const h = (level: number, text: string, style?: ElementNode["style"]) => ({
-  ...el("Heading", { level }, text),
-  ...(style ? { style } : {}),
-});
-const p = (text: string, style?: ElementNode["style"]) => ({ ...el("Paragraph", {}, text), ...(style ? { style } : {}) });
 const muted = { color: "fg-muted" };
 const button = (text: string, variant = "primary") => el("Button", { variant, size: "lg" }, text);
 const link = (text: string, href = "#") => el("Link", { href, variant: "subtle" }, text);
-const card = (title: string, body: string, icon?: string) =>
-  el("Card", {}, [el("CardHeader", icon ? { icon } : {}, undefined, { title }), p(body)]);
 const grid = (min: number, ...kids: PageNode[]) => el("Grid", { min, gap: 6 }, kids);
 const titled = (title: string, content: PageNode) => section(el("Stack", { gap: 8 }, [h(2, title), content]));
 const plan = (name: string, price: string, points: string[], variant: string, badge?: string) =>

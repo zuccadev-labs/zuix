@@ -13,6 +13,7 @@ import {
   type PageDocument,
   type PageNode,
   pathTo,
+  type SlotRule,
   slotOf,
   slotsOf,
 } from "@zuccadev-labs/zuix-zui/editor";
@@ -93,6 +94,23 @@ function besides(doc: PageDocument, at: Location & { slot: string }, block: Cata
   return accepts(at.slot === CHILDREN ? spec?.children : spec?.slots[at.slot], block) && parentAllows(block, parent.type);
 }
 
+/** Si el hueco es una zona que se llena de bloques (una barra lateral, unas acciones) y no un texto. */
+const isZone = (rule: SlotRule | undefined) => Boolean(rule && (rule.accepts?.includes("flow") || !rule.text));
+
+export interface Zone {
+  slot: string;
+  label: string;
+  rule: SlotRule;
+}
+/** Las zonas de un bloque que aún no tienen nada: no ocupan sitio en la página, así que se añaden desde el panel. */
+export function emptyZones(node: ElementNode): Zone[] {
+  const spec = blockOf(node.type);
+  if (spec?.html !== "template") return [];
+  return Object.entries(spec.slots).flatMap(([slot, rule]) =>
+    isZone(rule) && !slotOf(node, slot).length ? [{ slot, label: SLOTS[slot] ?? slot, rule }] : [],
+  );
+}
+
 /** Si soltar o insertar sobre `parent` mete el bloque dentro. Un título admite un botón, pero no es lo que se quiere al soltarlo encima. */
 export function holds(parent: string, block: CatalogBlock): boolean {
   const rule = blockOf(parent)?.children;
@@ -100,8 +118,11 @@ export function holds(parent: string, block: CatalogBlock): boolean {
 }
 
 /** Dónde insertar: dentro del elegido si lo admite; si no, detrás del antecesor más cercano que lo permita; si no, al final. */
-export function insertionPoint(doc: PageDocument, selected: string | null, block: CatalogBlock): Location {
+export function insertionPoint(doc: PageDocument, selected: string | null, block: CatalogBlock, slot?: string): Location {
   const node = selected ? findNode(doc, selected) : null;
+  // Con una zona vacía pulsada, ahí.
+  if (slot && node && !isText(node) && accepts(blockOf(node.type)?.slots[slot], block) && parentAllows(block, node.type))
+    return { parent: node.id, slot, index: slotOf(node, slot).length };
   if (node && !isText(node) && holds(node.type, block)) return { parent: node.id, slot: CHILDREN, index: slotOf(node).length };
   let id = selected;
   while (id) {
@@ -155,6 +176,26 @@ export const SLOTS: Record<string, string> = {
   completed: "Al terminar",
   trigger: "Botón",
   lead: "Entradilla",
+  sidebar: "Barra lateral",
+  inspector: "Panel de detalles",
+  rail: "Barra de iconos",
+  titlebar: "Barra de título",
+  nav: "Navegación",
+  filters: "Filtros",
+  tabs: "Pestañas",
+  list: "Lista",
+  reader: "Mensaje abierto",
+  folders: "Carpetas",
+  details: "Detalles",
+  brand: "Marca",
+  tagline: "Lema",
+  legal: "Aviso legal",
+  leading: "Al principio",
+  icon: "Icono",
+  menu: "Menú",
+  content: "Lo que flota",
+  windowControls: "Controles de la ventana",
+  saveBar: "Barra de guardar",
   breadcrumb: "Migas de pan",
 };
 
@@ -171,12 +212,17 @@ export function structure(list: readonly PageNode[], slot: string = CHILDREN): S
       .toSorted(([a], [b]) => Number(NAMES.has(b)) - Number(NAMES.has(a)))
       .flatMap(([, kids]) => kids)
       .find((kid) => isText(kid));
+    // Una entrada de menú lleva su texto en `label`.
+    const name = blockOf(node.type)?.props.required?.includes("label") ? node.props?.label : undefined;
+    const shown = text && isText(text) ? text.text.trim() : typeof name === "string" ? name : "";
     const children = slots.flatMap(([name, kids]) => structure(kids, name));
-    const label = prefix + titleOf(node.type);
+    const own = titleOf(node.type);
+    // «Barra lateral: Barra lateral» no dice más que «Barra lateral».
+    const label = prefix === `${own}: ` ? own : prefix + own;
     return [
       {
         id: node.id,
-        label: text && isText(text) && text.text.trim() ? `${label} «${short(text.text.trim())}»` : label,
+        label: shown ? `${label} «${short(shown)}»` : label,
         icon: iconOf(node.type),
         ...(children.length ? { children } : {}),
       },
@@ -236,6 +282,8 @@ export interface Drop {
 export interface DropQuery {
   /** Bloque bajo el puntero, o `null` fuera de todos. */
   over: string | null;
+  /** Zona de `over` en la que está el puntero, si se distingue: el sitio libre bajo la barra lateral es de ella. */
+  slot?: string;
   block: CatalogBlock;
   x: number;
   y: number;
@@ -290,6 +338,11 @@ export function dropTarget(doc: PageDocument, q: DropQuery): Drop | null {
     const box = q.boxOf(id);
     const edge = box ? Math.min(EDGE, box.height / 4) : 0;
     const onEdge = box !== null && (q.y < box.y + edge || q.y > box.y + box.height - edge);
+    const rule = id === q.over && q.slot && !isText(node) ? blockOf(node.type)?.slots[q.slot] : undefined;
+    if (q.slot && !isText(node) && isZone(rule) && accepts(rule, q.block) && parentAllows(q.block, node.type) && !(onEdge && beside)) {
+      const list = slotOf(node, q.slot);
+      if (list.length < (rule?.max ?? Number.POSITIVE_INFINITY)) return among(list, { parent: id, slot: q.slot }, q);
+    }
     if (!isText(node) && holds(node.type, q.block) && !(onEdge && beside)) return among(slotOf(node), { parent: id, slot: CHILDREN }, q);
     if (beside) {
       const list = at.parent === null ? doc.body : slotOf(findNode(doc, at.parent) as ElementNode, at.slot);

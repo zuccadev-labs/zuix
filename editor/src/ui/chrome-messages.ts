@@ -17,8 +17,8 @@ export type FromCanvas =
   /** Abrir las estructuras: delante de ese bloque, o al final. */
   | { t: "add"; before?: string }
   | { t: "templates" }
-  /** Un contenedor vacío: enseñar los bloques para llenarlo. */
-  | { t: "fill"; id: string }
+  /** Un contenedor vacío, o una de sus zonas: enseñar los bloques para llenarlo. */
+  | { t: "fill"; id: string; slot?: string }
   | { t: "key"; key: string; ctrl: boolean; shift: boolean }
   | { t: "colors"; values: Record<string, string> }
   | { t: "ready" };

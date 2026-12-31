@@ -69,6 +69,14 @@ PaneLayout|Ventanas|square-2-stack
 TabStrip|Pestañas de trabajo|folder
 TitleBar|Barra de título|minus
 Page|Página|document
+ShellToggle|Botón de panel|bars-3
+SidebarSection|Grupo de entradas|queue-list
+SidebarItem|Entrada|link
+SidebarTrigger|Plegar la barra lateral|chevron-double-left
+RailItem|Botón del rail|plus-circle
+Rail|Barra de iconos|ellipsis-vertical
+Pane|Panel dividido|window
+PaneHeader|Cabecera de panel|bars-2
 Float|Elemento flotante|cloud
 FloatingPanel|Ventana flotante|square-2-stack
 SkipLink|Saltar al contenido|forward
@@ -348,6 +356,60 @@ export const PROP_LABELS: Record<string, string> = {
   items: "Elementos",
   "Breadcrumb.items": "Niveles",
   "Menu.items": "Entradas",
+  "Navbar.items": "Entradas",
+  "NavigationMenu.items": "Entradas",
+  "BottomNavigation.items": "Destinos",
+  "BottomNavigation.value": "Destino actual",
+  "BottomNavigation.labels": "Texto de los destinos",
+  "SiteFooter.columns": "Columnas de enlaces",
+  "Shell.height": "Alto",
+  "SidebarItem.label": "Texto",
+  "RailItem.label": "Texto",
+  "SidebarItem.active": "Es la página actual",
+  "RailItem.active": "Es la sección actual",
+  "SidebarSection.count": "Cuántos hay",
+  "SkipLink.target": "Ancla del contenido",
+  "Float.offset": "Cuánto sale de la esquina",
+  panel: "Qué panel mueve",
+  collapseOnScroll: "Se pliega al bajar",
+  collapseDistance: "En cuántos píxeles se pliega",
+  mainAs: "Etiqueta HTML",
+  view: "Qué se ve primero",
+  detailsOpen: "Con los detalles",
+  navLabel: "Nombre de la navegación",
+  asideLabel: "Nombre del lateral",
+  toc: "Índice",
+  nav: "Apartados",
+  previous: "Página anterior",
+  next: "Página siguiente",
+  foldersLabel: "Nombre de las carpetas",
+  listLabel: "Nombre de la lista",
+  readerLabel: "Nombre del mensaje",
+  menuLabel: "Nombre del menú",
+  closeLabel: "Nombre del botón de cierre",
+  actionsLabel: "Nombre de las acciones",
+  focused: "Es el panel en uso",
+  dirty: "Hay cambios sin guardar",
+  dirtyLabel: "Aviso de cambios sin guardar",
+  sidebarLabel: "Nombre de la barra lateral",
+  sidebarWidth: "Ancho de la barra lateral",
+  inspectorLabel: "Nombre del panel de detalles",
+  inspectorWidth: "Ancho del panel de detalles",
+  resizable: "Se puede ensanchar a mano",
+  sidebarBreakpoint: "La barra lateral se guarda por debajo de",
+  inspectorBreakpoint: "Los detalles se guardan por debajo de",
+  railBreakpoint: "La barra de iconos se guarda por debajo de",
+  skipLinkLabel: "Enlace para saltar al contenido",
+  closeOverlayLabel: "Nombre de cerrar un panel",
+  padded: "Con relleno",
+  grow: "Ocupa el alto que sobre",
+  controls: "Ancla de la barra lateral",
+  shortcut: "Con Ctrl+B",
+  social: "Redes y contacto",
+  bottomLinks: "Enlaces del aviso legal",
+  direction: "Dirección",
+  defaultSizes: "Reparto",
+  dividerLabel: "Nombre del separador",
 };
 
 /** En una ficha de datos algunas palabras significan otra cosa que en un bloque suelto. */
@@ -453,6 +515,13 @@ export const DATA_LABELS: Record<string, string> = {
   yLabel: "Título del eje vertical",
   zone: "Con zona",
   zones: "Zonas",
+  links: "Enlaces",
+  badgeLabel: "Lo que se lee del aviso",
+  conversation: "Conversación",
+  onThisPage: "En esta página",
+  pager: "Páginas",
+  toc: "Índice",
+  nav: "Navegación",
   from: "Desde",
   levels: "Tramos",
   encoding: "Se distingue por",
@@ -787,6 +856,24 @@ export const DATA_LABELS: Record<string, string> = {
 
 export const VALUE_LABELS: Record<string, string> = {
   true: "Sí",
+  sidebar: "Barra lateral",
+  inspector: "Panel de detalles",
+  viewport: "El de la pantalla",
+  container: "El del contenedor",
+  small: "Pequeña",
+  large: "Grande",
+  centered: "Centrado",
+  always: "Siempre",
+  static: "En su sitio",
+  conversation: "Conversación",
+  reader: "Mensaje",
+  dock: "Muelle",
+  minimal: "Mínimo",
+  column: "Una sobre otra",
+  "top-center": "Arriba en el centro",
+  "middle-start": "En medio al principio",
+  "middle-end": "En medio al final",
+  "bottom-center": "Abajo en el centro",
   single: "Una",
   scroll: "Desplazar",
   false: "No",

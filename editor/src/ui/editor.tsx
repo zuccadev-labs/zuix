@@ -48,6 +48,7 @@ import {
 import { NO_COLOR } from "./accent";
 import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { Inspector, type InspectorTab, type Send } from "./inspector";
+import "./locales";
 import { blockOf, catalog, dropLocation, iconOf, insertionPoint, palette, structure, type StructureNode, titleOf } from "./model";
 import { Elements, History, Library, type LibraryTab, type PageMeta, PageSettings } from "./panels";
 import { freshNode } from "./starters";
@@ -149,6 +150,8 @@ function Editor() {
   const [collapsed, setCollapsed] = useState<string[]>([]);
   const [colors, setColors] = useState<Record<string, string>>({});
   const [view, setView] = useState<PanelView>("elements");
+  /** Zona vacía que se pulsó en la página: lo siguiente que se elija va ahí. */
+  const filling = useRef<{ id: string; slot: string } | null>(null);
   const [tab, setTab] = useState<InspectorTab>("content");
   const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(null);
   const [library, setLibrary] = useState<{ tab: LibraryTab; before?: string } | null>(null);
@@ -324,8 +327,10 @@ function Editor() {
     if (!(await send("insert", { node: copy, at }))) return;
     reveal(copy.id);
   };
-  const insert = (block: CatalogBlock, at: Location = insertionPoint(doc, selected, block)) => {
+  const zoneOf = filling.current?.id === selected ? filling.current?.slot : undefined;
+  const insert = (block: CatalogBlock, at: Location = insertionPoint(doc, selected, block, zoneOf)) => {
     const node = freshNode(block);
+    filling.current = null;
     if (node) void insertNode(node, at);
   };
   const pickStarter = (node: ElementNode) => {
@@ -454,6 +459,7 @@ function Editor() {
       case "templates":
         return setLibrary({ tab: "templates" });
       case "fill":
+        filling.current = message.slot ? { id: message.id, slot: message.slot } : null;
         select(message.id);
         // Elegir abre sus ajustes; de un contenedor vacío lo que se quiere es llenarlo.
         return void setTimeout(() => show("elements"), 50);
@@ -712,6 +718,7 @@ function Editor() {
                   send={send}
                   nextId={nextId}
                   onPreset={changePreset}
+                  onInsert={insertNode}
                 />
               ) : view === "page" ? (
                 <PageSettings

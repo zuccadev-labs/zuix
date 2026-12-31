@@ -5,7 +5,14 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
-import { createDocument, idGenerator, type PageDocument, validateDocument, withNewIds } from "../../zui/src/editor/index.ts";
+import {
+  createDocument,
+  type ElementNode,
+  idGenerator,
+  type PageDocument,
+  validateDocument,
+  withNewIds,
+} from "../../zui/src/editor/index.ts";
 import { readPage, savePage } from "../../editor/src/page-file.ts";
 import { serve } from "../../editor/src/server.ts";
 import {
@@ -14,6 +21,7 @@ import {
   catalog,
   dropLocation,
   dropTarget,
+  emptyZones,
   insertionPoint,
   palette,
   staysPut,
@@ -22,7 +30,7 @@ import {
 } from "../../editor/src/ui/model.ts";
 import { namedBlocks } from "../../editor/src/ui/names.ts";
 import { NO_COLOR, withAccent } from "../../editor/src/ui/accent.ts";
-import { freshNode, STRUCTURES, TEMPLATES } from "../../editor/src/ui/starters.ts";
+import { freshNode, STRUCTURES, TEMPLATES, zoneNeeds, zoneNode } from "../../editor/src/ui/starters.ts";
 import { follow, opened, record } from "../../editor/src/ui/timeline.ts";
 
 const dir = mkdtempSync(join(tmpdir(), "zuix-editor-"));
@@ -228,6 +236,61 @@ describe("lógica de la interfaz", () => {
         id,
       );
     }
+  });
+});
+
+describe("zonas de un layout", () => {
+  it("cada zona vacía se llena con algo que admite, y deja de estar en la lista", () => {
+    let seen = 0;
+    for (const { blocks } of palette())
+      for (const b of blocks) {
+        const node = freshNode(b) as ElementNode;
+        if (b.parents || b.html !== "template") continue;
+        for (const zone of emptyZones(node)) {
+          const fill = zoneNode(b.type, zone);
+          assert.ok(fill, `${b.type}.${zone.slot}`);
+          const full = {
+            ...node,
+            props: { ...node.props, ...zoneNeeds(b.type, zone.slot) },
+            slots: { ...node.slots, [zone.slot]: [fill] },
+          };
+          const { errors } = validateDocument(page(withNewIds(full, idGenerator("x"))), catalog);
+          assert.deepEqual(
+            errors.filter((e) => !e.code.startsWith("a11y.")).map((e) => e.message),
+            [],
+            `${b.type}.${zone.slot}`,
+          );
+          assert.ok(!emptyZones(full).some((z) => z.slot === zone.slot));
+          seen++;
+        }
+      }
+    assert.ok(seen > 20);
+  });
+
+  it("lo que se suelta o se inserta en una zona se queda en ella", () => {
+    const shell = {
+      id: "shell",
+      type: "Shell",
+      children: [{ id: "main", type: "Paragraph", children: [text("m", "Main")] }],
+      slots: { sidebar: [{ id: "nav", type: "Divider" }] },
+    };
+    const box = { x: 0, y: 0, width: 800, height: 600 };
+    const boxes: Record<string, Box> = {
+      "": box,
+      shell: box,
+      nav: { ...box, width: 200, height: 40 },
+      main: { ...box, x: 220, width: 580, height: 40 },
+    };
+    const drop = (slot: string | undefined, type = "Paragraph") =>
+      dropTarget(page(shell), { over: "shell", slot, block: blockOf(type) as never, x: 60, y: 400, boxOf: (id) => boxes[id ?? ""] ?? null })
+        ?.at;
+    assert.deepEqual(drop("sidebar"), { parent: "shell", slot: "sidebar", index: 1 });
+    assert.deepEqual(drop("inspector"), { parent: "shell", slot: "inspector", index: 0 });
+    assert.equal(drop(undefined)?.slot, "children");
+    // Una entrada de la barra lateral no va suelta en el Shell, esté donde esté el puntero.
+    assert.equal(drop("sidebar", "SidebarItem"), undefined);
+    const at = (slot?: string) => insertionPoint(page(shell), "shell", blockOf("Paragraph") as never, slot);
+    assert.deepEqual([at("rail").slot, at().slot], ["rail", "children"]);
   });
 });
 
