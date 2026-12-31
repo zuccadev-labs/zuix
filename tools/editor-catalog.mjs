@@ -21,6 +21,10 @@ import { fileURLToPath } from "node:url";
 import { createEngine } from "../tokens/src/engine.mjs";
 import { extractUses, parseRules } from "../tokens/src/pairs.mjs";
 
+// Una zona que ningún ejemplo escribe. widgetPresets quita las props que no cambian el resultado, y una `timeZone` igual
+// a la del equipo no lo cambia: el catálogo salía distinto en cada máquina.
+process.env.TZ = "Pacific/Kiritimati";
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const verbose = process.argv.includes("--verbose");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
