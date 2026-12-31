@@ -466,18 +466,29 @@ function StyleControls({ node, keys, colors, send }: { node: ElementNode; keys: 
 }
 
 function TextSection({ node, send, nextId }: { node: ElementNode; send: Send; nextId: () => string }) {
+  // El nodo pedido para cada hueco vacío, hasta que el lienzo lo devuelve: la segunda letra cambia ese y no crea otro.
+  const asked = useRef<Record<string, string>>({});
+  const list = textFields(node);
+  useEffect(() => {
+    for (const field of list) if (field.id) delete asked.current[field.slot];
+  });
+  const create = async (slot: string, text: string) => {
+    const id = nextId();
+    asked.current[slot] = id;
+    if (!(await send("insert", { node: { id, type: "#text", text }, at: { parent: node.id, slot, index: 0 } }))) delete asked.current[slot];
+  };
   // Un campo vacío pasa a nodo con la primera letra: su posición, y no el id, mantiene el foco al crearlo.
-  return textFields(node).map((field, i) => (
+  return list.map((field, i) => (
     // biome-ignore lint/suspicious/noArrayIndexKey: ver arriba.
     <Field key={`${field.slot}-${i}`} label={SLOT_LABELS[field.slot] ?? field.slot}>
       <TextControl
         multiline
         value={field.text}
-        onCommit={(text) =>
-          field.id
-            ? send("update", { id: field.id, text })
-            : text && send("insert", { node: { id: nextId(), type: "#text", text }, at: { parent: node.id, slot: field.slot, index: 0 } })
-        }
+        onCommit={(text) => {
+          const id = field.id ?? asked.current[field.slot];
+          if (id) void send("update", { id, text });
+          else if (text) void create(field.slot, text);
+        }}
       />
     </Field>
   ));
@@ -583,6 +594,9 @@ export interface InspectorProps {
 }
 
 export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, send, nextId, onPreset, onInsert }: InspectorProps) {
+  // Lo que ya se cambió y el lienzo aún no ha devuelto. Un campo de una lista manda la lista entera: sin esto, el siguiente
+  // saldría de la de antes y borraría lo recién escrito.
+  const [sent, setSent] = useState<Record<string, { value: JsonValue | null }>>({});
   const node = findNode(doc, id);
   if (!node) return null;
   if (isText(node))
@@ -601,7 +615,19 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   const ficha = BUILTIN_BLOCKS.some((b) => b.type === node.type && b.widget);
   // Una página guardada con un ejemplo enseña lo que ese ejemplo trae.
   const from = ficha && node.preset ? block.presets.find((p) => p.id === node.preset)?.node : undefined;
-  const values = { ...(from && !isText(from) ? from.props : {}), ...node.props };
+  const values: Record<string, JsonValue | undefined> = { ...(from && !isText(from) ? from.props : {}), ...node.props };
+  for (const [name, { value }] of Object.entries(sent)) values[name] = value ?? undefined;
+  const commit = async (name: string, value: JsonValue | null) => {
+    const mine = { value };
+    setSent((all) => ({ ...all, [name]: mine }));
+    await send("update", { id, props: { [name]: value } });
+    // Contestado, o rechazado: vuelve a mandar el documento, salvo que haya otro cambio en camino.
+    setSent((all) => {
+      if (all[name] !== mine) return all;
+      const { [name]: _, ...rest } = all;
+      return rest;
+    });
+  };
   const presets = block.presets.filter((p) => p.node);
   const texts = fixed ? [] : textFields(node);
   const fields = (list: typeof props) =>
@@ -612,7 +638,7 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
         schema={schema}
         names={variantNames(block, name)}
         value={values[name]}
-        onCommit={(value) => send("update", { id, props: { [name]: value } })}
+        onCommit={(value) => void commit(name, value)}
       />
     ));
   const look = props.filter(([name]) => LOOK.has(name));

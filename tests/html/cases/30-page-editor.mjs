@@ -412,6 +412,44 @@ export default async function ({ page, test, ok }) {
       write(PAGE.body);
       await until("la página de antes", () => node("cta").isVisible());
     });
+    await test("editor de páginas: dos cambios seguidos no se pisan aunque el lienzo tarde en contestar", async () => {
+      write([
+        PAGE.body[0],
+        { id: "bars", type: "BarList", props: { label: "Top", items: [{ label: "A", value: 1 }] } },
+        { id: "empty", type: "Button" },
+      ]);
+      await until("la lista en el lienzo", () => node("bars").isVisible());
+      await node("bars").click();
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+      const list = editor.getByRole("group", { name: "Elementos" });
+      await list.getByRole("button", { name: "A", exact: true }).click();
+      // Todo lo que el editor pide al lienzo llega tarde, y en su orden.
+      await editor.evaluate(() => {
+        const post = MessagePort.prototype.postMessage;
+        MessagePort.prototype.postMessage = function (...args) {
+          setTimeout(() => post.apply(this, args), 600);
+        };
+        window.answerAtOnce = () => {
+          MessagePort.prototype.postMessage = post;
+        };
+      });
+      try {
+        await list.getByRole("textbox", { name: "Etiqueta", exact: true }).fill("Alpha");
+        await list.getByRole("spinbutton", { name: "Valor", exact: true }).fill("30");
+        await until("los dos cambios en el archivo", () => JSON.stringify(read()[1].props.items[0]) === '{"label":"Alpha","value":30}');
+        // Un texto vacío pasa a nodo con la primera letra: la segunda no crea otro.
+        await editor.getByRole("treeitem", { name: "Botón" }).click();
+        const field = editor.getByRole("textbox", { name: "Texto", exact: true });
+        await field.pressSequentially("Go now", { delay: 20 });
+        await until("el texto en el archivo", () => read()[2].children?.at(-1).text === "Go now");
+        ok(read()[2].children.length === 1, `el texto se repartió en ${read()[2].children.length} nodos`);
+      } finally {
+        await editor.evaluate(() => window.answerAtOnce());
+      }
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: cada pestaña y cada sección lleva sus bloques, y editar dentro no la cierra", async () => {
       const panel = (id, name, ...children) => ({ id, type: "TabPanel", slots: { label: [text(`${id}-t`, name)] }, children });
       const para = (id, value) => ({ id, type: "Paragraph", children: [text(`${id}-t`, value)] });
