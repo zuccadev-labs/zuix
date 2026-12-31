@@ -17,6 +17,8 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
    copia las props de uno de sus presets y cambia los datos. No escribas `data-z-props`: lo pone zuix.
    En `Tabs` y `Accordion` cada sección es un hijo (`TabPanel` con su nombre en `slots.label`, `AccordionItem` con su título en
    `slots.title`) y dentro van los bloques que quieras. `"open": true` marca la que empieza abierta.
+   `Stepper` lleva igual un `StepperStep` por paso. En un formulario, cada control va dentro de un `Field` con su etiqueta en
+   `slots.label`; lo obligatorio y el error se escriben en el `Field`, y el botón que envía lleva `"type": "submit"`.
 7. **No conviertas un `.tsx` en página** ni al revés si no te lo piden. El editor no toca componentes existentes.
 8. **«Este bloque» es el elegido en el editor.** Si la persona dice «este» o «el seleccionado», ejecuta `selection` antes
    de preguntar cuál es.

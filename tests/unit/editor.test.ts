@@ -197,7 +197,9 @@ describe("catálogo", () => {
       for (const p of b.presets) {
         if (!p.node) continue;
         const node = b.parents ? { id: "wrap", type: b.parents[0] as string, children: [p.node] } : p.node;
-        assert.ok(validateDocument(doc([node]), catalog).valid, `${b.type}/${p.id}`);
+        // Los avisos sobre el padre no son del ejemplo: aquí va vacío de nombre.
+        const wrong = validateDocument(doc([node]), catalog).errors.filter((e) => e.nodeId !== "wrap");
+        assert.deepEqual(wrong, [], `${b.type}/${p.id}`);
         if (b.html !== "none") assert.ok(toHTML(doc([node]), { catalog }).length > 0);
         n++;
       }
@@ -504,7 +506,7 @@ describe("DOM y React", () => {
   // Las fichas las compara en un navegador tests/html/cases/37-editor-widgets: happy-dom no trata igual los SVG.
   test("toDOM da el mismo marcado que toHTML", () => {
     for (const b of catalog.blocks.filter((x) => x.html === "template" && !x.parents && !WIDGET_BLOCKS.some((w) => w.type === x.type))) {
-      for (const p of b.presets) {
+      for (const p of b.presets.filter((x) => x.node)) {
         const d = doc([p.node as PageNode]);
         const frag = toDOM(d, document, { catalog });
         const div = document.createElement("div");
@@ -522,9 +524,14 @@ describe("DOM y React", () => {
         .replace(/ ([a-z-]+)=""/g, " $1")
         .replace(/style="([^"]*)"/g, (_, x: string) => `style="${x.replace(/\s+|;$/g, "")}"`)
         .replace(/&#x27;/g, "'")
-        .replace(/&quot;/g, '"');
+        .replace(/&quot;/g, '"')
+        // El orden de los atributos y las mayúsculas de su nombre dan igual en HTML.
+        .replace(/<([a-z-]+) ([^>]*)>/g, (_, tag: string, attrs: string) => {
+          const list = attrs.match(/[\w-]+(="[^"]*")?/g) ?? [];
+          return `<${tag} ${list.map((attr) => attr.replace(/=""$/, "").replace(/^[\w-]+/, (name) => name.toLowerCase())).sort()}>`;
+        });
     for (const b of catalog.blocks.filter((x) => x.html === "template" && !x.parents)) {
-      for (const p of b.presets) {
+      for (const p of b.presets.filter((x) => x.node)) {
         const d = doc([p.node as PageNode]);
         // Una ficha va en un envoltorio sin caja, porque React no inserta marcado suelto.
         const html = renderToStaticMarkup(toReact(d, { catalog })).replace(/^<div class="z-editor-preset"[^>]*>(.*)<\/div>$/s, "$1");
@@ -536,7 +543,7 @@ describe("DOM y React", () => {
     const html = renderToStaticMarkup(toReact(d, { catalog, components: zui as unknown as Record<string, unknown> }));
     assert.match(html, /class="z-btn z-btn--primary"/);
     assert.match(html, /margin:var\(--z-space-2\)/);
-    assert.throws(() => toReact(doc([{ id: "r", type: "NavLink" }]), { catalog }), /sin componente/);
+    assert.throws(() => toReact(doc([{ id: "r", type: "ItemGroup" }]), { catalog }), /sin componente/);
     void React;
   });
 });

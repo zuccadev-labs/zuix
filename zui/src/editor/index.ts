@@ -47,6 +47,7 @@ export {
   accepts,
   presetProps,
   safeUrl,
+  withAttrs,
   type BlockSpec,
   type HtmlOptions,
   type RenderContext,

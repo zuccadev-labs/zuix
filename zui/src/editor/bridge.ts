@@ -11,6 +11,7 @@
 // su padre con un origen admitido).
 
 import { createUndoStack } from "../core/undo";
+import { setStep } from "../dom/content";
 import { selectTab, setAccordionOpen } from "../dom/core";
 import { setCollapsibleOpen } from "../dom/navigation";
 import { BUILTIN_BLOCKS, WIDGET_BLOCKS } from "./blocks";
@@ -107,15 +108,21 @@ export function nodeIdAt(target: EventTarget | null): string | null {
   const own = el?.closest?.("[data-z-node]") ?? null;
   const tab = el?.closest?.(".z-tabs__tab[aria-controls]");
   const panel = tab && !tab.contains(own) ? tab.ownerDocument.getElementById(tab.getAttribute("aria-controls") as string) : null;
-  return (panel?.hasAttribute("data-z-node") ? panel : own)?.getAttribute("data-z-node") ?? null;
+  // Con contenido en los pasos, el bloque es el panel y en la lista solo está su nombre.
+  const label = el?.closest?.(".z-stepper-panels .z-stepper__step")?.querySelector(".z-stepper__label[id]");
+  const step = label?.closest(".z-stepper-panels")?.querySelector(`[aria-labelledby="${CSS.escape(label.id)}"]`);
+  return (step?.hasAttribute("data-z-node") ? step : panel?.hasAttribute("data-z-node") ? panel : own)?.getAttribute("data-z-node") ?? null;
 }
 
-/** Abre las pestañas, secciones y plegables que tapan un elemento (y él mismo, si es una pieza de esas). */
+/** Abre las pestañas, pasos, secciones y plegables que tapan un elemento (y él mismo, si es una pieza de esas). */
 function reveal(el: Element): void {
   for (let at: Element | null = el; at; at = at.parentElement) {
     const part = at as HTMLElement;
     if (part.matches(".z-tabs__panel[hidden]")) selectTab(part.closest(".z-tabs") as Element, part.dataset.value ?? part.id);
-    else if (part.matches('.z-accordion__item[data-state="closed"]')) setAccordionOpen(part, true, false);
+    else if (part.matches(".z-stepper__panel[hidden]")) {
+      const panels = [...(part.parentElement as Element).children];
+      setStep(part.closest(".z-stepper-panels") as HTMLElement, panels.indexOf(part));
+    } else if (part.matches('.z-accordion__item[data-state="closed"]')) setAccordionOpen(part, true, false);
     else if (part.matches('.z-collapsible[data-state="closed"]')) setCollapsibleOpen(part, true);
   }
 }
@@ -155,7 +162,8 @@ export function createCanvas(o: CanvasOptions): Canvas {
   const paintSelection = (show = false) => {
     const sel = selected ? view.elementOf(selected) : null;
     if (selected && !findNode(document, selected)) selected = null;
-    if (sel && show) reveal(sel);
+    // Un paso no es un botón: pulsar su nombre lo elige, y abrirlo toca al lienzo.
+    if (sel && (show || sel.matches(".z-stepper__panel"))) reveal(sel);
     overlay.show("select", sel, typeOf(selected));
     overlay.show("hover", hovered && hovered !== selected ? view.elementOf(hovered) : null, typeOf(hovered));
   };

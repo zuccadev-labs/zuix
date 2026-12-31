@@ -116,7 +116,7 @@ for (const dir of ["zui/src/core", "zui/src/components"])
   for (const f of readdirSync(join(root, dir), { recursive: true }).sort())
     if (/\.tsx?$/.test(f)) declarations(readFileSync(join(root, dir, f), "utf8"), decls);
 const ELEMENT_PROPS = new Set(["className", "id", "style", "ref", "children"]);
-const initialOf = (name) => `default${name[0].toUpperCase()}${name.slice(1)}`;
+const initialOf = (name) => `default${name.slice(0, 1).toUpperCase()}${name.slice(1)}`;
 // `name` es el del campo del formulario; el `defaultName` de la firma es otra cosa.
 const isControlled = (name, names) => name !== "name" && names.has(name) && names.has(initialOf(name));
 const untyped = (s) =>
@@ -251,8 +251,18 @@ function convert(value, state) {
   const spec = specs.get(name);
   if (!spec) throw new NotConvertible(`${name} no tiene serialización propia`);
   const node = { id: state.id(), type: name };
-  for (const [k, v] of Object.entries(props)) {
-    if (k === "key") continue;
+  for (const [name_, v] of Object.entries(props)) {
+    if (name_ === "key") continue;
+    // En una página, lo que el ejemplo controla con su estado es el valor de partida.
+    const start = initialOf(name_ === "value" || name_ === "checked" ? name_ : "");
+    let k = name_ === "aria-label" ? "ariaLabel" : name_;
+    if (start in spec.props) {
+      if (v === STUB) {
+        state.dropped = true;
+        continue;
+      }
+      k = start;
+    }
     if (spec.slots?.[k]) {
       const list = convert(v, state);
       if (list.length) node.slots = { ...node.slots, [k]: list };
@@ -354,6 +364,7 @@ function blockFrom({ type, pkg, manifest, spec }) {
   const html = spec ? "template" : contract ? "preset" : "none";
   let properties = {};
   let required;
+  required = spec?.required;
   if (spec?.widget) ({ properties, required } = widgetProps(manifest, spec.props));
   else if (spec) {
     for (const [name, s] of Object.entries(spec.props)) {
@@ -479,6 +490,21 @@ function defaultPreset(block, used) {
   if (block.type === "IconButton") node.props = { icon: "plus", label: "Add" };
   if (block.type === "Image") node.props = { src: "", alt: "" };
   return { id: uniq(used, "default"), title: "Default", node };
+}
+
+/** Los ids derivados (`<campo>-label`) con el número de orden de su raíz: React y el documento les dan otro nombre. */
+function sameIds(html) {
+  const roots = new Map();
+  return html.replace(/ (id|for|aria-(?:labelledby|describedby|controls))="([^"]*)"/g, (_all, name, value) => {
+    const ids = value.split(" ").map((id) => {
+      const [, root, part] = /^(.+)-(control|label|hint|error|input|toggle-hint|strength)$/.exec(id) ?? [];
+      if (!part) return id;
+      const own = /^(toggle-hint|strength|input)$/.test(part) ? "own" : root;
+      if (!roots.has(own)) roots.set(own, own === "own" ? "own" : roots.size);
+      return `#${roots.get(own)}-${part}`;
+    });
+    return ` ${name}="${ids.join(" ")}"`;
+  });
 }
 
 /** Cuenta un ejemplo igual al contrato o anota dónde se separan. */
@@ -621,7 +647,8 @@ for (const block of blocks) {
           errors.push(`${block.type} · "${ex.title}": ${error.message}`);
           continue;
         }
-        compare(`${block.type} · "${ex.title}"`, normalize(html), normalize(contract.html));
+        // Cada campo enlaza con su etiqueta y sus textos por id; aquí importa a quién apunta, no cómo se llama.
+        compare(`${block.type} · "${ex.title}"`, sameIds(normalize(html)), sameIds(normalize(contract.html)));
       }
     }
     if (mine && nodes[0].type === block.type) block.presets.push({ id: uniq(used, slug(ex.title)), title: ex.title, node: nodes[0] });
@@ -643,7 +670,13 @@ for (const block of blocks) {
     const plain = (text) => normalize(text).replace(/ (id|aria-(?:labelledby|controls)|data-value)="[^"]*"/g, "");
     compare(`${block.type} · "${p.title}"`, plain(html), plain(contract.html));
   }
-  if (!block.presets.length) block.presets.push(defaultPreset(block, used));
+  if (!block.presets.some((p) => p.node)) block.presets.push(defaultPreset(block, used));
+  // Lo que antes se insertaba por su nombre sigue ahí con su marcado, sin ofrecerse en la paleta.
+  if (block._spec.wasPreset)
+    for (const ex of block._contract?.examples ?? []) {
+      const id = slug(ex.title);
+      if (!block.presets.some((p) => p.id === id)) block.presets.push({ id, title: ex.title, html: ex.html });
+    }
 }
 for (const b of blocks) if (b.html === "template" && b.package === "core") b.presets.push(defaultPreset(b, new Set()));
 // Un bloque del conector sin manifiesto entró dos veces por la rama de arriba: se queda un solo preset por defecto.
@@ -812,9 +845,11 @@ for (const b of catalog.blocks) {
     if (!p.node) return true;
     const node = b.parents ? { id: "preset-parent", type: b.parents[0], children: [p.node] } : p.node;
     const r = E.validateDocument({ format: "zuix.page", schemaVersion: 1, body: [node] }, catalog);
-    if (r.valid) return true;
-    if (p.id.startsWith("default")) for (const i of r.errors) errors.push(`${b.type} · preset "${p.id}": ${i.message}`);
-    else notes.push(`${b.type} · preset "${p.id}" descartado: ${r.errors[0].message}`);
+    // Los del padre que se pone solo para probar no cuentan.
+    const wrong = r.errors.filter((e) => e.nodeId !== "preset-parent");
+    if (!wrong.length) return true;
+    if (p.id.startsWith("default")) for (const i of wrong) errors.push(`${b.type} · preset "${p.id}": ${i.message}`);
+    else notes.push(`${b.type} · preset "${p.id}" descartado: ${wrong[0].message}`);
     return false;
   });
   if (!b.presets.length && b.html === "template") errors.push(`${b.type}: se queda sin presets`);

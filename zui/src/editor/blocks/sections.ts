@@ -5,10 +5,9 @@ import { type VEl, h } from "../../core/vnode";
 import type { BlockSpec, RenderContext, RenderPart } from "../render";
 import { oneOf } from "../render";
 import type { BlockPreset, ElementNode, JsonValue, PageNode } from "../types";
-import { BLOCK, FLOW, PHRASING_STATIC, bool, flag, icon, zicon } from "./shared";
+import { BLOCK, FLOW, PHRASING_STATIC, bool, flag, icon, s, zicon } from "./shared";
 
 const LEVELS = [2, 3, 4, 5, 6];
-const s = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 /** Sin padre, la pieza se pinta sola: es la única de su lista. */
 const siblings = ({ parent, ...self }: RenderContext): RenderPart[] => parent?.items ?? [self];
 /** Las que empiezan abiertas. */

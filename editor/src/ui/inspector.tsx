@@ -35,7 +35,7 @@ import {
   withNewIds,
 } from "@zuccadev-labs/zuix-zui/editor";
 import { copyOf, fieldsOf, isObject, listItems, newItem, objectOf, plainSchema, titleOfItem } from "./data";
-import { blockOf, catalog, textFields, titleOf } from "./model";
+import { SLOTS, blockOf, catalog, textFields, titleOf } from "./model";
 import { DATA_LABELS, PROP_LABELS, VALUE_LABELS } from "./names";
 import { freshNode } from "./starters";
 
@@ -59,17 +59,7 @@ const STYLE_LABELS: Record<string, string> = {
   maxWidth: "Ancho máximo",
   textAlign: "Alineación",
 };
-const SLOT_LABELS: Record<string, string> = {
-  children: "Texto",
-  title: "Título",
-  subtitle: "Subtítulo",
-  description: "Descripción",
-  eyebrow: "Antetítulo",
-  lead: "Entradilla",
-  header: "Cabecera",
-  footer: "Pie",
-  label: "Nombre",
-};
+const SLOT_LABELS: Record<string, string> = { ...SLOTS, children: "Texto" };
 
 /**
  * Campo de texto que envía mientras se escribe. El valor vuelve del lienzo con retraso: mientras el campo tiene el foco
@@ -566,6 +556,14 @@ const LOOK = new Set([
   "padding",
   "align",
   "justify",
+  "surface",
+  "glow",
+  "pattern",
+  "seed",
+  "animated",
+  "scrim",
+  "tint",
+  "mono",
 ]);
 
 export interface InspectorProps {
@@ -593,19 +591,21 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
 
   const block = blockOf(node.type);
   if (!block) return null;
-  const editable = block.html === "template";
+  // El ejemplo de una página antigua que no se escribe con bloques: sale entero, con su marcado.
+  const fixed = !node.children && !node.slots && block.presets.some((p) => p.id === node.preset && !p.node);
+  const editable = block.html === "template" && !fixed;
   const props = editable ? Object.entries(block.props.properties) : [];
   const ficha = BUILTIN_BLOCKS.some((b) => b.type === node.type && b.widget);
   // Una página guardada con un ejemplo enseña lo que ese ejemplo trae.
   const from = ficha && node.preset ? block.presets.find((p) => p.id === node.preset)?.node : undefined;
   const values = { ...(from && !isText(from) ? from.props : {}), ...node.props };
   const presets = block.presets.filter((p) => p.node);
-  const texts = textFields(node);
+  const texts = fixed ? [] : textFields(node);
   const fields = (list: typeof props) =>
     list.map(([name, schema]) => (
       <Control
         key={name}
-        label={ficha ? dataLabel(name) : (PROP_LABELS[name] ?? name)}
+        label={ficha ? dataLabel(name) : (PROP_LABELS[`${node.type}.${name}`] ?? PROP_LABELS[name] ?? dataLabel(name))}
         schema={schema}
         names={variantNames(block, name)}
         value={values[name]}
@@ -622,7 +622,7 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   const group = (value: string, title: string, content: ReactNode) => ({ value, title, content });
   // Un contenedor de una sola clase de piezas (pestañas, secciones, puntos de una lista) las añade desde aquí.
   const kinds = block.children?.accepts ? [] : (block.children?.types ?? []);
-  const piece = kinds.length === 1 ? blockOf(kinds[0] as string) : undefined;
+  const piece = kinds.length === 1 && !fixed ? blockOf(kinds[0] as string) : undefined;
   const addPiece = () => {
     const fresh = piece && freshNode(piece);
     if (fresh) void send("insert", { node: withNewIds(fresh, nextId), at: { parent: id, index: node.children?.length ?? 0 } });

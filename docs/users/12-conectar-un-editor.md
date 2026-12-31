@@ -54,8 +54,8 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 353 bloques: 122 se serializan desde sus props (los del conector, los de contenido de zui, los de
-maquetación de zout y las fichas de datos), 206 por preset y 25 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 354 bloques: 151 se serializan desde sus props (los del conector, los de contenido de zui, los de
+maquetación de zout y las fichas de datos), 180 por preset y 23 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Fichas de datos
@@ -118,11 +118,57 @@ propio: `TabPanel`, con el nombre de la pestaña en el hueco `label` (y una `Bad
 - Una página guardada con `"preset"` en uno de estos tres bloques sigue valiendo, y al cargarla en el lienzo pasa a llevar
   sus bloques.
 
+### Navegación y pasos
+
+- `Stepper` lleva un `StepperStep` por paso, con su nombre en `label`. Si alguno tiene hijos, los pasos enseñan su contenido
+  de uno en uno, con sus botones; si no, es solo la lista. `current` es el paso actual, desde 0.
+- `Pagination` recibe en `getHref` la dirección de cada página, con `{page}` en el sitio del número: `?page={page}`. Sin ella
+  pinta botones y emite `z:change`.
+- `Menu` lleva su botón en el hueco `trigger` (`Button` o `IconButton`) y las entradas en `items`. No escribas en el botón los
+  atributos que abren el menú: los pone zuix.
+- Con tus componentes en `toReact`, `Stepper` y `Pagination` salen igualmente como marcado: el componente espera que tu
+  aplicación guarde la página o el paso, y en una página no hay quien lo haga. Los mueve `zui/dom`.
+
+### Formularios
+
+Un control va dentro de un `Field`, que le da la etiqueta, la ayuda, el error y lo obligatorio, ya enlazados:
+
+```json
+{
+  "id": "signup",
+  "type": "Form",
+  "props": { "action": "/signup", "method": "post" },
+  "children": [
+    {
+      "id": "email",
+      "type": "Field",
+      "props": { "required": true, "validate": { "valueMissing": "Enter your email." } },
+      "slots": { "label": [{ "id": "email-label", "type": "#text", "text": "Email" }] },
+      "children": [{ "id": "email-input", "type": "Input", "props": { "type": "email", "name": "email" } }]
+    },
+    {
+      "id": "send",
+      "type": "Button",
+      "props": { "variant": "primary", "type": "submit" },
+      "children": [{ "id": "send-text", "type": "#text", "text": "Create account" }]
+    }
+  ]
+}
+```
+
+- `required` y `error` se escriben en el campo y el control los toma. Fuera de un `Field`, un control necesita `ariaLabel`.
+- El valor de partida va en `defaultValue` o `defaultChecked`: la persona lo cambia después.
+- El botón que envía lleva `type: "submit"`. Sin él, no hace nada.
+- `RadioGroup` lleva un `Radio` por opción, con su `value`.
+
+Algunos ejemplos no se escriben con bloques: un menú con submenús, un `Select` múltiple. Si una página
+antigua los usa con `"preset"`, salen con el marcado que tenían.
+
 ### Bloques del conector
 
 Además de los componentes, una página necesita títulos, párrafos e imágenes. El conector trae `Heading`,
 `Paragraph`, `InlineText` (`strong`, `em`, `code`, `kbd`, `mark`…), `Anchor`, `Image`, `List`, `ListItem`,
-`Quote`, `Section` (`section`, `header`, `main`, `nav`…), `Icon` y `AccordionItem`.
+`Quote`, `Section` (`section`, `header`, `main`, `nav`…), `Icon`, `AccordionItem` y `StepperStep`.
 
 ## El documento
 

@@ -14,11 +14,19 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Conector de editores: `Tabs`, `Accordion` y `Collapsible` llevan bloques dentro de cada sección. `TabPanel` se puede poner en
   una página y hay un bloque nuevo, `AccordionItem`. Las páginas guardadas con `preset` siguen valiendo. En el lienzo, elegir un
   bloque abre la sección en la que está. Nuevos `nodeIdAt` y, para bloques propios, `items` y `parent` en `RenderContext`.
+- Conector de editores: navegación, tarjetas, precios, avisos y formularios se montan por piezas y con sus props. Son 28 bloques:
+  `Breadcrumb`, `Stepper`, `NavList`, `Pagination`, `Menu`, `Banner`, `CardMedia`, `CardBanner`, `CategoryTile`, `FeatureCard`,
+  `OfferCard`, `ProductCard`, `PricingCard`, `PricingTable`, `Form`, `Field`, `Fieldset`, `Input`, `PasswordInput`, `Textarea`,
+  `NativeSelect`, `Select`, `Checkbox`, `RadioGroup`, `Radio`, `Switch` y dos que antes solo existían en React, `NavLink` y
+  `FieldGroup`. Bloque nuevo, `StepperStep`: un paso con los bloques que enseña. Las páginas guardadas con `preset` siguen valiendo.
+- Conector de editores: `Button` admite `type` y las variantes `tonal` y `glass`; `Card`, `surface`, `tone` y `glow`. Para bloques
+  propios, `toProps`, `markup`, `required` y `withAttrs`.
 - Modo DOM: `setAccordionOpen(section, open)` abre o cierra una sección de un acordeón.
 - Modo DOM: una pieza con `data-z-props` se monta con esa ficha.
 
 ### Corregido
 
+- `CardBanner` ya no tiñe con el color de la cinta la tarjeta que lleva dentro.
 - `renderToDOM` y `toDOM` crean los SVG en su espacio de nombres.
 - `ImageCropper` filtra la dirección de la imagen como los demás componentes: `javascript:` y otros esquemas no llegan a `src`.
 - Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
@@ -26,7 +34,6 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 ## [0.6.7] - 2026-12-30
 
 ### Corregido
-- `CardBanner` ya no tiñe con el color de la cinta la tarjeta que lleva dentro.
 
 - `connectCanvas` ya no pierde la conexión si el lienzo tarda en cargar. Con varios saludos acumulados, el editor se quedaba
   con el primer canal y el lienzo con el último, y nada de lo que se pedía recibía respuesta.

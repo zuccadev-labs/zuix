@@ -124,9 +124,10 @@ export interface StructureNode {
 const short = (text: string) => (text.length > 24 ? `${text.slice(0, 23)}…` : text);
 
 /** Huecos que dan nombre al bloque: van antes que su contenido. */
-const NAMES = new Set(["title", "label"]);
+const NAMES = new Set(["title", "label", "name", "legend", "message"]);
 
-const SLOTS: Record<string, string> = {
+/** Los huecos, como se leen en el panel y en la estructura. */
+export const SLOTS: Record<string, string> = {
   action: "Acción",
   actions: "Acciones",
   media: "Imagen",
@@ -135,6 +136,26 @@ const SLOTS: Record<string, string> = {
   footer: "Pie",
   badge: "Insignia",
   label: "Nombre",
+  name: "Nombre",
+  legend: "Título",
+  message: "Mensaje",
+  description: "Descripción",
+  subtitle: "Subtítulo",
+  eyebrow: "Antetítulo",
+  count: "Cifra",
+  cover: "Portada",
+  tags: "Fichas",
+  aside: "Dato destacado",
+  corner: "Esquina",
+  hint: "Ayuda",
+  error: "Error",
+  trailing: "Al final",
+  separator: "Separador",
+  heading: "Encabezado",
+  completed: "Al terminar",
+  trigger: "Botón",
+  lead: "Entradilla",
+  breadcrumb: "Migas de pan",
 };
 
 /**

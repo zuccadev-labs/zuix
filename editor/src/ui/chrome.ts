@@ -10,8 +10,16 @@ const COLOR_TOKENS = [
   ...new Set(["canvas", "accent", ...(catalog.style.color?.tokens ?? []), ...(catalog.style.background?.tokens ?? [])]),
 ];
 
-/** Donde van los bloques de una sección de acordeón y de un plegable. */
-const SECTION_BODY = ":scope > .z-accordion__content > .z-accordion__body, :scope > .z-collapsible__content";
+/** Donde van los bloques de un contenedor que además lleva título, etiqueta o cinta. */
+const SECTION_BODY = [
+  ".z-accordion__content > .z-accordion__body",
+  ".z-collapsible__content",
+  ".z-fieldset__body",
+  ".z-field__body",
+  ".z-card-banner__card",
+]
+  .map((body) => `:scope > ${body}`)
+  .join();
 
 type BoxKind = "hover" | "select";
 /** Aire entre un bloque y su barra, y entre la barra y el borde de la página. */
@@ -146,7 +154,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       // Una sección lleva su título en un hueco y lo que se llena es su cuerpo.
       const body = el.querySelector(SECTION_BODY) ?? (el.matches(".z-tabs__panel") ? el : null);
       const filled = body && node ? slotOf(node).length > 0 : Boolean(node && slotsOf(node).some(([, kids]) => kids.length));
-      (body ?? el).toggleAttribute("data-ze-empty", Boolean(node && rule?.accepts?.includes("flow") && !filled));
+      (body ?? el).toggleAttribute(
+        "data-ze-empty",
+        Boolean(node && rule?.accepts?.includes("flow") && !filled && !el.matches(".z-stepper__step")),
+      );
     }
     const image = container.querySelectorAll<HTMLImageElement>("img[data-z-node]");
     for (const el of image) el.toggleAttribute("data-ze-empty", !el.getAttribute("src"));
