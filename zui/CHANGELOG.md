@@ -26,6 +26,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 ## [0.6.7] - 2026-12-30
 
 ### Corregido
+- `CardBanner` ya no tiñe con el color de la cinta la tarjeta que lleva dentro.
 
 - `connectCanvas` ya no pierde la conexión si el lienzo tarda en cargar. Con varios saludos acumulados, el editor se quedaba
   con el primer canal y el lienzo con el último, y nada de lo que se pedía recibía respuesta.

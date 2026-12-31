@@ -894,9 +894,12 @@
   .z-card-banner[data-tone="danger"] {
     --z-banner-bg: var(--z-danger-solid);
   }
+  /* Las tarjetas son translúcidas: sin este fondo, el color de la cinta las teñía. */
   .z-card-banner__card {
     display: flex;
     flex-direction: column;
+    border-radius: var(--z-card-radius);
+    background: var(--z-surface-solid);
   }
   .z-card-banner__card > * {
     flex: 1;
