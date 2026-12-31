@@ -302,7 +302,13 @@ const decode = (s) =>
   );
 function normalize(html) {
   const out = [];
-  for (const token of html.replace(/<link rel="preload"[^>]*>/g, "").split(/(<[^>]+>)/)) {
+  // Un icono con clase propia sale en html.json ya dibujado; es el mismo `<z-icon>`.
+  const icons = html.replace(/<svg [^>]*data-icon="([^"]*)"[^>]*class="z-icon ([^"]+)"[^>]*>[\s\S]*?<\/svg>/g, (svg, name, own) => {
+    const size = /width="(\d+)"/.exec(svg)?.[1];
+    return `<z-icon name="${name}" size="${size}" class="${own}"></z-icon>`;
+  });
+  // `loading="lazy"` lo añade el conector a toda imagen.
+  for (const token of icons.replace(/<link rel="preload"[^>]*>| loading="lazy"/g, "").split(/(<[^>]+>)/)) {
     if (!token) continue;
     if (token.startsWith("</")) out.push(token.toLowerCase());
     else if (token.startsWith("<")) {
@@ -501,6 +507,7 @@ function defaultPreset(block, used) {
   for (const [name, rule] of Object.entries(block.slots))
     if (rule.required) node.slots = { ...node.slots, [name]: [{ id: id(), type: "#text", text: "Title" }] };
   if (block.type === "IconButton") node.props = { icon: "plus", label: "Add" };
+  if (block.type === "ShellToggle") node.props = { label: "Toggle navigation" };
   if (block.type === "Image") node.props = { src: "", alt: "" };
   return { id: uniq(used, "default"), title: "Default", node };
 }

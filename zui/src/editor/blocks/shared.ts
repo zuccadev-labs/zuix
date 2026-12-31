@@ -2,7 +2,8 @@
 
 import { type VEl, type VNode, h } from "../../core/vnode";
 import { safeUrl } from "../render";
-import type { ContentCategory, JsonSchema, JsonValue, SlotRule } from "../types";
+import { withNewIds } from "../tree";
+import type { BlockPreset, ContentCategory, ElementNode, JsonSchema, JsonValue, PageNode, SlotRule } from "../types";
 
 export const PHRASING: SlotRule = { accepts: ["phrasing"], text: true };
 export const PHRASING_STATIC: SlotRule = { accepts: ["phrasing"], rejects: ["interactive"], text: true };
@@ -95,3 +96,18 @@ export const titleLink = (href: unknown, title: VNode[]): VNode[] =>
 
 const CARD_TONES: unknown[] = ["accent", "info", "success", "warning", "danger", 1, 2, 3, 4, 5, 6, 7, 8];
 export const cardTone = (v: unknown) => (CARD_TONES.includes(v) ? String(v) : undefined);
+
+type Kids = string | PageNode[];
+const kids = (content: Kids): PageNode[] => (typeof content === "string" ? [{ id: "", type: "#text", text: content }] : content);
+/** Un nodo de un ejemplo de partida. Sus ids los pone `example`. */
+export const el = (type: string, props: Record<string, JsonValue> = {}, children?: Kids, slots?: Record<string, Kids>): ElementNode => ({
+  id: "",
+  type,
+  ...(Object.keys(props).length ? { props } : {}),
+  ...(children ? { children: kids(children) } : {}),
+  ...(slots ? { slots: Object.fromEntries(Object.entries(slots).map(([name, content]) => [name, kids(content)])) } : {}),
+});
+export const example = (id: string, title: string, node: ElementNode): BlockPreset => {
+  let n = 0;
+  return { id, title, node: withNewIds(node, () => `p${(n++).toString(36)}`) };
+};
