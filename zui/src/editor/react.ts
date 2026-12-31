@@ -7,7 +7,7 @@
 // Sin hooks ni manejadores: se puede llamar desde un Server Component.
 
 import { type ComponentType, Fragment, type ReactElement, type ReactNode, cloneElement, createElement, isValidElement } from "react";
-import type { VNode } from "../core/vnode";
+import type { VEl, VNode } from "../core/vnode";
 import { trustedHTML } from "../trusted";
 import { BUILTIN_BLOCKS } from "./blocks";
 import {
@@ -20,6 +20,7 @@ import {
   toTrees,
   treeHTML,
   decorate,
+  presetHtml,
   presetProps,
   partOf,
   type RenderPart,
@@ -44,9 +45,16 @@ const ATTR: Record<string, string> = {
   readonly: "readOnly",
   colspan: "colSpan",
   rowspan: "rowSpan",
+  autocomplete: "autoComplete",
+  autocapitalize: "autoCapitalize",
+  autocorrect: "autoCorrect",
+  spellcheck: "spellCheck",
+  minlength: "minLength",
+  maxlength: "maxLength",
+  novalidate: "noValidate",
 };
 
-const BOOLEAN = new Set(["hidden", "disabled"]);
+const BOOLEAN = new Set(["hidden", "disabled", "required", "checked", "selected", "novalidate"]);
 
 // El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
 // perdiera lo que zui/dom le puso.
@@ -70,8 +78,11 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
         node: child,
         item,
         parent,
-      } = (node as unknown as { p: { node: PageNode; item?: AdaptiveItemPlacement; parent?: RenderPart } }).p;
-      const out = one(child, ctx.blocks, ctx.o, parent);
+        attrs,
+      } = (node as unknown as { p: { node: PageNode; item?: AdaptiveItemPlacement; parent?: RenderPart; attrs?: Record<string, string> } })
+        .p;
+      const made = one(child, ctx.blocks, ctx.o, parent);
+      const out = attrs && isValidElement(made) ? cloneElement(made, attrs) : made;
       return item ? placeItem(out, item) : out;
     }
     if (node.slot === "html") {
@@ -98,12 +109,37 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
   for (const [k, v] of Object.entries(node.a ?? {})) {
     if (v === null || v === undefined || v === false) continue;
     // Un elemento personalizado (z-icon) recibe los atributos tal cual.
-    // `hidden` y `disabled` son booleanos para React: con "" los quitaría.
+    // Los de BOOLEAN son booleanos para React: con "" los quitaría.
     props[node.t.includes("-") ? k : (ATTR[k] ?? k)] = v === true && !BOOLEAN.has(k) ? "" : v;
   }
   if (node.s) props.style = { ...node.s };
-  const kids = (node.c ?? []).map((c, i) => toElement(c as VNode | RawHtml, i, ctx));
+  const kids = uncontrolled(node, props) ? [] : (node.c ?? []).map((c, i) => toElement(c as VNode | RawHtml, i, ctx));
   return createElement(node.t, props, ...(kids.length ? kids : []));
+}
+
+/**
+ * Un campo del documento lleva su valor inicial, y la persona lo cambia después. React lo quiere en `defaultValue` y
+ * `defaultChecked`; en `value`, lo dejaría fijo. Devuelve si el contenido ya va en una prop.
+ */
+function uncontrolled(node: VEl, props: Record<string, unknown>): boolean {
+  if (node.t === "option") delete props.selected;
+  if (node.t === "input") {
+    if (props.checked !== undefined) props.defaultChecked = props.checked;
+    delete props.checked;
+    if (props.value !== undefined && !["checkbox", "radio", "hidden"].includes(props.type as string)) {
+      props.defaultValue = props.value;
+      delete props.value;
+    }
+  }
+  if (node.t === "select") {
+    const options = (list: VEl["c"]): VEl[] =>
+      (list ?? []).flatMap((c) => (c && typeof c === "object" && "t" in c ? (c.t === "optgroup" ? options(c.c) : [c]) : []));
+    const chosen = options(node.c).find((option) => option.a?.selected);
+    if (chosen) props.defaultValue = chosen.a?.value;
+  }
+  if (node.t !== "textarea") return false;
+  if (node.c?.length) props.defaultValue = node.c.join("");
+  return true;
 }
 
 interface AdaptiveItemPlacement {
@@ -159,15 +195,25 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
     component &&
     (typeof component === "function" || typeof component === "object") &&
     block?.html !== "preset" &&
+    !spec?.markup &&
+    !presetHtml(node, o.catalog) &&
     block?.package !== "core"
   ) {
-    const props: Record<string, unknown> = { key: node.id, ...(spec?.widget ? presetProps(node, o.catalog) : node.props) };
+    const props: Record<string, unknown> = {
+      key: node.id,
+      ...(spec?.widget ? presetProps(node, o.catalog) : (spec?.toProps?.(node.props ?? {}, node.id) ?? node.props)),
+    };
     // Las props de un documento no llevan guiones.
     if (props.ariaLabel !== undefined) {
       props["aria-label"] = props.ariaLabel;
       delete props.ariaLabel;
     }
-    for (const [name, list] of Object.entries(node.slots ?? {})) props[name] = createElement(Fragment, null, ...nodes(list, blocks, o));
+    // Un hueco de una sola pieza la recibe tal cual: `trigger` de un menú le añade sus atributos.
+    for (const [name, list] of Object.entries(node.slots ?? {}))
+      props[name] =
+        spec?.slots?.[name]?.max === 1 && list.length === 1
+          ? nodes(list, blocks, o)[0]
+          : createElement(Fragment, null, ...nodes(list, blocks, o));
     const style = styleOf(node.style, o.catalog?.style);
     if (Object.keys(style).length) props.style = style;
     adaptiveProps(node, props);
@@ -197,7 +243,7 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
         : nodes(kids, blocks, o);
     return createElement(component, props, ...(children.length ? children : []));
   }
-  if (!spec || spec.widget) {
+  if (!spec || spec.widget || presetHtml(node, o.catalog)) {
     if (!spec && block?.html !== "preset")
       throw new RenderError(`${node.type} «${node.id}»: sin componente en \`components\` ni marcado propio`, node.id);
     // Una ficha sale como un bloque de marcado: quien la mueve es zui/dom, y React no debe tocar lo de dentro.
@@ -212,6 +258,7 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
     ...part,
     children: hole(slotOf(node), part),
     parent,
+    lang: o.lang,
     text: slotOf(node)
       .map((c) => (isText(c) ? c.text : ""))
       .join(""),

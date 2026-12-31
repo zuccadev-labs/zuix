@@ -28,6 +28,30 @@ const section = (...kids: PageNode[]): ElementNode => ({
 const tab = (label: string, body?: string) => el("TabPanel", {}, body ? [el("Paragraph", {}, body)] : undefined, { label });
 const item = (title: string, body?: string, props: Record<string, JsonValue> = {}) =>
   el("AccordionItem", props, body ? [el("Paragraph", {}, body)] : undefined, { title });
+const step = (label: string, body?: string) => el("StepperStep", {}, body ? [el("Paragraph", {}, body)] : undefined, { label });
+const navLink = (label: string, icon?: string, active = false) =>
+  el("NavLink", { href: "#", ...(icon ? { icon } : {}), ...(active ? { active } : {}) }, label);
+const field = (label: string, input: ElementNode, props: Record<string, JsonValue> = {}) => el("Field", props, [input], { label });
+const eur = (amount: number, more: Record<string, JsonValue> = {}) => ({ amount, currency: "EUR", locale: "es", ...more });
+const priced = (name: string, amount: number, features: string[], featured = false) =>
+  el(
+    "PricingCard",
+    {
+      price: eur(amount, { period: "/ mes" }),
+      features: features.map((label) => ({ label })),
+      ...(featured ? { featured, tone: "info" } : {}),
+    },
+    undefined,
+    {
+      name,
+      ...(featured ? { badge: "El más elegido" } : {}),
+      action: [el("Button", featured ? { variant: "primary" } : {}, `Elegir ${name}`)],
+    },
+  );
+const CHOICES = [
+  { value: "one", label: "Primera opción" },
+  { value: "two", label: "Segunda opción" },
+];
 /** Con qué llega un bloque básico: el ejemplo del catálogo es de una aplicación en inglés. */
 const FRESH: Record<string, () => PageNode> = {
   Heading: () => el("Heading", { level: 2 }, "Escribe aquí el título"),
@@ -55,6 +79,124 @@ const FRESH: Record<string, () => PageNode> = {
     el("Collapsible", {}, [el("Paragraph", {}, "Lo que se ve al abrirlo: texto, imágenes o cualquier otro bloque.")], {
       title: "Más detalles",
     }),
+  Breadcrumb: () =>
+    el("Breadcrumb", { items: [{ label: "Inicio", href: "/" }, { label: "Servicios", href: "/servicios" }, { label: "Esta página" }] }),
+  Stepper: () =>
+    el("Stepper", { navLabels: { previous: "Anterior", next: "Siguiente", finish: "Terminar" } }, [
+      step("Tus datos", "Lo que se ve en el primer paso."),
+      step("Elige", "Lo que se ve en el segundo."),
+      step("Confirma", "Lo que se ve en el último."),
+    ]),
+  StepperStep: () => step("Otro paso", "Lo que se ve en este paso."),
+  NavList: () =>
+    el("NavList", { label: "Secciones" }, [
+      navLink("Inicio", "home", true),
+      navLink("Servicios", "folder"),
+      navLink("Contacto", "envelope"),
+    ]),
+  NavLink: () => navLink("Otro enlace"),
+  Pagination: () => el("Pagination", { pageCount: 5, getHref: "?page={page}" }),
+  Menu: () =>
+    el(
+      "Menu",
+      {
+        items: [
+          { label: "Editar", icon: "pencil" },
+          { label: "Compartir", icon: "share" },
+          { type: "separator" },
+          { label: "Borrar", icon: "trash", danger: true },
+        ],
+      },
+      undefined,
+      {
+        trigger: [el("Button", {}, "Acciones")],
+      },
+    ),
+  Banner: () =>
+    el("Banner", { tone: "accent", dismissible: true, dismissLabel: "Cerrar" }, "Cuenta aquí la novedad en una frase.", {
+      title: "Novedad.",
+      action: [el("Link", { href: "#" }, "Ver más")],
+    }),
+  CardMedia: () => el("CardMedia", {}, [el("Icon", { name: "photo", size: 32 })]),
+  CardBanner: () =>
+    el(
+      "CardBanner",
+      { icon: "clock", position: "top" },
+      [el("Card", {}, [el("CardHeader", {}, undefined, { title: "Título de la tarjeta" }), el("Paragraph", {}, "Escribe aquí el texto.")])],
+      {
+        message: "Disponible ahora",
+      },
+    ),
+  CategoryTile: () => el("CategoryTile", { href: "#", icon: "folder" }, undefined, { title: "Categoría", count: "24" }),
+  FeatureCard: () =>
+    el("FeatureCard", { seed: 3, tone: "info" }, undefined, {
+      title: "Una característica",
+      description: "Explica en una frase qué consigue la persona.",
+    }),
+  OfferCard: () =>
+    el("OfferCard", { avatar: { name: "Tu Nombre" }, meta: [{ icon: "map-pin", label: "Tu ciudad" }] }, undefined, {
+      title: "Lo que ofreces",
+      aside: "20 €/hora",
+      description: "Cuenta en dos líneas en qué consiste.",
+      actions: [el("Button", { variant: "primary" }, "Contactar")],
+    }),
+  ProductCard: () =>
+    el("ProductCard", { layout: "inset", price: eur(49) }, undefined, {
+      title: "Nombre del producto",
+      subtitle: "Color, talla o lo que lo distingue.",
+      media: [el("Icon", { name: "photo", size: 32 })],
+      action: [el("Button", { variant: "primary" }, "Comprar")],
+    }),
+  PricingCard: () => priced("Otro plan", 19, ["Lo que incluye", "Otra ventaja"]),
+  PricingTable: () =>
+    el("PricingTable", { label: "Planes", seed: 11 }, [
+      priced("Básico", 9, ["Un proyecto", "Ayuda por correo"]),
+      priced("Profesional", 29, ["Proyectos sin límite", "Ayuda en el día"], true),
+    ]),
+  Form: () =>
+    el("Form", { method: "post", ariaLabel: "Contacto" }, [
+      field("Nombre", el("Input", { name: "name", autoComplete: "name" }), {
+        required: true,
+        validate: { valueMissing: "Escribe tu nombre." },
+      }),
+      field("Correo", el("Input", { type: "email", name: "email", autoComplete: "email" }), {
+        required: true,
+        validate: { valueMissing: "Escribe tu correo.", typeMismatch: "Escribe el correo completo: nombre@ejemplo.com." },
+      }),
+      field("Mensaje", el("Textarea", { name: "message", rows: 4 })),
+      el("Button", { variant: "primary", type: "submit" }, "Enviar"),
+    ]),
+  Field: () => field("Nombre del campo", el("Input", { name: "field" })),
+  Fieldset: () =>
+    el("Fieldset", { variant: "card" }, [field("Calle", el("Input", { name: "street" })), field("Ciudad", el("Input", { name: "city" }))], {
+      legend: "Dirección",
+    }),
+  FieldGroup: () =>
+    el("FieldGroup", { orientation: "horizontal" }, [
+      field("Nombre", el("Input", { name: "name" })),
+      field("Apellidos", el("Input", { name: "surname" })),
+    ]),
+  Input: () => el("Input", { placeholder: "Escribe aquí", ariaLabel: "Campo de texto" }),
+  PasswordInput: () =>
+    el("PasswordInput", {
+      name: "password",
+      ariaLabel: "Contraseña",
+      toggleLabel: "Mostrar la contraseña",
+      toggleHint: "La enseña en la pantalla",
+    }),
+  Textarea: () => el("Textarea", { placeholder: "Escribe aquí", ariaLabel: "Texto largo" }),
+  NativeSelect: () => el("NativeSelect", { placeholder: "Elige una opción", ariaLabel: "Opciones", options: CHOICES }),
+  Select: () => el("Select", { placeholder: "Elige una opción", ariaLabel: "Opciones", options: CHOICES }),
+  Checkbox: () => el("Checkbox", {}, "Acepto las condiciones"),
+  RadioGroup: () =>
+    el(
+      "RadioGroup",
+      { name: "choice", defaultValue: "one", ariaLabel: "Opciones" },
+      CHOICES.map(({ value, label }) => el("Radio", { value }, label)),
+    ),
+  // Sin valor, se envía el id del bloque: dos opciones nuevas no se marcan a la vez.
+  Radio: () => el("Radio", {}, "Otra opción"),
+  Switch: () => el("Switch", {}, "Recibir novedades"),
 };
 export const freshNode = (block: CatalogBlock): PageNode | undefined => FRESH[block.type]?.() ?? block.presets.find((p) => p.node)?.node;
 

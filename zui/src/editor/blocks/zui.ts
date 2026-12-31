@@ -5,7 +5,7 @@
 import { h } from "../../core/vnode";
 import type { BlockSpec } from "../render";
 import { oneOf, safeUrl } from "../render";
-import { BLOCK, CONTROL, FLOW, INLINE, PHRASING, PHRASING_STATIC, flag, zicon } from "./shared";
+import { BLOCK, CONTROL, FLOW, INLINE, PHRASING, PHRASING_STATIC, RATIO, cardTone, enumOf, flag, ratioOf, s, zicon } from "./shared";
 
 const BUTTON_ICON = { xs: 12, sm: 14, md: 16, lg: 18, xl: 20 } as const;
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -20,7 +20,6 @@ const TONE_ICON: Record<string, string> = {
 };
 const PADDING = ["none", "sm", "md", "lg"] as const;
 const LEVEL = [2, 3, 4] as const;
-const s = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 export const ZUI_BLOCKS: BlockSpec[] = [
   {
@@ -29,7 +28,15 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     icon: "cursor-arrow-rays",
     categories: CONTROL,
     children: PHRASING_STATIC,
-    props: { variant: true, size: true, icon: true, iconRight: true, loading: true, fullWidth: true },
+    props: {
+      variant: true,
+      size: true,
+      icon: true,
+      iconRight: true,
+      loading: true,
+      fullWidth: true,
+      type: enumOf(["button", "submit", "reset"], "button", "Qué hace en un formulario: nada, enviarlo o vaciarlo."),
+    },
     a11y: [{ rule: "name", props: [], text: true, message: "un botón necesita texto" }],
     render: ({ props, children }) => {
       const size = oneOf(props.size, SIZES, "md");
@@ -37,8 +44,8 @@ export const ZUI_BLOCKS: BlockSpec[] = [
       return h(
         "button",
         {
-          type: "button",
-          class: `z-btn z-btn--${oneOf(props.variant, ["primary", "secondary", "outline", "ghost", "link", "danger"], "secondary")}`,
+          type: oneOf(props.type, ["button", "submit", "reset"], "button"),
+          class: `z-btn z-btn--${oneOf(props.variant, ["primary", "secondary", "tonal", "outline", "ghost", "link", "danger", "glass"], "secondary")}`,
           "data-size": size,
           "data-block": flag(props.fullWidth),
           "data-loading": flag(loading),
@@ -72,7 +79,7 @@ export const ZUI_BLOCKS: BlockSpec[] = [
           type: "button",
           title: label,
           "aria-label": label,
-          class: `z-btn z-btn--icon z-btn--${oneOf(props.variant, ["primary", "secondary", "outline", "ghost", "danger"], "ghost")}`,
+          class: `z-btn z-btn--icon z-btn--${oneOf(props.variant, ["primary", "secondary", "tonal", "outline", "ghost", "danger", "glass"], "ghost")}`,
           "data-size": size,
           "data-active": flag(props.active),
           "data-loading": flag(loading),
@@ -242,12 +249,15 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     categories: BLOCK,
     layout: true,
     children: FLOW,
-    props: { variant: true, padding: true },
+    props: { variant: true, padding: true, surface: true, tone: true, glow: true },
     render: ({ props, children }) =>
       h(
         "div",
         {
-          class: "z-card",
+          class: props.surface === "glass" ? "z-card z-liquid" : "z-card",
+          "data-surface": oneOf(props.surface, ["elevated", "glass", "tinted", "neon", "metal"], "") || undefined,
+          "data-tone": cardTone(props.tone),
+          "data-glow": flag(props.glow),
           "data-variant": oneOf(props.variant, ["elevated", "outlined", "filled"], "elevated"),
           "data-padding": oneOf(props.padding, PADDING, "md"),
         },
@@ -341,23 +351,8 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     icon: "rectangle-group",
     categories: BLOCK,
     children: { accepts: ["phrasing"], max: 1 },
-    props: {
-      ratio: {
-        anyOf: [
-          { type: "number", exclusiveMinimum: 0 },
-          { type: "string", pattern: "^\\s*\\d+(\\.\\d+)?\\s*(/\\s*\\d+(\\.\\d+)?\\s*)?$" },
-        ],
-        default: "16 / 9",
-        "x-control": "text",
-        description: "Proporción: un número (1.5) o «ancho / alto» (16 / 9).",
-      },
-    },
-    render: ({ props, children }) => {
-      const r = props.ratio;
-      const ratio =
-        typeof r === "number" && Number.isFinite(r) && r > 0 ? String(r) : typeof r === "string" && /^[\d.\s/]+$/.test(r) ? r : "16 / 9";
-      return h("div", { class: "z-aspect", s: { "--z-aspect": ratio } }, ...children);
-    },
+    props: { ratio: RATIO },
+    render: ({ props, children }) => h("div", { class: "z-aspect", s: { "--z-aspect": ratioOf(props.ratio) } }, ...children),
   },
   {
     type: "Spinner",

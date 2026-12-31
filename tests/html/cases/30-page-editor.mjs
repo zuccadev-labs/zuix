@@ -451,6 +451,60 @@ export default async function ({ page, test, ok }) {
       await until("la página de antes", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: pasos, formularios y menús se escriben por piezas", async () => {
+      const para = (id, value) => ({ id, type: "Paragraph", children: [text(`${id}-t`, value)] });
+      const step = (id, name) => ({
+        id,
+        type: "StepperStep",
+        slots: { label: [text(`${id}-l`, name)] },
+        children: [para(`${id}-p`, `Body ${name}`)],
+      });
+      write([
+        { id: "steps", type: "Stepper", children: [step("one", "One"), step("two", "Two")] },
+        {
+          id: "form",
+          type: "Form",
+          children: [
+            { id: "email", type: "Field", slots: { label: [text("email-l", "Email")] }, children: [{ id: "input", type: "Input" }] },
+          ],
+        },
+        {
+          id: "menu",
+          type: "Menu",
+          props: { items: [{ label: "Edit" }, { label: "Share" }] },
+          slots: { trigger: [{ id: "open", type: "Button", children: [text("open-t", "Actions")] }] },
+        },
+        { id: "old", type: "Select", preset: "varias-con-tope" },
+      ]);
+      const field = (name) => editor.getByRole("textbox", { name, exact: true });
+      await until("los pasos", () => node("one-p").isVisible());
+      // Pulsar el nombre de un paso lo abre y elige ese paso, no la lista.
+      await canvas().getByText("Two", { exact: true }).click();
+      await until("el segundo abierto", () => node("two-p").isVisible());
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+      await until("su nombre en el panel", async () => (await field("Nombre").inputValue()) === "Two");
+      await field("Nombre").fill("Payment");
+      await until("el nombre en el archivo", () => read()[0].children[1].slots.label[0].text === "Payment");
+      await until("sigue abierto", () => node("two-p").isVisible());
+      // Un control: lo obligatorio se dice en el campo y llega a los dos.
+      await node("input").click();
+      await until("el control en el panel", () => field("Texto de ejemplo").isVisible());
+      await field("Texto de ejemplo").fill("you@example.com");
+      await until(
+        "el ejemplo en el lienzo",
+        async () => (await node("input").locator("input").getAttribute("placeholder")) === "you@example.com",
+      );
+      await canvas().getByText("Email", { exact: true }).click();
+      await editor.getByRole("switch", { name: "Obligatorio" }).click();
+      await until("obligatorio en el archivo", () => read()[1].children[0].props?.required === true);
+      ok((await node("input").locator("input").getAttribute("required")) !== null, "el control no se entera de que es obligatorio");
+      // El ejemplo de una página de antes que no se escribe con bloques sigue como estaba.
+      await until("el ejemplo antiguo", () => node("old").isVisible());
+      ok(read()[3].preset === "varias-con-tope", "perdió su ejemplo");
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);

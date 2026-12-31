@@ -13,7 +13,7 @@ import {
   templateProblems,
 } from "./adaptive";
 import { BUILTIN_BLOCKS, WIDGET_BLOCKS } from "./blocks";
-import { accepts, presetProps, registry, unfoldPreset } from "./render";
+import { accepts, presetHtml, presetProps, registry, unfoldPreset } from "./render";
 import { CHILDREN, mapTree, slotsOf, textOf, walk } from "./tree";
 import { type Catalog, type CatalogBlock, DOCUMENT_SCHEMA_VERSION, type JsonSchema, type PageNode, isText } from "./types";
 
@@ -173,8 +173,11 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
       if (r?.max !== undefined && kids.length > r.max)
         add("nesting.max", `${name(node, path)}: «${slot}» admite como mucho ${r.max}`, where);
     }
+    // El ejemplo entero, con su marcado: no hay nada que mirar dentro.
+    const fixed = presetHtml(node, catalog) !== undefined;
     for (const [slot, r] of Object.entries(block.slots)) {
-      if (r.required && !(node.slots?.[slot]?.length ?? 0)) add("nesting.required", `${name(node, path)}: falta «${slot}»`, where);
+      if (!fixed && r.required && !(node.slots?.[slot]?.length ?? 0))
+        add("nesting.required", `${name(node, path)}: falta «${slot}»`, where);
     }
 
     // Props.
@@ -187,7 +190,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
         );
       if (node.props && Object.keys(node.props).length)
         add("prop.read-only", `${name(node, path)}: sus props no se editan, salen del preset`, where);
-    } else {
+    } else if (!fixed) {
       const widget = WIDGET_BLOCKS.some((b) => b.type === node.type);
       if (widget && node.preset && !block.presets.some((p) => p.id === node.preset))
         add("node.preset", `${name(node, path)}: el preset «${node.preset}» no está en el catálogo`, where);
@@ -272,7 +275,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
       }
     }
     // Accesibilidad.
-    for (const rule of block.a11y) {
+    for (const rule of fixed ? [] : block.a11y) {
       if (rule.rule === "name") {
         const named =
           rule.props.some((p) => typeof node.props?.[p] === "string" && String(node.props[p]).trim()) || (rule.text && textOf(node).trim());

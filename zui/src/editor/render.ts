@@ -29,6 +29,8 @@ import { adaptiveAttributes } from "./adaptive";
 export interface RenderPart {
   /** Id del nodo (para ids derivados estables). */
   id: string;
+  /** Tipo del bloque: un control sabe así que está dentro de un campo. */
+  type: string;
   /** Props del nodo con los valores por defecto del bloque aplicados. */
   props: Record<string, JsonValue>;
   /** Un hueco con nombre ya convertido (lista vacía si no hay). */
@@ -71,6 +73,17 @@ export interface BlockSpec {
    * `x-control`, rangos o patrones). Las props que no aparecen no se editan ni se serializan.
    */
   props: Record<string, JsonSchema | true>;
+  /** Props sin las que el bloque no se entiende. */
+  required?: string[];
+  /**
+   * El componente de React espera que la aplicación guarde su estado (`page` y `onPageChange`). En una página no hay quien lo
+   * haga: `toReact` pinta su marcado y lo mueve zui/dom.
+   */
+  markup?: boolean;
+  /** Las props del documento como las recibe el componente de React, si no son las mismas. */
+  toProps?(props: Record<string, JsonValue>, id: string): Record<string, JsonValue>;
+  /** Hasta la 0.6.7 se insertaba con `preset`. Sus ejemplos que no se escriben con bloques conservan el marcado. */
+  wasPreset?: boolean;
   render(ctx: RenderContext): VEl;
   /**
    * Pieza de `core/` que pinta el bloque desde su ficha de datos: recibe las props tal como están en el nodo (la pieza pone
@@ -217,6 +230,19 @@ export function unfoldPreset(node: PageNode, blocks: Map<string, BlockSpec>, cat
   return { ...copy, ...own, props: { ...copy.props, ...own.props } };
 }
 
+/** Marcado del ejemplo del que salió un bloque guardado con `preset`, si no se puede escribir con bloques. */
+export function presetHtml(node: ElementNode, catalog?: Catalog): string | undefined {
+  if (!node.preset || node.children || node.slots) return undefined;
+  return catalog?.blocks.find((b) => b.type === node.type)?.presets.find((p) => p.id === node.preset && !p.node)?.html;
+}
+
+/** Añade atributos a un hijo ya convertido: el botón de un menú dice qué abre. */
+export function withAttrs(node: VNode, attrs: Record<string, string>): VNode {
+  if (!node || typeof node !== "object") return node;
+  if (!("slot" in node)) return { ...node, a: { ...node.a, ...attrs } };
+  return (node.slot as string) === "react" ? { ...node, p: { ...node.p, attrs } } : node;
+}
+
 /** Lo que `render` recibe de un nodo, sin sus hijos convertidos. `convert` pasa a árbol la lista de un hueco. */
 export function partOf(
   node: ElementNode,
@@ -227,6 +253,7 @@ export function partOf(
   const spec = blocks.get(node.type);
   return {
     id: node.id,
+    type: node.type,
     props: spec ? propsOf(spec, node, catalog) : (node.props ?? {}),
     slot: (name) => convert(slotOf(node, name)),
     has: (name) => slotOf(node, name).length > 0,
@@ -259,6 +286,8 @@ function toTree(given: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions,
   if (isText(node)) return node.text;
   const spec = blocks.get(node.type);
   const block = o.catalog?.blocks.find((b) => b.type === node.type);
+  const fixed = spec && presetHtml(node, o.catalog);
+  if (fixed) return { slot: "html", html: fixed, id: node.id };
   // Un catálogo anterior a las fichas tiene el marcado del preset, y no sus props.
   if (!spec || (spec.widget && block?.html === "preset")) {
     if (block?.html === "preset") {

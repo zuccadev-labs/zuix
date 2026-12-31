@@ -1,7 +1,8 @@
 // Piezas comunes de las funciones de bloque: reglas de hueco, categorías e iconos como `<z-icon>`.
 
-import type { VEl } from "../../core/vnode";
-import type { ContentCategory, JsonSchema, SlotRule } from "../types";
+import { type VEl, type VNode, h } from "../../core/vnode";
+import { safeUrl } from "../render";
+import type { ContentCategory, JsonSchema, JsonValue, SlotRule } from "../types";
 
 export const PHRASING: SlotRule = { accepts: ["phrasing"], text: true };
 export const PHRASING_STATIC: SlotRule = { accepts: ["phrasing"], rejects: ["interactive"], text: true };
@@ -52,3 +53,45 @@ export const icon = (description?: string): JsonSchema => ({
 });
 
 export const SPACE = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20];
+
+/** Texto de una prop, o `undefined` si falta o está vacía. */
+export const s = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+
+type Row = Record<string, JsonValue>;
+/** Las filas de una lista de datos. Lo que no sea un objeto se salta: el documento puede venir sin validar. */
+export const rows = (v: unknown): Row[] => (Array.isArray(v) ? v.filter((x) => x && typeof x === "object" && !Array.isArray(x)) : []);
+export const record = (v: unknown): Row => (v && typeof v === "object" && !Array.isArray(v) ? (v as Row) : {});
+
+/** Lista de objetos: el panel edita cada uno con sus campos. */
+export const listOf = (properties: Record<string, JsonSchema>, required: string[], description?: string): JsonSchema => ({
+  type: "array",
+  items: { type: "object", additionalProperties: false, properties, required },
+  "x-control": "json",
+  ...(description ? { description } : {}),
+});
+
+export const link = (description = "Destino."): JsonSchema => ({
+  type: "string",
+  format: "uri-reference",
+  "x-control": "link",
+  description,
+});
+
+export const RATIO: JsonSchema = {
+  anyOf: [
+    { type: "number", exclusiveMinimum: 0 },
+    { type: "string", pattern: "^\\s*\\d+(\\.\\d+)?\\s*(/\\s*\\d+(\\.\\d+)?\\s*)?$" },
+  ],
+  default: "16 / 9",
+  "x-control": "text",
+  description: "Proporción: un número (1.5) o «ancho / alto» (16 / 9).",
+};
+export const ratioOf = (r: unknown, fallback = "16 / 9") =>
+  typeof r === "number" && Number.isFinite(r) && r > 0 ? String(r) : typeof r === "string" && /^[\d.\s/]+$/.test(r) ? r : fallback;
+
+/** El título de una tarjeta: con destino, un enlace que la cubre entera. */
+export const titleLink = (href: unknown, title: VNode[]): VNode[] =>
+  s(href) ? [h("a", { class: "z-card__link", href: safeUrl(href) }, ...title)] : title;
+
+const CARD_TONES: unknown[] = ["accent", "info", "success", "warning", "danger", 1, 2, 3, 4, 5, 6, 7, 8];
+export const cardTone = (v: unknown) => (CARD_TONES.includes(v) ? String(v) : undefined);
