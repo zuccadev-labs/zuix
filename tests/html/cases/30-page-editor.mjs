@@ -412,6 +412,45 @@ export default async function ({ page, test, ok }) {
       write(PAGE.body);
       await until("la página de antes", () => node("cta").isVisible());
     });
+    await test("editor de páginas: cada pestaña y cada sección lleva sus bloques, y editar dentro no la cierra", async () => {
+      const panel = (id, name, ...children) => ({ id, type: "TabPanel", slots: { label: [text(`${id}-t`, name)] }, children });
+      const para = (id, value) => ({ id, type: "Paragraph", children: [text(`${id}-t`, value)] });
+      write([
+        { id: "tabs", type: "Tabs", children: [panel("one", "One", para("p1", "First")), panel("two", "Two", para("p2", "Second"))] },
+        { id: "faq", type: "Accordion", preset: "preguntas-frecuentes-una-abierta-a-la-vez-data-type-multiple-permite-varias" },
+      ]);
+      const field = (name) => editor.getByRole("textbox", { name, exact: true });
+      await until("las pestañas", () => node("p1").isVisible());
+      // Pulsar una pestaña la abre y elige su panel, aunque su botón esté en otra parte.
+      await canvas().getByRole("tab", { name: "Two" }).click();
+      await until("la segunda abierta", () => node("p2").isVisible());
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+      await until("su nombre en el panel", async () => (await field("Nombre").inputValue()) === "Two");
+      await field("Nombre").fill("Prices");
+      await until("el nombre en el archivo", () => read()[0].children[1].slots.label[0].text === "Prices");
+      await until("sigue abierta", () => node("p2").isVisible());
+      await node("p2").click();
+      await until("el párrafo en el panel", async () => (await field("Texto").inputValue()) === "Second");
+      await field("Texto").fill("From 10 €");
+      await until("el texto en el archivo", () => read()[0].children[1].children[0].children[0].text === "From 10 €");
+      ok(await node("p2").isVisible(), "editar dentro cerró la pestaña");
+      // Desde el contenedor se añade otra.
+      await node("tabs").click({ position: { x: 420, y: 4 } });
+      await editor.getByRole("button", { name: "Añadir pestaña" }).click();
+      await until("la pestaña nueva", () => read()[0].children.length === 3);
+      // Una página de antes, con el nombre de un ejemplo: al abrirla ya son bloques.
+      await canvas().getByRole("button", { name: "Can I cancel anytime?" }).click();
+      await until("la respuesta a la vista", () => canvas().getByText("Yes, from the billing page.").isVisible());
+      await until("su título en el panel", async () => (await field("Título").inputValue()) === "Can I cancel anytime?");
+      await field("Título").fill("Can I cancel?");
+      await until("la sección en el archivo", () => read()[1].children?.[1].slots.title[0].text === "Can I cancel?");
+      ok(await canvas().getByText("Yes, from the billing page.").isVisible(), "editar el título cerró la sección");
+      ok(read()[1].preset === undefined, "sigue apuntando al ejemplo");
+      await editor.screenshot({ path: process.env.SHOT_SECTIONS ?? join(dir, "sections.png") });
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);

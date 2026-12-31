@@ -12,10 +12,12 @@ import {
   templateAreas,
   templateProblems,
 } from "./adaptive";
-import { WIDGET_BLOCKS } from "./blocks";
-import { accepts, presetProps } from "./render";
-import { CHILDREN, slotsOf, textOf, walk } from "./tree";
+import { BUILTIN_BLOCKS, WIDGET_BLOCKS } from "./blocks";
+import { accepts, presetProps, registry, unfoldPreset } from "./render";
+import { CHILDREN, mapTree, slotsOf, textOf, walk } from "./tree";
 import { type Catalog, type CatalogBlock, DOCUMENT_SCHEMA_VERSION, type JsonSchema, type PageNode, isText } from "./types";
+
+const BLOCKS = registry(BUILTIN_BLOCKS);
 
 export type IssueCode =
   | "document.shape"
@@ -95,7 +97,8 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
     for (const e of collapse(shape)) add("document.shape", `${e.pointer || "/"}: ${e.message}`, { pointer: e.pointer });
     return finish(issues);
   }
-  const page = doc as { body: PageNode[] };
+  // Un bloque guardado con el nombre de un ejemplo se mira con lo que ese ejemplo trae.
+  const page = { body: mapTree((doc as { body: PageNode[] }).body, (n) => unfoldPreset(n, BLOCKS, catalog)) };
   const byType = new Map(catalog.blocks.map((b) => [b.type, b]));
   const icons = new Set(catalog.icons);
   const pointers = new Map<string, string>();

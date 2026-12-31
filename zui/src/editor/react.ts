@@ -21,10 +21,12 @@ import {
   treeHTML,
   decorate,
   presetProps,
-  propsOf,
+  partOf,
+  type RenderPart,
+  unfoldPreset,
 } from "./render";
 import { CHILDREN, slotOf } from "./tree";
-import { type PageDocument, type PageNode, isText } from "./types";
+import { type ElementNode, type PageDocument, type PageNode, isText } from "./types";
 import { type AdaptiveSpec, variantProp } from "./adaptive";
 
 export interface ReactOptions extends HtmlOptions {
@@ -44,6 +46,8 @@ const ATTR: Record<string, string> = {
   rowspan: "rowSpan",
 };
 
+const BOOLEAN = new Set(["hidden", "disabled"]);
+
 // El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
 // perdiera lo que zui/dom le puso.
 // shortcut: al pasar de 500 marcados se olvidan todos, si una página los supera los repinta; entonces, una caché por nodo.
@@ -62,8 +66,12 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
   if (typeof node === "string") return node;
   if ("slot" in node) {
     if ((node.slot as string) === "react") {
-      const { node: child, item } = (node as unknown as { p: { node: PageNode; item?: AdaptiveItemPlacement } }).p;
-      const out = one(child, ctx.blocks, ctx.o);
+      const {
+        node: child,
+        item,
+        parent,
+      } = (node as unknown as { p: { node: PageNode; item?: AdaptiveItemPlacement; parent?: RenderPart } }).p;
+      const out = one(child, ctx.blocks, ctx.o, parent);
       return item ? placeItem(out, item) : out;
     }
     if (node.slot === "html") {
@@ -90,7 +98,8 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
   for (const [k, v] of Object.entries(node.a ?? {})) {
     if (v === null || v === undefined || v === false) continue;
     // Un elemento personalizado (z-icon) recibe los atributos tal cual.
-    props[node.t.includes("-") ? k : (ATTR[k] ?? k)] = v === true ? "" : v;
+    // `hidden` y `disabled` son booleanos para React: con "" los quitaría.
+    props[node.t.includes("-") ? k : (ATTR[k] ?? k)] = v === true && !BOOLEAN.has(k) ? "" : v;
   }
   if (node.s) props.style = { ...node.s };
   const kids = (node.c ?? []).map((c, i) => toElement(c as VNode | RawHtml, i, ctx));
@@ -140,7 +149,8 @@ function nodes(list: readonly PageNode[], blocks: Map<string, BlockSpec>, o: Rea
   return list.map((node) => one(node, blocks, o));
 }
 
-function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): ReactNode {
+function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, parent?: RenderPart): ReactNode {
+  const node = unfoldPreset(given, blocks, o.catalog);
   if (isText(node)) return node.text;
   const spec = blocks.get(node.type);
   const component = o.components?.[node.type] as ComponentType<Record<string, unknown>> | undefined;
@@ -162,6 +172,21 @@ function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): R
     if (Object.keys(style).length) props.style = style;
     adaptiveProps(node, props);
     const kids = slotOf(node, CHILDREN);
+    if (spec?.items) {
+      const items = kids.filter((kid): kid is ElementNode => !isText(kid));
+      Object.assign(props, spec.items(items.filter((kid) => kid.props?.open === true).map((kid) => kid.id)));
+      // shortcut: el estilo de una sección no llega al componente (sus `items` no lo admiten), hasta que lo admitan.
+      props.items = items.map((kid) => {
+        const { open: _open, ...own } = kid.props ?? {};
+        const slots = Object.entries(kid.slots ?? {}).map(([name, list]) => [
+          name,
+          createElement(Fragment, null, ...nodes(list, blocks, o)),
+        ]);
+        const content = createElement(Fragment, null, ...nodes(slotOf(kid), blocks, o));
+        return { ...own, ...Object.fromEntries(slots), value: kid.id, content };
+      });
+      return createElement(component, props);
+    }
     // AdaptiveLayout con su componente: cada hijo va en un AdaptiveItem con su id y sus ajustes por clase.
     const item = o.components?.AdaptiveItem as ComponentType<Record<string, unknown>> | undefined;
     const children =
@@ -180,17 +205,16 @@ function one(node: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions): R
     return toElement({ slot: "html", html: treeHTML(tree ?? null), id: node.id }, node.id, { blocks, o });
   }
   // Bloque de marcado: el mismo árbol que toHTML; cada hijo es un hueco que se resuelve aquí (con su componente si lo hay).
-  const hole = (list: PageNode[]) =>
-    list.map((child) => (isText(child) ? child.text : ({ slot: "react", p: { node: child } } as unknown as VNode)));
+  const hole = (list: PageNode[], of?: RenderPart) =>
+    list.map((child) => (isText(child) ? child.text : ({ slot: "react", p: { node: child, parent: of } } as unknown as VNode)));
+  const part = partOf(node, blocks, hole, o.catalog);
   const el = spec.render({
-    props: propsOf(spec, node, o.catalog),
-    children: hole(slotOf(node, CHILDREN)),
-    slot: (name) => hole(slotOf(node, name)),
-    has: (name) => slotOf(node, name).length > 0,
+    ...part,
+    children: hole(slotOf(node), part),
+    parent,
     text: slotOf(node)
       .map((c) => (isText(c) ? c.text : ""))
       .join(""),
-    id: node.id,
   });
   return toElement(decorate(el, node, o), node.id, { blocks, o });
 }

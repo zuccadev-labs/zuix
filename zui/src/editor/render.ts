@@ -22,23 +22,31 @@ import type {
   StyleSpec,
 } from "./types";
 import { isText } from "./types";
-import { CHILDREN, slotOf } from "./tree";
+import { slotOf, withNewIds } from "./tree";
 import { adaptiveAttributes } from "./adaptive";
 
-/** Lo que recibe la función de un bloque. */
-export interface RenderContext {
+/** Lo que un bloque y las piezas que lleva dentro saben el uno del otro. */
+export interface RenderPart {
+  /** Id del nodo (para ids derivados estables). */
+  id: string;
   /** Props del nodo con los valores por defecto del bloque aplicados. */
   props: Record<string, JsonValue>;
-  /** Hijos ya convertidos. */
-  children: VNode[];
   /** Un hueco con nombre ya convertido (lista vacía si no hay). */
   slot(name: string): VNode[];
   /** Si el hueco tiene algo. */
   has(name: string): boolean;
+  /** Piezas: los hijos que no son texto, sin su contenido. Con ellas unas pestañas pintan su tira. */
+  items: RenderPart[];
+}
+
+/** Lo que recibe la función de un bloque. */
+export interface RenderContext extends RenderPart {
+  /** Hijos ya convertidos. */
+  children: VNode[];
   /** Texto plano de los hijos. */
   text: string;
-  /** Id del nodo (para ids derivados estables). */
-  id: string;
+  /** El bloque que lo contiene: una sección de acordeón toma de él el nivel de su título. */
+  parent?: RenderPart;
   /** Idioma del documento. */
   lang?: string;
 }
@@ -72,6 +80,11 @@ export interface BlockSpec {
   widget?: Widget<any, any, any>;
   /** Adaptativo: variantes por clase y, en un layout adaptativo, sus plantillas por defecto. */
   adaptive?: CatalogBlock["adaptive"];
+  /**
+   * Los hijos son los `items` del componente (`Tabs`, `Accordion`): su contenido va en `content` y sus huecos, en la prop del
+   * mismo nombre. Recibe los ids de los que llevan `open` y da la prop con la que el componente empieza así.
+   */
+  items?: (open: string[]) => Record<string, JsonValue>;
   /** Presets propios (si el bloque no tiene manifiesto del que sacarlos). */
   presets?: BlockPreset[];
   /**
@@ -188,6 +201,41 @@ export function presetProps(node: ElementNode, catalog?: Catalog): Record<string
 export const propsOf = (spec: BlockSpec, node: ElementNode, catalog?: Catalog) =>
   spec.widget ? presetProps(node, catalog) : withDefaults(spec, node.props, catalog);
 
+/**
+ * El nodo con el contenido de su preset. Un bloque que antes salía entero de un ejemplo (`preset`, sin hijos) y ahora se
+ * compone de bloques: las páginas guardadas entonces siguen dando lo mismo.
+ */
+export function unfoldPreset(node: PageNode, blocks: Map<string, BlockSpec>, catalog?: Catalog): PageNode {
+  if (isText(node) || !node.preset || node.children || node.slots) return node;
+  const spec = blocks.get(node.type);
+  if (!spec || spec.widget) return node;
+  const presets = spec.presets ?? catalog?.blocks.find((b) => b.type === node.type)?.presets;
+  const from = presets?.find((p) => p.id === node.preset)?.node;
+  if (!from || isText(from)) return node;
+  const { preset: _preset, ...own } = node;
+  const copy = withNewIds(from, (id) => `${node.id}-${id}`) as ElementNode;
+  return { ...copy, ...own, props: { ...copy.props, ...own.props } };
+}
+
+/** Lo que `render` recibe de un nodo, sin sus hijos convertidos. `convert` pasa a árbol la lista de un hueco. */
+export function partOf(
+  node: ElementNode,
+  blocks: Map<string, BlockSpec>,
+  convert: (list: PageNode[]) => VNode[],
+  catalog?: Catalog,
+): RenderPart {
+  const spec = blocks.get(node.type);
+  return {
+    id: node.id,
+    props: spec ? propsOf(spec, node, catalog) : (node.props ?? {}),
+    slot: (name) => convert(slotOf(node, name)),
+    has: (name) => slotOf(node, name).length > 0,
+    get items() {
+      return slotOf(node).flatMap((kid) => (isText(kid) ? [] : [partOf(kid, blocks, convert, catalog)]));
+    },
+  };
+}
+
 /** Props del nodo con los valores por defecto del esquema del bloque. */
 export function withDefaults(spec: BlockSpec, props: Record<string, JsonValue> | undefined, catalog?: Catalog): Record<string, JsonValue> {
   const out: Record<string, JsonValue> = {};
@@ -206,7 +254,8 @@ export function toTrees(list: readonly PageNode[], blocks: Map<string, BlockSpec
   return list.map((node) => toTree(node, blocks, o));
 }
 
-function toTree(node: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions): Out {
+function toTree(given: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions, parent?: RenderPart): Out {
+  const node = unfoldPreset(given, blocks, o.catalog);
   if (isText(node)) return node.text;
   const spec = blocks.get(node.type);
   const block = o.catalog?.blocks.find((b) => b.type === node.type);
@@ -222,16 +271,14 @@ function toTree(node: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions):
       node.id,
     );
   }
-  const kids = (slot: string) => toTrees(slotOf(node, slot), blocks, o) as VNode[];
+  const part = partOf(node, blocks, (list) => toTrees(list, blocks, o) as VNode[], o.catalog);
   const ctx: RenderContext = {
-    props: propsOf(spec, node, o.catalog),
-    children: kids(CHILDREN),
-    slot: kids,
-    has: (name) => slotOf(node, name).length > 0,
+    ...part,
+    children: slotOf(node).map((kid) => toTree(kid, blocks, o, part)) as VNode[],
     text: slotOf(node)
       .map((c) => (isText(c) ? c.text : ""))
       .join(""),
-    id: node.id,
+    parent,
     lang: o.lang,
   };
   const el = spec.render(ctx);

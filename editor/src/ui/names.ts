@@ -186,6 +186,7 @@ Textarea|Texto largo|document-text
 ThemeSwitch|Cambio de tema|moon
 TimePicker|Hora|clock
 Accordion|Acordeón|bars-arrow-down
+AccordionItem|Sección|bars-arrow-down
 BackToTop|Volver arriba|arrow-up-circle
 Breadcrumb|Migas de pan|chevron-right
 Collapsible|Plegable|chevron-down
@@ -194,6 +195,7 @@ Pagination|Paginación|ellipsis-horizontal
 Stepper|Pasos|numbered-list
 TableOfContents|Índice|list-bullet
 Tabs|Pestañas|folder
+TabPanel|Pestaña|folder
 Tree|Árbol|folder-open
 Command|Comandos|command-line
 ConfirmDialog|Confirmación|question-mark-circle
@@ -267,6 +269,14 @@ export const PROP_LABELS: Record<string, string> = {
   wrap: "Saltar de línea",
   id: "Identificador",
   columns: "Columnas",
+  open: "Abierta al empezar",
+  defaultOpen: "Abierto al empezar",
+  disabled: "Desactivado",
+  type: "Abiertas a la vez",
+  collapsible: "Se pueden cerrar todas",
+  overflow: "Si no caben",
+  moreLabel: "Nombre del botón «Más»",
+  peek: "Alto que se ve plegado",
 };
 
 /** En una ficha de datos algunas palabras significan otra cosa que en un bloque suelto. */
@@ -683,6 +693,8 @@ export const DATA_LABELS: Record<string, string> = {
 
 export const VALUE_LABELS: Record<string, string> = {
   true: "Sí",
+  single: "Una",
+  scroll: "Desplazar",
   false: "No",
   start: "Inicio",
   center: "Centro",

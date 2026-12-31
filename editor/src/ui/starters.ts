@@ -25,6 +25,9 @@ const section = (...kids: PageNode[]): ElementNode => ({
   ...el("Section", {}, kids),
   style: { paddingBlock: "space-10", paddingInline: "space-6" },
 });
+const tab = (label: string, body?: string) => el("TabPanel", {}, body ? [el("Paragraph", {}, body)] : undefined, { label });
+const item = (title: string, body?: string, props: Record<string, JsonValue> = {}) =>
+  el("AccordionItem", props, body ? [el("Paragraph", {}, body)] : undefined, { title });
 /** Con qué llega un bloque básico: el ejemplo del catálogo es de una aplicación en inglés. */
 const FRESH: Record<string, () => PageNode> = {
   Heading: () => el("Heading", { level: 2 }, "Escribe aquí el título"),
@@ -38,7 +41,20 @@ const FRESH: Record<string, () => PageNode> = {
       {},
       ["Primer punto", "Segundo punto", "Tercer punto"].map((text) => el("ListItem", {}, text)),
     ),
+  ListItem: () => el("ListItem", {}, "Otro punto"),
   Quote: () => el("Quote", {}, "Escribe aquí la cita."),
+  Tabs: () => el("Tabs", {}, [tab("Primera", "Lo que enseña la primera."), tab("Segunda", "Lo que enseña la segunda.")]),
+  TabPanel: () => tab("Otra pestaña"),
+  Accordion: () =>
+    el("Accordion", {}, [
+      item("Primera pregunta", "Escribe aquí la respuesta.", { open: true }),
+      item("Segunda pregunta", "Escribe aquí la respuesta."),
+    ]),
+  AccordionItem: () => item("Otra pregunta"),
+  Collapsible: () =>
+    el("Collapsible", {}, [el("Paragraph", {}, "Lo que se ve al abrirlo: texto, imágenes o cualquier otro bloque.")], {
+      title: "Más detalles",
+    }),
 };
 export const freshNode = (block: CatalogBlock): PageNode | undefined => FRESH[block.type]?.() ?? block.presets.find((p) => p.node)?.node;
 

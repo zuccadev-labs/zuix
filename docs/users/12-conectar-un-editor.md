@@ -54,8 +54,8 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 352 bloques: 117 se serializan desde sus props (los del conector, los de contenido de zui, los de
-maquetación de zout y las fichas de datos), 209 por preset y 26 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 353 bloques: 122 se serializan desde sus props (los del conector, los de contenido de zui, los de
+maquetación de zout y las fichas de datos), 206 por preset y 25 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Fichas de datos
@@ -83,11 +83,46 @@ Pintar las fichas pesa: `toHTML`, `toDOM` y `toReact` ocupan unos 190 KB comprim
 servidor o en la compilación, o llama a `toReact` desde un Server Component. Si lo necesitas en el cliente, cárgalo con
 `import()`.
 
+### Pestañas y secciones
+
+`Tabs`, `Accordion` y `Collapsible` llevan bloques dentro, no texto suelto. En los dos primeros, cada sección es un hijo
+propio: `TabPanel`, con el nombre de la pestaña en el hueco `label` (y una `Badge` en `badge`, si hace falta), y
+`AccordionItem`, con su título en `title`. Lo que se ve al abrirla son sus `children`.
+
+```json
+{
+  "id": "faq",
+  "type": "Accordion",
+  "children": [
+    {
+      "id": "faq-pay",
+      "type": "AccordionItem",
+      "props": { "open": true },
+      "slots": { "title": [{ "id": "faq-pay-title", "type": "#text", "text": "How do I pay?" }] },
+      "children": [
+        { "id": "faq-pay-text", "type": "Paragraph", "children": [{ "id": "faq-pay-t", "type": "#text", "text": "By card." }] },
+        { "id": "faq-pay-cta", "type": "Button", "children": [{ "id": "faq-pay-c", "type": "#text", "text": "Add a card" }] }
+      ]
+    }
+  ]
+}
+```
+
+- `open` marca la sección con la que empieza la página. Sin ninguna, unas pestañas empiezan por la primera y un acordeón,
+  cerrado. Solo `Accordion` con `type: "multiple"` admite varias.
+- La tira de pestañas sale de los paneles: no se escribe aparte. El `id` del nodo hace de `value`, y con él se enlazan el botón
+  y su panel.
+- Con tus componentes en `toReact`, las secciones llegan como sus `items`. El `style` de una sección no se aplica ahí.
+- En el lienzo, elegir un bloque abre la pestaña o la sección en la que está. `nodeIdAt(elemento)` da el bloque de un punto:
+  el botón de una pestaña es de su panel.
+- Una página guardada con `"preset"` en uno de estos tres bloques sigue valiendo, y al cargarla en el lienzo pasa a llevar
+  sus bloques.
+
 ### Bloques del conector
 
 Además de los componentes, una página necesita títulos, párrafos e imágenes. El conector trae `Heading`,
 `Paragraph`, `InlineText` (`strong`, `em`, `code`, `kbd`, `mark`…), `Anchor`, `Image`, `List`, `ListItem`,
-`Quote`, `Section` (`section`, `header`, `main`, `nav`…) e `Icon`.
+`Quote`, `Section` (`section`, `header`, `main`, `nav`…), `Icon` y `AccordionItem`.
 
 ## El documento
 
@@ -337,7 +372,7 @@ permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
   `node editor/dist/cli.mjs blocks` lista los bloques.
 - **Lo que no hace.** No edita componentes `.tsx` existentes ni admite píxeles o CSS sueltos: los valores son los de los
   tokens. El contenido de un gráfico, un reloj o un tablero se cambia en el panel; los bloques de preset
-  (`Tabs`, `Modal`…) se colocan, pero su contenido no se edita.
+  (`Modal`, `Calendar`…) se colocan, pero su contenido no se edita.
 
 ## Escribir un adaptador
 
