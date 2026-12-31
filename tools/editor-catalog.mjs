@@ -21,9 +21,18 @@ import { fileURLToPath } from "node:url";
 import { createEngine } from "../tokens/src/engine.mjs";
 import { extractUses, parseRules } from "../tokens/src/pairs.mjs";
 
-// Una zona que ningún ejemplo escribe. widgetPresets quita las props que no cambian el resultado, y una `timeZone` igual
-// a la del equipo no lo cambia: el catálogo salía distinto en cada máquina.
-process.env.TZ = "Pacific/Kiritimati";
+// Reloj parado: widgetPresets compara dos configuraciones, y una que lleva la hora actual cambiaba si entre las dos pasaba un
+// milisegundo.
+const RealDate = Date;
+const NOW = RealDate.UTC(2026, 0, 15, 12);
+globalThis.Date = class extends RealDate {
+  constructor(...args) {
+    super(...(args.length ? args : [NOW]));
+  }
+  static now() {
+    return NOW;
+  }
+};
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const verbose = process.argv.includes("--verbose");
@@ -547,6 +556,7 @@ function reactProps(block, title) {
     throw error;
   }
 }
+const isZone = (v) => typeof v === "string" && /^(UTC|[A-Z][A-Za-z]+\/[\w/+-]+)$/.test(v);
 function widgetPresets(block, used) {
   const { widget, toPiece } = block._spec;
   const schema = block.props;
@@ -570,7 +580,8 @@ function widgetPresets(block, used) {
       const { [name]: _, ...rest } = props;
       if (Object.hasOwn(schema.properties, name)) {
         // Lo que escribe el ejemplo de React se queda; de lo que lee el modo DOM, solo lo que cambia algo.
-        if (!generated && same(props, rest)) delete props[name];
+        // Una zona horaria se queda siempre: si coincide con la del equipo no cambia nada, y el catálogo dependería de él.
+        if (!generated && !isZone(props[name]) && same(props, rest)) delete props[name];
       } else {
         // En una página, el valor de partida va en la prop sin controlar. `now` solo congela el reloj del ejemplo.
         if (isControlled(name, names)) props[initialOf(name)] = props[name];
