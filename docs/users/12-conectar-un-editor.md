@@ -54,8 +54,8 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 354 bloques: 151 se serializan desde sus props (los del conector, los de contenido de zui, los de
-maquetación de zout y las fichas de datos), 180 por preset y 23 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 355 bloques: 180 se serializan desde sus props (los del conector, los de contenido de zui, los layouts de
+zout y las fichas de datos), 157 por preset y 18 solo en React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Fichas de datos
@@ -163,6 +163,45 @@ Un control va dentro de un `Field`, que le da la etiqueta, la ayuda, el error y 
 
 Algunos ejemplos no se escriben con bloques: un menú con submenús, un `Select` múltiple. Si una página
 antigua los usa con `"preset"`, salen con el marcado que tenían.
+
+### Layouts
+
+Un layout lleva bloques en cada una de sus zonas. El contenido principal son sus `children` y las demás zonas, sus `slots`:
+
+```json
+{
+  "id": "app",
+  "type": "Shell",
+  "props": { "sidebarLabel": "Navigation" },
+  "slots": {
+    "sidebar": [
+      {
+        "id": "nav",
+        "type": "Sidebar",
+        "children": [{ "id": "nav-home", "type": "SidebarItem", "props": { "label": "Home", "href": "/", "icon": "home" } }]
+      }
+    ]
+  },
+  "children": [
+    {
+      "id": "page",
+      "type": "Page",
+      "slots": { "header": [{ "id": "page-header", "type": "PageHeader", "slots": { "title": [{ "id": "page-title", "type": "#text", "text": "Overview" }] } }] }
+    }
+  ]
+}
+```
+
+- Son `Shell` y sus piezas (`TitleBar`, `Rail`, `Sidebar`, `SidePanel`), `SplitPane` con un `Pane` por panel, `Page`,
+  `DashboardLayout`, `SettingsLayout`, `DocsLayout`, `AuthLayout`, `ProfileLayout`, `MailLayout`, `KanbanLayout`,
+  `ChatLayout`, `AppBar`, `Navbar`, `BottomNavigation` y `SiteFooter`. `blocks` en el catálogo da las zonas de cada uno.
+- `ShellToggle` es el botón que abre y cierra un panel del `Shell`. Pon uno para la barra lateral: en una pantalla estrecha
+  es la única forma de abrirla.
+- `Shell` ocupa el alto de la ventana. Dentro de otra caja, usa `height: "container"`.
+- Los paneles que se pliegan, las barras que se recogen y el chat los mueve `@zuccadev-labs/zuix-zout/dom`, también en una
+  página de React: `Shell`, `Sidebar`, `ChatLayout` y `BottomNavigation` salen de `toReact` como marcado. Llama a su `init()` y
+  a su `hydrate()` después de pintar.
+- `FloatingPanel`, `PaneLayout`, `TabStrip` y las piezas `Adaptive*` siguen siendo de preset.
 
 ### Bloques del conector
 
@@ -297,7 +336,7 @@ toReact(doc, { catalog, components: { ...zui, ...zout } });
   atrás y las agendas sin `timeZone`, que enseñan la hora local. Hay una prueba que lo compara entre `en-US`/UTC y
   `de-DE`/Asia/Tokyo.
 - **Comportamiento.** `renderToDOM` llama a `init()` y `hydrate()` de `zui/dom`. Para los layouts de zout con
-  comportamiento: `hydrate: [defaultHydrator, () => zoutInit()]`.
+  comportamiento: `hydrate: [defaultHydrator, zoutHydrate]`, con un `zoutInit()` al cargar (son `hydrate` e `init` de `@zuccadev-labs/zuix-zout/dom`).
 - **React.** Sin `components`, los bloques `template` salen con el mismo árbol que `toHTML`. Con ellos, cada
   bloque sale con su componente del binding. `toReact` no usa hooks: sirve en un Server Component. Con Trusted Types,
   el marcado de un `preset` y el de una ficha de datos sin su componente pasan por la política `zuix-zui`.
@@ -409,6 +448,8 @@ permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
 - **Sobre la página.** Se arrastran bloques desde el panel, se mueven por la página y el texto se escribe con doble clic.
   Al final de la página, un botón añade columnas vacías y otro, secciones ya montadas. Cada bloque tiene sus pestañas de
   contenido, estilo y ajustes avanzados; hay historial, vista previa por tamaños y un menú con el botón derecho.
+- **Por zonas.** En un layout, el bloque se queda en la zona donde lo sueltas. Las zonas que aún no tiene se añaden desde su
+  pestaña de contenido.
 - **Sin arrastrar.** Un clic en el panel inserta el bloque, y el menú y la estructura lo mueven.
 - **A la vez que un agente.** Los dos editáis el mismo archivo y cada uno ve lo que guarda el otro; si coincidís, el
   editor pregunta qué versión conservar. El agente puede pedir el bloque que tienes elegido, así que basta con decirle
