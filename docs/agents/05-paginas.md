@@ -19,6 +19,8 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
    `slots.title`) y dentro van los bloques que quieras. `"open": true` marca la que empieza abierta.
    `Stepper` lleva igual un `StepperStep` por paso. En un formulario, cada control va dentro de un `Field` con su etiqueta en
    `slots.label`; lo obligatorio y el error se escriben en el `Field`, y el botón que envía lleva `"type": "submit"`.
+   Un layout (`Shell`, `Navbar`, `DocsLayout`…) lleva el contenido en `children` y cada zona en su hueco de `slots`. En un
+   `Shell` con barra lateral pon también un `ShellToggle` en la barra de título: sin él no se abre en el móvil.
 7. **No conviertas un `.tsx` en página** ni al revés si no te lo piden. El editor no toca componentes existentes.
 8. **«Este bloque» es el elegido en el editor.** Si la persona dice «este» o «el seleccionado», ejecuta `selection` antes
    de preguntar cuál es.
