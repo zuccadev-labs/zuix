@@ -19,6 +19,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   `OfferCard`, `ProductCard`, `PricingCard`, `PricingTable`, `Form`, `Field`, `Fieldset`, `Input`, `PasswordInput`, `Textarea`,
   `NativeSelect`, `Select`, `Checkbox`, `RadioGroup`, `Radio`, `Switch` y dos que antes solo existían en React, `NavLink` y
   `FieldGroup`. Bloque nuevo, `StepperStep`: un paso con los bloques que enseña. Las páginas guardadas con `preset` siguen valiendo.
+- Conector de editores: los layouts de zout llevan bloques en cada zona. `Shell` y sus piezas, `SplitPane`, `Page`, los layouts
+  de panel de control, ajustes, documentación, acceso, perfil, correo, tablero y chat, y las barras de navegación pasan a
+  `template`. Bloque nuevo, `ShellToggle`: el botón que abre y cierra un panel del `Shell`. Las páginas guardadas con `preset`
+  siguen valiendo.
 - Conector de editores: `Button` admite `type` y las variantes `tonal` y `glass`; `Card`, `surface`, `tone` y `glow`. Para bloques
   propios, `toProps`, `markup`, `required` y `withAttrs`.
 - Modo DOM: `setAccordionOpen(section, open)` abre o cierra una sección de un acordeón.

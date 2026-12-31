@@ -16,7 +16,7 @@ export interface DomOptions extends HtmlOptions {
   /**
    * Quién hidrata tras pintar. Por defecto, `init()` y `hydrate()` de `@zuccadev-labs/zuix-zui/dom` (todas las
    * familias). Los layouts de zout con comportamiento necesitan además el suyo:
-   * `hydrate: [defaultHydrator, (root) => zoutInit()]`. `false` no hidrata (vista estática).
+   * `hydrate: [defaultHydrator, zoutHydrate]` (su `hydrate`), con una llamada a su `init()` al cargar. `false` no hidrata (vista estática).
    */
   hydrate?: Hydrator[] | false;
 }

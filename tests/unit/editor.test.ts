@@ -511,7 +511,9 @@ describe("DOM y React", () => {
         const frag = toDOM(d, document, { catalog });
         const div = document.createElement("div");
         div.append(frag);
-        assert.equal(flatStyle(div.innerHTML.replace(/ ([a-z-]+)=""/g, " $1")), flatStyle(toHTML(d, { catalog })), `${b.type}/${p.id}`);
+        // happy-dom no conoce la unidad `dvh` y descarta el alto del Shell; en los navegadores lo prueba tests/html.
+        const expected = flatStyle(toHTML(d, { catalog })).replaceAll(' style="height:100dvh"', "");
+        assert.equal(flatStyle(div.innerHTML.replace(/ ([a-z-]+)=""/g, " $1")), expected, `${b.type}/${p.id}`);
       }
     }
   });
@@ -535,7 +537,15 @@ describe("DOM y React", () => {
         const d = doc([p.node as PageNode]);
         // Una ficha va en un envoltorio sin caja, porque React no inserta marcado suelto.
         const html = renderToStaticMarkup(toReact(d, { catalog })).replace(/^<div class="z-editor-preset"[^>]*>(.*)<\/div>$/s, "$1");
-        assert.equal(norm(html), norm(toHTML(d, { catalog })), `${b.type}/${p.id}`);
+        // Dentro de otro bloque, el envoltorio se quita en el documento.
+        const flat = (markup: string) => {
+          if (!html.includes("z-editor-preset")) return markup;
+          const host = document.createElement("div");
+          host.innerHTML = markup;
+          for (const wrap of host.querySelectorAll(".z-editor-preset")) wrap.replaceWith(...wrap.childNodes);
+          return host.innerHTML;
+        };
+        assert.equal(norm(flat(html)), norm(flat(toHTML(d, { catalog }))), `${b.type}/${p.id}`);
       }
     }
     const zui = await import("../../zui/src/index.ts");
