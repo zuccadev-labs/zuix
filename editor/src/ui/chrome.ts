@@ -1,7 +1,8 @@
 // Lo que el editor dibuja sobre la página: contornos con sus asas, la línea de soltar, los huecos vacíos y la zona de
 // añadir del final. Solo mira el documento y avisa de los gestos; quien cambia la página es el editor.
 import { iconElement } from "@zuccadev-labs/zuix-zicon/dom";
-import { type Canvas, isText, findNode, nodeIdAt, pathTo, slotOf, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
+import { closeDrawers, setPanelOpen } from "@zuccadev-labs/zuix-zout/dom";
+import { type Canvas, CHILDREN, isText, findNode, locate, nodeIdAt, pathTo, slotOf, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
 import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { blockOf, type Box, catalog, type Drop, dropTarget, staysPut, titleOf } from "./model";
 
@@ -10,20 +11,47 @@ const COLOR_TOKENS = [
   ...new Set(["canvas", "accent", ...(catalog.style.color?.tokens ?? []), ...(catalog.style.background?.tokens ?? [])]),
 ];
 
-/** Donde van los bloques de un contenedor que además lleva título, etiqueta o cinta. */
-const SECTION_BODY = [
-  ".z-accordion__content > .z-accordion__body",
+/** Donde van los bloques de un contenedor que además lleva título, etiqueta, cinta u otras zonas. */
+const BODY = [
+  ".z-accordion__body",
   ".z-collapsible__content",
   ".z-fieldset__body",
   ".z-field__body",
   ".z-card-banner__card",
-]
-  .map((body) => `:scope > ${body}`)
-  .join();
+  ".z-shell__content",
+  ".z-sidebar__sections",
+  ".z-sidebar__body",
+  ".z-rail__items",
+  ".z-titlebar__center",
+  ".z-sidepanel__body",
+  ".z-pane__body",
+  ".z-page__body",
+  ".z-dashboard-layout__content",
+  ".z-settings-layout__content",
+  ".z-docs-layout__article",
+  ".z-auth-layout__body",
+  ".z-profile-layout__content",
+  ".z-kanban-layout__board",
+  ".z-chat-layout__main",
+].join();
+/** Zonas obligatorias, que se pintan aunque estén vacías. */
+const ZONES = { ".z-mail-layout__list": "list", ".z-mail-layout__reader": "reader", ".z-profile-layout__header": "header" };
+/** La parte de un bloque que cumple el selector, sin mirar en los que lleva dentro. */
+const partOf = (el: Element, selector: string) =>
+  [...el.querySelectorAll<HTMLElement>(selector)].find((part) => part.closest("[data-z-node]") === el);
 
 type BoxKind = "hover" | "select";
 /** Aire entre un bloque y su barra, y entre la barra y el borde de la página. */
 const GAP = 6;
+
+/** Abre el cajón del Shell que tapa un elemento. El foco se queda donde esté: en el panel, casi siempre. */
+export function openDrawerOf(el: Element | null): void {
+  const side = el?.closest<HTMLElement>(".z-shell__side, .z-shell__inspector");
+  const shell = side?.closest<HTMLElement>(".z-shell");
+  if (!side || !shell) return;
+  side.focus = () => {};
+  setPanelOpen(shell, side.matches(".z-shell__side") ? "sidebar" : "inspector", true);
+}
 
 export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const origin = new URL(location.href).origin;
@@ -33,6 +61,24 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const boxOf = (id: string | null): Box | null => {
     const r = (id === null ? container : elementOf(id))?.getBoundingClientRect();
     return r && r.width + r.height > 0 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
+  };
+  /** Zona del bloque `id` en la que está `target`: la de su cuerpo o la de los bloques que comparten esa parte con él. */
+  const slotAt = (target: Element | null, id: string | null): string | undefined => {
+    const root = id ? elementOf(id) : null;
+    if (!root?.contains(target)) return undefined;
+    for (let at = target; at && at !== root; at = at.parentElement) {
+      const zone = Object.entries(ZONES).find(([selector]) => at?.matches(selector));
+      if (zone) return zone[1];
+      if (at.matches(BODY)) return CHILDREN;
+      const slots = new Set(
+        [...at.querySelectorAll("[data-z-node]")].flatMap((el) => {
+          const place = locate(canvas.document, nodeAt(el) ?? "");
+          return place?.parent === id ? [place.slot] : [];
+        }),
+      );
+      if (slots.size) return slots.size === 1 ? [...slots][0] : undefined;
+    }
+    return undefined;
   };
   // ── Capa de contornos ──
   const layer = document.createElement("div");
@@ -152,12 +198,14 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       const node = findNode(canvas.document, nodeAt(el) ?? "");
       const rule = node && !isText(node) ? blockOf(node.type)?.children : undefined;
       // Una sección lleva su título en un hueco y lo que se llena es su cuerpo.
-      const body = el.querySelector(SECTION_BODY) ?? (el.matches(".z-tabs__panel") ? el : null);
+      const body = partOf(el, BODY) ?? (el.matches(".z-tabs__panel") ? el : null);
       const filled = body && node ? slotOf(node).length > 0 : Boolean(node && slotsOf(node).some(([, kids]) => kids.length));
       (body ?? el).toggleAttribute(
         "data-ze-empty",
         Boolean(node && rule?.accepts?.includes("flow") && !filled && !el.matches(".z-stepper__step")),
       );
+      for (const [selector, slot] of Object.entries(ZONES))
+        if (node && !isText(node)) partOf(el, selector)?.toggleAttribute("data-ze-empty", !slotOf(node, slot).length);
     }
     const image = container.querySelectorAll<HTMLImageElement>("img[data-z-node]");
     for (const el of image) el.toggleAttribute("data-ze-empty", !el.getAttribute("src"));
@@ -198,11 +246,14 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const showDrop = () => {
     const type = drag ? findNode(canvas.document, drag.id)?.type : palette;
     const block = type ? blockOf(type) : undefined;
+    const target = document.elementFromPoint(point.x, point.y);
+    const over = nodeAt(target);
     const inside = point.x >= 0 && point.y >= 0 && point.x <= innerWidth && point.y <= innerHeight;
     drop =
       block && inside
         ? dropTarget(canvas.document, {
-            over: nodeAt(document.elementFromPoint(point.x, point.y)),
+            over,
+            slot: slotAt(target, over),
             block,
             x: point.x,
             y: point.y,
@@ -354,7 +405,8 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       if (message) say(message);
     } else if (target.hasAttribute("data-ze-empty") && target.tagName !== "IMG") {
       const id = nodeAt(target);
-      if (id) say({ t: "fill", id });
+      const slot = slotAt(target, id);
+      if (id) say({ t: "fill", id, ...(slot && slot !== CHILDREN ? { slot } : {}) });
     }
     schedule();
   });
@@ -426,7 +478,13 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       if (message.drop) say({ t: "drop", at: result?.at ?? null });
     } else if (message?.t === "edit") startEditing();
     else if (message?.t === "place") schedule();
-    else if (message?.t === "reveal") elementOf(message.id)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    else if (message?.t === "reveal") {
+      const el = elementOf(message.id);
+      const shell = el?.closest<HTMLElement>(".z-shell");
+      if (el?.closest(".z-shell__side, .z-shell__inspector")) openDrawerOf(el);
+      else if (shell) closeDrawers(shell);
+      el?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
   });
 
   // Cada cambio vuelve a pintar la página entera. Si pilla escribiendo, lo escrito no se pierde.

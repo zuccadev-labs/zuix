@@ -505,6 +505,52 @@ export default async function ({ page, test, ok }) {
       await until("la página de antes", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: cada bloque se queda en la zona del layout en que se suelta", async () => {
+      const para = (id, value) => ({ id, type: "Paragraph", children: [text(`${id}-t`, value)] });
+      const shell = () => read()[0];
+      write([
+        {
+          id: "app",
+          type: "Shell",
+          props: { sidebarBreakpoint: 200 },
+          children: [para("main", "Main")],
+          slots: { sidebar: [para("side", "Side")] },
+        },
+      ]);
+      await until("el armazón", () => node("side").isVisible());
+      const tall = await node("app").evaluate((el) => el.getBoundingClientRect().height === el.ownerDocument.defaultView.innerHeight);
+      ok(tall, "el armazón no ocupa el alto de la ventana");
+      // El sitio libre bajo lo que ya hay en la barra lateral es de la barra lateral.
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      const [x, , side] = await centre(canvas().locator(".z-shell__side"));
+      await dragTo(editor.getByRole("button", { name: "Imagen", exact: true }), [x, side.y + side.height / 2]);
+      await until(
+        "la imagen en la barra lateral",
+        () =>
+          shell()
+            .slots.sidebar.map((n) => n.type)
+            .join() === "Paragraph,Image",
+      );
+      ok(shell().children.length === 1, "también cayó en el contenido");
+      // Una zona que aún no está se añade desde el panel. Aquí no cabe acoplada: sale en su cajón, abierto y sin quitar el foco.
+      await node("app").click({ position: { x: 3, y: 3 } });
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+      await editor.getByRole("button", { name: "Panel de detalles", exact: true }).click();
+      await until("el panel de detalles", () => canvas().locator(".z-shell__inspector .z-sidepanel").isVisible());
+      await until("la zona en el archivo", () => shell().slots.inspector[0].type === "SidePanel");
+      const title = editor.getByRole("textbox", { name: "Título", exact: true });
+      await title.fill("Notes");
+      await until("el título en el archivo", () => shell().slots.inspector[0].slots.title[0].text === "Notes");
+      await until("el cajón sigue abierto", () => canvas().getByText("Notes", { exact: true }).isVisible());
+      ok(await title.evaluate((el) => el === document.activeElement), "el cajón se llevó el foco");
+      // Elegir algo del contenido en la estructura aparta el cajón que lo tapa.
+      await editor.getByRole("treeitem", { name: /Texto «Main»/ }).click();
+      await until("el cajón cerrado", async () => !(await canvas().locator(".z-shell__inspector").isVisible()));
+      await editor.screenshot({ path: process.env.SHOT_LAYOUT ?? join(dir, "layout.png") });
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);

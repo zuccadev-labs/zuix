@@ -1,9 +1,10 @@
 // El lienzo: pinta la página dentro del iframe y obedece solo al editor que lo sirvió. Con `?preview` enseña la página
 // tal cual, sin nada del editor encima.
 import "@zuccadev-labs/zuix-zicon/element";
-import { createCanvas, defaultHydrator, renderToDOM } from "@zuccadev-labs/zuix-zui/editor";
-import { init as zoutInit } from "@zuccadev-labs/zuix-zout/dom";
-import { createChrome } from "./chrome";
+import { type Canvas, createCanvas, defaultHydrator, renderToDOM } from "@zuccadev-labs/zuix-zui/editor";
+import { hydrate as zoutHydrate, init as zoutInit } from "@zuccadev-labs/zuix-zout/dom";
+import { createChrome, openDrawerOf } from "./chrome";
+import "./locales";
 import { type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { catalog } from "./model";
 import "./canvas.css";
@@ -11,7 +12,14 @@ import "./canvas.css";
 const container = document.getElementById("page") as HTMLElement;
 // El iframe tiene origen opaco, pero su URL es la del servidor del editor: ese es el único que manda.
 const origin = new URL(location.href).origin;
-const hydrate = [defaultHydrator, () => zoutInit()];
+zoutInit();
+let canvas: Canvas | undefined;
+const hydrate = [
+  defaultHydrator,
+  zoutHydrate,
+  // Pintar otra vez deja cerrados los cajones: el de lo elegido se vuelve a abrir.
+  (root: HTMLElement) => void (canvas?.selected && openDrawerOf(root.querySelector(`[data-z-node="${CSS.escape(canvas.selected)}"]`))),
+];
 
 if (new URLSearchParams(location.search).has("preview")) {
   addEventListener("message", (event) => {
@@ -33,5 +41,6 @@ if (new URLSearchParams(location.search).has("preview")) {
   addEventListener("submit", (event) => event.preventDefault());
   window.parent.postMessage(wrap({ t: "ready" }), origin);
 } else {
-  createChrome(createCanvas({ container, catalog, allowedOrigins: [origin], hydrate }), container);
+  canvas = createCanvas({ container, catalog, allowedOrigins: [origin], hydrate });
+  createChrome(canvas, container);
 }

@@ -33,11 +33,13 @@ import {
   type SizeClass,
   templateAreas,
   withNewIds,
+  type Location,
+  type PageNode,
 } from "@zuccadev-labs/zuix-zui/editor";
 import { copyOf, fieldsOf, isObject, listItems, newItem, objectOf, plainSchema, titleOfItem } from "./data";
-import { SLOTS, blockOf, catalog, textFields, titleOf } from "./model";
+import { SLOTS, blockOf, catalog, emptyZones, textFields, titleOf } from "./model";
 import { DATA_LABELS, PROP_LABELS, VALUE_LABELS } from "./names";
-import { freshNode } from "./starters";
+import { freshNode, zoneNeeds, zoneNode } from "./starters";
 
 export type Send = <K extends "insert" | "move" | "remove" | "update" | "adapt" | "undo" | "redo">(
   type: K,
@@ -577,9 +579,10 @@ export interface InspectorProps {
   send: Send;
   nextId: () => string;
   onPreset: (preset: string) => void;
+  onInsert: (node: PageNode, at: Location) => Promise<void> | void;
 }
 
-export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, send, nextId, onPreset }: InspectorProps) {
+export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, send, nextId, onPreset, onInsert }: InspectorProps) {
   const node = findNode(doc, id);
   if (!node) return null;
   if (isText(node))
@@ -617,7 +620,9 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   // en el idioma de la página.
   const usual = new Set([...(block.props.required ?? []), ...presets.flatMap((p) => Object.keys((p.node as ElementNode).props ?? {}))]);
   const content = props.filter(([name]) => !LOOK.has(name) && !(ficha && name === "labels"));
-  const rest = ficha ? content.filter(([name]) => usual.has(name)) : content;
+  // Los nombres para lectores de pantalla y las medidas de un layout, aparte: son muchos y ya traen un valor.
+  const rare = (name: string) => block.package === "zout" && /(?:Label|Breakpoint|^mainAs|^label|^labels|^id)$/.test(name);
+  const rest = content.filter(([name]) => (ficha ? usual.has(name) : !rare(name) || block.props.required?.includes(name)));
   const more = content.filter((prop) => !rest.includes(prop));
   const group = (value: string, title: string, content: ReactNode) => ({ value, title, content });
   // Un contenedor de una sola clase de piezas (pestañas, secciones, puntos de una lista) las añade desde aquí.
@@ -626,6 +631,14 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   const addPiece = () => {
     const fresh = piece && freshNode(piece);
     if (fresh) void send("insert", { node: withNewIds(fresh, nextId), at: { parent: id, index: node.children?.length ?? 0 } });
+  };
+  const zones = fixed ? [] : emptyZones(node);
+  const addZone = async (slot: string) => {
+    const zone = zones.find((z) => z.slot === slot);
+    const fresh = zone && zoneNode(node.type, zone);
+    const needs = zoneNeeds(node.type, slot);
+    if (needs) await send("update", { id, props: needs });
+    if (fresh) await onInsert(fresh, { parent: id, slot, index: 0 });
   };
   const styles = (...keys: string[]) => <StyleControls node={node} keys={keys} colors={colors} send={send} />;
 
@@ -648,6 +661,17 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
                 <Button size="sm" variant="outline" icon="plus" fullWidth onClick={addPiece}>
                   Añadir {titleOf(piece.type).toLowerCase()}
                 </Button>
+              ) : null}
+              {zones.length ? (
+                <Field label="Añadir una zona" hint="También puedes soltar bloques sobre las que ya están.">
+                  <div className="ze-zones">
+                    {zones.map(({ slot, label }) => (
+                      <Button key={slot} size="sm" variant="outline" icon="plus" onClick={() => void addZone(slot)}>
+                        {label}
+                      </Button>
+                    ))}
+                  </div>
+                </Field>
               ) : null}
               {!editable && presets.length > 1 ? (
                 <Field label="Punto de partida" hint="Este bloque se inserta ya montado: aquí se cambia por otro de sus ejemplos.">

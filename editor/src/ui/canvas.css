@@ -49,6 +49,14 @@ body {
   font: var(--z-weight-medium) var(--z-text-title) / 1 var(--z-font-sans);
   pointer-events: none;
 }
+/* En una barra o en una columna de iconos, el hueco no la agranda. */
+:is(.z-titlebar__center, .z-rail__items, .z-sidebar__sections, .z-sidebar__body)[data-ze-empty] {
+  min-block-size: var(--z-space-8);
+}
+/* Cada cambio pinta otra vez la página: el cajón abierto no vuelve a entrar deslizándose. */
+.z-shell__drawer {
+  animation: none;
+}
 /* Dentro de otro vacío no se repite el aviso. */
 [data-ze-empty] [data-ze-empty] {
   min-block-size: var(--z-space-8);
