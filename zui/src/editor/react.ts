@@ -6,7 +6,16 @@
 // comportamiento propio. Los bloques `preset` salen con su marcado estático (su comportamiento, con zui/dom).
 // Sin hooks ni manejadores: se puede llamar desde un Server Component.
 
-import { type ComponentType, Fragment, type ReactElement, type ReactNode, cloneElement, createElement, isValidElement } from "react";
+import {
+  type ComponentType,
+  Fragment,
+  type ReactElement,
+  type ReactNode,
+  cloneElement,
+  createElement,
+  isValidElement,
+  version,
+} from "react";
 import type { VEl, VNode } from "../core/vnode";
 import { trustedHTML } from "../trusted";
 import { BUILTIN_BLOCKS } from "./blocks";
@@ -52,6 +61,8 @@ const ATTR: Record<string, string> = {
   minlength: "minLength",
   maxlength: "maxLength",
   novalidate: "noValidate",
+  // React 18 no los conoce y los escribe tal cual.
+  ...(Number.parseInt(version, 10) < 19 ? {} : { popovertarget: "popoverTarget", popovertargetaction: "popoverTargetAction" }),
 };
 
 const BOOLEAN = new Set(["hidden", "disabled", "required", "checked", "selected", "novalidate"]);
@@ -112,7 +123,11 @@ function toElement(node: VNode | RawHtml, key: string | number, ctx: Ctx): React
     // Los de BOOLEAN son booleanos para React: con "" los quitaría.
     props[node.t.includes("-") ? k : (ATTR[k] ?? k)] = v === true && !BOOLEAN.has(k) ? "" : v;
   }
-  if (node.s) props.style = { ...node.s };
+  // React espera `flexGrow`: con `flex-grow` le añadiría px al número.
+  if (node.s)
+    props.style = Object.fromEntries(
+      Object.entries(node.s).map(([k, v]) => [k.startsWith("--") ? k : k.replace(/-(\w)/g, (_, c: string) => c.toUpperCase()), v]),
+    );
   const kids = uncontrolled(node, props) ? [] : (node.c ?? []).map((c, i) => toElement(c as VNode | RawHtml, i, ctx));
   return createElement(node.t, props, ...(kids.length ? kids : []));
 }
@@ -185,6 +200,21 @@ function nodes(list: readonly PageNode[], blocks: Map<string, BlockSpec>, o: Rea
   return list.map((node) => one(node, blocks, o));
 }
 
+/**
+ * Las props de un documento sin las direcciones que ejecutan código, a cualquier profundidad. En el marcado propio las quita
+ * `safeUrl`; un componente recibe las props tal cual, y React 18 las escribiría.
+ */
+function withoutScripts(value: unknown, name = ""): unknown {
+  if (typeof value === "string")
+    // Como el navegador: sin espacios ni caracteres de control delante ni en medio del esquema.
+    return /(?:href|src|url|action|cite)$/i.test(name) && /^(?:javascript|vbscript):/i.test(value.replace(/[\0-\x20]/g, ""))
+      ? undefined
+      : value;
+  if (Array.isArray(value)) return value.map((item) => withoutScripts(item, name));
+  if (value === null || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, withoutScripts(item, key)]));
+}
+
 function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, parent?: RenderPart): ReactNode {
   const node = unfoldPreset(given, blocks, o.catalog);
   if (isText(node)) return node.text;
@@ -201,7 +231,9 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
   ) {
     const props: Record<string, unknown> = {
       key: node.id,
-      ...(spec?.widget ? presetProps(node, o.catalog) : (spec?.toProps?.(node.props ?? {}, node.id) ?? node.props)),
+      ...(withoutScripts(
+        spec?.widget ? presetProps(node, o.catalog) : (spec?.toProps?.(node.props ?? {}, node.id) ?? node.props ?? {}),
+      ) as object),
     };
     // Las props de un documento no llevan guiones.
     if (props.ariaLabel !== undefined) {
@@ -209,7 +241,7 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
       delete props.ariaLabel;
     }
     // Un hueco de una sola pieza la recibe tal cual: `trigger` de un menú le añade sus atributos.
-    for (const [name, list] of Object.entries(node.slots ?? {}))
+    for (const [name, list] of Object.entries(node.slots ?? {}).filter(([, list]) => list.length))
       props[name] =
         spec?.slots?.[name]?.max === 1 && list.length === 1
           ? nodes(list, blocks, o)[0]

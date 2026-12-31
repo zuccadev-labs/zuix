@@ -28,6 +28,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 - `CardBanner` ya no tiñe con el color de la cinta la tarjeta que lleva dentro.
 - `renderToDOM` y `toDOM` crean los SVG en su espacio de nombres.
+- `toReact` con tus componentes filtra las direcciones de cada prop: `javascript:` y `vbscript:` no llegan al componente.
+- `toReact` escribe bien los estilos sin unidad, como `flex-grow`: salían en píxeles.
 - `ImageCropper` filtra la dirección de la imagen como los demás componentes: `javascript:` y otros esquemas no llegan a `src`.
 - Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
 
