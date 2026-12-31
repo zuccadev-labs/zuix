@@ -1,7 +1,7 @@
 // Lo que el editor dibuja sobre la página: contornos con sus asas, la línea de soltar, los huecos vacíos y la zona de
 // añadir del final. Solo mira el documento y avisa de los gestos; quien cambia la página es el editor.
 import { iconElement } from "@zuccadev-labs/zuix-zicon/dom";
-import { type Canvas, isText, findNode, pathTo, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
+import { type Canvas, isText, findNode, nodeIdAt, pathTo, slotOf, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
 import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { blockOf, type Box, catalog, type Drop, dropTarget, staysPut, titleOf } from "./model";
 
@@ -9,6 +9,9 @@ const THRESHOLD = 6;
 const COLOR_TOKENS = [
   ...new Set(["canvas", "accent", ...(catalog.style.color?.tokens ?? []), ...(catalog.style.background?.tokens ?? [])]),
 ];
+
+/** Donde van los bloques de una sección de acordeón y de un plegable. */
+const SECTION_BODY = ":scope > .z-accordion__content > .z-accordion__body, :scope > .z-collapsible__content";
 
 type BoxKind = "hover" | "select";
 /** Aire entre un bloque y su barra, y entre la barra y el borde de la página. */
@@ -18,8 +21,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const origin = new URL(location.href).origin;
   const say = (message: FromCanvas) => window.parent.postMessage(wrap(message), origin);
   const elementOf = (id: string) => container.querySelector<HTMLElement>(`[data-z-node="${CSS.escape(id)}"]`);
-  const nodeAt = (target: EventTarget | null) =>
-    (target as Element | null)?.closest?.("[data-z-node]")?.getAttribute("data-z-node") ?? null;
+  const nodeAt = nodeIdAt;
   const boxOf = (id: string | null): Box | null => {
     const r = (id === null ? container : elementOf(id))?.getBoundingClientRect();
     return r && r.width + r.height > 0 ? { x: r.x, y: r.y, width: r.width, height: r.height } : null;
@@ -141,8 +143,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
     for (const el of container.querySelectorAll<HTMLElement>("[data-z-node]")) {
       const node = findNode(canvas.document, nodeAt(el) ?? "");
       const rule = node && !isText(node) ? blockOf(node.type)?.children : undefined;
-      const empty = Boolean(node && rule?.accepts?.includes("flow") && !slotsOf(node).some(([, kids]) => kids.length));
-      el.toggleAttribute("data-ze-empty", empty);
+      // Una sección lleva su título en un hueco y lo que se llena es su cuerpo.
+      const body = el.querySelector(SECTION_BODY) ?? (el.matches(".z-tabs__panel") ? el : null);
+      const filled = body && node ? slotOf(node).length > 0 : Boolean(node && slotsOf(node).some(([, kids]) => kids.length));
+      (body ?? el).toggleAttribute("data-ze-empty", Boolean(node && rule?.accepts?.includes("flow") && !filled));
     }
     const image = container.querySelectorAll<HTMLImageElement>("img[data-z-node]");
     for (const el of image) el.toggleAttribute("data-ze-empty", !el.getAttribute("src"));

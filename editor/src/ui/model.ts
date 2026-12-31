@@ -123,6 +123,9 @@ export interface StructureNode {
 
 const short = (text: string) => (text.length > 24 ? `${text.slice(0, 23)}…` : text);
 
+/** Huecos que dan nombre al bloque: van antes que su contenido. */
+const NAMES = new Set(["title", "label"]);
+
 const SLOTS: Record<string, string> = {
   action: "Acción",
   actions: "Acciones",
@@ -130,6 +133,8 @@ const SLOTS: Record<string, string> = {
   title: "Título",
   header: "Cabecera",
   footer: "Pie",
+  badge: "Insignia",
+  label: "Nombre",
 };
 
 /**
@@ -141,7 +146,10 @@ export function structure(list: readonly PageNode[], slot: string = CHILDREN): S
   return list.flatMap((node) => {
     if (isText(node)) return [];
     const slots = slotsOf(node);
-    const text = slots.flatMap(([, kids]) => kids).find((kid) => isText(kid));
+    const text = slots
+      .toSorted(([a], [b]) => Number(NAMES.has(b)) - Number(NAMES.has(a)))
+      .flatMap(([, kids]) => kids)
+      .find((kid) => isText(kid));
     const children = slots.flatMap(([name, kids]) => structure(kids, name));
     const label = prefix + titleOf(node.type);
     return [
@@ -176,7 +184,12 @@ export interface TextField {
 export function textFields(node: ElementNode): TextField[] {
   const spec = blockOf(node.type);
   if (!spec || spec.html === "preset") return [];
-  const rules = [...(spec.children ? [[CHILDREN, spec.children] as const] : []), ...Object.entries(spec.slots)];
+  const slots = Object.entries(spec.slots);
+  const rules = [
+    ...slots.filter(([slot]) => NAMES.has(slot)),
+    ...(spec.children ? [[CHILDREN, spec.children] as const] : []),
+    ...slots.filter(([slot]) => !NAMES.has(slot)),
+  ];
   return rules.flatMap(([slot, rule]): TextField[] => {
     const kids = slotOf(node, slot);
     const texts = kids.filter(isText).map((kid) => ({ slot, id: kid.id, text: kid.text }));

@@ -204,8 +204,8 @@ describe("lógica de la interfaz", () => {
     assert.deepEqual(dropLocation(doc, "s", "inside"), { parent: "s", slot: "children", index: 1 });
     assert.equal(dropLocation(doc, "t", "inside"), null);
     assert.deepEqual(textFields(doc.body[1] as never), [
-      { slot: "children", id: null, text: "" },
       { slot: "title", id: "ct", text: "Tip" },
+      { slot: "children", id: null, text: "" },
     ]);
   });
 

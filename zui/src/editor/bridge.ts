@@ -11,7 +11,9 @@
 // su padre con un origen admitido).
 
 import { createUndoStack } from "../core/undo";
-import { WIDGET_BLOCKS } from "./blocks";
+import { selectTab, setAccordionOpen } from "../dom/core";
+import { setCollapsibleOpen } from "../dom/navigation";
+import { BUILTIN_BLOCKS, WIDGET_BLOCKS } from "./blocks";
 import { safeTokenValue } from "./brand";
 import { type DomView, type Hydrator, renderToDOM } from "./dom";
 import { migrateDocument } from "./migrate";
@@ -31,13 +33,14 @@ import {
   envelopeProblem,
   originAllowed,
 } from "./protocol";
-import { type BlockSpec, presetProps } from "./render";
+import { type BlockSpec, presetProps, registry, unfoldPreset } from "./render";
 import {
   CHILDREN,
   detachPreset,
   findNode,
   insertNode,
   locate,
+  mapTree,
   moveNode,
   pathTo,
   removeNode,
@@ -98,6 +101,25 @@ export interface Canvas {
   destroy(): void;
 }
 
+/** Id del bloque que hay en un punto del lienzo. El botón de una pestaña es de su panel, que está en otra parte del árbol. */
+export function nodeIdAt(target: EventTarget | null): string | null {
+  const el = target as Element | null;
+  const own = el?.closest?.("[data-z-node]") ?? null;
+  const tab = el?.closest?.(".z-tabs__tab[aria-controls]");
+  const panel = tab && !tab.contains(own) ? tab.ownerDocument.getElementById(tab.getAttribute("aria-controls") as string) : null;
+  return (panel?.hasAttribute("data-z-node") ? panel : own)?.getAttribute("data-z-node") ?? null;
+}
+
+/** Abre las pestañas, secciones y plegables que tapan un elemento (y él mismo, si es una pieza de esas). */
+function reveal(el: Element): void {
+  for (let at: Element | null = el; at; at = at.parentElement) {
+    const part = at as HTMLElement;
+    if (part.matches(".z-tabs__panel[hidden]")) selectTab(part.closest(".z-tabs") as Element, part.dataset.value ?? part.id);
+    else if (part.matches('.z-accordion__item[data-state="closed"]')) setAccordionOpen(part, true, false);
+    else if (part.matches('.z-collapsible[data-state="closed"]')) setCollapsibleOpen(part, true);
+  }
+}
+
 /** Códigos de error que no impiden aplicar un cambio: se devuelven como avisos en `changed`. */
 const SOFT = new Set(["a11y.name", "a11y.alt", "a11y.text", "nesting.required", "a11y.heading-order", "a11y.multiple-h1"]);
 
@@ -110,6 +132,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
   let rejected = 0;
   let port: MessagePort | null = null;
   const history = createUndoStack<PageDocument>({ limit: o.history?.limit, merge: o.history?.merge });
+  const specs = registry([...BUILTIN_BLOCKS, ...(o.blocks ?? [])]);
   const view: DomView = renderToDOM(document, o.container, { catalog: o.catalog, blocks: o.blocks, ids: true, hydrate: o.hydrate });
   const overlay: Overlay = createOverlay(doc);
   const typeOf = (id: string | null) => {
@@ -129,9 +152,10 @@ export function createCanvas(o: CanvasOptions): Canvas {
     };
   };
 
-  const paintSelection = () => {
+  const paintSelection = (show = false) => {
     const sel = selected ? view.elementOf(selected) : null;
     if (selected && !findNode(document, selected)) selected = null;
+    if (sel && show) reveal(sel);
     overlay.show("select", sel, typeOf(selected));
     overlay.show("hover", hovered && hovered !== selected ? view.elementOf(hovered) : null, typeOf(hovered));
   };
@@ -146,13 +170,15 @@ export function createCanvas(o: CanvasOptions): Canvas {
     if (reason === "load") history.clear();
     document = next;
     view.update(document);
-    paintSelection();
+    // Pintar otra vez cierra lo que no empieza abierto: se vuelve a enseñar lo elegido.
+    paintSelection(true);
     send("changed", { document, reason, canUndo: history.canUndo, canRedo: history.canRedo, warnings: soft }, replyTo);
   };
 
   const selectNode = (id: string | null, replyTo?: number) => {
     selected = id && findNode(document, id) ? id : null;
-    paintSelection();
+    // Con un clic ya está a la vista, y abre o cierra su sección el propio clic.
+    paintSelection(replyTo !== undefined);
     const el = selected ? view.elementOf(selected) : null;
     send(
       "selected",
@@ -329,7 +355,9 @@ export function createCanvas(o: CanvasOptions): Canvas {
         case "hello":
           return;
         case "load": {
-          const { document: next } = migrateDocument(msg.payload.document);
+          const migrated = migrateDocument(msg.payload.document).document;
+          // Para editarlo, un bloque guardado con el nombre de un ejemplo pasa a llevar sus bloques.
+          const next = { ...migrated, body: mapTree(migrated.body, (n) => unfoldPreset(n, specs, o.catalog)) };
           selected = null;
           hovered = null;
           return commit(next, "load", reply);
@@ -472,8 +500,6 @@ export function createCanvas(o: CanvasOptions): Canvas {
   win.addEventListener("message", onWindowMessage);
 
   // Interacción dentro del lienzo: clic selecciona (y no navega ni envía), el puntero marca, Escape deselecciona.
-  const nodeAt = (target: EventTarget | null) =>
-    (target as Element | null)?.closest?.("[data-z-node]")?.getAttribute("data-z-node") ?? null;
   const onClick = (event: MouseEvent) => {
     if (!o.container.contains(event.target as Node)) return;
     event.preventDefault();
@@ -481,14 +507,14 @@ export function createCanvas(o: CanvasOptions): Canvas {
       swallowClick = false;
       return;
     }
-    selectNode(nodeAt(event.target));
+    selectNode(nodeIdAt(event.target));
   };
   const onSubmit = (event: Event) => event.preventDefault();
   // Arrastrar una pieza de un layout adaptativo a otra área la mueve en la clase actual (orden y área por clase).
   let drag: { id: string; parent: string; x: number; y: number; moved: boolean } | null = null;
   let swallowClick = false;
   const pieceAt = (target: EventTarget | null) => {
-    let id = nodeAt(target);
+    let id = nodeIdAt(target);
     while (id) {
       const at = locate(document, id);
       if (!at || at.parent === null) return null;
@@ -526,7 +552,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
         return;
       }
     }
-    hoverNode(o.container.contains(event.target as Node) ? nodeAt(event.target) : null);
+    hoverNode(o.container.contains(event.target as Node) ? nodeIdAt(event.target) : null);
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.key === "Escape" && selected) selectNode(null);

@@ -172,15 +172,15 @@ describe("catálogo", () => {
   });
 
   test("cada tipo dice cuándo usarlo y, en un bloque por preset, cuál insertar", () => {
-    const tabs = catalog.blocks.find((b) => b.type === "Tabs");
+    const toolbar = catalog.blocks.find((b) => b.type === "Toolbar");
     assert.deepEqual(
-      tabs?.variants.find((v) => v.value === "underline"),
+      toolbar?.variants.find((v) => v.value === "plain"),
       {
         prop: "variant",
-        value: "underline",
-        label: "Subrayado",
-        description: "Secciones de una página, con muchas pestañas",
-        preset: "subrayado",
+        value: "plain",
+        label: "Sin fondo",
+        description: "Dentro de un panel que ya tiene fondo",
+        preset: "barra-de-un-panel-plain-sm",
       },
     );
     for (const b of catalog.blocks.filter((x) => x.html === "preset"))
@@ -536,7 +536,7 @@ describe("DOM y React", () => {
     const html = renderToStaticMarkup(toReact(d, { catalog, components: zui as unknown as Record<string, unknown> }));
     assert.match(html, /class="z-btn z-btn--primary"/);
     assert.match(html, /margin:var\(--z-space-2\)/);
-    assert.throws(() => toReact(doc([{ id: "r", type: "TabPanel" }]), { catalog }), /sin componente/);
+    assert.throws(() => toReact(doc([{ id: "r", type: "NavLink" }]), { catalog }), /sin componente/);
     void React;
   });
 });

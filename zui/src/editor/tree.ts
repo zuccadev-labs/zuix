@@ -280,10 +280,10 @@ function editNode(doc: PageDocument, id: string, fn: (node: ElementNode) => Elem
   return { ...doc, body };
 }
 
-/** Copia profunda de un subárbol con ids nuevos (duplicar, insertar un preset). */
-export function withNewIds(node: PageNode, nextId: () => string): PageNode {
-  if (isText(node)) return { ...node, id: nextId() };
-  const out: ElementNode = { ...node, id: nextId() };
+/** Copia profunda de un subárbol con ids nuevos (duplicar, insertar un preset). `nextId` recibe el que tenía cada nodo. */
+export function withNewIds(node: PageNode, nextId: (id: string) => string): PageNode {
+  if (isText(node)) return { ...node, id: nextId(node.id) };
+  const out: ElementNode = { ...node, id: nextId(node.id) };
   if (node.children) out.children = node.children.map((c) => withNewIds(c, nextId));
   if (node.slots) out.slots = Object.fromEntries(Object.entries(node.slots).map(([k, v]) => [k, v.map((c) => withNewIds(c, nextId))]));
   return out;

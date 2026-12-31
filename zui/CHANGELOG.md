@@ -11,6 +11,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   medidores, relojes, calendarios, chat, asistente, código, tableros y selectores. Sus props traen su JSON Schema, también el
   de las listas. Las páginas guardadas con `preset` siguen valiendo. Nuevas funciones `detachPreset` y `presetProps`.
   A cambio, `toHTML` y `toReact` pesan más: unos 190 KB comprimidos si se cargan en el navegador.
+- Conector de editores: `Tabs`, `Accordion` y `Collapsible` llevan bloques dentro de cada sección. `TabPanel` se puede poner en
+  una página y hay un bloque nuevo, `AccordionItem`. Las páginas guardadas con `preset` siguen valiendo. En el lienzo, elegir un
+  bloque abre la sección en la que está. Nuevos `nodeIdAt` y, para bloques propios, `items` y `parent` en `RenderContext`.
+- Modo DOM: `setAccordionOpen(section, open)` abre o cierra una sección de un acordeón.
 - Modo DOM: una pieza con `data-z-props` se monta con esa ficha.
 
 ### Corregido

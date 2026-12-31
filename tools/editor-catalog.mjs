@@ -633,6 +633,16 @@ for (const block of blocks) {
     used.add(p.id);
     block.presets.unshift(p);
   }
+  // Un preset propio con el título de un ejemplo de html.json da su mismo marcado. Los ids son los del documento, y
+  // `data-value` es opcional en el contrato.
+  for (const p of block._spec?.presets ?? []) {
+    const contract = isMain ? contracts[block.package]?.[m.name]?.examples.find((e) => e.title === p.title) : undefined;
+    if (!contract) continue;
+    checkedExamples += 1;
+    const html = E.toHTML({ format: "zuix.page", schemaVersion: 1, body: [p.node] }, { builtins: E.BUILTIN_BLOCKS });
+    const plain = (text) => normalize(text).replace(/ (id|aria-(?:labelledby|controls)|data-value)="[^"]*"/g, "");
+    compare(`${block.type} · "${p.title}"`, plain(html), plain(contract.html));
+  }
   if (!block.presets.length) block.presets.push(defaultPreset(block, used));
 }
 for (const b of blocks) if (b.html === "template" && b.package === "core") b.presets.push(defaultPreset(b, new Set()));

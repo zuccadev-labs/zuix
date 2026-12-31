@@ -994,6 +994,22 @@ function setSection(item: Element, open: boolean, animate = false): void {
   }
 }
 
+/** Abre o cierra una sección de un `.z-accordion` (con `data-type="single"`, abrirla cierra las demás). Emite `z:change { value }`. */
+export function setAccordionOpen(section: HTMLElement, open: boolean, animate = true): void {
+  const root = section.closest<HTMLElement>(".z-accordion");
+  if (open && root && root.dataset.type !== "multiple")
+    for (const other of accordionItems(root)) if (other !== section) setSection(other, false, animate);
+  setSection(section, open, animate);
+  if (!root) return;
+  lockAccordion(root);
+  // Secciones abiertas, como `onValueChange` del Accordion de React.
+  emit(root, "change", {
+    value: accordionItems(root)
+      .filter((item) => item.dataset.state === "open")
+      .map(sectionValue),
+  });
+}
+
 /** `data-collapsible="false"` (una sola abierta): la cabecera de la abierta no la cierra y lleva aria-disabled. */
 function lockAccordion(root: HTMLElement): void {
   const lock = root.dataset.collapsible === "false" && root.dataset.type !== "multiple";
@@ -1194,19 +1210,7 @@ function onClick(event: MouseEvent): void {
   if (trigger) {
     const section = trigger.closest<HTMLElement>(".z-accordion__item");
     if (!section || isDisabled(trigger) || section.hasAttribute("data-disabled")) return;
-    const root = section.closest<HTMLElement>(".z-accordion");
-    const open = trigger.dataset.state !== "open";
-    if (open && root && root.dataset.type !== "multiple")
-      for (const other of accordionItems(root)) if (other !== section) setSection(other, false, true);
-    setSection(section, open, true);
-    if (root) lockAccordion(root);
-    // Secciones abiertas, como `onValueChange` del Accordion de React.
-    if (root)
-      emit(root, "change", {
-        value: accordionItems(root)
-          .filter((item) => item.dataset.state === "open")
-          .map(sectionValue),
-      });
+    setAccordionOpen(section, trigger.dataset.state !== "open");
     return;
   }
 

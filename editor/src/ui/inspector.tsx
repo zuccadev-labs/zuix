@@ -32,10 +32,12 @@ import {
   resolveTemplate,
   type SizeClass,
   templateAreas,
+  withNewIds,
 } from "@zuccadev-labs/zuix-zui/editor";
 import { copyOf, fieldsOf, isObject, listItems, newItem, objectOf, plainSchema, titleOfItem } from "./data";
-import { blockOf, catalog, textFields } from "./model";
+import { blockOf, catalog, textFields, titleOf } from "./model";
 import { DATA_LABELS, PROP_LABELS, VALUE_LABELS } from "./names";
+import { freshNode } from "./starters";
 
 export type Send = <K extends "insert" | "move" | "remove" | "update" | "adapt" | "undo" | "redo">(
   type: K,
@@ -66,6 +68,7 @@ const SLOT_LABELS: Record<string, string> = {
   lead: "Entradilla",
   header: "Cabecera",
   footer: "Pie",
+  label: "Nombre",
 };
 
 /**
@@ -617,6 +620,13 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
   const rest = ficha ? content.filter(([name]) => usual.has(name)) : content;
   const more = content.filter((prop) => !rest.includes(prop));
   const group = (value: string, title: string, content: ReactNode) => ({ value, title, content });
+  // Un contenedor de una sola clase de piezas (pestañas, secciones, puntos de una lista) las añade desde aquí.
+  const kinds = block.children?.accepts ? [] : (block.children?.types ?? []);
+  const piece = kinds.length === 1 ? blockOf(kinds[0] as string) : undefined;
+  const addPiece = () => {
+    const fresh = piece && freshNode(piece);
+    if (fresh) void send("insert", { node: withNewIds(fresh, nextId), at: { parent: id, index: node.children?.length ?? 0 } });
+  };
   const styles = (...keys: string[]) => <StyleControls node={node} keys={keys} colors={colors} send={send} />;
 
   return (
@@ -634,6 +644,11 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
             <div className="ze-fields">
               <p className="ze-note">{block.description?.replaceAll("`", "")}</p>
               {texts.length ? <TextSection node={node} send={send} nextId={nextId} /> : null}
+              {piece ? (
+                <Button size="sm" variant="outline" icon="plus" fullWidth onClick={addPiece}>
+                  Añadir {titleOf(piece.type).toLowerCase()}
+                </Button>
+              ) : null}
               {!editable && presets.length > 1 ? (
                 <Field label="Punto de partida" hint="Este bloque se inserta ya montado: aquí se cambia por otro de sus ejemplos.">
                   <Select
