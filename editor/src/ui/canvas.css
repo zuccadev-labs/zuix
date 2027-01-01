@@ -57,6 +57,26 @@ body {
 .z-shell__drawer {
   animation: none;
 }
+/* Lo que abre el bloque elegido se despliega en su sitio: así se ve y se edita sin tapar la página. */
+[data-ze-open] {
+  position: relative;
+  inset: auto;
+  display: block;
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: none;
+  margin: var(--z-space-2) 0 0;
+  animation: none;
+}
+[data-ze-open]::after {
+  display: none;
+}
+:is(.z-modal, .z-drawer)[data-ze-open] {
+  display: flex;
+  inline-size: min(var(--z-modal-width, var(--z-drawer-size)), 100%);
+}
 /* Dentro de otro vacío no se repite el aviso. */
 [data-ze-empty] [data-ze-empty] {
   min-block-size: var(--z-space-8);

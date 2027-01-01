@@ -18,6 +18,11 @@ const BODY = [
   ".z-fieldset__body",
   ".z-field__body",
   ".z-card-banner__card",
+  ".z-modal__body",
+  ".z-drawer__body",
+  ".z-popover__body",
+  ".z-popover:not([data-arrow])",
+  ".z-hovercard",
   ".z-shell__content",
   ".z-sidebar__sections",
   ".z-sidebar__body",
@@ -51,6 +56,34 @@ export function openDrawerOf(el: Element | null): void {
   if (!side || !shell) return;
   side.focus = () => {};
   setPanelOpen(shell, side.matches(".z-shell__side") ? "sidebar" : "inspector", true);
+}
+
+const LAYER = ".z-modal, .z-drawer, .z-popover[popover], .z-hovercard, .z-toggletip[popover], .z-menu[popover]:not(.z-menu .z-menu)";
+/** Los bloques que llevan dentro algo que se abre. Un campo de fecha también abre un panel, pero no se edita en él. */
+const OPENS = new Set([
+  "Modal",
+  "Drawer",
+  "Popover",
+  "Popconfirm",
+  "HoverCard",
+  "Toggletip",
+  "ContextMenu",
+  "Menu",
+  "SplitButton",
+  "FabMenu",
+]);
+/** Despliega en su sitio lo que abre el bloque elegido, o el bloque en el que está, y recoge lo demás. */
+export function openLayersOf(canvas: Canvas, container: HTMLElement): void {
+  const path = (canvas.selected && pathTo(canvas.document, canvas.selected)) || [];
+  const open = new Set(path);
+  for (const layer of container.querySelectorAll<HTMLElement>(LAYER)) {
+    const id = nodeIdAt(layer) ?? "";
+    const node = findNode(canvas.document, id);
+    const shown = Boolean(open.has(id) && node && !isText(node) && OPENS.has(node.type));
+    layer.toggleAttribute("data-ze-open", shown);
+    // Con `open` y sin `showModal()` se ve, y el resto de la página sigue viva.
+    if (layer.localName === "dialog") layer.toggleAttribute("open", shown);
+  }
 }
 
 export function createChrome(canvas: Canvas, container: HTMLElement): void {
@@ -136,6 +169,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
 
   const place = () => {
     frame = 0;
+    openLayersOf(canvas, container);
     const busy = Boolean(drag?.moved || palette || editing);
     const targets: Record<BoxKind, string | null> = {
       select: editing ? null : canvas.selected,

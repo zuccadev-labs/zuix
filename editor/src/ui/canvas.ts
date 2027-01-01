@@ -3,7 +3,7 @@
 import "@zuccadev-labs/zuix-zicon/element";
 import { type Canvas, createCanvas, defaultHydrator, renderToDOM } from "@zuccadev-labs/zuix-zui/editor";
 import { hydrate as zoutHydrate, init as zoutInit } from "@zuccadev-labs/zuix-zout/dom";
-import { createChrome, openDrawerOf } from "./chrome";
+import { createChrome, openDrawerOf, openLayersOf } from "./chrome";
 import "./locales";
 import { type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { catalog } from "./model";
@@ -14,11 +14,21 @@ const container = document.getElementById("page") as HTMLElement;
 const origin = new URL(location.href).origin;
 zoutInit();
 let canvas: Canvas | undefined;
+/** Al editar, un botón se elige y no abre nada: un diálogo abierto dejaría inerte el lienzo. */
+const ACTS = ["open", "close", "confirm", "context", "tooltip", "hovercard", "toggletip"].map((name) => `data-z-${name}`);
 const hydrate = [
+  (root: HTMLElement) => {
+    if (!canvas) return;
+    for (const el of root.querySelectorAll(ACTS.map((name) => `[${name}]`).join())) for (const name of ACTS) el.removeAttribute(name);
+  },
   defaultHydrator,
   zoutHydrate,
-  // Pintar otra vez deja cerrados los cajones: el de lo elegido se vuelve a abrir.
-  (root: HTMLElement) => void (canvas?.selected && openDrawerOf(root.querySelector(`[data-z-node="${CSS.escape(canvas.selected)}"]`))),
+  // Pintar otra vez deja cerrado lo que se abre: lo de lo elegido se vuelve a abrir.
+  (root: HTMLElement) => {
+    if (!canvas?.selected) return;
+    openDrawerOf(root.querySelector(`[data-z-node="${CSS.escape(canvas.selected)}"]`));
+    openLayersOf(canvas, root);
+  },
 ];
 
 if (new URLSearchParams(location.search).has("preview")) {
