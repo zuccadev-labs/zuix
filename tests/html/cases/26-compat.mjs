@@ -22,7 +22,7 @@ export default async function ({ page, test, ok, note }) {
   // La página compartida vive en el contexto por defecto, que no admite otra: cada página propia trae el suyo.
   const browser = page.context().browser();
 
-  async function open({ compat = false, theme = "dark", brand = "dazlabs", noPopover = false } = {}) {
+  async function open({ compat = false, theme = "dark", brand = "dazlabs", noPopover = false, now } = {}) {
     const p = await browser.newPage({ viewport: VIEWPORT });
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
@@ -39,6 +39,7 @@ export default async function ({ page, test, ok, note }) {
         }),
       );
     if (noPopover) await p.addInitScript(removePopoverApi);
+    if (now) await p.clock.setFixedTime(now);
     await p.goto(url);
     await p.waitForFunction(() => customElements.get("z-icon"));
     await p.evaluate(
@@ -177,7 +178,9 @@ export default async function ({ page, test, ok, note }) {
     ["dark", "zuccadev"],
   ])
     await test(`compat: cada elemento con los colores de la hoja normal (${brand}, ${theme})`, async () => {
-      const pages = [await open({ theme, brand }), await open({ compat: true, theme, brand })];
+      // El mismo instante en las dos: al cruzar una hora en punto, WorldClock quita o pone «Tomorrow» y sobra un elemento.
+      const now = new Date();
+      const pages = [await open({ theme, brand, now }), await open({ compat: true, theme, brand, now })];
       try {
         const [a, b] = [await snapshot(pages[0].p), await snapshot(pages[1].p)];
         ok(a.out.length === b.out.length && a.out.length > 5000, `elementos: ${a.out.length} y ${b.out.length}`);
