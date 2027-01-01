@@ -180,7 +180,6 @@ describe("catálogo", () => {
         value: "plain",
         label: "Sin fondo",
         description: "Dentro de un panel que ya tiene fondo",
-        preset: "barra-de-un-panel-plain-sm",
       },
     );
     for (const b of catalog.blocks.filter((x) => x.html === "preset"))
