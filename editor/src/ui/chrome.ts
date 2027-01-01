@@ -387,8 +387,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   const on = <K extends keyof WindowEventMap>(type: K, fn: (event: WindowEventMap[K]) => void) =>
     window.addEventListener(type, fn, { capture: true });
 
+  let pressed: { id: string; el: Element } | null = null;
   on("pointerdown", (event) => {
     swallow = false;
+    pressed = null;
     const target = event.target as Element;
     if (event.button !== 0 || editing?.el.contains(target)) return;
     if (bar.contains(target)) {
@@ -397,9 +399,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
         drag = { id: canvas.selected, x: event.clientX, y: event.clientY, moved: false };
       return;
     }
+    const id = container.contains(target) ? nodeAt(target) : null;
+    if (id) pressed = { id, el: target };
     // Con el dedo se desplaza la página: ahí se arrastra desde el asa. Las piezas de un diseño adaptable van por áreas.
     if (event.pointerType !== "mouse" || target.closest(".z-adaptive__grid")) return;
-    const id = container.contains(target) ? nodeAt(target) : null;
     if (id) drag = { id, x: event.clientX, y: event.clientY, moved: false };
   });
   on("pointermove", (event) => {
@@ -419,6 +422,11 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
   on("pointerup", () => {
     if (!drag?.moved) {
       drag = null;
+      // La página se pintó entre pulsar y soltar (guardó el agente): el clic caería en el fondo y quitaría la selección.
+      if (pressed && !pressed.el.isConnected && findNode(canvas.document, pressed.id)) {
+        swallow = true;
+        say({ t: "select", id: pressed.id });
+      }
       return;
     }
     swallow = true;
