@@ -1418,6 +1418,45 @@
     border-radius: var(--z-radius-full);
     background: currentColor;
   }
+  /* Casillas y opciones nativas con el dibujo de Checkbox y Radio; con colores forzados las pinta el sistema. */
+  @media (forced-colors: none) {
+    .z-filter-bar__input,
+    .z-approval__always-input {
+      appearance: none;
+      display: inline-grid;
+      place-content: center;
+      border: var(--z-stroke) solid var(--z-control-border);
+      border-radius: var(--z-radius-xs);
+      background: var(--z-control-bg);
+      color: var(--z-fg-on-accent);
+      cursor: inherit;
+    }
+    .z-filter-bar__input[type="radio"] {
+      border-radius: var(--z-radius-full);
+    }
+    .z-filter-bar__input:checked,
+    .z-approval__always-input:checked {
+      border-color: transparent;
+      background: var(--z-accent-solid);
+    }
+    .z-filter-bar__input[type="checkbox"]:checked::before,
+    .z-approval__always-input:checked::before {
+      content: "";
+      inline-size: 5px;
+      block-size: 9px;
+      margin-block-start: -2px;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .z-filter-bar__input[type="radio"]:checked::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: var(--z-radius-full);
+      background: currentColor;
+    }
+  }
 
   /* ---- Switch ---- */
   .z-switch {
