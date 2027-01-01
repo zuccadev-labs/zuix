@@ -197,7 +197,8 @@ const scope = new Proxy(
   },
 );
 function evaluate(code) {
-  if (/^\s*function\s/.test(code)) throw new NotConvertible("ejemplo con estado");
+  // Un ejemplo que declara antes sus datos tampoco es solo marcado.
+  if (/^\s*(function|const)\s/.test(code)) throw new NotConvertible("ejemplo con estado");
   const js = transformSync(`<>${code}</>`, { loader: "jsx", jsx: "transform" }).code.trim().replace(/;$/, "");
   return new Function("scope", `with (scope) { return (${js}); }`)(scope);
 }
@@ -518,7 +519,7 @@ function sameIds(html) {
   return html.replace(/ (id|for|aria-(?:labelledby|describedby|controls))="([^"]*)"/g, (_all, name, value) => {
     const ids = value.split(" ").map((id) => {
       const [, root, part] =
-        /^(.+?)-((?:control|list)(?:-group)?(?:-\d+)?|label|hint|error|input|toggle-hint|strength|format)$/.exec(id) ?? [];
+        /^(.+?)-((?:control|list)(?:-group)?(?:-\d+)?|label|hint|error|input|toggle-hint|strength|format|text|rest|name)$/.exec(id) ?? [];
       if (!part) return id;
       const own = /^(toggle-hint|strength|input|format|list.*)$/.test(part) ? "own" : root;
       if (!roots.has(own)) roots.set(own, own === "own" ? "own" : roots.size);

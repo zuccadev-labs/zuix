@@ -229,6 +229,55 @@ UserCard|Tarjeta de usuario|identification
 Countdown|Cuenta atrás|clock
 Clock|Reloj|clock
 WorldClock|Reloj mundial|globe-alt
+ChatHeader|Cabecera de chat|chat-bubble-left-right
+MessageBubble|Mensaje|chat-bubble-bottom-left-text
+DeliveryStatus|Entrega de un mensaje|check
+ThreadSummary|Hilo de respuestas|chat-bubble-left-right
+TypingIndicator|Alguien escribe|ellipsis-horizontal
+AgentStatus|Estado del asistente|sparkles
+Checkpoint|Punto de control|bookmark
+Citation|Cita de una fuente|link
+ModelPicker|Elegir modelo|cpu-chip
+UsageMeter|Medidor de uso|chart-bar
+FormatNumber|Número con formato|calculator
+FormatByte|Tamaño de archivo|server
+FormatDate|Fecha con formato|calendar
+FormatDuration|Duración|clock
+RelativeTime|Hace cuánto|clock
+JsonTree|Árbol de datos|code-bracket
+DashboardGridItem|Hueco del panel|squares-2x2
+DataView|Lista o cuadrícula|squares-2x2
+ItemGroup|Grupo de filas|queue-list
+TimelineItem|Momento de la cronología|clock
+Meter|Medidor|chart-bar
+OverflowList|Lista que se recoge|ellipsis-horizontal
+PriceBreakdown|Desglose del precio|banknotes
+SummaryList|Resumen|list-bullet
+RangeHistogram|Histograma|chart-bar
+DotMatrix|Matriz de puntos|squares-2x2
+LoadingOverlay|Capa de carga|arrow-path
+NotificationBadge|Contador de avisos|bell
+SkeletonGroup|Grupo de marcadores|rectangle-stack
+DateField|Fecha por partes|calendar
+DateInput|Fecha escrita|calendar
+DateTimePicker|Fecha y hora|calendar-days
+DateTimeRangePicker|Rango de fecha y hora|calendar-days
+MonthPicker|Elegir mes|calendar
+WeekPicker|Elegir semana|calendar
+YearPicker|Elegir año|calendar
+TimeField|Hora por partes|clock
+TimeRangePicker|Rango de horas|clock
+TimeZoneSelect|Zona horaria|globe-alt
+Editable|Texto editable|pencil
+InputGroup|Campo con añadidos|rectangle-group
+Listbox|Lista para elegir|list-bullet
+MaskedInput|Campo con formato|credit-card
+Mentions|Menciones|user
+ActionBar|Barra de acciones|bars-2
+ContextMenu|Menú contextual|cursor-arrow-rays
+HoverCard|Ficha al pasar|identification
+Popconfirm|Confirmar en el sitio|question-mark-circle
+Toggletip|Aclaración al pulsar|information-circle
 `;
 
 const table = new Map(

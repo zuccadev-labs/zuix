@@ -95,6 +95,47 @@ function step(item: RenderPart, i: number, current: number, panels: boolean): VE
   );
 }
 
+/** Las páginas de una lista: la de Pagination y la del pie de una tabla. */
+export function pagination(props: Record<string, JsonValue>) {
+  const count = pageTotal(Number(props.pageCount));
+  const current = clampPage(Number(props.page ?? 1), count);
+  const around = Math.max(0, Math.floor(Number(props.siblingCount ?? 1)) || 0);
+  const pattern = s(props.getHref);
+  const control = (n: number, label: string, off: boolean, rel: string | undefined, child: VNode) => {
+    const shared = { class: "z-pagination__btn", "aria-label": label, "aria-current": !rel && n === current ? "page" : undefined };
+    return pattern
+      ? h(
+          "a",
+          {
+            ...shared,
+            href: off ? undefined : safeUrl(pattern.replaceAll("{page}", String(n))),
+            rel: off ? undefined : rel,
+            role: off ? "link" : undefined,
+            "aria-disabled": flag(off),
+          },
+          child,
+        )
+      : h("button", { type: "button", ...shared, disabled: off }, child);
+  };
+  return h(
+    "nav",
+    {
+      "aria-label": s(props.label) ?? "Pagination",
+      class: "z-pagination",
+      "data-size": oneOf(props.size, ["sm", "md"], "md"),
+      "data-page-count": pattern ? undefined : String(count),
+      "data-siblings": pattern || around === 1 ? undefined : String(around),
+    },
+    control(current - 1, s(props.previousLabel) ?? "Previous page", current <= 1, "prev", zicon("chevron-left", 14)),
+    ...pageRange(current, count, around).map((n) =>
+      n === 0
+        ? h("span", { class: "z-pagination__gap", "aria-hidden": "true" }, "…")
+        : control(n, `Page ${n}`, false, undefined, String(n)),
+    ),
+    control(current + 1, s(props.nextLabel) ?? "Next page", current >= count, "next", zicon("chevron-right", 14)),
+  );
+}
+
 export const NAVIGATION_BLOCKS: BlockSpec[] = [
   {
     type: "Breadcrumb",
@@ -380,45 +421,7 @@ export const NAVIGATION_BLOCKS: BlockSpec[] = [
       previousLabel: true,
       nextLabel: true,
     },
-    render: ({ props }) => {
-      const count = pageTotal(Number(props.pageCount));
-      const current = clampPage(Number(props.page ?? 1), count);
-      const around = Math.max(0, Math.floor(Number(props.siblingCount ?? 1)) || 0);
-      const pattern = s(props.getHref);
-      const control = (n: number, label: string, off: boolean, rel: string | undefined, child: VNode) => {
-        const shared = { class: "z-pagination__btn", "aria-label": label, "aria-current": !rel && n === current ? "page" : undefined };
-        return pattern
-          ? h(
-              "a",
-              {
-                ...shared,
-                href: off ? undefined : safeUrl(pattern.replaceAll("{page}", String(n))),
-                rel: off ? undefined : rel,
-                role: off ? "link" : undefined,
-                "aria-disabled": flag(off),
-              },
-              child,
-            )
-          : h("button", { type: "button", ...shared, disabled: off }, child);
-      };
-      return h(
-        "nav",
-        {
-          "aria-label": s(props.label) ?? "Pagination",
-          class: "z-pagination",
-          "data-size": oneOf(props.size, ["sm", "md"], "md"),
-          "data-page-count": pattern ? undefined : String(count),
-          "data-siblings": pattern || around === 1 ? undefined : String(around),
-        },
-        control(current - 1, s(props.previousLabel) ?? "Previous page", current <= 1, "prev", zicon("chevron-left", 14)),
-        ...pageRange(current, count, around).map((n) =>
-          n === 0
-            ? h("span", { class: "z-pagination__gap", "aria-hidden": "true" }, "…")
-            : control(n, `Page ${n}`, false, undefined, String(n)),
-        ),
-        control(current + 1, s(props.nextLabel) ?? "Next page", current >= count, "next", zicon("chevron-right", 14)),
-      );
-    },
+    render: ({ props }) => pagination(props),
     presets: [
       {
         id: "veinte-paginas-data-page-count-emite-z-change",

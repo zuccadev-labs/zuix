@@ -33,10 +33,12 @@ import {
 } from "../core/agenda-view";
 import { findSlots } from "../core/vnode";
 import { localeWeekInfo, todayISO, valid } from "../core/date";
+import { withLocale } from "../core/locale";
 import { safeTimeZone } from "../core/zone";
 import { afterPaint } from "../core/idle";
 import { setCalendarOptions } from "./forms-calendar";
 import { emit, inDom } from "./forms-popup";
+import { localeOf } from "./locale";
 import type { Listen } from "./shared";
 import { patchChildren } from "./vtree";
 
@@ -146,7 +148,7 @@ function configOf(el: HTMLElement, entry: Entry): AgendaConfig {
     sidebar: d.sidebar !== "false",
     showWeekNumber: d.weekNumbers !== "false",
     createButton: yes(d.createButton),
-    labels: mergeLabels(entry.labels),
+    labels: withLocale(localeOf(el), () => mergeLabels(entry.labels)),
     resources: json(el, "[data-resources]") ?? undefined,
     today: valid(d.today) ? d.today : undefined,
     now: Number.isFinite(now) ? now : undefined,

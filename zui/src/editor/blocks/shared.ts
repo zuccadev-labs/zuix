@@ -154,3 +154,11 @@ export const menuEntries = (items: unknown): VEl[] =>
       s(entry.shortcut) ? h("kbd", { class: "z-menu__shortcut" }, s(entry.shortcut)) : null,
     );
   });
+
+/** Datos que lee zui/dom. Dentro de un <script> las entidades no se leen: esos caracteres van con su escape de JSON. */
+export const jsonScript = (attr: string, value: unknown): VEl =>
+  h(
+    "script",
+    { type: "application/json", [attr]: "" },
+    (JSON.stringify(value) ?? "null").replace(/[&<>]/g, (ch) => `\\u00${ch.charCodeAt(0).toString(16)}`),
+  );
