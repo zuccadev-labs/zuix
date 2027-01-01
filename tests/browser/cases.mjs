@@ -699,8 +699,8 @@ export const cases = [
       await expectCount(
         page,
         ".z-palette__item",
-        46,
-        "46 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Infrastructure, Pickers, Listing, Adaptive, Cards, Page y Studio)",
+        47,
+        "47 comandos sin filtro (pantallas Agenda, Inputs, Commands, Workspace, Content, Data, Charts, Site, Media, Carousels, Time, Terminal, Flows, Chat, Assistant, Dashboard, Profile, Settings, Board, Sign in, Infrastructure, Pickers, Listing, Adaptive, Cards, Skins, Page y Studio)",
       );
       await settled(page);
       await shot(page, "overlay-palette");

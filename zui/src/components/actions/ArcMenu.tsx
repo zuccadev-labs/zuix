@@ -37,7 +37,7 @@ export interface ArcMenuProps {
   icon?: IconName;
   /** Forma de los botones del arco. */
   shape?: "circle" | "rounded";
-  /** `fixed` (por defecto): el botón fino va pegado al borde inferior de la ventana; `static`, en su sitio. */
+  /** `fixed` (por defecto): el botón fino va pegado al borde inferior de la ventana (móntalo fuera de un panel con desenfoque o `transform`, que pasaría a ser su referencia); `static`, en su sitio. */
   position?: "fixed" | "static";
   className?: string;
   id?: string;

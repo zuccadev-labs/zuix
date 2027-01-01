@@ -558,11 +558,19 @@
     pointer-events: none;
   }
   .z-arc-menu__item[aria-current] .z-arc-menu__label,
-  .z-arc-menu__item:is(:hover, :focus-visible) .z-arc-menu__label {
+  .z-arc-menu__item:focus-visible .z-arc-menu__label {
     opacity: 1;
   }
-  .z-arc-menu__list:has(.z-arc-menu__item:is(:hover, :focus-visible)) .z-arc-menu__item:not(:hover, :focus-visible) .z-arc-menu__label {
+  .z-arc-menu__list:has(.z-arc-menu__item:focus-visible) .z-arc-menu__item:not(:focus-visible) .z-arc-menu__label {
     opacity: 0;
+  }
+  @media (hover: hover) {
+    .z-arc-menu__list:has(.z-arc-menu__item:hover) .z-arc-menu__item:not(:hover) .z-arc-menu__label {
+      opacity: 0;
+    }
+    .z-arc-menu__list .z-arc-menu__item:hover .z-arc-menu__label {
+      opacity: 1;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .z-arc-menu__panel {
