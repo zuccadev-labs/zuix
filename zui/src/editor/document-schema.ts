@@ -28,6 +28,7 @@ export const DOCUMENT_JSON_SCHEMA: JsonSchema = {
       properties: {
         brand: { type: "string", pattern: "^[a-z][a-z0-9-]*$" },
         theme: { enum: ["dark", "light"] },
+        skin: { type: "string", pattern: "^[a-z][a-z0-9-]*$" },
         tokens: {
           type: "object",
           propertyNames: { pattern: "^[a-z][a-z0-9-]*$" },

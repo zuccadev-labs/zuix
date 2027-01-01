@@ -249,7 +249,7 @@ export const ZUI_BLOCKS: BlockSpec[] = [
     categories: BLOCK,
     layout: true,
     children: FLOW,
-    props: { variant: true, padding: true, surface: true, tone: true, glow: true },
+    props: { variant: true, padding: true, surface: true, tone: true, glow: true, stacked: true },
     render: ({ props, children }) =>
       h(
         "div",
@@ -258,6 +258,7 @@ export const ZUI_BLOCKS: BlockSpec[] = [
           "data-surface": oneOf(props.surface, ["elevated", "glass", "tinted", "neon", "metal"], "") || undefined,
           "data-tone": cardTone(props.tone),
           "data-glow": flag(props.glow),
+          "data-stacked": props.stacked === true ? "true" : undefined,
           "data-variant": oneOf(props.variant, ["elevated", "outlined", "filled"], "elevated"),
           "data-padding": oneOf(props.padding, PADDING, "md"),
         },

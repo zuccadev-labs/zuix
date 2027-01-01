@@ -697,7 +697,7 @@ for (const block of blocks) {
     if (!contract) continue;
     checkedExamples += 1;
     const html = E.toHTML({ format: "zuix.page", schemaVersion: 1, body: [p.node] }, { builtins: E.BUILTIN_BLOCKS });
-    const plain = (text) => normalize(text).replace(/ (id|aria-(?:labelledby|controls)|data-value)="[^"]*"/g, "");
+    const plain = (text) => normalize(text).replace(/ (id|popovertarget|aria-(?:labelledby|controls)|data-value)="[^"]*"/g, "");
     compare(`${block.type} · "${p.title}"`, plain(html), plain(contract.html));
   }
   if (!block.presets.some((p) => p.node)) block.presets.push(defaultPreset(block, used));
@@ -857,6 +857,7 @@ const catalog = {
     defaultBrand,
     themes: THEMES,
     brands: Object.keys(brandFiles),
+    skins: Object.entries(read("tokens/src/skins.json").skins).map(([name, { label }]) => ({ name, label })),
     brandSchema,
     tokens: tokenList,
     contrast,

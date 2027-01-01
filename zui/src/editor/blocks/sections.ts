@@ -79,7 +79,7 @@ export const SECTION_BLOCKS: BlockSpec[] = [
           {
             role: "tablist",
             class: "z-tabs__list",
-            "data-variant": oneOf(props.variant, ["segmented", "pill", "underline"], "segmented"),
+            "data-variant": oneOf(props.variant, ["segmented", "pill", "underline", "folder"], "segmented"),
             "data-size": size,
             "data-orientation": orientation,
             "aria-orientation": orientation === "vertical" ? orientation : undefined,

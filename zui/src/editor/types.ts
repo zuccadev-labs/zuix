@@ -209,6 +209,8 @@ export interface CatalogTokens {
   defaultBrand: string;
   themes: string[];
   brands: string[];
+  /** Estilos visuales de `skins.css`: el valor de `data-skin` y su nombre. */
+  skins: { name: string; label: string }[];
   /** Esquema de un archivo de marca (el de `@zuccadev-labs/zuix-tokens/schema/brand.schema.json`). */
   brandSchema: JsonSchema;
   tokens: TokenSpec[];
@@ -271,8 +273,8 @@ export interface PageDocument {
   title?: string;
   lang?: string;
   dir?: "ltr" | "rtl";
-  /** Marca, tema y tokens sobrescritos que necesita la página. */
-  theme?: { brand?: string; theme?: "dark" | "light"; tokens?: Record<string, string> };
+  /** Marca, tema, estilo visual (`data-skin`) y tokens sobrescritos que necesita la página. */
+  theme?: { brand?: string; theme?: "dark" | "light"; skin?: string; tokens?: Record<string, string> };
   body: PageNode[];
 }
 

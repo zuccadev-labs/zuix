@@ -183,6 +183,15 @@ export function PageSettings({
           options={[{ value: "", label: "La del proyecto" }, ...catalog.tokens.brands.map((b) => ({ value: b, label: b }))]}
         />
       </Field>
+      <Field label="Estilo visual">
+        <Select
+          size="sm"
+          block
+          value={theme.skin ?? ""}
+          onValueChange={(skin) => onChange({ ...meta, theme: { ...theme, skin: skin || undefined } })}
+          options={[{ value: "", label: "El de serie" }, ...catalog.tokens.skins.map((k) => ({ value: k.name, label: k.label }))]}
+        />
+      </Field>
       <div className="ze-row">
         <label htmlFor="ze-accent">Color principal</label>
         <span className="ze-scale__value">

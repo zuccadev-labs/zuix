@@ -252,10 +252,11 @@ function Editor() {
             seen = true;
             const { title, lang, theme } = page.document;
             meta.current = { title, lang, theme };
-            const { brand, theme: pageTheme, tokens } = theme ?? {};
+            const { brand, theme: pageTheme, skin, tokens } = theme ?? {};
             await connection.request("theme", {
               ...(brand ? { brand } : {}),
               ...(pageTheme ? { theme: pageTheme } : {}),
+              ...(skin ? { skin } : {}),
               ...(tokens ? { tokens } : {}),
             });
             await connection.request("load", { document: page.document });
@@ -390,6 +391,7 @@ function Editor() {
     void canvas.current?.request("theme", {
       brand: next.theme?.brand ?? "dazlabs",
       theme: next.theme?.theme ?? "dark",
+      skin: next.theme?.skin ?? null,
       tokens: { ...NO_COLOR, ...next.theme?.tokens },
     });
   };

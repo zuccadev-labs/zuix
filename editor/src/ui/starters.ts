@@ -246,6 +246,17 @@ const FRESH: Record<string, () => PageNode> = {
     ),
   DownloadTrigger: () => el("DownloadTrigger", { href: "/archivo.pdf", fileName: "archivo.pdf" }, "Descargar"),
   Fab: () => el("Fab", { icon: "plus", label: "Crear", position: "bottom-end" }),
+  ArcMenu: () =>
+    el("ArcMenu", {
+      label: "Menú principal",
+      closeLabel: "Cerrar",
+      value: "panel",
+      items: [
+        { value: "historial", label: "Historial", icon: "clock" },
+        { value: "panel", label: "Panel", icon: "squares-2x2", iconVariant: "solid" },
+        { value: "perfil", label: "Perfil", icon: "user" },
+      ],
+    }),
   FabMenu: () =>
     el("FabMenu", {
       icon: "plus",
@@ -1178,6 +1189,7 @@ const FRESH: Record<string, () => PageNode> = {
     ]),
   SettingRow: () => setting("Otro ajuste", "Di qué cambia al activarlo.", false),
   AttentionRing: () => el("AttentionRing", {}, [el("Button", { icon: "bell" }, "Avisos")]),
+  ParticleRing: () => el("ParticleRing", { tone: "danger" }, "85"),
   Backdrop: () => el("Backdrop", { pattern: "grid" }, [section(h(2, "Un título sobre el fondo"), p("Pon aquí lo que va encima."))]),
   Wallpaper: () => el("Wallpaper", { pattern: "triangles" }, [section(h(2, "Un título sobre el fondo"), p("Pon aquí lo que va encima."))]),
   BorderBeam: () => el("BorderBeam", {}, [note("Plan destacado", "El borde se recorre con un haz de luz.")]),
