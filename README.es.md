@@ -38,7 +38,7 @@ y el modo sin framework.
 | `@zuccadev-labs/zuix` | [`suite/`](./suite/README.md) | Paraguas: instala los cuatro siguientes y los reexporta bajo subrutas | Sí |
 | `@zuccadev-labs/zuix-tokens` | [`tokens/`](./tokens/README.md) | Fuente única de valores de diseño. Una marca es un archivo | Sí |
 | `@zuccadev-labs/zuix-zicon` | [`zicon/`](./zicon/README.md) | 366 iconos en `outline` y `solid`, elemento `<z-icon>` y componente de React | Sí |
-| `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 276 componentes accesibles que solo leen tokens | Sí |
+| `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 278 componentes accesibles que solo leen tokens | Sí |
 | `@zuccadev-labs/zuix-zout` | [`zout/`](./zout/README.md) | 35 layouts: shell, paneles divididos, pestañas de trabajo, rejillas, layouts de página | Sí |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Estándar de documentación y plantilla Docusaurus | No |
 | `@zuccadev-labs/zuix-editor` | [`editor/`](./editor/README.md) | Editor visual de páginas `zuix.page`, con `pnpm edit:page` | No |
@@ -192,7 +192,7 @@ contribuir: [`CONTRIBUTING.md`](./CONTRIBUTING.md). Para reportar una vulnerabil
 
 La suite está en npm bajo la organización `@zuccadev-labs`
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). La versión actual es la
-`0.6.7`, con 276 componentes y 35 layouts. La línea `0.6` trae una hoja de estilos por componente, acentos con nombre
+`0.6.7`, con 278 componentes y 35 layouts. La línea `0.6` trae una hoja de estilos por componente, acentos con nombre
 y fuentes por marca, un comando que compila tu propia marca (`zuix-brand`), iconos de cristal y una pasada de
 seguridad, accesibilidad y SEO. La `0.6.0` cambió el marcado de dos piezas por accesibilidad
 ([guía de actualización](./docs/users/17-actualizar-de-0-5-a-0-6.md)); aparte de eso no he retirado nada desde la

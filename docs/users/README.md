@@ -49,6 +49,7 @@ arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
 | 17 | [Actualizar de 0.5 a 0.6](./17-actualizar-de-0-5-a-0-6.md) | Qué marcado cambia en la 0.6 (campo de `Composer`, carpetas de `MailLayout`) y qué revisar |
 | 18 | [SEO con zuix](./18-seo.md) | Qué hace la suite por el posicionamiento de una página y qué le toca a la aplicación: render en servidor, metadatos, enlaces rastreables |
 | 19 | [Marca propia en tu proyecto](./19-marca-propia.md) | De un archivo JSON a tu hoja de tokens con las fuentes dentro: el comando `zuix-brand` y `compileBrand` |
+| 20 | [Estilos visuales](./20-estilos-visuales.md) | Cristal, puntos, neobrutalista, arcilla y nueve más con `data-skin`, en una pieza o en toda la página |
 
 ## Paquetes
 
@@ -57,7 +58,7 @@ arreglarlo está en [Actualizar de 0.1 a 0.2](./08-actualizar-de-0-1-a-0-2.md).
 | `@zuccadev-labs/zuix` | Paraguas: la suite completa en una dependencia | [Instalar](#instalar) |
 | `@zuccadev-labs/zuix-tokens` | Fuente única de valores de diseño. Una marca es un archivo | [Tokens](./01-tokens.md) |
 | `@zuccadev-labs/zuix-zicon` | 366 iconos en outline y solid | [Zicon](./02-zicon.md) |
-| `@zuccadev-labs/zuix-zui` | 276 componentes accesibles que solo leen tokens | [Zui](./03-zui.md) |
+| `@zuccadev-labs/zuix-zui` | 278 componentes accesibles que solo leen tokens | [Zui](./03-zui.md) |
 | `@zuccadev-labs/zuix-zout` | 35 layouts: shell, paneles, pestañas, rejillas, layouts de página | [Zout](./04-zout.md) |
 | `@zuccadev-labs/zuix-zudocs` | Estándar de documentación y plantilla Docusaurus. No se publica en npm | [Zudocs](./05-zudocs.md) |
 
@@ -82,6 +83,8 @@ pnpm add react react-dom
 | `@zuccadev-labs/zuix/styles.compat.css`, `/tokens.compat.css` | Las mismas hojas para Chromium 109, Firefox 115 y Safari 15.4 ([Modo compat](./10-compatibilidad.md#modo-compat)) |
 | `@zuccadev-labs/zuix/tokens/dazlabs.css`, `/tokens/zutool.css`, `/tokens/zenith.css`, `/tokens/zuccadev.css` | Una sola marca en `:root` |
 | `@zuccadev-labs/zuix/tokens/fonts/dazlabs.css`, `/tokens/fonts/zutool.css`, `/tokens/fonts/zenith.css`, `/tokens/fonts/zuccadev.css` | Las fuentes de una marca, opcionales ([Cargar las fuentes](./01-tokens.md#cargar-las-fuentes)) |
+| `@zuccadev-labs/zuix/skins.css` | Los [estilos visuales](./20-estilos-visuales.md), opcionales |
+| `@zuccadev-labs/zuix/tokens/fonts/dots.css` | La fuente del estilo de puntos, opcional |
 | `@zuccadev-labs/zuix/styles/components/<componente>.css`, `/styles/shell.css`, `/styles/layout.css`, `/styles/pages.css`, `/styles/site.css`, `/styles/adaptive.css` | Una hoja por componente de `zui` y por familia de `zout` ([Estilos](./06-frameworks.md#estilos-e-iconos-todo-por-familia-o-por-componente)) |
 | `@zuccadev-labs/zuix/brand` y el comando `zuix-brand` | Compilar [tu propia marca](./19-marca-propia.md) |
 | `@zuccadev-labs/zuix/zui/locales/<id>`, `/zout/locales/<id>` | Los paquetes de idioma ([Idiomas](./14-idiomas.md)) |

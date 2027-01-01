@@ -7,6 +7,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
+- Estilos visuales con `data-skin`: todos los componentes siguen el estilo de la zona en la que están, también los diálogos y
+  menús que abre. Con `dots`, las gráficas y los medidores se dibujan con puntos. Necesita `skins.css` de los tokens.
+- `ArcMenu`: menú en abanico que sale de un botón fino pegado al borde. Cada acción lleva su icono, su color o su imagen.
+- `ParticleRing`: corona de partículas que gira alrededor de una cifra.
+- `Tabs` con `variant="folder"`: la pestaña activa se une a su panel como una carpeta.
+- `Gauge` con `variant="scale"` y `variant="spectrum"`, `CircularProgress` con `variant="disc"` y `striped`, `Sparkline` con
+  `type="dots"` y `Card` con `stacked`.
 - Conector de editores: 81 bloques pasan de `preset` a `template` y se describen con las props de su componente: gráficos,
   medidores, relojes, calendarios, chat, asistente, código, tableros y selectores. Sus props traen su JSON Schema, también el
   de las listas. Las páginas guardadas con `preset` siguen valiendo. Nuevas funciones `detachPreset` y `presetProps`.

@@ -461,7 +461,7 @@
   /* El texto del SVG mide en unidades del dibujo (100 por ancho): 11 px reales en cada talla. */
   .z-gauge__name {
     fill: var(--z-t-text);
-    font-size: 5.5px;
+    font-size: calc(var(--z-text-fine) / 2);
     font-weight: var(--z-weight-medium);
     text-anchor: middle;
   }
@@ -469,7 +469,7 @@
     display: none;
   }
   .z-gauge[data-size="lg"] .z-gauge__name {
-    font-size: 4.4px;
+    font-size: calc(var(--z-text-fine) / 2.5);
   }
   .z-gauge[data-variant="scale"] .z-gauge__zone-label {
     display: none;

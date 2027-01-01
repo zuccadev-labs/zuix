@@ -236,6 +236,8 @@ los tokens ([Accesibilidad](./09-accesibilidad.md)).
 | `tokens.json` | `…/tokens.json` | Todo el contrato, para herramientas y agentes |
 | `dtcg/<marca>.<tema>.tokens.json` | `…/dtcg/<archivo>` | Formato Design Tokens (DTCG 2025.10), un archivo autocontenido por marca y tema |
 | `fonts/<marca>.css` | `…/fonts/<marca>.css` | Los `@font-face` de la marca, con sus `.woff2` ([Cargar las fuentes](#cargar-las-fuentes)) |
+| `fonts/dots.css` | `…/fonts/dots.css` | La fuente del [estilo de puntos](./20-estilos-visuales.md#el-estilo-de-puntos) |
+| `skins.css` | `…/skins.css` | Los [estilos visuales](./20-estilos-visuales.md) de `data-skin`. Se genera desde `tokens/src/skins.json` |
 | `compat/<proyecto>.css` | `…/compat/<proyecto>.css` | Capa de compatibilidad: variables antiguas de un proyecto como alias de tokens ([Migración](./07-migracion.md)) |
 
 ### Tailwind 4
