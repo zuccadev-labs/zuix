@@ -7,6 +7,8 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+## [0.6.8] - 2027-01-01
+
 ### Añadido
 
 - Página `Paneles` (`pages.dashboards`): dos paneles completos montados con la suite y un selector de estilo visual.

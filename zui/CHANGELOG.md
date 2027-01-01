@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.8] - 2027-01-01
+
 ### Añadido
 
 - Estilos visuales con `data-skin`: todos los componentes siguen el estilo de la zona en la que están, también los diálogos y
