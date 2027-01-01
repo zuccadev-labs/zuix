@@ -51,7 +51,15 @@ export interface ZudocsSite {
   /** Solo las áreas: las rutas locales de la configuración no llegan al navegador (`clientSite`). */
   docs: { areas: ZudocsArea[] };
   /** Páginas de catálogo activas (`pages` en la configuración). */
-  pages: { components: boolean; icons: boolean; tokens: boolean; loaders?: boolean; effects?: boolean; carousels?: boolean };
+  pages: {
+    components: boolean;
+    icons: boolean;
+    tokens: boolean;
+    loaders?: boolean;
+    effects?: boolean;
+    carousels?: boolean;
+    dashboards?: boolean;
+  };
   home?: ZudocsHome;
   footerColumns?: { title: string; links: ZudocsLink[] }[];
   navbar?: { label: string; to?: string; href?: string }[];

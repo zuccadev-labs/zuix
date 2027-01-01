@@ -35,7 +35,7 @@
       }
     ]
   },
-  "pages": { "components": true, "icons": true, "tokens": true, "loaders": true, "effects": true, "carousels": true },
+  "pages": { "components": true, "icons": true, "tokens": true, "loaders": true, "effects": true, "carousels": true, "dashboards": true },
   "home": {
     "eyebrow": "Suite de UI/UX de código abierto",
     "title": "Un estándar.",
@@ -49,7 +49,8 @@
     { "label": "Iconos", "to": "/icons" },
     { "label": "Tokens", "to": "/tokens" },
     { "label": "Efectos", "to": "/effects" },
-    { "label": "Carruseles", "to": "/carousels" }
+    { "label": "Carruseles", "to": "/carousels" },
+    { "label": "Paneles", "to": "/dashboards" }
   ],
   "repository": "https://github.com/zuccadev-labs/zuix",
   "cta": { "label": "Empezar", "to": "/docs/users" },

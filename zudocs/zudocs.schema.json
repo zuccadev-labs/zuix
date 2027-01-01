@@ -181,6 +181,11 @@
           "type": "boolean",
           "default": false,
           "description": "Galería de carruseles (Prisma, layouts de Material 3, mazo, rueda, Stories, Gallery y recetas) en /carousels."
+        },
+        "dashboards": {
+          "type": "boolean",
+          "default": false,
+          "description": "Paneles completos montados con la suite, con selector de estilo visual, en /dashboards."
         }
       }
     },
