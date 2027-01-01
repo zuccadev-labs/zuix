@@ -170,7 +170,14 @@ export const layout: Record<string, ExampleDemos> = {
       );
     },
     "Red con aristas con estilo": () => (
-      <NodeCanvas aria-label="Small network" readOnly edgeType="orthogonal" defaultNodes={NETWORK} defaultEdges={NETWORK_EDGES} />
+      <NodeCanvas
+        aria-label="Small network"
+        readOnly
+        minimap={false}
+        edgeType="orthogonal"
+        defaultNodes={NETWORK}
+        defaultEdges={NETWORK_EDGES}
+      />
     ),
   },
   NodeControls: {

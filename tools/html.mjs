@@ -185,6 +185,11 @@ function tidy(html) {
       last.text += token;
       continue;
     }
+    // El punto tras un enlace va pegado a él: en otra línea se pintaba con un espacio delante.
+    if (last && /^[.,;:!?)]/.test(token)) {
+      last.text += token;
+      continue;
+    }
     out.push({ depth, text: token, open: opens, inline: opens, closed: !opens });
     if (last?.open && !last.closed) last.inline = false;
     if (opens) depth += 1;

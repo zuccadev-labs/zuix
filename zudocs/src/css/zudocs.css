@@ -1447,7 +1447,8 @@ a[class*="skipToContent"]:focus {
   margin-inline: calc(var(--z-space-3) / 2);
 }
 /* Una frase de ejemplo va centrada, como un botón; el resto se lee desde el inicio, salvo lo que el componente centra. */
-.zd-preview__stage > :not(p, .z-empty, .z-upload, .z-landing-hero, .z-persona[data-orientation="vertical"], [data-variant="centered"]) {
+.zd-preview__stage
+  > :not(p, .z-arc-menu, .z-empty, .z-upload, .z-landing-hero, .z-persona[data-orientation="vertical"], [data-variant="centered"]) {
   text-align: start;
 }
 /* Una fila suelta de piezas (chips, anillos, FAB) se centra como una sola. */
@@ -1456,9 +1457,19 @@ a[class*="skipToContent"]:focus {
 }
 /* Lo que se coloca sobre toda la ventana o sobre un lienzo se queda en su vista previa: a pantalla completa, el velo de
    LoadingOverlay tapaba la página de documentación entera. */
-.zd-preview__stage:has(> :is(.z-loading-overlay, .z-node-controls, .z-node-minimap)) {
+.zd-preview__stage:has(> :is(.z-loading-overlay, .z-node, .z-node-group, .z-node-controls, .z-node-minimap)) {
   contain: layout;
   min-block-size: 260px;
+}
+/* El menú en arco fijo va pegado al borde inferior de su contenedor: sin alto, la vista previa salía vacía. */
+.zd-preview__stage:has(> .z-arc-menu) {
+  contain: layout;
+  min-block-size: 200px;
+  align-content: center;
+}
+/* Alto para el grafo y, debajo, el minimapa. */
+.zd-preview__stage > .z-node-canvas {
+  block-size: 520px;
 }
 .zd-preview[data-column] {
   place-items: stretch;
