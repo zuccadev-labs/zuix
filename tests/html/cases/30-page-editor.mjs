@@ -328,6 +328,22 @@ export default async function ({ page, test, ok }) {
       ok(!overlaps.length, `se solapan: ${overlaps.join("; ")}`);
     });
 
+    await test("editor de páginas: el estilo visual se elige en los ajustes, se ve en el lienzo y se guarda", async () => {
+      await editor.getByRole("button", { name: "Ajustes de la página" }).click();
+      const skin = () => JSON.parse(readFileSync(file, "utf8")).theme?.skin;
+      const pick = async (name) => {
+        await editor.getByLabel("Estilo visual").click();
+        await editor.getByRole("option", { name, exact: true }).click();
+      };
+      await pick("Neobrutalista");
+      await until("el estilo en el archivo", () => skin() === "brutal");
+      const radius = () => canvas().evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--z-button-radius").trim());
+      ok(/^0(px)?$/.test(await radius()), `el lienzo no cambió de estilo: ${await radius()}`);
+      await pick("El de serie");
+      await until("sin estilo propio", () => skin() === undefined);
+      ok(!(await canvas().evaluate(() => document.documentElement.hasAttribute("data-skin"))), "el estilo no se quitó");
+    });
+
     await test("editor de páginas: color principal de la página, y lo elegido a la vista del agente", async () => {
       await editor.getByRole("button", { name: "Ajustes de la página" }).click();
       await editor.getByLabel("Color principal").fill("#1a3a6b");

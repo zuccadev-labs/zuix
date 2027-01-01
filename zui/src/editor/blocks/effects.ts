@@ -89,6 +89,25 @@ export const EFFECT_BLOCKS: BlockSpec[] = [
     },
   },
   {
+    type: "ParticleRing",
+    package: "zui",
+    icon: "sparkles",
+    categories: BLOCK,
+    children: PHRASING_STATIC,
+    props: { tone: true, size: true, active: true },
+    render: ({ props, children }) =>
+      h(
+        "div",
+        {
+          class: "z-particle-ring",
+          "data-tone": oneOf(props.tone, TONES, "accent"),
+          "data-size": oneOf(props.size, ["sm", "md", "lg"], "md"),
+          "data-active": props.active === false ? undefined : "",
+        },
+        h("div", { class: "z-particle-ring__content" }, ...children),
+      ),
+  },
+  {
     type: "Backdrop",
     package: "zui",
     icon: "squares-2x2",

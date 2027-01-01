@@ -1,5 +1,7 @@
 /* Página dentro del lienzo: las hojas de la suite, sus fuentes y el espacio entre bloques. */
 @import "@zuccadev-labs/zuix-tokens/tokens.css";
+@import "@zuccadev-labs/zuix-tokens/skins.css";
+@import "@zuccadev-labs/zuix-tokens/fonts/dots.css";
 @import "@zuccadev-labs/zuix-zui/styles.css";
 @import "@zuccadev-labs/zuix-zout/styles.css";
 @import "../../../examples/fonts/fonts.css";

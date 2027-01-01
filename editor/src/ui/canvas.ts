@@ -42,6 +42,7 @@ if (new URLSearchParams(location.search).has("preview")) {
     const html = document.documentElement;
     if (theme.brand) html.dataset.brand = theme.brand;
     if (theme.theme) html.dataset.theme = theme.theme;
+    if (theme.skin) html.dataset.skin = theme.skin;
     for (const [name, value] of Object.entries(theme.tokens ?? {})) html.style.setProperty(`--z-${name}`, value);
     renderToDOM(message.document, container, { catalog, hydrate });
   });

@@ -111,6 +111,7 @@ ButtonGroup|Grupo de botones|view-columns
 CopyButton|Copiar|clipboard-document
 DownloadTrigger|Descargar|arrow-down-tray
 Fab|Botón flotante|plus-circle
+ArcMenu|Menú en arco|bars-2
 FabMenu|Menú flotante|square-plus
 SegmentedControl|Selector segmentado|adjustments-horizontal
 SplitButton|Botón con menú|chevron-down
@@ -185,6 +186,7 @@ StatGroup|Grupo de datos|calculator
 StatusDot|Punto de estado|radio
 Timeline|Línea de tiempo|clock
 AttentionRing|Anillo de atención|target
+ParticleRing|Anillo de partículas|sparkles
 Backdrop|Fondo decorativo|photo
 BorderBeam|Borde animado|stop
 Confetti|Confeti|cake

@@ -41,7 +41,7 @@ export interface EditorMessages {
   undo: Record<string, never>;
   redo: Record<string, never>;
   /** Marca, tema y tokens en vivo. `null` en un token lo quita. */
-  theme: { brand?: string; theme?: "dark" | "light"; tokens?: Record<string, string | null> };
+  theme: { brand?: string; theme?: "dark" | "light" /** `null` lo quita. */; skin?: string | null; tokens?: Record<string, string | null> };
   /** Pide las medidas de los puntos de anclaje de un hueco (o de todos los visibles). */
   measure: { parent?: string | null; slot?: string };
   /**
@@ -71,7 +71,7 @@ export interface CanvasMessages {
   error: { code: string; message: string; issues?: Issue[] };
   dropTargets: { targets: DropTarget[] };
   /** Respuesta a `theme`: lo que quedó aplicado. */
-  themed: { brand: string | null; theme: string | null; tokens: string[] };
+  themed: { brand: string | null; theme: string | null; skin: string | null; tokens: string[] };
   /** Respuesta a `viewport` (y aviso cuando el lienzo cambia de clase al redimensionarse). */
   viewportChanged: { sizeClass: SizeClass; width: number | null; pointer: PointerKind };
   /** Áreas de cada layout adaptativo en la clase actual: zonas de soltar para mover una pieza de área. */

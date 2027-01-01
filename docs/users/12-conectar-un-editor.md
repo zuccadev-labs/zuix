@@ -425,7 +425,7 @@ petición y espera la respuesta con su `replyTo`; un `error` la rechaza con su `
 | `adapt` | `{ id, sizeClass, patch: { order?, hidden?, area?, span?, variant?, props? } }` | `changed` |
 | `select`, `hover` | `{ id }` o `{ id: null }` | `selected`, `hovered` |
 | `undo`, `redo` | `{}` | `changed` o `error` |
-| `theme` | `{ brand?, theme?, tokens? }` | `themed` |
+| `theme` | `{ brand?, theme?, skin?, tokens? }` (`skin: null` quita el [estilo visual](./20-estilos-visuales.md)) | `themed` |
 | `viewport` | `{ sizeClass?, width?, pointer? }` (`null` vuelve a medir) | `viewportChanged` |
 | `measure` | `{ parent?, slot? }` | `dropTargets` |
 | `measureAreas` | `{ parent? }` | `areaTargets` |

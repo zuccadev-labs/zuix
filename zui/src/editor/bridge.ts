@@ -219,6 +219,11 @@ export function createCanvas(o: CanvasOptions): Canvas {
       if (p.theme !== "dark" && p.theme !== "light") throw new Error(`tema no válido: ${String(p.theme)}`);
       html.setAttribute("data-theme", p.theme);
     }
+    if (p.skin === null) html.removeAttribute("data-skin");
+    else if (p.skin !== undefined) {
+      if (!o.catalog.tokens.skins.some((k) => k.name === p.skin)) throw new Error(`estilo no válido: ${String(p.skin)}`);
+      html.setAttribute("data-skin", p.skin);
+    }
     for (const [name, value] of Object.entries(p.tokens ?? {})) {
       const type = tokenTypes.get(name);
       if (!type) throw new Error(`el token «${name}» no existe`);
@@ -420,6 +425,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
             {
               brand: doc.documentElement.getAttribute("data-brand"),
               theme: doc.documentElement.getAttribute("data-theme"),
+              skin: doc.documentElement.getAttribute("data-skin"),
               tokens: [...doc.documentElement.style].filter((p) => p.startsWith("--z-")).map((p) => p.slice(4)),
             },
             reply,

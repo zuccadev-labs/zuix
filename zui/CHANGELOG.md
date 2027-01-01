@@ -30,6 +30,9 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   de panel de control, ajustes, documentación, acceso, perfil, correo, tablero y chat, y las barras de navegación pasan a
   `template`. Bloque nuevo, `ShellToggle`: el botón que abre y cierra un panel del `Shell`. Las páginas guardadas con `preset`
   siguen valiendo.
+- Conector de editores: `theme.skin` guarda el estilo visual de la página y el mensaje `theme` lo cambia en el lienzo. El catálogo
+  trae la lista en `tokens.skins`. Bloques `ArcMenu` y `ParticleRing`, y las variantes nuevas de `Tabs`, `Card` y
+  `CircularProgress`.
 - Conector de editores: casi todo lo que quedaba por `preset` pasa a `template`, con sus props y sus huecos. Son 161 bloques:
   - Acciones y paneles que se abren: `ButtonGroup`, `ToggleGroup`, `SplitButton`, `FabMenu`, `Modal`, `Drawer`, `Popover`,
     `HoverCard`, `Popconfirm`, `Toggletip`… El botón va en el hueco `trigger` y el contenido, dentro.

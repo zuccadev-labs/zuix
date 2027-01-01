@@ -220,12 +220,21 @@
     },
     "tokens": {
       "type": "object",
-      "required": ["defaultBrand", "themes", "brands", "brandSchema", "tokens", "contrast", "base", "brandFiles"],
+      "required": ["defaultBrand", "themes", "brands", "skins", "brandSchema", "tokens", "contrast", "base", "brandFiles"],
       "additionalProperties": false,
       "properties": {
         "defaultBrand": { "type": "string" },
         "themes": { "type": "array", "items": { "enum": ["dark", "light"] } },
         "brands": { "type": "array", "items": { "type": "string" } },
+        "skins": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "label"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "label": { "type": "string" } }
+          }
+        },
         "brandSchema": { "type": "object" },
         "tokens": { "type": "array", "items": { "$ref": "#/$defs/token" } },
         "contrast": {

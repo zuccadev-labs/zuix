@@ -1,5 +1,7 @@
 // Botones agrupados, de dos estados, flotantes y con menú. Mismo marcado que html.json; los mueve zui/dom.
 
+import { arcPositions } from "../../core/arc-menu";
+import { colorVar } from "../../core/diagram";
 import { h } from "../../core/vnode";
 import type { BlockSpec } from "../render";
 import { oneOf, safeUrl, withAttrs } from "../render";
@@ -35,6 +37,16 @@ const DISABLED = bool(false, "No se puede usar.");
 
 type Props = Record<string, JsonValue>;
 const named = (message: string) => [{ rule: "name" as const, props: ["label"], message }];
+
+const DESTINATION: Record<string, JsonSchema> = {
+  label: text("Nombre del destino."),
+  value: text("Identifica el destino. Sin él, su nombre."),
+  icon: icon(),
+  iconVariant: { type: "string", enum: ["outline", "solid"], "x-control": "select", description: "Trazo o relleno." },
+  color: { ...text("Color del botón: `accent`, `success`, un token como `chart-3` o un color."), "x-control": "text" },
+  href: link(),
+  disabled: DISABLED,
+};
 
 /** Las opciones con su valor: la que no lo lleva usa su texto o, si solo tiene icono, su posición. */
 const choices = (items: unknown) =>
@@ -242,6 +254,103 @@ export const ACTION_BLOCKS: BlockSpec[] = [
     props: FAB,
     a11y: named("un botón flotante necesita `label`: es su nombre accesible"),
     render: ({ props }) => fab(props),
+  },
+  {
+    type: "ArcMenu",
+    package: "zui",
+    icon: "bars-2",
+    categories: BLOCK,
+    required: ["label", "items"],
+    props: {
+      label: true,
+      items: listOf(DESTINATION, ["label", "icon"], "Destinos, de tres a cinco."),
+      value: text("Destino actual."),
+      icon: true,
+      shape: true,
+      position: true,
+      closeLabel: true,
+    },
+    a11y: named("un menú necesita `label`: es el nombre de su botón"),
+    toProps: (props) => ({
+      ...props,
+      items: choices(props.items).map((item) => ({ ...item, href: safeUrl(item.href) })) as JsonValue,
+    }),
+    render: ({ props, id }) => {
+      const items = choices(props.items);
+      const spots = arcPositions(items.length);
+      const label = s(props.label);
+      const close = s(props.closeLabel) ?? "Close";
+      const panel = `${id}-arc`;
+      const hide = { popovertarget: panel, popovertargetaction: "hide" };
+      const mark = () => zicon(s(props.icon) ?? "bars-2", 20);
+      return h(
+        "div",
+        { class: "z-arc-menu", "data-position": oneOf(props.position, ["fixed", "static"], "fixed") },
+        h("button", { type: "button", class: "z-arc-menu__handle", "aria-label": label, title: label, popovertarget: panel }, mark()),
+        h(
+          "nav",
+          {
+            id: panel,
+            popover: "auto",
+            class: "z-arc-menu__panel",
+            "aria-label": label,
+            "data-shape": oneOf(props.shape, ["circle", "rounded"], "circle"),
+          },
+          h("button", { type: "button", class: "z-arc-menu__close", "aria-label": close, title: close, ...hide }, mark()),
+          h(
+            "ul",
+            { class: "z-arc-menu__list" },
+            ...items.map((item, i) => {
+              const color = colorVar(s(item.color));
+              const off = item.disabled === true;
+              const href = off ? undefined : safeUrl(item.href);
+              return h(
+                "li",
+                {
+                  class: "z-arc-menu__spot",
+                  "data-color": color ? "" : undefined,
+                  s: { "--x": spots[i]?.x ?? 0, "--y": spots[i]?.y ?? 1, ...(color ? { "--z-arc-color": color } : {}) },
+                },
+                h(
+                  href ? "a" : "button",
+                  {
+                    type: href ? undefined : "button",
+                    href,
+                    class: "z-arc-menu__item",
+                    "aria-current": s(props.value) && item.value === props.value ? "page" : undefined,
+                    disabled: off,
+                    ...(href || off ? {} : hide),
+                  },
+                  h(
+                    "span",
+                    { class: "z-arc-menu__icon", "aria-hidden": "true" },
+                    zicon(item.icon, 22, oneOf(item.iconVariant, ["outline", "solid"], "outline")),
+                  ),
+                  h("span", { class: "z-arc-menu__label" }, s(item.label) ?? ""),
+                ),
+              );
+            }),
+          ),
+        ),
+      );
+    },
+    presets: [
+      example(
+        "navegacion",
+        "Navegación",
+        el("ArcMenu", {
+          label: "Main menu",
+          value: "dashboard",
+          items: [
+            { value: "history", label: "History", icon: "clock" },
+            { value: "devices", label: "Devices", icon: "mobile" },
+            { value: "dashboard", label: "Dashboard", icon: "squares-2x2" },
+            { value: "activity", label: "Activity", icon: "signal" },
+            { value: "profile", label: "Profile", icon: "user" },
+          ],
+        }),
+      ),
+    ],
   },
   {
     type: "FabMenu",

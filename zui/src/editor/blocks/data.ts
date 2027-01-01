@@ -238,6 +238,7 @@ export const DATA_BLOCKS: BlockSpec[] = [
       size: true,
       tone: true,
       variant: true,
+      striped: true,
       showValue: true,
       thickness: { minimum: 1 },
       valueText: true,
@@ -248,7 +249,14 @@ export const DATA_BLOCKS: BlockSpec[] = [
       const size = oneOf(props.size, ["sm", "md", "lg", "xl"], "md") as keyof typeof RING;
       const thickness = finite(props.thickness);
       const wavy = props.variant === "wavy";
-      const center = children.length ? children : props.showValue === true && value !== undefined ? [`${Math.round(percent)}%`] : [];
+      const disc = props.variant === "disc";
+      const center = disc
+        ? []
+        : children.length
+          ? children
+          : props.showValue === true && value !== undefined
+            ? [`${Math.round(percent)}%`]
+            : [];
       return h(
         "div",
         {
@@ -256,7 +264,8 @@ export const DATA_BLOCKS: BlockSpec[] = [
           "data-size": size,
           "data-tone": toneOf(props.tone, "accent"),
           "data-state": stateOf(value, percent),
-          "data-variant": wavy ? "wavy" : undefined,
+          "data-variant": wavy ? "wavy" : disc ? "disc" : undefined,
+          "data-striped": disc && props.striped === true ? "" : undefined,
           s: {
             "--z-ring-value": Math.round(percent * 100) / 100,
             ...(thickness === undefined ? {} : { "--z-ring-thickness": `${thickness}px` }),
