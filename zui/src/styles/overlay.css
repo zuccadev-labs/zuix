@@ -101,7 +101,7 @@
     height: var(--z-control-height-md);
     padding: 0 var(--z-space-3-5);
     border-radius: var(--z-button-radius);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
     color: var(--z-fg);
@@ -750,7 +750,7 @@
     position: absolute;
     inline-size: 12px;
     block-size: 12px;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-inline-end: 0;
     border-block-end: 0;
     background: var(--z-lg-bg, var(--z-popup-bg));
@@ -952,7 +952,7 @@
   .z-menu__badge {
     flex-shrink: 0;
     padding: 0 var(--z-space-1-5);
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-radius: var(--z-radius-xs);
     color: var(--z-fg-muted);
     font-size: var(--z-text-fine);
@@ -967,7 +967,7 @@
     flex-shrink: 0;
     inline-size: 32px;
     block-size: 18px;
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-radius-full);
     background: var(--z-control-bg);
     transition: background var(--z-duration-fast) var(--z-ease-standard);
@@ -1107,7 +1107,7 @@
   .z-palette__kbd {
     padding: 1px var(--z-space-1-5);
     border-radius: var(--z-radius-xs);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-surface-2);
     box-shadow: inset 0 -1px 0 var(--z-line);
     font-family: var(--z-font-mono);
@@ -1319,7 +1319,7 @@
     height: var(--z-control-height-sm);
     margin-top: var(--z-space-2);
     padding: 0 var(--z-space-3);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);

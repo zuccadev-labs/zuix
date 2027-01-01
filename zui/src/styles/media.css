@@ -96,7 +96,7 @@
     position: absolute;
     inset-block-start: var(--z-space-3);
     padding: var(--z-space-0-5) var(--z-space-2);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-xs);
     background: var(--z-surface-solid);
     color: var(--z-fg);
@@ -143,7 +143,7 @@
     inline-size: var(--z-control-height-md);
     block-size: var(--z-control-height-md);
     translate: -50% -50%;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius);
     background: var(--z-popup-bg);
     -webkit-backdrop-filter: blur(var(--z-popup-blur));
@@ -203,7 +203,7 @@
     inset-block-start: var(--z-crop-y);
     inline-size: var(--z-crop-w);
     block-size: var(--z-crop-h);
-    border: 1px solid var(--z-colorpicker-white);
+    border: var(--z-stroke) solid var(--z-colorpicker-white);
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--z-colorpicker-black) 35%, transparent),
       0 0 0 100vmax var(--z-scrim);
@@ -257,7 +257,7 @@
     content: "";
     inline-size: var(--z-space-2-5);
     block-size: var(--z-space-2-5);
-    border: 1px solid color-mix(in srgb, var(--z-colorpicker-black) 35%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-colorpicker-black) 35%, transparent);
     border-radius: calc(var(--z-radius-xs) / 3);
     background: var(--z-colorpicker-white);
     box-shadow: var(--z-shadow-sm);
@@ -337,7 +337,7 @@
     align-self: flex-start;
     gap: var(--z-space-0-5);
     padding: var(--z-space-0-5);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: calc(var(--z-control-radius-sm) + var(--z-space-0-5));
     background: var(--z-control-bg);
   }
@@ -370,7 +370,7 @@
   .z-signature__pad {
     position: relative;
     block-size: var(--z-signature-height);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-card-radius);
     background: var(--z-reading-bg);
     overflow: hidden;

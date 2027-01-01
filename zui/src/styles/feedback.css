@@ -178,7 +178,7 @@
   .z-skeleton-pattern[data-pattern="card"] {
     gap: var(--z-space-4);
     padding: var(--z-space-4);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
   }
@@ -218,7 +218,7 @@
   /* Tabla */
   .z-skeleton-pattern[data-pattern="table"] {
     gap: 0;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-card-radius);
     overflow: hidden;
   }
@@ -449,7 +449,7 @@
     width: var(--z-space-12);
     height: var(--z-space-12);
     margin-bottom: var(--z-space-2);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-md);
     background: var(--z-surface-2);
     box-shadow:
@@ -508,7 +508,7 @@
     align-items: flex-start;
     gap: var(--z-space-3);
     padding: var(--z-space-3) var(--z-space-4);
-    border: 1px solid color-mix(in srgb, var(--z-alert-tone) 32%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-alert-tone) 32%, transparent);
     border-radius: var(--z-card-radius);
     background: var(--z-alert-soft);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -662,7 +662,7 @@
     min-height: var(--z-control-height-lg);
     padding-block: var(--z-space-2);
     padding-inline: var(--z-space-4) var(--z-space-2);
-    border: 1px solid color-mix(in srgb, var(--z-banner-tone) 30%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-banner-tone) 30%, transparent);
     border-radius: var(--z-radius-lg);
     background: var(--z-banner-soft);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -720,7 +720,7 @@
     align-self: center;
     height: 20px;
     padding-inline: var(--z-space-1-5);
-    border: 1px solid color-mix(in srgb, var(--z-banner-tone) 40%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-banner-tone) 40%, transparent);
     border-radius: var(--z-radius-xs);
     color: var(--z-fg);
     font-size: var(--z-text-caption);
@@ -1050,7 +1050,7 @@
   }
   @media (forced-colors: active) {
     .z-notification-badge {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
     .z-notification__dot {
       background: Highlight;

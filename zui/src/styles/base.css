@@ -265,7 +265,7 @@
     .z-agent-plan,
     .z-artifact,
     .z-prompt-input .z-composer__form {
-      border: 1px solid CanvasText !important;
+      border: var(--z-stroke) solid CanvasText !important;
     }
     /* Seleccionado, marcado, activo o resaltado: par de colores de selección del sistema. */
     .z-root
@@ -334,7 +334,7 @@
     .z-root .z-slider__thumb::before {
       forced-color-adjust: none;
       background: ButtonText !important;
-      border: 1px solid Canvas !important;
+      border: var(--z-stroke) solid Canvas !important;
     }
     .z-root .z-switch__track[data-state="checked"] .z-switch__thumb {
       background: HighlightText !important;

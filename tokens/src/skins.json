@@ -1,0 +1,445 @@
+{
+  "$comment": "Estilos visuales (data-skin). `use` reúne grupos; `tokens` vale en los dos temas; `dark` y `light`, solo en el suyo. {base-x} es el valor de la marca sin el estilo. Los nombres que no están en base.json son propios del estilo o enganches de los componentes (control-*, field-shadow, corner-*, mark-mask, font-axis).",
+  "groups": {
+    "opaque": {
+      "canvas-gradient": "none",
+      "glass-bg": "{surface-solid}",
+      "overlay": "{surface-solid}",
+      "reading-bg": "{surface-solid}",
+      "glass-blur": "0px",
+      "glass-blur-elevated": "0px",
+      "glass-saturate": "100%",
+      "glass-highlight": "transparent",
+      "glass-specular": "transparent",
+      "elevation-rim": "0 0 transparent",
+      "card-sheen": "linear-gradient(transparent, transparent)",
+      "glass-rim": "linear-gradient(transparent, transparent)"
+    },
+    "shadowless": {
+      "glass-shadow": "0 0 transparent",
+      "shadow-sm": "0 0 transparent",
+      "shadow-md": "0 0 transparent",
+      "elevation-1": "0 0 transparent",
+      "elevation-2": "0 0 transparent",
+      "elevation-3": "0 0 transparent",
+      "control-shadow": "0 0 transparent"
+    },
+    "square": {
+      "radius-xs": "0px",
+      "radius-sm": "0px",
+      "radius-md": "0px",
+      "radius-lg": "0px",
+      "radius-xl": "0px",
+      "radius-panel": "0px",
+      "control-radius-sm": "0px",
+      "control-radius-lg": "0px"
+    },
+    "tints": {
+      "accent-soft": "color-mix(in srgb, {accent} 10%, transparent)",
+      "success-soft": "color-mix(in srgb, {success} 10%, transparent)",
+      "warning-soft": "color-mix(in srgb, {warning} 10%, transparent)",
+      "danger-soft": "color-mix(in srgb, {danger} 10%, transparent)",
+      "info-soft": "color-mix(in srgb, {info} 10%, transparent)",
+      "heatmap-3": "color-mix(in srgb, {heatmap-hue} 90%, {surface-solid})",
+      "heatmap-neg-3": "color-mix(in srgb, {heatmap-neg-hue} 92%, {surface-solid})",
+      "heatmap-pos-3": "color-mix(in srgb, {heatmap-pos-hue} 92%, {surface-solid})"
+    }
+  },
+  "skins": {
+    "glass": {
+      "label": "Cristal",
+      "tokens": {}
+    },
+    "liquid": {
+      "label": "Liquid Glass",
+      "use": [
+        "tints"
+      ],
+      "tokens": {
+        "glass-blur": "16px",
+        "glass-blur-elevated": "24px",
+        "glass-saturate": "190%",
+        "glass-edge-hi": "color-mix(in srgb, white 46%, transparent)",
+        "glass-shadow": "inset 1px 1px 0 -0.5px {glass-edge-hi}, inset -1px -1px 0 -0.5px {glass-edge-hi}, inset 0 0 12px color-mix(in srgb, white 10%, transparent), 0 12px 32px -12px color-mix(in srgb, {shadow-color} 40%, transparent)",
+        "popup-shadow": "{glass-shadow}",
+        "radius-panel": "28px",
+        "card-bg": "{surface-solid}",
+        "reading-bg": "{surface-solid}",
+        "glass-bg": "color-mix(in srgb, {surface-solid} 58%, transparent)",
+        "overlay": "color-mix(in srgb, {surface-solid} 74%, transparent)"
+      }
+    },
+    "flat": {
+      "label": "Plano",
+      "use": [
+        "opaque",
+        "shadowless"
+      ],
+      "tokens": {
+        "glass-border": "transparent",
+        "card-border": "transparent",
+        "card-bg": "{surface}",
+        "shadow-lg": "0 4px 12px color-mix(in srgb, {shadow-color} 28%, transparent)",
+        "radius-xs": "4px",
+        "radius-sm": "6px",
+        "radius-md": "8px",
+        "radius-lg": "8px",
+        "radius-xl": "12px",
+        "radius-panel": "12px",
+        "popup-shadow": "0 0 0 1px {line-strong}, {shadow-lg}"
+      }
+    },
+    "dots": {
+      "label": "Puntos",
+      "use": [
+        "opaque",
+        "shadowless",
+        "tints"
+      ],
+      "tokens": {
+        "canvas-gradient": "radial-gradient(circle, {dots-ink} 1px, transparent 1.5px) 0 0 / {dots-step} {dots-step}",
+        "glass-bg": "{canvas}",
+        "overlay": "{canvas}",
+        "font-display": "{font-dots}",
+        "surface-solid": "{canvas}",
+        "card-bg": "{canvas}",
+        "glass-border": "{line-strong}",
+        "card-border": "{line-strong}",
+        "shadow-lg": "0 0 transparent",
+        "popup-shadow": "0 0 0 1px {line-strong}",
+        "dots-step": "8px",
+        "dots-ink": "color-mix(in srgb, {fg} 14%, transparent)",
+        "weight-display": "900",
+        "tracking-display": "0",
+        "radius-xs": "2px",
+        "radius-sm": "8px",
+        "radius-md": "10px",
+        "radius-lg": "14px",
+        "radius-xl": "18px",
+        "radius-panel": "22px",
+        "font-axis": "'ROND' 100",
+        "mark-mask": "radial-gradient(circle, black 2.2px, transparent 2.7px)",
+        "mark-line": "4px",
+        "mark-dash": "0 7"
+      }
+    },
+    "brutal": {
+      "label": "Neobrutalista",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square"
+      ],
+      "tokens": {
+        "glass-border": "{fg}",
+        "card-border": "{fg}",
+        "control-border": "{fg}",
+        "line-strong": "{fg}",
+        "card-bg": "{surface-solid}",
+        "glass-shadow": "6px 6px 0 {fg}",
+        "shadow-sm": "2px 2px 0 {fg}",
+        "shadow-md": "4px 4px 0 {fg}",
+        "shadow-lg": "6px 6px 0 {fg}",
+        "elevation-1": "{shadow-sm}",
+        "elevation-2": "{shadow-md}",
+        "elevation-3": "{shadow-lg}",
+        "card-shadow": "{shadow-md}",
+        "popup-shadow": "{shadow-md}",
+        "weight-medium": "600",
+        "weight-display": "800",
+        "focus-width": "3px",
+        "duration-fast": "90ms",
+        "stroke": "2px",
+        "control-line": "{fg}",
+        "control-shadow": "3px 3px 0 {fg}",
+        "control-shadow-active": "0 0 transparent",
+        "control-shift-active": "3px 3px",
+        "control-scale-active": "1"
+      }
+    },
+    "soft": {
+      "label": "Relieve suave",
+      "use": [
+        "opaque",
+        "shadowless",
+        "tints"
+      ],
+      "tokens": {
+        "heatmap-2": "color-mix(in srgb, {heatmap-hue} 46%, {surface-solid})",
+        "heatmap-pos-2": "color-mix(in srgb, {heatmap-pos-hue} 43%, {surface-solid})",
+        "heatmap-neg-2": "color-mix(in srgb, {heatmap-neg-hue} 43%, {surface-solid})",
+        "chart-2": "color-mix(in srgb, {warning} 94%, {fg})",
+        "glass-bg": "{canvas}",
+        "overlay": "{canvas}",
+        "canvas": "color-mix(in srgb, {base-canvas} 97%, {fg})",
+        "surface-solid": "{canvas}",
+        "card-bg": "{canvas}",
+        "card-elevated-bg": "{canvas}",
+        "glass-border": "transparent",
+        "card-border": "transparent",
+        "soft-out": "-6px -6px 14px {soft-hi}, 6px 6px 14px {soft-lo}",
+        "soft-in": "inset -3px -3px 7px {soft-hi}, inset 3px 3px 7px {soft-lo}",
+        "glass-shadow": "{soft-out}",
+        "shadow-sm": "-2px -2px 5px {soft-hi}, 2px 2px 5px {soft-lo}",
+        "shadow-md": "{soft-out}",
+        "shadow-lg": "-10px -10px 24px {soft-hi}, 10px 10px 24px {soft-lo}",
+        "card-shadow": "{soft-out}",
+        "popup-shadow": "0 12px 32px color-mix(in srgb, {shadow-color} 40%, transparent)",
+        "elevation-1": "{shadow-sm}",
+        "elevation-2": "{soft-out}",
+        "elevation-3": "{shadow-lg}",
+        "radius-xs": "8px",
+        "radius-sm": "12px",
+        "radius-md": "16px",
+        "radius-lg": "18px",
+        "radius-xl": "22px",
+        "radius-panel": "26px",
+        "control-shadow": "-3px -3px 7px {soft-hi}, 3px 3px 7px {soft-lo}",
+        "control-shadow-active": "{soft-in}",
+        "field-shadow": "{soft-in}",
+        "control-line": "transparent"
+      },
+      "dark": {
+        "soft-hi": "color-mix(in srgb, white 7%, transparent)",
+        "soft-lo": "color-mix(in srgb, black 55%, transparent)"
+      },
+      "light": {
+        "soft-hi": "color-mix(in srgb, white 90%, transparent)",
+        "soft-lo": "color-mix(in srgb, {shadow-color} 24%, transparent)"
+      }
+    },
+    "clay": {
+      "label": "Arcilla",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "surface-solid": "color-mix(in srgb, {accent} 4%, {base-surface-solid})",
+        "card-bg": "{surface-solid}",
+        "glass-border": "transparent",
+        "card-border": "transparent",
+        "clay-out": "0 10px 20px -6px color-mix(in srgb, {shadow-color} 36%, transparent)",
+        "clay-in": "inset 4px 4px 8px {clay-hi}, inset -4px -4px 8px {clay-lo}",
+        "glass-shadow": "{clay-out}, {clay-in}",
+        "card-shadow": "{clay-out}, {clay-in}",
+        "popup-shadow": "{clay-out}, {clay-in}",
+        "shadow-sm": "0 3px 6px -2px color-mix(in srgb, {shadow-color} 36%, transparent)",
+        "shadow-md": "{clay-out}",
+        "shadow-lg": "0 20px 40px -12px color-mix(in srgb, {shadow-color} 44%, transparent)",
+        "elevation-1": "{shadow-sm}",
+        "elevation-2": "{clay-out}",
+        "elevation-3": "{shadow-lg}",
+        "control-radius-sm": "10px",
+        "control-radius-lg": "16px",
+        "radius-xs": "10px",
+        "radius-sm": "14px",
+        "radius-md": "18px",
+        "radius-lg": "22px",
+        "radius-xl": "28px",
+        "radius-panel": "32px",
+        "control-line": "transparent",
+        "control-shadow": "inset 2px 2px 4px color-mix(in srgb, white 24%, transparent), inset -2px -2px 4px color-mix(in srgb, black 18%, transparent), 0 6px 12px -4px color-mix(in srgb, {shadow-color} 40%, transparent)",
+        "control-shadow-active": "inset 2px 2px 6px color-mix(in srgb, black 24%, transparent)",
+        "control-scale-active": "0.96",
+        "danger-text": "color-mix(in srgb, {danger} 52%, {fg})"
+      },
+      "dark": {
+        "danger": "color-mix(in srgb, {base-danger} 92%, white)",
+        "danger-solid": "color-mix(in srgb, {base-danger} 86%, black)",
+        "clay-hi": "color-mix(in srgb, white 12%, transparent)",
+        "clay-lo": "color-mix(in srgb, black 32%, transparent)"
+      },
+      "light": {
+        "clay-hi": "color-mix(in srgb, white 80%, transparent)",
+        "clay-lo": "color-mix(in srgb, {accent} 14%, transparent)"
+      }
+    },
+    "tactile": {
+      "label": "Táctil",
+      "use": [
+        "opaque"
+      ],
+      "tokens": {
+        "elevation-rim": "{tact-bevel}",
+        "card-sheen": "linear-gradient(180deg, {tact-hi}, transparent 60%)",
+        "card-bg": "{surface-solid}",
+        "glass-border": "{line-strong}",
+        "card-border": "{line-strong}",
+        "tact-bevel": "inset 0 1px 0 {tact-hi}, inset 0 -1px 0 {tact-lo}",
+        "tact-drop": "0 1px 1px color-mix(in srgb, {shadow-color} 30%, transparent), 0 2px 4px color-mix(in srgb, {shadow-color} 24%, transparent), 0 8px 16px -6px color-mix(in srgb, {shadow-color} 28%, transparent)",
+        "glass-shadow": "{tact-bevel}, {tact-drop}",
+        "card-shadow": "{tact-bevel}, {tact-drop}",
+        "popup-shadow": "{tact-bevel}, 0 16px 40px -12px color-mix(in srgb, {shadow-color} 50%, transparent)",
+        "shadow-sm": "0 1px 2px color-mix(in srgb, {shadow-color} 36%, transparent)",
+        "shadow-md": "{tact-drop}",
+        "elevation-1": "{shadow-sm}",
+        "elevation-2": "{tact-drop}",
+        "control-line": "{line-strong}",
+        "control-shadow": "inset 0 1px 0 color-mix(in srgb, white 34%, transparent), inset 0 10px 12px -10px color-mix(in srgb, white 30%, transparent), inset 0 -2px 0 color-mix(in srgb, black 20%, transparent), {tact-drop}",
+        "control-shadow-active": "inset 0 2px 4px color-mix(in srgb, black 34%, transparent)",
+        "control-shift-active": "0 1px",
+        "control-scale-active": "1",
+        "field-shadow": "inset 0 2px 4px color-mix(in srgb, {shadow-color} 26%, transparent)"
+      },
+      "dark": {
+        "tact-hi": "color-mix(in srgb, white 16%, transparent)",
+        "tact-lo": "color-mix(in srgb, black 50%, transparent)"
+      },
+      "light": {
+        "tact-hi": "color-mix(in srgb, white 90%, transparent)",
+        "tact-lo": "color-mix(in srgb, {shadow-color} 18%, transparent)"
+      }
+    },
+    "terminal": {
+      "label": "Terminal",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "glass-bg": "{canvas}",
+        "overlay": "{canvas}",
+        "font-sans": "{font-mono}",
+        "font-display": "{font-mono}",
+        "surface-solid": "{canvas}",
+        "card-bg": "{canvas}",
+        "control-bg": "{canvas}",
+        "glass-border": "{control-border}",
+        "card-border": "{control-border}",
+        "shadow-lg": "0 0 transparent",
+        "popup-shadow": "0 0 transparent",
+        "tracking-display": "0",
+        "weight-display": "700",
+        "duration-fast": "0ms",
+        "duration-normal": "0ms"
+      }
+    },
+    "tonal": {
+      "label": "Tonal",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "overlay": "color-mix(in srgb, {accent} 6%, {base-surface-solid})",
+        "canvas": "color-mix(in srgb, {accent} 4%, {base-canvas})",
+        "surface-solid": "color-mix(in srgb, {accent} 4%, {base-surface-solid})",
+        "card-bg": "{surface-solid}",
+        "glass-border": "transparent",
+        "card-border": "transparent",
+        "row-hover": "color-mix(in srgb, {fg} 8%, transparent)",
+        "shadow-lg": "0 1px 3px color-mix(in srgb, {shadow-color} 30%, transparent), 0 4px 8px 3px color-mix(in srgb, {shadow-color} 15%, transparent)",
+        "popup-shadow": "{shadow-lg}",
+        "control-radius-sm": "8px",
+        "control-radius-lg": "16px",
+        "radius-xs": "4px",
+        "radius-sm": "12px",
+        "radius-md": "12px",
+        "radius-lg": "16px",
+        "radius-xl": "16px",
+        "radius-panel": "28px",
+        "ease-spring": "cubic-bezier(0.34, 1.3, 0.64, 1)",
+        "danger-text": "color-mix(in srgb, {danger} 52%, {fg})"
+      },
+      "dark": {
+        "danger": "color-mix(in srgb, {base-danger} 92%, white)",
+        "danger-solid": "color-mix(in srgb, {base-danger} 86%, black)"
+      }
+    },
+    "swiss": {
+      "label": "Suizo",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "glass-bg": "{canvas}",
+        "overlay": "{canvas}",
+        "surface-solid": "{canvas}",
+        "card-bg": "transparent",
+        "glass-border": "{line-strong}",
+        "card-border": "{line-strong}",
+        "shadow-lg": "0 0 transparent",
+        "popup-shadow": "0 0 0 1px {fg}",
+        "weight-display": "700",
+        "tracking-display": "-0.04em"
+      }
+    },
+    "neon": {
+      "label": "Neón",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "surface-solid": "color-mix(in srgb, {accent} 2%, {base-surface-solid})",
+        "card-bg": "{surface-solid}",
+        "glass-border": "{neon-line}",
+        "card-border": "{neon-line}",
+        "neon-line": "color-mix(in srgb, {accent} 62%, transparent)",
+        "control-border": "{accent-text}",
+        "glass-shadow": "{neon-glow}",
+        "shadow-md": "{neon-glow}",
+        "shadow-lg": "{neon-glow}",
+        "card-shadow": "{neon-glow}",
+        "popup-shadow": "{neon-glow}",
+        "elevation-2": "{neon-glow}",
+        "elevation-3": "{neon-glow}",
+        "corner-cut": "12px",
+        "corner-shape": "bevel"
+      },
+      "dark": {
+        "neon-glow": "0 0 18px -2px color-mix(in srgb, {accent} 42%, transparent), inset 0 0 18px -10px color-mix(in srgb, {accent} 60%, transparent)",
+        "shadow-sm": "0 0 14px color-mix(in srgb, {accent} 50%, transparent)"
+      },
+      "light": {
+        "neon-glow": "0 0 transparent",
+        "shadow-sm": "0 0 transparent"
+      }
+    },
+    "mica": {
+      "label": "Mica",
+      "use": [
+        "opaque",
+        "shadowless",
+        "square",
+        "tints"
+      ],
+      "tokens": {
+        "glass-bg": "{canvas}",
+        "overlay": "color-mix(in srgb, {surface-solid} 86%, transparent)",
+        "glass-blur-elevated": "30px",
+        "glass-saturate": "125%",
+        "canvas": "color-mix(in srgb, {accent} 3%, {base-canvas})",
+        "card-bg": "color-mix(in srgb, {surface-solid} 70%, transparent)",
+        "glass-border": "{line}",
+        "card-border": "{line}",
+        "shadow-sm": "0 0 2px color-mix(in srgb, {shadow-color} 14%, transparent), 0 1px 2px color-mix(in srgb, {shadow-color} 14%, transparent)",
+        "shadow-md": "0 0 2px color-mix(in srgb, {shadow-color} 14%, transparent), 0 4px 8px color-mix(in srgb, {shadow-color} 14%, transparent)",
+        "shadow-lg": "0 0 2px color-mix(in srgb, {shadow-color} 14%, transparent), 0 8px 16px color-mix(in srgb, {shadow-color} 14%, transparent)",
+        "elevation-1": "{shadow-sm}",
+        "elevation-2": "{shadow-md}",
+        "elevation-3": "0 0 8px color-mix(in srgb, {shadow-color} 20%, transparent), 0 32px 64px color-mix(in srgb, {shadow-color} 24%, transparent)",
+        "control-radius-sm": "4px",
+        "control-radius-lg": "4px",
+        "radius-xs": "2px",
+        "radius-sm": "4px",
+        "radius-md": "4px",
+        "radius-lg": "8px",
+        "radius-xl": "8px",
+        "radius-panel": "12px"
+      }
+    }
+  }
+}

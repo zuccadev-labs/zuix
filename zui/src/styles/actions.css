@@ -18,10 +18,13 @@
     gap: var(--z-space-1-5);
     height: var(--z-btn-height);
     padding: 0 var(--z-space-3-5);
-    border: 1px solid var(--z-btn-line);
+    border: var(--z-stroke) solid var(--z-control-line, var(--z-btn-line));
     border-radius: var(--z-btn-radius);
+    border-end-end-radius: var(--z-corner-cut, var(--z-btn-radius));
+    corner-shape: var(--z-corner-shape, round);
     background: var(--z-btn-bg);
-    box-shadow: var(--z-btn-shine), var(--z-btn-shadow);
+    /* Las variables control-*, field-* y corner-* solo existen dentro de un estilo visual (data-skin). */
+    box-shadow: var(--z-control-shadow, var(--z-btn-shine), var(--z-btn-shadow));
     color: var(--z-btn-fg);
     font-family: inherit;
     font-size: var(--z-text-body);
@@ -50,7 +53,9 @@
   }
   /* Pulsación: la pieza cede un 3 %. */
   .z-btn:active:not(:disabled, [aria-disabled="true"]) {
-    scale: 0.97;
+    scale: var(--z-control-scale-active, 0.97);
+    translate: var(--z-control-shift-active, none);
+    box-shadow: var(--z-control-shadow-active, var(--z-control-shadow, var(--z-btn-shine), var(--z-btn-shadow)));
   }
   /* `aria-disabled`: en carga el botón no actúa pero conserva el foco del teclado. */
   .z-btn:disabled,
@@ -115,6 +120,11 @@
     --z-btn-fg: var(--z-fg-muted);
     --z-btn-line: transparent;
     --z-btn-shine: 0 0 transparent;
+  }
+  /* Sin caja: un estilo visual no les pone ni borde ni sombra. */
+  .z-btn:is(.z-btn--ghost, .z-btn--link) {
+    border-color: transparent;
+    box-shadow: none;
   }
   @media (hover: hover) {
     .z-btn--ghost:hover:not(:disabled, [aria-disabled="true"]) {
@@ -360,7 +370,7 @@
     translate: -50% 0;
     z-index: var(--z-layer-tooltip);
     padding: var(--z-space-1) var(--z-space-2);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-tooltip-bg);
     box-shadow: var(--z-shadow-md);
@@ -493,7 +503,7 @@
     gap: var(--z-space-2);
     height: var(--z-control-height-md);
     padding: 0 var(--z-space-3);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-button-radius);
     background: transparent;
     color: var(--z-fg-muted);
@@ -614,7 +624,7 @@
     box-sizing: border-box;
     height: var(--z-segmented-height);
     padding: var(--z-segmented-pad);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: calc(var(--z-segmented-item-radius) + var(--z-segmented-pad));
     background: var(--z-control-bg);
   }

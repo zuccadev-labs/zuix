@@ -16,7 +16,7 @@
     min-inline-size: var(--z-fab-size);
     block-size: var(--z-fab-size);
     padding-inline: 0;
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     border-radius: var(--z-fab-radius);
     background: var(--z-accent-solid);
     color: var(--z-fg-on-accent);
@@ -245,7 +245,7 @@
     align-items: center;
     gap: var(--z-space-2);
     padding: var(--z-space-1-5) var(--z-space-2-5);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-sm);
     background: var(--z-popup-bg);
     color: var(--z-fg);
@@ -412,7 +412,7 @@
     cursor: pointer;
   }
   .z-arc-menu__handle {
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-block-end: 0;
     border-start-start-radius: var(--z-radius-lg);
     border-start-end-radius: var(--z-radius-lg);
@@ -449,7 +449,7 @@
     margin-inline: auto;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-full);
     background: var(--z-popup-bg);
     box-shadow: var(--z-popup-shadow);
@@ -486,7 +486,7 @@
     inline-size: 100%;
     block-size: 100%;
     padding: 0;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-full);
     background: var(--z-surface-solid);
     color: var(--z-fg);

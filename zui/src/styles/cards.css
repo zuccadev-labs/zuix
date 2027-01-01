@@ -337,7 +337,7 @@
     gap: var(--z-space-1-5);
     min-block-size: var(--z-control-height-xs);
     padding-inline: var(--z-space-2-5);
-    border: 1px solid color-mix(in srgb, var(--z-media-fg) 22%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-media-fg) 22%, transparent);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-media-chip-bg);
     color: var(--z-media-fg);
@@ -957,7 +957,7 @@
     min-block-size: 9rem;
     padding: var(--z-space-4);
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--z-fg-on-accent) 16%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-fg-on-accent) 16%, transparent);
     border-radius: var(--z-card-radius);
     background: var(--z-tile-bg);
     color: var(--z-fg-on-accent);
@@ -1005,7 +1005,7 @@
     place-items: center;
     inline-size: var(--z-control-height-sm);
     block-size: var(--z-control-height-sm);
-    border: 1px solid color-mix(in srgb, var(--z-fg-on-accent) 40%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-fg-on-accent) 40%, transparent);
     border-radius: var(--z-control-radius-sm);
     transition: translate var(--z-duration-normal) var(--z-ease-emphasized);
   }
@@ -1068,7 +1068,7 @@
 
   /* ---- StatTile: ficha de icono con tono y apilada ---- */
   .z-stat[data-variant="elevated"] {
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     background: var(--z-card-sheen), var(--z-card-elevated-bg);
     box-shadow: var(--z-elevation-rim), var(--z-elevation-2);
   }
@@ -1100,7 +1100,7 @@
     min-inline-size: 0;
     padding: var(--z-space-6);
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--z-fg-on-accent) 14%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-fg-on-accent) 14%, transparent);
     border-radius: var(--z-panel-radius);
     background:
       radial-gradient(100% 80% at 0% 0%, color-mix(in srgb, var(--z-fg-on-accent) 16%, transparent), transparent 60%),
@@ -1323,7 +1323,7 @@
     position: relative;
     gap: var(--z-space-4);
     padding: var(--z-space-5);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     background: var(--z-card-sheen), var(--z-card-elevated-bg);
     box-shadow: var(--z-elevation-rim), var(--z-elevation-2);
   }
@@ -1403,7 +1403,7 @@
     min-inline-size: 11rem;
     padding: 0;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--z-media-fg) 10%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-media-fg) 10%, transparent);
     border-radius: var(--z-card-radius);
     background: var(--z-media-surface);
     color: var(--z-media-fg);
@@ -1480,7 +1480,7 @@
     align-items: center;
     gap: var(--z-space-1);
     padding: var(--z-space-0-5) var(--z-space-2);
-    border: 1px solid color-mix(in srgb, var(--z-media-fg) 24%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-media-fg) 24%, transparent);
     border-radius: var(--z-radius-xs);
     background: var(--z-media-chip-bg);
     color: var(--z-media-fg);
@@ -1538,7 +1538,7 @@
     .z-category-tile,
     .z-balance-card,
     .z-user-card:is([data-variant="profile"], [data-variant="portrait"], [data-variant="neon"]) {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
       background: Canvas;
       color: CanvasText;
       box-shadow: none;
@@ -1575,7 +1575,7 @@
       background: Highlight;
     }
     .z-payment-card__chip {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
       background: Canvas;
     }
   }

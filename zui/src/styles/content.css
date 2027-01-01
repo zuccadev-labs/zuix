@@ -9,8 +9,10 @@
     gap: var(--z-space-3);
     min-width: 0;
     padding: var(--z-card-pad);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
+    border-end-end-radius: var(--z-corner-cut, var(--z-card-radius));
+    corner-shape: var(--z-corner-shape, round);
     background: var(--z-card-bg);
     color: var(--z-fg);
     box-shadow: var(--z-card-shadow);
@@ -126,7 +128,7 @@
     flex-shrink: 0;
     width: var(--z-control-height-md);
     height: var(--z-control-height-md);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-2);
     color: var(--z-accent-text);
@@ -235,7 +237,7 @@
     align-items: flex-start;
     gap: var(--z-space-3);
     padding: var(--z-space-3) var(--z-space-4);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-inline-start: 3px solid var(--z-callout-tone);
     border-radius: var(--z-radius-md);
     border-start-start-radius: var(--z-radius-xs);
@@ -338,7 +340,7 @@
     position: relative;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-code-radius);
     background: var(--z-code-bg);
     color: var(--z-fg);
@@ -399,7 +401,7 @@
     height: var(--z-control-height-sm);
     margin-inline-start: auto;
     padding: 0 var(--z-space-2-5);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     border-radius: var(--z-control-radius-sm);
     background: transparent;
     color: var(--z-fg-muted);

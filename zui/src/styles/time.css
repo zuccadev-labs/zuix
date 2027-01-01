@@ -268,7 +268,7 @@
   .z-world-clock[data-layout="grid"] .z-world-clock__city {
     align-items: flex-start;
     padding: var(--z-space-4);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
   }
@@ -312,7 +312,7 @@
     gap: var(--z-space-1);
     min-inline-size: var(--z-control-height-xl);
     padding: var(--z-space-3) var(--z-space-2);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -392,7 +392,7 @@
     min-inline-size: 1.15em;
     padding-block: var(--z-space-2);
     padding-inline: var(--z-space-1);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);

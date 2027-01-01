@@ -14,7 +14,7 @@ import { loadUses } from "./uses.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const verbose = process.argv.includes("--verbose");
 const asJson = process.argv.includes("--json");
-const { base, brands, accents } = loadAll();
+const { base, brands, accents, skins } = loadAll();
 const spec = base.contrast;
 const baselineFile = join(root, "src/contrast-baseline.json");
 const baseline = existsSync(baselineFile) ? JSON.parse(readFileSync(baselineFile, "utf8")).pending : [];
@@ -30,6 +30,15 @@ let checked = 0;
 // Cada marca en cada tema y, con ella, cada acento con nombre que declara (la marca con ese acento aplicado).
 const targets = [
   ...brands.flatMap((brand) => THEMES.map((theme) => ({ brand, theme, where: `${brand.name}/${theme}` }))),
+  // La trama de puntos del lienzo no es un degradado que se pueda medir: se mide el color de debajo.
+  ...skins.flatMap(({ brand, name }) =>
+    THEMES.map((theme) => ({
+      brand:
+        name === "dots" ? { ...brand, themes: { ...brand.themes, [theme]: { ...brand.themes[theme], "canvas-gradient": "none" } } } : brand,
+      theme,
+      where: `${brand.name}+${name}/${theme}`,
+    })),
+  ),
   ...accents.flatMap((a) => THEMES.map((theme) => ({ brand: a.variants[theme], theme, where: `${a.brand.name}·${a.name}/${theme}` }))),
 ];
 for (const { brand, theme, where } of targets) {

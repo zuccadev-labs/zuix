@@ -312,7 +312,7 @@
   .z-perpetual__input {
     min-block-size: var(--z-control-height-md);
     padding-inline: var(--z-space-3);
-    border: 1px solid color-mix(in srgb, var(--z-fg-on-accent) 40%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-fg-on-accent) 40%, transparent);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-solid);
     color: var(--z-fg);
@@ -378,7 +378,7 @@
       color: HighlightText;
     }
     .z-perpetual__side {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
   }
   @media print {
@@ -1009,7 +1009,7 @@
     }
     .z-freebusy__block,
     .z-freebusy__suggest {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
   }
   @media print {
@@ -1085,7 +1085,7 @@
     gap: var(--z-space-2);
     min-block-size: var(--z-control-height-md);
     padding-inline: var(--z-space-3);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1154,7 +1154,7 @@
     justify-content: center;
     flex: none;
     min-block-size: var(--z-control-height-lg);
-    border: 1px solid color-mix(in srgb, var(--z-accent) 45%, var(--z-line));
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-accent) 45%, var(--z-line));
     border-radius: var(--z-control-radius);
     background: var(--z-surface);
     color: var(--z-accent-text);
@@ -1447,7 +1447,7 @@
   .z-heatmap__table-wrap {
     max-block-size: calc(var(--z-space-20) * 4);
     overflow: auto;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-item-radius);
     background: var(--z-reading-bg);
     container-type: inline-size;
@@ -1500,7 +1500,7 @@
   @media (forced-colors: active) {
     .z-heatmap__cell {
       forced-color-adjust: none;
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
     .z-heatmap__cell[data-level="0"] {
       background: Canvas;
@@ -1742,7 +1742,7 @@
       color: HighlightText;
     }
     .z-habit__day[data-state="missed"] {
-      border: 1px dashed CanvasText;
+      border: var(--z-stroke) dashed CanvasText;
     }
   }
 }
@@ -1791,7 +1791,7 @@
     align-items: center;
     min-block-size: var(--z-control-height-sm);
     padding-inline: var(--z-space-3);
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface);
     color: var(--z-fg);
@@ -1823,7 +1823,7 @@
     inline-size: var(--z-control-height-sm);
     block-size: var(--z-control-height-sm);
     padding: 0;
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-radius: var(--z-control-radius-sm);
     background: transparent;
     color: var(--z-fg);

@@ -15,7 +15,7 @@
     overflow: auto;
   }
   .z-table-wrap[data-framed] {
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
     box-shadow: var(--z-card-shadow);
@@ -240,7 +240,7 @@
     align-items: center;
     gap: var(--z-space-1);
     padding: 1px var(--z-space-2);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     /* Insignia: rectángulo de radio corto (6 px), no píldora. */
     border-radius: var(--z-radius-xs);
     background: var(--z-tone-soft);
@@ -283,7 +283,7 @@
     align-items: center;
     height: var(--z-chip-height);
     max-width: 100%;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-chip-radius);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -597,12 +597,12 @@
     text-align: start;
   }
   .z-stat[data-variant="soft"] {
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     background: var(--z-card-bg);
     box-shadow: var(--z-card-shadow);
   }
   .z-stat[data-variant="solid"] {
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     background: var(--z-accent-solid);
     color: var(--z-fg-on-accent);
     box-shadow:
@@ -1048,7 +1048,7 @@
     justify-content: center;
     min-width: 1.6em;
     padding: 1px var(--z-space-1);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-xs);
     background: var(--z-surface-2);
     /* fg y no fg-muted: a 12 px sobre una tarjeta clara el atenuado bajaba a 4,3:1 (axe, zutool claro). */

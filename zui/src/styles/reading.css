@@ -99,7 +99,7 @@
   .z-prose :where(pre):not(:where(.z-not-prose *)) {
     overflow-x: auto;
     padding: var(--z-space-4);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-code-radius);
     background: var(--z-code-bg);
     color: var(--z-fg);
@@ -109,7 +109,7 @@
   }
   .z-prose :where(kbd):not(:where(.z-not-prose *)) {
     padding: 0.05em 0.4em;
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-block-end-width: 2px;
     border-radius: var(--z-radius-xs);
     color: var(--z-fg);
@@ -157,7 +157,7 @@
   }
   .z-prose :where(details):not(:where(.z-not-prose *)) {
     padding: var(--z-space-2) var(--z-space-3);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-item-radius);
   }
   .z-prose :where(summary):not(:where(.z-not-prose *)) {
@@ -347,7 +347,7 @@
     block-size: var(--z-control-height-sm);
     margin: 0;
     padding: 0;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface-2);
     color: var(--z-fg);

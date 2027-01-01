@@ -166,7 +166,7 @@
     max-inline-size: 100%;
     block-size: var(--z-control-height-md);
     padding-inline: var(--z-space-2-5);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -481,10 +481,10 @@
   @media (forced-colors: active) {
     .z-theme-switch {
       --z-theme-switch-glow: 0;
-      border: 1px solid ButtonText;
+      border: var(--z-stroke) solid ButtonText;
     }
     .z-theme-switch__thumb {
-      border: 1px solid ButtonText;
+      border: var(--z-stroke) solid ButtonText;
     }
     .z-theme-switch__px {
       background-color: ButtonText;

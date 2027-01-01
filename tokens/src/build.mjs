@@ -16,6 +16,7 @@ import { loadUses } from "./uses.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 const base = read("src/base.json");
+const skins = read("src/skins.json");
 const { defaultBrand } = read("config.json");
 const errors = [];
 const notes = [];
@@ -51,13 +52,15 @@ const contractNames = new Set([
 ]);
 const pending = read("src/contrast-baseline.json").pending.map((p) => p.key);
 const { uses } = loadUses(root, (name) => contractNames.has(name));
-const engine = createEngine({ base, schema: brandSchema, uses, pending });
+const engine = createEngine({ base, schema: brandSchema, uses, pending, skins });
 
 export function loadAll() {
   return {
     base,
     brands,
     defaultBrand,
+    // Cada marca con cada estilo visual aplicado: { brand, name }.
+    skins: brands.flatMap((brand) => Object.keys(skins.skins).map((name) => ({ brand: engine.skinnedBrand(brand, name), name }))),
     // Acentos con nombre ya resueltos: { brand, name, variants: { dark, light }, tokens }.
     accents: brands.flatMap((brand) => resolveAccents(brand).accents.map((a) => ({ brand, ...a }))),
   };
@@ -432,6 +435,7 @@ export function build() {
   }
   const dots = dotsFont(join(root, "node_modules"), HEADER);
   files["dist/fonts/dots.css"] = dots.css;
+  files["dist/skins.css"] = `${HEADER.replace("brands/*.json o src/base.json", "src/skins.json")}\n${engine.skinBlocks()}\n`;
   Object.assign(assets, dots.assets);
   files["dist/fonts/faces.json"] = facesJson(included);
   if (!errors.length) files["dist/brand-data.js"] = brandData();

@@ -43,7 +43,7 @@
   }
   .z-colorpicker {
     padding: var(--z-space-3);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
     box-shadow: var(--z-card-shadow);
@@ -437,7 +437,7 @@
     block-size: var(--z-control-height-md);
     min-inline-size: 11rem;
     padding-inline: var(--z-space-1-5) var(--z-space-2-5);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius);
     background: var(--z-control-bg);
     color: var(--z-fg);

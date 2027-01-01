@@ -135,9 +135,12 @@
     min-width: 0;
     height: var(--z-input-height);
     padding: 0 var(--z-input-pad);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-input-radius);
+    border-end-end-radius: var(--z-corner-cut, var(--z-input-radius));
+    corner-shape: var(--z-corner-shape, round);
     background: var(--z-control-bg);
+    box-shadow: var(--z-field-shadow, none);
     color: var(--z-fg);
     font-size: var(--z-text-body);
     transition:
@@ -274,9 +277,10 @@
     width: 100%;
     min-width: 0;
     padding: var(--z-space-2) var(--z-space-3);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-field-radius-multiline);
     background: var(--z-control-bg);
+    box-shadow: var(--z-field-shadow, none);
     color: var(--z-fg);
     font-family: inherit;
     font-size: var(--z-text-body);
@@ -356,9 +360,10 @@
     height: 100%;
     padding-block: 0;
     padding-inline: var(--z-space-3) var(--z-space-8);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-select-radius);
     background: var(--z-control-bg);
+    box-shadow: var(--z-field-shadow, none);
     color: var(--z-fg);
     font: inherit;
     text-overflow: ellipsis;
@@ -808,7 +813,7 @@
     min-height: var(--z-control-height-sm);
     padding-inline: var(--z-space-3) var(--z-space-7);
     appearance: none;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius);
     background-color: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -841,7 +846,7 @@
         max-height: min(320px, 50dvh);
         margin-block: var(--z-space-1);
         padding: var(--z-space-1);
-        border: 1px solid var(--z-glass-border);
+        border: var(--z-stroke) solid var(--z-glass-border);
         border-radius: var(--z-popup-radius);
         background: var(--z-popup-bg);
         box-shadow: var(--z-popup-shadow);
@@ -1328,7 +1333,7 @@
     width: 18px;
     height: 18px;
     padding: 0;
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     background: var(--z-control-bg);
     color: var(--z-fg-on-accent);
     cursor: inherit;
@@ -1624,7 +1629,7 @@
     width: var(--z-otp-size);
     height: calc(var(--z-otp-size) + var(--z-space-1));
     padding: 0;
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1751,7 +1756,7 @@
     min-inline-size: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot) + var(--z-space-1));
     width: calc(var(--z-otp-pitch) * 4 + var(--z-otp-dot) + var(--z-space-3-5));
     height: calc(var(--z-otp-pitch) * 6 + var(--z-otp-dot) + var(--z-space-5));
-    border: 1px solid var(--z-otp-matrix-cell-border);
+    border: var(--z-stroke) solid var(--z-otp-matrix-cell-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-otp-matrix-cell-bg);
     transition:
@@ -2343,7 +2348,7 @@
     justify-content: center;
     gap: var(--z-space-2);
     padding: var(--z-space-6) var(--z-space-4);
-    border: 1px dashed var(--z-control-border);
+    border: var(--z-stroke) dashed var(--z-control-border);
     border-radius: var(--z-card-radius);
     background: var(--z-control-bg);
     color: var(--z-fg-muted);
@@ -2641,7 +2646,7 @@
     gap: var(--z-space-2);
     min-inline-size: 0;
     padding: var(--z-space-2);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-surface-solid);
   }

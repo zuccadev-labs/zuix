@@ -67,7 +67,7 @@
     inset-inline-start: var(--z-space-2);
     z-index: var(--z-layer-top);
     padding: var(--z-space-2) var(--z-space-3);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-solid);
     color: var(--z-fg);
@@ -473,7 +473,7 @@
     height: 40px;
     flex-shrink: 0;
     padding: 0;
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     /* Concéntrico con el rail: control lg (12). */
     border-radius: var(--z-control-radius-lg);
     background: transparent;
@@ -1027,7 +1027,7 @@
     min-height: 0;
     overflow: hidden;
     border-radius: var(--z-radius-lg);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     background: var(--z-reading-bg);
   }
   .z-pane[data-focused="true"] {
@@ -1568,7 +1568,7 @@
     /* Control xs (24; 40 con puntero grueso): antes 22, fuera de la escala de alturas. */
     height: var(--z-control-height-xs);
     padding-inline: var(--z-space-2);
-    border: 1px solid var(--z-tab-tone);
+    border: var(--z-stroke) solid var(--z-tab-tone);
     border-radius: var(--z-radius-xs);
     background: var(--z-surface-2);
     color: var(--z-fg);
@@ -1774,7 +1774,7 @@
     .z-pane,
     .z-floatpanel,
     .z-shell__skip {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
   }
 }

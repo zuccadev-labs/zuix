@@ -68,7 +68,7 @@
     height: var(--z-control-height-sm);
     min-height: var(--z-touch-target, 0px);
     padding: 0 var(--z-space-3);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     border-radius: var(--z-tabs-radius, var(--z-control-radius-sm));
     background: transparent;
     color: var(--z-fg-muted);
@@ -126,7 +126,7 @@
     --z-tabs-pad: var(--z-space-1);
     gap: var(--z-space-0-5);
     padding: var(--z-tabs-pad);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: calc(var(--z-tabs-radius, var(--z-control-radius-sm)) + var(--z-tabs-pad));
     background: var(--z-control-bg);
   }
@@ -226,7 +226,7 @@
   }
   @media (forced-colors: active) {
     .z-tabs__list[data-variant="folder"] .z-tabs__tab {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
       border-block-end: 0;
     }
     .z-tabs__list[data-variant="folder"] .z-tabs__tab::before,
@@ -392,7 +392,7 @@
     min-width: var(--z-control-height-sm);
     height: var(--z-control-height-sm);
     padding: 0 var(--z-space-2);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     /* Cuadrado de esquinas redondeadas, no círculo: radio del control sm (8) o md (10). */
     border-radius: var(--z-control-radius-sm);
     background: transparent;
@@ -492,7 +492,7 @@
     height: 28px;
     /* Marcador en baldosa de radio corto (8), no círculo. */
     border-radius: var(--z-control-radius-sm);
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     background: var(--z-surface);
     color: var(--z-fg-muted);
     font-size: var(--z-text-small);
@@ -866,7 +866,7 @@
   }
   .z-accordion[data-variant="card"] > .z-accordion__item {
     padding: var(--z-space-1);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-radius-lg);
     background: var(--z-card-bg);
     box-shadow: var(--z-card-shadow);
@@ -989,7 +989,7 @@
     min-width: 0;
     height: calc(100% - var(--z-space-1));
     padding-inline: var(--z-space-1-5);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1237,7 +1237,7 @@
     min-width: 0;
   }
   .z-collapsible[data-variant="card"] {
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
     padding: var(--z-space-1);

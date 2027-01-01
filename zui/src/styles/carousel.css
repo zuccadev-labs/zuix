@@ -147,7 +147,7 @@
     height: var(--z-control-height-md);
     padding: 0;
     border-radius: var(--z-button-radius);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
     color: var(--z-fg);
@@ -295,7 +295,7 @@
     width: var(--z-space-16);
     aspect-ratio: 4 / 3;
     padding: 0;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-2);
     overflow: hidden;
@@ -566,7 +566,7 @@
     gap: var(--z-space-1);
     margin: var(--z-space-3);
     padding: var(--z-space-3) var(--z-space-4);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-lg);
     background: var(--z-overlay);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -604,7 +604,7 @@
   }
   /* Prisma: el slide es una tarjeta de cristal; el central, nítido y con el anillo del acento. */
   .z-carousel[data-effect="prism"] .z-carousel__face {
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-glass-bg);
     box-shadow:
       inset 0 1px 0 var(--z-glass-highlight),
@@ -819,7 +819,7 @@
     --z-deck-ahead: max(0, var(--z-deck-offset, 0));
     --z-deck-behind: max(0, calc(var(--z-deck-offset, 0) * -1));
     z-index: calc(var(--z-carousel-count, 10) - var(--z-deck-ahead));
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-surface-solid);
     box-shadow:
       inset 0 1px 0 var(--z-glass-highlight),
@@ -945,7 +945,7 @@
     position: relative;
     inline-size: min(100%, var(--z-stories-width, 22rem));
     aspect-ratio: 9 / 16;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-panel);
     background: var(--z-surface-solid);
     box-shadow:
@@ -988,7 +988,7 @@
     z-index: var(--z-layer-raised);
     margin: var(--z-space-3);
     padding: var(--z-space-2) var(--z-space-3);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-lg);
     background: var(--z-overlay);
     color: var(--z-fg);
@@ -1033,7 +1033,7 @@
     gap: var(--z-space-2);
     padding-block: var(--z-space-1);
     padding-inline: var(--z-space-1) var(--z-space-3);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-lg);
     background: var(--z-overlay);
     font-size: var(--z-text-small);
@@ -1082,7 +1082,7 @@
     width: var(--z-control-height-md);
     height: var(--z-control-height-md);
     padding: 0;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-button-radius);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);

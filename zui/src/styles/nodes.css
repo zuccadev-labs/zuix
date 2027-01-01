@@ -34,7 +34,7 @@
     inline-size: 100%;
     block-size: 100%;
     min-block-size: var(--z-node-canvas-min-height);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-panel-radius);
     background: var(--z-surface);
     color: var(--z-fg);
@@ -208,7 +208,7 @@
     translate: calc(var(--z-edge-x, 0px) - 50%) calc(var(--z-edge-y, 0px) - 50%);
     padding-block: var(--z-space-0-5);
     padding-inline: var(--z-space-2);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-sm);
     background: var(--z-surface-solid);
     color: var(--z-fg-muted);
@@ -235,7 +235,7 @@
     min-inline-size: 180px;
     max-inline-size: var(--z-node-w, 280px);
     block-size: var(--z-node-h, auto);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-lg);
     background: var(--z-surface-solid);
     box-shadow:
@@ -585,7 +585,7 @@
     inline-size: var(--z-box-w, 0);
     block-size: var(--z-box-h, 0);
     translate: var(--z-box-x, 0) var(--z-box-y, 0);
-    border: 1px solid var(--z-accent);
+    border: var(--z-stroke) solid var(--z-accent);
     border-radius: var(--z-radius-xs);
     background: var(--z-accent-soft);
     pointer-events: none;

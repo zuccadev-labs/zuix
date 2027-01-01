@@ -41,6 +41,7 @@
     },
     "./brand/cli": "./src/cli.mjs",
     "./tokens.css": "./dist/tokens.css",
+    "./skins.css": "./dist/skins.css",
     "./tokens.compat.css": "./dist/tokens.compat.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./docusaurus.css": "./dist/docusaurus.css",

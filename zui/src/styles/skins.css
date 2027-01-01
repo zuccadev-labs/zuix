@@ -1,0 +1,30 @@
+/*
+  Estilos visuales (`data-skin`). Los valores de cada estilo están en la hoja `skins.css` de los tokens, que se importa
+  aparte; aquí va lo que afecta a muchos componentes a la vez. Las variables `mark-*` y `font-axis` solo existen dentro de
+  un estilo: sin él, cada regla se queda en su valor de siempre.
+*/
+@layer zui.skins {
+  [data-skin] {
+    font-variation-settings: var(--z-font-axis, normal);
+  }
+  /* El elemento que lleva el atributo cambia de fuente; lo que hay dentro la hereda. */
+  :where([data-skin]) {
+    color: var(--z-fg);
+    font-family: var(--z-font-sans);
+  }
+  /* Marcas de dato rellenas: el estilo de puntos las dibuja con una trama. `round` ajusta la celda para no cortar puntos. */
+  :is(
+    .z-chart__bar,
+    .z-progress__fill,
+    .z-meter__fill,
+    .z-review-summary__fill,
+    .z-progress-goal__fill,
+    .z-funnel__bar,
+    .z-bar-list__bar
+  ) {
+    mask: var(--z-mark-mask, none) 0 0 / var(--z-mark-step, 6px) var(--z-mark-step, 6px) round;
+  }
+  .z-chart:is([data-type="area"], [data-type="pie"], [data-type="donut"]) .z-chart__svg {
+    mask: var(--z-mark-mask, none) 0 0 / var(--z-mark-step, 6px) var(--z-mark-step, 6px) round;
+  }
+}

@@ -605,7 +605,7 @@
   .z-member-list__empty {
     margin: 0;
     padding: var(--z-space-4);
-    border: 1px dashed var(--z-line-strong);
+    border: var(--z-stroke) dashed var(--z-line-strong);
     border-radius: var(--z-radius-md);
     color: var(--z-fg-muted);
     font-size: var(--z-text-small);
