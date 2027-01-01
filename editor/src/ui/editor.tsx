@@ -23,6 +23,7 @@ import {
   useToast,
 } from "@zuccadev-labs/zuix-zui";
 import {
+  type BrandFile,
   type CanvasConnection,
   type CatalogBlock,
   connectCanvas,
@@ -42,17 +43,20 @@ import {
   SIZE_CLASS_PREVIEW,
   type SizeClass,
   slotOf,
+  type Theme,
   toHTML,
   withNewIds,
 } from "@zuccadev-labs/zuix-zui/editor";
 import { NO_COLOR } from "./accent";
+import { brandSheet } from "./brand";
+import { BrandPanel } from "./brand-panel";
 import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { Inspector, type InspectorTab, type Send } from "./inspector";
 import "./locales";
 import { blockOf, catalog, dropLocation, iconOf, insertionPoint, palette, structure, type StructureNode, titleOf } from "./model";
 import { Elements, History, Library, type LibraryTab, type PageMeta, PageSettings } from "./panels";
 import { freshNode } from "./starters";
-import { createSession, type SyncState } from "./session";
+import { createSession, type FileState, type SyncState } from "./session";
 import { follow, opened, record, same, type Timeline } from "./timeline";
 import "./editor.css";
 
@@ -80,10 +84,23 @@ const structureOf = (doc: PageDocument, parent: string, slot: string) => {
 };
 const idsOf = (nodes: StructureNode[]): string[] => nodes.flatMap((n) => (n.children ? [n.id, ...idsOf(n.children)] : []));
 
-type PanelView = "elements" | "block" | "page" | "history";
+type PanelView = "elements" | "block" | "page" | "brand" | "history";
+interface BrandFonts {
+  css: string;
+  problems: string[];
+}
+interface Brand {
+  /** Como estaba al abrirla o cuando la cambió otro: a lo que se vuelve. */
+  base: BrandFile;
+  timeline: Timeline<BrandFile>;
+  isNew: boolean;
+}
+const NO_FONTS: BrandFonts = { css: "", problems: [] };
+type Session<D> = ReturnType<typeof createSession<D>>;
 const VIEW_TITLES: Record<Exclude<PanelView, "block">, string> = {
   elements: "Elementos",
   page: "Ajustes de la página",
+  brand: "Marca",
   history: "Historial",
 };
 
@@ -129,7 +146,8 @@ function Editor() {
   const preview = useRef<HTMLIFrameElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<CanvasConnection | null>(null);
-  const session = useRef<ReturnType<typeof createSession> | null>(null);
+  const session = useRef<Session<PageDocument> | null>(null);
+  const brandSession = useRef<Session<BrandFile> | null>(null);
   /** Lo copiado: un bloque entero, del que también se puede pegar solo el estilo. */
   const clipboard = useRef<PageNode | null>(null);
   const dragged = useRef<CatalogBlock | null>(null);
@@ -145,6 +163,12 @@ function Editor() {
   const [timeline, setTimeline] = useState<Timeline>(() => opened(createDocument()));
   const [warnings, setWarnings] = useState<Issue[]>([]);
   const [sync, setSync] = useState<{ state: SyncState; message?: string }>({ state: "saving" });
+  /** `null` mientras no hay marca abierta: el editor se abrió sin `--brand`, o su archivo tiene errores. */
+  const [brand, setBrand] = useState<Brand | null>(null);
+  const [brandSync, setBrandSync] = useState<{ state: SyncState; message?: string }>({ state: "saved" });
+  const [brandFonts, setBrandFonts] = useState(NO_FONTS);
+  const [brandTheme, setBrandTheme] = useState<Theme>("dark");
+  const sheet = useRef("");
   const [size, setSize] = useState<SizeClass | "auto">("auto");
   const [sizeClass, setSizeClass] = useState<SizeClass>("expanded");
   const [collapsed, setCollapsed] = useState<string[]>([]);
@@ -243,9 +267,27 @@ function Editor() {
         });
         connection.on("viewportChanged", (viewport) => setSizeClass(viewport.sizeClass));
         void connection.request("viewport", {});
-        session.current = createSession({
+        void fetch("/api/brand")
+          .then((response) => response.json())
+          .then(({ name: file }: { name: string | null }) => {
+            if (!file || !alive) return;
+            brandSession.current = createSession<BrandFile, FileState<BrandFile> & { fonts?: BrandFonts }>({
+              path: "/api/brand",
+              event: "brand",
+              onState: (state, message) => setBrandSync({ state, message }),
+              onFile: async ({ document: base, hash, fonts = NO_FONTS }) => {
+                setBrandFonts(fonts);
+                setBrand({ base, timeline: opened(base), isNew: !hash });
+              },
+              onSaved: ({ fonts = NO_FONTS }) => setBrandFonts(fonts),
+            });
+          })
+          .catch(() => alive && setBrandSync({ state: "offline" }));
+        session.current = createSession<PageDocument>({
+          path: "/api/page",
+          event: "change",
           onState: (state, message) => setSync({ state, message }),
-          onPage: async (page) => {
+          onFile: async (page) => {
             setName(page.name);
             document.title = `${page.name} · Editor de Zuix`;
             if (seen) announce.current();
@@ -276,7 +318,7 @@ function Editor() {
       })
       .catch((error: Error) => alive && setFailure(error.message));
     window.addEventListener("message", onChrome);
-    const leave = (event: BeforeUnloadEvent) => session.current?.dirty && event.preventDefault();
+    const leave = (event: BeforeUnloadEvent) => (session.current?.dirty || brandSession.current?.dirty) && event.preventDefault();
     window.addEventListener("beforeunload", leave);
     return () => {
       alive = false;
@@ -284,6 +326,7 @@ function Editor() {
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("message", onChrome);
       session.current?.close();
+      brandSession.current?.close();
       canvas.current?.close();
     };
   }, [tell]);
@@ -291,6 +334,21 @@ function Editor() {
   useEffect(() => {
     void fetch("/api/state", { method: "PUT", body: JSON.stringify({ selected, sizeClass }) }).catch(() => {});
   }, [selected, sizeClass]);
+
+  // La marca en el lienzo. Escribir su hoja son unos 35 ms: al arrastrar un color se pinta el último valor, no todos.
+  const brandFile = brand?.timeline.steps[brand.timeline.index]?.document;
+  useEffect(() => {
+    if (!brandFile) return;
+    const timer = setTimeout(() => {
+      sheet.current = `${brandFonts.css}\n${brandSheet(brandFile)}`;
+      tell({ t: "brand", css: sheet.current });
+    }, 30);
+    return () => clearTimeout(timer);
+  }, [brandFile, brandFonts, tell]);
+  // Al editar la marca, la página se ve en el tema que se edita; al salir vuelve al suyo.
+  const pageTheme = doc.theme?.theme ?? "dark";
+  const shownTheme = view === "brand" && brand ? brandTheme : pageTheme;
+  useEffect(() => void canvas.current?.request("theme", { theme: shownTheme }).catch(() => {}), [shownTheme]);
 
   /** Pide un cambio al lienzo; si no lo admite (un bloque que no puede ir ahí), se dice por qué. */
   const send = useCallback<Send>(
@@ -408,6 +466,32 @@ function Editor() {
       // Ya no quedan pasos: el lienzo guarda los cien últimos.
     }
   };
+  const changeBrand = (next: BrandFile, key: string) => {
+    if (!brand) return;
+    setBrand({ ...brand, timeline: record(brand.timeline, { label: "Marca", key, document: next }) });
+    brandSession.current?.save(next);
+  };
+  const stepBrand = (delta: 1 | -1) => {
+    const index = (brand?.timeline.index ?? 0) + delta;
+    const step = brand?.timeline.steps[index];
+    if (!brand || !step) return;
+    setBrand({ ...brand, timeline: { ...brand.timeline, index } });
+    brandSession.current?.save(step.document);
+  };
+  // En el panel de la marca, deshacer es de la marca.
+  const steps =
+    view === "brand" && brand
+      ? {
+          canUndo: brand.timeline.index > 0,
+          canRedo: brand.timeline.index < brand.timeline.steps.length - 1,
+          undo: () => stepBrand(-1),
+          redo: () => stepBrand(1),
+        }
+      : { ...history, undo: () => void send("undo", {}), redo: () => void send("redo", {}) };
+  const showBrandPanel = () => {
+    if (view !== "brand") setBrandTheme(pageTheme);
+    show("brand");
+  };
   const changeSize = (value: SizeClass | "auto") => {
     setSize(value);
     void canvas.current?.request("viewport", { sizeClass: isSizeClass(value) ? value : null });
@@ -470,7 +554,7 @@ function Editor() {
       case "colors":
         return setColors(message.values);
       case "ready":
-        preview.current?.contentWindow?.postMessage(wrap({ t: "show", document: doc }), "*");
+        preview.current?.contentWindow?.postMessage(wrap({ t: "show", document: doc, brand: sheet.current }), "*");
     }
   };
 
@@ -488,9 +572,13 @@ function Editor() {
       if (key === "escape") return run(() => select(null));
       return false;
     }
-    if ((key === "y" && !shifted) || (key === "z" && shifted)) return run(() => history.canRedo && void send("redo", {}));
-    if (key === "z") return run(() => history.canUndo && void send("undo", {}));
-    if (key === "s") return run(() => session.current?.flush());
+    if ((key === "y" && !shifted) || (key === "z" && shifted)) return run(() => steps.canRedo && steps.redo());
+    if (key === "z") return run(() => steps.canUndo && steps.undo());
+    if (key === "s")
+      return run(() => {
+        session.current?.flush();
+        brandSession.current?.flush();
+      });
     if (key === "e") return run(() => setFinder(true));
     if (key === "p") return run(togglePanels);
     if (key === "i" && !shifted) return run(toggleStructure);
@@ -530,7 +618,12 @@ function Editor() {
   const expanded = idsOf(tree).filter((id) => !collapsed.includes(id) || open.slice(0, -1).includes(id));
   const within = open.map((id) => findNode(doc, id)?.type ?? "");
   const sizeLabel = SIZES.find((s) => s.value === sizeClass)?.label ?? sizeClass;
-  const status = SYNC[sync.state];
+  const fileSync = sync.state === "saved" ? brandSync : sync;
+  const status = SYNC[fileSync.state];
+  const conflicted = [
+    { file: "La página", sync, session },
+    { file: "La marca", sync: brandSync, session: brandSession },
+  ].find((f) => f.sync.state === "conflict");
   const node = selected ? findNode(doc, selected) : null;
 
   const menuFor = (id: string): MenuEntry[] => {
@@ -579,6 +672,7 @@ function Editor() {
 
   const commands: { id: string; label: string; icon: IconName; shortcut?: string; onSelect: () => void }[] = [
     { id: "page", label: "Ajustes de la página", icon: "cog", shortcut: "Ctrl Shift Y", onSelect: () => show("page") },
+    { id: "brand", label: "Marca", icon: "swatch", onSelect: showBrandPanel },
     { id: "history", label: "Historial", icon: "clock", shortcut: "Ctrl Shift H", onSelect: () => show("history") },
     { id: "templates", label: "Plantillas", icon: "folder", shortcut: "Ctrl Shift L", onSelect: () => setLibrary({ tab: "templates" }) },
     { id: "copy-html", label: "Copiar HTML", icon: "code-bracket", onSelect: () => void copyHtml() },
@@ -640,8 +734,8 @@ function Editor() {
             actions={
               <>
                 <div className="ze-group">
-                  {icon("Deshacer", "arrow-uturn-up-left", () => void send("undo", {}), { disabled: !history.canUndo })}
-                  {icon("Rehacer", "arrow-uturn-up-right", () => void send("redo", {}), { disabled: !history.canRedo })}
+                  {icon("Deshacer", "arrow-uturn-up-left", steps.undo, { disabled: !steps.canUndo })}
+                  {icon("Rehacer", "arrow-uturn-up-right", steps.redo, { disabled: !steps.canRedo })}
                 </div>
                 <div className="ze-group">
                   {icon("Buscar", "magnifying-glass", () => setFinder(true))}
@@ -669,6 +763,7 @@ function Editor() {
               {railItem("Añadir elementos", "Añadir", "plus", () => show("elements"), onView("elements"))}
               {railItem("Plantillas", "Plantillas", "folder", () => setLibrary({ tab: "templates" }))}
               {railItem("Ajustes de la página", "Página", "adjustments-horizontal", () => show("page"), onView("page"))}
+              {railItem("Marca del proyecto", "Marca", "swatch", showBrandPanel, onView("brand"))}
               {railItem("Historial", "Historial", "clock", () => show("history"), onView("history"))}
             </div>
             <div>
@@ -730,6 +825,38 @@ function Editor() {
                   warnings={warnings}
                   onShow={reveal}
                 />
+              ) : view === "brand" ? (
+                brand && brandFile ? (
+                  <>
+                    {brandSync.state === "invalid" ? (
+                      <Alert tone="danger" title="El archivo de la marca tiene errores">
+                        {brandSync.message}
+                      </Alert>
+                    ) : null}
+                    <BrandPanel
+                      brand={brandFile}
+                      base={brand.base}
+                      isNew={brand.isNew}
+                      theme={brandTheme}
+                      fontProblems={brandFonts.problems}
+                      pageBrand={doc.theme?.brand}
+                      onTheme={setBrandTheme}
+                      onChange={changeBrand}
+                      onStart={(base) => {
+                        changeBrand(base, "start");
+                        setBrand((b) => b && { ...b, base });
+                      }}
+                      onUseBrand={() => changeMeta({ ...meta.current, theme: { ...meta.current.theme, brand: undefined } })}
+                    />
+                  </>
+                ) : (
+                  <EmptyState
+                    size="sm"
+                    icon="swatch"
+                    title={brandSync.state === "invalid" ? "El archivo de la marca tiene errores" : "No hay marca abierta"}
+                    description={brandSync.message ?? "Abre el editor con --brand y la ruta de tu archivo de marca. Si no existe, se crea."}
+                  />
+                )
               ) : view === "history" ? (
                 <History timeline={timeline} onJump={(index) => void jump(index)} />
               ) : (
@@ -924,16 +1051,16 @@ function Editor() {
         </dialog>
       ) : null}
       <Modal
-        open={sync.state === "conflict"}
+        open={conflicted !== undefined}
         dismissible={false}
         hideClose
         size="sm"
-        title="El archivo cambió mientras editabas"
+        title={`${conflicted?.file ?? "El archivo"} cambió mientras editabas`}
         description="Alguien, quizá el agente, guardó otra versión antes que tú. Elige con cuál sigues: la otra se pierde."
         footer={
           <>
-            <Button onClick={() => session.current?.resolve("mine")}>Guardar la mía encima</Button>
-            <Button variant="primary" onClick={() => session.current?.resolve("file")}>
+            <Button onClick={() => conflicted?.session.current?.resolve("mine")}>Guardar la mía encima</Button>
+            <Button variant="primary" onClick={() => conflicted?.session.current?.resolve("file")}>
               Usar la del archivo
             </Button>
           </>

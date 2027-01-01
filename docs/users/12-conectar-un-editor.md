@@ -472,11 +472,11 @@ este conector. No está publicado en npm: se usa desde una copia del repositorio
 
 ```
 pnpm install
-pnpm edit:page ../my-app/home.json --css ../my-app/brand.css --public ../my-app/public
+pnpm edit:page ../my-app/home.json --brand ../my-app/acme.brand.json --public ../my-app/public
 ```
 
 Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
-se crea con el primer cambio si no existía. `--css` añade la hoja de tu marca, `--public`
+se crea con el primer cambio si no existía. `--brand` abre tu archivo de marca para editarlo, `--css` añade una hoja tuya, `--public`
 permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
 
 - **Sobre la página.** Se arrastran bloques desde el panel, se mueven por la página y el texto se escribe con doble clic.
@@ -484,6 +484,11 @@ permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
   contenido, estilo y ajustes avanzados; hay historial, vista previa por tamaños y un menú con el botón derecho.
 - **Por zonas.** En un layout, el bloque se queda en la zona donde lo sueltas. Las zonas que aún no tiene se añaden desde su
   pestaña de contenido.
+- **Tu marca.** Con `--brand`, el panel Marca cambia la paleta, los colores de cada tema, la letra, las medidas y cualquier
+  otro token. La página lo enseña con la misma hoja que genera [`zuix-brand`](./19-marca-propia.md), y el contraste se mide en
+  los dos temas mientras trabajas. El archivo se guarda aunque algo no llegue; la hoja no se genera hasta que llegue. Si el
+  archivo no existe, se crea a partir de la marca de serie que elijas. Un color nuevo en la paleta, un acento con nombre o una
+  fuente propia se escriben en el archivo.
 - **Sin arrastrar.** Un clic en el panel inserta el bloque, y el menú y la estructura lo mueven.
 - **A la vez que un agente.** Los dos editáis el mismo archivo y cada uno ve lo que guarda el otro; si coincidís, el
   editor pregunta qué versión conservar. El agente puede pedir el bloque que tienes elegido, así que basta con decirle

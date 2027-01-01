@@ -55,6 +55,13 @@ dentro del JSON.
 Para que la persona vea la página: `pnpm edit:page ../my-app/home.json`. El comando se queda en marcha hasta `Ctrl C` e
 imprime la dirección; solo se abre desde el mismo equipo.
 
+### La marca
+
+La persona puede tener abierto también el archivo de marca (`pnpm edit:page home.json --brand acme.brand.json`). Edita ese JSON
+directamente: el cambio aparece en su pantalla al guardar, y si coincidís se le pregunta qué versión conservar. Al acabar, genera
+la hoja con `zuix-brand acme.brand.json --out <carpeta> --json`: si algo falla no escribe nada y dice dónde está. Ver
+[Marca propia](../users/19-marca-propia.md).
+
 ### Una página completa
 
 ```json

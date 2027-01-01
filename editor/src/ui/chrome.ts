@@ -3,7 +3,7 @@
 import { iconElement } from "@zuccadev-labs/zuix-zicon/dom";
 import { closeDrawers, setPanelOpen } from "@zuccadev-labs/zuix-zout/dom";
 import { type Canvas, CHILDREN, isText, findNode, locate, nodeIdAt, pathTo, slotOf, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
-import { type FromCanvas, type ToCanvas, unwrap, wrap } from "./chrome-messages";
+import { type FromCanvas, showBrand, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { blockOf, type Box, catalog, type Drop, dropTarget, staysPut, titleOf } from "./model";
 
 const THRESHOLD = 6;
@@ -522,7 +522,11 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       if (message.drop) say({ t: "drop", at: result?.at ?? null });
     } else if (message?.t === "edit") startEditing();
     else if (message?.t === "place") schedule();
-    else if (message?.t === "reveal") {
+    else if (message?.t === "brand") {
+      showBrand(message.css);
+      colors();
+      schedule();
+    } else if (message?.t === "reveal") {
       const el = elementOf(message.id);
       const shell = el?.closest<HTMLElement>(".z-shell");
       if (el?.closest(".z-shell__side, .z-shell__inspector")) openDrawerOf(el);

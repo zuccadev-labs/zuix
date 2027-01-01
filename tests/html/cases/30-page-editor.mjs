@@ -1,7 +1,7 @@
 // Editor de páginas (editor/) de punta a punta, con su comando y un archivo de verdad: lo que hace la persona llega al
 // archivo, lo que escribe el agente llega al lienzo, y si coinciden nadie pierde nada sin decidirlo.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -23,6 +23,7 @@ const PAGE = {
 export default async function ({ page, test, ok }) {
   const dir = mkdtempSync(join(tmpdir(), "zuix-page-"));
   const file = join(dir, "page.json");
+  const brandFile = join(dir, "acme.brand.json");
   const write = (body) => writeFileSync(file, JSON.stringify({ ...PAGE, body }, null, 2));
   const read = () => JSON.parse(readFileSync(file, "utf8")).body;
   const until = async (what, check) => {
@@ -41,7 +42,7 @@ export default async function ({ page, test, ok }) {
   write(PAGE.body);
 
   const built = spawnSync(process.execPath, [join(root, "editor/build.mjs")], { encoding: "utf8" });
-  const server = spawn(process.execPath, [join(root, "editor/dist/cli.mjs"), file]);
+  const server = spawn(process.execPath, [join(root, "editor/dist/cli.mjs"), file, "--brand", brandFile]);
   const editor = await page
     .context()
     .browser()
@@ -717,6 +718,60 @@ export default async function ({ page, test, ok }) {
       await until("la página de antes", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: la marca del proyecto se cambia, se ve en la página y se guarda en su archivo", async () => {
+      const brand = () => JSON.parse(readFileSync(brandFile, "utf8"));
+      const shown = (name) =>
+        canvas().evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(`--z-${n}`).trim().toLowerCase(), name);
+      ok(!readdirSync(dir).includes("acme.brand.json"), "el archivo se creó sin cambiar nada");
+      await editor.getByRole("button", { name: "Marca del proyecto" }).click();
+      // Un color de la paleta cambia todo lo que lo usa.
+      await editor.getByRole("button", { name: /red-500/ }).click();
+      const hex = editor.getByRole("textbox", { name: /hex/i }).filter({ visible: true });
+      await hex.fill("2563EB");
+      await hex.press("Enter");
+      await until("el color en el archivo", () => brand().primitives["red-500"].toLowerCase() === "#2563eb");
+      ok(brand().name === "acme" && brand().themes.dark.accent === "{p.red-500}", "se perdió el nombre o la referencia");
+      await until("el color en la página", async () => (await shown("accent")) === "#2563eb");
+      await editor.keyboard.press("Escape");
+      // Una medida que no vale se explica y no se guarda.
+      await editor.getByRole("button", { name: "Esquinas y medidas" }).click();
+      const radius = editor.getByRole("textbox", { name: "Esquina de los botones" });
+      await radius.fill("3");
+      await radius.press("Enter");
+      await until("por qué no vale", () => editor.getByText("no es una longitud (px o rem)").isVisible());
+      await radius.fill("3px");
+      await radius.press("Enter");
+      await until("la medida en el archivo", () => brand().component?.["button-radius"] === "3px");
+      await until("la medida en la página", async () => (await shown("button-radius")) === "3px");
+      // Deshacer, en este panel, es de la marca.
+      await editor.getByRole("button", { name: "Deshacer" }).click();
+      await until("sin la medida", () => brand().component?.["button-radius"] === undefined);
+      // El tema que se edita es el que se ve; al salir, la página vuelve al suyo.
+      const theme = () => canvas().evaluate(() => document.documentElement.dataset.theme);
+      await editor.getByRole("radio", { name: "Claro" }).click();
+      await until("la página en claro", async () => (await theme()) === "light");
+      // Lo que escribe el agente se ve, y un texto que no se lee se avisa.
+      const next = brand();
+      next.themes.light["accent-text"] = "#ffd0d0";
+      writeFileSync(brandFile, JSON.stringify(next));
+      await until("el aviso de contraste", () =>
+        editor
+          .getByText(/Tema claro: accent-text sobre/)
+          .first()
+          .isVisible(),
+      );
+      await until("el color del agente", async () => (await shown("accent-text")) === "#ffd0d0");
+      await editor.getByRole("button", { name: "Historial", exact: true }).click();
+      await until("el tema de la página", async () => (await theme()) === "dark");
+      // La vista previa lleva la misma marca.
+      await editor.getByRole("button", { name: "Vista previa" }).click();
+      const view = () => editor.frames().find((f) => f.url().includes("?preview"));
+      await until("la marca en la vista previa", () =>
+        view().evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--z-accent").trim().toLowerCase() === "#2563eb"),
+      );
+      await editor.getByRole("button", { name: "Volver a editar" }).click();
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);
@@ -748,7 +803,7 @@ export default async function ({ page, test, ok }) {
           await editor.getByRole("tab", { name: tab }).click();
           await audit(`${theme} ${tab}`);
         }
-        for (const view of ["Añadir elementos", "Ajustes de la página", "Historial"]) {
+        for (const view of ["Añadir elementos", "Ajustes de la página", "Marca del proyecto", "Historial"]) {
           await editor.getByRole("button", { name: view, exact: true }).click();
           await audit(`${theme} ${view}`);
         }
