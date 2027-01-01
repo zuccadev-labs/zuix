@@ -172,6 +172,10 @@ Calendar|Calendario|calendar
 Checkbox|Casilla|check
 CheckboxGroup|Grupo de casillas|clipboard-document-check
 ColorPicker|Selector de color|swatch
+InputGroupAddon|Adorno del campo|tag
+InputGroupInput|Campo del grupo|pencil
+InputGroupTextarea|Campo largo del grupo|bars-3-bottom-left
+InputGroupText|Texto del adorno|language
 Combobox|Buscador de opciones|magnifying-glass
 DatePicker|Fecha|calendar
 DateRangePicker|Rango de fechas|calendar-date-range

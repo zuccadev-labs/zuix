@@ -39,6 +39,8 @@ export interface RenderPart {
   has(name: string): boolean;
   /** Piezas: los hijos que no son texto, sin su contenido. Con ellas unas pestañas pintan su tira. */
   items: RenderPart[];
+  /** El bloque que lo contiene: una sección de acordeón toma de él el nivel de su título. */
+  parent?: RenderPart;
 }
 
 /** Lo que recibe la función de un bloque. */
@@ -47,8 +49,6 @@ export interface RenderContext extends RenderPart {
   children: VNode[];
   /** Texto plano de los hijos. */
   text: string;
-  /** El bloque que lo contiene: una sección de acordeón toma de él el nivel de su título. */
-  parent?: RenderPart;
   /** Idioma del documento. */
   lang?: string;
 }
@@ -249,9 +249,11 @@ export function partOf(
   blocks: Map<string, BlockSpec>,
   convert: (list: PageNode[]) => VNode[],
   catalog?: Catalog,
+  parent?: RenderPart,
 ): RenderPart {
   const spec = blocks.get(node.type);
   return {
+    parent,
     id: node.id,
     type: node.type,
     props: spec ? propsOf(spec, node, catalog) : (node.props ?? {}),
@@ -300,14 +302,13 @@ function toTree(given: PageNode, blocks: Map<string, BlockSpec>, o: HtmlOptions,
       node.id,
     );
   }
-  const part = partOf(node, blocks, (list) => toTrees(list, blocks, o) as VNode[], o.catalog);
+  const part = partOf(node, blocks, (list) => toTrees(list, blocks, o) as VNode[], o.catalog, parent);
   const ctx: RenderContext = {
     ...part,
     children: slotOf(node).map((kid) => toTree(kid, blocks, o, part)) as VNode[],
     text: slotOf(node)
       .map((c) => (isText(c) ? c.text : ""))
       .join(""),
-    parent,
     lang: o.lang,
   };
   const el = spec.render(ctx);

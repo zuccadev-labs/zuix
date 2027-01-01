@@ -2,7 +2,9 @@
 import type { BlockSpec } from "../render";
 import { ACTION_BLOCKS } from "./actions";
 import { CARD_BLOCKS } from "./cards";
+import { CONTROL_BLOCKS } from "./controls";
 import { CORE_BLOCKS } from "./core";
+import { DATE_BLOCKS } from "./dates";
 import { FORM_BLOCKS } from "./forms";
 import { NAVIGATION_BLOCKS } from "./navigation";
 import { OVERLAY_BLOCKS } from "./overlay";
@@ -23,6 +25,8 @@ export const BUILTIN_BLOCKS: readonly BlockSpec[] = [
   ...NAVIGATION_BLOCKS,
   ...CARD_BLOCKS,
   ...FORM_BLOCKS,
+  ...CONTROL_BLOCKS,
+  ...DATE_BLOCKS,
   ...WIDGET_BLOCKS,
   ...ZOUT_BLOCKS,
   ...PAGE_BLOCKS,
