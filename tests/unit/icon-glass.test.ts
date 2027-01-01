@@ -26,7 +26,7 @@ describe("effect ausente o flat: el icono de siempre", () => {
     assert.equal(iconSvg("t-glass", { effect: "flat", tone: "danger" }), flat);
     assert.equal(iconSvg("t-glass", { effect: "Glass" as never }), flat);
   });
-  test("los 389 iconos, en las dos variantes, salen igual con y sin effect: flat", () => {
+  test("los 397 iconos, en las dos variantes, salen igual con y sin effect: flat", () => {
     for (const name of iconNames)
       for (const variant of ["outline", "solid"] as const) {
         const plain = iconSvg(name, { variant, size: 24 });

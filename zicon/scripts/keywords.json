@@ -280,7 +280,14 @@
     "plug": "enchufe",
     "activity": "actividad",
     "robot": "robot",
-    "panel": "panel"
+    "panel": "panel",
+    "webhook": "webhook",
+    "stream": "flujo de datos",
+    "live": "en vivo",
+    "rss": "rss",
+    "braces": "llaves",
+    "hub": "concentrador",
+    "pipeline": "tubería"
   },
   "aliases": {
     "x-mark": ["close", "dismiss", "cancel", "remove", "cerrar", "cancelar", "quitar"],
@@ -519,7 +526,15 @@
       "panel derecho",
       "barra lateral derecha"
     ],
-    "panel-top": ["top bar", "header", "toolbar", "top panel", "panel superior", "cabecera", "barra superior"]
+    "panel-top": ["top bar", "header", "toolbar", "top panel", "panel superior", "cabecera", "barra superior"],
+    "webhook": ["hook", "callback", "event", "integration", "http callback", "gancho", "evento", "integración", "notificación"],
+    "stream": ["streaming", "data stream", "sse", "events", "realtime", "tokens", "transmisión", "tiempo real", "eventos"],
+    "live-stream": ["streaming", "broadcast", "live video", "on air", "directo", "emisión", "retransmisión", "vídeo en directo"],
+    "rss": ["feed", "subscribe", "syndication", "news", "suscripción", "fuente", "noticias"],
+    "code-braces": ["json", "api", "curly braces", "object", "schema", "objeto", "esquema"],
+    "queue": ["message queue", "buffer", "jobs", "broker", "cola de mensajes", "trabajos", "tareas pendientes"],
+    "hub": ["network", "broker", "nodes", "gateway", "integrations", "red", "nodos", "integraciones", "pasarela"],
+    "pipeline": ["ci", "cd", "stages", "steps", "deployment", "etapas", "fases", "despliegue", "integración continua"]
   },
   "emoji": {
     "✅": "check-circle",

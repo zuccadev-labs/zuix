@@ -7,15 +7,16 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Añadido
 
-- 23 iconos propios; el set pasa de 366 a 389:
+- 31 iconos propios; el set pasa de 366 a 397:
   - Edición de texto: `heading-1`, `heading-2`, `heading-3`, `pilcrow`, `text-type`, `quote`, `text-quote`, `hash` y
     `grip-vertical`.
   - Archivos: `save`, `document-link`, `folder-link`, `folder-magnifying-glass`, `folder-tree` y `photo-slash`.
   - Flujos y conexiones: `workflow`, `git-fork`, `cable`, `plug`, `activity` y `robot`.
+  - Integraciones y datos: `webhook`, `stream`, `live-stream`, `rss`, `code-braces`, `queue`, `hub` y `pipeline`.
   - Paneles: `panel-right` y `panel-top`.
 
-  15 tienen macizo propio. En los tres `heading-*`, `text-type`, `text-quote`, `hash`, `grip-vertical` y `activity`,
-  `solid` es el mismo dibujo.
+  19 tienen macizo propio. En los tres `heading-*`, `text-type`, `text-quote`, `hash`, `grip-vertical`, `activity`,
+  `webhook`, `stream`, `rss` y `code-braces`, `solid` es el mismo dibujo.
 
 ### Cambiado
 
