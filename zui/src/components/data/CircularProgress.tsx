@@ -22,8 +22,11 @@ export interface CircularProgressProps extends Omit<HTMLAttributes<HTMLDivElemen
   /**
    * `wavy`: el arco hecho es una onda (Material 3 Expressive) y lo que falta, un anillo plano separado por un hueco.
    * Indeterminado, gira; con movimiento reducido, más despacio.
+   * `disc`: un disco macizo con el sector hecho y el eje en el centro, como un plato de disco duro (capacidad usada).
    */
-  variant?: "flat" | "wavy";
+  variant?: "flat" | "wavy" | "disc";
+  /** En `disc`, rayado: una parte que no se mide (espacio sin asignar). */
+  striped?: boolean;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -56,6 +59,7 @@ export const CircularProgress = withRef(function CircularProgress({
   children,
   valueText,
   variant = "flat",
+  striped,
   className,
   style,
   ...rest
@@ -71,7 +75,7 @@ export const CircularProgress = withRef(function CircularProgress({
       ? { "--z-ring-stroke": Math.round((thickness / RING_PX[size]) * 100 * 1000) / 1000 }
       : {}),
   } as CSSProperties;
-  const center = children ?? (showValue && determinate ? `${Math.round(percent)}%` : null);
+  const center = variant === "disc" ? null : (children ?? (showValue && determinate ? `${Math.round(percent)}%` : null));
   return (
     <div
       {...rest}
@@ -79,7 +83,8 @@ export const CircularProgress = withRef(function CircularProgress({
       data-size={size}
       data-tone={tone}
       data-state={determinate ? (percent >= 100 ? "complete" : "loading") : "indeterminate"}
-      data-variant={variant === "wavy" ? "wavy" : undefined}
+      data-variant={variant === "flat" ? undefined : variant}
+      data-striped={variant === "disc" && striped ? "" : undefined}
       style={vars}
     >
       {variant === "wavy" ? (

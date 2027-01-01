@@ -22,6 +22,8 @@
   }
   :is(
     .z-gauge__value,
+    .z-gauge__band,
+    .z-gauge__name,
     .z-gauge__zone,
     .z-gauge__zone-label,
     .z-progress-goal,
@@ -37,6 +39,8 @@
   }
   :is(
     .z-gauge__value,
+    .z-gauge__band,
+    .z-gauge__name,
     .z-gauge__zone,
     .z-gauge__zone-label,
     .z-progress-goal,
@@ -53,6 +57,8 @@
   }
   :is(
     .z-gauge__value,
+    .z-gauge__band,
+    .z-gauge__name,
     .z-gauge__zone,
     .z-gauge__zone-label,
     .z-progress-goal,
@@ -68,6 +74,8 @@
   }
   :is(
     .z-gauge__value,
+    .z-gauge__band,
+    .z-gauge__name,
     .z-gauge__zone,
     .z-gauge__zone-label,
     .z-progress-goal,
@@ -84,6 +92,8 @@
   }
   :is(
     .z-gauge__value,
+    .z-gauge__band,
+    .z-gauge__name,
     .z-gauge__zone,
     .z-gauge__zone-label,
     .z-progress-goal,
@@ -428,6 +438,44 @@
   }
   .z-gauge__zone[data-pattern="2"] {
     stroke-dasharray: 1 2;
+  }
+  /* scale y spectrum: trazo fino, escala por fuera y un punto en el valor. */
+  .z-gauge__band {
+    fill: none;
+    stroke: var(--z-t);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .z-gauge__ticks {
+    fill: none;
+    stroke: var(--z-fg-subtle);
+    stroke-width: 0.5;
+    stroke-linecap: round;
+  }
+  .z-gauge__ticks[data-major] {
+    stroke: var(--z-fg);
+  }
+  .z-gauge__marker {
+    fill: var(--z-fg);
+  }
+  /* El texto del SVG mide en unidades del dibujo (100 por ancho): 11 px reales en cada talla. */
+  .z-gauge__name {
+    fill: var(--z-t-text);
+    font-size: 5.5px;
+    font-weight: var(--z-weight-medium);
+    text-anchor: middle;
+  }
+  .z-gauge[data-size="sm"] .z-gauge__name {
+    display: none;
+  }
+  .z-gauge[data-size="lg"] .z-gauge__name {
+    font-size: 4.4px;
+  }
+  .z-gauge[data-variant="scale"] .z-gauge__zone-label {
+    display: none;
+  }
+  .z-gauge[data-variant="scale"][data-size="sm"] .z-gauge__zone-label {
+    display: inline;
   }
   .z-gauge__needle {
     stroke: var(--z-fg);

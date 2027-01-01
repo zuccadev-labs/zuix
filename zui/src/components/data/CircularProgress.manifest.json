@@ -57,9 +57,9 @@
     {
       "name": "variant",
       "type": "enum",
-      "values": ["flat", "wavy"],
+      "values": ["flat", "wavy", "disc"],
       "default": "flat",
-      "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible.",
+      "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible. `disc`: un plato macizo con el sector hecho y el eje en el centro; no lleva contenido dentro.",
       "looks": {
         "flat": {
           "title": "Liso",
@@ -70,8 +70,19 @@
           "title": "Ondulado",
           "use": "Una espera protagonista, en una pantalla con carácter",
           "example": "Ondulado (variant=\"wavy\")"
+        },
+        "disc": {
+          "title": "Disco",
+          "use": "Capacidad usada de un disco, un depósito o una cuota, varios juntos",
+          "example": "Discos de capacidad"
         }
       }
+    },
+    {
+      "name": "striped",
+      "type": "boolean",
+      "default": false,
+      "description": "En disc, rayado: una parte que no se mide (espacio sin asignar)."
     }
   ],
   "states": ["loading", "complete", "indeterminate"],
@@ -86,7 +97,8 @@
     "radius-full",
     "weight-semibold",
     "duration-slow",
-    "ease-standard"
+    "ease-standard",
+    "surface-solid"
   ],
   "classes": ["z-progress-ring", "z-progress-ring__bar", "z-progress-ring__content"],
   "a11y": "El <progress> nativo da el rol progressbar, el valor y el estado indeterminado (sin `value`). El centro repite el valor y va con aria-hidden; si lo muestra de otra forma, `valueText` lo da como aria-valuetext. Con colores forzados, el anillo se pinta con CanvasText sobre GrayText. El giro indeterminado se ralentiza con prefers-reduced-motion y la transición del valor solo se anima sin esa preferencia.",
@@ -110,6 +122,10 @@
     {
       "title": "Ondulado (variant=\"wavy\")",
       "code": "<CircularProgress variant=\"wavy\" label=\"Upload\" value={72} showValue size=\"lg\" />"
+    },
+    {
+      "title": "Discos de capacidad",
+      "code": "<div style={{ display: \"flex\", gap: 24, alignItems: \"center\" }}>\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Work drive\" value={13448} max={18000} valueText=\"13,448 of 18,000 GB\" />\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Backup\" value={52} max={90} valueText=\"52 of 90 GB\" />\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Unallocated\" value={100} striped valueText=\"1,223 GB unallocated\" />\n</div>"
     }
   ],
   "origin": "Circular Progress de Shark y NeonBlade; anillo hecho con `<progress>` nativo, conic-gradient y máscara.",
