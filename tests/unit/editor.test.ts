@@ -166,7 +166,7 @@ describe("catálogo", () => {
     const iconButton = catalog.blocks.find((b) => b.type === "IconButton");
     assert.equal(iconButton?.a11y[0]?.rule, "name");
     assert.ok(catalog.blocks.find((b) => b.type === "Grid")?.layout);
-    assert.ok(catalog.blocks.find((b) => b.type === "Calendar")?.presets.every((p) => p.html));
+    assert.ok(catalog.blocks.find((b) => b.type === "Toast")?.presets.every((p) => p.html));
     assert.ok(catalog.tokens.tokens.some((tk) => tk.name === "accent" && tk.type === "color" && tk.scope === "theme"));
     assert.ok(catalog.tokens.tokens.some((tk) => tk.name === "space-4" && tk.type === "length" && tk.max === 256));
   });
@@ -275,7 +275,7 @@ describe("validación", () => {
     );
     assert.deepEqual(codes(doc([{ id: "i", type: "Image", props: { src: "/a.png" } }])), ["a11y.alt"]);
     assert.deepEqual(codes(doc([{ id: "c", type: "CardHeader", slots: {} }])), ["nesting.required", "a11y.text"]);
-    assert.deepEqual(codes(doc([{ id: "c", type: "Calendar", preset: "nope" }])), ["node.preset"]);
+    assert.deepEqual(codes(doc([{ id: "c", type: "Toast", preset: "nope" }])), ["node.preset"]);
     assert.deepEqual(codes(doc([{ id: "c", type: "Card", slots: { footer: [{ id: "p", type: "Paragraph" }] } }])), [
       "nesting.unknown-slot",
     ]);
@@ -417,11 +417,11 @@ describe("HTML", () => {
   });
 
   test("bloques preset y sin contrato", () => {
-    const cal = catalog.blocks.find((b) => b.type === "Calendar");
+    const cal = catalog.blocks.find((b) => b.type === "Toast");
     const preset = cal?.presets[0];
     assert.ok(preset?.html);
-    assert.equal(toHTML(doc([{ id: "c", type: "Calendar", preset: preset.id }]), { catalog }), preset.html);
-    assert.throws(() => toHTML(doc([{ id: "c", type: "Calendar", preset: preset.id }])), /no existe en el catálogo/);
+    assert.equal(toHTML(doc([{ id: "c", type: "Toast", preset: preset.id }]), { catalog }), preset.html);
+    assert.throws(() => toHTML(doc([{ id: "c", type: "Toast", preset: preset.id }])), /no existe en el catálogo/);
     const reactOnly = catalog.blocks.find((b) => b.html === "none");
     assert.throws(() => toHTML(doc([{ id: "r", type: reactOnly?.type ?? "" }]), { catalog }), /toReact/);
     assert.equal(toTrustedHTML(doc([{ id: "p", type: "Paragraph", children: [t("t", "x")] }])), "<p>x</p>");

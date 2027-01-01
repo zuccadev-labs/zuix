@@ -59,6 +59,8 @@ function build(node: VNode | RawHtml, doc: Document, ids: boolean, ns = ""): Nod
     if (node.p.variant === "solid") icon.setAttribute("variant", "solid");
     return icon;
   }
+  // Los datos de una pieza. Trusted Types no deja escribir en un <script> ya creado, aunque sea de datos.
+  if (node.t === "script") return fragment(vnodeHTML(node));
   // Un SVG y lo que lleva dentro van en su espacio de nombres: con `createElement` no se dibujan.
   const space = node.t === "svg" ? SVG : ns;
   const el = space ? (doc.createElementNS(space, node.t) as SVGElement) : doc.createElement(node.t);

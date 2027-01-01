@@ -1,41 +1,10 @@
 // Botones agrupados y lo que se abre, como bloques: el mismo marcado con el conector que con el componente de React.
 import "./helpers/dom.mjs";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
+import { contract, el, mount, react, valid } from "./helpers/editor.ts";
 import { canonical } from "./helpers/markup.ts";
-import { React, renderToStaticMarkup } from "./helpers/react.mjs";
-import { type Catalog, type ElementNode, type PageDocument, type PageNode, toHTML, validateDocument } from "../../zui/src/editor/index.ts";
-import { toReact } from "../../zui/src/editor/react.ts";
-
-const catalog = JSON.parse(readFileSync(new URL("../../zui/editor/catalog.json", import.meta.url), "utf8")) as Catalog;
-const components = {
-  ...(await import("../../zui/src/index.ts")),
-  ...(await import("../../zicon/src/index.ts")),
-} as unknown as Record<string, unknown>;
-
-let n = 0;
-type Kids = PageNode[] | string;
-const list = (kids: Kids): PageNode[] => (typeof kids === "string" ? [{ id: `t${n++}`, type: "#text", text: kids }] : kids);
-const el = (type: string, props: ElementNode["props"] = {}, children: Kids = [], slots: Record<string, Kids> = {}): ElementNode => ({
-  id: `n${n++}`,
-  type,
-  props,
-  children: list(children),
-  slots: Object.fromEntries(Object.entries(slots).map(([name, kids]) => [name, list(kids)])),
-});
-const valid = (...body: PageNode[]): PageDocument => {
-  const page: PageDocument = { format: "zuix.page", schemaVersion: 1, body };
-  assert.deepEqual(validateDocument(page, catalog).errors, []);
-  return page;
-};
-const react = (page: PageDocument, own = true) =>
-  renderToStaticMarkup(React.createElement(React.Fragment, null, toReact(page, { catalog, ...(own ? { components } : {}) })));
-const mount = (html: string) => {
-  const host = document.createElement("div");
-  host.innerHTML = html;
-  return host;
-};
+import { type ElementNode, toHTML } from "../../zui/src/editor/index.ts";
 
 const button = (label: string) => el("Button", {}, label);
 const format = [
@@ -107,9 +76,6 @@ test("una descarga no abre una dirección que ejecute código", () => {
   assert.equal(file("javascript:alert(1)").querySelector("[data-href]"), null);
 });
 
-const contract = JSON.parse(readFileSync(new URL("../../zui/html.json", import.meta.url), "utf8")) as {
-  components: Record<string, { examples: { html: string }[] }>;
-};
 /** Una capa sin los ids ni sus botones del pie, que en una página son bloques Button. */
 const layer = (html: string, selector: string) => {
   const found = mount(html).querySelector(selector);
@@ -156,7 +122,7 @@ describe("lo que se abre", () => {
   for (const [type, selector, node] of cases)
     test(`${type} da la capa del contrato`, () => {
       const html = toHTML(valid(node));
-      assert.equal(layer(html, selector), layer(contract.components[type]?.examples[0]?.html ?? "", selector));
+      assert.equal(layer(html, selector), layer(contract[type]?.examples[0]?.html ?? "", selector));
     });
 
   test("cada botón abre lo suyo, y los del pie lo cierran", () => {

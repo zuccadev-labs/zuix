@@ -253,7 +253,8 @@ img[data-ze-empty] {
 }
 
 /* Escribir sobre la página */
-[contenteditable] {
+/* Las partes de una fecha también se escriben, y llevan su propio foco. */
+[contenteditable]:not([role="spinbutton"]) {
   outline: 2px solid var(--z-accent);
   outline-offset: 4px;
   cursor: text;

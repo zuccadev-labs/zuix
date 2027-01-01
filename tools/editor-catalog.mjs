@@ -391,7 +391,7 @@ function blockFrom({ type, pkg, manifest, spec }) {
       if (spec.package !== "core" && s === true && !mp) errors.push(`${type}: la prop "${name}" no está en su manifiesto`);
       const fromManifest = mp ? propSchema(mp) : null;
       if (s === true && !fromManifest) errors.push(`${type}: la prop "${name}" no se puede editar (tipo ${mp?.type})`);
-      properties[name] = s === true ? fromManifest : { ...(fromManifest ?? {}), ...s };
+      properties[name] = s === true ? (fromManifest ?? {}) : { ...(fromManifest ?? {}), ...s };
     }
   } else if (manifest) {
     for (const p of manifest.props) {
@@ -517,9 +517,10 @@ function sameIds(html) {
   const roots = new Map();
   return html.replace(/ (id|for|aria-(?:labelledby|describedby|controls))="([^"]*)"/g, (_all, name, value) => {
     const ids = value.split(" ").map((id) => {
-      const [, root, part] = /^(.+)-(control|label|hint|error|input|toggle-hint|strength)$/.exec(id) ?? [];
+      const [, root, part] =
+        /^(.+?)-((?:control|list)(?:-group)?(?:-\d+)?|label|hint|error|input|toggle-hint|strength|format)$/.exec(id) ?? [];
       if (!part) return id;
-      const own = /^(toggle-hint|strength|input)$/.test(part) ? "own" : root;
+      const own = /^(toggle-hint|strength|input|format|list.*)$/.test(part) ? "own" : root;
       if (!roots.has(own)) roots.set(own, own === "own" ? "own" : roots.size);
       return `#${roots.get(own)}-${part}`;
     });

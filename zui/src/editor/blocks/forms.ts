@@ -3,26 +3,29 @@
 
 import { PASSWORD_LABELS, passwordStrength } from "../../core/password";
 import { VALIDITY_KEYS, messageAttribute } from "../../core/validity";
-import { type VNode, h } from "../../core/vnode";
+import { type VAttr, type VNode, h } from "../../core/vnode";
 import type { BlockSpec, RenderContext } from "../render";
 import { oneOf, safeUrl, str } from "../render";
 import type { JsonSchema, JsonValue } from "../types";
 import { BLOCK, CONTROL, FLOW, PHRASING, PHRASING_STATIC, bool, enumOf, flag, icon, listOf, record, rows, s, text, zicon } from "./shared";
 
-const ICON = { sm: 14, md: 16, lg: 18 } as const;
-const SIZES = ["sm", "md", "lg"] as const;
+export const ICON = { sm: 14, md: 16, lg: 18 } as const;
+export const SIZES = ["sm", "md", "lg"] as const;
 const TYPES = ["text", "email", "tel", "url", "number", "search", "date", "time"];
 const FIELD_VARIANT = ["filled", "underline"];
-const AUTOCOMPLETE = text("Qué dato es, para que el navegador lo rellene (email, name, street-address…).");
-const ARIA = text("Nombre accesible, si no va en un campo con etiqueta.");
-const NAME = text("Nombre con el que se envía.");
-const REQUIRED = bool(false, "No se puede enviar vacío.");
-const DISABLED = bool(false, "No se puede usar.");
-const count = (description: string): JsonSchema => ({ type: "integer", minimum: 0, "x-control": "number", description });
+export const AUTOCOMPLETE = text("Qué dato es, para que el navegador lo rellene (email, name, street-address…).");
+export const ARIA = text("Nombre accesible, si no va en un campo con etiqueta.");
+export const NAME = text("Nombre con el que se envía.");
+export const REQUIRED = bool(false, "No se puede enviar vacío.");
+export const DISABLED = bool(false, "No se puede usar.");
+export const count = (description: string): JsonSchema => ({ type: "integer", minimum: 0, "x-control": "number", description });
 
+/** Lo que va entre un campo y su control sin ser ninguno de los dos. */
+const WRAPPERS = ["InputGroup", "Mentions"];
 /** Lo que un control toma del campo en el que está. */
-function control({ parent, props }: Pick<RenderContext, "parent" | "props">) {
-  const field = parent?.type === "Field" ? parent : undefined;
+export function control({ parent, props }: Pick<RenderContext, "parent" | "props">) {
+  const near = parent && WRAPPERS.includes(parent.type) ? parent.parent : parent;
+  const field = near?.type === "Field" ? near : undefined;
   const error = field?.has("error") ?? false;
   return {
     invalid: typeof props.invalid === "boolean" && props.invalid ? true : error,
@@ -34,8 +37,8 @@ function control({ parent, props }: Pick<RenderContext, "parent" | "props">) {
   };
 }
 const floats = (props: Record<string, JsonValue>) => props.labelPlacement === "floating" && props.layout !== "inline";
-const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? String(v) : undefined);
-const variantOf = (v: unknown) => oneOf(v, FIELD_VARIANT, "") || undefined;
+export const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? String(v) : undefined);
+export const variantOf = (v: unknown) => oneOf(v, FIELD_VARIANT, "") || undefined;
 
 /** Casilla nativa oculta: lleva el valor al formulario. */
 const native = (type: string, o: { name: unknown; value: string; checked: boolean; required: boolean; disabled: boolean }) =>
@@ -68,7 +71,7 @@ const OPTION: Record<string, JsonSchema> = {
   disabled: bool(false, "No se puede elegir."),
 };
 /** Opciones sueltas o en grupos: un grupo lleva las suyas en `options`. */
-const options = (extra: Record<string, JsonSchema> = {}) =>
+export const options = (extra: Record<string, JsonSchema> = {}) =>
   listOf(
     {
       ...OPTION,
@@ -78,9 +81,106 @@ const options = (extra: Record<string, JsonSchema> = {}) =>
     ["label"],
     "Opciones, sueltas o en grupos.",
   );
-const isGroup = (o: Record<string, JsonValue>) => Array.isArray(o.options);
+export const isGroup = (o: Record<string, JsonValue>) => Array.isArray(o.options);
 /** Una opción sin valor usa su texto. */
-const optionValue = (o: Record<string, JsonValue>) => (typeof o.value === "string" ? o.value : (s(o.label) ?? ""));
+export const optionValue = (o: Record<string, JsonValue>) => (typeof o.value === "string" ? o.value : (s(o.label) ?? ""));
+
+type Option = Record<string, JsonValue>;
+/** Una opción de lista (Select, Combobox, Listbox). `more`, lo que cada lista le añade. */
+export function listOption(o: Option, on: boolean, size: (typeof SIZES)[number], more: Record<string, VAttr> = {}) {
+  const off = o.disabled === true;
+  return h(
+    "div",
+    {
+      class: "z-listbox__option",
+      role: "option",
+      "data-value": optionValue(o),
+      "aria-selected": String(on),
+      "data-state": on ? "checked" : "unchecked",
+      "aria-disabled": flag(off),
+      "data-disabled": off ? "" : undefined,
+      ...more,
+    },
+    s(o.icon) ? h("span", { class: "z-listbox__icon" }, zicon(o.icon, ICON[size])) : null,
+    s(o.description)
+      ? h(
+          "span",
+          { class: "z-listbox__content" },
+          h("span", { class: "z-listbox__text" }, s(o.label) ?? optionValue(o)),
+          h("span", { class: "z-listbox__description" }, s(o.description)),
+        )
+      : h("span", { class: "z-listbox__text" }, s(o.label) ?? optionValue(o)),
+    h("span", { class: "z-listbox__check" }, zicon("check", ICON[size])),
+  );
+}
+/** Las filas de una lista, con sus grupos. */
+export const listRows = (id: string, list: Option[], option: (o: Option) => VNode) =>
+  list.map((o, i) =>
+    isGroup(o)
+      ? h(
+          "div",
+          { class: "z-listbox__group", role: "group", "aria-labelledby": `${id}-group-${i}` },
+          h("div", { class: "z-listbox__label", id: `${id}-group-${i}` }, s(o.label) ?? ""),
+          ...rows(o.options).map(option),
+        )
+      : option(o),
+  );
+export const flatOptions = (list: Option[]) => list.flatMap((o) => (isGroup(o) ? rows(o.options) : [o]));
+
+interface Check {
+  checked: boolean | "indeterminate";
+  value: string;
+  children: VNode[];
+  description: VNode[];
+  name?: JsonValue;
+  label?: string;
+  id?: string;
+  describedBy?: string;
+  invalid?: boolean;
+  /** Con el color de error, que lo dice el grupo. */
+  marked?: boolean;
+  required?: boolean;
+  disabled?: boolean;
+  card?: boolean;
+  all?: boolean;
+}
+/** Una casilla con su texto. */
+export function check(o: Check) {
+  const checked = o.checked === true;
+  const state = o.checked === "indeterminate" ? "indeterminate" : checked ? "checked" : "unchecked";
+  const disabled = o.disabled === true;
+  return h(
+    "label",
+    {
+      class: o.all ? "z-check z-checkgroup__all" : "z-check",
+      "data-disabled": flag(disabled),
+      "data-variant": o.card ? "card" : undefined,
+    },
+    h(
+      "button",
+      {
+        type: "button",
+        id: o.id,
+        "data-select-all": o.all ? "" : undefined,
+        "aria-label": o.label,
+        "aria-invalid": flag(o.invalid),
+        "aria-describedby": o.describedBy,
+        role: "checkbox",
+        "aria-checked": o.checked === "indeterminate" ? "mixed" : String(checked),
+        "aria-required": flag(o.required),
+        "data-state": state,
+        "data-invalid": flag(o.invalid || o.marked),
+        "data-disabled": disabled ? "" : undefined,
+        disabled,
+        value: o.value,
+        class: "z-check__box",
+      },
+      h("span", { class: "z-check__mark", "data-state": state }),
+    ),
+    native("checkbox", { name: o.name, value: o.value, checked, required: o.required === true, disabled }),
+    labels(o.children, o.description),
+  );
+}
 
 export const FORM_BLOCKS: BlockSpec[] = [
   {
@@ -507,28 +607,9 @@ export const FORM_BLOCKS: BlockSpec[] = [
       const size = oneOf(props.size, SIZES, "md");
       const list = rows(props.options);
       const chosen = s(props.defaultValue) ?? "";
-      const picked = list.flatMap((o) => (isGroup(o) ? rows(o.options) : [o])).find((o) => chosen !== "" && optionValue(o) === chosen);
+      const picked = flatOptions(list).find((o) => chosen !== "" && optionValue(o) === chosen);
       const placeholder = s(props.placeholder);
       const name = s(props.ariaLabel);
-      const option = (o: Record<string, JsonValue>) => {
-        const on = o === picked;
-        const off = o.disabled === true;
-        return h(
-          "div",
-          {
-            class: "z-listbox__option",
-            role: "option",
-            "data-value": optionValue(o),
-            "aria-selected": String(on),
-            "data-state": on ? "checked" : "unchecked",
-            "aria-disabled": flag(off),
-            "data-disabled": off ? "" : undefined,
-          },
-          s(o.icon) ? h("span", { class: "z-listbox__icon" }, zicon(o.icon, ICON[size])) : null,
-          h("span", { class: "z-listbox__text" }, s(o.label) ?? optionValue(o)),
-          h("span", { class: "z-listbox__check" }, zicon("check", ICON[size])),
-        );
-      };
       return h(
         "span",
         {
@@ -570,16 +651,7 @@ export const FORM_BLOCKS: BlockSpec[] = [
           h(
             "div",
             { class: "z-listbox__viewport", role: "listbox", "aria-label": name, "aria-labelledby": name ? undefined : own.label },
-            ...list.map((o, i) =>
-              isGroup(o)
-                ? h(
-                    "div",
-                    { class: "z-listbox__group", role: "group", "aria-labelledby": `${id}-group-${i}` },
-                    h("div", { class: "z-listbox__label", id: `${id}-group-${i}` }, s(o.label) ?? ""),
-                    ...rows(o.options).map(option),
-                  )
-                : option(o),
-            ),
+            ...listRows(id, list, (o) => listOption(o, o === picked, size)),
           ),
         ),
       );
@@ -632,37 +704,20 @@ export const FORM_BLOCKS: BlockSpec[] = [
     render: (ctx) => {
       const { props, children, slot } = ctx;
       const own = control(ctx);
-      const mixed = props.defaultChecked === "indeterminate";
-      const checked = props.defaultChecked === true;
-      const state = mixed ? "indeterminate" : checked ? "checked" : "unchecked";
-      const disabled = props.disabled === true;
-      const value = s(props.value) ?? "on";
-      return h(
-        "label",
-        { class: "z-check", "data-disabled": flag(disabled), "data-variant": props.variant === "card" ? "card" : undefined },
-        h(
-          "button",
-          {
-            type: "button",
-            id: own.id,
-            "aria-label": s(props.ariaLabel),
-            "aria-invalid": flag(own.invalid),
-            "aria-describedby": own.describedBy,
-            role: "checkbox",
-            "aria-checked": mixed ? "mixed" : String(checked),
-            "aria-required": flag(own.required),
-            "data-state": state,
-            "data-invalid": flag(own.invalid),
-            "data-disabled": disabled ? "" : undefined,
-            disabled,
-            value,
-            class: "z-check__box",
-          },
-          h("span", { class: "z-check__mark", "data-state": state }),
-        ),
-        native("checkbox", { name: props.name, value, checked, required: own.required, disabled }),
-        labels(children, slot("description")),
-      );
+      return check({
+        checked: props.defaultChecked === "indeterminate" ? "indeterminate" : props.defaultChecked === true,
+        value: s(props.value) ?? "on",
+        children,
+        description: slot("description"),
+        name: props.name,
+        label: s(props.ariaLabel),
+        id: own.id,
+        describedBy: own.describedBy,
+        invalid: own.invalid,
+        required: own.required,
+        disabled: props.disabled === true,
+        card: props.variant === "card",
+      });
     },
   },
   {

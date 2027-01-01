@@ -548,6 +548,144 @@ const FRESH: Record<string, () => PageNode> = {
       { brand: "Tu marca", tagline: "Qué haces, en una línea.", legal: "© Tu marca" },
     ),
   SkipLink: () => el("SkipLink", {}, "Saltar al contenido"),
+  CheckboxGroup: () =>
+    el(
+      "CheckboxGroup",
+      {
+        name: "avisos",
+        defaultValue: ["menciones"],
+        options: [
+          { value: "menciones", label: "Menciones" },
+          { value: "comentarios", label: "Comentarios" },
+          { value: "novedades", label: "Novedades", description: "Lo nuevo de los proyectos que sigues." },
+        ],
+      },
+      undefined,
+      { label: "Avísame de", selectAll: "Todo" },
+    ),
+  SearchInput: () => el("SearchInput", { placeholder: "Buscar", clearLabel: "Borrar la búsqueda" }),
+  Slider: () => field("Volumen", el("Slider", { defaultValue: [60], step: 5, name: "volumen" })),
+  NumberInput: () =>
+    field(
+      "Cantidad",
+      el("NumberInput", { defaultValue: 1, min: 1, max: 20, name: "cantidad", incrementLabel: "Sumar", decrementLabel: "Restar" }),
+    ),
+  OTPInput: () => el("OTPInput", { label: "Código de verificación", groups: [3, 3], name: "codigo" }),
+  DateInput: () => field("Fecha", el("DateInput", { name: "fecha", pickerLabel: "Abrir el calendario" })),
+  FileUpload: () =>
+    el("FileUpload", { multiple: true, accept: "image/*,.pdf", name: "archivos" }, undefined, {
+      label: "Suelta aquí los archivos o pulsa para elegirlos",
+      hint: "Imágenes o PDF.",
+    }),
+  InputGroup: () =>
+    field(
+      "Página web",
+      el("InputGroup", {}, [
+        el("InputGroupAddon", { variant: "segment" }, [el("InputGroupText", {}, "https://")]),
+        el("InputGroupInput", { name: "web", placeholder: "tu-marca" }),
+        el("InputGroupAddon", { align: "inline-end", variant: "segment" }, [el("InputGroupText", {}, ".com")]),
+      ]),
+    ),
+  InputGroupAddon: () => el("InputGroupAddon", { align: "inline-end" }, [el("InputGroupText", {}, "€")]),
+  InputGroupText: () => el("InputGroupText", {}, "€"),
+  InputGroupInput: () => el("InputGroupInput", { placeholder: "Escribe aquí" }),
+  InputGroupTextarea: () => el("InputGroupTextarea", { placeholder: "Escribe aquí" }),
+  ThemeSwitch: () => el("ThemeSwitch", { label: "Tema oscuro" }),
+  Combobox: () =>
+    field(
+      "País",
+      el("Combobox", {
+        name: "pais",
+        placeholder: "Busca un país",
+        clearable: true,
+        emptyText: "Sin resultados",
+        clearLabel: "Quitar lo elegido",
+        toggleLabel: "Ver las opciones",
+        options: [
+          { value: "ar", label: "Argentina" },
+          { value: "cl", label: "Chile" },
+          { value: "es", label: "España" },
+          { value: "mx", label: "México" },
+        ],
+      }),
+    ),
+  Listbox: () =>
+    el("Listbox", {
+      label: "Vista",
+      defaultValue: "tablero",
+      options: [
+        { value: "lista", label: "Lista", icon: "list-bullet" },
+        { value: "tablero", label: "Tablero", icon: "view-columns" },
+        { value: "cuadricula", label: "Cuadrícula", icon: "squares-2x2" },
+      ],
+    }),
+  TagsInput: () => field("Temas", el("TagsInput", { name: "temas", defaultValue: ["diseño", "producto"], placeholder: "Añade un tema" })),
+  Editable: () =>
+    el("Editable", {
+      label: "Nombre del proyecto",
+      defaultValue: "Mi proyecto",
+      placeholder: "Sin nombre",
+      size: "lg",
+      hint: "Pulsa Intro para editarlo",
+    }),
+  MaskedInput: () =>
+    field(
+      "Tarjeta",
+      el("MaskedInput", {
+        mask: "card",
+        name: "tarjeta",
+        icon: "credit-card",
+        formatLabel: "Formato: {format}",
+        incompleteMessage: "Escribe el número entero",
+      }),
+    ),
+  Mentions: () =>
+    el(
+      "Mentions",
+      {
+        sources: [
+          {
+            trigger: "@",
+            label: "Personas",
+            items: [
+              { id: "ana", label: "Ana López", description: "Diseño" },
+              { id: "leo", label: "Leo Díaz", description: "Producto" },
+            ],
+          },
+        ],
+      },
+      [el("Textarea", { ariaLabel: "Comentario", placeholder: "Escribe @ para mencionar a alguien" })],
+    ),
+  Calendar: () => el("Calendar", { locale: "es" }),
+  DatePicker: () =>
+    field(
+      "Fecha de entrega",
+      el("DatePicker", { locale: "es", name: "entrega", placeholder: "Elige una fecha", calendarLabel: "Elegir la fecha" }),
+    ),
+  DateRangePicker: () => field("Estancia", el("DateRangePicker", { locale: "es", name: "estancia", placeholder: "Elige las fechas" })),
+  MonthPicker: () => field("Mes", el("MonthPicker", { locale: "es", name: "mes", placeholder: "Elige un mes" })),
+  WeekPicker: () => field("Semana", el("WeekPicker", { locale: "es", name: "semana", placeholder: "Elige una semana" })),
+  YearPicker: () => field("Año", el("YearPicker", { locale: "es", name: "anio", placeholder: "Elige un año" })),
+  DateField: () => field("Fecha de nacimiento", el("DateField", { locale: "es", name: "nacimiento" })),
+  TimeField: () => field("Hora", el("TimeField", { locale: "es", name: "hora" })),
+  TimePicker: () => field("Hora", el("TimePicker", { locale: "es", name: "hora", minuteStep: 5, pickerLabel: "Elegir la hora" })),
+  DateTimePicker: () =>
+    field(
+      "Reunión",
+      el("DateTimePicker", {
+        locale: "es",
+        name: "reunion",
+        minuteStep: 15,
+        calendarLabel: "Elegir la fecha",
+        timeLabel: "Hora",
+        applyLabel: "Aplicar",
+      }),
+    ),
+  TimeRangePicker: () =>
+    el("TimeRangePicker", { ariaLabel: "Horario", locale: "es", name: "horario", defaultValue: { start: "09:00", end: "17:30" } }),
+  DateTimeRangePicker: () => field("Ventana", el("DateTimeRangePicker", { locale: "es", name: "ventana" })),
+  TimeZoneSelect: () =>
+    el("TimeZoneSelect", { ariaLabel: "Zona horaria", locale: "es", name: "zona", placeholder: "Busca una zona horaria" }),
 };
 /** Con qué se llena cada zona; si no la admite o no está aquí, una sección vacía o un botón. */
 const ZONES: Record<string, string> = {

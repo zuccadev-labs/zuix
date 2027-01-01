@@ -58,6 +58,8 @@ const ATTR: Record<string, string> = {
   autocapitalize: "autoCapitalize",
   autocorrect: "autoCorrect",
   spellcheck: "spellCheck",
+  inputmode: "inputMode",
+  enterkeyhint: "enterKeyHint",
   minlength: "minLength",
   maxlength: "maxLength",
   novalidate: "noValidate",
@@ -65,7 +67,7 @@ const ATTR: Record<string, string> = {
   ...(Number.parseInt(version, 10) < 19 ? {} : { popovertarget: "popoverTarget", popovertargetaction: "popoverTargetAction" }),
 };
 
-const BOOLEAN = new Set(["hidden", "disabled", "required", "checked", "selected", "novalidate"]);
+const BOOLEAN = new Set(["hidden", "disabled", "required", "readonly", "multiple", "autofocus", "checked", "selected", "novalidate"]);
 
 // El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
 // perdiera lo que zui/dom le puso.
@@ -285,11 +287,10 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
   // Bloque de marcado: el mismo árbol que toHTML; cada hijo es un hueco que se resuelve aquí (con su componente si lo hay).
   const hole = (list: PageNode[], of?: RenderPart) =>
     list.map((child) => (isText(child) ? child.text : ({ slot: "react", p: { node: child, parent: of } } as unknown as VNode)));
-  const part = partOf(node, blocks, hole, o.catalog);
+  const part = partOf(node, blocks, hole, o.catalog, parent);
   const el = spec.render({
     ...part,
     children: hole(slotOf(node), part),
-    parent,
     lang: o.lang,
     text: slotOf(node)
       .map((c) => (isText(c) ? c.text : ""))
