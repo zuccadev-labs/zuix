@@ -91,11 +91,9 @@ export default async function ({ page, test, ok }) {
 
     await test("editor de páginas: lo que escribe el agente se ve al momento y conserva la selección", async () => {
       write(PAGE.body);
-      await until("la versión del agente", () =>
-        node("title")
-          .textContent()
-          .then((t) => t === "Hello"),
-      );
+      // El párrafo del caso anterior se va: el título dice lo mismo en las dos versiones.
+      await until("la versión del agente", async () => (await canvas().locator("[data-z-node]").count()) === 2);
+      await status("Guardado");
       await node("cta").click();
       await editor.getByRole("tab", { name: "Contenido" }).click();
       await until("el panel del botón", () => editor.getByRole("textbox", { name: "Texto", exact: true }).isVisible());
@@ -138,6 +136,22 @@ export default async function ({ page, test, ok }) {
       await until("el panel del botón", () => editor.getByRole("textbox", { name: "Texto", exact: true }).isVisible());
       ok((await editor.getByRole("textbox", { name: "Texto", exact: true }).inputValue()) === "Race", "el panel no es el del botón");
     });
+
+    await test("editor de páginas: un clic a medias cuando llega la versión del agente elige igual el bloque", async () => {
+      await editor.getByRole("button", { name: "Volver a los elementos" }).click();
+      await node("title").click();
+      const { x, y, width, height } = await node("cta").boundingBox();
+      await editor.mouse.move(x + width / 2, y + height / 2);
+      await editor.mouse.down();
+      write([PAGE.body[0], { ...PAGE.body[1], children: [text("cta-t", "Repainted")] }]);
+      await until("la página repintada", async () => (await node("cta").textContent()) === "Repainted");
+      await editor.mouse.up();
+      await until(
+        "el panel del botón",
+        async () => (await editor.getByRole("textbox", { name: "Texto", exact: true }).inputValue({ timeout: 1000 })) === "Repainted",
+      );
+    });
+
     await test("editor de páginas: un archivo a medias no borra lo que se ve", async () => {
       writeFileSync(file, '{ "format": "zuix.page", ');
       await status("Archivo con errores");
