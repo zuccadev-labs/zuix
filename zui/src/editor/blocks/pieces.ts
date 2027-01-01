@@ -253,3 +253,23 @@ export function rating(o: {
     ...tail,
   );
 }
+
+/** Degradados de 16 por 16 píxeles: las imágenes de muestra de un bloque que no puede empezar sin ellas. */
+const sample = (data: string) => `data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2${data}`;
+export const SAMPLES = {
+  dawn: sample(
+    "AAAA9ElEQVR42mWRC24EMQhDDcletsfb01VTCRcI+e1KKNJo7OAXy+/7xx7lo/a0PLU+/+7P+VehL2indmijjyhE/STEIARIWAyN5uOGXh5pc8rgagsb6K4wMA0t1JCeZ4NOtUicrkVuQBrMlPpiRpp3nxvi+hzOSByRAmAx5LhakyGXFMOIFACDISLFBrRQu0cyj19fDLYMqY7rWz3RESkZuFI59HjTYBieCzqJhyeZ7eyhb+Ldg9SGL4ZVQsPVA0Yq3sUdPSz19HwyXD2MPdjdRdPMPTPVbFr7Jj7U3Hkyks1IPHtIz1JnD+AntFTTXz1I1YyC/gc1GEm7lJUtEAAAAABJRU5ErkJggg==",
+  ),
+  lake: sample(
+    "AAABBklEQVR42m1SW27EMAgEHOewvWYv1W4MlGecVVfiI4pmmAfGr+8f/pWc1R8+L/34n06CSXDkoNoMVEIhZVQGXSA1KpfwRXPgTE6jB4gNgWBxnGZoDU4pzEAfgfb1hgYm4ODk+qUcCifh7Wq0ghFIb4UFxblcYQ5D47FFzI86wdZDW2p0KYSlRwaUFnE/mIl1idjcGUijKPNTlmK9RGLWtMSX3i1lp7me7gywmy1L8nKFMyztojy3V5SnwB3aRTpDWsJtqVyBQbnQrlAtvVlqV/ys9VNLzan1nQGj1gj9vHQ/jbxDuLIMUu9C29LjLemsp7GLelsflkrBXB3472nUpVdx/HCu8AdDaH5IadcK/wAAAABJRU5ErkJggg==",
+  ),
+  forest: sample(
+    "AAABEUlEQVR42l1SyW3EMBCbS0mVqSzVbRG7H+vInLIcgDAEYyiSQ+Hv6+fT27uLfj9XHfrzcN1/SPBLsAkohIENi2ghT6QJNJYCx8QxsA+8OjVyAjZ2giwj5LRBCVNh071Dv0JBIargImQEVVAMQLt++XQpCKUlRre0whKRiaytQK6goJYKzRU0AxEclgbcGa5+KzCGHwmFsBSh0a6PDGNncEvPLR2hXSEs+Za+k6Mi+/pJx1o1g04nxxSarzV6EEiOTvNW6MHZGahlgMpglhSVuHrwDPeWUOp688OZAf5nkGfTXJzswTPsAJlBwVBNx/R+S9OatgDWw/MtnY/PphfsLWE1ffTg3XliplLILSmqOFX4AwHUGj2GipUBAAAAAElFTkSuQmCC",
+  ),
+};
+
+/** Sin variables propias no hay atributo `style`. */
+export const vars = (own: Record<string, string | number | undefined>) => {
+  const set = Object.entries(own).filter((entry): entry is [string, string | number] => entry[1] !== undefined);
+  return set.length ? Object.fromEntries(set) : undefined;
+};

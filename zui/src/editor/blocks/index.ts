@@ -9,6 +9,12 @@ import { CORE_BLOCKS } from "./core";
 import { DASHBOARD_BLOCKS } from "./dashboard";
 import { DATA_BLOCKS } from "./data";
 import { DATE_BLOCKS } from "./dates";
+import { EFFECT_BLOCKS } from "./effects";
+import { LAYOUT_BLOCKS } from "./layouts";
+import { MEDIA_BLOCKS } from "./media";
+import { MENU_BLOCKS } from "./menus";
+import { NODE_BLOCKS } from "./nodes";
+import { PEOPLE_BLOCKS } from "./people";
 import { FEEDBACK_BLOCKS } from "./feedback";
 import { FORM_BLOCKS } from "./forms";
 import { NAVIGATION_BLOCKS } from "./navigation";
@@ -37,8 +43,14 @@ export const BUILTIN_BLOCKS: readonly BlockSpec[] = [
   ...FEEDBACK_BLOCKS,
   ...CONTENT_BLOCKS,
   ...CHAT_BLOCKS,
+  ...EFFECT_BLOCKS,
+  ...MEDIA_BLOCKS,
+  ...MENU_BLOCKS,
+  ...NODE_BLOCKS,
+  ...PEOPLE_BLOCKS,
   ...WIDGET_BLOCKS,
   ...ZOUT_BLOCKS,
   ...PAGE_BLOCKS,
   ...SHELL_BLOCKS,
+  ...LAYOUT_BLOCKS,
 ];

@@ -77,6 +77,10 @@ body {
   display: flex;
   inline-size: min(var(--z-modal-width, var(--z-drawer-size)), 100%);
 }
+:is(.z-palette, .z-searchview__view, .z-floatpanel)[data-ze-open] {
+  display: flex;
+  inline-size: min(560px, 100%);
+}
 /* El velo de carga tapa a su contenedor: mientras se edita ocupa un hueco y deja elegir lo que hay alrededor. */
 body:has(.ze-layer) .z-loading-overlay {
   position: relative;

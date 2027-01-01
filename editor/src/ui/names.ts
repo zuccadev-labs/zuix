@@ -65,6 +65,33 @@ Shell|Armazón|window
 Sidebar|Barra lateral|bars-3-bottom-left
 SidePanel|Panel lateral|bars-3-bottom-right
 SplitPane|Paneles divididos|arrows-right-left
+Affix|Fijo al desplazar|map-pin
+Menubar|Barra de menús|bars-3
+DeviceSummary|Ficha de un equipo|server
+DiagramLegend|Leyenda de un diagrama|queue-list
+FolderCard|Carpeta|folder
+Node|Nodo suelto|cube
+NodeCanvas|Lienzo de nodos|share
+NodeControls|Botones del lienzo|magnifying-glass-plus
+NodeListView|Nodos en lista|list-bullet
+NodeMinimap|Mapa del lienzo|map
+PortPanel|Panel de puertos|squares-2x2
+Redact|Dato oculto|eye-slash
+SpecList|Especificaciones|cpu-chip
+StoragePool|Almacenamiento|circle-stack
+CommandPalette|Paleta de comandos|command-line
+SearchView|Búsqueda|magnifying-glass
+AccountMenu|Menú de la cuenta|user-circle
+PresenceBadge|Disponibilidad|signal
+ProfileEditor|Editar el perfil|pencil-square
+SettingsSection|Sección de ajustes|adjustments-horizontal
+SettingRow|Ajuste|adjustments-vertical
+AdaptiveSwitch|Dos formas según el ancho|mobile
+AdaptiveTable|Tabla que pasa a fichas|table-cells
+AdaptiveTabs|Pestañas según el ancho|folder
+AdaptiveToolbar|Barra según el ancho|wrench-screwdriver
+ResizeHandle|Panel de ancho variable|arrows-right-left
+PaneLayoutPane|Panel del mosaico|window
 PaneLayout|Ventanas|square-2-stack
 TabStrip|Pestañas de trabajo|folder
 TitleBar|Barra de título|minus

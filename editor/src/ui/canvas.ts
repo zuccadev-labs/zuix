@@ -15,7 +15,9 @@ const origin = new URL(location.href).origin;
 zoutInit();
 let canvas: Canvas | undefined;
 /** Al editar, un botón se elige y no abre nada: un diálogo abierto dejaría inerte el lienzo. */
-const ACTS = ["open", "close", "confirm", "context", "tooltip", "hovercard", "toggletip"].map((name) => `data-z-${name}`);
+const ACTS = ["open", "close", "confirm", "context", "tooltip", "hovercard", "toggletip", "panel", "hotkey"].map(
+  (name) => `data-z-${name}`,
+);
 const hydrate = [
   (root: HTMLElement) => {
     if (!canvas) return;
@@ -53,4 +55,12 @@ if (new URLSearchParams(location.search).has("preview")) {
 } else {
   canvas = createCanvas({ container, catalog, allowedOrigins: [origin], hydrate });
   createChrome(canvas, container);
+  // La barra de búsqueda abre su vista sin atributo que quitar: elegirla no debe abrirla.
+  container.addEventListener(
+    "click",
+    (event) => {
+      if ((event.target as Element).closest?.(".z-searchview__bar")) event.stopPropagation();
+    },
+    true,
+  );
 }

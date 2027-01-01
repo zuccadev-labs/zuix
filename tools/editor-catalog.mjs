@@ -197,14 +197,16 @@ const scope = new Proxy(
   },
 );
 function evaluate(code) {
-  // Un ejemplo que declara antes sus datos tampoco es solo marcado.
-  if (/^\s*(function|const)\s/.test(code)) throw new NotConvertible("ejemplo con estado");
+  // Un ejemplo que declara antes sus datos, o que solo llama a una función, tampoco es solo marcado.
+  if (/^\s*(function|const|await)\s/.test(code)) throw new NotConvertible("ejemplo con estado");
   const js = transformSync(`<>${code}</>`, { loader: "jsx", jsx: "transform" }).code.trim().replace(/;$/, "");
   return new Function("scope", `with (scope) { return (${js}); }`)(scope);
 }
 const isJson = (v) =>
   v === null ||
-  ["string", "boolean"].includes(typeof v) ||
+  typeof v === "boolean" ||
+  // Un documento no admite un SVG incrustado como imagen: puede llevar código.
+  (typeof v === "string" && !v.startsWith("data:image/svg")) ||
   (typeof v === "number" && Number.isFinite(v)) ||
   (Array.isArray(v)
     ? v.every(isJson)
@@ -519,7 +521,9 @@ function sameIds(html) {
   return html.replace(/ (id|for|aria-(?:labelledby|describedby|controls))="([^"]*)"/g, (_all, name, value) => {
     const ids = value.split(" ").map((id) => {
       const [, root, part] =
-        /^(.+?)-((?:control|list)(?:-group)?(?:-\d+)?|label|hint|error|input|toggle-hint|strength|format|text|rest|name)$/.exec(id) ?? [];
+        /^(.+?)-((?:control|list)(?:-group)?(?:-\d+)?|label|hint|error|input|toggle-hint|strength|format|text|rest|name|title|view|photo|handle|email|website|location|bio)$/.exec(
+          id,
+        ) ?? [];
       if (!part) return id;
       const own = /^(toggle-hint|strength|input|format|list.*)$/.test(part) ? "own" : root;
       if (!roots.has(own)) roots.set(own, own === "own" ? "own" : roots.size);
@@ -672,6 +676,8 @@ for (const block of blocks) {
           continue;
         }
         // Cada campo enlaza con su etiqueta y sus textos por id; aquí importa a quién apunta, no cómo se llama.
+        // Un nodo suelto añade dónde se coloca: en el contrato lo hace el lienzo que lo contiene.
+        if (block.type === "Node") html = html.replace(/; ?position: ?relative/, "");
         compare(`${block.type} · "${ex.title}"`, sameIds(normalize(html)), sameIds(normalize(contract.html)));
       }
     }
@@ -876,7 +882,8 @@ for (const b of catalog.blocks) {
     else notes.push(`${b.type} · preset "${p.id}" descartado: ${wrong[0].message}`);
     return false;
   });
-  if (!b.presets.length && b.html === "template") errors.push(`${b.type}: se queda sin presets`);
+  if (!b.presets.length && b.html === "template")
+    errors.push(`${b.type}: se queda sin presets`, ...notes.filter((n) => n.startsWith(`${b.type} `)));
 }
 // Contraste: el del navegador tiene que coincidir con el de tokens.
 // La salida va a un archivo: validate.mjs termina con process.exit y por una tubería se cortaría a 64 kB.
