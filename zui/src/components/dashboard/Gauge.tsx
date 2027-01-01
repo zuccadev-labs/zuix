@@ -3,7 +3,7 @@ import { gaugeTree, type GaugeProps as CoreProps } from "../../core/gauge";
 import { cx } from "../../cx";
 import { toReact } from "../vnode";
 
-export type { GaugeArc, GaugeLabels, GaugeTone, GaugeZone } from "../../core/gauge";
+export type { GaugeArc, GaugeLabels, GaugeTone, GaugeVariant, GaugeZone } from "../../core/gauge";
 
 export interface GaugeProps extends CoreProps {
   className?: string;

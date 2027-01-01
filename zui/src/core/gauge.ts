@@ -20,6 +20,13 @@ export interface GaugeZone {
   label?: string;
 }
 
+/**
+ * `ring`: anillo ancho con las zonas por fuera. `scale`: un trazo fino por zona, con su nombre sobre el arco y una
+ * escala de puntos. `spectrum`: un solo trazo que pasa de un tono a otro, con marcas. En los dos últimos el valor lo
+ * señala un punto.
+ */
+export type GaugeVariant = "ring" | "scale" | "spectrum";
+
 export interface GaugeLabels {
   /** «{value}, {zone}» */
   valueText: string;
@@ -40,6 +47,7 @@ export interface GaugeProps {
   /** Aguja además del arco de valor. */
   needle?: boolean;
   size?: "sm" | "md" | "lg";
+  variant?: GaugeVariant;
   valueFormat?: Intl.NumberFormatOptions;
   locale?: string;
   labels?: Partial<GaugeLabels>;
@@ -93,6 +101,81 @@ export function zoneAt(spans: readonly ZoneSpan[], value: number): ZoneSpan | nu
 
 const R = 40;
 const SIZE = 100;
+/** Radio del trazo fino (`scale` y `spectrum`): deja sitio fuera para la escala y los nombres. */
+const THIN = 36;
+
+/** Color del espectro en una fracción del arco: cada tono manda en el centro de su zona y se mezcla hacia la vecina. */
+export function spectrumColor(zones: readonly ZoneSpan[], fraction: number, min: number, max: number): string {
+  const token = (tone: GaugeTone) => `var(--z-${tone === "neutral" ? "fg-subtle" : tone})`;
+  if (!zones.length) return token("accent");
+  const mids = zones.map((z) => gaugeFraction((z.from + z.to) / 2, min, max));
+  const next = mids.findIndex((m) => m >= fraction);
+  if (next === 0) return token(zones[0]!.tone);
+  if (next < 0) return token(zones[zones.length - 1]!.tone);
+  const share = Math.round(((fraction - mids[next - 1]!) / (mids[next]! - mids[next - 1]!)) * 100);
+  return `color-mix(in oklab, ${token(zones[next]!.tone)} ${share}%, ${token(zones[next - 1]!.tone)})`;
+}
+
+/** Trazos finos, escala y punto del valor de `scale` y `spectrum`. */
+function thinMarks(c: Config, start: number, sweep: number, fraction: number): VEl[] {
+  const at = (v: number) => start + gaugeFraction(v, c.min, c.max) * sweep;
+  const kids: VEl[] = [];
+  if (c.variant === "spectrum") {
+    const parts = 40;
+    for (let i = 0; i < parts; i++)
+      kids.push(
+        h("path", {
+          key: `s${i}`,
+          class: "z-gauge__band",
+          s: { "--z-t": spectrumColor(c.zones, (i + 0.5) / parts, c.min, c.max) },
+          d: arcPath(start + (i * sweep) / parts, sweep / parts, THIN, SIZE),
+        }),
+      );
+  } else {
+    const spans = c.zones.length ? c.zones : [{ from: c.min, to: c.max, tone: "accent" as const, index: 0 }];
+    for (const z of spans) {
+      const a = at(z.from) + (z.index ? 3 : 0);
+      const b = at(z.to) - (z.index < spans.length - 1 ? 3 : 0);
+      kids.push(
+        h("path", { key: `z${z.index}`, class: "z-gauge__band", "data-tone": z.tone, d: arcPath(a, Math.max(0.1, b - a), THIN, SIZE) }),
+      );
+      if (!("label" in z) || !z.label) continue;
+      const mid = (at(z.from) + at(z.to)) / 2;
+      const p = pointAt(mid, THIN + 8, SIZE);
+      kids.push(
+        h(
+          "text",
+          {
+            key: `t${z.index}`,
+            class: "z-gauge__name",
+            "data-tone": z.tone,
+            x: p.x,
+            y: p.y,
+            transform: `rotate(${Math.round(mid * 10) / 10} ${p.x} ${p.y})`,
+          },
+          z.label,
+        ),
+      );
+    }
+  }
+  const lines = c.variant === "spectrum";
+  const count = Math.round(sweep / (lines ? 6 : 3));
+  let minor = "";
+  let major = "";
+  for (let i = 0; i <= count; i++) {
+    const angle = start + (i / count) * sweep;
+    const a = pointAt(angle, THIN + 4, SIZE);
+    const b = pointAt(angle, THIN + 6, SIZE);
+    const mark = lines ? `M${a.x} ${a.y}L${b.x} ${b.y}` : `M${a.x} ${a.y}h0`;
+    if (lines && i % 5 === 0) major += mark;
+    else minor += mark;
+  }
+  kids.push(h("path", { key: "ticks", class: "z-gauge__ticks", d: minor }));
+  if (major) kids.push(h("path", { key: "major", class: "z-gauge__ticks", "data-major": "", d: major }));
+  const dot = pointAt(start + fraction * sweep, THIN - 7, SIZE);
+  kids.push(h("circle", { key: "marker", class: "z-gauge__marker", cx: dot.x, cy: dot.y, r: 1.6 }));
+  return kids;
+}
 
 /** Caja de dibujo (viewBox) que recorta el hueco de un arco abierto. */
 export function gaugeViewBox(arc: number | undefined): string {
@@ -108,7 +191,7 @@ export function needlePoints(fraction: number, arc?: number): { tip: { x: number
   return { tip: pointAt(angle, R - 6, SIZE), base: pointAt(0, 0, SIZE) };
 }
 
-interface Config extends Required<Pick<GaugeProps, "value" | "min" | "max" | "label" | "arc" | "needle" | "size">> {
+interface Config extends Required<Pick<GaugeProps, "value" | "min" | "max" | "label" | "arc" | "needle" | "size" | "variant">> {
   hint?: string;
   zones: ZoneSpan[];
   rawZones: readonly GaugeZone[];
@@ -129,6 +212,7 @@ function configure(p: GaugeProps): Config {
     hint: p.hint,
     arc,
     needle: Boolean(p.needle),
+    variant: p.variant === "scale" || p.variant === "spectrum" ? p.variant : "ring",
     size: p.size === "sm" || p.size === "lg" ? p.size : "md",
     zones: gaugeZones(p.zones, min, max),
     rawZones: p.zones ?? [],
@@ -147,8 +231,11 @@ export function gaugeTree(p: GaugeProps): VEl {
   const shown = formatValue(c.value, c.locale, c.valueFormat);
   const valueText = zone?.label ? fill(c.labels.valueText, { value: shown, zone: zone.label }) : shown;
   const tone = zone?.tone ?? "accent";
-  const kids: VEl[] = [h("path", { key: "track", class: "z-gauge__track", d: arcPath(start, sweep, R, SIZE) })];
-  if (c.zones.length) {
+  const thin = c.variant !== "ring";
+  const kids: VEl[] = thin
+    ? thinMarks(c, start, sweep, fraction)
+    : [h("path", { key: "track", class: "z-gauge__track", d: arcPath(start, sweep, R, SIZE) })];
+  if (!thin && c.zones.length) {
     for (const z of c.zones) {
       const a = start + gaugeFraction(z.from, c.min, c.max) * sweep;
       const b = start + gaugeFraction(z.to, c.min, c.max) * sweep;
@@ -170,9 +257,9 @@ export function gaugeTree(p: GaugeProps): VEl {
       );
     }
   }
-  if (fraction > 0)
+  if (!thin && fraction > 0)
     kids.push(h("path", { key: "value", class: "z-gauge__value", "data-tone": tone, d: arcPath(start, fraction * sweep, R, SIZE) }));
-  if (c.needle) {
+  if (c.needle && !thin) {
     const { tip, base } = needlePoints(fraction, c.arc);
     kids.push(h("line", { key: "needle", class: "z-gauge__needle", x1: base.x, y1: base.y, x2: tip.x, y2: tip.y }));
     kids.push(h("circle", { key: "hub", class: "z-gauge__hub", cx: base.x, cy: base.y, r: 3 }));
@@ -190,13 +277,14 @@ export function gaugeTree(p: GaugeProps): VEl {
       "aria-valuetext": valueText,
       "data-arc": c.arc,
       "data-size": c.size,
+      "data-variant": thin ? c.variant : undefined,
       "data-tone": tone,
       "data-value": c.value,
       "data-min": c.min,
       "data-max": c.max,
       "data-label": c.label,
       "data-hint": c.hint,
-      "data-needle": c.needle ? "" : undefined,
+      "data-needle": c.needle && !thin ? "" : undefined,
       "data-zones": zones || undefined,
       "data-locale": c.locale,
     },
@@ -238,6 +326,7 @@ export const gaugeWidget: Widget<GaugeProps, GaugeProps, null> = {
       hint: d.hint,
       arc: (Number(d.arc) as GaugeArc) || undefined,
       needle: d.needle !== undefined && d.needle !== "false",
+      variant: d.variant as GaugeVariant | undefined,
       size: list(d.size)[0] as GaugeProps["size"],
       zones: Array.isArray(json.zones) ? (json.zones as GaugeZone[]) : parseZones(d.zones),
       valueFormat: json.valueFormat as Intl.NumberFormatOptions | undefined,

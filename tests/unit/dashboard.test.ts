@@ -25,6 +25,7 @@ import {
   gaugeViewBox,
   gaugeWidget,
   gaugeZones,
+  spectrumColor,
   needlePoints,
   parseZones,
   zoneAt,
@@ -157,6 +158,23 @@ describe("metric", () => {
 });
 
 describe("gauge", () => {
+  test("escalas finas: un trazo por zona con su nombre, o un espectro que mezcla los tonos vecinos", () => {
+    const zones = [
+      { to: 40, tone: "info", label: "Low" },
+      { to: 100, tone: "danger", label: "High" },
+    ] as const;
+    const spans = gaugeZones(zones, 0, 100);
+    assert.equal(spectrumColor(spans, 0.1, 0, 100), "var(--z-info)");
+    assert.equal(spectrumColor(spans, 0.45, 0, 100), "color-mix(in oklab, var(--z-danger) 50%, var(--z-info))");
+    assert.equal(spectrumColor(spans, 0.9, 0, 100), "var(--z-danger)");
+    assert.equal(spectrumColor([], 0.5, 0, 100), "var(--z-accent)");
+    const scale = toHTML(gaugeTree({ label: "Health", value: 90, zones, variant: "scale", needle: true }));
+    assert.equal((scale.match(/z-gauge__band/g) ?? []).length, 2);
+    assert.match(scale, /class="z-gauge__name"[^>]*>Low</);
+    assert.match(scale, /z-gauge__marker/);
+    assert.doesNotMatch(scale, /z-gauge__needle|z-gauge__value"/);
+    assert.equal((toHTML(gaugeTree({ label: "T", value: 32, zones, variant: "spectrum" })).match(/z-gauge__band/g) ?? []).length, 40);
+  });
   test("barridos, fracción, zonas y aguja", () => {
     assert.deepEqual(gaugeSweep(180), { start: 270, sweep: 180 });
     assert.deepEqual(gaugeSweep(240), { start: 240, sweep: 240 });

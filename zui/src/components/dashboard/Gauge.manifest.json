@@ -52,6 +52,30 @@
       "default": "md"
     },
     {
+      "name": "variant",
+      "type": "enum",
+      "values": ["ring", "scale", "spectrum"],
+      "default": "ring",
+      "description": "En scale y spectrum el valor lo señala un punto: `needle` no se aplica.",
+      "looks": {
+        "ring": {
+          "title": "Anillo",
+          "use": "El caso normal: el arco se llena hasta el valor",
+          "example": "CPU con zonas"
+        },
+        "scale": {
+          "title": "Escala con nombres",
+          "use": "Un estado entre pocos niveles con nombre (malo, medio, bueno)",
+          "example": "Escala con nombres"
+        },
+        "spectrum": {
+          "title": "Espectro",
+          "use": "Una magnitud continua, sin cortes entre zonas: temperatura, humedad",
+          "example": "Espectro"
+        }
+      }
+    },
+    {
       "name": "valueFormat",
       "type": "Intl.NumberFormatOptions"
     },
@@ -111,6 +135,14 @@
     {
       "title": "240° con aguja",
       "code": "<Gauge label=\"Satisfaction\" arc={240} needle value={8.4} min={0} max={10} valueFormat={{ maximumFractionDigits: 1 }} zones={[{ to: 6, tone: \"danger\", label: \"Low\" }, { to: 8, tone: \"warning\", label: \"Fair\" }, { to: 10, tone: \"success\", label: \"Great\" }]} locale=\"en-US\" />"
+    },
+    {
+      "title": "Escala con nombres",
+      "code": "<Gauge variant=\"scale\" size=\"lg\" label=\"Health\" value={96} hint=\"Works steadily\" zones={[{ to: 25, tone: \"danger\", label: \"Bad\" }, { to: 75, tone: \"warning\", label: \"Medium\" }, { to: 100, tone: \"info\", label: \"Great\" }]} locale=\"en-US\" />"
+    },
+    {
+      "title": "Espectro",
+      "code": "<Gauge variant=\"spectrum\" size=\"lg\" label=\"Temperature\" value={32} zones={[{ to: 35, tone: \"info\", label: \"Low\" }, { to: 65, tone: \"warning\", label: \"Medium\" }, { to: 100, tone: \"danger\", label: \"High\" }]} locale=\"en-US\" />"
     }
   ],
   "html": [
@@ -121,6 +153,14 @@
     {
       "title": "Anillo completo",
       "code": "<div class=\"z-gauge\" data-arc=\"360\" data-value=\"412\" data-max=\"512\" data-label=\"Storage used\" data-hint=\"of 512 GB\" data-size=\"sm\"></div>"
+    },
+    {
+      "title": "Escala con nombres",
+      "code": "<div class=\"z-gauge\" data-variant=\"scale\" data-size=\"lg\" data-value=\"96\" data-label=\"Health\" data-hint=\"Works steadily\" data-zones=\"25:danger:Bad|75:warning:Medium|100:info:Great\" data-locale=\"en-US\"></div>"
+    },
+    {
+      "title": "Espectro",
+      "code": "<div class=\"z-gauge\" data-variant=\"spectrum\" data-size=\"lg\" data-value=\"32\" data-label=\"Temperature\" data-zones=\"35:info:Low|65:warning:Medium|100:danger:High\" data-locale=\"en-US\"></div>"
     }
   ],
   "origin": "Gauge de MUI X y GaugeChart de Mantine; role=meter de WAI-ARIA 1.2."

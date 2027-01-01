@@ -537,6 +537,26 @@
       --z-ring-track: GrayText;
     }
   }
+  /* disc: plato macizo. Por capas, de arriba abajo: eje, canto, sector hecho y plato. */
+  .z-progress-ring[data-variant="disc"] {
+    --z-ring-base: color-mix(in oklab, var(--z-ring-fill) 30%, var(--z-surface-solid));
+    --z-ring-soft: color-mix(in oklab, var(--z-ring-fill) 62%, var(--z-ring-base));
+  }
+  .z-progress-ring[data-variant="disc"] .z-progress-ring__bar {
+    --z-ring-hub: radial-gradient(
+      closest-side,
+      var(--z-ring-soft) 0 9%,
+      var(--z-ring-base) 11% 25%,
+      transparent 27% 84%,
+      var(--z-ring-base) 86%
+    );
+    background:
+      var(--z-ring-hub), conic-gradient(var(--z-ring-fill), var(--z-ring-soft) calc(var(--z-ring-value) * 1%), var(--z-ring-base) 0);
+    mask: none;
+  }
+  .z-progress-ring[data-striped] .z-progress-ring__bar {
+    background: var(--z-ring-hub), repeating-linear-gradient(135deg, var(--z-ring-soft) 0 12%, var(--z-ring-base) 12% 24%);
+  }
   .z-progress-ring__content {
     grid-area: 1 / 1;
     max-width: calc(100% - var(--z-ring-thickness) * 2 - 4px);
