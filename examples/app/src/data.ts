@@ -33,6 +33,7 @@ export type ScreenId =
   | "listing"
   | "adaptive"
   | "cards"
+  | "skins"
   | "page"
   | "studio";
 
@@ -76,6 +77,7 @@ export const SCREENS: ScreenDef[] = [
   { id: "listing", title: "Listing", icon: "home-modern", hint: "Notifications, filters, prices, reviews and photos" },
   { id: "adaptive", title: "Adaptive", icon: "arrows-pointing-out", hint: "A template per size class, editable live" },
   { id: "cards", title: "Cards", icon: "rectangle-stack", hint: "Surfaces, pattern covers, products, people and pricing" },
+  { id: "skins", title: "Skins", icon: "swatch", hint: "Visual styles, arc menu, folder tabs and particle ring" },
   { id: "page", title: "Page", icon: "bookmark", hint: "Contents, sticky bars, loading bar, views, mentions and search" },
   { id: "studio", title: "Studio", icon: "wrench-screwdriver", hint: "Chat search, previews, voice, traces, audio and widgets" },
 ];

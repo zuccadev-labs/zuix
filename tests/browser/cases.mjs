@@ -26,6 +26,7 @@ import reading from "./cases-reading.mjs";
 import listingCases from "./cases-listing.mjs";
 import adaptiveCases from "./cases-adaptive.mjs";
 import cardsCases from "./cases-cards.mjs";
+import skinsCases from "./cases-skins.mjs";
 import pageCases from "./cases-page.mjs";
 import popoverApiCases from "./cases-popover-api.mjs";
 import rtlLocaleCases from "./cases-rtl-locale.mjs";
@@ -3350,6 +3351,7 @@ export const cases = [
     rtlLocaleCases,
     expressiveCases,
     cardsCases,
+    skinsCases,
     pageCases,
   ].flatMap((build) => build(helpers())),
 

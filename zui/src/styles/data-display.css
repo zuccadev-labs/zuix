@@ -556,7 +556,7 @@
     mask: none;
   }
   .z-progress-ring[data-striped] .z-progress-ring__bar {
-    background: var(--z-ring-hub), repeating-linear-gradient(135deg, var(--z-ring-soft) 0 12%, var(--z-ring-base) 12% 24%);
+    background: var(--z-ring-hub), repeating-linear-gradient(135deg, var(--z-ring-soft) 0 6%, var(--z-ring-base) 6% 12%);
   }
   .z-progress-ring__content {
     grid-area: 1 / 1;

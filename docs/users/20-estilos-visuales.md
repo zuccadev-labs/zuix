@@ -77,6 +77,7 @@ puntos con los apagados a la vista, usa `<Sparkline type="dots" />`.
 
 ## Límites
 
+- Los avisos (`Toast`) son de toda la aplicación: toman el estilo de `<html>` o `<body>`, no el de una zona.
 - `styles.compat.css` no lleva estilos visuales: necesitan `color-mix()`
   ([navegadores](./10-compatibilidad.md)).
 - El corte de esquina de `neon` se ve en Chrome 139 o posterior. En los demás, esa esquina sale redondeada.

@@ -596,3 +596,17 @@ describe("compat.scan (inventario de un proyecto externo)", () => {
     assert.doesNotMatch(text, new RegExp(dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "sin rutas absolutas de la máquina");
   });
 });
+
+describe("estilos visuales (data-skin)", () => {
+  const css = build()["dist/skins.css"];
+  const names = Object.keys(JSON.parse(readFileSync(new URL("../../tokens/src/skins.json", import.meta.url), "utf8")).skins);
+  test("cada estilo tiene su bloque (glass es el de partida: le basta el común)", () => {
+    assert.equal(names.length, 13);
+    for (const name of names) assert.ok(name === "glass" || css.includes(`[data-skin="${name}"]`), name);
+  });
+  test("un estilo dentro de otro parte de cero: lo que cambia cualquiera se repone en el bloque común", () => {
+    const common = css.slice(css.indexOf("[data-skin]:not("), css.indexOf("}", css.indexOf("[data-skin]:not(")));
+    const own = css.slice(css.indexOf('[data-skin="')).match(/--z-[a-z0-9-]+(?=:)/g);
+    for (const token of new Set(own)) assert.ok(common.includes(`${token}:`), token);
+  });
+});

@@ -53,6 +53,7 @@ import { createTimer } from "../core/timer";
 import { createTypeahead } from "../core/typeahead";
 import { byRef, listener, logicalKey, notePress, pressedOnBackdrop, setMarkup, type DomModule, type DomPart } from "./shared";
 import { popoverOpen, closestOpenPopover, showPopover } from "../core/popover";
+import { inheritSkin } from "../core/skin";
 
 export type { DomModule, DomPart } from "./shared";
 export { localeOf, setLocale, type SetLocaleOptions } from "./locale";
@@ -807,6 +808,7 @@ export function confirm({
   const [cancel, ok] = dialog.querySelectorAll<HTMLButtonElement>(".z-dialog-btn");
   cancel!.textContent = cancelLabel;
   ok!.textContent = confirmLabel;
+  inheritSkin(dialog, document.activeElement);
   document.body.append(dialog);
   return new Promise((resolve) => {
     cancel!.addEventListener("click", () => closeDialog(dialog, "cancel"));

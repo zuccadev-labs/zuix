@@ -1554,7 +1554,8 @@
   .z-sparkline__line {
     fill: none;
     stroke: var(--z-chart-c);
-    stroke-width: 1.5px;
+    stroke-width: var(--z-mark-line-thin, 1.5px);
+    stroke-dasharray: var(--z-mark-dash-thin, none);
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
