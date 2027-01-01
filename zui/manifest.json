@@ -8559,7 +8559,7 @@
    "examples": [
     {
      "title": "Línea y barras",
-     "code": "<p>\n  Weekly visits <Sparkline values={[120, 132, 101, 154, 190, 230, 210, 340]} label=\"Weekly visits\" locale=\"en-US\" />\n  Errors <Sparkline values={[9, 7, 8, 4, 5, 3, 2]} type=\"bar\" color={5} label=\"Errors\" locale=\"en-US\" />\n</p>"
+     "code": "<div style={{ display: \"flex\", flexWrap: \"wrap\", gap: 24 }}>\n  <span>Weekly visits <Sparkline values={[120, 132, 101, 154, 190, 230, 210, 340]} label=\"Weekly visits\" locale=\"en-US\" /></span>\n  <span>Errors <Sparkline values={[9, 7, 8, 4, 5, 3, 2]} type=\"bar\" color={5} label=\"Errors\" locale=\"en-US\" /></span>\n</div>"
     },
     {
      "title": "Puntos",
@@ -8569,7 +8569,7 @@
    "html": [
     {
      "title": "Línea y barras",
-     "code": "<p>\n  Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span>\n  Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span>\n</p>"
+     "code": "<div style=\"display:flex;flex-wrap:wrap;gap:24px\">\n  <span>Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span></span>\n  <span>Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span></span>\n</div>"
     },
     {
      "title": "Puntos",
@@ -32616,7 +32616,7 @@
     },
     {
      "title": "Red con aristas con estilo",
-     "code": "<NodeCanvas\n  aria-label=\"Small network\"\n  readOnly\n  edgeType=\"orthogonal\"\n  defaultNodes={[\n    { id: \"net\", type: \"cloud\", position: { x: 180, y: 0 }, data: { label: \"Internet\", description: \"1 Gbit/s\" }, ports: [{ id: \"down\", kind: \"source\", side: \"bottom\" }] },\n    { id: \"sw\", type: \"folder\", position: { x: 120, y: 200 }, data: { label: \"Core switch\", kind: \"switch\", color: \"chart-6\", description: \"8× 2.5G + 2× SFP+\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }, { id: \"a\", kind: \"source\", side: \"bottom\" }, { id: \"b\", kind: \"source\", side: \"bottom\" }] },\n    { id: \"pc\", type: \"folder\", position: { x: 0, y: 420 }, data: { label: \"Desk\", kind: \"workstation\", color: \"chart-1\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }] },\n    { id: \"hv\", type: \"folder\", position: { x: 320, y: 420 }, data: { label: \"Server\", kind: \"server\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }] },\n  ]}\n  defaultEdges={[\n    { id: \"wan\", source: \"net\", sourcePort: \"down\", target: \"sw\", targetPort: \"up\", color: \"danger\", weight: \"1G\", targetLabel: \"1G\", markerEnd: \"none\" },\n    { id: \"lan\", source: \"sw\", sourcePort: \"a\", target: \"pc\", targetPort: \"up\", color: \"chart-1\", weight: \"2.5G\", targetLabel: \"2.5G\", markerEnd: \"none\" },\n    { id: \"trunk\", source: \"sw\", sourcePort: \"b\", target: \"hv\", targetPort: \"up\", double: true, weight: \"10G\", targetLabel: \"10G\", markerEnd: \"none\" },\n  ]}\n/>"
+     "code": "<NodeCanvas\n  aria-label=\"Small network\"\n  readOnly\n  minimap={false}\n  edgeType=\"orthogonal\"\n  defaultNodes={[\n    { id: \"net\", type: \"cloud\", position: { x: 180, y: 0 }, data: { label: \"Internet\", description: \"1 Gbit/s\" }, ports: [{ id: \"down\", kind: \"source\", side: \"bottom\" }] },\n    { id: \"sw\", type: \"folder\", position: { x: 120, y: 200 }, data: { label: \"Core switch\", kind: \"switch\", color: \"chart-6\", description: \"8× 2.5G + 2× SFP+\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }, { id: \"a\", kind: \"source\", side: \"bottom\" }, { id: \"b\", kind: \"source\", side: \"bottom\" }] },\n    { id: \"pc\", type: \"folder\", position: { x: 0, y: 420 }, data: { label: \"Desk\", kind: \"workstation\", color: \"chart-1\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }] },\n    { id: \"hv\", type: \"folder\", position: { x: 320, y: 420 }, data: { label: \"Server\", kind: \"server\" }, ports: [{ id: \"up\", kind: \"target\", side: \"top\" }] },\n  ]}\n  defaultEdges={[\n    { id: \"wan\", source: \"net\", sourcePort: \"down\", target: \"sw\", targetPort: \"up\", color: \"danger\", weight: \"1G\", targetLabel: \"1G\", markerEnd: \"none\" },\n    { id: \"lan\", source: \"sw\", sourcePort: \"a\", target: \"pc\", targetPort: \"up\", color: \"chart-1\", weight: \"2.5G\", targetLabel: \"2.5G\", markerEnd: \"none\" },\n    { id: \"trunk\", source: \"sw\", sourcePort: \"b\", target: \"hv\", targetPort: \"up\", double: true, weight: \"10G\", targetLabel: \"10G\", markerEnd: \"none\" },\n  ]}\n/>"
     }
    ],
    "html": [

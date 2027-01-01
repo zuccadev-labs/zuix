@@ -1381,7 +1381,7 @@
    "examples": [
     {
      "title": "Línea y barras",
-     "html": "<p>\n  Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span>\n  Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span>\n</p>",
+     "html": "<div style=\"display:flex;flex-wrap:wrap;gap:24px\">\n  <span>Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span></span>\n  <span>Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span></span>\n</div>",
      "source": "manual"
     },
     {
@@ -1781,7 +1781,7 @@
     },
     {
      "title": "Sólido",
-     "html": "<aside role=\"note\" class=\"z-callout\" data-tone=\"warning\" data-variant=\"solid\">\n  <span class=\"z-callout__icon\">\n    <z-icon name=\"exclamation-triangle\" size=\"16\"></z-icon>\n  </span>\n  <div class=\"z-callout__body\">\n    <p class=\"z-callout__title\">Before you migrate</p>\n    Export a backup. See \n    <a href=\"/docs/backups\">how to do it</a>\n    .\n  </div>\n</aside>",
+     "html": "<aside role=\"note\" class=\"z-callout\" data-tone=\"warning\" data-variant=\"solid\">\n  <span class=\"z-callout__icon\">\n    <z-icon name=\"exclamation-triangle\" size=\"16\"></z-icon>\n  </span>\n  <div class=\"z-callout__body\">\n    <p class=\"z-callout__title\">Before you migrate</p>\n    Export a backup. See \n    <a href=\"/docs/backups\">how to do it</a>.\n  </div>\n</aside>",
      "source": "generated"
     },
     {
