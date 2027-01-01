@@ -25,6 +25,7 @@
 //             entera de zui).
 //   externo   compila un proyecto con la documentación fuera de su configuración (tests/site/external.mjs): sin
 //             rutas locales, con buscador, llms.txt, copias .md y anclas, y verify falla si se le mete una.
+import "../own-network.mjs";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";

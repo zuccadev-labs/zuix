@@ -10,6 +10,7 @@
 // con ctx.test(nombre, fn, { timeout? }). ctx = { page, test, ok, card, settle, shots, browserName, note, Unverifiable }.
 // `throw new Unverifiable(motivo)` marca el caso como no verificable en ese motor (no cuenta como fallo);
 // `note(texto)` deja una observación bajo el caso en curso.
+import "../own-network.mjs";
 import { execFileSync } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
