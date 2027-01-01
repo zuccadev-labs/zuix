@@ -95,13 +95,13 @@ const summaryRow = (o: { label: string; value: string; hint?: VNode[]; tone?: st
     h("dd", { class: "z-summary__value" }, o.value),
   );
 
-const CELLS = listOf({ cells: LINES("Una celda por columna, en el mismo orden.") }, ["cells"], "Filas de la tabla.");
-const cellsOf = (row: Props, width: number) => {
+export const CELLS = listOf({ cells: LINES("Una celda por columna, en el mismo orden.") }, ["cells"], "Filas de la tabla.");
+export const cellsOf = (row: Props, width: number) => {
   const cells = Array.isArray(row.cells) ? row.cells : [];
   return Array.from({ length: width }, (_, i) => String(cells[i] ?? ""));
 };
-const alignOf = (v: unknown) => oneOf(v, ["center", "end"], "") || undefined;
-const ALIGN = enumOf(["start", "center", "end"], "start", "Alineación de la columna.");
+export const alignOf = (v: unknown) => oneOf(v, ["center", "end"], "") || undefined;
+export const ALIGN = enumOf(["start", "center", "end"], "start", "Alineación de la columna.");
 export const TABLE_PROPS: Record<string, JsonSchema | true> = {
   caption: text("Título de la tabla: lo que se lee antes de entrar en ella."),
   captionHidden: true,

@@ -23,6 +23,11 @@ const BODY = [
   ".z-popover__body",
   ".z-popover:not([data-arrow])",
   ".z-hovercard",
+  ".z-folder-card__body",
+  ".z-searchview__results",
+  ".z-floatpanel__body",
+  ".z-backdrop__content",
+  ".z-wallpaper__content",
   ".z-shell__content",
   ".z-sidebar__sections",
   ".z-sidebar__body",
@@ -58,7 +63,8 @@ export function openDrawerOf(el: Element | null): void {
   setPanelOpen(shell, side.matches(".z-shell__side") ? "sidebar" : "inspector", true);
 }
 
-const LAYER = ".z-modal, .z-drawer, .z-popover[popover], .z-hovercard, .z-toggletip[popover], .z-menu[popover]:not(.z-menu .z-menu)";
+const LAYER =
+  ".z-modal, .z-drawer, .z-popover[popover], .z-hovercard, .z-toggletip[popover], .z-menu[popover]:not(.z-menu .z-menu), dialog.z-palette, .z-searchview__view, .z-floatpanel";
 /** Los bloques que llevan dentro algo que se abre. Un campo de fecha también abre un panel, pero no se edita en él. */
 const OPENS = new Set([
   "Modal",
@@ -71,6 +77,10 @@ const OPENS = new Set([
   "Menu",
   "SplitButton",
   "FabMenu",
+  "AccountMenu",
+  "CommandPalette",
+  "SearchView",
+  "FloatingPanel",
 ]);
 /** Despliega en su sitio lo que abre el bloque elegido, o el bloque en el que está, y recoge lo demás. */
 export function openLayersOf(canvas: Canvas, container: HTMLElement): void {
@@ -236,7 +246,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
       const filled = body && node ? slotOf(node).length > 0 : Boolean(node && slotsOf(node).some(([, kids]) => kids.length));
       (body ?? el).toggleAttribute(
         "data-ze-empty",
-        Boolean(node && rule?.accepts?.includes("flow") && !filled && !el.matches(".z-stepper__step")),
+        Boolean(node && rule?.accepts?.includes("flow") && !filled && !el.matches(".z-stepper__step, .z-profile-editor")),
       );
       for (const [selector, slot] of Object.entries(ZONES))
         if (node && !isText(node)) partOf(el, selector)?.toggleAttribute("data-ze-empty", !slotOf(node, slot).length);

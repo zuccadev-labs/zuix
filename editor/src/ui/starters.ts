@@ -106,6 +106,78 @@ const MENU: JsonValue = [
   { label: "Contacto", href: "#" },
 ];
 /** Con qué llega un bloque básico: el ejemplo del catálogo es de una aplicación en inglés. */
+/** Degradados de 960 por 640 píxeles: hasta que alguien ponga sus fotos, se ve dónde van. */
+const shot = (data: string) => `data:image/webp;base64,${data}`;
+const PHOTOS = [
+  {
+    src: shot(
+      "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",
+    ),
+    alt: "Amanecer de muestra",
+    caption: "Amanecer",
+  },
+  {
+    src: shot(
+      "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",
+    ),
+    alt: "Lago de muestra",
+    caption: "Lago",
+  },
+  {
+    src: shot(
+      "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",
+    ),
+    alt: "Bosque de muestra",
+    caption: "Bosque",
+  },
+  {
+    src: shot(
+      "UklGRtoJAABXRUJQVlA4WAoAAAAgAAAAvwMAfwIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg7AcAAFCjAJ0BKsADgAI/cbjYZbSuqycgCAKQLglpbuFsTwDzg1/J4K7gD//75aenfwAd/kPfntPbJyHvtk5D32ych77ZOQ99snIe+2TkP3qbA284JPb0IEZ42U9o5cynvU10mcCO3PU2BvnCDXGK2b0GtDQHnkdDkTwsLHpPDfn2+13eJTfx3ZzvPKaj+7psEoYjMV+4PDpjqjZxQTUGwoKoYw58S4+kNPLk5E2oBxim7Z6nFaPtyRfsHVYhRK+6vtRfhxP3JUPYqQXcNbDRnFFsMjCdYNxaNARuCxcv7QiAZnWcUDuhPaBZLvZPEf8YW3Kqegx0+ddJ5Lj3vV77SPqRJ+6iENr3na30GGqqepwQ7DRCYW4ffzOJ4WDduUgfZuxe8QD320MM29MeEbQM3BYaOWDcXfdH5Y1GFPSfuk/clddDXaXbYIxFDPeJdJHYV4rDO6Rwwe5x4l6C7F0keyppTuv+2TrkqCCe0ZyUIj8vhOID5IE5nE8K8XOuk+AIdue7zyddnOnGM8SCPvloSWDcXfSSddKQPs5mruwQg9Bup1Jdr7tkVSWEPSJAkPCnHs3IcfdJ+6T9yV10pBCD8Q+Q7tKuVcpswcfNA/+CPWo3NZuRBs60SHyQJ0NF0F2HuYNHIcU93D7yT2juqU+4pVhJu0gjOYEJw3+aGWXQsF+peTh17roUQHNuQkABaIOvIjhrOSOTUGwk/dJ+6T90n7kw9lM54vApKBD92z3FdxdnuYYB2N23FDifvovuYP21ob26VFTG3CuFXZJ1se2garPreYM+BMXreYdmKKGExd9zkf+dE5ovSwE258M+LzxYdvIo8pi6UgfZzNQXfdJ+6T90hL8T8YjykE4b7UhnFBOKGYuhY8lSBOZxQTignQLrPSlviB5HvNtMqsU/o44K7jxBOJ7R1F1kVEk66UgfZy7c/vovXvw14+Dy230NF/H0AkE+3JExet5g95WGiczh18VreIdCzdf7aHMkjrrhihn6HE/SPDROZxQTignFA7c/uk/dJ++hdsnR5pAMOdsfImLwCywo8FBOKCcUI1pLe6C7s8ezd1XbDa+k+6nDWw9TdrD+ak510Neg3vuk/dREn7pGej8OiHcP7D5YAffy7+41zE5moLvulTQyyicvQb33VQQXffGSvTssraYdJFS8NPIQFh7yT510uYnUxdTvAm4sG9117nn4KaAGz9foBKVdKXtF33MelIHx0nOIAWLofOuxsDsJO+RHhoyIOdEh2OVeeOuk8knhYN9bzBo5ZROhrSRMXcpjtL1lvsBUadtGH8ZxAPSCCOagu+6iJP3SA+/cWC/5c2ZhN0bxP4uXcli+2Qzhv33SfuSuulIH2czid4WS1qBtSbdBH1TXcNJIEJdv9e9dcMO8PI+iW8we5gzgLCxi0jwe+fFeEqpO5245xFykD7CzNaxdD52SsonM4oR7diO6jXLV79C9CxxCHIvQXYepsFBUxm/ND510pAuROKCia5bHxKXe+Lne3iwb4AZYNxfNDaocUAWLofOulKX5nKt677kTw2qTBhvtw125CUqYbljJhxD++i+4sCE4qf0P0kkgTpw9dkDdajVbNAXGFg5WPDROZw377pP0knZKyic0SU7AX4ub094mv+dmMJP0kx7OXsENE5mx8nSg79w351u/c/uj8IfcmTh/+L0KrX5dui3mD1OH30JzRfyJi0R/QJKfDxN+w+/l6qzGV0OkiYu+sAfZzOKCcN/ALF0PkgUMJhYfXOgA/o3X/rX89fbCFHLCHJ1bE1Q7bOv6kKaWg8dj88RDUymZaDx2RulXDdt9JWsXHR6TYQIPPu5S+ICMg3m/583AWpQQ25zthCQEGHVwugw8LMjEDmJ4pZKWdHaXk4BWvmWfQNwIoH/5hZD5+MQbIAeG4G+9uake3+7B8Xrh+BroXwQAxIhehJf1iUQuj2wCOgvDmSq6RaoOUUHmd2EE2mbsIggk4/SQkOFPCR3lUPoDZeNE6F+EMescFtYru4WNGHi6Tt/GF0AnATUOqErlZRe8BfzOAxFc0NxjbSgCmLxus/1G9fwXgnFr0IOFIcEC3Dir4IXu3Q+BrGCVzMPQcglwl8kAiCAHSH0DZXBNV0HQdXwpI/xL5m7s8oQldIZcWR09uuSkVeNnqgFeTwtDgAxM82hrR4btzI2H0lfGdVT8gHGKAcPyMpRS0L3nQWS5QJoTW6PYqRZiZBHEzYRqkFdmxvGTRGIg1mbsMnFZFyb0vKuk9KaSCiCSsRqKyUPAfcBLCmZKWV8B7za11urQ5oYWVGXJE1pKpFBOgZRTSIdu6B0xslJA4ImCPngWK5uWTTDj2VHaPj48z3yjWGc2jA5ld9yLSTE9CLWMmvpB1OIGBqASJZ5dxtpE4H6D0SmTlL55KYEUKoYmFPwmo/NQz4TSEa0zJUAXDB0HpASz7O/qFUraDUO7MAmKMipNSbcRT0j2UslkCTy+ybZ3deyi5HG2zLwp6xZ+n3ernPr/xbSOZftLyMgpkhJhCYJSr+V+j/8TJKMiaTg9lVDIEwvZKQi3nOLcrpEAFFWvmAKYfVJIaY6Zobo63FTNANBDhAABBN6aIhiRsFNiHINg4VZOdmYfWryNnTCyg6xCZyJlSdJZOzm0QUyCYZRBkEihhTwIjrukLgxlGIR/hi6QWJiS5zeL8XAsQ31BYFw+G4/qyIc/o7qN11j02jpEAA==",
+    ),
+    alt: "Noche de muestra",
+    caption: "Noche",
+  },
+];
+const photo = (n: number) => el("Image", { src: PHOTOS[n]?.src ?? "", alt: PHOTOS[n]?.alt ?? "" });
+const note = (title: string, body: string) => el("Card", {}, [el("CardHeader", {}, undefined, { title }), el("Paragraph", {}, body)]);
+const setting = (label: string, description: string, on: boolean) =>
+  el("SettingRow", {}, undefined, { label, description, control: [el("Switch", { ariaLabel: label, defaultChecked: on })] });
+const ORDERS = [
+  {
+    heading: "Ir a",
+    commands: [
+      { id: "proyectos", label: "Proyectos", icon: "folder", shortcut: "G P" },
+      { id: "ajustes", label: "Ajustes", icon: "cog", shortcut: "G A" },
+    ],
+  },
+  { heading: "Crear", commands: [{ id: "pagina", label: "Página nueva", icon: "document-plus", keywords: ["documento"] }] },
+];
+const FLOW_NODES: JsonValue = [
+  {
+    id: "aviso",
+    position: { x: 0, y: 40 },
+    data: { label: "Llega un pedido", icon: "bolt", description: "Desde la tienda", tone: "accent" },
+    ports: [{ id: "sale", kind: "source" }],
+  },
+  {
+    id: "guardar",
+    position: { x: 320, y: 40 },
+    data: { label: "Se guarda", icon: "circle-stack", description: "En la tabla de pedidos" },
+    ports: [{ id: "entra", kind: "target" }],
+  },
+];
+const FLOW_EDGES: JsonValue = [{ id: "a1", source: "aviso", sourcePort: "sale", target: "guardar", targetPort: "entra" }];
+const NET: JsonValue = {
+  nodes: [
+    { id: "red", position: { x: 0, y: 0 }, data: { label: "Internet" } },
+    { id: "switch", position: { x: 0, y: 200 }, data: { label: "Switch" } },
+  ],
+  edges: [
+    { id: "wan", source: "red", target: "switch", kind: "Internet", color: "danger" },
+    { id: "lan", source: "switch", target: "red", kind: "Red local", color: "chart-1" },
+    { id: "gestion", source: "switch", target: "red", kind: "Gestión", dash: "dashed" },
+  ],
+};
 const FRESH: Record<string, () => PageNode> = {
   Heading: () => el("Heading", { level: 2 }, "Escribe aquí el título"),
   Paragraph: () => el("Paragraph", {}, "Escribe aquí el texto. Haz doble clic para cambiarlo."),
@@ -1037,6 +1109,273 @@ const FRESH: Record<string, () => PageNode> = {
       events: [
         { id: "a", title: "Revisión de diseño", start: "2026-11-19T10:00", end: "2026-11-19T11:00", calendarId: "trabajo" },
         { id: "b", title: "Comida de equipo", start: "2026-11-20T14:00", end: "2026-11-20T15:30", calendarId: "trabajo" },
+      ],
+    }),
+  Persona: () => el("Persona", { name: "Ana López", presence: "online" }, undefined, { secondary: "Diseño" }),
+  PresenceBadge: () => el("PresenceBadge", { status: "online", showLabel: true }),
+  UserCard: () =>
+    el(
+      "UserCard",
+      {
+        user: { name: "Ana López", handle: "ana", role: "Diseño", bio: "Sistemas de diseño y alguna tipografía.", presence: "online" },
+        stats: [
+          { label: "Proyectos", value: "24" },
+          { label: "Seguidores", value: "1,2 mil" },
+        ],
+      },
+      undefined,
+      { actions: [el("Button", { variant: "primary", size: "sm" }, "Seguir"), el("Button", { size: "sm" }, "Escribir")] },
+    ),
+  ProfileHeader: () =>
+    el(
+      "ProfileHeader",
+      {
+        user: { name: "Ana López", handle: "ana", role: "Diseño", bio: "Cuenta en una frase a qué se dedica." },
+        headingLevel: 2,
+        stats: [
+          { label: "Proyectos", value: "24" },
+          { label: "Seguidores", value: "1,2 mil" },
+        ],
+        meta: [{ icon: "map-pin", label: "Madrid" }],
+      },
+      undefined,
+      { actions: [el("Button", { variant: "primary" }, "Seguir")] },
+    ),
+  ProfileEditor: () =>
+    el("ProfileEditor", {
+      defaultValues: { name: "Ana López", handle: "ana", email: "ana@example.com" },
+      text: {
+        title: "Perfil",
+        photo: "Foto",
+        changePhoto: "Cambiar la foto",
+        photoHint: "JPG o PNG, mejor cuadrada.",
+        name: "Nombre",
+        handle: "Usuario",
+        handleHint: "Tu perfil estará en /@usuario.",
+        email: "Correo",
+        website: "Web",
+        location: "Ubicación",
+        bio: "Biografía",
+        bioHint: "Una o dos líneas sobre ti.",
+        cancel: "Cancelar",
+        save: "Guardar los cambios",
+      },
+    }),
+  AccountMenu: () =>
+    el("AccountMenu", {
+      user: { name: "Ana López", email: "ana@example.com", presence: "online" },
+      variant: "full",
+      items: [
+        { label: "Perfil", icon: "user" },
+        { label: "Ajustes", icon: "cog" },
+      ],
+      labels: { trigger: "Cuenta de {name}", signOut: "Salir" },
+    }),
+  SettingsSection: () =>
+    el("SettingsSection", { title: "Avisos" }, [
+      setting("Resumen semanal", "Cada lunes por la mañana.", true),
+      setting("Comentarios", "Cuando alguien te responde.", false),
+    ]),
+  SettingRow: () => setting("Otro ajuste", "Di qué cambia al activarlo.", false),
+  AttentionRing: () => el("AttentionRing", {}, [el("Button", { icon: "bell" }, "Avisos")]),
+  Backdrop: () => el("Backdrop", { pattern: "grid" }, [section(h(2, "Un título sobre el fondo"), p("Pon aquí lo que va encima."))]),
+  Wallpaper: () => el("Wallpaper", { pattern: "triangles" }, [section(h(2, "Un título sobre el fondo"), p("Pon aquí lo que va encima."))]),
+  BorderBeam: () => el("BorderBeam", {}, [note("Plan destacado", "El borde se recorre con un haz de luz.")]),
+  Glow: () => el("Glow", { variant: "both" }, [note("Pasa por encima", "El brillo sigue al puntero.")]),
+  TextEffect: () => el("TextEffect", { as: "h2", effect: "gradient" }, "Un titular con efecto"),
+  Confetti: () => el("Confetti", { icon: "sparkles" }, "Celebrar"),
+  Carousel: () =>
+    el("Carousel", { ariaLabel: "Lo más destacado", effect: "none", slidesPerPage: 2, indicators: "dots" }, [
+      note("Primera", "Cada hijo del carrusel es una diapositiva."),
+      note("Segunda", "Pon fotos, tarjetas o cualquier bloque."),
+      note("Tercera", "Se pasa arrastrando o con las flechas."),
+    ]),
+  Gallery: () => el("Gallery", { ariaLabel: "Fotos del viaje", lightbox: true, items: PHOTOS }),
+  Lightbox: () => el("Lightbox", { items: PHOTOS }, undefined, { trigger: [el("Button", { icon: "photo" }, "Ver las fotos")] }),
+  Stories: () =>
+    el("Stories", {
+      ariaLabel: "Historias",
+      groups: [
+        { author: "Ana López", items: PHOTOS.slice(0, 2) },
+        { author: "Bruno Sanz", items: PHOTOS.slice(2) },
+      ],
+    }),
+  CompareSlider: () =>
+    el("CompareSlider", { beforeLabel: "Antes", afterLabel: "Después", sliderLabel: "Comparar las dos imágenes" }, undefined, {
+      before: [photo(3)],
+      after: [photo(0)],
+    }),
+  ImageList: () =>
+    el("ImageList", {
+      label: "Paisajes",
+      columns: 3,
+      items: PHOTOS.slice(0, 3).map(({ caption, ...rest }) => ({ ...rest, title: caption })),
+    }),
+  Masonry: () =>
+    el("Masonry", { columns: 3 }, [
+      note("Corta", "Una línea."),
+      note("Más larga", "Las piezas de alto distinto se encajan sin dejar huecos entre una y la siguiente."),
+      note("Otra", "Pon tarjetas, notas o fotos."),
+    ]),
+  Affix: () => el("Affix", { side: "top", offset: 16 }, [el("Alert", { tone: "info" }, "Se queda a la vista al desplazar.")]),
+  Menubar: () =>
+    el("Menubar", {
+      label: "Aplicación",
+      menus: [
+        {
+          label: "Archivo",
+          items: [
+            { label: "Nuevo", icon: "document-plus", shortcut: "Ctrl N" },
+            { label: "Abrir…", icon: "folder-open", shortcut: "Ctrl O" },
+          ],
+        },
+        { label: "Edición", items: [{ label: "Deshacer", icon: "arrow-uturn-up-left", shortcut: "Ctrl Z" }] },
+      ],
+    }),
+  Tree: () =>
+    el("Tree", {
+      label: "Archivos del proyecto",
+      defaultExpanded: ["paginas"],
+      nodes: [
+        {
+          id: "paginas",
+          label: "Páginas",
+          icon: "folder",
+          children: [
+            { id: "inicio", label: "Inicio", icon: "document" },
+            { id: "precios", label: "Precios", icon: "document" },
+          ],
+        },
+        { id: "leeme", label: "Léeme", icon: "document" },
+      ],
+    }),
+  Command: () => el("Command", { label: "Órdenes", placeholder: "Buscar una orden…", emptyLabel: "Nada coincide", groups: ORDERS }),
+  CommandPalette: () =>
+    el(
+      "CommandPalette",
+      { label: "Paleta de órdenes", placeholder: "Escribe una orden o busca…", emptyLabel: "Nada coincide", groups: ORDERS },
+      undefined,
+      { trigger: [el("Button", { icon: "magnifying-glass" }, "Buscar una orden")] },
+    ),
+  SearchView: () =>
+    el(
+      "SearchView",
+      { label: "Buscar en el sitio", placeholder: "Buscar en el sitio", labels: { back: "Volver", clear: "Borrar la búsqueda" } },
+      [el("NavList", { label: "Recientes" }, [navLink("Precios", "tag"), navLink("Preguntas frecuentes", "question-mark-circle")])],
+    ),
+  NodeCanvas: () =>
+    el("NodeCanvas", { ariaLabel: "Flujo de un pedido", minimap: false, defaultNodes: FLOW_NODES, defaultEdges: FLOW_EDGES }),
+  NodeListView: () => el("NodeListView", { graph: { nodes: FLOW_NODES, edges: FLOW_EDGES } }),
+  Node: () =>
+    el("Node", {
+      node: {
+        id: "guardar",
+        data: { label: "Guardar el pedido", icon: "circle-stack", description: "Tabla de pedidos", status: "success" },
+      },
+    }),
+  DiagramLegend: () => el("DiagramLegend", { title: "Leyenda", graph: NET }),
+  FolderCard: () =>
+    el("FolderCard", { title: "Proyecto", kind: "en curso", icon: "folder", color: "accent" }, [
+      p("Escribe aquí lo que guarda la carpeta."),
+    ]),
+  DeviceSummary: () =>
+    el("DeviceSummary", { icon: "server", ip: "192.0.2.10", hostname: "servidor.example.com", meta: ["Sala principal"] }, undefined, {
+      title: "Servidor de archivos",
+    }),
+  Redact: () => el("Redact", { kind: "email", redacted: true }, "ana@example.com"),
+  SpecList: () =>
+    el("SpecList", {
+      title: "Equipo",
+      columns: 2,
+      items: [
+        { label: "Procesador", value: "16 núcleos", icon: "cpu-chip" },
+        { label: "Memoria", value: "64 GB", note: "ECC", icon: "rectangle-stack" },
+      ],
+    }),
+  PortPanel: () =>
+    el("PortPanel", {
+      label: "Puertos del switch",
+      vlans: [{ id: "lan", vlan: 10, name: "Oficina", color: "chart-1" }],
+      ports: [
+        { id: "1", label: "1", to: "Cortafuegos", speed: "2.5G", untagged: "lan" },
+        { id: "2", label: "2", to: "Servidor", speed: "2.5G", untagged: "lan" },
+        { id: "3", label: "3", state: "free" },
+        { id: "4", label: "4", state: "disabled" },
+      ],
+    }),
+  StoragePool: () =>
+    el("StoragePool", {
+      name: "datos",
+      used: 2.1e12,
+      size: 7.9e12,
+      vdevs: [
+        { role: "data", layout: "mirror", disks: 2, disk: "hdd" },
+        { role: "cache", layout: "single", disks: 1, disk: "nvme" },
+      ],
+    }),
+  AdaptiveSwitch: () =>
+    el("AdaptiveSwitch", {}, undefined, {
+      narrow: [el("Button", { variant: "primary" }, "Comprar")],
+      wide: [note("Versión ancha", "Lo que se ve cuando hay sitio.")],
+    }),
+  AdaptiveTable: () =>
+    el("AdaptiveTable", {
+      caption: "Facturas",
+      columns: [{ label: "Número" }, { label: "Estado" }, { label: "Importe", align: "end" }],
+      rows: [{ cells: ["F-2041", "Pagada", "320 €"] }, { cells: ["F-2042", "Pendiente", "180 €"] }],
+    }),
+  AdaptiveToolbar: () =>
+    el("AdaptiveToolbar", {
+      label: "Documento",
+      moreLabel: "Más acciones",
+      actions: [
+        { label: "Negrita", icon: "bold" },
+        { label: "Cursiva", icon: "italic" },
+        { label: "Compartir", icon: "share", menuUntil: "compact" },
+        { label: "Exportar", icon: "arrow-down-tray", menuUntil: "medium" },
+      ],
+    }),
+  FloatingPanel: () =>
+    el(
+      "FloatingPanel",
+      { moveLabel: "Mover la ventana (flechas)", resizeLabel: "Cambiar el tamaño (flechas)", closeLabel: "Cerrar" },
+      [p("Se mueve por el asa y se agranda por la esquina.")],
+      { trigger: [el("Button", { icon: "window" }, "Abrir las notas")], title: "Notas" },
+    ),
+  PaneLayout: () =>
+    el(
+      "PaneLayout",
+      {
+        labels: {
+          menu: "Acciones del panel {title}",
+          left: "Mover a la izquierda",
+          right: "Mover a la derecha",
+          up: "Mover arriba",
+          down: "Mover abajo",
+          close: "Cerrar el panel",
+          divider: "Cambiar el tamaño de los paneles",
+        },
+      },
+      [
+        el("PaneLayoutPane", { icon: "pencil-square" }, [p("El panel principal.", { padding: "space-4" })], { title: "Editor" }),
+        el("PaneLayoutPane", { icon: "eye" }, [p("Cómo queda.", { padding: "space-4" })], { title: "Vista previa" }),
+        el("PaneLayoutPane", { icon: "list-bullet" }, [p("Lo que va pasando.", { padding: "space-4" })], { title: "Registro" }),
+      ],
+    ),
+  PaneLayoutPane: () => el("PaneLayoutPane", {}, [p("Lo que enseña el panel.", { padding: "space-4" })], { title: "Otro panel" }),
+  ResizeHandle: () => el("ResizeHandle", { label: "Cambiar el ancho", size: 260 }, [p("Arrastra el borde para cambiar el ancho.")]),
+  TabStrip: () =>
+    el("TabStrip", {
+      label: "Archivos abiertos",
+      reorderable: true,
+      add: true,
+      newTitle: "Sin título",
+      closeLabel: "Cerrar la pestaña",
+      addLabel: "Pestaña nueva",
+      modifiedLabel: "sin guardar",
+      tabs: [
+        { title: "Inicio", icon: "home" },
+        { title: "Precios", icon: "tag", modified: true },
       ],
     }),
 };

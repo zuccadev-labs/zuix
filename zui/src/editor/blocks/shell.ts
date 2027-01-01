@@ -88,6 +88,29 @@ const pane = (title: string, body: string, focused: boolean) =>
 const MEASURE = /^-?\d+(\.\d+)?(px|rem|em|%)$/;
 const offsetOf = ({ offset }: Record<string, unknown>) => (typeof offset === "string" && MEASURE.test(offset) ? offset : undefined);
 
+/** Paneles en fila o en columna, con un divisor que se arrastra entre cada dos. */
+export const split = (id: string, direction: string, sizes: number[], label: string, panes: VNode[]): VEl =>
+  h(
+    "div",
+    { class: "z-split", "data-direction": direction },
+    ...panes.flatMap((pane, i) => [
+      i > 0
+        ? h("div", {
+            role: "separator",
+            tabindex: "0",
+            "aria-orientation": direction === "row" ? "vertical" : "horizontal",
+            "aria-label": label,
+            "aria-controls": `${id}-${i - 1}`,
+            "aria-valuenow": String(Math.round((sizes[i - 1] as number) * 100)),
+            "aria-valuemin": String(SPLIT_MIN * 100),
+            "aria-valuemax": String(100 - SPLIT_MIN * 100),
+            class: "z-split__divider",
+          })
+        : null,
+      h("div", { class: "z-split__pane", id: `${id}-${i}`, s: { "flex-grow": sizes[i] as number } }, pane),
+    ]),
+  );
+
 export const SHELL_BLOCKS: BlockSpec[] = [
   {
     type: "Shell",
@@ -505,26 +528,7 @@ export const SHELL_BLOCKS: BlockSpec[] = [
       const direction = oneOf(props.direction, ["row", "column"], "row");
       const given = Array.isArray(props.defaultSizes) ? props.defaultSizes.filter((x): x is number => typeof x === "number" && x > 0) : [];
       const sizes = given.length === children.length ? given : children.map(() => 1 / children.length);
-      return h(
-        "div",
-        { class: "z-split", "data-direction": direction },
-        ...children.flatMap((pane, i) => [
-          i > 0
-            ? h("div", {
-                role: "separator",
-                tabindex: "0",
-                "aria-orientation": direction === "row" ? "vertical" : "horizontal",
-                "aria-label": s(props.dividerLabel) ?? "Resize panes",
-                "aria-controls": `${id}-${i - 1}`,
-                "aria-valuenow": String(Math.round((sizes[i - 1] as number) * 100)),
-                "aria-valuemin": String(SPLIT_MIN * 100),
-                "aria-valuemax": String(100 - SPLIT_MIN * 100),
-                class: "z-split__divider",
-              })
-            : null,
-          h("div", { class: "z-split__pane", id: `${id}-${i}`, s: { "flex-grow": sizes[i] as number } }, pane),
-        ]),
-      );
+      return split(id, direction, sizes, s(props.dividerLabel) ?? "Resize panes", children);
     },
   },
   {

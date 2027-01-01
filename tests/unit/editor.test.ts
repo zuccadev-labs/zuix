@@ -512,7 +512,8 @@ describe("DOM y React", () => {
         div.append(frag);
         // happy-dom no conoce la unidad `dvh` y descarta el alto del Shell; en los navegadores lo prueba tests/html.
         const expected = flatStyle(toHTML(d, { catalog })).replaceAll(' style="height:100dvh"', "");
-        assert.equal(flatStyle(div.innerHTML.replace(/ ([a-z-]+)=""/g, " $1")), expected, `${b.type}/${p.id}`);
+        const got = div.innerHTML.replace(/ ([a-z-]+)=""/g, " $1").replaceAll("&nbsp;", "\u00a0");
+        assert.equal(flatStyle(got), expected, `${b.type}/${p.id}`);
       }
     }
   });

@@ -21,7 +21,7 @@ export const bone = (own: string | undefined, variant: string, size: Record<stri
     ...(Object.keys(size).length ? { s: size } : {}),
   });
 const LENGTH = /^\d+(\.\d+)?(px|rem|em|ch|%|vw|vh)?$/;
-const SIZE = (description: string): JsonSchema => ({
+export const SIZE = (description: string): JsonSchema => ({
   anyOf: [
     { type: "number", minimum: 0 },
     { type: "string", pattern: LENGTH.source },
@@ -30,7 +30,7 @@ const SIZE = (description: string): JsonSchema => ({
   description,
 });
 /** Una medida; un número son píxeles. */
-const length = (v: unknown) => {
+export const length = (v: unknown) => {
   const raw = typeof v === "number" ? String(v) : (s(v) ?? "");
   return LENGTH.test(raw) ? (/^[\d.]+$/.test(raw) ? `${raw}px` : raw) : undefined;
 };
