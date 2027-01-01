@@ -3,6 +3,7 @@ export { Wallpaper, type WallpaperProps } from "./Wallpaper";
 export { BorderBeam, type BorderBeamProps, type EffectTone } from "./BorderBeam";
 export { Glow, type GlowProps } from "./Glow";
 export { AttentionRing, type AttentionRingProps } from "./AttentionRing";
+export { ParticleRing, type ParticleRingProps } from "./ParticleRing";
 export { TextEffect, type TextEffectProps, type TextEffectKind } from "./TextEffect";
 export { Confetti, confetti, type ConfettiOptions, type ConfettiProps } from "./Confetti";
 export {

@@ -88,6 +88,12 @@
       "description": "Grano fino (ruido SVG) sobre la superficie."
     },
     {
+      "name": "stacked",
+      "type": "boolean",
+      "default": false,
+      "description": "Asoman dos hojas por detrás: hay más tarjetas debajo (historial, mediciones anteriores). Es solo visual."
+    },
+    {
       "name": "as",
       "type": "enum",
       "values": ["div", "article", "section", "li"],
@@ -165,6 +171,10 @@
     {
       "title": "Tarjeta entera clicable",
       "code": "<Card surface=\"elevated\" as=\"article\">\n  <CardHeader title=\"Atlas\" subtitle=\"Design tokens rollout\" href=\"/projects/atlas\" />\n  <CardFooter>\n    <Button size=\"sm\">Share</Button>\n  </CardFooter>\n</Card>"
+    },
+    {
+      "title": "Apilada",
+      "code": "<Card stacked surface=\"elevated\">\n  <CardHeader title=\"ECG\" subtitle=\"Last check, Feb 12, 2025\" />\n</Card>"
     }
   ],
   "origin": "Card del design system base con la superficie de tarjeta de zutool."

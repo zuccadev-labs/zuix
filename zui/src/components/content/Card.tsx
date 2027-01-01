@@ -20,6 +20,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   glow?: boolean;
   /** Grano fino sobre la superficie (ruido SVG). */
   grain?: boolean;
+  /** Asoman dos hojas por detrás: hay más tarjetas debajo (historial, mediciones anteriores). */
+  stacked?: boolean;
   padding?: "none" | "sm" | "md" | "lg";
   /**
    * Respuesta visual al puntero y al foco. Con un enlace `.z-card__link` dentro (`CardHeader href`) toda la tarjeta
@@ -38,6 +40,7 @@ export const Card = withRef(function Card({
   tone,
   glow,
   grain,
+  stacked,
   padding = "md",
   interactive,
   as = "div",
@@ -57,6 +60,7 @@ export const Card = withRef(function Card({
       data-tone={tone === undefined ? undefined : String(tone)}
       data-glow={glow || undefined}
       data-grain={grain || undefined}
+      data-stacked={stacked || undefined}
       data-padding={padding}
       data-interactive={interactive || undefined}
     >

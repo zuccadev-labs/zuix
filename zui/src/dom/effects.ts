@@ -8,14 +8,18 @@
 // BorderBeam  .z-beam: en pausa fuera de pantalla. Si llega sin anillo, lo añade.
 // Glow        .z-glow: escribe --z-glow-x/--z-glow-y al mover un puntero que no es táctil (un fotograma por vez).
 // Attention   .z-attention[data-active]: en pausa fuera de pantalla.
+// ParticleRing .z-particle-ring: si llega sin la corona de puntos, la dibuja delante del contenido; en pausa fuera de
+//             pantalla.
 // TextEffect  .z-texteffect[data-effect=reveal|blur]: si llega con el texto sin partir, lo parte (piezas aria-hidden y
 //             el texto entero para los lectores); con data-trigger="visible" espera a entrar en pantalla.
 import { dotDuration, dotGrid, dotMatrixCells, dotMotion, dotValue, isDotPattern, type DotPattern } from "../core/dotmatrix";
 import { glowPoint, splitText, type TextSplit } from "../core/effects";
+import { particleRingTree } from "../core/particle-ring";
 import { patternVars, type PatternName } from "../core/pattern";
+import { toHTML } from "../core/vnode";
 import { pauseOffscreen } from "../core/visibility";
 import { inDom } from "./forms-popup";
-import type { Listen } from "./shared";
+import { fragment, type Listen } from "./shared";
 
 function pick(root: ParentNode, selector: string): HTMLElement[] {
   const list = [...root.querySelectorAll<HTMLElement>(selector)];
@@ -149,6 +153,12 @@ export function hydrate(root: ParentNode): void {
       ring.className = "z-beam__ring";
       ring.setAttribute("aria-hidden", "true");
       el.append(ring);
+    }
+    pauseOffscreen(el);
+  }
+  for (const el of pick(root, ".z-particle-ring")) {
+    if (!el.querySelector(":scope > .z-particle-ring__svg")) {
+      el.prepend(fragment(toHTML(particleRingTree())));
     }
     pauseOffscreen(el);
   }
