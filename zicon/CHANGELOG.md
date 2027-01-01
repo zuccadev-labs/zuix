@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.8] - 2027-01-01
+
 ### Añadido
 
 - 31 iconos propios; el set pasa de 366 a 397:

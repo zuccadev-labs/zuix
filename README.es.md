@@ -192,7 +192,7 @@ contribuir: [`CONTRIBUTING.md`](./CONTRIBUTING.md). Para reportar una vulnerabil
 
 La suite está en npm bajo la organización `@zuccadev-labs`
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). La versión actual es la
-`0.6.7`, con 278 componentes y 35 layouts. La línea `0.6` trae una hoja de estilos por componente, acentos con nombre
+`0.6.8`, con 278 componentes y 35 layouts. La línea `0.6` trae una hoja de estilos por componente, acentos con nombre
 y fuentes por marca, un comando que compila tu propia marca (`zuix-brand`), iconos de cristal y una pasada de
 seguridad, accesibilidad y SEO. La `0.6.0` cambió el marcado de dos piezas por accesibilidad
 ([guía de actualización](./docs/users/17-actualizar-de-0-5-a-0-6.md)); aparte de eso no he retirado nada desde la

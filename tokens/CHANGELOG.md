@@ -5,6 +5,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.8] - 2027-01-01
+
 ### Añadido
 
 - Estilos visuales: `skins.css` trae trece estilos que se eligen con `data-skin` en una pieza, una zona o toda la página

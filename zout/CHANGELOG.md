@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+## [0.6.8] - 2027-01-01
+
+Sin cambios en este paquete. La versión sube para seguir alineada con la suite.
+
 ## [0.6.7] - 2026-12-30
 
 ### Documentación
