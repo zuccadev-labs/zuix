@@ -66,6 +66,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Modo DOM: `EventCalendar` usa los textos del idioma de la página (`lang`) y no siempre los de inglés.
 - `ImageCropper` filtra la dirección de la imagen como los demás componentes: `javascript:` y otros esquemas no llegan a `src`.
 - Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
+- `ConfirmDialog` y `Tour`: sus botones salían en Arial si la página no llevaba `z-root` en el `<body>`. Ahora usan la
+  fuente de la marca.
 
 ## [0.6.7] - 2026-12-30
 
