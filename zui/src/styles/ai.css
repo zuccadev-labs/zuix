@@ -633,8 +633,10 @@
     cursor: pointer;
   }
   .z-approval__always-input {
+    flex-shrink: 0;
+    inline-size: 18px;
+    block-size: 18px;
     margin: 0;
-    accent-color: var(--z-accent);
   }
   .z-approval__decision {
     display: flex;

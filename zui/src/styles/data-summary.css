@@ -394,10 +394,9 @@
   }
   .z-filter-bar__input {
     flex-shrink: 0;
-    inline-size: var(--z-space-4);
-    block-size: var(--z-space-4);
+    inline-size: 18px;
+    block-size: 18px;
     margin: 0;
-    accent-color: var(--z-accent-solid);
   }
   .z-filter-bar__input:focus-visible {
     outline: none;

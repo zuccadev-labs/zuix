@@ -68,6 +68,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
 - `ConfirmDialog` y `Tour`: sus botones salían en Arial si la página no llevaba `z-root` en el `<body>`. Ahora usan la
   fuente de la marca.
+- `FilterBar` y `ApprovalCard`: las casillas y las opciones se dibujan como `Checkbox` y `Radio`, no con las del navegador.
 
 ## [0.6.7] - 2026-12-30
 
