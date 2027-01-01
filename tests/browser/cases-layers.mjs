@@ -189,6 +189,29 @@ export default function ({ t, assert, sleep, poll, visible, gone, settled }) {
       },
     },
     {
+      name: "Capas · Escape justo al retirarse un modal cierra el de debajo: la capa cerrada ya no atiende la tecla",
+      async run({ open }) {
+        const page = await layers(open);
+        for (const id of ["l-drawer", "l-modal"]) {
+          await page.click(t(id));
+          await settled(page);
+        }
+        // El observador avisa en cuanto se retira el <dialog>, antes de que React ejecute los efectos pasivos.
+        await page.evaluate(() => {
+          const observer = new MutationObserver(() => {
+            if (document.querySelector("dialog.z-modal")) return;
+            observer.disconnect();
+            (document.activeElement ?? document.body).dispatchEvent(
+              new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+            );
+          });
+          observer.observe(document.body, { childList: true });
+        });
+        await page.keyboard.press("Escape");
+        await closed(page, "el segundo Escape cierra el cajón");
+      },
+    },
+    {
       name: "Capas · 200 aperturas y cierres seguidos no dejan listeners, observadores, nodos ni bloqueos",
       async run({ open }) {
         const page = await layers(open);

@@ -55,7 +55,9 @@ export function usePresence(open: boolean, ref: RefObject<HTMLElement | null>): 
 /** Registra una capa descartable mientras `active`: Escape, pulsación fuera y foco fuera (ver core/layers). */
 export function useLayer(active: boolean, layer: Layer): void {
   const latest = useLatest(layer);
-  useEffect(() => {
+  // En la fase de layout, la misma en que el elemento aparece o se retira: con un efecto pasivo, un Escape que llega
+  // justo después del cierre lo consume la capa que ya no está.
+  useIsoLayoutEffect(() => {
     if (!active) return;
     return pushLayer({
       contains: (target) => latest.current.contains(target),

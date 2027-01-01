@@ -54,6 +54,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ### Corregido
 
+- `Modal`, `Drawer` y demás capas de React: un Escape pulsado justo cuando termina de cerrarse una capa se perdía. Ahora cierra la
+  de debajo.
 - `ColorPickerTrigger`: el botón se anuncia con su `label` además del valor. Antes solo decía el código del color.
 - `createBrandEditor` rechaza una medida sin unidad (`"12"`), que en CSS no vale. El cero sí se admite.
 - `CardBanner` ya no tiñe con el color de la cinta la tarjeta que lleva dentro.
