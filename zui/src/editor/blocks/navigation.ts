@@ -5,11 +5,26 @@ import { clampPage, pageRange, pageTotal } from "../../core/pagination";
 import { type VEl, type VNode, h } from "../../core/vnode";
 import type { BlockSpec, RenderContext, RenderPart } from "../render";
 import { oneOf, safeUrl, withAttrs } from "../render";
-import type { BlockPreset, ElementNode, JsonSchema, JsonValue, PageNode } from "../types";
-import { BLOCK, FLOW, PHRASING_STATIC, bool, enumOf, flag, icon, link, listOf, record, rows, s, text, zicon } from "./shared";
-
-const popover = (id: string, label: string | undefined, size: string, ...entries: VNode[]) =>
-  h("div", { id, popover: "", class: "z-liquid z-menu", role: "menu", "aria-label": label, "data-size": size }, ...entries);
+import type { BlockPreset, ElementNode, JsonValue, PageNode } from "../types";
+import {
+  BLOCK,
+  FLOW,
+  MENU_ITEMS,
+  PHRASING_STATIC,
+  menuEntries,
+  popover,
+  withEntryIds,
+  bool,
+  flag,
+  icon,
+  link,
+  listOf,
+  record,
+  rows,
+  s,
+  text,
+  zicon,
+} from "./shared";
 
 const STEPS = [
   ["Account", "Email and password"],
@@ -79,16 +94,6 @@ function step(item: RenderPart, i: number, current: number, panels: boolean): VE
     ),
   );
 }
-
-const ENTRY: Record<string, JsonSchema> = {
-  type: enumOf(["item", "label", "separator"], "item", "Una acción, el título de un grupo o una línea que separa."),
-  label: text("Texto."),
-  icon: icon("Icono antes del texto."),
-  href: link("Destino. Sin él, un botón."),
-  shortcut: text("Atajo que se lee a la derecha."),
-  danger: bool(false, "Acción que borra o no se puede deshacer."),
-  disabled: bool(false, "No se puede elegir."),
-};
 
 export const NAVIGATION_BLOCKS: BlockSpec[] = [
   {
@@ -436,12 +441,12 @@ export const NAVIGATION_BLOCKS: BlockSpec[] = [
     slots: { trigger: { types: ["Button", "IconButton"], max: 1, required: true } },
     required: ["items"],
     props: {
-      items: listOf(ENTRY, [], "Entradas del menú, en orden."),
+      items: MENU_ITEMS,
       label: true,
       size: true,
     },
     // El componente pide un id en cada entrada; en el documento es su posición.
-    toProps: (props) => ({ ...props, items: rows(props.items).map((entry, i) => ({ id: `item-${i}`, ...entry })) }),
+    toProps: withEntryIds,
     render: ({ props, slot, id }) =>
       h(
         "span",
@@ -449,33 +454,7 @@ export const NAVIGATION_BLOCKS: BlockSpec[] = [
         ...slot("trigger").map((button) =>
           withAttrs(button, { "aria-haspopup": "menu", "aria-expanded": "false", "data-z-open": `#${id}-menu` }),
         ),
-        popover(
-          `${id}-menu`,
-          s(props.label),
-          oneOf(props.size, ["md", "lg"], "md"),
-          ...rows(props.items).map((entry) => {
-            if (entry.type === "separator") return h("div", { class: "z-menu__separator", role: "separator" });
-            if (entry.type === "label") return h("div", { class: "z-menu__label" }, s(entry.label) ?? "");
-            const off = entry.disabled === true;
-            const href = off ? undefined : safeUrl(entry.href);
-            return h(
-              href ? "a" : "button",
-              {
-                type: href ? undefined : "button",
-                href,
-                role: "menuitem",
-                class: "z-menu__item",
-                tabindex: "-1",
-                "data-danger": entry.danger === true ? "" : undefined,
-                "data-disabled": off ? "" : undefined,
-                "aria-disabled": flag(off),
-              },
-              h("span", { class: "z-menu__icon" }, s(entry.icon) ? zicon(entry.icon, 14) : null),
-              h("span", { class: "z-menu__text" }, s(entry.label) ?? ""),
-              s(entry.shortcut) ? h("kbd", { class: "z-menu__shortcut" }, s(entry.shortcut)) : null,
-            );
-          }),
-        ),
+        popover(`${id}-menu`, s(props.label), oneOf(props.size, ["md", "lg"], "md"), ...menuEntries(props.items)),
       ),
     presets: [
       {

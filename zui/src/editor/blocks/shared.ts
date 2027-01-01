@@ -111,3 +111,46 @@ export const example = (id: string, title: string, node: ElementNode): BlockPres
   let n = 0;
   return { id, title, node: withNewIds(node, () => `p${(n++).toString(36)}`) };
 };
+
+// Un menú: su lista y sus entradas, para todo lo que abre uno.
+export const popover = (id: string, label: string | undefined, size: string, ...entries: VNode[]) =>
+  h("div", { id, popover: "", class: "z-liquid z-menu", role: "menu", "aria-label": label, "data-size": size }, ...entries);
+
+const ENTRY: Record<string, JsonSchema> = {
+  type: enumOf(["item", "label", "separator"], "item", "Una acción, el título de un grupo o una línea que separa."),
+  label: text("Texto."),
+  icon: icon("Icono antes del texto."),
+  href: link("Destino. Sin él, un botón."),
+  shortcut: text("Atajo que se lee a la derecha."),
+  danger: bool(false, "Acción que borra o no se puede deshacer."),
+  disabled: bool(false, "No se puede elegir."),
+};
+export const MENU_ITEMS = listOf(ENTRY, [], "Entradas del menú, en orden.");
+/** El componente pide un id en cada entrada; en el documento es su posición. */
+export const withEntryIds = (props: Row): Row => ({
+  ...props,
+  items: rows(props.items).map((entry, i) => ({ id: `item-${i}`, ...entry })),
+});
+export const menuEntries = (items: unknown): VEl[] =>
+  rows(items).map((entry) => {
+    if (entry.type === "separator") return h("div", { class: "z-menu__separator", role: "separator" });
+    if (entry.type === "label") return h("div", { class: "z-menu__label" }, s(entry.label) ?? "");
+    const off = entry.disabled === true;
+    const href = off ? undefined : safeUrl(entry.href);
+    return h(
+      href ? "a" : "button",
+      {
+        type: href ? undefined : "button",
+        href,
+        role: "menuitem",
+        class: "z-menu__item",
+        tabindex: "-1",
+        "data-danger": entry.danger === true ? "" : undefined,
+        "data-disabled": off ? "" : undefined,
+        "aria-disabled": flag(off),
+      },
+      h("span", { class: "z-menu__icon" }, s(entry.icon) ? zicon(entry.icon, 14) : null),
+      h("span", { class: "z-menu__text" }, s(entry.label) ?? ""),
+      s(entry.shortcut) ? h("kbd", { class: "z-menu__shortcut" }, s(entry.shortcut)) : null,
+    );
+  });

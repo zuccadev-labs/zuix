@@ -165,6 +165,66 @@ const FRESH: Record<string, () => PageNode> = {
         trigger: [el("Button", {}, "Acciones")],
       },
     ),
+  ButtonGroup: () => el("ButtonGroup", { label: "Acciones" }, [el("Button", {}, "Editar"), el("Button", {}, "Compartir")]),
+  CopyButton: () =>
+    el(
+      "CopyButton",
+      { value: "Texto que se copia", variant: "outline", copiedLabel: "Copiado", failedLabel: "No se pudo copiar" },
+      "Copiar",
+    ),
+  DownloadTrigger: () => el("DownloadTrigger", { href: "/archivo.pdf", fileName: "archivo.pdf" }, "Descargar"),
+  Fab: () => el("Fab", { icon: "plus", label: "Crear", position: "bottom-end" }),
+  FabMenu: () =>
+    el("FabMenu", {
+      icon: "plus",
+      label: "Crear",
+      position: "bottom-end",
+      items: [
+        { label: "Documento", icon: "document-text" },
+        { label: "Imagen", icon: "photo" },
+        { label: "Carpeta", icon: "folder-plus" },
+      ],
+    }),
+  SegmentedControl: () =>
+    el("SegmentedControl", {
+      label: "Periodo",
+      defaultValue: "week",
+      items: [
+        { label: "Día", value: "day" },
+        { label: "Semana", value: "week" },
+        { label: "Mes", value: "month" },
+      ],
+    }),
+  SplitButton: () =>
+    el(
+      "SplitButton",
+      {
+        menuLabel: "Más opciones",
+        items: [
+          { label: "Programar", icon: "clock" },
+          { label: "Guardar borrador", icon: "document-duplicate" },
+        ],
+      },
+      "Publicar",
+    ),
+  Toggle: () => el("Toggle", { icon: "star" }, "Favorito"),
+  ToggleGroup: () =>
+    el("ToggleGroup", {
+      label: "Formato del texto",
+      type: "multiple",
+      items: [
+        { icon: "bold", ariaLabel: "Negrita", value: "bold", on: true },
+        { icon: "italic", ariaLabel: "Cursiva", value: "italic" },
+        { icon: "underline", ariaLabel: "Subrayado", value: "underline" },
+      ],
+    }),
+  Toolbar: () =>
+    el("Toolbar", { label: "Herramientas" }, [
+      action("Deshacer", "arrow-uturn-up-left"),
+      action("Rehacer", "arrow-uturn-up-right"),
+      el("Divider", { orientation: "vertical" }),
+      action("Compartir", "share"),
+    ]),
   Banner: () =>
     el("Banner", { tone: "accent", dismissible: true, dismissLabel: "Cerrar" }, "Cuenta aquí la novedad en una frase.", {
       title: "Novedad.",
