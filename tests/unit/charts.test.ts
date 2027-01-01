@@ -27,7 +27,7 @@ import {
   toTime,
 } from "../../zui/src/core/chart.ts";
 import { CHART_LABELS, chartWidget, type ChartProps } from "../../zui/src/core/chart-widget.ts";
-import { sparklineTree, sparklineWidget } from "../../zui/src/core/sparkline.ts";
+import { dotColumns, sparklineTree, sparklineWidget } from "../../zui/src/core/sparkline.ts";
 import { toHTML, type VEl, type VNode } from "../../zui/src/core/vnode.ts";
 
 const html = (props: ChartProps, state?: Partial<ReturnType<typeof chartWidget.initial>>) => {
@@ -439,6 +439,14 @@ describe("minigráfico", () => {
     assert.match(bars, /data-color="8"/);
     assert.match(bars, /data-last/);
     assert.doesNotMatch(toHTML(sparklineTree({ values: [1, 2, null], showEnd: true })), /z-sparkline__end/);
+  });
+  test("puntos: una columna por valor, el resto apagado y los huecos vacíos", () => {
+    assert.deepEqual(dotColumns([0, 5, 10, null], 10, 0, 10), [1, 5, 10, 0]);
+    const t = toHTML(sparklineTree({ values: [5, null, 10], type: "dots", rows: 4 }));
+    assert.match(t, /viewBox="0 0 30 40"/);
+    const count = (cls: string) => (new RegExp(`${cls}" d="([^"]*)"`).exec(t)![1]!.match(/M/g) ?? []).length;
+    assert.equal(count("z-sparkline__dots"), 2 + 4);
+    assert.equal(count("z-sparkline__off"), 2 + 4);
   });
   test("modo DOM: valores en data-values", () => {
     const el = { dataset: { values: "3,4, 5", type: "bar", color: "2", end: "false", zero: "false" } } as unknown as HTMLElement;

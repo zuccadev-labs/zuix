@@ -1564,6 +1564,19 @@
     fill: var(--z-chart-c);
     fill-opacity: 0.55;
   }
+  .z-sparkline__dots,
+  .z-sparkline__off {
+    fill: none;
+    stroke: var(--z-chart-c);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .z-sparkline__off {
+    stroke: var(--z-dots-off);
+  }
+  .z-sparkline[data-type="dots"] {
+    block-size: var(--z-space-12);
+  }
   .z-sparkline__bar[data-last] {
     fill-opacity: 1;
   }
@@ -1582,6 +1595,12 @@
   @media (forced-colors: active) {
     .z-sparkline__line {
       stroke: CanvasText;
+    }
+    .z-sparkline__dots {
+      stroke: CanvasText;
+    }
+    .z-sparkline__off {
+      stroke: transparent;
     }
     .z-sparkline__area {
       fill: transparent;
