@@ -35,3 +35,11 @@ export function inertProp(on: boolean | undefined): boolean | undefined {
   if (!on) return undefined;
   return legacy ? ("" as unknown as boolean) : true;
 }
+
+/**
+ * Atributos de un botón que abre o cierra un `[popover]` sin código. React 19 los conoce como `popoverTarget`; React 18
+ * no, y solo escribe un atributo desconocido si va en minúsculas.
+ */
+export function popoverTarget(id: string, action: "toggle" | "hide" = "toggle"): Record<string, string> {
+  return legacy ? { popovertarget: id, popovertargetaction: action } : { popoverTarget: id, popoverTargetAction: action };
+}

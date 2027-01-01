@@ -1,0 +1,123 @@
+{
+  "name": "ArcMenu",
+  "group": "actions",
+  "description": "Menú en arco: un botón fino en el borde inferior abre medio disco con los destinos repartidos sobre su curva y el nombre del que se señala en el centro. Cada botón admite su icono, su color o un dibujo propio. Va en un popover nativo: no necesita JavaScript.",
+  "import": "import { ArcMenu } from \"@zuccadev-labs/zuix-zui\"",
+  "props": [
+    {
+      "name": "items",
+      "type": "ArcMenuItem[]",
+      "required": true,
+      "description": "De tres a siete destinos: value, label, icon, iconVariant, media (dibujo propio), color (tono, token chart-N o color libre), href, disabled, onSelect."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": "Destino actual: va relleno y su nombre se ve en el centro."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Nombre de la navegación y del botón que la abre."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "Close"
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "default": "bars-2",
+      "description": "Icono del botón fino."
+    },
+    {
+      "name": "shape",
+      "type": "enum",
+      "values": ["circle", "rounded"],
+      "default": "circle",
+      "looks": {
+        "circle": {
+          "title": "Círculo",
+          "use": "El menú principal de una aplicación, como parte del disco",
+          "example": "Navegación"
+        },
+        "rounded": {
+          "title": "Redondeado",
+          "use": "Junto a controles rectangulares, para que los botones se parezcan al resto",
+          "example": "Botones con color"
+        }
+      }
+    },
+    {
+      "name": "position",
+      "type": "enum",
+      "values": ["fixed", "static"],
+      "default": "fixed",
+      "description": "fixed pega el botón fino al borde inferior de la ventana; static lo deja en su sitio. El disco sale siempre de abajo."
+    }
+  ],
+  "states": ["rest", "hover", "focus", "active", "disabled", "open"],
+  "tokens": [
+    "popup-bg",
+    "popup-blur",
+    "popup-shadow",
+    "glass-border",
+    "glass-saturate",
+    "surface-solid",
+    "line",
+    "fg",
+    "radius-full",
+    "radius-lg",
+    "radius-md",
+    "touch-target",
+    "accent-ring",
+    "focus-width",
+    "focus-offset",
+    "text-body",
+    "weight-medium",
+    "layer-sticky",
+    "shadow-md",
+    "duration-slow",
+    "ease-emphasized"
+  ],
+  "classes": [
+    "z-arc-menu",
+    "z-arc-menu__handle",
+    "z-arc-menu__panel",
+    "z-arc-menu__close",
+    "z-arc-menu__list",
+    "z-arc-menu__spot",
+    "z-arc-menu__item",
+    "z-arc-menu__icon",
+    "z-arc-menu__label"
+  ],
+  "a11y": "Una nav con nombre dentro de un popover nativo: el navegador expone si está abierta, Escape y un clic fuera la cierran y el foco vuelve al botón. Tab recorre los destinos en orden; el actual lleva aria-current=page. El nombre de cada destino está siempre en el marcado, aunque solo se vea el del que se señala. Con movimiento reducido aparece sin desplazarse.",
+  "behavior": "none",
+  "examples": [
+    {
+      "title": "Navegación",
+      "code": "<ArcMenu\n  label=\"Main menu\"\n  value={section}\n  onValueChange={setSection}\n  items={[\n    { value: \"history\", label: \"History\", icon: \"clock\" },\n    { value: \"devices\", label: \"Devices\", icon: \"mobile\" },\n    { value: \"dashboard\", label: \"Dashboard\", icon: \"squares-2x2\", iconVariant: \"solid\" },\n    { value: \"activity\", label: \"Activity\", icon: \"signal\" },\n    { value: \"profile\", label: \"Profile\", icon: \"user\" },\n  ]}\n/>"
+    },
+    {
+      "title": "Botones con color",
+      "code": "<ArcMenu\n  label=\"Create\"\n  icon=\"plus\"\n  shape=\"rounded\"\n  position=\"static\"\n  items={[\n    { value: \"photo\", label: \"Photo\", icon: \"photo\", color: \"chart-2\" },\n    { value: \"note\", label: \"Note\", icon: \"pencil-square\", color: \"chart-3\" },\n    { value: \"call\", label: \"Call\", icon: \"phone\", color: \"success\" },\n  ]}\n/>"
+    }
+  ],
+  "html": [
+    {
+      "title": "Navegación",
+      "code": "<div class=\"z-arc-menu\" data-position=\"fixed\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"app-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"app-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"circle\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"app-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>"
+    },
+    {
+      "title": "Botones con color",
+      "code": "<div class=\"z-arc-menu\" data-position=\"static\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"create-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"create-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"rounded\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"create-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>"
+    }
+  ],
+  "origin": "Diseño propio a partir del menú en arco de un panel de salud."
+}
