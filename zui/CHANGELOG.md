@@ -70,6 +70,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   fuente de la marca.
 - `FilterBar` y `ApprovalCard`: las casillas y las opciones se dibujan como `Checkbox` y `Radio`, no con las del navegador.
 - `ConversationList`: el avatar de la conversación elegida ya no se confunde con el fondo de la fila.
+- `LoadingOverlay`: en una caja baja, el mensaje pasa al lado del indicador. Antes se salían por los bordes.
 
 ## [0.6.7] - 2026-12-30
 

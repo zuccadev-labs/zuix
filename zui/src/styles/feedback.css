@@ -399,9 +399,10 @@
     inset: 0;
     z-index: var(--z-layer-sticky);
     display: flex;
-    flex-direction: column;
+    /* En una caja baja, el mensaje pasa al lado del indicador en vez de salirse. */
+    flex-flow: column wrap;
+    place-content: center;
     align-items: center;
-    justify-content: center;
     gap: var(--z-space-3);
     border-radius: inherit;
     /* Velo del color del lienzo: el mensaje conserva el contraste del texto normal en los dos temas. */
