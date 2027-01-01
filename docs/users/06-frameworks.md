@@ -165,7 +165,7 @@ Algunas piezas que pintan varios componentes sin un dueño claro tienen una hoja
 bloque (`chart.css`, de todas las gráficas): se cargan solas por `@import`, no hace falta nombrarlas. Lo que
 cuenta como contrato son las hojas de componente y `base.css`; qué importa cada una puede cambiar entre versiones.
 
-Los iconos siguen la misma idea. `@zuccadev-labs/zuix-zicon/all` (o `/element` sin React) registra los 366;
+Los iconos siguen la misma idea. `@zuccadev-labs/zuix-zicon/all` (o `/element` sin React) registra los 389;
 una aplicación en producción registra los suyos y los que dibujan por dentro los componentes que usa
 ([Zicon](./02-zicon.md#incluir-solo-algunos-iconos)). Sin React, cada familia de `zui/dom` ya registra los iconos
 que dibuja: queda definir `<z-icon>` sin el set completo y registrar los del marcado de la aplicación:
@@ -251,7 +251,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 - Con una sola de las dos, la mitad de los iconos sale como `<svg>` vacío y `next build` escribe
   `[zicon] "…" no está registrado`. No hay error de hidratación, porque el servidor y el navegador
   coinciden en el hueco: hay que mirar el aviso.
-- `@zuccadev-labs/zuix-zicon/all` añade el set completo (unos 580 kB sin comprimir) al bundle del navegador.
+- `@zuccadev-labs/zuix-zicon/all` añade el set completo (unos 650 kB sin comprimir) al bundle del navegador.
   Para enviar solo algunos, el módulo de cliente registra los suyos:
   `import { registerIcons } from "@zuccadev-labs/zuix-zicon/core"; import { check } from "@zuccadev-labs/zuix-zicon/icons/check"; registerIcons([check]);`.
   Los componentes de `zui` usan iconos propios (`x-mark`, `chevron-down`, `check`…): también hay que
@@ -291,7 +291,7 @@ Cada componente declara cómo se comporta:
 | Archivo | `@zuccadev-labs/zuix-zicon/svg/outline/bell.svg` |
 
 `@zuccadev-labs/zuix-zicon/dom` no incluye datos: se registran los iconos que se usen con `registerIcons`.
-`@zuccadev-labs/zuix-zicon/element` registra el set completo (unos 580 kB sin comprimir). Más en
+`@zuccadev-labs/zuix-zicon/element` registra el set completo (unos 650 kB sin comprimir). Más en
 [Zicon](./02-zicon.md#uso-sin-react).
 
 ## Comportamiento: `@zuccadev-labs/zuix-zui/dom`

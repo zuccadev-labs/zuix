@@ -5,6 +5,27 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- 23 iconos propios; el set pasa de 366 a 389:
+  - Edición de texto: `heading-1`, `heading-2`, `heading-3`, `pilcrow`, `text-type`, `quote`, `text-quote`, `hash` y
+    `grip-vertical`.
+  - Archivos: `save`, `document-link`, `folder-link`, `folder-magnifying-glass`, `folder-tree` y `photo-slash`.
+  - Flujos y conexiones: `workflow`, `git-fork`, `cable`, `plug`, `activity` y `robot`.
+  - Paneles: `panel-right` y `panel-top`.
+
+  15 tienen macizo propio. En los tres `heading-*`, `text-type`, `text-quote`, `hash`, `grip-vertical` y `activity`,
+  `solid` es el mismo dibujo.
+
+### Cambiado
+
+- En la tabla de emojis, 💾 pasa de `arrow-down-tray` a `save` y 🔌 de `power` a `plug`. 🤖 es nuevo: `robot`.
+
+### Corregido
+
+- Los círculos y curvas de los iconos propios salían algo cuadrados, por ejemplo las ruedas de `car` y el centro de `target`. Ahora
+  son redondos; el tamaño y el grosor no cambian.
+
 ## [0.6.7] - 2026-12-30
 
 ### Documentación

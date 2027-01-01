@@ -10,7 +10,7 @@
 //      Se recorta a la silueta encogida para que el contorno no tape el borde del cristal.
 //
 // La silueta llena sale de los trazados del icono: se quedan los contornos que no están dentro de otro (los huecos y
-// los detalles interiores se descartan). Así sirve para los 366 iconos sin dibujar nada a mano.
+// los detalles interiores se descartan). Así sirve para los 389 iconos sin dibujar nada a mano.
 //
 // Los colores salen de tokens (`--z-icon-glass-*`, que se apoyan en los del tono) como atributos de presentación con
 // `var()`: ni `style` ni `<style>`, así que vale bajo una CSP estricta. Las medidas (desplazamientos, desenfoques) son
@@ -113,7 +113,7 @@ export function silhouetteOf(parts: IconPart[]): IconPart[] {
   const all = parts.flatMap((p) => subpaths(p.d));
   const outer = all.filter((s) => !all.some((o) => o !== s && o.area > s.area && s.pts.every((pt) => inside(pt, o.pts))));
   const result: IconPart[] = outer.length ? [{ d: outer.map((s) => s.d).join(""), evenodd: false }] : [];
-  // Caché acotada: el set son 366 iconos; los de la aplicación, unos pocos más.
+  // Caché acotada: el set son 389 iconos; los de la aplicación, unos pocos más.
   if (silhouettes.size >= 1024) silhouettes.clear();
   silhouettes.set(key, result);
   return result;

@@ -6,11 +6,11 @@ los añadí cuando eché en falta esos conceptos en Dazicon.
 
 ## Qué incluye
 
-- **366 iconos** en dos variantes: `outline` y `solid`. 332 de Dazicon y 34 propios.
+- **389 iconos** en dos variantes: `outline` y `solid`. 332 de Dazicon y 57 propios.
 - Caja de 24 × 24 y color heredado (`currentColor`).
 - 22 categorías con etiqueta en español e inglés.
 - Palabras clave en ambos idiomas, por forma y por concepto de uso.
-- Tabla de sustitución de 177 emojis.
+- Tabla de sustitución de 178 emojis.
 
 ### Los iconos propios
 
@@ -22,6 +22,12 @@ los añadí cuando eché en falta esos conceptos en Dazicon.
 | Seguridad | `shield`, `siren` |
 | Otros | `first-aid`, `fish`, `utensils` |
 | Gráficos, Símbolos, Dispositivos | `gauge`, `target`, `tv` |
+| Edición | `heading-1`, `heading-2`, `heading-3`, `pilcrow`, `text-type`, `quote`, `text-quote` |
+| Documentos | `document-link`, `folder-link`, `folder-magnifying-glass`, `folder-tree` |
+| Sistema | `save`, `workflow`, `git-fork` |
+| Dispositivos | `cable`, `plug`, `robot` |
+| Organización | `panel-right`, `panel-top` |
+| Símbolos, Multimedia, Gráficos | `hash`, `grip-vertical`, `photo-slash`, `activity` |
 | Flechas | `arrow-up-right`, `arrow-up-left`, `arrow-down-right`, `arrow-down-left` |
 | Matemática | `plus`, `minus`, `equal`, `divide`, `x-mark` |
 | Multimedia | `play`, `pause`, `stop` |
@@ -151,7 +157,7 @@ se ve igual sobre cualquier fondo y en Chromium, Firefox y WebKit.
 
 ## Incluir solo algunos iconos
 
-`@zuccadev-labs/zuix-zicon`, `/all` y `/element` registran el set completo: unos 580 kB de trazados sin
+`@zuccadev-labs/zuix-zicon`, `/all` y `/element` registran el set completo: unos 650 kB de trazados sin
 comprimir. Una aplicación que necesite menos registra solo los que usa:
 
 ```tsx
@@ -198,7 +204,7 @@ su marcado.
 | `registerIcons(icons)` | `/core`, `/dom` | Registra iconos en el registro único |
 | `getIcon(name)` | `/core`, `/dom` | El icono registrado con ese nombre, o `undefined` |
 | `registeredIconNames()` | `/core`, `/dom` | Los nombres registrados hasta ahora |
-| `iconNames` | `/core`, `/dom` | Los 366 nombres del set, estén registrados o no |
+| `iconNames` | `/core`, `/dom` | Los 389 nombres del set, estén registrados o no |
 | `onIconsRegistered(fn)` | `/core`, `/dom` | Avisa en cada registro; devuelve la función que deja de escuchar |
 | `iconElement(name, options)`, `iconSvg(name, options)`, `iconPaths(name, variant)` | `/dom` | Un `<svg>` construido con el DOM, una cadena SVG escapada o los trazados en crudo |
 | `defineIconElement(tag)` | `/dom` | Define `<z-icon>` (u otro nombre). Idempotente. `/element` ya lo llama |
@@ -248,9 +254,10 @@ declare module "@zuccadev-labs/zuix-zicon" {
 
 - La variante `outline` está dibujada como forma rellena. El grosor del trazo no se puede ajustar.
 - Hay una sola caja de 24 px; no existen versiones optimizadas para 16 o 20.
-- **107 de los 366 iconos son iguales en `outline` y en `solid`**: el dibujo de origen no distingue las dos
-  variantes en ellos (91 de Dazicon y 16 propios: `snowflake`, `utensils`, `waves` y `wind`, que no tienen un
-  macizo natural, y 12 de los signos y flechas). Algunos `solid` no están rellenos (`magnifying-glass`, `power`). No lo corrijo en el
+- **115 de los 389 iconos son iguales en `outline` y en `solid`**: el dibujo de origen no distingue las dos
+  variantes en ellos (91 de Dazicon y 24 propios: `snowflake`, `utensils`, `waves`, `wind`, los tres
+  `heading-*`, `text-type`, `text-quote`, `hash`, `grip-vertical` y `activity`, que no tienen un macizo natural, y 12 de
+  los signos y flechas). Algunos `solid` no están rellenos (`magnifying-glass`, `power`). No lo corrijo en el
   código porque la regla del paquete es no dibujar SVG a mano: se arregla en el archivo de Figma y se vuelve a
   extraer.
 - Algunas categorías son muy cortas (Tiempo tiene un icono, Diseño dos).

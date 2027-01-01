@@ -1,7 +1,7 @@
 # Zicon · guía para agentes
 
-Guía para los agentes de IA que usan `@zuccadev-labs/zuix-zicon`: 366 iconos en dos variantes (`outline`,
-`solid`), caja de 24 × 24. 332 salen de Dazicon y 34 son dibujos propios del mantenedor con el mismo lenguaje de
+Guía para los agentes de IA que usan `@zuccadev-labs/zuix-zicon`: 389 iconos en dos variantes (`outline`,
+`solid`), caja de 24 × 24. 332 salen de Dazicon y 57 son dibujos propios del mantenedor con el mismo lenguaje de
 línea. Formato: reglas → patrones → verificación.
 
 ## Reglas
@@ -18,7 +18,7 @@ línea. Formato: reglas → patrones → verificación.
 4. **El color se hereda.** El icono usa `currentColor`; el color lo pone el texto que lo rodea, con tokens.
 5. **Decorativo o informativo.** Sin `label` el icono se oculta a lectores de pantalla. Si comunica algo por
    sí solo (un botón sin texto), lleva `label`.
-6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 107 iconos las dos
+6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 115 iconos las dos
    variantes son el mismo dibujo: no cuentes con `solid` como única señal de estado.
 7. **Sin `innerHTML`.** En código que construye el DOM se usa `iconElement()`; `iconSvg()` devuelve una
    cadena y es para render en servidor o plantillas de texto.
@@ -80,7 +80,7 @@ node -e 'const m=require("./zicon/manifest.json");const q=process.argv[1];consol
 
 ### Solo algunos iconos
 
-`@zuccadev-labs/zuix-zicon` registra el set completo (unos 580 kB de trazados sin comprimir). Para incluir solo
+`@zuccadev-labs/zuix-zicon` registra el set completo (unos 650 kB de trazados sin comprimir). Para incluir solo
 los necesarios:
 
 ```tsx
@@ -100,22 +100,22 @@ registrar sale vacío y la consola lo avisa.
 | Clave | Categoría | Iconos |
 |---|---|---|
 | `arrows` | Flechas | 44 |
-| `documents` | Documentos | 27 |
+| `documents` | Documentos | 31 |
 | `math` | Matemática | 28 |
-| `sort` | Organización | 30 |
+| `sort` | Organización | 32 |
 | `buildings` | Edificios | 6 |
 | `ecommerce` | Comercio | 9 |
-| `media` | Multimedia | 21 |
-| `symbols` | Símbolos | 49 |
+| `media` | Multimedia | 22 |
+| `symbols` | Símbolos | 51 |
 | `communication` | Comunicación | 23 |
-| `editor` | Edición | 7 |
+| `editor` | Edición | 14 |
 | `misc` | Misceláneos | 28 |
-| `system` | Sistema | 12 |
+| `system` | Sistema | 15 |
 | `design` | Diseño | 2 |
-| `charts` | Gráficos | 7 |
+| `charts` | Gráficos | 8 |
 | `others` | Otros | 26 |
 | `time` | Tiempo | 1 |
-| `devices` | Dispositivos | 10 |
+| `devices` | Dispositivos | 13 |
 | `maps` | Mapas | 7 |
 | `security` | Seguridad | 12 |
 | `user` | Usuario | 7 |
@@ -135,7 +135,6 @@ registrar sale vacío y la consola lo avisa.
 | 🗄️ | `archive-drawer` |
 | ⬇️ | `arrow-down` |
 | ↘️ | `arrow-down-right` |
-| 💾 | `arrow-down-tray` |
 | ⬅️ | `arrow-left` |
 | 🔄 🔃 | `arrow-path` |
 | ➡️ | `arrow-right` |
@@ -238,14 +237,16 @@ registrar sale vacío y la consola lo avisa.
 | 📞 ☎️ | `phone` |
 | 🖼️ | `photo` |
 | ▶️ | `play` |
+| 🔌 | `plug` |
 | ➕ | `plus` |
-| 🔌 | `power` |
 | 🖨️ | `printer` |
 | 🧩 | `puzzle-piece` |
 | ❓ | `question-mark-circle` |
 | 📻 | `radio` |
 | 🗂️ | `rectangle-stack` |
+| 🤖 | `robot` |
 | 🚀 | `rocket-launch` |
+| 💾 | `save` |
 | ⚖️ | `scale` |
 | ✂️ | `scissors` |
 | 🛡️ | `shield-check` |
