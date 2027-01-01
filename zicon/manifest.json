@@ -2,7 +2,7 @@
  "name": "@zuccadev-labs/zuix-zicon",
  "source": "Dazicon y dibujos propios",
  "box": 24,
- "count": 366,
+ "count": 389,
  "variants": [
   "outline",
   "solid"
@@ -131,6 +131,28 @@
    "emoji": [
     "🎓"
    ]
+  },
+  {
+   "name": "activity",
+   "category": "charts",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "activity",
+    "actividad",
+    "pulse",
+    "heartbeat",
+    "live",
+    "monitoring",
+    "health",
+    "pulso",
+    "latido",
+    "en vivo",
+    "monitorización"
+   ],
+   "emoji": []
   },
   {
    "name": "adjustments-horizontal",
@@ -392,9 +414,7 @@
     "download",
     "descargar"
    ],
-   "emoji": [
-    "💾"
-   ]
+   "emoji": []
   },
   {
    "name": "arrow-left",
@@ -1957,6 +1977,24 @@
    "emoji": [
     "🏪"
    ]
+  },
+  {
+   "name": "cable",
+   "category": "devices",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "cable",
+    "data cable",
+    "cord",
+    "wire",
+    "wired connection",
+    "cable de datos",
+    "conexión por cable"
+   ],
+   "emoji": []
   },
   {
    "name": "cake",
@@ -3600,6 +3638,27 @@
    "emoji": []
   },
   {
+   "name": "document-link",
+   "category": "documents",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "document",
+    "link",
+    "documento",
+    "enlace",
+    "linked file",
+    "file link",
+    "attached document",
+    "shared document",
+    "archivo enlazado",
+    "documento enlazado"
+   ],
+   "emoji": []
+  },
+  {
    "name": "document-magnifying-glass",
    "category": "documents",
    "variants": [
@@ -4100,6 +4159,48 @@
    "emoji": []
   },
   {
+   "name": "folder-link",
+   "category": "documents",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "folder",
+    "link",
+    "carpeta",
+    "enlace",
+    "linked folder",
+    "folder symlink",
+    "shared folder",
+    "carpeta enlazada",
+    "carpeta vinculada"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "folder-magnifying-glass",
+   "category": "documents",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "folder",
+    "magnifying",
+    "glass",
+    "carpeta",
+    "lupa",
+    "folder search",
+    "search folder",
+    "find in folder",
+    "browse files",
+    "buscar carpeta",
+    "buscar en la carpeta"
+   ],
+   "emoji": []
+  },
+  {
    "name": "folder-minus",
    "category": "documents",
    "variants": [
@@ -4143,6 +4244,30 @@
     "plus",
     "carpeta",
     "más"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "folder-tree",
+   "category": "documents",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "folder",
+    "tree",
+    "carpeta",
+    "árbol",
+    "file tree",
+    "directory tree",
+    "directory structure",
+    "hierarchy",
+    "explorer",
+    "árbol de carpetas",
+    "árbol de archivos",
+    "jerarquía",
+    "explorador"
    ],
    "emoji": []
   },
@@ -4288,6 +4413,26 @@
    "emoji": []
   },
   {
+   "name": "git-fork",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "git",
+    "fork",
+    "bifurcación",
+    "branch",
+    "repository fork",
+    "split",
+    "rama",
+    "bifurcar",
+    "copia de repositorio"
+   ],
+   "emoji": []
+  },
+  {
    "name": "globe-alt",
    "category": "misc",
    "variants": [
@@ -4365,6 +4510,29 @@
    ]
   },
   {
+   "name": "grip-vertical",
+   "category": "symbols",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "grip",
+    "vertical",
+    "asa",
+    "drag handle",
+    "drag",
+    "reorder",
+    "move",
+    "sortable",
+    "asa de arrastre",
+    "arrastrar",
+    "reordenar",
+    "mover"
+   ],
+   "emoji": []
+  },
+  {
    "name": "hand",
    "category": "others",
    "variants": [
@@ -4424,6 +4592,95 @@
    "emoji": [
     "👍"
    ]
+  },
+  {
+   "name": "hash",
+   "category": "symbols",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "hash",
+    "almohadilla",
+    "hashtag",
+    "number sign",
+    "pound sign",
+    "anchor link",
+    "channel",
+    "etiqueta",
+    "numeral",
+    "canal",
+    "enlace a sección"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "heading-1",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "heading",
+    "1",
+    "título",
+    "h1",
+    "heading 1",
+    "title",
+    "heading level 1",
+    "título 1",
+    "título de nivel 1",
+    "encabezado"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "heading-2",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "heading",
+    "2",
+    "título",
+    "dos",
+    "h2",
+    "heading 2",
+    "subtitle",
+    "heading level 2",
+    "título 2",
+    "título de nivel 2",
+    "subtítulo",
+    "encabezado"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "heading-3",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "heading",
+    "3",
+    "título",
+    "tres",
+    "h3",
+    "heading 3",
+    "subtitle",
+    "heading level 3",
+    "título 3",
+    "título de nivel 3",
+    "subtítulo",
+    "encabezado"
+   ],
+   "emoji": []
   },
   {
    "name": "heart",
@@ -5107,6 +5364,49 @@
    ]
   },
   {
+   "name": "panel-right",
+   "category": "sort",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "panel",
+    "right",
+    "derecha",
+    "right sidebar",
+    "side panel",
+    "sidebar",
+    "inspector",
+    "right panel",
+    "panel lateral",
+    "panel derecho",
+    "barra lateral derecha"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "panel-top",
+   "category": "sort",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "panel",
+    "top",
+    "superior",
+    "top bar",
+    "header",
+    "toolbar",
+    "top panel",
+    "panel superior",
+    "cabecera",
+    "barra superior"
+   ],
+   "emoji": []
+  },
+  {
    "name": "paper-airplane",
    "category": "misc",
    "variants": [
@@ -5353,6 +5653,48 @@
    ]
   },
   {
+   "name": "photo-slash",
+   "category": "media",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "photo",
+    "slash",
+    "foto",
+    "tachado",
+    "image off",
+    "image not found",
+    "broken image",
+    "no image",
+    "missing image",
+    "imagen no encontrada",
+    "imagen rota",
+    "sin imagen"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "pilcrow",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "pilcrow",
+    "calderón",
+    "paragraph",
+    "paragraph mark",
+    "body text",
+    "párrafo",
+    "marca de párrafo",
+    "texto normal"
+   ],
+   "emoji": []
+  },
+  {
    "name": "play",
    "category": "media",
    "variants": [
@@ -5400,6 +5742,31 @@
     "pausa"
    ],
    "emoji": []
+  },
+  {
+   "name": "plug",
+   "category": "devices",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "plug",
+    "enchufe",
+    "connect",
+    "connector",
+    "integration",
+    "plugin",
+    "power plug",
+    "mcp",
+    "conectar",
+    "conector",
+    "integración",
+    "complemento"
+   ],
+   "emoji": [
+    "🔌"
+   ]
   },
   {
    "name": "plus",
@@ -5454,9 +5821,7 @@
     "apagar",
     "encender"
    ],
-   "emoji": [
-    "🔌"
-   ]
+   "emoji": []
   },
   {
    "name": "presentation-chart-bar",
@@ -5592,6 +5957,26 @@
    "emoji": []
   },
   {
+   "name": "quote",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "quote",
+    "cita",
+    "quotation",
+    "quotation marks",
+    "citation",
+    "blockquote",
+    "testimonial",
+    "comillas",
+    "testimonio"
+   ],
+   "emoji": []
+  },
+  {
    "name": "radio",
    "category": "others",
    "variants": [
@@ -5674,6 +6059,29 @@
    ]
   },
   {
+   "name": "robot",
+   "category": "devices",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "robot",
+    "bot",
+    "agent",
+    "ai",
+    "assistant",
+    "automation",
+    "agente",
+    "ia",
+    "asistente",
+    "automatización"
+   ],
+   "emoji": [
+    "🤖"
+   ]
+  },
+  {
    "name": "rocket-launch",
    "category": "others",
    "variants": [
@@ -5694,6 +6102,27 @@
    ],
    "emoji": [
     "🚀"
+   ]
+  },
+  {
+   "name": "save",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "save",
+    "guardar",
+    "floppy disk",
+    "diskette",
+    "store",
+    "save changes",
+    "disquete",
+    "guardar cambios"
+   ],
+   "emoji": [
+    "💾"
    ]
   },
   {
@@ -6356,6 +6785,49 @@
    ]
   },
   {
+   "name": "text-quote",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "text",
+    "quote",
+    "texto",
+    "cita",
+    "blockquote",
+    "block quote",
+    "quoted text",
+    "excerpt",
+    "bloque de cita",
+    "texto citado"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "text-type",
+   "category": "editor",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "text",
+    "type",
+    "texto",
+    "tipo",
+    "typography",
+    "text block",
+    "text tool",
+    "font",
+    "tipografía",
+    "bloque de texto",
+    "fuente"
+   ],
+   "emoji": []
+  },
+  {
    "name": "ticket",
    "category": "ecommerce",
    "variants": [
@@ -6789,6 +7261,29 @@
    "emoji": []
   },
   {
+   "name": "workflow",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "workflow",
+    "flujo de trabajo",
+    "flow",
+    "pipeline",
+    "automation",
+    "diagram",
+    "nodes",
+    "flowchart",
+    "flujo",
+    "automatización",
+    "diagrama",
+    "nodos"
+   ],
+   "emoji": []
+  },
+  {
    "name": "wrench",
    "category": "editor",
    "variants": [
@@ -7022,7 +7517,7 @@
   "🏪": "building-storefront",
   "🔋": "battery-100",
   "📶": "signal",
-  "🔌": "power",
+  "🔌": "plug",
   "➕": "plus",
   "➖": "minus",
   "➗": "divide",
@@ -7043,7 +7538,7 @@
   "📌": "map-pin",
   "🗂️": "rectangle-stack",
   "🗄️": "archive-drawer",
-  "💾": "arrow-down-tray",
+  "💾": "save",
   "🧮": "calculator",
   "⚓": "anchor",
   "🚢": "ship",
@@ -7069,6 +7564,7 @@
   "🚗": "car",
   "🚙": "car",
   "🎯": "target",
-  "📺": "tv"
+  "📺": "tv",
+  "🤖": "robot"
  }
 }

@@ -76,6 +76,7 @@ function shape(elements, m) {
     if (a.stroke && a.stroke !== "none") {
       const s = p.makeStroked({
         width: num(a["stroke-width"], STROKE),
+        precision: 4, // con 1, el valor por defecto, los círculos pequeños salen cuadrados
         cap: a["stroke-linecap"] === "butt" ? CK.StrokeCap.Butt : CK.StrokeCap.Round,
         join: a["stroke-linejoin"] === "miter" ? CK.StrokeJoin.Miter : CK.StrokeJoin.Round,
       });
