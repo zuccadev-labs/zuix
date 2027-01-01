@@ -395,3 +395,206 @@
     }
   }
 }
+
+@layer zui.actions {
+  /* ---- ArcMenu ---- Un botón fino en el borde inferior abre medio disco; `--x` y `--y` sitúan cada destino sobre un
+     círculo de radio 1 (core/arc-menu). */
+  .z-arc-menu__handle,
+  .z-arc-menu__close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: calc(var(--z-space-12) * 1.5);
+    block-size: max(28px, var(--z-touch-target));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--z-fg);
+    cursor: pointer;
+  }
+  .z-arc-menu__handle {
+    border: 1px solid var(--z-glass-border);
+    border-block-end: 0;
+    border-start-start-radius: var(--z-radius-lg);
+    border-start-end-radius: var(--z-radius-lg);
+    background: var(--z-popup-bg);
+    box-shadow: var(--z-shadow-md);
+    -webkit-backdrop-filter: blur(var(--z-popup-blur)) saturate(var(--z-glass-saturate));
+    backdrop-filter: blur(var(--z-popup-blur)) saturate(var(--z-glass-saturate));
+    transition: padding var(--z-duration-fast) var(--z-ease-standard);
+  }
+  .z-arc-menu[data-position="static"] .z-arc-menu__handle {
+    border-block-end: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-md);
+  }
+  .z-arc-menu[data-position="fixed"] .z-arc-menu__handle {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: var(--z-layer-sticky);
+    box-sizing: content-box;
+    margin-inline: auto;
+    padding-block-end: env(safe-area-inset-bottom);
+  }
+  .z-arc-menu__panel {
+    --z-arc-r: min(236px, 50vw);
+    /* Alto visible del disco: el resto queda bajo el borde de la ventana. */
+    --z-arc-h: calc(var(--z-arc-r) * 0.68 + env(safe-area-inset-bottom));
+    --z-arc-item: clamp(44px, calc(var(--z-arc-r) * 0.25), 58px);
+    --z-arc-track: calc(var(--z-arc-r) - var(--z-arc-item) * 0.5 - var(--z-space-8));
+    position: fixed;
+    inset-block: auto calc(var(--z-arc-h) - var(--z-arc-r) * 2);
+    inset-inline: 0;
+    inline-size: calc(var(--z-arc-r) * 2);
+    block-size: calc(var(--z-arc-r) * 2);
+    margin-inline: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--z-glass-border);
+    border-radius: var(--z-radius-full);
+    background: var(--z-popup-bg);
+    box-shadow: var(--z-popup-shadow);
+    color: var(--z-fg);
+    -webkit-backdrop-filter: blur(var(--z-popup-blur)) saturate(var(--z-glass-saturate));
+    backdrop-filter: blur(var(--z-popup-blur)) saturate(var(--z-glass-saturate));
+    transform-origin: 50% 50%;
+  }
+  /* Abierto, el disco es de cristal: el asa de debajo no asoma. Con `opacity` sigue pudiendo recibir el foco al cerrar. */
+  .z-arc-menu:has(> .z-arc-menu__panel:popover-open) .z-arc-menu__handle {
+    opacity: 0;
+  }
+  .z-arc-menu__close {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+  }
+  .z-arc-menu__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .z-arc-menu__spot {
+    position: absolute;
+    inset-block-end: calc(50% + var(--y) * var(--z-arc-track) - var(--z-arc-item) / 2);
+    inset-inline-start: calc(50% + var(--x) * var(--z-arc-track) - var(--z-arc-item) / 2);
+    inline-size: var(--z-arc-item);
+    block-size: var(--z-arc-item);
+  }
+  .z-arc-menu__item {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 1px solid var(--z-line);
+    border-radius: var(--z-radius-full);
+    background: var(--z-surface-solid);
+    color: var(--z-fg);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background var(--z-duration-fast) var(--z-ease-standard),
+      scale var(--z-duration-press) var(--z-ease-out);
+  }
+  .z-arc-menu__panel[data-shape="rounded"] .z-arc-menu__item {
+    border-radius: var(--z-radius-lg);
+  }
+  .z-arc-menu__spot[data-color] .z-arc-menu__item {
+    border-color: color-mix(in srgb, var(--z-arc-color) 55%, transparent);
+    background: color-mix(in srgb, var(--z-arc-color) 16%, var(--z-surface-solid));
+  }
+  .z-arc-menu__item[aria-current] {
+    border-color: transparent;
+    background: var(--z-fg);
+    color: var(--z-surface-solid);
+  }
+  .z-arc-menu__spot[data-color] .z-arc-menu__item[aria-current] {
+    border-color: var(--z-arc-color);
+    background: color-mix(in srgb, var(--z-arc-color) 34%, var(--z-surface-solid));
+    color: var(--z-fg);
+  }
+  @media (hover: hover) {
+    .z-arc-menu__item:hover:not(:disabled) {
+      scale: 1.06;
+    }
+  }
+  .z-arc-menu__item:active:not(:disabled) {
+    scale: 0.96;
+  }
+  .z-arc-menu__item:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .z-arc-menu__item:focus-visible,
+  .z-arc-menu__close:focus-visible,
+  .z-arc-menu__handle:focus-visible {
+    outline: var(--z-focus-width) solid var(--z-accent-ring);
+    outline-offset: var(--z-focus-offset);
+  }
+  .z-arc-menu__close:focus-visible {
+    outline-offset: calc(var(--z-focus-width) * -1);
+  }
+  .z-arc-menu__icon {
+    display: inline-grid;
+    place-items: center;
+  }
+  /* El nombre va siempre en el centro del disco: deshace el desplazamiento de su destino. Se ve el del actual y, al
+     señalar o enfocar otro, el de ese. */
+  .z-arc-menu__label {
+    position: absolute;
+    inset-block-start: calc(50% + var(--y) * var(--z-arc-track) - var(--z-arc-track) + var(--z-arc-item) / 2 + var(--z-space-3));
+    inset-inline-start: calc(50% - var(--x) * var(--z-arc-track) - var(--z-arc-track) / 2);
+    inline-size: var(--z-arc-track);
+    overflow: hidden;
+    color: var(--z-fg);
+    font-size: var(--z-text-body);
+    font-weight: var(--z-weight-medium);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .z-arc-menu__item[aria-current] .z-arc-menu__label,
+  .z-arc-menu__item:is(:hover, :focus-visible) .z-arc-menu__label {
+    opacity: 1;
+  }
+  .z-arc-menu__list:has(.z-arc-menu__item:is(:hover, :focus-visible)) .z-arc-menu__item:not(:hover, :focus-visible) .z-arc-menu__label {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .z-arc-menu__panel {
+      translate: 0 40%;
+      opacity: 0;
+      transition:
+        translate var(--z-duration-slow) var(--z-ease-emphasized),
+        opacity var(--z-duration-normal) var(--z-ease-standard),
+        overlay var(--z-duration-slow) allow-discrete,
+        display var(--z-duration-slow) allow-discrete;
+    }
+    .z-arc-menu__panel:popover-open {
+      translate: 0 0;
+      opacity: 1;
+    }
+    @starting-style {
+      .z-arc-menu__panel:popover-open {
+        translate: 0 40%;
+        opacity: 0;
+      }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .z-arc-menu__handle,
+    .z-arc-menu__panel {
+      background: var(--z-surface-solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .z-arc-menu__item[aria-current] {
+      border: 3px solid Highlight;
+    }
+  }
+}

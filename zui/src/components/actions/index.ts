@@ -1,3 +1,4 @@
+export { ArcMenu, type ArcMenuItem, type ArcMenuProps } from "./ArcMenu";
 export { Button, type ButtonProps } from "./Button";
 export { IconButton, type IconButtonProps } from "./IconButton";
 export { Link, type LinkProps } from "./Link";
