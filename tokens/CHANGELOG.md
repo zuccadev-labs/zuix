@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Estilos visuales: `skins.css` trae trece estilos que se eligen con `data-skin` en una pieza, una zona o toda la página
+  (`glass`, `liquid`, `flat`, `dots`, `brutal`, `soft`, `clay`, `tactile`, `terminal`, `tonal`, `swiss`, `neon` y `mica`).
+- `fonts/dots.css`, con la fuente Doto, y los tokens `--z-font-dots` y `--z-dots-off`.
+- Token `--z-stroke`: el grosor de los bordes de las piezas (1 px).
+
 ## [0.6.7] - 2026-12-30
 
 ### Corregido

@@ -1,6 +1,6 @@
 # Zui
 
-`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 276 componentes en 19 grupos. Cada
+`@zuccadev-labs/zuix-zui` es el sistema de componentes de la suite: 278 componentes en 19 grupos. Cada
 componente es un contrato de HTML y CSS que solo lee tokens, así que una marca nueva no modifica componentes
 y el mismo marcado sirve en cualquier framework. El paquete trae dos formas de darle vida: el binding de
 React y `@zuccadev-labs/zuix-zui/dom`, sin framework ([Frameworks](./06-frameworks.md)). Sin framework se puede
@@ -19,7 +19,7 @@ Relacionado: [conectar un editor visual](./12-conectar-un-editor.md), [layouts a
 
 | Grupo | Componentes |
 |---|---|
-| Acciones | Button, ButtonGroup, CopyButton, DownloadTrigger, Fab, FabMenu, IconButton, Link, SegmentedControl, SplitButton, Swap, Toggle, ToggleGroup, Toolbar |
+| Acciones | ArcMenu, Button, ButtonGroup, CopyButton, DownloadTrigger, Fab, FabMenu, IconButton, Link, SegmentedControl, SplitButton, Swap, Toggle, ToggleGroup, Toolbar |
 | Formularios | Calendar, Cascader, Checkbox, CheckboxGroup, CircularSlider, ColorArea, ColorField, ColorPicker, ColorPickerTrigger, ColorSlider, ColorSwatchPicker, Combobox, DateField, DateInput, DatePicker, DateRangePicker, DateTimePicker, DateTimeRangePicker, Editable, Field, Fieldset, FileUpload, Form, Input, InputGroup, Listbox, MaskedInput, Mentions, MonthPicker, NativeSelect, NumberInput, OTPInput, PasswordInput, QuarterPicker, Radio, RadioGroup, SearchInput, Select, ShortcutInput, Slider, Switch, TagsInput, Textarea, ThemeSwitch, TimeField, TimePicker, TimeRangePicker, TransferList, TreeSelect, WeekPicker, YearPicker |
 | Agenda | CalendarHeatmap, EventCalendar, FreeBusy, HabitCalendar, PerpetualYear, SlotPicker, TimelineView |
 | Datos | Avatar, AvatarGroup, Badge, Chip, CircularProgress, DataTable, DataView, DescriptionList, FilterBar, Item, Kbd, Meter, OverflowList, PriceBreakdown, PriceTag, Progress, RangeHistogram, Rating, ReviewCard, ReviewSummary, StatGroup, StatTile, StatusDot, SummaryList, Table, Timeline |
@@ -27,7 +27,7 @@ Relacionado: [conectar un editor visual](./12-conectar-un-editor.md), [layouts a
 | Estado | Alert, Banner, DotMatrix, EmptyState, ErrorBoundary, ErrorState, LoadingOverlay, NotificationBadge, NotificationCenter, Skeleton, Spinner, TopProgress |
 | Contenido | AspectRatio, Callout, Card, CardBanner, CardFooter, CardHeader, CardMedia, CategoryTile, CodeBlock, Divider, FeatureCard, FormatByte, FormatDate, FormatDuration, FormatNumber, Highlight, JsonTree, Marquee, OfferCard, Panel, PricingCard, PricingComparison, PricingTable, ProductCard, Prose, RelativeTime, ScrollArea, Timer |
 | Medios | AudioPlayer, CompareSlider, ImageCropper, ImageList, Masonry, QRCode, SignaturePad, Waveform |
-| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, TextEffect, Wallpaper |
+| Efectos | AttentionRing, Backdrop, BorderBeam, Confetti, Glow, ParticleRing, TextEffect, Wallpaper |
 | Capas | ActionBar, Command, CommandPalette, ConfirmDialog, ContextMenu, Drawer, HoverCard, Menu, Modal, Popconfirm, Popover, SearchView, Toast, Toggletip, Tooltip, Tour |
 | Navegación | Accordion, Affix, BackToTop, Breadcrumb, Collapsible, Menubar, NavList, Pagination, Stepper, TableOfContents, Tabs, Tree |
 | Carousel | Carousel, Gallery, Lightbox, Stories |
@@ -44,8 +44,8 @@ Cada componente declara en el contrato qué necesita para funcionar:
 
 | `behavior` | Significado | Cuántos |
 |---|---|---|
-| `none` | Solo CSS. Basta el marcado | 91 |
-| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 184 |
+| `none` | Solo CSS. Basta el marcado | 92 |
+| `dom` | Necesita `@zuccadev-labs/zuix-zui/dom`, o el binding de React | 185 |
 | `react` | Solo funciona con el binding de React. Hoy ninguno | 0 |
 
 `ErrorBoundary` es el único que solo existe en React: es un límite de errores de React, no un marcado.

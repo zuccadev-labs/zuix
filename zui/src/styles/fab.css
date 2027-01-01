@@ -474,6 +474,7 @@
     list-style: none;
   }
   .z-arc-menu__spot {
+    --z-arc-color: var(--z-fg-muted);
     position: absolute;
     inset-block-end: calc(50% + var(--y) * var(--z-arc-track) - var(--z-arc-item) / 2);
     inset-inline-start: calc(50% + var(--x) * var(--z-arc-track) - var(--z-arc-item) / 2);

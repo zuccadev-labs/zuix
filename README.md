@@ -38,7 +38,7 @@ and the framework-free mode.
 | `@zuccadev-labs/zuix` | [`suite/`](./suite/README.md) | Umbrella: installs the four below and re-exports them under subpaths | Yes |
 | `@zuccadev-labs/zuix-tokens` | [`tokens/`](./tokens/README.md) | Single source of design values. A brand is one file | Yes |
 | `@zuccadev-labs/zuix-zicon` | [`zicon/`](./zicon/README.md) | 366 icons in `outline` and `solid`, a `<z-icon>` element and a React component | Yes |
-| `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 276 accessible components that only read tokens | Yes |
+| `@zuccadev-labs/zuix-zui` | [`zui/`](./zui/README.md) | 278 accessible components that only read tokens | Yes |
 | `@zuccadev-labs/zuix-zout` | [`zout/`](./zout/README.md) | 35 layouts: shell, split panes, work tabs, grids, page layouts | Yes |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Documentation standard and Docusaurus template | No |
 | `@zuccadev-labs/zuix-editor` | [`editor/`](./editor/README.md) | Visual editor for `zuix.page` files, run with `pnpm edit:page` | No |
@@ -191,7 +191,7 @@ Code of conduct: [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md).
 
 The suite is on npm under the `@zuccadev-labs` organization
 ([`@zuccadev-labs/zuix`](https://www.npmjs.com/package/@zuccadev-labs/zuix)). The current version is
-`0.6.7`, with 276 components and 35 layouts. The `0.6` line adds one stylesheet per component, named accents and
+`0.6.7`, with 278 components and 35 layouts. The `0.6` line adds one stylesheet per component, named accents and
 fonts per brand, a command that compiles your own brand (`zuix-brand`), glass icons and a pass over security,
 accessibility and SEO. `0.6.0` changed the markup of two pieces for accessibility
 ([upgrade guide](./docs/users/17-actualizar-de-0-5-a-0-6.md)); nothing else has been removed since `0.2.0`, the

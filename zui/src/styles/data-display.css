@@ -392,7 +392,8 @@
   .z-progress-ring {
     --z-ring-size: 40px;
     --z-ring-thickness: 4px;
-    --z-ring-fill: var(--z-accent);
+    --z-ring-tone: var(--z-accent);
+    --z-ring-fill: var(--z-ring-tone);
     --z-ring-track: var(--z-surface-3);
     position: relative;
     display: inline-grid;
@@ -415,16 +416,16 @@
     --z-ring-thickness: 8px;
   }
   .z-progress-ring[data-tone="success"] {
-    --z-ring-fill: var(--z-success);
+    --z-ring-tone: var(--z-success);
   }
   .z-progress-ring[data-tone="warning"] {
-    --z-ring-fill: var(--z-warning);
+    --z-ring-tone: var(--z-warning);
   }
   .z-progress-ring[data-tone="danger"] {
-    --z-ring-fill: var(--z-danger);
+    --z-ring-tone: var(--z-danger);
   }
   .z-progress-ring[data-tone="info"] {
-    --z-ring-fill: var(--z-info);
+    --z-ring-tone: var(--z-info);
   }
   .z-progress-ring__bar {
     grid-area: 1 / 1;
@@ -539,8 +540,8 @@
   }
   /* disc: plato macizo. Por capas, de arriba abajo: eje, canto, sector hecho y plato. */
   .z-progress-ring[data-variant="disc"] {
-    --z-ring-base: color-mix(in oklab, var(--z-ring-fill) 30%, var(--z-surface-solid));
-    --z-ring-soft: color-mix(in oklab, var(--z-ring-fill) 62%, var(--z-ring-base));
+    --z-ring-base: color-mix(in oklab, var(--z-ring-tone) 30%, var(--z-surface-solid));
+    --z-ring-soft: color-mix(in oklab, var(--z-ring-tone) 73%, var(--z-surface-solid));
   }
   .z-progress-ring[data-variant="disc"] .z-progress-ring__bar {
     --z-ring-hub: radial-gradient(

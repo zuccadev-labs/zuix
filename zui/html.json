@@ -2,6 +2,33 @@
  "name": "@zuccadev-labs/zuix-zui",
  "note": "Contrato HTML: marcado que producen los componentes. Iconos como <z-icon>. `behavior`: none = solo CSS; dom = necesita @zuccadev-labs/zuix-zui/dom (layouts de zout: @zuccadev-labs/zuix-zout/dom); react = hoy solo disponible en el binding de React.",
  "components": {
+  "ArcMenu": {
+   "group": "actions",
+   "classes": [
+    "z-arc-menu",
+    "z-arc-menu__handle",
+    "z-arc-menu__panel",
+    "z-arc-menu__close",
+    "z-arc-menu__list",
+    "z-arc-menu__spot",
+    "z-arc-menu__item",
+    "z-arc-menu__icon",
+    "z-arc-menu__label"
+   ],
+   "behavior": "none",
+   "examples": [
+    {
+     "title": "Navegación",
+     "html": "<div class=\"z-arc-menu\" data-position=\"fixed\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"app-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"app-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"circle\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"app-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>",
+     "source": "manual"
+    },
+    {
+     "title": "Botones con color",
+     "html": "<div class=\"z-arc-menu\" data-position=\"static\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"create-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"create-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"rounded\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"create-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>",
+     "source": "manual"
+    }
+   ]
+  },
   "Button": {
    "group": "actions",
    "classes": [
@@ -1356,6 +1383,11 @@
      "title": "Línea y barras",
      "html": "<p>\n  Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span>\n  Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span>\n</p>",
      "source": "manual"
+    },
+    {
+     "title": "Puntos",
+     "html": "<span class=\"z-sparkline\" data-type=\"dots\" data-rows=\"9\" data-values=\"62,64,71,80,74,66,63,69,88,76,67,65,72,79,70,64\" data-color=\"5\" data-label=\"Heart rate\" data-locale=\"en-US\"></span>",
+     "source": "manual"
     }
    ]
   },
@@ -1786,6 +1818,11 @@
     {
      "title": "Tarjeta entera clicable",
      "html": "<article class=\"z-card\" data-variant=\"elevated\" data-surface=\"elevated\" data-padding=\"md\">\n  <div class=\"z-card__header\">\n    <div class=\"z-card__heading\">\n      <h3 class=\"z-card__title\">\n        <a class=\"z-card__link\" href=\"/projects/atlas\">Atlas</a>\n      </h3>\n      <p class=\"z-card__subtitle\">Design tokens rollout</p>\n    </div>\n  </div>\n  <div class=\"z-card__footer\" data-align=\"end\">\n    <button type=\"button\" class=\"z-btn z-btn--secondary\" data-size=\"sm\">Share</button>\n  </div>\n</article>",
+     "source": "generated"
+    },
+    {
+     "title": "Apilada",
+     "html": "<div class=\"z-card\" data-variant=\"elevated\" data-surface=\"elevated\" data-stacked=\"true\" data-padding=\"md\">\n  <div class=\"z-card__header\">\n    <div class=\"z-card__heading\">\n      <h3 class=\"z-card__title\">ECG</h3>\n      <p class=\"z-card__subtitle\">Last check, Feb 12, 2025</p>\n    </div>\n  </div>\n</div>",
      "source": "generated"
     }
    ]
@@ -2445,6 +2482,16 @@
      "title": "Anillo completo",
      "html": "<div class=\"z-gauge\" data-arc=\"360\" data-value=\"412\" data-max=\"512\" data-label=\"Storage used\" data-hint=\"of 512 GB\" data-size=\"sm\"></div>",
      "source": "manual"
+    },
+    {
+     "title": "Escala con nombres",
+     "html": "<div class=\"z-gauge\" data-variant=\"scale\" data-size=\"lg\" data-value=\"96\" data-label=\"Health\" data-hint=\"Works steadily\" data-zones=\"25:danger:Bad|75:warning:Medium|100:info:Great\" data-locale=\"en-US\"></div>",
+     "source": "manual"
+    },
+    {
+     "title": "Espectro",
+     "html": "<div class=\"z-gauge\" data-variant=\"spectrum\" data-size=\"lg\" data-value=\"32\" data-label=\"Temperature\" data-zones=\"35:info:Low|65:warning:Medium|100:danger:High\" data-locale=\"en-US\"></div>",
+     "source": "manual"
     }
    ]
   },
@@ -2805,6 +2852,11 @@
     {
      "title": "Ondulado (variant=\"wavy\")",
      "html": "<div class=\"z-progress-ring\" data-size=\"lg\" data-tone=\"accent\" data-state=\"loading\" data-variant=\"wavy\" style=\"--z-ring-value:72\">\n  <svg class=\"z-progress-ring__wave\" viewBox=\"0 0 100 100\" aria-hidden=\"true\" focusable=\"false\">\n    <circle class=\"z-progress-ring__rest\" cx=\"50\" cy=\"50\" r=\"40\" pathLength=\"100\"></circle>\n    <path class=\"z-progress-ring__arc\" d=\"M50.00 10.00L51.34 9.18L52.72 8.53L54.12 8.17L55.51 8.16L56.85 8.53L58.11 9.24L59.27 10.23L60.35 11.36L61.37 12.53L62.36 13.60L63.37 14.47L64.47 15.08L65.67 15.42L67.00 15.52L68.46 15.47L70.00 15.36L71.57 15.32L73.09 15.45L74.48 15.83L75.69 16.52L76.67 17.51L77.40 18.76L77.92 20.19L78.28 21.72L78.58 23.23L78.90 24.65L79.35 25.91L79.99 26.99L80.86 27.88L81.97 28.64L83.25 29.32L84.64 30.00L86.02 30.75L87.27 31.62L88.29 32.65L88.99 33.85L89.34 35.19L89.35 36.64L89.08 38.14L88.64 39.65L88.14 41.11L87.71 42.50L87.46 43.82L87.48 45.07L87.78 46.28L88.36 47.49L89.14 48.72L90.00 50.00L90.82 51.34L91.47 52.72L91.83 54.12L91.84 55.51L91.47 56.85L90.76 58.11L89.77 59.27L88.64 60.35L87.47 61.37L86.40 62.36L85.53 63.37L84.92 64.47L84.58 65.67L84.48 67.00L84.53 68.46L84.64 70.00L84.68 71.57L84.55 73.09L84.17 74.48L83.48 75.69L82.49 76.67L81.24 77.40L79.81 77.92L78.28 78.28L76.77 78.58L75.35 78.90L74.09 79.35L73.01 79.99L72.12 80.86L71.36 81.97L70.68 83.25L70.00 84.64L69.25 86.02L68.38 87.27L67.35 88.29L66.15 88.99L64.81 89.34L63.36 89.35L61.86 89.08L60.35 88.64L58.89 88.14L57.50 87.71L56.18 87.46L54.93 87.48L53.72 87.78L52.51 88.36L51.28 89.14L50.00 90.00L48.66 90.82L47.28 91.47L45.88 91.83L44.49 91.84L43.15 91.47L41.89 90.76L40.73 89.77L39.65 88.64L38.63 87.47L37.64 86.40L36.63 85.53L35.53 84.92L34.33 84.58L33.00 84.48L31.54 84.53L30.00 84.64L28.43 84.68L26.91 84.55L25.52 84.17L24.31 83.48L23.33 82.49L22.60 81.24L22.08 79.81L21.72 78.28L21.42 76.77L21.10 75.35L20.65 74.09L20.01 73.01L19.14 72.12L18.03 71.36L16.75 70.68L15.36 70.00L13.98 69.25L12.73 68.38L11.71 67.35L11.01 66.15L10.66 64.81L10.65 63.36L10.92 61.86L11.36 60.35L11.86 58.89L12.29 57.50L12.54 56.18L12.52 54.93L12.22 53.72L11.64 52.51L10.86 51.28L10.00 50.00L9.18 48.66L8.53 47.28L8.17 45.88L8.16 44.49L8.53 43.15L9.24 41.89L10.23 40.73L11.36 39.65L12.53 38.63L13.60 37.64L14.47 36.63L15.08 35.53L15.42 34.33L15.52 33.00L15.47 31.54L15.36 30.00L15.32 28.43L15.45 26.91L15.83 25.52L16.52 24.31L17.51 23.33L18.76 22.60L20.19 22.08L21.72 21.72L23.23 21.42L24.65 21.10L25.91 20.65L26.99 20.01L27.88 19.14L28.64 18.03L29.32 16.75L30.00 15.36L30.75 13.98L31.62 12.73L32.65 11.71L33.85 11.01L35.19 10.66L36.64 10.65L38.14 10.92L39.65 11.36L41.11 11.86L42.50 12.29L43.82 12.54L45.07 12.52L46.28 12.22L47.49 11.64L48.72 10.86L50.00 10.00Z\" pathLength=\"100\">\n  </path>\n</svg>\n<progress class=\"z-progress-ring__bar\" aria-label=\"Upload\" max=\"100\" value=\"72\"></progress>\n<span class=\"z-progress-ring__content\" aria-hidden=\"true\">72%</span>\n</div>",
+     "source": "generated"
+    },
+    {
+     "title": "Discos de capacidad",
+     "html": "<div style=\"display:flex;gap:24px;align-items:center\">\n  <div class=\"z-progress-ring\" data-size=\"xl\" data-tone=\"info\" data-state=\"loading\" data-variant=\"disc\" style=\"--z-ring-value:74.71\">\n    <progress class=\"z-progress-ring__bar\" aria-label=\"Work drive\" max=\"18000\" value=\"13448\" aria-valuetext=\"13,448 of 18,000 GB\"></progress>\n  </div>\n  <div class=\"z-progress-ring\" data-size=\"xl\" data-tone=\"info\" data-state=\"loading\" data-variant=\"disc\" style=\"--z-ring-value:57.78\">\n    <progress class=\"z-progress-ring__bar\" aria-label=\"Backup\" max=\"90\" value=\"52\" aria-valuetext=\"52 of 90 GB\"></progress>\n  </div>\n  <div class=\"z-progress-ring\" data-size=\"xl\" data-tone=\"info\" data-state=\"complete\" data-variant=\"disc\" data-striped=\"\" style=\"--z-ring-value:100\">\n    <progress class=\"z-progress-ring__bar\" aria-label=\"Unallocated\" max=\"100\" value=\"100\" aria-valuetext=\"1,223 GB unallocated\"></progress>\n  </div>\n</div>",
      "source": "generated"
     }
    ]
@@ -3520,6 +3572,23 @@
      "title": "Superficie",
      "html": "<div class=\"z-glow\" data-variant=\"surface\" data-tone=\"accent\">\n  <span class=\"z-glow__fill\" aria-hidden=\"true\"></span>\n  <div class=\"z-card\" data-variant=\"elevated\" data-padding=\"md\">\n    <div class=\"z-card__header\">\n      <div class=\"z-card__heading\">\n        <h3 class=\"z-card__title\">Analytics</h3>\n        <p class=\"z-card__subtitle\">Events, funnels and retention.</p>\n      </div>\n    </div>\n  </div>\n</div>",
      "source": "generated"
+    }
+   ]
+  },
+  "ParticleRing": {
+   "group": "effects",
+   "classes": [
+    "z-particle-ring",
+    "z-particle-ring__svg",
+    "z-particle-ring__layer",
+    "z-particle-ring__content"
+   ],
+   "behavior": "dom",
+   "examples": [
+    {
+     "title": "Medición en curso",
+     "html": "<div class=\"z-particle-ring\" data-tone=\"danger\" data-size=\"md\" data-active>\n  <div class=\"z-particle-ring__content\">\n    <strong style=\"font-family: var(--z-font-dots); font-size: var(--z-text-display)\">85</strong>\n    <span>bpm</span>\n  </div>\n</div>",
+     "source": "manual"
     }
    ]
   },
@@ -5764,6 +5833,11 @@
     {
      "title": "Subrayado",
      "html": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"underline\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-underline\" id=\"tab-overview-underline\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-underline\" id=\"tab-activity-underline\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-underline\" id=\"tab-settings-underline\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-underline\" aria-labelledby=\"tab-overview-underline\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-underline\" aria-labelledby=\"tab-activity-underline\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-underline\" aria-labelledby=\"tab-settings-underline\" tabindex=\"0\" hidden>Settings content.</div>\n</div>",
+     "source": "manual"
+    },
+    {
+     "title": "Carpeta",
+     "html": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"folder\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-folder\" id=\"tab-overview-folder\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-folder\" id=\"tab-activity-folder\">\n      <span class=\"z-tabs__label\">Activity</span>\n      <span class=\"z-badge\" data-tone=\"neutral\">2</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-folder\" id=\"tab-settings-folder\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-folder\" aria-labelledby=\"tab-overview-folder\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-folder\" aria-labelledby=\"tab-activity-folder\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-folder\" aria-labelledby=\"tab-settings-folder\" tabindex=\"0\" hidden>Settings content.</div>\n</div>",
      "source": "manual"
     }
    ]

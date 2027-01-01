@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Subrutas `/skins.css` (estilos visuales) y `/tokens/fonts/dots.css` (fuente del estilo de puntos).
+
 ## [0.6.7] - 2026-12-30
 
 ### Documentación
