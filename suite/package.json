@@ -169,6 +169,7 @@
       "default": "./brand.js"
     },
     "./tokens.css": "./tokens.css",
+    "./skins.css": "./skins.css",
     "./tokens.compat.css": "./tokens.compat.css",
     "./tokens/dazlabs.css": "./tokens-dazlabs.css",
     "./tokens/zutool.css": "./tokens-zutool.css",

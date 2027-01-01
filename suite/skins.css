@@ -1,0 +1,2 @@
+/* Estilos visuales (data-skin). Opcional; se importa después de tokens.css. */
+@import "@zuccadev-labs/zuix-tokens/skins.css";

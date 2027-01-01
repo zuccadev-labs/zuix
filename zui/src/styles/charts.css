@@ -289,7 +289,8 @@
   }
   .z-chart .z-chart__line {
     stroke: var(--z-chart-c);
-    stroke-width: var(--z-chart-line-width);
+    stroke-width: var(--z-mark-line, var(--z-chart-line-width));
+    stroke-dasharray: var(--z-mark-dash, none);
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -482,7 +483,7 @@
     gap: var(--z-space-1);
     min-inline-size: calc(var(--z-space-20) * 1.5);
     padding: var(--z-space-2) var(--z-space-2-5);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-solid);
     box-shadow: var(--z-shadow-md);
@@ -620,7 +621,7 @@
   .z-chart__table-wrap {
     max-block-size: calc(var(--z-chart-height) + var(--z-space-8));
     overflow: auto;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-item-radius);
     background: var(--z-reading-bg);
   }
@@ -768,7 +769,7 @@
     cursor: default;
   }
   .z-chart__swatch[data-mark="empty"] {
-    border: 1px dashed var(--z-line-strong);
+    border: var(--z-stroke) dashed var(--z-line-strong);
     background: transparent;
   }
   .z-chart__swatch[data-mark="target"] {
@@ -1094,7 +1095,7 @@
     color: var(--z-surface-solid);
   }
   .z-chart__cell[data-empty] {
-    border: 1px dashed var(--z-line-strong);
+    border: var(--z-stroke) dashed var(--z-line-strong);
     background: transparent;
   }
   .z-chart__cell:focus {
@@ -1465,7 +1466,7 @@
     }
     /* Sin colores, cada celda escribe su valor y los rangos de la bala se distinguen por trama. */
     .z-chart__cell {
-      border: 1px solid GrayText;
+      border: var(--z-stroke) solid GrayText;
     }
     .z-chart__cell .z-chart__cell-value.z-sr-only {
       position: static;
@@ -1742,7 +1743,7 @@
     display: grid;
     gap: 2px;
     padding: var(--z-space-1-5) var(--z-space-2-5);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius);
     background: var(--z-surface-solid);
     box-shadow: var(--z-shadow-md);

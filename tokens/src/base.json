@@ -150,6 +150,7 @@
     "focus-ring": "0 0 0 2px {canvas}, 0 0 0 4px {accent-ring}",
     "scrim": "rgba(0, 0, 0, 0.5)",
 
+    "stroke": "1px",
     "control-height-xs": "max(24px, {touch-target})",
     "control-height-sm": "max(28px, {touch-target})",
     "control-height-md": "max(34px, {touch-target})",

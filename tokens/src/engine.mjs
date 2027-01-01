@@ -22,11 +22,36 @@ const refsOf = (raw) => [...String(raw).matchAll(REF)].map((m) => m[1]).filter((
 const failureText = (r) => `${r.what}: ${r.ratio.toFixed(2)} (mín. ${r.min})`;
 
 /**
+ * Tokens de marca y tema que un estilo visual puede cambiar. Su valor de partida se declara además como --z-base-*, solo
+ * en :root, para que [data-skin] pueda volver a él en cualquier elemento.
+ */
+const SKIN_BASE = [
+  "canvas",
+  "canvas-gradient",
+  "surface-solid",
+  "glass-bg",
+  "glass-border",
+  "glass-highlight",
+  "glass-specular",
+  "glass-shadow",
+  "overlay",
+  "line-strong",
+  "row-hover",
+  "shadow-sm",
+  "shadow-md",
+  "shadow-lg",
+  "danger",
+  "danger-text",
+  "font-display",
+  "font-sans",
+];
+
+/**
  * Motor de marcas sobre unos datos: `base` (src/base.json), `schema` (brand.schema.json), `uses` (usos de color de las
- * hojas), `pending` (claves de contraste anotadas) y `colors` (tokens que tienen que ser un color que se pueda medir).
+ * hojas), `skins` (src/skins.json, solo para escribir y medir los estilos), `pending` (claves de contraste anotadas) y `colors` (tokens que tienen que ser un color que se pueda medir).
  * Un problema es { code, path, message, theme?, accent?, what?, ratio?, min? }.
  */
-export function createEngine({ base, schema = null, uses = { text: [], borders: [] }, pending = [], colors = [] }) {
+export function createEngine({ base, schema = null, uses = { text: [], borders: [] }, pending = [], colors = [], skins = null }) {
   const pendingKeys = new Set(pending);
   const isPending = (r) => Boolean(r.key && pendingKeys.has(r.key));
 
@@ -333,19 +358,115 @@ export function createEngine({ base, schema = null, uses = { text: [], borders: 
     return out.join("\n");
   }
 
+  /** Tokens que algún estilo cambia, con todo lo que se calcula a partir de ellos. */
+  const skinTokens = (() => {
+    if (!skins) return null;
+    const seeds = new Set(
+      [...Object.values(skins.groups), ...Object.values(skins.skins).flatMap((s) => [s.tokens, s.dark, s.light])].flatMap((t) =>
+        Object.keys(t ?? {}),
+      ),
+    );
+    const known = new Set([...Object.keys(base.scale), ...Object.keys(base.semantic), ...Object.keys(base.component), ...base.required]);
+    const shared = { ...base.scale, ...base.semantic, ...base.component };
+    const fonts = ["font-display", "font-sans"];
+    const all = new Set([...seeds, ...fonts]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const [name, raw] of Object.entries(shared))
+        if (!all.has(name) && refsOf(raw).some((ref) => all.has(ref))) {
+          all.add(name);
+          grew = true;
+        }
+    }
+    const list = [...all];
+    const perBrand = list.filter((n) => fonts.includes(n) || (known.has(n) && !(n in shared)));
+    const missing = [...perBrand, "danger-text"].filter((n) => !SKIN_BASE.includes(n));
+    if (missing.length) throw new Error(`skins.json cambia tokens de marca que no están en SKIN_BASE: ${missing.join(", ")}`);
+    return {
+      shared,
+      perBrand: SKIN_BASE,
+      formula: list.filter((n) => n in shared && !SKIN_BASE.includes(n)),
+      own: list.filter((n) => !known.has(n) && !fonts.includes(n)),
+    };
+  })();
+  const baseOf = (values) => Object.fromEntries(SKIN_BASE.filter((n) => n in values).map((n) => [`base-${n}`, values[n]]));
+
+  /** Tokens de un estilo en un tema, con sus grupos ya sumados. */
+  function skinValues(name, theme) {
+    const skin = skins.skins[name];
+    return Object.assign({}, ...(skin.use ?? []).map((g) => skins.groups[g]), skin.tokens, skin[theme]);
+  }
+
+  /** La marca con un estilo aplicado en los dos temas: sirve para medir su contraste. */
+  function skinnedBrand(brand, name) {
+    const fonts = { "font-display": brand.fonts.display ?? brand.fonts.sans, "font-sans": brand.fonts.sans };
+    const themes = Object.fromEntries(
+      THEMES.map((t) => [t, { ...brand.themes[t], ...baseOf({ ...fonts, ...brand.themes[t] }), ...skinValues(name, t) }]),
+    );
+    return { ...brand, themes };
+  }
+
+  /**
+   * Hoja de estilos visuales (`data-skin`). No depende de la marca. El primer bloque vuelve a declarar en el elemento
+   * todo lo que un estilo puede cambiar, con su valor de partida: así se recalcula lo derivado y un estilo dentro de
+   * otro empieza limpio. Después, cada estilo pone solo lo suyo. `:not(#z)` le da la especificidad que hace falta para
+   * ganar a los temas y a los acentos de una marca cuando el atributo va en :root.
+   */
+  function skinBlocks() {
+    const every = "[data-skin]:not(#z)";
+    const block = (selector, tokens) =>
+      `${selector} {\n${Object.entries(tokens)
+        .map(([k, v]) => `  --z-${k}: ${String(v).replace(REF, "var(--z-$1)")};`)
+        .join("\n")}\n}`;
+    const indent = (text) => text.replace(/^/gm, "  ");
+    const start = {
+      ...Object.fromEntries(skinTokens.perBrand.map((n) => [n, `{base-${n}}`])),
+      ...Object.fromEntries(skinTokens.formula.map((n) => [n, skinTokens.shared[n]])),
+      ...Object.fromEntries(skinTokens.own.map((n) => [n, "initial"])),
+    };
+    const out = [`/* Punto de partida: lo que un estilo puede cambiar, con el valor de la marca */`, block(every, start)];
+    for (const [name, skin] of Object.entries(skins.skins)) {
+      const dark = skinValues(name, "dark");
+      const light = skinValues(name, "light");
+      const only = new Set([...Object.keys(skin.dark ?? {}), ...Object.keys(skin.light ?? {})]);
+      const attr = `[data-skin="${name}"]:not(#z)`;
+      if (Object.keys(dark).length) out.push(`/* ${skin.label} */`, block(attr, dark));
+      if (!only.size) continue;
+      const values = Object.fromEntries([...only].map((n) => [n, light[n] ?? start[n]]));
+      const themed = (root) => [`${root}${attr}`, `${root} ${attr}`].join(",\n");
+      out.push(
+        block(themed(':root[data-theme="light"]'), values),
+        `@media (prefers-color-scheme: light) {\n${indent(block(themed(":root:not([data-theme])"), values))}\n}`,
+      );
+    }
+    // Al final: lo que la persona pide al sistema manda sobre cualquier estilo.
+    const touched = new Set([...skinTokens.perBrand, ...skinTokens.formula]);
+    for (const [query, set] of [
+      ["(prefers-contrast: more)", base.moreContrast],
+      ["(forced-colors: active)", base.forcedColors],
+    ]) {
+      const keys = Object.keys(set).filter((n) => touched.has(n));
+      const strong = [":root", ":root[data-theme]"].flatMap((r) => [`${r}${every}`, `${r} ${every}`]).join(",\n");
+      out.push(`@media ${query} {\n${indent(block(strong, Object.fromEntries(keys.map((k) => [k, set[k]]))))}\n}`);
+    }
+    return out.join("\n");
+  }
+
   function brandBlocks(brand, scope, accentRoots = [scope]) {
     const accents = resolveAccents(brand);
     const fonts = { "font-display": brand.fonts.display ?? brand.fonts.sans, "font-sans": brand.fonts.sans, "font-mono": brand.fonts.mono };
     const sel = (theme) => `${scope}[data-theme="${theme}"]`;
-    const themeBody = (t) => `  color-scheme: ${t};\n${decl({ ...base.semantic, ...brand.themes[t] }, brand)}`;
+    const themeBody = (t) =>
+      `  color-scheme: ${t};\n${decl({ ...base.semantic, ...brand.themes[t], ...baseOf({ ...base.semantic, ...brand.themes[t] }) }, brand)}`;
     // Mismos selectores que los temas, para que estas preferencias ganen a cualquiera de ellos.
     const everyTheme = [scope, sel("dark"), sel("light")].join(",\n");
-    const preference = (query, tokens) => `@media ${query} {\n${`${everyTheme} {\n${decl(tokens, brand)}\n}`.replace(/^/gm, "  ")}\n}`;
+    const preference = (query, tokens) =>
+      `@media ${query} {\n${`${everyTheme} {\n${decl({ ...tokens, ...baseOf(tokens) }, brand)}\n}`.replace(/^/gm, "  ")}\n}`;
     return [
       `/* ${brand.label ?? brand.name}: primitivos, fuentes, escala y tokens de componente */`,
       `${scope} {`,
       decl(brand.primitives, brand, "--zp-"),
-      decl(fonts, brand),
+      decl({ ...fonts, ...baseOf(fonts) }, brand),
       decl({ ...base.scale, ...(brand.scale ?? {}) }, brand),
       decl({ ...base.component, ...(brand.component ?? {}) }, brand),
       `}`,
@@ -423,6 +544,8 @@ export function createEngine({ base, schema = null, uses = { text: [], borders: 
   return {
     accentBlocks,
     brandBlocks,
+    skinBlocks,
+    skinnedBrand,
     checkBrand,
     checkContrast,
     compile,

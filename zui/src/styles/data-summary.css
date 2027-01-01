@@ -281,7 +281,7 @@
     aspect-ratio: 1;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-md);
     background: var(--z-surface-2);
   }

@@ -165,7 +165,7 @@
     margin-block-end: -1px;
     padding-block: var(--z-space-1-5);
     padding-inline: var(--z-space-3) var(--z-space-4);
-    border: 1px solid var(--z-folder-color);
+    border: var(--z-stroke) solid var(--z-folder-color);
     border-block-end: 0;
     border-start-start-radius: var(--z-radius-sm);
     border-start-end-radius: var(--z-radius-md);
@@ -205,7 +205,7 @@
     min-block-size: 0;
     padding-block: var(--z-space-3);
     padding-inline: var(--z-space-4);
-    border: 1px solid var(--z-folder-color);
+    border: var(--z-stroke) solid var(--z-folder-color);
     border-radius: var(--z-radius-lg);
     border-start-start-radius: 0;
     background: var(--z-surface-solid);
@@ -259,7 +259,7 @@
     gap: var(--z-space-1-5);
     padding-block: var(--z-space-0-5);
     padding-inline: var(--z-space-2);
-    border: 1px solid var(--z-zone-color);
+    border: var(--z-stroke) solid var(--z-zone-color);
     border-radius: var(--z-radius-xs);
     background: var(--z-surface-solid);
     color: var(--z-fg);
@@ -431,7 +431,7 @@
     gap: var(--z-space-3);
     padding-block: var(--z-space-3);
     padding-inline: var(--z-space-4);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-md);
     background: var(--z-surface-2);
     color: var(--z-fg);
@@ -640,7 +640,7 @@
   .z-diagram-legend__chip {
     padding-block: 1px;
     padding-inline: var(--z-space-1-5);
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-radius: var(--z-radius-xs);
     color: var(--z-fg-muted);
     font-family: var(--z-font-mono);
@@ -810,7 +810,7 @@
     min-inline-size: 0;
     padding-block: var(--z-space-1-5);
     padding-inline: var(--z-space-2-5);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-inline-start: 3px solid var(--z-spec-color, var(--z-line-strong));
     border-radius: var(--z-radius-sm);
     background: var(--z-surface-2);

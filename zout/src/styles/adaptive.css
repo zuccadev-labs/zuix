@@ -270,7 +270,7 @@
     display: grid;
     gap: var(--z-space-2);
     padding: var(--z-space-4);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
     color: var(--z-fg);

@@ -177,12 +177,12 @@
     color: var(--z-fg);
   }
   .z-metric[data-variant="soft"] {
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     background: var(--z-card-bg);
     box-shadow: var(--z-card-shadow);
   }
   .z-metric[data-variant="solid"] {
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     background: var(--z-accent-solid);
     color: var(--z-fg-on-accent);
   }
@@ -863,7 +863,7 @@
     max-inline-size: 18rem;
     padding: var(--z-space-1) var(--z-space-2);
     border-radius: var(--z-radius-sm);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-tooltip-bg);
     color: var(--z-fg);
     box-shadow: var(--z-shadow-md);
@@ -976,7 +976,7 @@
   }
   .z-activity__detail {
     padding: var(--z-space-2) var(--z-space-3);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-md);
     background: var(--z-surface-2);
     color: var(--z-fg);
@@ -1198,7 +1198,7 @@
     inline-size: var(--z-control-height-sm);
     block-size: var(--z-control-height-sm);
     padding: 0;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface-2);
     color: var(--z-fg-muted);
@@ -1235,7 +1235,7 @@
     display: none;
     padding: var(--z-space-1) var(--z-space-2);
     border-radius: var(--z-radius-sm);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     background: var(--z-tooltip-bg);
     color: var(--z-fg);
     font-size: var(--z-text-caption);
@@ -1377,7 +1377,7 @@
     gap: var(--z-space-3);
     min-inline-size: 0;
     padding: var(--z-space-3);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-panel-radius);
     background: var(--z-surface);
     scroll-snap-align: start;
@@ -1435,7 +1435,7 @@
     inline-size: 100%;
     block-size: var(--z-control-height-sm);
     padding-inline: var(--z-space-1-5);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1488,7 +1488,7 @@
     flex-direction: column;
     gap: var(--z-space-2);
     padding: var(--z-space-3);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-reading-bg);
     box-shadow: var(--z-shadow-sm);
@@ -1542,7 +1542,7 @@
     align-items: center;
     justify-content: center;
     min-block-size: 4rem;
-    border: 1px dashed var(--z-line-strong);
+    border: var(--z-stroke) dashed var(--z-line-strong);
     border-radius: var(--z-card-radius);
     color: var(--z-fg-subtle);
     font-size: var(--z-text-caption);
@@ -1554,7 +1554,7 @@
     align-self: flex-start;
     gap: var(--z-space-1);
     padding: var(--z-space-0-5) var(--z-space-1-5);
-    border: 1px solid color-mix(in srgb, var(--z-t) 40%, transparent);
+    border: var(--z-stroke) solid color-mix(in srgb, var(--z-t) 40%, transparent);
     border-radius: var(--z-radius-xs);
     background: var(--z-t-soft);
     color: var(--z-t-text);

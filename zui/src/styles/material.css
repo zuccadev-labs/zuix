@@ -15,7 +15,7 @@
     position: relative;
     isolation: isolate;
     background: var(--z-lg-bg, var(--z-glass-bg));
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     -webkit-backdrop-filter: blur(var(--z-lg-blur, var(--z-glass-blur))) saturate(var(--z-glass-saturate));
     backdrop-filter: blur(var(--z-lg-blur, var(--z-glass-blur))) saturate(var(--z-glass-saturate));
     box-shadow:
@@ -34,7 +34,7 @@
   /* Superficie de lectura y edición. `reading-bg` es casi opaco: el desenfoque solo suaviza el 6 % que deja pasar. */
   .z-solid {
     background: var(--z-reading-bg);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     -webkit-backdrop-filter: blur(var(--z-glass-blur));
     backdrop-filter: blur(var(--z-glass-blur));
   }

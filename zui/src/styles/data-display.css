@@ -384,7 +384,7 @@
       forced-color-adjust: none;
     }
     .z-progress__segment {
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
     }
   }
 
@@ -653,7 +653,7 @@
     gap: var(--z-space-3);
     min-width: 0;
     padding: var(--z-item-pad);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     border-radius: var(--z-item-radius);
     color: var(--z-fg);
     transition: background var(--z-duration-fast) var(--z-ease-standard);
@@ -680,7 +680,7 @@
     width: var(--z-control-height-md);
     height: var(--z-control-height-md);
     /* Concéntrico con el item: su radio menos el relleno. */
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface-2);
     color: var(--z-fg-muted);
@@ -767,7 +767,7 @@
   }
   .z-item-group[data-framed] {
     padding: var(--z-space-1);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
   }
@@ -830,7 +830,7 @@
     flex-shrink: 0;
     width: var(--z-status-size);
     height: var(--z-status-size);
-    border: 1px solid var(--z-status-color);
+    border: var(--z-stroke) solid var(--z-status-color);
     border-radius: var(--z-radius-full);
     background: var(--z-status-color);
   }
@@ -926,7 +926,7 @@
     min-inline-size: 6ch;
     block-size: var(--z-control-height-sm);
     padding-inline: var(--z-space-2);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1065,7 +1065,7 @@
     inline-size: 100%;
     block-size: var(--z-control-height-sm);
     padding-inline: var(--z-space-2);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-control-bg);
     color: var(--z-fg);

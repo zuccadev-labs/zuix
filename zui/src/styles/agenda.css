@@ -100,7 +100,7 @@
     gap: var(--z-space-1-5);
     min-block-size: var(--z-control-height-sm);
     padding-inline: var(--z-space-2-5) var(--z-space-2);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-control-radius-sm);
     background: var(--z-surface-2);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -1174,7 +1174,7 @@
     place-items: center;
     inline-size: var(--z-space-12);
     block-size: var(--z-space-12);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-surface-2);
     color: var(--z-fg-muted);
@@ -1259,7 +1259,7 @@
   .z-agenda__move-input {
     min-block-size: var(--z-control-height-md);
     padding-inline: var(--z-space-3);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius);
     background: var(--z-control-bg);
     color: var(--z-fg);
@@ -1433,7 +1433,7 @@
   @media (forced-colors: active) {
     .z-event {
       forced-color-adjust: none;
-      border: 1px solid CanvasText;
+      border: var(--z-stroke) solid CanvasText;
       background: Canvas;
       color: CanvasText;
     }

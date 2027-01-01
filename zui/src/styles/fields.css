@@ -19,9 +19,10 @@
     min-width: 0;
     min-height: var(--z-ig-height);
     padding-inline: var(--z-ig-pad);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-ig-radius);
     background: var(--z-control-bg);
+    box-shadow: var(--z-field-shadow, none);
     color: var(--z-fg);
     font-size: var(--z-text-body);
     transition:
@@ -287,7 +288,7 @@
     box-sizing: border-box;
     width: 100%;
     padding: var(--z-space-3) var(--z-space-3-5);
-    border: 1px solid var(--z-line-strong);
+    border: var(--z-stroke) solid var(--z-line-strong);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-control-bg);
     transition:
@@ -389,7 +390,7 @@
   }
   .z-fieldset[data-variant="card"] {
     padding: var(--z-space-4) var(--z-space-5) var(--z-space-5);
-    border: 1px solid var(--z-card-border);
+    border: var(--z-stroke) solid var(--z-card-border);
     border-radius: var(--z-card-radius);
     background: var(--z-card-bg);
   }
@@ -449,7 +450,7 @@
     min-width: 0;
     max-width: none;
     max-height: var(--z-listbox-max-height, 18rem);
-    border: 1px solid var(--z-control-border);
+    border: var(--z-stroke) solid var(--z-control-border);
     border-radius: var(--z-control-radius-lg);
     background: var(--z-control-bg);
     font-size: var(--z-text-body);
@@ -531,7 +532,7 @@
     max-width: 100%;
     height: calc(var(--z-input-height) - 2 * var(--z-space-1) - 2px);
     padding-inline: var(--z-space-2) var(--z-space-0-5);
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: calc(var(--z-input-radius) - var(--z-space-1));
     background: var(--z-surface-3);
     box-shadow: inset 0 1px 0 var(--z-glass-highlight);
@@ -649,7 +650,7 @@
     min-width: 0;
     min-height: var(--z-ed-height);
     padding: 0 var(--z-ed-pad);
-    border: 1px solid transparent;
+    border: var(--z-stroke) solid transparent;
     border-radius: var(--z-ed-radius);
     color: var(--z-fg);
     font: inherit;
@@ -875,7 +876,7 @@
     gap: var(--z-space-1-5);
     min-width: 0;
     padding: var(--z-space-1-5);
-    border: 1px solid var(--z-line);
+    border: var(--z-stroke) solid var(--z-line);
     border-radius: var(--z-radius-lg);
     background: var(--z-surface-2);
     color: var(--z-fg);
@@ -938,7 +939,7 @@
     width: var(--z-control-height-xs);
     height: var(--z-control-height-xs);
     padding: 0;
-    border: 1px solid var(--z-glass-border);
+    border: var(--z-stroke) solid var(--z-glass-border);
     border-radius: var(--z-radius-xs);
     background: var(--z-popup-bg);
     color: var(--z-fg);
