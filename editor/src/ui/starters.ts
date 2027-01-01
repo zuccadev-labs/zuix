@@ -225,6 +225,52 @@ const FRESH: Record<string, () => PageNode> = {
       el("Divider", { orientation: "vertical" }),
       action("Compartir", "share"),
     ]),
+  Modal: () =>
+    el("Modal", { closeLabel: "Cerrar" }, [p("Lo que se ve al abrirlo: texto, un formulario o cualquier otro bloque.")], {
+      trigger: [el("Button", {}, "Abrir")],
+      title: "Título de la ventana",
+      footer: [el("Button", {}, "Cancelar"), el("Button", { variant: "primary" }, "Aceptar")],
+    }),
+  Drawer: () =>
+    el("Drawer", { closeLabel: "Cerrar" }, [p("Lo que se ve al abrirlo: filtros, detalles o cualquier otro bloque.")], {
+      trigger: [el("Button", {}, "Abrir panel")],
+      title: "Título del panel",
+    }),
+  Popover: () =>
+    el("Popover", { label: "Más información", align: "start" }, [p("Lo que se ve al abrirlo.")], {
+      trigger: [el("Button", {}, "Más información")],
+    }),
+  Popconfirm: () =>
+    el("Popconfirm", { intent: "danger", confirmLabel: "Borrar", cancelLabel: "Cancelar" }, undefined, {
+      trigger: [el("Button", { variant: "danger" }, "Borrar")],
+      title: "¿Lo borras?",
+      description: "No se puede deshacer.",
+    }),
+  Tooltip: () => el("Tooltip", { content: "Qué hace este botón" }, [action("Compartir", "share")]),
+  HoverCard: () =>
+    el("HoverCard", { arrow: true }, [p("Lo que se asoma al pasar por el enlace.")], {
+      trigger: [el("Link", { href: "#" }, "Pasa por aquí")],
+    }),
+  Toggletip: () => el("Toggletip", { label: "Más información" }, "Escribe aquí la explicación."),
+  ContextMenu: () =>
+    el(
+      "ContextMenu",
+      {
+        label: "Acciones",
+        items: [
+          { label: "Editar", icon: "pencil" },
+          { label: "Borrar", icon: "trash", danger: true },
+        ],
+      },
+      [el("Card", {}, [p("Pulsa aquí con el botón derecho.")])],
+    ),
+  ActionBar: () =>
+    el(
+      "ActionBar",
+      { position: "inline", label: "Acciones sobre lo elegido", closeLabel: "Quitar la selección" },
+      [el("Button", { variant: "ghost", size: "sm" }, "Archivar"), el("Button", { variant: "danger", size: "sm" }, "Borrar")],
+      { count: "3 elegidos" },
+    ),
   Banner: () =>
     el("Banner", { tone: "accent", dismissible: true, dismissLabel: "Cerrar" }, "Cuenta aquí la novedad en una frase.", {
       title: "Novedad.",

@@ -5,6 +5,7 @@ import { CARD_BLOCKS } from "./cards";
 import { CORE_BLOCKS } from "./core";
 import { FORM_BLOCKS } from "./forms";
 import { NAVIGATION_BLOCKS } from "./navigation";
+import { OVERLAY_BLOCKS } from "./overlay";
 import { PAGE_BLOCKS } from "./pages";
 import { SECTION_BLOCKS } from "./sections";
 import { SHELL_BLOCKS } from "./shell";
@@ -17,6 +18,7 @@ export const BUILTIN_BLOCKS: readonly BlockSpec[] = [
   ...CORE_BLOCKS,
   ...ZUI_BLOCKS,
   ...ACTION_BLOCKS,
+  ...OVERLAY_BLOCKS,
   ...SECTION_BLOCKS,
   ...NAVIGATION_BLOCKS,
   ...CARD_BLOCKS,

@@ -589,6 +589,47 @@ export default async function ({ page, test, ok }) {
       await until("la página de antes", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: un diálogo se edita abierto en su sitio, y en la vista previa abre y cierra", async () => {
+      const modal = () => read()[0];
+      write([
+        {
+          id: "dlg",
+          type: "Modal",
+          slots: {
+            trigger: [{ id: "opener", type: "Button", children: [text("opener-t", "Open")] }],
+            title: [text("dlg-t", "Details")],
+            footer: [{ id: "done", type: "Button", children: [text("done-t", "Done")] }],
+          },
+          children: [{ id: "inside", type: "Paragraph", children: [text("inside-t", "Inside")] }],
+        },
+      ]);
+      await until("el botón", () => node("opener").isVisible());
+      ok(!(await node("inside").isVisible()), "el diálogo sale abierto sin elegirlo");
+      await node("opener").click();
+      await until("el diálogo en su sitio", () => node("inside").isVisible());
+      ok(!(await canvas().evaluate(() => Boolean(document.querySelector("dialog:modal")))), "bloquea el lienzo");
+      await editor.getByRole("button", { name: "Añadir elementos" }).click();
+      const [x, , body] = await centre(canvas().locator(".z-modal__body"));
+      await dragTo(editor.getByRole("button", { name: "Imagen", exact: true }), [x, body.y + body.height - 4]);
+      await until("la imagen dentro", () =>
+        modal()
+          .children.map((n) => n.type)
+          .join()
+          .includes("Image"),
+      );
+      await until("sigue abierto tras el cambio", () => node("inside").isVisible());
+      await editor.getByRole("button", { name: "Vista previa" }).click();
+      const view = () => editor.frames().find((f) => f.url().includes("?preview"));
+      await until("la vista previa", () => view().getByRole("button", { name: "Open" }).isVisible());
+      await view().getByRole("button", { name: "Open" }).click();
+      await until("el diálogo de verdad", () => view().getByRole("dialog", { name: "Details" }).isVisible());
+      await view().getByRole("button", { name: "Done" }).click();
+      await until("cerrado desde el pie", async () => !(await view().getByRole("dialog").isVisible()));
+      await editor.getByRole("button", { name: "Volver a editar" }).click();
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);
