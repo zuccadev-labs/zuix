@@ -29,7 +29,7 @@
     gap: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--z-tracking-tight);
     line-height: var(--z-leading-tight);
@@ -112,7 +112,7 @@
   }
   .z-analog-clock__numeral {
     fill: var(--z-fg);
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     /* Unidades del lienzo de 100: crece con la esfera. */
     font-size: var(--z-text-caption);
     font-weight: var(--z-weight-semibold);
@@ -253,7 +253,7 @@
     color: var(--z-info);
   }
   .z-world-clock__time {
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-title);
     font-weight: var(--z-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -321,7 +321,7 @@
     display: inline-flex;
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--z-tracking-tight);
     line-height: var(--z-leading-tight);

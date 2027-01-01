@@ -79,7 +79,7 @@
   }
   .z-agenda__title {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-semibold);
     letter-spacing: var(--z-tracking-snug);
@@ -1033,7 +1033,7 @@
   .z-agendalist__num {
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     letter-spacing: var(--z-tracking-tight);
     line-height: 1;
   }

@@ -608,7 +608,7 @@
   }
   .z-chart__center b {
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     letter-spacing: var(--z-tracking-tight);
     line-height: var(--z-leading-tight);
   }
@@ -893,7 +893,9 @@
     fill: var(--z-chart-c);
     fill-opacity: calc(var(--z-chart-area-opacity) * 1.25);
     stroke: var(--z-chart-c);
-    stroke-width: var(--z-chart-line-width);
+    stroke-width: var(--z-mark-line, var(--z-chart-line-width));
+    stroke-dasharray: var(--z-mark-dash, none);
+    stroke-linecap: round;
     stroke-linejoin: round;
   }
   .z-chart[data-patterns] .z-chart__radar {
@@ -999,7 +1001,7 @@
     display: grid;
     place-items: center;
     block-size: var(--z-space-7);
-    border-radius: calc(var(--z-radius-xs) / 2);
+    border-radius: var(--z-mark-cell-radius, calc(var(--z-radius-xs) / 2));
     background: var(--z-heatmap-0);
     color: var(--z-fg);
     font-size: var(--z-text-caption);

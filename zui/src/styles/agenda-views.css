@@ -274,7 +274,7 @@
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-lg);
-    font-weight: var(--z-weight-bold);
+    font-weight: var(--z-figure-weight, var(--z-weight-bold));
     letter-spacing: var(--z-tracking-tight);
     line-height: 1;
   }
@@ -1435,7 +1435,7 @@
   .z-heatmap__stats dd {
     margin: 0;
     font-size: var(--z-text-heading);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
   }
   .z-heatmap__legend {
     display: inline-flex;
@@ -1543,7 +1543,7 @@
   .z-habit__count {
     font-family: var(--z-font-display);
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-bold);
+    font-weight: var(--z-figure-weight, var(--z-weight-bold));
     letter-spacing: var(--z-tracking-tight);
     line-height: 1.1;
   }

@@ -9,6 +9,7 @@ import { activeElement, focusQuiet } from "../core/focus";
 import { notePress, pressedOnBackdrop } from "../core/layers";
 import { anchorWithCss, settleAnchoring } from "../core/anchor";
 import { place, type Box, type Placement } from "../core/place";
+import { inheritSkin } from "../core/skin";
 import { lockScroll } from "../core/scroll-lock";
 import { useMergedRef } from "../refs";
 import { useIsoLayoutEffect, useLatest } from "./hooks";
@@ -65,6 +66,7 @@ interface Anchoring {
 /** Coloca `el` junto a su ancla y lo recoloca cuando la página se desplaza o algo cambia de tamaño. Devuelve la limpieza. */
 function anchorTo(el: HTMLElement, latest: RefObject<Anchoring>, watch?: RefObject<Element | null>): () => void {
   const anchorEl = latest.current.anchorElement?.();
+  inheritSkin(el, anchorEl ?? watch?.current);
   let css = anchorEl ? anchorWithCss(el, anchorEl, latest.current.placement, latest.current.gap) : null;
   const position = () => {
     // Con CSS anchor positioning el navegador ya la coloca: solo se mide el lado y la flecha. Si el motor la dejó

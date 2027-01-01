@@ -5,6 +5,7 @@ import { useRef, type ComponentProps, type KeyboardEvent, type MouseEvent, type 
 import { createPortal } from "react-dom";
 import { activeElement, focusQuiet, trapTab } from "../core/focus";
 import { notePress, pressedOnBackdrop } from "../core/layers";
+import { inheritSkin } from "../core/skin";
 import { lockScroll } from "../core/scroll-lock";
 import { useMergedRef } from "../refs";
 import { useIsoLayoutEffect, useLatest, useLayer, usePresence } from "./hooks";
@@ -59,6 +60,7 @@ export const DialogSurface = withRef(function DialogSurface({
     const dialog = node.current;
     if (!present || !dialog) return;
     const previous = activeElement();
+    inheritSkin(dialog, trigger?.current ?? previous);
     if (!dialog.open) dialog.showModal();
     focusQuiet(latest.current.initialFocus?.(dialog));
     const unlock = lockScroll();
