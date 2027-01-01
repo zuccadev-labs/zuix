@@ -54,8 +54,9 @@ Cada bloque trae:
 | `a11y` | Reglas: un `IconButton` exige `label`, una imagen exige `alt`, un título exige texto |
 | `adaptive` | Variantes por clase de tamaño y, en un layout adaptativo, sus plantillas por defecto |
 
-Hoy son 355 bloques: 180 se serializan desde sus props (los del conector, los de contenido de zui, los layouts de
-zout y las fichas de datos), 157 por preset y 18 solo en React. `pnpm check` genera el catálogo y comprueba que cada
+Hoy son 356 bloques: 341 se serializan desde sus props y sus huecos, 6 por preset y 9 solo en React. Por preset quedan los
+que solo se abren desde código (`ConfirmDialog`, `Toast`, `Tour`), los que solo funcionan dentro de otro que ya los pinta
+(`NodeControls`, `NodeMinimap`) y `AdaptiveTabs`, que cambia de forma con React. `pnpm check` genera el catálogo y comprueba que cada
 ejemplo de un bloque `template` que se puede expresar como documento da exactamente el marcado de `html.json`.
 
 ### Fichas de datos
@@ -79,7 +80,7 @@ las mismas props que su componente de React. El nodo lleva los datos y zuix pint
 El marcado lleva la ficha en `data-z-props`, y el modo DOM la lee de ahí al montar la pieza. Los manejadores de eventos y los
 nodos de React no caben en un documento: escucha los eventos `z:*` o usa `toReact` con tus componentes.
 
-Pintar las fichas pesa: `toHTML`, `toDOM` y `toReact` ocupan unos 190 KB comprimidos en el navegador. Genera el HTML en el
+Pintar las fichas pesa: `toHTML`, `toDOM` y `toReact` ocupan unos 300 KB comprimidos en el navegador. Genera el HTML en el
 servidor o en la compilación, o llama a `toReact` desde un Server Component. Si lo necesitas en el cliente, cárgalo con
 `import()`.
 
@@ -161,8 +162,41 @@ Un control va dentro de un `Field`, que le da la etiqueta, la ayuda, el error y 
 - El botón que envía lleva `type: "submit"`. Sin él, no hace nada.
 - `RadioGroup` lleva un `Radio` por opción, con su `value`.
 
+- Casillas en grupo, fechas, horas, selectores con búsqueda, etiquetas y archivos van igual: un control dentro de su `Field`.
+
 Algunos ejemplos no se escriben con bloques: un menú con submenús, un `Select` múltiple. Si una página
 antigua los usa con `"preset"`, salen con el marcado que tenían.
+
+### Lo que se abre
+
+Un diálogo, un cajón, un panel o una paleta llevan su botón en el hueco `trigger` y su contenido dentro. zuix enlaza los dos:
+
+```json
+{
+  "id": "terms",
+  "type": "Modal",
+  "slots": {
+    "trigger": [
+      { "id": "open", "type": "Button", "children": [{ "id": "open-text", "type": "#text", "text": "Read the terms" }] }
+    ],
+    "title": [{ "id": "terms-title", "type": "#text", "text": "Terms of service" }]
+  },
+  "children": [
+    { "id": "terms-body", "type": "Paragraph", "children": [{ "id": "terms-text", "type": "#text", "text": "…" }] }
+  ]
+}
+```
+
+- Valen igual `Drawer`, `Popover`, `HoverCard`, `Popconfirm`, `Lightbox`, `CommandPalette` y `FloatingPanel`.
+  `SearchView` trae su propio botón.
+- No escribas en el botón los atributos que lo abren.
+- Lo que solo tiene sentido si lo abre la aplicación (`ConfirmDialog`, `Toast`, `Tour`) se llama desde código.
+
+### Lo que decide la aplicación
+
+Una página no lleva funciones. Un bloque que en React las recibe (`DataTable`, `Carousel`, `Command`, `TabStrip`,
+`PaneLayout`, `ProfileEditor`…) sale como marcado también en `toReact`, y lo mueve `zui/dom`. Lo que la persona elija o
+guarde llega en los eventos `z:*`.
 
 ### Layouts
 
@@ -458,8 +492,8 @@ permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
 - **Comprobar sin abrirlo.** `node editor/dist/cli.mjs check home.json` valida la página, por ejemplo en CI, y
   `node editor/dist/cli.mjs blocks` lista los bloques.
 - **Lo que no hace.** No edita componentes `.tsx` existentes ni admite píxeles o CSS sueltos: los valores son los de los
-  tokens. El contenido de un gráfico, un reloj o un tablero se cambia en el panel; los bloques de preset
-  (`Modal`, `Calendar`…) se colocan, pero su contenido no se edita.
+  tokens. El contenido de un gráfico, un reloj o un tablero se cambia en el panel; los seis bloques de preset
+  (`Toast`, `Tour`…) se colocan, pero su contenido no se edita.
 
 ## Escribir un adaptador
 

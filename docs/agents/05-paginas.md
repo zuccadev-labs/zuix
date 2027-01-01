@@ -12,11 +12,12 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
 3. **Conserva los `id`.** Cada nodo lleva uno único. Cambiarlos rompe la selección y el deshacer de quien edita.
 4. **El texto es un nodo `#text`**, nunca una cadena suelta en `children`.
 5. **`style` solo admite nombres de token** (`"padding": "space-4"`). Ni `className`, ni CSS, ni medidas.
-6. **Mira `html` en `blocks <Tipo>`.** Con `preset` (`Modal`, `Calendar`, `ButtonGroup` y otros) el bloque se pone con `preset`
+6. **Mira `html` en `blocks <Tipo>`.** Con `preset` (`Toast`, `Tour`, `ConfirmDialog` y tres más) el bloque se pone con `preset`
    y el id de uno de sus presets, sin props ni hijos. Con `template` lleva sus props: para un gráfico, un reloj o un tablero,
    copia las props de uno de sus presets y cambia los datos. No escribas `data-z-props`: lo pone zuix.
    En `Tabs` y `Accordion` cada sección es un hijo (`TabPanel` con su nombre en `slots.label`, `AccordionItem` con su título en
    `slots.title`) y dentro van los bloques que quieras. `"open": true` marca la que empieza abierta.
+   Lo que se abre (`Modal`, `Drawer`, `Popover`, `CommandPalette`…) lleva su botón en `slots.trigger` y el contenido dentro.
    `Stepper` lleva igual un `StepperStep` por paso. En un formulario, cada control va dentro de un `Field` con su etiqueta en
    `slots.label`; lo obligatorio y el error se escriben en el `Field`, y el botón que envía lleva `"type": "submit"`.
    Un layout (`Shell`, `Navbar`, `DocsLayout`…) lleva el contenido en `children` y cada zona en su hueco de `slots`. En un
@@ -78,7 +79,15 @@ imprime la dirección; solo se abre desde el mismo equipo.
               "type": "CardHeader",
               "slots": { "title": [{ "id": "plan-t", "type": "#text", "text": "Team plan" }] }
             },
-            { "id": "actions", "type": "ButtonGroup", "preset": "unido" }
+            {
+              "id": "actions",
+              "type": "ButtonGroup",
+              "props": { "label": "Plan" },
+              "children": [
+                { "id": "change", "type": "Button", "children": [{ "id": "change-t", "type": "#text", "text": "Change plan" }] },
+                { "id": "cancel", "type": "Button", "children": [{ "id": "cancel-t", "type": "#text", "text": "Cancel" }] }
+              ]
+            }
           ]
         }
       ]

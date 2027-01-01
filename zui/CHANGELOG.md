@@ -17,7 +17,7 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - Conector de editores: 81 bloques pasan de `preset` a `template` y se describen con las props de su componente: gráficos,
   medidores, relojes, calendarios, chat, asistente, código, tableros y selectores. Sus props traen su JSON Schema, también el
   de las listas. Las páginas guardadas con `preset` siguen valiendo. Nuevas funciones `detachPreset` y `presetProps`.
-  A cambio, `toHTML` y `toReact` pesan más: unos 190 KB comprimidos si se cargan en el navegador.
+  A cambio, `toHTML` y `toReact` pesan más: unos 300 KB comprimidos si se cargan en el navegador.
 - Conector de editores: `Tabs`, `Accordion` y `Collapsible` llevan bloques dentro de cada sección. `TabPanel` se puede poner en
   una página y hay un bloque nuevo, `AccordionItem`. Las páginas guardadas con `preset` siguen valiendo. En el lienzo, elegir un
   bloque abre la sección en la que está. Nuevos `nodeIdAt` y, para bloques propios, `items` y `parent` en `RenderContext`.
@@ -30,6 +30,20 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
   de panel de control, ajustes, documentación, acceso, perfil, correo, tablero y chat, y las barras de navegación pasan a
   `template`. Bloque nuevo, `ShellToggle`: el botón que abre y cierra un panel del `Shell`. Las páginas guardadas con `preset`
   siguen valiendo.
+- Conector de editores: casi todo lo que quedaba por `preset` pasa a `template`, con sus props y sus huecos. Son 161 bloques:
+  - Acciones y paneles que se abren: `ButtonGroup`, `ToggleGroup`, `SplitButton`, `FabMenu`, `Modal`, `Drawer`, `Popover`,
+    `HoverCard`, `Popconfirm`, `Toggletip`… El botón va en el hueco `trigger` y el contenido, dentro.
+  - Formularios y fechas: `CheckboxGroup`, `Slider`, `NumberInput`, `Combobox`, `TagsInput`, `FileUpload`, `Calendar` y la familia
+    de fechas y horas.
+  - Datos, panel de control, contenido, avisos y chat: `DataTable`, `DataView`, `DashboardGrid`, `MetricCard`, `Timeline`,
+    `CodeBlock`, `Skeleton`, `MessageBubble`, `EventCalendar`…
+  - Personas, efectos, multimedia, órdenes y diagramas: `UserCard`, `ProfileHeader`, `SettingsSection`, `Backdrop`, `Carousel`,
+    `Gallery`, `Menubar`, `Tree`, `Command`, `CommandPalette`, `SearchView`, `NodeCanvas`, `PortPanel`, `StoragePool`…
+  - Layouts de zout: `AdaptiveSwitch`, `AdaptiveTable`, `AdaptiveToolbar`, `FloatingPanel`, `PaneLayout`, `ResizeHandle` y
+    `TabStrip`. Bloque nuevo, `PaneLayoutPane`.
+
+  Las páginas guardadas con `preset` siguen valiendo. Por preset quedan seis: `ConfirmDialog`, `Toast`, `Tour`, `AdaptiveTabs`,
+  `NodeControls` y `NodeMinimap`.
 - Conector de editores: `Button` admite `type` y las variantes `tonal` y `glass`; `Card`, `surface`, `tone` y `glow`. Para bloques
   propios, `toProps`, `markup`, `required` y `withAttrs`.
 - Modo DOM: `setAccordionOpen(section, open)` abre o cierra una sección de un acordeón.
@@ -41,6 +55,8 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 - `renderToDOM` y `toDOM` crean los SVG en su espacio de nombres.
 - `toReact` con tus componentes filtra las direcciones de cada prop: `javascript:` y `vbscript:` no llegan al componente.
 - `toReact` escribe bien los estilos sin unidad, como `flex-grow`: salían en píxeles.
+- `toReact` escribe `inert` y los huecos de solo texto como los espera el componente.
+- Modo DOM: `EventCalendar` usa los textos del idioma de la página (`lang`) y no siempre los de inglés.
 - `ImageCropper` filtra la dirección de la imagen como los demás componentes: `javascript:` y otros esquemas no llegan a `src`.
 - Modo DOM: `PromptInput` se monta con su propia pieza y no con la de `Composer`.
 
