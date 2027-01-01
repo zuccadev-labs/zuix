@@ -5,14 +5,14 @@ edits the same file, and each side sees the other's changes as they are saved. P
 
 ```
 pnpm install
-pnpm edit:page ../my-app/pages/home.json --css ../my-app/brand.css --public ../my-app/public
+pnpm edit:page ../my-app/pages/home.json --brand ../my-app/acme.brand.json --public ../my-app/public
 ```
 
 It prints a local address to open in the browser. A page that does not exist yet is created on the first change.
 
 | Command | What it does |
 |---|---|
-| `zuix-editor <page.json> [--css <sheet.css>]… [--public <folder>] [--port <n>]` | Opens the editor. `--css` adds your brand sheet to the page; `--public` lets you pick the images in that folder |
+| `zuix-editor <page.json> [--css <sheet.css>]… [--public <folder>] [--brand <brand.json>] [--port <n>]` | Opens the editor. `--css` adds a sheet of yours to the page; `--brand` opens your brand file to edit it; `--public` lets you pick the images in that folder |
 | `zuix-editor check <page.json> [--json]` | Validates the page. Exits with 1 if it has errors |
 | `zuix-editor blocks [Type]` | Lists the blocks, or prints one as JSON: props, slots, nesting rules and presets |
 | `zuix-editor templates [id]` | Lists the ready-made sections, or prints one as a JSON node |
@@ -50,6 +50,20 @@ After the first `pnpm edit:page`, the command is `node <this repository>/editor/
 If the person changed the page while you were writing, the editor asks them which version to keep, so read the file again
 right before each edit. If the file is broken, the editor keeps showing the last valid version until you fix it.
 
+## Your brand
+
+With `--brand`, the **Brand** panel edits the same JSON file that `zuix-brand` reads, and the page shows every change as it
+will look. If the file does not exist, it is created on the first change, starting from a built-in brand you choose.
+
+- **Palette**: changing a color changes everything that uses it. Picking a palette color for a token writes a reference to it.
+- **Colors, fonts, corners and sizes**, and a search over every other token. Colors are set per theme, and the page shows the
+  theme you are editing.
+- **Contrast** is measured in both themes as you go. The file is saved even if something is too faint, so you can finish later.
+- Undo and redo act on the brand while its panel is open.
+
+To get the stylesheet for your app, run [`zuix-brand`](../docs/users/19-marca-propia.md) on the file. It writes nothing until
+the contrast is right.
+
 ## Images
 
 With `--public`, the editor lists the images in that folder and writes their path from the site root (`/img/photo.jpg`), the
@@ -68,10 +82,10 @@ same one they will have once published. Hidden files and symbolic links are skip
 - Dragging needs a mouse; the click, the menu and Structure do the same without dragging.
 - Interactive blocks that ship as a ready-made example (`Tabs`, `Modal`…) can be placed, styled and swapped for another
   example, but their content is not editable.
-- Brand values are changed in their own file.
+- The Brand panel does not add palette colors, named accents or font files: write those in the brand file.
 - Relative `url()` in a `--css` sheet are not served.
 
 ## Security
 
-The server listens on `127.0.0.1` only, rejects any other host name, and writes only that one file and only for its own
+The server listens on `127.0.0.1` only, rejects any other host name, and writes only the page and brand files you opened, and only for its own
 page. The page is drawn in a sandboxed iframe with no access to the editor or the file.

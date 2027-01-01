@@ -5,6 +5,7 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   createDocument,
   type ElementNode,
@@ -14,6 +15,20 @@ import {
   withNewIds,
 } from "../../zui/src/editor/index.ts";
 import { readPage, savePage } from "../../editor/src/page-file.ts";
+import { readBrand, saveBrand } from "../../editor/src/brand-file.ts";
+import {
+  brandProblems,
+  brandSheet,
+  colorValue,
+  isChanged,
+  problemLines,
+  resetToken,
+  setToken,
+  sourceOf,
+  specOf,
+  startFrom,
+} from "../../editor/src/ui/brand.ts";
+import { compileBrand } from "../../tokens/src/brand.mjs";
 import { serve } from "../../editor/src/server.ts";
 import {
   type Box,
@@ -82,6 +97,91 @@ describe("archivo de la página", () => {
     assert.match(readPage(file).error ?? "", /Nope/);
     writeFileSync(file, JSON.stringify([{ type: "Heading", props: { level: 1 }, children: ["Hi"] }]));
     assert.equal(readPage(file).document?.body[0]?.type, "Heading");
+  });
+});
+
+describe("marca del proyecto", () => {
+  const spec = (name: string) => specOf.get(name) as NonNullable<ReturnType<typeof specOf.get>>;
+  const start = () => readBrand(join(dir, "Mi Tienda.brand.json")).document as NonNullable<ReturnType<typeof readBrand>["document"]>;
+
+  it("un archivo que no existe parte de la marca por defecto, con su nombre; no pisa lo de otro", () => {
+    const file = join(dir, "acme.brand.json");
+    const { hash, document } = readBrand(file);
+    assert.deepEqual([hash, document?.name, start().name], ["", "acme", "mi-tienda"]);
+    assert.ok(document && saveBrand(file, document, "").ok);
+    assert.equal(readBrand(file).document?.name, "acme");
+    assert.equal((saveBrand(file, document, "") as { reason: string }).reason, "conflict");
+  });
+
+  it("un archivo mal formado no se abre ni se guarda; un contraste bajo, sí", () => {
+    const file = join(dir, "rota.brand.json");
+    writeFileSync(file, '{ "name": "rota" }');
+    assert.ok(readBrand(file).document === null && readBrand(file).error);
+    const broken = { ...start(), themes: { dark: {}, light: {} } };
+    assert.equal((saveBrand(join(dir, "x.json"), broken, "") as { reason: string }).reason, "invalid");
+    const dim = setToken(start(), "fg", "#333333", "dark");
+    assert.ok("brand" in dim && brandProblems(dim.brand).some((p) => p.code === "contrast"));
+    const lines = "brand" in dim ? problemLines(brandProblems(dim.brand)) : [];
+    assert.equal(lines.filter((l) => l.startsWith("Tema oscuro: fg sobre")).length, 1, lines.join("\n"));
+    assert.ok("brand" in dim && saveBrand(join(dir, "dim.json"), dim.brand, "").ok);
+  });
+
+  it("la hoja del lienzo es la de zuix-brand", () => {
+    const rules = (css: string) =>
+      css.replace(/\/\*[^*]*\*\//g, "").replaceAll(/:root(:not\(\[data-brand\]\)|\[data-brand(="[^"]*")?\])/g, ":root");
+    const brand = start();
+    assert.equal(rules(brandSheet(brand)).trim(), rules(compileBrand(brand).css ?? "").trim());
+  });
+
+  it("volver atrás deja un token como estaba: con su valor o sin él", () => {
+    const base = start();
+    for (const [name, value] of [
+      ["accent", "#123456"],
+      ["button-radius", "2px"],
+      ["radius-md", "4px"],
+      ["font-sans", "Georgia, serif"],
+    ] as const) {
+      const next = setToken(base, name, value, "light");
+      assert.ok("brand" in next, name);
+      assert.ok(isChanged(next.brand, base, spec(name), "light"), name);
+      assert.deepEqual(resetToken(next.brand, base, spec(name), "light"), base, name);
+    }
+    assert.ok("problem" in setToken(base, "button-radius", "2", "dark"), "una medida sin unidad no vale");
+  });
+
+  it("un color de la paleta se escribe como referencia", () => {
+    const brand = start();
+    assert.equal(colorValue(brand, "#e74327"), "{p.red-500}");
+    assert.equal(colorValue(brand, "#e74328"), "#e74328");
+    assert.deepEqual(
+      [sourceOf("{p.red-500}"), sourceOf("color-mix(in srgb, {fg} 5%, transparent)"), sourceOf("#fff")],
+      ["red-500", "calculado", undefined],
+    );
+    assert.equal(startFrom(brand, "zenith").name, brand.name);
+  });
+
+  it("se sirve con sus fuentes y solo se escribe desde su origen", async (t) => {
+    const root = mkdtempSync(join(tmpdir(), "zuix-marca-"));
+    const fonts = fileURLToPath(new URL("../../tokens/dist/fonts", import.meta.url));
+    const app = await serve({ file: join(root, "p.json"), assets: root, brand: join(root, "acme.json"), fonts });
+    // También si algo falla: con el servidor abierto, el proceso de pruebas no terminaría nunca.
+    t.after(async () => {
+      await app.close();
+      rmSync(root, { recursive: true, force: true });
+    });
+    const {
+      document,
+      hash,
+      fonts: sheet,
+    } = (await (await fetch(`${app.url}api/brand`)).json()) as Record<string, never> & { fonts: { css: string } };
+    const url = /url\("\.\/(fonts\/[^"]+)"\)/.exec(sheet.css)?.[1];
+    assert.equal((await fetch(`${app.url}${url}`)).headers.get("content-type"), "font/woff2");
+    assert.equal((await fetch(`${app.url}fonts/licenses/dm-sans.txt`)).status, 404);
+    const put = (origin: string) =>
+      fetch(`${app.url}api/brand`, { method: "PUT", headers: { origin }, body: JSON.stringify({ document, base: hash }) });
+    assert.equal((await put("https://example.com")).status, 403);
+    assert.equal((await put(app.url.slice(0, -1))).status, 200);
+    assert.equal((await put(app.url.slice(0, -1))).status, 409);
   });
 });
 

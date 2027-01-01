@@ -2,14 +2,14 @@
 // se guarda cómo quedó la página en cada uno, para saber cuándo parar al volver a él.
 import type { PageDocument } from "@zuccadev-labs/zuix-zui/editor";
 
-export interface Step {
+export interface Step<D = PageDocument> {
   label: string;
   key?: string;
   at: number;
-  document: PageDocument;
+  document: D;
 }
-export interface Timeline {
-  steps: Step[];
+export interface Timeline<D = PageDocument> {
+  steps: Step<D>[];
   /** El paso en el que está la página. */
   index: number;
 }
@@ -20,13 +20,13 @@ const MERGE = 1200;
 const LIMIT = 100;
 
 export const same = (a: PageDocument, b: PageDocument) => a === b || JSON.stringify(a.body) === JSON.stringify(b.body);
-export const opened = (document: PageDocument, now = Date.now()): Timeline => ({
+export const opened = <D>(document: D, now = Date.now()): Timeline<D> => ({
   steps: [{ label: "Página abierta", at: now, document }],
   index: 0,
 });
 
 /** Añade un cambio: quita lo rehacible y se funde con el anterior si sigue en lo mismo. */
-export function record(t: Timeline, step: Omit<Step, "at">, now = Date.now()): Timeline {
+export function record<D>(t: Timeline<D>, step: Omit<Step<D>, "at">, now = Date.now()): Timeline<D> {
   const steps = t.steps.slice(0, t.index + 1);
   const last = steps.at(-1);
   if (last && step.key && last.key === step.key && now - last.at <= MERGE) steps.pop();

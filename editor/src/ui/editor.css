@@ -107,6 +107,8 @@ body {
   border-radius: 0;
   background: var(--z-surface-solid);
   box-shadow: none;
+  /* Con el fondo opaco no desenfoca nada, y Chromium deja restos al cerrar lo que se abre encima. */
+  backdrop-filter: none;
 }
 .ze-shell .z-shell__side {
   border-inline-end: 1px solid var(--z-line);
@@ -550,6 +552,43 @@ body {
   border-radius: var(--z-radius-xs);
   background: none;
   cursor: pointer;
+}
+
+/* ── Marca: un token por fila ── */
+.ze-tokens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--z-space-2);
+}
+.ze-token {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  min-block-size: var(--z-space-8);
+  font-size: var(--z-text-small);
+}
+.ze-token__name {
+  flex: 1;
+  min-inline-size: 0;
+  line-height: var(--z-leading-snug);
+  overflow-wrap: anywhere;
+}
+.ze-token small {
+  display: block;
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-caption);
+}
+.ze-token > :is(.z-colortrigger, .ze-token__value) {
+  flex: none;
+  inline-size: 176px;
+}
+.ze-token__value small {
+  margin-block-start: var(--z-space-1);
+  color: var(--z-danger-text);
+}
+.ze-problems {
+  margin: 0 0 var(--z-space-2);
+  padding-inline-start: var(--z-space-4);
 }
 
 /* ── Historial, avisos y atajos ── */

@@ -29,6 +29,8 @@ export interface Engine {
   expandToken(name: string, brand: Brand, theme: Theme): string | null;
   /** Lanza si un token que la medida necesita no es un color. Los resultados se guardan por objeto: pasa una copia. */
   checkContrast(brand: Brand): { checked: number; rows: EngineRow[]; failures: EngineRow[]; pending: EngineRow[] };
+  /** Hoja de una marca en `root`, sin comprobarla; los acentos con nombre, en cada una de `roots`. Lanza si un valor no se puede leer. */
+  brandBlocks(brand: Brand, root: string, roots: string[]): string;
   resolveAccents(brand: Brand): { accents: { name: string }[]; problems: BrandProblem[] };
 }
 

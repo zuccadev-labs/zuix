@@ -13,7 +13,7 @@ zuix es una suite de UI con un solo estándar:
 | `@zuccadev-labs/zuix-zout` | `zout/` | Layouts y ventanas dinámicas |
 | `@zuccadev-labs/zuix` | `suite/` | Paraguas: reexporta los cuatro anteriores bajo subrutas |
 | `@zuccadev-labs/zuix-zudocs` | `zudocs/` | Estándar de documentación y plantilla Docusaurus. Privado |
-| `@zuccadev-labs/zuix-editor` | `editor/` | Editor visual de páginas `zuix.page`: `pnpm edit:page <página.json>`. Privado, con su propia versión |
+| `@zuccadev-labs/zuix-editor` | `editor/` | Editor visual de páginas `zuix.page`: `pnpm edit:page <página.json> [--brand <marca.json>]`. Privado, con su propia versión |
 
 Guías por paquete: `zui/AGENTS.md` y `zicon/AGENTS.md`. Guía general: `docs/agents/README.md`. Para editar una página
 `zuix.page`, `docs/agents/05-paginas.md`.

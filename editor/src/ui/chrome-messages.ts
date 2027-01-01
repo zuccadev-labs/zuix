@@ -31,7 +31,20 @@ export type ToCanvas =
   | { t: "place" }
   /** Lleva la página hasta ese bloque. */
   | { t: "reveal"; id: string }
-  | { t: "show"; document: PageDocument };
+  /** La hoja de la marca del proyecto. */
+  | { t: "brand"; css: string }
+  | { t: "show"; document: PageDocument; brand: string };
+
+/** Pone o cambia la hoja de la marca del proyecto, detrás de las demás. */
+export function showBrand(css: string) {
+  let style = document.getElementById("ze-brand");
+  if (!style) {
+    style = document.createElement("style");
+    style.id = "ze-brand";
+    document.head.append(style);
+  }
+  style.textContent = css;
+}
 
 export const CHROME = "zuix-editor-chrome";
 export const wrap = <T extends FromCanvas | ToCanvas>(message: T) => ({ channel: CHROME, message });

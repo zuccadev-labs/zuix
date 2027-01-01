@@ -12,14 +12,14 @@ import { serve } from "./server";
 import { STRUCTURES, TEMPLATES } from "./ui/starters";
 
 const USAGE = `Uso:
-  zuix-editor <página.json> [--css <hoja.css>]… [--public <carpeta>] [--port <n>]
+  zuix-editor <página.json> [--css <hoja.css>]… [--public <carpeta>] [--brand <marca.json>] [--port <n>]
                                                                Abre el editor sobre el archivo
   zuix-editor check <página.json> [--json]                      Valida la página y sale con 1 si tiene errores
   zuix-editor blocks [Tipo]                                     Bloques disponibles, o el detalle de uno en JSON
   zuix-editor templates [id]                                    Secciones ya montadas, o el nodo de una en JSON
   zuix-editor selection <página.json>                           Qué bloque tiene elegido la persona, en JSON
 
-Si la página no existe, se crea al guardar el primer cambio.`;
+Si la página o la marca no existen, se crean al guardar el primer cambio.`;
 
 // biome-ignore lint/suspicious/noConsole: es la salida del comando.
 const print = (text: string) => console.log(text);
@@ -34,6 +34,7 @@ function args() {
     return parseArgs({
       allowPositionals: true,
       options: {
+        brand: { type: "string" },
         css: { type: "string", multiple: true },
         port: { type: "string" },
         public: { type: "string" },
@@ -114,7 +115,10 @@ if (first === "blocks") {
   if (!existsSync(dirname(file))) usage(`no existe la carpeta ${dirname(file)}`);
   const publicDir = values.public && resolve(values.public);
   if (publicDir && !(existsSync(publicDir) && statSync(publicDir).isDirectory())) usage(`no existe la carpeta ${publicDir}`);
-  const { url } = await serve({ file, css, port, publicDir, assets: dirname(fileURLToPath(import.meta.url)) });
+  const brand = values.brand && resolve(values.brand);
+  if (brand && !existsSync(dirname(brand))) usage(`no existe la carpeta ${dirname(brand)}`);
+  const assets = dirname(fileURLToPath(import.meta.url));
+  const { url } = await serve({ file, css, port, publicDir, brand, assets, fonts: join(assets, "../../tokens/dist/fonts") });
   const note = notePath(file);
   rmSync(note, { force: true });
   writeFileSync(note, url, { mode: 0o600, flag: "wx" });

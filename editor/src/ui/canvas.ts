@@ -5,7 +5,7 @@ import { type Canvas, createCanvas, defaultHydrator, renderToDOM } from "@zuccad
 import { hydrate as zoutHydrate, init as zoutInit } from "@zuccadev-labs/zuix-zout/dom";
 import { createChrome, openDrawerOf, openLayersOf } from "./chrome";
 import "./locales";
-import { type ToCanvas, unwrap, wrap } from "./chrome-messages";
+import { showBrand, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { catalog } from "./model";
 import "./canvas.css";
 
@@ -38,6 +38,7 @@ if (new URLSearchParams(location.search).has("preview")) {
     if (event.source !== window.parent || event.origin !== origin) return;
     const message = unwrap<ToCanvas>(event.data);
     if (message?.t !== "show") return;
+    showBrand(message.brand);
     const { theme = {} } = message.document;
     const html = document.documentElement;
     if (theme.brand) html.dataset.brand = theme.brand;

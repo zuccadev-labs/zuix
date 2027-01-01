@@ -1,39 +1,44 @@
 // La sesión con el servidor: qué versión del archivo tiene el editor, guardar los cambios y enterarse de los de fuera.
-import type { Issue, PageDocument } from "@zuccadev-labs/zuix-zui/editor";
+// Vale para la página y para la marca: cambian la ruta, el aviso y el tipo del documento.
 
 export type SyncState = "saved" | "saving" | "conflict" | "invalid" | "offline";
-export interface Page {
+export interface FileState<D> {
   name: string;
   hash: string;
-  document: PageDocument | null;
+  document: D | null;
   error?: string;
-  issues: Issue[];
 }
 
-export interface SessionOptions {
-  /** El archivo cambió fuera: hay que pintar esta página. Si se rechaza, el estado pasa a `invalid`. */
-  onPage: (page: Page & { document: PageDocument }) => Promise<unknown>;
+export interface SessionOptions<D, F extends FileState<D>> {
+  /** Dónde se lee y se guarda. */
+  path: string;
+  /** El aviso del servidor cuando el archivo cambia. */
+  event: string;
+  /** El archivo cambió fuera: hay que enseñar esta versión. Si se rechaza, el estado pasa a `invalid`. */
+  onFile: (file: F & { document: D }) => Promise<unknown>;
   onState: (state: SyncState, message?: string) => void;
+  /** Lo que contestó el servidor al guardar. */
+  onSaved?: (reply: Partial<F>) => void;
 }
 
 const DELAY = 300;
 
-export function createSession({ onPage, onState }: SessionOptions) {
+export function createSession<D, F extends FileState<D> = FileState<D>>({ path, event, onFile, onState, onSaved }: SessionOptions<D, F>) {
   let hash: string | null = null;
-  let pending: PageDocument | null = null;
+  let pending: D | null = null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let busy = false;
   let conflict = false;
   let stale = false;
 
-  const get = async (): Promise<Page> => (await fetch("/api/page")).json();
+  const get = async (): Promise<F> => (await fetch(path)).json();
 
-  async function adopt(page: Page) {
-    if (!page.document) return onState("invalid", page.error);
+  async function adopt(file: F) {
+    if (!file.document) return onState("invalid", file.error);
     try {
-      await onPage(page as Page & { document: PageDocument });
+      await onFile(file as F & { document: D });
       // Si la persona cambió algo mientras cargaba, se conserva la huella vieja: al guardar habrá choque y se pregunta.
-      if (!pending) hash = page.hash;
+      if (!pending) hash = file.hash;
       onState("saved");
     } catch (error) {
       onState("invalid", (error as Error).message);
@@ -49,9 +54,9 @@ export function createSession({ onPage, onState }: SessionOptions) {
     if (pending || conflict) return;
     busy = true;
     try {
-      const page = await get();
+      const file = await get();
       // Mientras llegaba, la persona pudo editar: gana su cambio y el servidor dirá si choca.
-      if (!pending && page.hash !== hash) await adopt(page);
+      if (!pending && file.hash !== hash) await adopt(file);
       else if (!pending) onState("saved");
     } catch {
       onState("offline");
@@ -65,14 +70,15 @@ export function createSession({ onPage, onState }: SessionOptions) {
     const document = pending;
     onState("saving");
     try {
-      const response = await fetch("/api/page", {
+      const response = await fetch(path, {
         method: "PUT",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ document, base: hash }),
       });
-      const result = (await response.json()) as { hash?: string; message?: string };
+      const result = (await response.json()) as Partial<F> & { message?: string };
       if (response.ok) {
         hash = result.hash ?? null;
+        onSaved?.(result);
         if (pending === document) pending = null;
         if (!pending) onState("saved");
       } else if (response.status === 409) {
@@ -102,13 +108,13 @@ export function createSession({ onPage, onState }: SessionOptions) {
   }
 
   const events = new EventSource("/api/events");
-  events.addEventListener("change", () => void pull());
+  events.addEventListener(event, () => void pull());
   // También al reconectar: lo que quedó por guardar, o lo que cambió mientras tanto.
   events.addEventListener("open", () => void (pending ? push() : pull()));
   events.addEventListener("error", () => onState("offline"));
 
   return {
-    save(document: PageDocument) {
+    save(document: D) {
       pending = document;
       clearTimeout(timer);
       timer = setTimeout(push, DELAY);
@@ -124,13 +130,13 @@ export function createSession({ onPage, onState }: SessionOptions) {
     /** Sale del conflicto: con lo del archivo o escribiendo encima lo del editor. */
     async resolve(keep: "file" | "mine") {
       try {
-        const page = await get();
+        const file = await get();
         if (keep === "file") {
           pending = null;
           conflict = false;
-          await adopt(page);
+          await adopt(file);
         } else {
-          hash = page.hash;
+          hash = file.hash;
           conflict = false;
           await push();
         }

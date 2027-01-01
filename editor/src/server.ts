@@ -4,7 +4,8 @@ import { createReadStream, readdirSync, readFileSync, realpathSync, unwatchFile,
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { basename, extname, join, sep } from "node:path";
-import type { PageDocument } from "@zuccadev-labs/zuix-zui/editor";
+import type { BrandFile, PageDocument } from "@zuccadev-labs/zuix-zui/editor";
+import { fontsOf, readBrand, saveBrand } from "./brand-file";
 import { readPage, savePage } from "./page-file";
 
 const MAX_BODY = 8 * 1024 * 1024;
@@ -41,6 +42,10 @@ export interface ServeOptions {
   port?: number;
   /** Carpeta pública del proyecto: sus imágenes se eligen en el editor y se ven en la página con la misma ruta que tendrán publicadas. */
   publicDir?: string;
+  /** Archivo de marca del proyecto. Si no existe, se crea al guardar el primer cambio. */
+  brand?: string;
+  /** Carpeta con las fuentes que trae zuix (`tokens/dist/fonts`). */
+  fonts?: string;
 }
 
 /** Las imágenes de la carpeta, como rutas desde la raíz del sitio. Sin ocultos ni enlaces simbólicos. */
@@ -82,9 +87,19 @@ export async function serve({
   css = [],
   port = 0,
   publicDir,
+  brand,
+  fonts = "",
 }: ServeOptions): Promise<{ url: string; close: () => Promise<void> }> {
   const listeners = new Set<ServerResponse>();
   let state: { selected: string | null; sizeClass: string | null } = { selected: null, sizeClass: null };
+  /** Las fuentes de la marca tal como está en el disco: nombre en la hoja y contenido. */
+  let brandFonts: Record<string, Uint8Array> = {};
+  const withFonts = (document: BrandFile | null) => {
+    if (!brand || !document) return {};
+    const { files, ...sheet } = fontsOf(brand, document, fonts);
+    brandFonts = files;
+    return { fonts: sheet };
+  };
   const json = (response: ServerResponse, status: number, value: unknown) => {
     response.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
     response.end(JSON.stringify(value));
@@ -112,6 +127,19 @@ export async function serve({
       const result = savePage(file, document, base);
       return json(response, result.ok ? 200 : result.reason === "conflict" ? 409 : 422, result);
     }
+    if (pathname === "/api/brand" && request.method === "GET") {
+      if (!brand) return json(response, 200, { name: null });
+      const state = readBrand(brand);
+      return json(response, 200, { name: basename(brand), ...state, ...withFonts(state.document) });
+    }
+    if (pathname === "/api/brand" && request.method === "PUT") {
+      if (request.headers.origin !== `http://${host}`) return json(response, 403, { message: "origen no admitido" });
+      if (!brand) return json(response, 404, { message: "el editor se abrió sin marca" });
+      const { document, base } = JSON.parse(await body(request)) as { document: BrandFile; base: string };
+      const result = saveBrand(brand, document, base);
+      if (!result.ok) return json(response, result.reason === "conflict" ? 409 : 422, result);
+      return json(response, 200, { ...result, ...withFonts(document) });
+    }
     if (pathname === "/api/state" && request.method === "GET") return json(response, 200, state);
     if (pathname === "/api/state" && request.method === "PUT") {
       if (request.headers.origin !== `http://${host}`) return json(response, 403, { message: "origen no admitido" });
@@ -137,6 +165,12 @@ export async function serve({
       // shortcut: las rutas relativas `url()` de estas hojas no se sirven; hace falta una carpeta pública del proyecto.
       response.writeHead(200, { "content-type": TYPES[".css"], "cache-control": "no-store" });
       return response.end(css.map((path) => readFileSync(path, "utf8")).join("\n"));
+    }
+    const font = pathname.startsWith("/fonts/") ? decodeURIComponent(pathname.slice(1)) : "";
+    if (font.endsWith(".woff2") && Object.hasOwn(brandFonts, font)) {
+      // El lienzo tiene origen opaco y las fuentes se piden con CORS.
+      response.writeHead(200, { "content-type": TYPES[".woff2"], "cache-control": "no-cache", "access-control-allow-origin": "*" });
+      return response.end(brandFonts[font]);
     }
     const image = publicDir && request.method === "GET" ? imageAt(publicDir, pathname) : null;
     if (image) {
@@ -171,10 +205,13 @@ export async function serve({
   }
 
   // Por sondeo y no con fs.watch: aguanta que el archivo se cree, se borre o se sustituya, y las unidades de red.
-  const changed = () => {
-    for (const listener of listeners) listener.write("event: change\ndata: {}\n\n");
+  const notify = (event: string) => () => {
+    for (const listener of listeners) listener.write(`event: ${event}\ndata: {}\n\n`);
   };
+  const changed = notify("change");
+  const rebranded = notify("brand");
   watchFile(file, { interval: 300 }, changed);
+  if (brand) watchFile(brand, { interval: 300 }, rebranded);
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
@@ -184,6 +221,7 @@ export async function serve({
     url: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`,
     close: () => {
       unwatchFile(file, changed);
+      if (brand) unwatchFile(brand, rebranded);
       for (const listener of listeners) listener.end();
       server.closeAllConnections();
       return new Promise((resolve) => server.close(() => resolve()));

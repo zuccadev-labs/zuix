@@ -39,6 +39,9 @@ componente.
 
 Con tu marca no pongas `data-brand` en `<html>`. El tema se elige igual que siempre, con `data-theme`.
 
+Si prefieres verlo mientras lo cambias, el [editor del repositorio](./12-conectar-un-editor.md#el-editor-del-repositorio)
+abre este archivo con `--brand` y hace el paso 1 por ti.
+
 ## El archivo
 
 ```json
