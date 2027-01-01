@@ -1,8 +1,9 @@
 {
  "name": "@zuccadev-labs/zuix-zui",
- "count": 276,
+ "count": 277,
  "groups": {
   "actions": [
+   "ArcMenu",
    "Button",
    "ButtonGroup",
    "CopyButton",
@@ -318,6 +319,143 @@
   ]
  },
  "components": [
+  {
+   "name": "ArcMenu",
+   "group": "actions",
+   "description": "Menú en arco: un botón fino en el borde inferior abre medio disco con los destinos repartidos sobre su curva y el nombre del que se señala en el centro. Cada botón admite su icono, su color o un dibujo propio. Va en un popover nativo: no necesita JavaScript.",
+   "import": "import { ArcMenu } from \"@zuccadev-labs/zuix-zui\"",
+   "props": [
+    {
+     "name": "items",
+     "type": "ArcMenuItem[]",
+     "required": true,
+     "description": "De tres a siete destinos: value, label, icon, iconVariant, media (dibujo propio), color (tono, token chart-N o color libre), href, disabled, onSelect."
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "description": "Destino actual: va relleno y su nombre se ve en el centro."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void"
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "Nombre de la navegación y del botón que la abre."
+    },
+    {
+     "name": "closeLabel",
+     "type": "string",
+     "default": "Close"
+    },
+    {
+     "name": "icon",
+     "type": "IconName",
+     "default": "bars-2",
+     "description": "Icono del botón fino."
+    },
+    {
+     "name": "shape",
+     "type": "enum",
+     "values": [
+      "circle",
+      "rounded"
+     ],
+     "default": "circle",
+     "looks": {
+      "circle": {
+       "title": "Círculo",
+       "use": "El menú principal de una aplicación, como parte del disco",
+       "example": "Navegación"
+      },
+      "rounded": {
+       "title": "Redondeado",
+       "use": "Junto a controles rectangulares, para que los botones se parezcan al resto",
+       "example": "Botones con color"
+      }
+     }
+    },
+    {
+     "name": "position",
+     "type": "enum",
+     "values": [
+      "fixed",
+      "static"
+     ],
+     "default": "fixed",
+     "description": "fixed pega el botón fino al borde inferior de la ventana; static lo deja en su sitio. El disco sale siempre de abajo."
+    }
+   ],
+   "states": [
+    "rest",
+    "hover",
+    "focus",
+    "active",
+    "disabled",
+    "open"
+   ],
+   "tokens": [
+    "popup-bg",
+    "popup-blur",
+    "popup-shadow",
+    "glass-border",
+    "glass-saturate",
+    "surface-solid",
+    "line",
+    "fg",
+    "radius-full",
+    "radius-lg",
+    "radius-md",
+    "touch-target",
+    "accent-ring",
+    "focus-width",
+    "focus-offset",
+    "text-body",
+    "weight-medium",
+    "layer-sticky",
+    "shadow-md",
+    "duration-slow",
+    "ease-emphasized"
+   ],
+   "classes": [
+    "z-arc-menu",
+    "z-arc-menu__handle",
+    "z-arc-menu__panel",
+    "z-arc-menu__close",
+    "z-arc-menu__list",
+    "z-arc-menu__spot",
+    "z-arc-menu__item",
+    "z-arc-menu__icon",
+    "z-arc-menu__label"
+   ],
+   "a11y": "Una nav con nombre dentro de un popover nativo: el navegador expone si está abierta, Escape y un clic fuera la cierran y el foco vuelve al botón. Tab recorre los destinos en orden; el actual lleva aria-current=page. El nombre de cada destino está siempre en el marcado, aunque solo se vea el del que se señala. Con movimiento reducido aparece sin desplazarse.",
+   "behavior": "none",
+   "examples": [
+    {
+     "title": "Navegación",
+     "code": "<ArcMenu\n  label=\"Main menu\"\n  value={section}\n  onValueChange={setSection}\n  items={[\n    { value: \"history\", label: \"History\", icon: \"clock\" },\n    { value: \"devices\", label: \"Devices\", icon: \"mobile\" },\n    { value: \"dashboard\", label: \"Dashboard\", icon: \"squares-2x2\", iconVariant: \"solid\" },\n    { value: \"activity\", label: \"Activity\", icon: \"signal\" },\n    { value: \"profile\", label: \"Profile\", icon: \"user\" },\n  ]}\n/>"
+    },
+    {
+     "title": "Botones con color",
+     "code": "<ArcMenu\n  label=\"Create\"\n  icon=\"plus\"\n  shape=\"rounded\"\n  position=\"static\"\n  items={[\n    { value: \"photo\", label: \"Photo\", icon: \"photo\", color: \"chart-2\" },\n    { value: \"note\", label: \"Note\", icon: \"pencil-square\", color: \"chart-3\" },\n    { value: \"call\", label: \"Call\", icon: \"phone\", color: \"success\" },\n  ]}\n/>"
+    }
+   ],
+   "html": [
+    {
+     "title": "Navegación",
+     "code": "<div class=\"z-arc-menu\" data-position=\"fixed\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"app-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"app-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"circle\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"app-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" style=\"--x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"app-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>"
+    },
+    {
+     "title": "Botones con color",
+     "code": "<div class=\"z-arc-menu\" data-position=\"static\">\n  <button type=\"button\" class=\"z-arc-menu__handle\" aria-label=\"Main menu\" title=\"Main menu\" popovertarget=\"create-menu\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n  <nav id=\"create-menu\" popover=\"auto\" class=\"z-arc-menu__panel\" aria-label=\"Main menu\" data-shape=\"rounded\">\n    <button type=\"button\" class=\"z-arc-menu__close\" aria-label=\"Close\" title=\"Close\" popovertarget=\"create-menu\" popovertargetaction=\"hide\"><z-icon name=\"bars-2\" size=\"20\"></z-icon></button>\n    <ul class=\"z-arc-menu__list\">\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"clock\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">History</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: -0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"mobile\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Devices</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0; --y: 1\">\n        <button type=\"button\" class=\"z-arc-menu__item\" aria-current=\"page\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"squares-2x2\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Dashboard</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.454; --y: 0.891\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"signal\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Activity</span>\n        </button>\n      </li>\n      <li class=\"z-arc-menu__spot\" data-color style=\"--z-arc-color: var(--z-chart-2); --x: 0.809; --y: 0.588\">\n        <button type=\"button\" class=\"z-arc-menu__item\" popovertarget=\"create-menu\" popovertargetaction=\"hide\">\n          <span class=\"z-arc-menu__icon\" aria-hidden=\"true\"><z-icon name=\"user\" size=\"22\"></z-icon></span>\n          <span class=\"z-arc-menu__label\">Profile</span>\n        </button>\n      </li>\n    </ul>\n  </nav>\n</div>"
+    }
+   ],
+   "origin": "Diseño propio a partir del menú en arco de un panel de salud.",
+   "file": "zui/src/components/actions/ArcMenu.manifest.json"
+  },
   {
    "name": "Button",
    "group": "actions",
@@ -8317,7 +8455,7 @@
   {
    "name": "Sparkline",
    "group": "charts",
-   "description": "Minigráfico en línea, área o barras: una serie sin ejes, con el último valor marcado. Imagen con nombre («Visits: from 120 to 340, low 98, high 340»); sin estado (vale en un Server Component). Lo usa StatTile con `trend`.",
+   "description": "Minigráfico en línea, área, barras o matriz de puntos: una serie sin ejes, con el último valor marcado. Imagen con nombre («Visits: from 120 to 340, low 98, high 340»); sin estado (vale en un Server Component). Lo usa StatTile con `trend`.",
    "import": "import { Sparkline } from \"@zuccadev-labs/zuix-zui\"",
    "props": [
     {
@@ -8331,9 +8469,17 @@
      "values": [
       "line",
       "area",
-      "bar"
+      "bar",
+      "dots"
      ],
-     "default": "line"
+     "default": "line",
+     "description": "dots: una columna de puntos por valor, con los que faltan hasta el máximo en gris."
+    },
+    {
+     "name": "rows",
+     "type": "number",
+     "default": 8,
+     "description": "Puntos de alto en dots (2–24)."
     },
     {
      "name": "color",
@@ -8398,6 +8544,7 @@
     "chart-7",
     "chart-8",
     "chart-area-opacity",
+    "dots-off",
     "surface-solid",
     "radius-full",
     "space-12",
@@ -8412,12 +8559,20 @@
     {
      "title": "Línea y barras",
      "code": "<p>\n  Weekly visits <Sparkline values={[120, 132, 101, 154, 190, 230, 210, 340]} label=\"Weekly visits\" locale=\"en-US\" />\n  Errors <Sparkline values={[9, 7, 8, 4, 5, 3, 2]} type=\"bar\" color={5} label=\"Errors\" locale=\"en-US\" />\n</p>"
+    },
+    {
+     "title": "Puntos",
+     "code": "<Sparkline type=\"dots\" rows={9} values={[62, 64, 71, 80, 74, 66, 63, 69, 88, 76, 67, 65, 72, 79, 70, 64]} color={5} label=\"Heart rate\" locale=\"en-US\" />"
     }
    ],
    "html": [
     {
      "title": "Línea y barras",
      "code": "<p>\n  Weekly visits <span class=\"z-sparkline\" data-values=\"120,132,101,154,190,230,210,340\" data-label=\"Weekly visits\" data-locale=\"en-US\"></span>\n  Errors <span class=\"z-sparkline\" data-values=\"9,7,8,4,5,3,2\" data-type=\"bar\" data-color=\"5\" data-label=\"Errors\" data-locale=\"en-US\"></span>\n</p>"
+    },
+    {
+     "title": "Puntos",
+     "code": "<span class=\"z-sparkline\" data-type=\"dots\" data-rows=\"9\" data-values=\"62,64,71,80,74,66,63,69,88,76,67,65,72,79,70,64\" data-color=\"5\" data-label=\"Heart rate\" data-locale=\"en-US\"></span>"
     }
    ],
    "origin": "Diseño propio; StatTile de NeonBlade (sparkline embebida).",
@@ -13235,6 +13390,34 @@
      "default": "md"
     },
     {
+     "name": "variant",
+     "type": "enum",
+     "values": [
+      "ring",
+      "scale",
+      "spectrum"
+     ],
+     "default": "ring",
+     "description": "En scale y spectrum el valor lo señala un punto: `needle` no se aplica.",
+     "looks": {
+      "ring": {
+       "title": "Anillo",
+       "use": "El caso normal: el arco se llena hasta el valor",
+       "example": "CPU con zonas"
+      },
+      "scale": {
+       "title": "Escala con nombres",
+       "use": "Un estado entre pocos niveles con nombre (malo, medio, bueno)",
+       "example": "Escala con nombres"
+      },
+      "spectrum": {
+       "title": "Espectro",
+       "use": "Una magnitud continua, sin cortes entre zonas: temperatura, humedad",
+       "example": "Espectro"
+      }
+     }
+    },
+    {
      "name": "valueFormat",
      "type": "Intl.NumberFormatOptions"
     },
@@ -13294,6 +13477,14 @@
     {
      "title": "240° con aguja",
      "code": "<Gauge label=\"Satisfaction\" arc={240} needle value={8.4} min={0} max={10} valueFormat={{ maximumFractionDigits: 1 }} zones={[{ to: 6, tone: \"danger\", label: \"Low\" }, { to: 8, tone: \"warning\", label: \"Fair\" }, { to: 10, tone: \"success\", label: \"Great\" }]} locale=\"en-US\" />"
+    },
+    {
+     "title": "Escala con nombres",
+     "code": "<Gauge variant=\"scale\" size=\"lg\" label=\"Health\" value={96} hint=\"Works steadily\" zones={[{ to: 25, tone: \"danger\", label: \"Bad\" }, { to: 75, tone: \"warning\", label: \"Medium\" }, { to: 100, tone: \"info\", label: \"Great\" }]} locale=\"en-US\" />"
+    },
+    {
+     "title": "Espectro",
+     "code": "<Gauge variant=\"spectrum\" size=\"lg\" label=\"Temperature\" value={32} zones={[{ to: 35, tone: \"info\", label: \"Low\" }, { to: 65, tone: \"warning\", label: \"Medium\" }, { to: 100, tone: \"danger\", label: \"High\" }]} locale=\"en-US\" />"
     }
    ],
    "html": [
@@ -13304,6 +13495,14 @@
     {
      "title": "Anillo completo",
      "code": "<div class=\"z-gauge\" data-arc=\"360\" data-value=\"412\" data-max=\"512\" data-label=\"Storage used\" data-hint=\"of 512 GB\" data-size=\"sm\"></div>"
+    },
+    {
+     "title": "Escala con nombres",
+     "code": "<div class=\"z-gauge\" data-variant=\"scale\" data-size=\"lg\" data-value=\"96\" data-label=\"Health\" data-hint=\"Works steadily\" data-zones=\"25:danger:Bad|75:warning:Medium|100:info:Great\" data-locale=\"en-US\"></div>"
+    },
+    {
+     "title": "Espectro",
+     "code": "<div class=\"z-gauge\" data-variant=\"spectrum\" data-size=\"lg\" data-value=\"32\" data-label=\"Temperature\" data-zones=\"35:info:Low|65:warning:Medium|100:danger:High\" data-locale=\"en-US\"></div>"
     }
    ],
    "origin": "Gauge de MUI X y GaugeChart de Mantine; role=meter de WAI-ARIA 1.2.",
@@ -14881,10 +15080,11 @@
      "type": "enum",
      "values": [
       "flat",
-      "wavy"
+      "wavy",
+      "disc"
      ],
      "default": "flat",
-     "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible.",
+     "description": "`wavy` (Material 3 Expressive): el arco hecho es una onda y lo que falta, un anillo plano tras un hueco. El `<progress>` sigue siendo el control accesible. `disc`: un plato macizo con el sector hecho y el eje en el centro; no lleva contenido dentro.",
      "looks": {
       "flat": {
        "title": "Liso",
@@ -14895,8 +15095,19 @@
        "title": "Ondulado",
        "use": "Una espera protagonista, en una pantalla con carácter",
        "example": "Ondulado (variant=\"wavy\")"
+      },
+      "disc": {
+       "title": "Disco",
+       "use": "Capacidad usada de un disco, un depósito o una cuota, varios juntos",
+       "example": "Discos de capacidad"
       }
      }
+    },
+    {
+     "name": "striped",
+     "type": "boolean",
+     "default": false,
+     "description": "En disc, rayado: una parte que no se mide (espacio sin asignar)."
     }
    ],
    "states": [
@@ -14915,7 +15126,8 @@
     "radius-full",
     "weight-semibold",
     "duration-slow",
-    "ease-standard"
+    "ease-standard",
+    "surface-solid"
    ],
    "classes": [
     "z-progress-ring",
@@ -14943,6 +15155,10 @@
     {
      "title": "Ondulado (variant=\"wavy\")",
      "code": "<CircularProgress variant=\"wavy\" label=\"Upload\" value={72} showValue size=\"lg\" />"
+    },
+    {
+     "title": "Discos de capacidad",
+     "code": "<div style={{ display: \"flex\", gap: 24, alignItems: \"center\" }}>\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Work drive\" value={13448} max={18000} valueText=\"13,448 of 18,000 GB\" />\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Backup\" value={52} max={90} valueText=\"52 of 90 GB\" />\n  <CircularProgress variant=\"disc\" size=\"xl\" tone=\"info\" label=\"Unallocated\" value={100} striped valueText=\"1,223 GB unallocated\" />\n</div>"
     }
    ],
    "origin": "Circular Progress de Shark y NeonBlade; anillo hecho con `<progress>` nativo, conic-gradient y máscara.",
@@ -31235,7 +31451,8 @@
      "values": [
       "segmented",
       "pill",
-      "underline"
+      "underline",
+      "folder"
      ],
      "default": "segmented",
      "looks": {
@@ -31253,6 +31470,11 @@
        "title": "Subrayado",
        "use": "Secciones de una página, con muchas pestañas",
        "example": "Subrayado"
+      },
+      "folder": {
+       "title": "Carpeta",
+       "use": "Fichas de una misma persona o pieza, con el contenido en un panel propio",
+       "example": "Carpeta"
       }
      }
     },
@@ -31345,7 +31567,13 @@
     "glass-highlight",
     "shadow-sm",
     "control-height-md",
-    "space-1-5"
+    "space-1-5",
+    "surface-solid",
+    "radius-lg",
+    "radius-xl",
+    "space-5",
+    "control-height-lg",
+    "layer-raised"
    ],
    "classes": [
     "z-tabs",
@@ -31369,6 +31597,10 @@
     {
      "title": "Menú «Más»",
      "code": "<Tabs overflow=\"menu\" items={sections} label=\"Settings\" />"
+    },
+    {
+     "title": "Carpeta",
+     "code": "<Tabs\n  variant=\"folder\"\n  label=\"Patient record\"\n  items={[\n    { value: \"rate\", label: \"Heart rate\", icon: \"heart\", content: <p>Your heart rate has remained normal this week.</p> },\n    { value: \"allergies\", label: \"Allergies\", badge: <Badge tone=\"accent\">2</Badge>, content: <p>Pollen and penicillin.</p> },\n    { value: \"diagnoses\", label: \"Diagnoses\", badge: <Badge tone=\"accent\">4</Badge>, content: <p>Four entries since 2019.</p> },\n  ]}\n/>"
     }
    ],
    "origin": "Tabs (control segmentado) y `.tabstrip` de zutool; variante underline nueva; accesibilidad según el patrón APG, con primitivas propias.",
@@ -31385,6 +31617,10 @@
     {
      "title": "Subrayado",
      "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"underline\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-underline\" id=\"tab-overview-underline\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-underline\" id=\"tab-activity-underline\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-underline\" id=\"tab-settings-underline\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-underline\" aria-labelledby=\"tab-overview-underline\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-underline\" aria-labelledby=\"tab-activity-underline\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-underline\" aria-labelledby=\"tab-settings-underline\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
+    },
+    {
+     "title": "Carpeta",
+     "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"folder\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-folder\" id=\"tab-overview-folder\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-folder\" id=\"tab-activity-folder\">\n      <span class=\"z-tabs__label\">Activity</span>\n      <span class=\"z-badge\" data-tone=\"neutral\">2</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-folder\" id=\"tab-settings-folder\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-folder\" aria-labelledby=\"tab-overview-folder\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-folder\" aria-labelledby=\"tab-activity-folder\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-folder\" aria-labelledby=\"tab-settings-folder\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
     }
    ],
    "file": "zui/src/components/navigation/Tabs.manifest.json"

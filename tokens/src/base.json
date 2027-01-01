@@ -143,6 +143,8 @@
     "timegrid-hour": "64px"
   },
   "component": {
+    "dots-off": "color-mix(in srgb, {fg} 16%, transparent)",
+    "font-dots": "\"Doto Variable\", {font-mono}",
     "focus-width": "2px",
     "focus-offset": "2px",
     "focus-ring": "0 0 0 2px {canvas}, 0 0 0 4px {accent-ring}",

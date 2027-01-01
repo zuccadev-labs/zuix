@@ -1,4 +1,4 @@
-// Minigráfico (sparkline): una serie sin ejes en línea, área o barras, con el último valor marcado. Es una imagen con
+// Minigráfico (sparkline): una serie sin ejes en línea, área, barras o matriz de puntos, con el último valor marcado. Es una imagen con
 // nombre («Visits: from 120 to 340, low 98, high 340»), sin interacción: el valor exacto va en el texto que la
 // acompaña. Un solo árbol (core/vnode) para React (sin estado: vale en un Server Component) y para el modo DOM.
 import { localize } from "./locale";
@@ -20,7 +20,10 @@ export const SPARKLINE_LABELS: SparklineLabels = {
 
 export interface SparklineProps {
   values?: ReadonlyArray<number | null>;
-  type?: "line" | "area" | "bar";
+  /** `dots`: una columna de puntos por valor, con los que faltan hasta el máximo en gris. */
+  type?: "line" | "area" | "bar" | "dots";
+  /** Puntos de alto en `dots` (2–24). */
+  rows?: number;
   /** Color de serie 1–8 (`--z-chart-N`). */
   color?: number;
   /** Nombre de lo que se mide (entra en el nombre accesible). */
@@ -42,13 +45,19 @@ const clean = (v: unknown): number | null => {
   return Number.isFinite(n) ? n : null;
 };
 
+/** Puntos encendidos por columna: el valor conocido más bajo enciende uno, para que se distinga de un hueco. */
+export function dotColumns(values: ReadonlyArray<number | null>, rows: number, lo: number, hi: number): number[] {
+  return values.map((v) => (v === null ? 0 : Math.min(rows, Math.max(1, Math.round(((v - lo) / (hi - lo)) * rows)))));
+}
+
 /** Árbol del minigráfico (raíz `span.z-sparkline`). */
 export function sparklineTree(p: SparklineProps): VEl {
   const values = (p.values ?? []).map(clean);
-  const type = p.type === "area" || p.type === "bar" ? p.type : "line";
+  const type = p.type === "area" || p.type === "bar" || p.type === "dots" ? p.type : "line";
   const color = Math.min(8, Math.max(1, Math.round(p.color ?? 1)));
   const labels = { ...localize("sparkline", SPARKLINE_LABELS), ...p.labels };
-  const zero = p.zero ?? type === "bar";
+  const zero = p.zero ?? (type === "bar" || type === "dots");
+  const rows = Math.min(24, Math.max(2, Math.round(p.rows ?? 8)));
   const span = extent(values);
   const f = numberFormat(p.locale, p.valueFormat ?? {});
   const known = values.filter((v): v is number => v !== null);
@@ -80,7 +89,19 @@ export function sparklineTree(p: SparklineProps): VEl {
   const xs = values.map((_, i) => (n === 1 ? 0.5 : i / (n - 1)));
   const kids: VEl[] = [];
   let end: VEl | null = null;
-  if (type === "bar") {
+  if (type === "dots") {
+    // Cada punto es un trazo de longitud cero con remate redondo: dos trazados bastan para toda la matriz.
+    let off = "";
+    let lit = "";
+    dotColumns(values, rows, lo, hi).forEach((count, x) => {
+      for (let row = 0; row < rows; row++) {
+        const dot = `M${x * 10 + 5} ${(rows - row) * 10 - 5}h0`;
+        if (row < count) lit += dot;
+        else off += dot;
+      }
+    });
+    kids.push(h("path", { key: "o", class: "z-sparkline__off", d: off }), h("path", { key: "d", class: "z-sparkline__dots", d: lit }));
+  } else if (type === "bar") {
     const band = bandScale(n, 0.25, 0.05);
     const base = y(Math.max(lo, Math.min(0, hi)));
     kids.push(
@@ -136,13 +157,21 @@ export function sparklineTree(p: SparklineProps): VEl {
       "data-label": p.label,
       "data-aria-label": p.ariaLabel,
       "data-curve": p.curve,
+      "data-rows": p.rows,
       "data-end": p.showEnd === false ? "false" : undefined,
       "data-zero": p.zero === undefined ? undefined : String(p.zero),
       "data-locale": p.locale,
     },
     h(
       "svg",
-      { class: "z-sparkline__svg", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", focusable: "false" },
+      {
+        class: "z-sparkline__svg",
+        // Los puntos no se deforman: la matriz conserva su proporción y se apoya en la base.
+        viewBox: type === "dots" ? `0 0 ${Math.max(1, n) * 10} ${rows * 10}` : "0 0 100 100",
+        preserveAspectRatio: type === "dots" ? "xMinYMax meet" : "none",
+        "aria-hidden": "true",
+        focusable: "false",
+      },
       ...kids,
     ),
     end,
@@ -171,6 +200,7 @@ export const sparklineWidget: Widget<SparklineProps, SparklineProps, null> = {
       label: d.label,
       ariaLabel: d.ariaLabel,
       curve: (d.curve as Curve) ?? undefined,
+      rows: d.rows !== undefined ? Number(d.rows) || undefined : undefined,
       showEnd: d.end !== "false",
       zero: d.zero === undefined ? undefined : d.zero !== "false",
       valueFormat: json.valueFormat as Intl.NumberFormatOptions | undefined,

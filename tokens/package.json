@@ -61,6 +61,7 @@
     "./fonts/zenith.css": "./dist/fonts/zenith.css",
     "./fonts/zutool.css": "./dist/fonts/zutool.css",
     "./fonts/zuccadev.css": "./dist/fonts/zuccadev.css",
+    "./fonts/dots.css": "./dist/fonts/dots.css",
     "./fonts/*": "./dist/fonts/*",
     "./compat/*": "./dist/compat/*"
   },
@@ -98,6 +99,7 @@
   ],
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/doto": "^5.3.1",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",

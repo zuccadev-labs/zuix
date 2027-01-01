@@ -178,6 +178,7 @@
     "./tokens/fonts/zutool.css": "./tokens-fonts-zutool.css",
     "./tokens/fonts/zenith.css": "./tokens-fonts-zenith.css",
     "./tokens/fonts/zuccadev.css": "./tokens-fonts-zuccadev.css",
+    "./tokens/fonts/dots.css": "./tokens-fonts-dots.css",
     "./tailwind.css": "./tailwind.css",
     "./docusaurus.css": "./docusaurus.css",
     "./styles.css": "./styles.css",

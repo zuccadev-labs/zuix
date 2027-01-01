@@ -1,0 +1,2 @@
+/* Fuente del estilo de puntos (@font-face con los .woff2 del paquete de tokens). Opcional, junto a los tokens. */
+@import "@zuccadev-labs/zuix-tokens/fonts/dots.css";

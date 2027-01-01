@@ -21,16 +21,16 @@ export const fontSlug = (family) =>
     .replaceAll(" ", "-");
 
 /**
- * @font-face de una familia en el paquete instalado (`dir`), leídos de su wght.css: peso y unicode-range de cada
+ * @font-face de una familia en el paquete instalado (`dir`), leídos de su hoja (`wght.css`, o la de `axis`): peso y unicode-range de cada
  * subconjunto pedido. null si el paquete no tiene los dos subconjuntos.
  */
-export function fontFaces(dir, slug) {
-  const file = join(dir, "wght.css");
+export function fontFaces(dir, slug, axis = "wght") {
+  const file = join(dir, `${axis}.css`);
   if (!existsSync(file)) return null;
   const css = readFileSync(file, "utf8");
   const faces = [];
   for (const subset of SUBSETS) {
-    const name = `${slug}-${subset}-wght-normal`;
+    const name = `${slug}-${subset}-${axis}-normal`;
     const at = css.indexOf(`/* ${name} */`);
     if (at < 0) return null;
     const body = css.slice(at, css.indexOf("}", at));
@@ -40,6 +40,22 @@ export function fontFaces(dir, slug) {
     faces.push({ subset, file: `${name}.woff2`, weight, range });
   }
   return faces;
+}
+
+/**
+ * Hoja de la fuente de puntos (`--z-font-dots`): Doto con sus dos ejes, el peso y la redondez del punto. No es de
+ * ninguna marca: la pide quien usa el estilo de puntos. Con cifras tabulares por diseño (todas miden igual).
+ */
+export function dotsFont(modules, header = "") {
+  const dir = join(modules, "@fontsource-variable/doto");
+  const entry = { family: "Doto Variable", slug: "doto", roles: ["dots"] };
+  const faces = fontFaces(dir, entry.slug, "full");
+  if (!faces) throw new Error("falta @fontsource-variable/doto: ejecuta pnpm install");
+  const assets = { "dist/fonts/licenses/doto.txt": join(dir, "LICENSE") };
+  for (const { file } of faces) assets[`dist/fonts/files/${file}`] = join(dir, "files", file);
+  const intro =
+    "/* Fuente del estilo de puntos (latin y latin-ext) de @fontsource-variable, con licencia SIL OFL 1.1. Opcional: importar junto a los tokens. */\n";
+  return { css: `${header}${intro}\n${faces.map((face) => faceBlock(entry, face, "./files/")).join("\n\n")}\n`, assets };
 }
 
 /** Bloque @font-face de un subconjunto de una familia de @fontsource-variable. */

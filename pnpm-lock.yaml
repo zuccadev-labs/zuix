@@ -380,6 +380,9 @@ importers:
       '@fontsource-variable/dm-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/doto':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource-variable/geist':
         specifier: ^5.3.1
         version: 5.3.1
@@ -1998,6 +2001,9 @@ packages:
 
   '@fontsource-variable/dm-sans@5.3.1':
     resolution: {integrity: sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==}
+
+  '@fontsource-variable/doto@5.3.1':
+    resolution: {integrity: sha512-fmmf2LUvvSi1iyvhQ0GLLj5JEiCcZj8A7DdSFKeLfpkYvMwaxATZP9hlQwhfgRet282l8wilLyoQO2QJf80hJw==}
 
   '@fontsource-variable/geist-mono@5.3.1':
     resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
@@ -9700,6 +9706,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/dm-sans@5.3.1': {}
+
+  '@fontsource-variable/doto@5.3.1': {}
 
   '@fontsource-variable/geist-mono@5.3.1': {}
 

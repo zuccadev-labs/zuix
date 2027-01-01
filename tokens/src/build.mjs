@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildCompat } from "./compat.mjs";
 import { parseColor, splitTop, toHex } from "./color.mjs";
 import { ACCENT_FAMILY, THEMES, createEngine } from "./engine.mjs";
-import { brandFonts, fontFaces } from "./fonts.mjs";
+import { brandFonts, dotsFont, fontFaces } from "./fonts.mjs";
 import { unbalanced, validate as validateSchema } from "./schema.mjs";
 import { loadUses } from "./uses.mjs";
 
@@ -430,6 +430,9 @@ export function build() {
     if (fonts.missing.length && !notes.some((n) => n.includes(`fuentes de ${b.name}`)))
       notes.push(`aviso  fuentes de ${b.name}: sin paquete @fontsource-variable para ${fonts.missing.join(", ")}`);
   }
+  const dots = dotsFont(join(root, "node_modules"), HEADER);
+  files["dist/fonts/dots.css"] = dots.css;
+  Object.assign(assets, dots.assets);
   files["dist/fonts/faces.json"] = facesJson(included);
   if (!errors.length) files["dist/brand-data.js"] = brandData();
   if (!errors.length) for (const b of brands) for (const t of THEMES) files[`dist/dtcg/${b.name}.${t}.tokens.json`] = dtcg(b, t);
