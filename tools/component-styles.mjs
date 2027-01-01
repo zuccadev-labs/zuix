@@ -27,7 +27,7 @@ const OUT = join(pkg, "dist/styles/components");
 // El paraguas (@zuccadev-labs/zuix) reexporta cada hoja con una de una línea que la importa del paquete zui.
 const SUITE_OUT = join(root, "suite/styles/components");
 // Hojas comunes: sus clases sin dueño (`z-liquid`, `z-solid`, `z-sr-only`) son utilidades y se quedan en base.css.
-const BASE_FILES = ["material.css", "base.css", "native.css"];
+const BASE_FILES = ["material.css", "base.css", "native.css", "skins.css"];
 const posix = (p) => p.split(sep).join("/");
 const fail = (msg) => {
   throw new Error(`component-styles: ${msg}`);

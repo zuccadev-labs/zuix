@@ -44,7 +44,8 @@ const SAFE_FONTS = /^(?:"[\w .-]+"|'[\w .-]+'|[\w-]+(?: [\w-]+)*)(?: *, *(?:"[\w
 
 /** Indica si un valor de token se puede escribir en CSS sin cerrar la declaración ni cargar nada. */
 export function safeTokenValue(type: TokenSpec["type"], value: string): boolean {
-  if (type === "font" && SAFE_FONTS.test(value)) return true;
+  // `other` también: `font-dots` es un token de componente y su valor de serie es una lista de familias.
+  if ((type === "font" || type === "other") && SAFE_FONTS.test(value)) return true;
   let depth = 0;
   for (const c of value) {
     depth += c === "(" ? 1 : c === ")" ? -1 : 0;
@@ -71,6 +72,8 @@ export function tokenValueProblem(spec: TokenSpec, value: string, resolved: stri
   if (typeof value !== "string" || !value.trim()) return "el valor está vacío";
   if (value.length > 500) return "el valor es demasiado largo";
   if (!safeTokenValue(spec.type, value)) return "el valor tiene caracteres o funciones que no van en un token (; { } < > \\ @ url()…)";
+  // El archivo de marca solo admite comillas en `fonts`.
+  if (spec.type !== "font" && /["']/.test(value)) return "escribe el nombre de la fuente sin comillas";
   const v = (resolved ?? value).trim();
   switch (spec.type) {
     case "color":

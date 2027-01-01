@@ -60,6 +60,7 @@ import { ListingScreen } from "./screens/Listing";
 import { Pickers } from "./screens/Pickers";
 import { AdaptiveScreen } from "./screens/Adaptive";
 import { CardsScreen } from "./screens/Cards";
+import { SkinsScreen } from "./screens/Skins";
 import { Infra } from "./screens/Infra";
 import { PagePieces } from "./screens/PagePieces";
 import { StudioScreen } from "./screens/Studio";
@@ -245,6 +246,8 @@ export function App() {
       <Flows />
     ) : active === "cards" ? (
       <CardsScreen />
+    ) : active === "skins" ? (
+      <SkinsScreen />
     ) : active === "infra" ? (
       <Infra />
     ) : active === "listing" ? (

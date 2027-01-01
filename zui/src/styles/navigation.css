@@ -200,7 +200,11 @@
   }
   .z-tabs__list[data-variant="folder"] .z-tabs__tab:dir(ltr)::before,
   .z-tabs__list[data-variant="folder"] .z-tabs__tab:dir(rtl)::after {
-    -webkit-mask-image: radial-gradient(circle at 0 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), var(--z-fg) var(--z-tabs-shoulder));
+    -webkit-mask-image: radial-gradient(
+      circle at 0 0,
+      transparent calc(var(--z-tabs-shoulder) - 0.5px),
+      var(--z-fg) var(--z-tabs-shoulder)
+    );
     mask-image: radial-gradient(circle at 0 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), var(--z-fg) var(--z-tabs-shoulder));
   }
   /* La primera arranca a ras del panel: sin hombro antes. */

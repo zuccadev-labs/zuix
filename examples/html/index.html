@@ -22,6 +22,49 @@
   <main class="page__main">
 <h2 class="page__group">actions</h2>
 <div class="page__grid">
+<section class="z-card demo" data-component="ArcMenu" data-behavior="none">
+  <header class="demo__head"><h3 class="demo__name">ArcMenu</h3><span class="z-badge" data-tone="neutral">css</span></header>
+  <div class="demo__stage">
+<div class="z-arc-menu" data-position="fixed">
+  <button type="button" class="z-arc-menu__handle" aria-label="Main menu" title="Main menu" popovertarget="app-menu"><z-icon name="bars-2" size="20"></z-icon></button>
+  <nav id="app-menu" popover="auto" class="z-arc-menu__panel" aria-label="Main menu" data-shape="circle">
+    <button type="button" class="z-arc-menu__close" aria-label="Close" title="Close" popovertarget="app-menu" popovertargetaction="hide"><z-icon name="bars-2" size="20"></z-icon></button>
+    <ul class="z-arc-menu__list">
+      <li class="z-arc-menu__spot" style="--x: -0.809; --y: 0.588">
+        <button type="button" class="z-arc-menu__item" popovertarget="app-menu" popovertargetaction="hide">
+          <span class="z-arc-menu__icon" aria-hidden="true"><z-icon name="clock" size="22"></z-icon></span>
+          <span class="z-arc-menu__label">History</span>
+        </button>
+      </li>
+      <li class="z-arc-menu__spot" style="--x: -0.454; --y: 0.891">
+        <button type="button" class="z-arc-menu__item" popovertarget="app-menu" popovertargetaction="hide">
+          <span class="z-arc-menu__icon" aria-hidden="true"><z-icon name="mobile" size="22"></z-icon></span>
+          <span class="z-arc-menu__label">Devices</span>
+        </button>
+      </li>
+      <li class="z-arc-menu__spot" style="--x: 0; --y: 1">
+        <button type="button" class="z-arc-menu__item" aria-current="page" popovertarget="app-menu" popovertargetaction="hide">
+          <span class="z-arc-menu__icon" aria-hidden="true"><z-icon name="squares-2x2" size="22"></z-icon></span>
+          <span class="z-arc-menu__label">Dashboard</span>
+        </button>
+      </li>
+      <li class="z-arc-menu__spot" style="--x: 0.454; --y: 0.891">
+        <button type="button" class="z-arc-menu__item" popovertarget="app-menu" popovertargetaction="hide">
+          <span class="z-arc-menu__icon" aria-hidden="true"><z-icon name="signal" size="22"></z-icon></span>
+          <span class="z-arc-menu__label">Activity</span>
+        </button>
+      </li>
+      <li class="z-arc-menu__spot" style="--x: 0.809; --y: 0.588">
+        <button type="button" class="z-arc-menu__item" popovertarget="app-menu" popovertargetaction="hide">
+          <span class="z-arc-menu__icon" aria-hidden="true"><z-icon name="user" size="22"></z-icon></span>
+          <span class="z-arc-menu__label">Profile</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+  </div>
+</section>
 <section class="z-card demo" data-component="Button" data-behavior="none">
   <header class="demo__head"><h3 class="demo__name">Button</h3><span class="z-badge" data-tone="neutral">css</span></header>
   <div class="demo__stage">
@@ -2891,6 +2934,17 @@ malaga" data-ignore-accents="">Un
     </div>
   </div>
   <span class="z-glow__ring" aria-hidden="true"></span>
+</div>
+  </div>
+</section>
+<section class="z-card demo" data-component="ParticleRing" data-behavior="dom">
+  <header class="demo__head"><h3 class="demo__name">ParticleRing</h3><span class="z-badge" data-tone="accent">dom</span></header>
+  <div class="demo__stage">
+<div class="z-particle-ring" data-tone="danger" data-size="md" data-active>
+  <div class="z-particle-ring__content">
+    <strong style="font-family: var(--z-font-dots); font-size: var(--z-text-display)">85</strong>
+    <span>bpm</span>
+  </div>
 </div>
   </div>
 </section>

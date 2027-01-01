@@ -28,12 +28,17 @@
     .z-bar-list__bar
   ),
   .z-category-bar__segment::before,
-  .z-chart:is([data-type="area"], [data-type="pie"], [data-type="donut"]) .z-chart__svg {
+  .z-chart:is([data-type="area"], [data-type="pie"], [data-type="donut"]) .z-chart__svg,
+  .z-sparkline:is([data-type="area"], [data-type="bar"]) .z-sparkline__svg {
     mask: var(--z-mark-mask, none) 0 0 / var(--z-mark-step, 6px) var(--z-mark-step, 6px) round;
   }
   /* El borde del área ya sale a puntos con la trama: la línea va seguida y más ancha para que llene una celda. */
   .z-chart[data-type="area"]:not([data-patterns]) .z-chart__line {
     stroke-dasharray: none;
     stroke-width: var(--z-mark-edge, var(--z-chart-line-width));
+  }
+  .z-sparkline[data-type="area"] .z-sparkline__line {
+    stroke-dasharray: none;
+    stroke-width: var(--z-mark-edge, 1.5px);
   }
 }

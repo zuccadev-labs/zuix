@@ -35,6 +35,7 @@ import { emit, inDom } from "./forms-popup";
 import { closeDialog } from "./core";
 import { byRef, setMarkup, type Listen } from "./shared";
 import { popoverOpen, showPopover } from "../core/popover";
+import { inheritSkin } from "../core/skin";
 
 registerIcons([xMark]);
 
@@ -154,6 +155,7 @@ export function startTour({
   const ring = document.createElement("div");
   ring.className = "z-tour__ring";
   ring.setAttribute("aria-hidden", "true");
+  inheritSkin(card, document.activeElement);
   document.body.append(ring, card);
   let index = clampStep(start, steps.length);
   let open = true;
