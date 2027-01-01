@@ -630,6 +630,77 @@ export default async function ({ page, test, ok }) {
       await until("la página de antes", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: búsqueda, ventana flotante y mosaico se editan abiertos, y en la vista previa funcionan", async () => {
+      write([
+        {
+          id: "search",
+          type: "SearchView",
+          props: { label: "Search site" },
+          children: [{ id: "hit", type: "Paragraph", children: [text("hit-t", "Recent search")] }],
+        },
+        {
+          id: "panel",
+          type: "FloatingPanel",
+          slots: {
+            trigger: [{ id: "open-panel", type: "Button", children: [text("open-panel-t", "Open notes")] }],
+            title: [text("panel-t", "Notes")],
+          },
+          children: [{ id: "in-panel", type: "Paragraph", children: [text("in-panel-t", "Inside notes")] }],
+        },
+        {
+          id: "palette",
+          type: "CommandPalette",
+          props: {
+            groups: [
+              {
+                commands: [
+                  { id: "projects", label: "Projects" },
+                  { id: "billing", label: "Billing", keywords: ["invoices"] },
+                ],
+              },
+            ],
+          },
+          slots: { trigger: [{ id: "open-palette", type: "Button", children: [text("open-palette-t", "Commands")] }] },
+        },
+        {
+          id: "tiles",
+          type: "PaneLayout",
+          children: ["A", "B"].map((name) => ({
+            id: `tile-${name}`,
+            type: "PaneLayoutPane",
+            slots: { title: [text(`tile-${name}-t`, name)] },
+            children: [{ id: `tile-${name}-p`, type: "Paragraph", children: [text(`tile-${name}-pt`, `Pane ${name}`)] }],
+          })),
+        },
+      ]);
+      await until("los bloques", () => node("open-panel").isVisible());
+      ok(!(await node("in-panel").isVisible()), "la ventana flotante sale abierta sin elegirla");
+      await node("open-panel").click();
+      await until("la ventana en su sitio", () => node("in-panel").isVisible());
+      await node("search").locator(".z-searchview__bar").click();
+      await until("los resultados en su sitio", () => node("hit").isVisible());
+      await until("la ventana recogida al elegir otro bloque", async () => !(await node("in-panel").isVisible()));
+      ok(!(await canvas().evaluate(() => Boolean(document.querySelector("dialog:modal")))), "la búsqueda bloquea el lienzo");
+      await editor.getByRole("button", { name: "Vista previa" }).click();
+      const view = () => editor.frames().find((f) => f.url().includes("?preview"));
+      await until("la vista previa", () => view().getByRole("button", { name: "Open notes" }).isVisible());
+      await view().getByRole("button", { name: "Open notes" }).click();
+      const notes = () => view().getByRole("dialog", { name: "Notes" });
+      await until("la ventana flotante", () => notes().isVisible());
+      await notes().getByRole("button", { name: "Close" }).click();
+      await until("la ventana cerrada", async () => !(await notes().isVisible()));
+      await view().getByRole("button", { name: "Commands" }).click();
+      await view().getByRole("combobox", { name: "Command palette" }).fill("invoices");
+      await until("solo la orden que coincide", async () => (await view().getByRole("option").allTextContents()).join() === "Billing");
+      await editor.keyboard.press("Escape");
+      await view().getByRole("button", { name: "A pane actions" }).click();
+      await view().getByRole("menuitem", { name: "Close pane" }).click();
+      await until("queda un panel", async () => (await view().locator(".z-panelayout__pane").count()) === 1);
+      await editor.getByRole("button", { name: "Volver a editar" }).click();
+      write(PAGE.body);
+      await until("la página de antes", () => node("cta").isVisible());
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);
