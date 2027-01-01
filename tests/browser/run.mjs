@@ -9,6 +9,7 @@
 //   chromium es el Chrome del sistema; firefox y webkit son los de Playwright
 //   (`pnpm exec playwright-core install firefox webkit`). Termina con código ≠ 0 si algún caso falla
 //   en algún navegador. Capturas y results.json en tests/browser/shots/<navegador>/.
+import "../own-network.mjs";
 import { spawn, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -203,6 +203,12 @@ En las tres:
 cristal. Necesita una pantalla X (`xvfb-run -a pnpm test:blur`). Existe porque el Firefox sin interfaz, y sus
 capturas, no dibujan `backdrop-filter`, y quería saber si era el navegador o la captura: es la captura.
 
+**Red propia.** En Linux los tres runners se relanzan en un espacio de red aparte (`tests/own-network.mjs`, con
+`unshare` y sin permisos de administrador). Sin él, un contenedor de Docker que arranca o la wifi que se reconecta
+cambian la red del equipo, y Chromium corta con `ERR_NETWORK_CHANGED` las cargas en curso, también las de
+`127.0.0.1`: fallaba un caso cualquiera. Dentro no hay Internet, y las pruebas no lo necesitan. `OWN_NETWORK=0` lo
+desactiva. En GitHub Actions no se usa; si el equipo no lo permite, el runner lo avisa y sigue en la red de siempre.
+
 Con la máquina muy cargada un caso puede fallar por tiempos; repetirlo lo confirma o lo descarta. Los tres
 runners admiten `--repeat=N`:
 
