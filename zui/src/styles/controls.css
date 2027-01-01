@@ -94,7 +94,7 @@
   .z-circular__value {
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading-lg);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     font-variant-numeric: tabular-nums;
     letter-spacing: var(--z-tracking-snug);
     line-height: var(--z-leading-tight);

@@ -470,7 +470,7 @@
   .z-empty__title {
     margin: 0;
     color: var(--z-fg);
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-display);
     line-height: var(--z-leading-snug);

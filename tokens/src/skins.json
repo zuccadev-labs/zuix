@@ -52,9 +52,7 @@
     },
     "liquid": {
       "label": "Liquid Glass",
-      "use": [
-        "tints"
-      ],
+      "use": ["tints"],
       "tokens": {
         "glass-blur": "16px",
         "glass-blur-elevated": "24px",
@@ -71,10 +69,7 @@
     },
     "flat": {
       "label": "Plano",
-      "use": [
-        "opaque",
-        "shadowless"
-      ],
+      "use": ["opaque", "shadowless"],
       "tokens": {
         "glass-border": "transparent",
         "card-border": "transparent",
@@ -91,11 +86,7 @@
     },
     "dots": {
       "label": "Puntos",
-      "use": [
-        "opaque",
-        "shadowless",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "tints"],
       "tokens": {
         "canvas-gradient": "radial-gradient(circle, {dots-ink} 1px, transparent 1.5px) 0 0 / {dots-step} {dots-step}",
         "glass-bg": "{canvas}",
@@ -120,16 +111,17 @@
         "font-axis": "'ROND' 100",
         "mark-mask": "radial-gradient(circle, black 2.2px, transparent 2.7px)",
         "mark-line": "4px",
-        "mark-dash": "0 7"
+        "mark-dash": "0 7",
+        "mark-edge": "8px",
+        "figure-weight": "900",
+        "mark-cell-radius": "{radius-full}",
+        "font-figure": "{font-dots}",
+        "font-display-small": "{font-sans}"
       }
     },
     "brutal": {
       "label": "Neobrutalista",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square"
-      ],
+      "use": ["opaque", "shadowless", "square"],
       "tokens": {
         "glass-border": "{fg}",
         "card-border": "{fg}",
@@ -159,11 +151,7 @@
     },
     "soft": {
       "label": "Relieve suave",
-      "use": [
-        "opaque",
-        "shadowless",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "tints"],
       "tokens": {
         "heatmap-2": "color-mix(in srgb, {heatmap-hue} 46%, {surface-solid})",
         "heatmap-pos-2": "color-mix(in srgb, {heatmap-pos-hue} 43%, {surface-solid})",
@@ -210,12 +198,7 @@
     },
     "clay": {
       "label": "Arcilla",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "surface-solid": "color-mix(in srgb, {accent} 4%, {base-surface-solid})",
         "card-bg": "{surface-solid}",
@@ -259,9 +242,7 @@
     },
     "tactile": {
       "label": "Táctil",
-      "use": [
-        "opaque"
-      ],
+      "use": ["opaque"],
       "tokens": {
         "elevation-rim": "{tact-bevel}",
         "card-sheen": "linear-gradient(180deg, {tact-hi}, transparent 60%)",
@@ -295,12 +276,7 @@
     },
     "terminal": {
       "label": "Terminal",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "glass-bg": "{canvas}",
         "overlay": "{canvas}",
@@ -321,12 +297,7 @@
     },
     "tonal": {
       "label": "Tonal",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "overlay": "color-mix(in srgb, {accent} 6%, {base-surface-solid})",
         "canvas": "color-mix(in srgb, {accent} 4%, {base-canvas})",
@@ -355,12 +326,7 @@
     },
     "swiss": {
       "label": "Suizo",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "glass-bg": "{canvas}",
         "overlay": "{canvas}",
@@ -376,12 +342,7 @@
     },
     "neon": {
       "label": "Neón",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "surface-solid": "color-mix(in srgb, {accent} 2%, {base-surface-solid})",
         "card-bg": "{surface-solid}",
@@ -410,12 +371,7 @@
     },
     "mica": {
       "label": "Mica",
-      "use": [
-        "opaque",
-        "shadowless",
-        "square",
-        "tints"
-      ],
+      "use": ["opaque", "shadowless", "square", "tints"],
       "tokens": {
         "glass-bg": "{canvas}",
         "overlay": "color-mix(in srgb, {surface-solid} 86%, transparent)",

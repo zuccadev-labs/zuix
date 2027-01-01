@@ -546,7 +546,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-title);
     font-weight: var(--z-weight-display);
     letter-spacing: var(--z-tracking-snug);

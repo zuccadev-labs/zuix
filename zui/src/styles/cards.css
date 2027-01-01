@@ -415,7 +415,7 @@
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading-lg);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     line-height: var(--z-leading-snug);
     letter-spacing: var(--z-tracking-snug);
     text-wrap: balance;
@@ -455,7 +455,7 @@
   }
   .z-product-card__title {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-title);
     font-weight: var(--z-weight-semibold);
     line-height: var(--z-leading-snug);
@@ -536,7 +536,7 @@
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading-lg);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     line-height: var(--z-leading-tight);
     letter-spacing: var(--z-tracking-snug);
     font-variant-numeric: tabular-nums;
@@ -572,7 +572,7 @@
   }
   .z-pricing-card__name {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-semibold);
   }
@@ -747,7 +747,7 @@
     margin-block-start: var(--z-space-1);
   }
   .z-pricing-comparison__amount {
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -832,7 +832,7 @@
     margin: 0;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading-lg);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     line-height: var(--z-leading-snug);
     letter-spacing: var(--z-tracking-snug);
     text-wrap: balance;
@@ -855,7 +855,7 @@
     flex: none;
     margin: 0;
     color: var(--z-success-text);
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -1018,7 +1018,7 @@
     align-self: end;
     font-family: var(--z-font-display);
     font-size: var(--z-text-heading-lg);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     line-height: var(--z-leading-snug);
     letter-spacing: var(--z-tracking-snug);
   }
@@ -1244,7 +1244,7 @@
     align-items: flex-end;
   }
   .z-payment-card__issuer {
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-title);
     font-weight: var(--z-weight-semibold);
     letter-spacing: var(--z-tracking-snug);
@@ -1488,7 +1488,7 @@
     backdrop-filter: blur(var(--z-space-2));
   }
   .z-user-card[data-variant="neon"] .z-user-card__name {
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-bold);
     letter-spacing: var(--z-tracking-normal);

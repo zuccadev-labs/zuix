@@ -88,7 +88,7 @@ export interface StepOptions {
 export function step(particles: ConfettiParticle[], o: StepOptions = {}): number {
   const dt = Math.min(4, Math.max(0, o.dt ?? 1));
   const gravity = o.gravity ?? 0.35;
-  const drag = Math.pow(o.drag ?? 0.985, dt);
+  const drag = (o.drag ?? 0.985) ** dt;
   const decay = dt / (o.ticks ?? 180);
   let alive = 0;
   for (const p of particles) {

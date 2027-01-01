@@ -83,7 +83,7 @@
   }
   .z-card__title {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-title);
     font-weight: var(--z-weight-semibold);
     line-height: var(--z-leading-snug);
@@ -219,7 +219,7 @@
   }
   .z-panel__title {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-display);
     letter-spacing: var(--z-tracking-snug);
@@ -510,7 +510,7 @@
   .z-timer__display {
     color: var(--z-fg);
     font-size: var(--z-text-display-sm);
-    font-weight: var(--z-weight-semibold);
+    font-weight: var(--z-figure-weight, var(--z-weight-semibold));
     font-variant-numeric: tabular-nums;
     line-height: 1;
     white-space: nowrap;

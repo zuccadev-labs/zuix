@@ -367,7 +367,7 @@
   }
   .z-user-card__stat:not(.z-stat-group__item) dd {
     margin: 0;
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-display);
     font-variant-numeric: tabular-nums;

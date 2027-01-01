@@ -337,7 +337,7 @@
     gap: var(--z-space-2);
     padding-inline: var(--z-space-2) var(--z-space-3);
     color: var(--z-fg);
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-bold);
     letter-spacing: var(--z-tracking-tight);
@@ -680,7 +680,7 @@
     align-items: center;
     gap: var(--z-space-2);
     color: var(--z-fg);
-    font-family: var(--z-font-display);
+    font-family: var(--z-font-display-small, var(--z-font-display));
     font-size: var(--z-text-heading);
     font-weight: var(--z-weight-bold);
     letter-spacing: var(--z-tracking-tight);
