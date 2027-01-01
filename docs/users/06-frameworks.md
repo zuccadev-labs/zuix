@@ -165,7 +165,7 @@ Algunas piezas que pintan varios componentes sin un dueño claro tienen una hoja
 bloque (`chart.css`, de todas las gráficas): se cargan solas por `@import`, no hace falta nombrarlas. Lo que
 cuenta como contrato son las hojas de componente y `base.css`; qué importa cada una puede cambiar entre versiones.
 
-Los iconos siguen la misma idea. `@zuccadev-labs/zuix-zicon/all` (o `/element` sin React) registra los 389;
+Los iconos siguen la misma idea. `@zuccadev-labs/zuix-zicon/all` (o `/element` sin React) registra los 397;
 una aplicación en producción registra los suyos y los que dibujan por dentro los componentes que usa
 ([Zicon](./02-zicon.md#incluir-solo-algunos-iconos)). Sin React, cada familia de `zui/dom` ya registra los iconos
 que dibuja: queda definir `<z-icon>` sin el set completo y registrar los del marcado de la aplicación:

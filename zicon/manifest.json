@@ -2,7 +2,7 @@
  "name": "@zuccadev-labs/zuix-zicon",
  "source": "Dazicon y dibujos propios",
  "box": 24,
- "count": 389,
+ "count": 397,
  "variants": [
   "outline",
   "solid"
@@ -3068,6 +3068,28 @@
    ]
   },
   {
+   "name": "code-braces",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "code",
+    "braces",
+    "código",
+    "llaves",
+    "json",
+    "api",
+    "curly braces",
+    "object",
+    "schema",
+    "objeto",
+    "esquema"
+   ],
+   "emoji": []
+  },
+  {
    "name": "code-bracket",
    "category": "system",
    "variants": [
@@ -4736,6 +4758,28 @@
    "emoji": []
   },
   {
+   "name": "hub",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "hub",
+    "concentrador",
+    "network",
+    "broker",
+    "nodes",
+    "gateway",
+    "integrations",
+    "red",
+    "nodos",
+    "integraciones",
+    "pasarela"
+   ],
+   "emoji": []
+  },
+  {
    "name": "identification",
    "category": "user",
    "variants": [
@@ -4962,6 +5006,29 @@
     "viñetas",
     "list view",
     "vista de lista"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "live-stream",
+   "category": "media",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "live",
+    "stream",
+    "en vivo",
+    "flujo de datos",
+    "streaming",
+    "broadcast",
+    "live video",
+    "on air",
+    "directo",
+    "emisión",
+    "retransmisión",
+    "vídeo en directo"
    ],
    "emoji": []
   },
@@ -5695,6 +5762,28 @@
    "emoji": []
   },
   {
+   "name": "pipeline",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "pipeline",
+    "tubería",
+    "ci",
+    "cd",
+    "stages",
+    "steps",
+    "deployment",
+    "etapas",
+    "fases",
+    "despliegue",
+    "integración continua"
+   ],
+   "emoji": []
+  },
+  {
    "name": "play",
    "category": "media",
    "variants": [
@@ -5942,6 +6031,26 @@
    ]
   },
   {
+   "name": "queue",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "queue",
+    "cola",
+    "message queue",
+    "buffer",
+    "jobs",
+    "broker",
+    "cola de mensajes",
+    "trabajos",
+    "tareas pendientes"
+   ],
+   "emoji": []
+  },
+  {
    "name": "queue-list",
    "category": "sort",
    "variants": [
@@ -6103,6 +6212,25 @@
    "emoji": [
     "🚀"
    ]
+  },
+  {
+   "name": "rss",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "rss",
+    "feed",
+    "subscribe",
+    "syndication",
+    "news",
+    "suscripción",
+    "fuente",
+    "noticias"
+   ],
+   "emoji": []
   },
   {
    "name": "save",
@@ -6629,6 +6757,28 @@
     "circle",
     "detener",
     "círculo"
+   ],
+   "emoji": []
+  },
+  {
+   "name": "stream",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "stream",
+    "flujo de datos",
+    "streaming",
+    "data stream",
+    "sse",
+    "events",
+    "realtime",
+    "tokens",
+    "transmisión",
+    "tiempo real",
+    "eventos"
    ],
    "emoji": []
   },
@@ -7189,6 +7339,27 @@
    "emoji": [
     "🌊"
    ]
+  },
+  {
+   "name": "webhook",
+   "category": "system",
+   "variants": [
+    "outline",
+    "solid"
+   ],
+   "keywords": [
+    "webhook",
+    "hook",
+    "callback",
+    "event",
+    "integration",
+    "http callback",
+    "gancho",
+    "evento",
+    "integración",
+    "notificación"
+   ],
+   "emoji": []
   },
   {
    "name": "wifi",

@@ -1,6 +1,6 @@
 # Zicon · guía para agentes
 
-Guía para los agentes de IA que usan `@zuccadev-labs/zuix-zicon`: 389 iconos en dos variantes (`outline`,
+Guía para los agentes de IA que usan `@zuccadev-labs/zuix-zicon`: 397 iconos en dos variantes (`outline`,
 `solid`), caja de 24 × 24. 332 salen de Dazicon y 57 son dibujos propios del mantenedor con el mismo lenguaje de
 línea. Formato: reglas → patrones → verificación.
 
@@ -18,7 +18,7 @@ línea. Formato: reglas → patrones → verificación.
 4. **El color se hereda.** El icono usa `currentColor`; el color lo pone el texto que lo rodea, con tokens.
 5. **Decorativo o informativo.** Sin `label` el icono se oculta a lectores de pantalla. Si comunica algo por
    sí solo (un botón sin texto), lleva `label`.
-6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 115 iconos las dos
+6. **`outline` por defecto.** `solid` se reserva para el estado activo o seleccionado. En 119 iconos las dos
    variantes son el mismo dibujo: no cuentes con `solid` como única señal de estado.
 7. **Sin `innerHTML`.** En código que construye el DOM se usa `iconElement()`; `iconSvg()` devuelve una
    cadena y es para render en servidor o plantillas de texto.
@@ -105,12 +105,12 @@ registrar sale vacío y la consola lo avisa.
 | `sort` | Organización | 32 |
 | `buildings` | Edificios | 6 |
 | `ecommerce` | Comercio | 9 |
-| `media` | Multimedia | 22 |
+| `media` | Multimedia | 23 |
 | `symbols` | Símbolos | 51 |
 | `communication` | Comunicación | 23 |
 | `editor` | Edición | 14 |
 | `misc` | Misceláneos | 28 |
-| `system` | Sistema | 15 |
+| `system` | Sistema | 22 |
 | `design` | Diseño | 2 |
 | `charts` | Gráficos | 8 |
 | `others` | Otros | 26 |

@@ -1,6 +1,6 @@
 # @zuccadev-labs/zuix-zicon
 
-The icon standard of the zuix suite: 389 icons in two variants (`outline` and `solid`), on a 24 × 24 box,
+The icon standard of the zuix suite: 397 icons in two variants (`outline` and `solid`), on a 24 × 24 box,
 with categories and keywords in Spanish and English. 332 come from the Dazicon set and 57 (weather, transport,
 text editing, panels and a few more) are my own drawings in the same line style. They are used by name from React, as a `<z-icon>`
 element, as an SVG node or string, from a sprite, or as single files.
@@ -138,7 +138,7 @@ application, so `<Icon>` and `<z-icon>` draw them by name
 
 - The `outline` variant is drawn as a filled shape: stroke width cannot be adjusted.
 - There is a single 24 px box.
-- 115 of the 389 icons are identical in `outline` and `solid`: the source drawing does not distinguish them.
+- 119 of the 397 icons are identical in `outline` and `solid`: the source drawing does not distinguish them.
 - `<use>` pointing at an external `sprite.svg` only works when the sprite is served from the same origin as
   the page.
 
@@ -152,7 +152,7 @@ The guides are written in Spanish.
 
 ## Español
 
-Estándar iconográfico de la suite zuix: 389 iconos en `outline` y `solid`. La guía está en español en
+Estándar iconográfico de la suite zuix: 397 iconos en `outline` y `solid`. La guía está en español en
 [`docs/users/02-zicon.md`](https://github.com/zuccadev-labs/zuix/blob/main/docs/users/02-zicon.md).
 
 ## License
