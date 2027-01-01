@@ -25,7 +25,8 @@ export interface TabsProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  variant?: "segmented" | "pill" | "underline";
+  /** `folder`: pestañas de carpeta que se funden con su panel. */
+  variant?: "segmented" | "pill" | "underline" | "folder";
   size?: "sm" | "md";
   orientation?: "horizontal" | "vertical";
   /** Nombre accesible de la lista de pestañas. */
