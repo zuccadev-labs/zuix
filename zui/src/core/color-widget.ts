@@ -532,6 +532,8 @@ function tree(c: Config, s: ColorState, uid: string): VEl {
           popovertarget: `${uid}-panel`,
           "aria-haspopup": "dialog",
           "aria-expanded": s.open ? "true" : "false",
+          // El valor solo no dice de qué es el color.
+          "aria-label": `${c.label}: ${value}`,
           "data-part": "trigger",
           disabled: c.disabled || undefined,
         },
