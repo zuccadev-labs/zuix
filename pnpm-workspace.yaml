@@ -76,24 +76,13 @@ overrides:
   # GHSA-qx47-vpjg-465w (moderados), vía Docusaurus > cheerio, svgo y html-webpack-plugin. No hay parche en la 2 ni en
   # la 3. La 4 retiró isTag y compañía, que css-select 4 y 5 aún piden: patches/domutils@4.1.2.patch las devuelve.
   "domutils@<4.1.2": 4.1.2
+  # html-minifier-terser <= 8.0.0: GHSA-8hjf-fpv2-qp3w y GHSA-fqqw-8w82-9whr (altos), GHSA-rhj3-8v7v-9x9v,
+  # GHSA-64vc-xmc6-68xc, GHSA-w94h-pxwq-2r67, GHSA-8qm5-hj8f-2jcg, GHSA-xj2w-hgmw-33h3 y GHSA-xwg2-h89f-j6f4
+  # (moderados). No tiene versión corregida, así que sale del árbol: el sitio minifica con SWC. Docusaurus lo cargaba al
+  # arrancar aunque no lo usara; patches/@docusaurus__bundler@3.10.2.patch lo carga solo si se elige Terser.
+  # html-webpack-plugin lo carga solo para minificar, y aquí solo sirve la página de desarrollo, sin minificar.
+  html-minifier-terser: "-"
 
 patchedDependencies:
+  "@docusaurus/bundler@3.10.2": patches/@docusaurus__bundler@3.10.2.patch
   domutils@4.1.2: patches/domutils@4.1.2.patch
-
-# Avisos sin versión corregida, revisados uno a uno. `pnpm audit` los da por vistos; cualquier otro sigue haciendo
-# fallar la CI. Cada línea se retira en cuanto exista una versión corregida (entonces pasa a `overrides`).
-auditConfig:
-  ignoreGhsas:
-    # html-minifier-terser <= 8.0.0 (dos altos y seis moderados, publicados el 2026-12-30). No hay versión corregida; el
-    # arreglo está en otro paquete, html-minifier 5.6.4, que solo es ESM y Docusaurus lo pide con require(). El sitio lo
-    # carga pero no lo ejecuta: `faster` minifica con SWC, y html-webpack-plugin solo se usa en el servidor de
-    # desarrollo, sin minificar. Lo comprobé compilando con el paquete sustituido por uno que lanza un error. Ningún
-    # paquete publicado depende de él.
-    - GHSA-8hjf-fpv2-qp3w
-    - GHSA-fqqw-8w82-9whr
-    - GHSA-rhj3-8v7v-9x9v
-    - GHSA-64vc-xmc6-68xc
-    - GHSA-w94h-pxwq-2r67
-    - GHSA-8qm5-hj8f-2jcg
-    - GHSA-xj2w-hgmw-33h3
-    - GHSA-xwg2-h89f-j6f4

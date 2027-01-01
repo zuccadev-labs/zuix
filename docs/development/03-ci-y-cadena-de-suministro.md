@@ -99,9 +99,10 @@ lleva el identificador del aviso que corrige y se retira cuando la dependencia p
 Además:
 
 - `pnpm audit` es un paso de `ci`: una vulnerabilidad conocida en el árbol hace fallar el pull request. Un
-  aviso sin versión corregida no se puede resolver con un `override`: lo reviso y, si no afecta a lo que se
-  publica, lo anoto por su identificador en `auditConfig.ignoreGhsas`, con el motivo. Hoy solo están los de
-  `html-minifier-terser`: Docusaurus lo carga, pero este sitio minifica con SWC y no llega a ejecutarlo.
+  aviso sin versión corregida no se puede resolver subiendo la dependencia: si el repositorio no la ejecuta, la
+  saco del árbol (`html-minifier-terser: "-"`, con un parche para que Docusaurus no la cargue: el sitio minifica
+  con SWC). Solo si no se puede quitar y no afecta a lo que se publica, la anoto por su identificador en
+  `auditConfig.ignoreGhsas`, con el motivo. Hoy no hay ninguna.
 - Dependabot propone actualizaciones una vez por semana, agrupadas, y espera siete días desde que una versión
   se publica (catorce para una versión mayor). Las de seguridad no esperan.
 - `examples/react18` se queda en React 18 a propósito y Dependabot no lo toca. Los paquetes publicados no tienen dependencias

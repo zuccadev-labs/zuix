@@ -1,0 +1,21 @@
+diff --git a/lib/minifyHtml.js b/lib/minifyHtml.js
+index 39c73b4d216bf890e52714e6ad05ede0ca6321ec..494190533389cdf7a401229afe4605b03f5544ce 100644
+--- a/lib/minifyHtml.js
++++ b/lib/minifyHtml.js
+@@ -7,7 +7,6 @@
+  */
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.getHtmlMinifier = getHtmlMinifier;
+-const html_minifier_terser_1 = require("html-minifier-terser");
+ const importFaster_1 = require("./importFaster");
+ // Historical env variable
+ const SkipHtmlMinification = process.env.SKIP_HTML_MINIFICATION === 'true';
+@@ -30,7 +29,7 @@ async function getTerserMinifier() {
+     return {
+         minify: async function minifyHtmlWithTerser(html) {
+             try {
+-                const code = await (0, html_minifier_terser_1.minify)(html, {
++                const code = await require("html-minifier-terser").minify(html, {
+                     // When enabled => React hydration errors
+                     removeComments: false,
+                     removeRedundantAttributes: false,
