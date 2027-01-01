@@ -143,6 +143,16 @@
     box-shadow: var(--z-card-shadow), var(--z-card-glow);
   }
   /* Grano: ruido de feTurbulence como máscara sobre el color del texto, debajo del contenido. */
+  /* Apilada: dos hojas que asoman por arriba, cada una más estrecha. Son sombras sin desenfoque: no
+     añaden cajas. La merma es pequeña porque también la resta el radio de la esquina. */
+  .z-card[data-stacked] {
+    --z-card-sheet: color-mix(in srgb, var(--z-surface-solid) 72%, transparent);
+    margin-block-start: var(--z-space-7);
+    box-shadow:
+      0 -15px 0 -6px var(--z-card-sheet),
+      0 -30px 0 -12px var(--z-card-sheet),
+      var(--z-card-shadow);
+  }
   .z-card[data-grain] {
     position: relative;
     isolation: isolate;

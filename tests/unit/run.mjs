@@ -27,6 +27,7 @@ if (!files.length) {
 // Lógica pura que debe quedar cubierta. Un módulo nuevo de lógica se añade aquí con su prueba.
 const COVERED = [
   "zui/src/core/arc-menu.ts",
+  "zui/src/core/particle-ring.ts",
   "zui/src/core/locale.ts",
   "zui/src/locales/load.ts",
   "tokens/src/color.mjs",

@@ -40,22 +40,22 @@
 }
 @layer zui.effects {
   /* Tono de cada efecto: relleno o borde (no texto). */
-  :is(.z-beam, .z-glow, .z-attention) {
+  :is(.z-beam, .z-glow, .z-attention, .z-particle-ring) {
     --z-effect-color: var(--z-accent);
   }
-  :is(.z-beam, .z-glow, .z-attention)[data-tone="info"] {
+  :is(.z-beam, .z-glow, .z-attention, .z-particle-ring)[data-tone="info"] {
     --z-effect-color: var(--z-info);
   }
-  :is(.z-beam, .z-glow, .z-attention)[data-tone="success"] {
+  :is(.z-beam, .z-glow, .z-attention, .z-particle-ring)[data-tone="success"] {
     --z-effect-color: var(--z-success);
   }
-  :is(.z-beam, .z-glow, .z-attention)[data-tone="warning"] {
+  :is(.z-beam, .z-glow, .z-attention, .z-particle-ring)[data-tone="warning"] {
     --z-effect-color: var(--z-warning);
   }
-  :is(.z-beam, .z-glow, .z-attention)[data-tone="danger"] {
+  :is(.z-beam, .z-glow, .z-attention, .z-particle-ring)[data-tone="danger"] {
     --z-effect-color: var(--z-danger);
   }
-  :is(.z-beam, .z-glow)[data-tone="neutral"] {
+  :is(.z-beam, .z-glow, .z-particle-ring)[data-tone="neutral"] {
     --z-effect-color: var(--z-fg);
   }
 
@@ -533,6 +533,74 @@
   @media (prefers-reduced-transparency: reduce) {
     .z-glow__fill {
       display: none;
+    }
+  }
+
+  /* ---- ParticleRing ---- Cuatro capas de puntos; cada una gira a su paso y en su sentido. */
+  .z-particle-ring {
+    --z-particle-size: 220px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: min(100%, var(--z-particle-size));
+    aspect-ratio: 1;
+  }
+  .z-particle-ring[data-size="sm"] {
+    --z-particle-size: 140px;
+  }
+  .z-particle-ring[data-size="lg"] {
+    --z-particle-size: 320px;
+  }
+  .z-particle-ring__svg {
+    grid-area: 1 / 1;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  .z-particle-ring__layer {
+    fill: none;
+    stroke: var(--z-effect-color);
+    stroke-linecap: round;
+    stroke-opacity: 0.55;
+    transform-origin: 50% 50%;
+  }
+  .z-particle-ring__layer:nth-child(n + 3) {
+    stroke-opacity: 0.95;
+  }
+  .z-particle-ring__content {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-inline-size: 62%;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .z-particle-ring[data-active] .z-particle-ring__layer {
+      animation: z-particle-spin 48s linear infinite;
+    }
+    .z-particle-ring[data-active] .z-particle-ring__layer:nth-child(even) {
+      animation-duration: 34s;
+      animation-direction: reverse;
+    }
+    .z-particle-ring[data-active] .z-particle-ring__layer:nth-child(4) {
+      animation-duration: 26s;
+    }
+  }
+  .z-particle-ring[data-offscreen] .z-particle-ring__layer {
+    animation-play-state: paused;
+  }
+  @keyframes z-particle-spin {
+    50% {
+      transform: rotate(180deg) scale(1.05);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (forced-colors: active) {
+    .z-particle-ring__layer {
+      stroke: CanvasText;
     }
   }
 

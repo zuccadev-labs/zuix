@@ -1,6 +1,6 @@
 {
  "name": "@zuccadev-labs/zuix-zui",
- "count": 277,
+ "count": 278,
  "groups": {
   "actions": [
    "ArcMenu",
@@ -167,6 +167,7 @@
    "BorderBeam",
    "Confetti",
    "Glow",
+   "ParticleRing",
    "TextEffect",
    "Wallpaper"
   ],
@@ -10344,6 +10345,12 @@
      "description": "Grano fino (ruido SVG) sobre la superficie."
     },
     {
+     "name": "stacked",
+     "type": "boolean",
+     "default": false,
+     "description": "Asoman dos hojas por detrás: hay más tarjetas debajo (historial, mediciones anteriores). Es solo visual."
+    },
+    {
      "name": "as",
      "type": "enum",
      "values": [
@@ -10435,6 +10442,10 @@
     {
      "title": "Tarjeta entera clicable",
      "code": "<Card surface=\"elevated\" as=\"article\">\n  <CardHeader title=\"Atlas\" subtitle=\"Design tokens rollout\" href=\"/projects/atlas\" />\n  <CardFooter>\n    <Button size=\"sm\">Share</Button>\n  </CardFooter>\n</Card>"
+    },
+    {
+     "title": "Apilada",
+     "code": "<Card stacked surface=\"elevated\">\n  <CardHeader title=\"ECG\" subtitle=\"Last check, Feb 12, 2025\" />\n</Card>"
     }
    ],
    "origin": "Card del design system base con la superficie de tarjeta de zutool.",
@@ -18550,6 +18561,87 @@
     }
    ],
    "file": "zui/src/components/effects/Glow.manifest.json"
+  },
+  {
+   "name": "ParticleRing",
+   "group": "effects",
+   "status": "new",
+   "description": "Corona de partículas que gira alrededor de una cifra, para una medición o una grabación en curso. El dibujo es fijo y lo mueve la hoja: no usa lienzo ni JavaScript.",
+   "import": "import { ParticleRing } from \"@zuccadev-labs/zuix-zui\"",
+   "props": [
+    {
+     "name": "tone",
+     "type": "enum",
+     "values": [
+      "accent",
+      "info",
+      "success",
+      "warning",
+      "danger",
+      "neutral"
+     ],
+     "default": "accent"
+    },
+    {
+     "name": "size",
+     "type": "enum",
+     "values": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "default": "md"
+    },
+    {
+     "name": "active",
+     "type": "boolean",
+     "default": true,
+     "description": "La corona gira. Sin él, queda quieta."
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": "Lo que va en el centro: una cifra con su unidad, un icono."
+    }
+   ],
+   "states": [
+    "rest",
+    "active",
+    "offscreen"
+   ],
+   "tokens": [
+    "accent",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ],
+   "classes": [
+    "z-particle-ring",
+    "z-particle-ring__svg",
+    "z-particle-ring__layer",
+    "z-particle-ring__content"
+   ],
+   "cssVars": [
+    "--z-particle-size"
+   ],
+   "behavior": "dom",
+   "whenToUse": "Una sola pieza protagonista: la medición que se está haciendo, la grabación en marcha.",
+   "whenNotToUse": "Como indicador de carga (Spinner, DotMatrix) o varias a la vez en la misma pantalla.",
+   "a11y": "Los puntos llevan aria-hidden: el estado lo dice el texto del centro. Mientras se mueve, ofrece un control para pararla (`active`), como pide WCAG 2.2.2. Con movimiento reducido queda quieta, y fuera de pantalla se detiene.",
+   "examples": [
+    {
+     "title": "Medición en curso",
+     "code": "<ParticleRing tone=\"danger\">\n  <strong style={{ fontFamily: \"var(--z-font-dots)\", fontSize: \"var(--z-text-display)\" }}>85</strong>\n  <span>bpm</span>\n</ParticleRing>"
+    }
+   ],
+   "html": [
+    {
+     "title": "Medición en curso",
+     "code": "<div class=\"z-particle-ring\" data-tone=\"danger\" data-size=\"md\" data-active>\n  <div class=\"z-particle-ring__content\">\n    <strong style=\"font-family: var(--z-font-dots); font-size: var(--z-text-display)\">85</strong>\n    <span>bpm</span>\n  </div>\n</div>"
+    }
+   ],
+   "file": "zui/src/components/effects/ParticleRing.manifest.json"
   },
   {
    "name": "TextEffect",
