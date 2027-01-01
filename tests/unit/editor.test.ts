@@ -521,6 +521,8 @@ describe("DOM y React", () => {
     ctx.mock.timers.enable({ apis: ["Date"], now: Date.UTC(2026, 10, 19, 9, 42) });
     const norm = (s: string) =>
       s
+        // React adelanta la carga de las imágenes con un <link> que no es del bloque.
+        .replace(/<link rel="preload"[^>]*>/g, "")
         .replace(/\s*\/>/g, ">")
         .replace(/ ([a-z-]+)=""/g, " $1")
         .replace(/style="([^"]*)"/g, (_, x: string) => `style="${x.replace(/\s+|;$/g, "")}"`)
@@ -552,7 +554,7 @@ describe("DOM y React", () => {
     const html = renderToStaticMarkup(toReact(d, { catalog, components: zui as unknown as Record<string, unknown> }));
     assert.match(html, /class="z-btn z-btn--primary"/);
     assert.match(html, /margin:var\(--z-space-2\)/);
-    assert.throws(() => toReact(doc([{ id: "r", type: "ItemGroup" }]), { catalog }), /sin componente/);
+    assert.throws(() => toReact(doc([{ id: "r", type: "Chart" }]), { catalog }), /sin componente/);
     void React;
   });
 });

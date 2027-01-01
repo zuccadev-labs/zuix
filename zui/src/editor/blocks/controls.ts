@@ -29,6 +29,7 @@ import {
   REQUIRED,
   SIZES,
 } from "./forms";
+import { FORMAT, formatOf } from "./pieces";
 import {
   BLOCK,
   bool,
@@ -42,11 +43,11 @@ import {
   listOf,
   PHRASING,
   PHRASING_STATIC,
-  record,
   rows,
   s,
   text,
   zicon,
+  jsonScript,
 } from "./shared";
 
 type Props = Record<string, JsonValue>;
@@ -249,19 +250,7 @@ export const CONTROL_BLOCKS: BlockSpec[] = [
       max: true,
       step: true,
       largeStep: true,
-      formatOptions: {
-        type: "object",
-        additionalProperties: false,
-        properties: {
-          style: enumOf(["decimal", "currency", "percent", "unit"], "decimal", "Número, moneda, tanto por ciento o medida."),
-          currency: text("Moneda (EUR, USD…), con «currency»."),
-          unit: text("Medida (kilogram, liter…), con «unit»."),
-          minimumFractionDigits: count("Mínimo de decimales."),
-          maximumFractionDigits: count("Máximo de decimales."),
-        },
-        "x-control": "json",
-        description: "Formato del número.",
-      },
+      formatOptions: FORMAT,
       locale: LOCALE,
       controls: true,
       wheel: true,
@@ -282,9 +271,7 @@ export const CONTROL_BLOCKS: BlockSpec[] = [
       const controls = oneOf(props.controls, ["end", "split", "stacked", "none"], "end");
       const [value, min, max, big] = [props.defaultValue, props.min, props.max, props.largeStep].map(finite);
       const step = finite(props.step) ?? 1;
-      const format = Object.keys(record(props.formatOptions)).length
-        ? (record(props.formatOptions) as Intl.NumberFormatOptions)
-        : undefined;
+      const format = formatOf(props.formatOptions);
       const locale = s(props.locale);
       const disabled = props.disabled === true;
       const target = own.id ?? `${id}-input`;
@@ -1283,17 +1270,7 @@ export const CONTROL_BLOCKS: BlockSpec[] = [
       ),
     },
     render: ({ props, children }) =>
-      h(
-        "div",
-        { class: "z-mentions" },
-        ...children,
-        h(
-          "script",
-          { type: "application/json", "data-props": "" },
-          // Dentro de un <script> las entidades no se leen: esos caracteres van con su escape de JSON.
-          JSON.stringify({ sources: rows(props.sources) }).replace(/[&<>]/g, (ch) => `\\u00${ch.charCodeAt(0).toString(16)}`),
-        ),
-      ),
+      h("div", { class: "z-mentions" }, ...children, jsonScript("data-props", { sources: rows(props.sources) })),
     presets: [
       example(
         "mencionar",

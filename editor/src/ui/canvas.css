@@ -77,6 +77,12 @@ body {
   display: flex;
   inline-size: min(var(--z-modal-width, var(--z-drawer-size)), 100%);
 }
+/* El velo de carga tapa a su contenedor: mientras se edita ocupa un hueco y deja elegir lo que hay alrededor. */
+body:has(.ze-layer) .z-loading-overlay {
+  position: relative;
+  inset: auto;
+  min-block-size: 160px;
+}
 /* Dentro de otro vacío no se repite el aviso. */
 [data-ze-empty] [data-ze-empty] {
   min-block-size: var(--z-space-8);

@@ -686,6 +686,359 @@ const FRESH: Record<string, () => PageNode> = {
   DateTimeRangePicker: () => field("Ventana", el("DateTimeRangePicker", { locale: "es", name: "ventana" })),
   TimeZoneSelect: () =>
     el("TimeZoneSelect", { ariaLabel: "Zona horaria", locale: "es", name: "zona", placeholder: "Busca una zona horaria" }),
+  Avatar: () => el("Avatar", { name: "Ana López", size: "lg" }),
+  AvatarGroup: () =>
+    el("AvatarGroup", { max: 3, ariaLabel: "Equipo", moreLabel: "{n} más" }, [
+      el("Avatar", { name: "Ana López" }),
+      el("Avatar", { name: "Leo Díaz" }),
+      el("Avatar", { name: "Mia Ruiz" }),
+      el("Avatar", { name: "Noa Gil" }),
+    ]),
+  Chip: () => el("Chip", { icon: "tag" }, "Etiqueta"),
+  CircularProgress: () => el("CircularProgress", { label: "Subida", value: 72, showValue: true, size: "lg" }),
+  Progress: () => el("Progress", { label: "Perfil completado", value: 60, showValue: true }),
+  Meter: () =>
+    el("Meter", {
+      label: "Espacio usado",
+      showLabel: true,
+      value: 41,
+      max: 100,
+      valueLabel: "41 GB de 100 GB",
+      warningAt: 75,
+      dangerAt: 90,
+    }),
+  RangeHistogram: () => el("RangeHistogram", { values: [2, 5, 9, 14, 20, 18, 12, 7, 4, 2], selected: [2, 6] }),
+  DescriptionList: () =>
+    el("DescriptionList", {
+      items: [
+        { term: "Plan", description: "Equipo" },
+        { term: "Puestos", description: "12 de 20" },
+        { term: "Renovación", description: "1 de marzo" },
+      ],
+    }),
+  SummaryList: () =>
+    el("SummaryList", {
+      items: [
+        { label: "Plan", value: "Equipo" },
+        { label: "Puestos", value: "12", hint: "3 por aceptar" },
+        { label: "Total de hoy", value: "144,00 €", total: true },
+      ],
+    }),
+  PriceBreakdown: () =>
+    el("PriceBreakdown", {
+      currency: "EUR",
+      locale: "es",
+      subtotal: true,
+      subtotalLabel: "Subtotal",
+      totalLabel: "Total",
+      lines: [
+        { label: "3 noches", hint: "120 € × 3", amount: 360 },
+        { label: "Limpieza", amount: 45, kind: "fee" },
+        { label: "Descuento", amount: 36, kind: "discount" },
+      ],
+    }),
+  PriceTag: () =>
+    el("PriceTag", eur(120, { previous: 150, unit: "/ noche", trimZeros: true, previousLabel: "Antes", currentLabel: "Ahora" })),
+  Item: () =>
+    el("Item", { icon: "document-text", variant: "outline" }, undefined, { title: "Informe trimestral", description: "PDF, 2,4 MB" }),
+  ItemGroup: () =>
+    el(
+      "ItemGroup",
+      { header: "Equipo", divided: true, framed: true },
+      [
+        { name: "Ana López", role: "Diseño" },
+        { name: "Leo Díaz", role: "Producto" },
+      ].map(({ name, role }) => el("Item", {}, undefined, { media: [el("Avatar", { name })], title: name, description: role })),
+    ),
+  OverflowList: () =>
+    el("OverflowList", {
+      label: "Secciones",
+      moreLabel: "Más",
+      items: ["Inicio", "Proyectos", "Informes", "Facturas", "Equipo", "Ajustes"].map((label) => ({ label })),
+    }),
+  Rating: () => el("Rating", { label: "Valoración", value: 4.3, showValue: true }, undefined, { caption: "(128 opiniones)" }),
+  ReviewCard: () =>
+    el("ReviewCard", {
+      author: { name: "Ana López", secondary: "Madrid" },
+      rating: 4,
+      date: "2026-10-12",
+      locale: "es",
+      text: "El piso es luminoso y tranquilo, y la cocina tiene todo lo que hace falta. Volveremos.",
+    }),
+  ReviewSummary: () =>
+    el("ReviewSummary", { locale: "es", distribution: { "1": 4, "2": 6, "3": 18, "4": 64, "5": 152 } }, undefined, { title: "Opiniones" }),
+  StatGroup: () =>
+    el("StatGroup", {
+      items: [
+        { label: "Países", value: 28 },
+        { label: "Clientes", value: 1200 },
+        { label: "Valoración", value: "4,9" },
+      ],
+    }),
+  StatTile: () =>
+    el("StatTile", { icon: "chart-bar", deltaTone: "success" }, undefined, {
+      label: "Visitas",
+      value: "18.240",
+      hint: "últimas 24 h",
+      delta: "+12 %",
+    }),
+  StatusDot: () => el("StatusDot", { tone: "success", label: "Conectado" }),
+  Timeline: () =>
+    el("Timeline", {}, [
+      el("TimelineItem", { icon: "check", tone: "success", timeLabel: "9:15", status: "done" }, undefined, { title: "Pedido recibido" }),
+      el("TimelineItem", { icon: "clock", tone: "accent", timeLabel: "Ahora", status: "current" }, undefined, { title: "En preparación" }),
+      el("TimelineItem", { timeLabel: "Mañana", status: "upcoming" }, undefined, { title: "Entrega" }),
+    ]),
+  TimelineItem: () => el("TimelineItem", { timeLabel: "10:00" }, undefined, { title: "Qué pasó", description: "Cuéntalo en una línea." }),
+  Table: () =>
+    el("Table", {
+      caption: "Equipo",
+      columns: [{ label: "Nombre" }, { label: "Puesto" }, { label: "Proyectos", align: "end" }],
+      rows: [{ cells: ["Ana López", "Diseño", "3"] }, { cells: ["Leo Díaz", "Producto", "5"] }],
+    }),
+  DataTable: () =>
+    el("DataTable", {
+      caption: "Equipo",
+      locale: "es",
+      pageSize: 5,
+      columns: [
+        { header: "Nombre", sortable: true, filterable: true },
+        { header: "Proyectos", type: "number", sortable: true },
+        { header: "Alta", type: "date", sortable: true },
+      ],
+      rows: [
+        { cells: ["Ana López", "3", "2025-03-02"] },
+        { cells: ["Leo Díaz", "12", "2026-01-15"] },
+        { cells: ["Mia Ruiz", "1", "2024-11-30"] },
+      ],
+    }),
+  DataView: () =>
+    el(
+      "DataView",
+      { label: "Proyectos", min: 180, listLabel: "Lista", gridLabel: "Cuadrícula", layoutLabel: "Vista" },
+      ["Atlas", "Boreal", "Cobalto"].map((name) => el("Card", { padding: "sm" }, name)),
+    ),
+  DashboardGrid: () =>
+    el("DashboardGrid", { label: "Resumen" }, [
+      el("DashboardGridItem", { title: "Ventas", w: 8 }, [el("Paragraph", {}, "Pon aquí un gráfico o una cifra.")]),
+      el("DashboardGridItem", { title: "Actividad", w: 4 }, [el("Paragraph", {}, "Lo último que ha pasado.")]),
+    ]),
+  DashboardGridItem: () => el("DashboardGridItem", { title: "Panel" }, [el("Paragraph", {}, "Contenido del panel.")]),
+  Widget: () =>
+    el("Widget", { title: "Ventas" }, [el("StatTile", {}, undefined, { label: "Este mes", value: "48.200 €" })], {
+      description: "Últimos 30 días",
+    }),
+  MetricCard: () =>
+    el("MetricCard", {
+      label: "Ventas",
+      icon: "banknotes",
+      value: 128400,
+      format: { style: "currency", currency: "EUR", maximumFractionDigits: 0 },
+      previous: 114200,
+      period: "octubre",
+      trend: [42, 44, 41, 48, 52, 50, 57, 61],
+      locale: "es",
+    }),
+  MetricGroup: () =>
+    el("MetricGroup", { label: "Este mes", columns: 3 }, [
+      el("MetricCard", { variant: "plain", label: "Ventas", value: "128.400 €", delta: 0.124, period: "octubre", locale: "es" }),
+      el("MetricCard", { variant: "plain", label: "Clientes nuevos", value: 1284, delta: 0.061, period: "octubre", locale: "es" }),
+      el("MetricCard", {
+        variant: "plain",
+        label: "Bajas",
+        value: "2,1 %",
+        delta: -0.08,
+        positive: "down",
+        period: "octubre",
+        locale: "es",
+      }),
+    ]),
+  BalanceCard: () =>
+    el(
+      "BalanceCard",
+      {
+        label: "Saldo",
+        value: 8425.8,
+        currency: "EUR",
+        locale: "es",
+        delta: 0.084,
+        actions: [
+          { id: "send", label: "Enviar", icon: "arrow-up-tray" },
+          { id: "top-up", label: "Añadir", icon: "plus" },
+        ],
+      },
+      undefined,
+      { deltaText: "+654 € este mes" },
+    ),
+  PaymentCard: () =>
+    el(
+      "PaymentCard",
+      {
+        holder: "Ana López",
+        last4: "4242",
+        expires: "08/29",
+        labels: { card: "Tarjeta acabada en {last4}", holder: "Titular", expires: "Caduca" },
+      },
+      undefined,
+      { issuer: "Tu banco" },
+    ),
+  Leaderboard: () =>
+    el("Leaderboard", {
+      label: "Mejores ventas",
+      locale: "es",
+      valueFormat: { style: "currency", currency: "EUR", maximumFractionDigits: 0 },
+      entries: [
+        { id: "ana", name: "Ana López", value: 48200, previous: 41000 },
+        { id: "leo", name: "Leo Díaz", value: 41900, previous: 44100 },
+        { id: "mia", name: "Mia Ruiz", value: 36700, previous: 30200 },
+      ],
+    }),
+  ActivityFeed: () =>
+    el("ActivityFeed", {
+      label: "Actividad",
+      locale: "es",
+      items: [
+        { id: "1", actor: { name: "Ana López" }, verb: "cerró", object: "el aviso 42", at: "2026-11-22T13:10:00Z" },
+        { id: "2", actor: { name: "Leo Díaz" }, verb: "comentó en", object: "Precios", at: "2026-11-22T09:30:00Z" },
+      ],
+    }),
+  ErrorState: () =>
+    el("ErrorState", {}, undefined, {
+      title: "Algo ha fallado",
+      message: "No se pudo cargar el contenido. Vuelve a intentarlo en un momento.",
+    }),
+  LoadingOverlay: () => el("LoadingOverlay", {}, undefined, { message: "Cargando" }),
+  NotificationBadge: () =>
+    el("NotificationBadge", { count: 3, label: "{count} sin leer", locale: "es" }, [
+      el("IconButton", { icon: "bell", label: "Avisos", variant: "ghost" }),
+    ]),
+  Skeleton: () => el("Skeleton", { pattern: "card" }),
+  SkeletonGroup: () => el("SkeletonGroup", {}, [el("Skeleton", { pattern: "list", rows: 3 })], { label: "Cargando la lista" }),
+  DotMatrix: () => el("DotMatrix", { pattern: "wave", label: "Cargando" }),
+  CodeBlock: () =>
+    el("CodeBlock", { title: "instalar.sh", language: "bash", label: "Código", hideCopy: true, code: "pnpm install\npnpm dev" }),
+  FormatNumber: () => el("FormatNumber", { value: 1284000, locale: "es", options: { notation: "compact", maximumFractionDigits: 1 } }),
+  FormatByte: () => el("FormatByte", { value: 1500000, locale: "es" }),
+  FormatDate: () => el("FormatDate", { value: "2026-11-20", locale: "es", options: { dateStyle: "long" } }),
+  FormatDuration: () => el("FormatDuration", { value: "PT1H30M", locale: "es" }),
+  RelativeTime: () => el("RelativeTime", { value: "2026-11-19T09:30:00Z", locale: "es" }),
+  Highlight: () => el("Highlight", { text: "Busca una palabra y se marca en el texto.", query: "palabra" }),
+  JsonTree: () =>
+    el("JsonTree", {
+      label: "Datos",
+      defaultExpandDepth: 2,
+      value: { id: 42, nombre: "Atlas", activo: true, temas: ["diseño", "producto"] },
+    }),
+  Marquee: () =>
+    el(
+      "Marquee",
+      { label: "Clientes", pauseLabel: "Parar", playLabel: "Seguir", duration: 20 },
+      ["Atlas", "Boreal", "Cobalto", "Duna", "Eco"].map((name) => el("Badge", {}, name)),
+    ),
+  PricingComparison: () =>
+    el("PricingComparison", {
+      caption: "Compara los planes",
+      locale: "es",
+      labels: { included: "Incluido", excluded: "No incluido", feature: "Característica" },
+      plans: [
+        { id: "basico", name: "Básico", amount: 9, currency: "EUR", period: "/ mes", action: "Elegir Básico", href: "#" },
+        {
+          id: "equipo",
+          name: "Equipo",
+          amount: 29,
+          currency: "EUR",
+          period: "/ mes",
+          featured: true,
+          badge: "El más elegido",
+          action: "Elegir Equipo",
+          href: "#",
+        },
+      ],
+      groups: [
+        {
+          title: "Espacio de trabajo",
+          features: [
+            { label: "Proyectos", values: { basico: "3", equipo: "Sin límite" } },
+            { label: "Páginas privadas", hint: "Solo las abre quien invites", values: { equipo: true } },
+            { label: "Historial", values: { basico: true, equipo: true } },
+          ],
+        },
+      ],
+    }),
+  ScrollArea: () =>
+    el("ScrollArea", { label: "Novedades", maxHeight: "12rem" }, [
+      el(
+        "Stack",
+        { gap: 3 },
+        Array.from({ length: 8 }, (_, i) => p(`Novedad ${i + 1}`)),
+      ),
+    ]),
+  Timer: () =>
+    el("Timer", {
+      label: "Descanso",
+      duration: "PT5M",
+      locale: "es",
+      startLabel: "Empezar",
+      pauseLabel: "Pausar",
+      resumeLabel: "Seguir",
+      resetLabel: "Reiniciar",
+      doneLabel: "Se acabó el tiempo",
+      pausedLabel: "En pausa",
+      leftLabel: "restantes",
+    }),
+  ChatHeader: () =>
+    el(
+      "ChatHeader",
+      {
+        presence: "online",
+        presenceLabel: "En línea",
+        statusTone: "accent",
+        moreLabel: "Más acciones",
+        moreActions: [
+          { label: "Videollamada", icon: "video-camera" },
+          { label: "Buscar en el chat", icon: "magnifying-glass" },
+        ],
+      },
+      undefined,
+      { title: "Ana López", status: "en línea", actions: [el("IconButton", { icon: "phone", label: "Llamar", variant: "ghost" })] },
+    ),
+  MessageBubble: () =>
+    el("MessageBubble", {
+      showAuthor: true,
+      locale: "es",
+      timeZone: "Europe/Madrid",
+      message: { author: { name: "Ana López" }, createdAt: "2026-11-19T09:30:00Z", text: "¡Hola! ¿Ya está la versión nueva?" },
+    }),
+  DeliveryStatus: () => el("DeliveryStatus", { status: "read" }),
+  ThreadSummary: () => el("ThreadSummary", { count: 12, participants: [{ name: "Ana López" }, { name: "Leo Díaz" }] }),
+  TypingIndicator: () => el("TypingIndicator", { avatars: true, people: [{ name: "Ana López" }] }),
+  AgentStatus: () => el("AgentStatus", { state: "thinking" }),
+  Checkpoint: () => el("Checkpoint", { label: "Antes del cambio", time: "10:42", restoreLabel: "Recuperar", restoredLabel: "Recuperado" }),
+  Citation: () => el("Citation", { index: 1, source: { title: "Guía de estilo", url: "https://example.com/guia" } }),
+  ModelPicker: () =>
+    el("ModelPicker", {
+      labels: { trigger: "Modelo: {model}", options: "Opciones", models: "Modelos" },
+      models: [
+        { id: "aurora", label: "Aurora 3", icon: "sparkles", badge: "Nuevo" },
+        { id: "orbita", label: "Órbita 5", icon: "cpu-chip" },
+      ],
+      toggles: [{ id: "temporal", label: "Chat temporal", icon: "clock", checked: false }],
+    }),
+  UsageMeter: () => el("UsageMeter", { label: "Contexto", used: 152000, limit: 200000, locale: "es" }),
+  EventCalendar: () =>
+    el("EventCalendar", {
+      defaultView: "week",
+      locale: "es",
+      weekStartsOn: 1,
+      dayStart: "08:00",
+      dayEnd: "20:00",
+      defaultDate: "2026-11-19",
+      calendars: [{ id: "trabajo", name: "Trabajo", color: "1" }],
+      events: [
+        { id: "a", title: "Revisión de diseño", start: "2026-11-19T10:00", end: "2026-11-19T11:00", calendarId: "trabajo" },
+        { id: "b", title: "Comida de equipo", start: "2026-11-20T14:00", end: "2026-11-20T15:30", calendarId: "trabajo" },
+      ],
+    }),
 };
 /** Con qué se llena cada zona; si no la admite o no está aquí, una sección vacía o un botón. */
 const ZONES: Record<string, string> = {

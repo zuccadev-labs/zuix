@@ -47,11 +47,13 @@ export interface ReactOptions extends HtmlOptions {
   components?: Record<string, unknown>;
 }
 
+const MODERN = Number.parseInt(version, 10) >= 19;
 const ATTR: Record<string, string> = {
   class: "className",
   for: "htmlFor",
   tabindex: "tabIndex",
   readonly: "readOnly",
+  datetime: "dateTime",
   colspan: "colSpan",
   rowspan: "rowSpan",
   autocomplete: "autoComplete",
@@ -64,10 +66,13 @@ const ATTR: Record<string, string> = {
   maxlength: "maxLength",
   novalidate: "noValidate",
   // React 18 no los conoce y los escribe tal cual.
-  ...(Number.parseInt(version, 10) < 19 ? {} : { popovertarget: "popoverTarget", popovertargetaction: "popoverTargetAction" }),
+  ...(MODERN ? { popovertarget: "popoverTarget", popovertargetaction: "popoverTargetAction" } : {}),
 };
 
-const BOOLEAN = new Set(["hidden", "disabled", "required", "readonly", "multiple", "autofocus", "checked", "selected", "novalidate"]);
+const BOOLEAN = new Set([
+  ...["hidden", "disabled", "required", "readonly", "multiple", "autofocus", "checked", "selected", "novalidate"],
+  ...(MODERN ? ["inert"] : []),
+]);
 
 // El mismo objeto para el mismo marcado: un TrustedHTML nuevo en cada pintada haría que React reescribiera el bloque y
 // perdiera lo que zui/dom le puso.
@@ -242,10 +247,11 @@ function one(given: PageNode, blocks: Map<string, BlockSpec>, o: ReactOptions, p
       props["aria-label"] = props.ariaLabel;
       delete props.ariaLabel;
     }
-    // Un hueco de una sola pieza la recibe tal cual: `trigger` de un menú le añade sus atributos.
+    // Un hueco de una sola pieza la recibe tal cual: `trigger` de un menú le añade sus atributos. Y el que solo lleva texto,
+    // como texto: de él saca el componente un nombre o unas iniciales.
     for (const [name, list] of Object.entries(node.slots ?? {}).filter(([, list]) => list.length))
       props[name] =
-        spec?.slots?.[name]?.max === 1 && list.length === 1
+        list.length === 1 && (spec?.slots?.[name]?.max === 1 || isText(list[0] as PageNode))
           ? nodes(list, blocks, o)[0]
           : createElement(Fragment, null, ...nodes(list, blocks, o));
     const style = styleOf(node.style, o.catalog?.style);

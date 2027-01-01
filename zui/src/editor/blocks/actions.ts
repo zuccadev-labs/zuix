@@ -82,6 +82,49 @@ const FAB = { icon: true, label: true, extended: true, size: true, variant: true
 const BUTTONS = ["Button", "IconButton", "CopyButton", "DownloadTrigger", "Toggle", "Menu", "SplitButton"];
 const BAR: SlotRule = { types: [...BUTTONS, "ButtonGroup", "ToggleGroup", "SegmentedControl", "Divider"] };
 
+/** Un selector de una opción entre varias. `own`, la clase de la pieza que lo lleva dentro. */
+export function segmented(props: Props, own?: string) {
+  const size = oneOf(props.size, SIZES, "md");
+  const items = choices(props.items);
+  const off = (item: Props) => props.disabled === true || item.disabled === true;
+  const stop = items.find((item) => item.value === props.defaultValue && !off(item)) ?? items.find((item) => !off(item));
+  const vertical = props.orientation === "vertical";
+  return h(
+    "div",
+    {
+      role: "radiogroup",
+      "aria-label": s(props.label),
+      "aria-disabled": flag(props.disabled),
+      "aria-orientation": vertical ? "vertical" : undefined,
+      class: own ? `z-segmented ${own}` : "z-segmented",
+      "data-size": size,
+      "data-orientation": vertical ? "vertical" : undefined,
+      "data-variant": props.variant === "underline" ? "underline" : undefined,
+      "data-block": flag(props.fullWidth),
+    },
+    ...items.map((item) => {
+      const on = item.value === props.defaultValue;
+      return h(
+        "button",
+        {
+          type: "button",
+          role: "radio",
+          "aria-checked": String(on),
+          "aria-label": s(item.ariaLabel),
+          "data-state": on ? "on" : "off",
+          "data-disabled": off(item) ? "" : undefined,
+          disabled: off(item),
+          value: item.value as string,
+          tabindex: item === stop ? "0" : "-1",
+          class: "z-segmented__item",
+        },
+        s(item.icon) ? zicon(item.icon, ICON[size]) : null,
+        s(item.label) ? h("span", { class: "z-segmented__label" }, s(item.label)) : null,
+      );
+    }),
+  );
+}
+
 export const ACTION_BLOCKS: BlockSpec[] = [
   {
     type: "ButtonGroup",
@@ -259,47 +302,7 @@ export const ACTION_BLOCKS: BlockSpec[] = [
     },
     a11y: named("un selector necesita nombre"),
     toProps: (props) => ({ ...props, items: choices(props.items) }),
-    render: ({ props }) => {
-      const size = oneOf(props.size, SIZES, "md");
-      const items = choices(props.items);
-      const off = (item: Props) => props.disabled === true || item.disabled === true;
-      const stop = items.find((item) => item.value === props.defaultValue && !off(item)) ?? items.find((item) => !off(item));
-      const vertical = props.orientation === "vertical";
-      return h(
-        "div",
-        {
-          role: "radiogroup",
-          "aria-label": s(props.label),
-          "aria-disabled": flag(props.disabled),
-          "aria-orientation": vertical ? "vertical" : undefined,
-          class: "z-segmented",
-          "data-size": size,
-          "data-orientation": vertical ? "vertical" : undefined,
-          "data-variant": props.variant === "underline" ? "underline" : undefined,
-          "data-block": flag(props.fullWidth),
-        },
-        ...items.map((item) => {
-          const on = item.value === props.defaultValue;
-          return h(
-            "button",
-            {
-              type: "button",
-              role: "radio",
-              "aria-checked": String(on),
-              "aria-label": s(item.ariaLabel),
-              "data-state": on ? "on" : "off",
-              "data-disabled": off(item) ? "" : undefined,
-              disabled: off(item),
-              value: item.value as string,
-              tabindex: item === stop ? "0" : "-1",
-              class: "z-segmented__item",
-            },
-            s(item.icon) ? zicon(item.icon, ICON[size]) : null,
-            s(item.label) ? h("span", { class: "z-segmented__label" }, s(item.label)) : null,
-          );
-        }),
-      );
-    },
+    render: ({ props }) => segmented(props),
   },
   {
     type: "SplitButton",
