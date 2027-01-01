@@ -20,7 +20,7 @@
   :is(
     .z-chart__bar,
     .z-chart__measure,
-    .z-progress__fill,
+    .z-progress:not([data-variant="wavy"]) .z-progress__fill,
     .z-meter__fill,
     .z-review-summary__fill,
     .z-progress-goal__fill,

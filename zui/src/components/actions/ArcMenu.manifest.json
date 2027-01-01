@@ -59,7 +59,7 @@
       "type": "enum",
       "values": ["fixed", "static"],
       "default": "fixed",
-      "description": "fixed pega el botón fino al borde inferior de la ventana; static lo deja en su sitio. El disco sale siempre de abajo."
+      "description": "fixed pega el botón fino al borde inferior de la ventana; static lo deja en su sitio. El disco sale siempre de abajo. Con fixed, móntalo fuera de un panel de cristal o transformado: dentro, el botón se coloca respecto a ese panel y no queda centrado con el disco."
     }
   ],
   "states": ["rest", "hover", "focus", "active", "disabled", "open"],
