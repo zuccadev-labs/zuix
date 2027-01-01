@@ -58,6 +58,8 @@ function px(value: string): number | null {
   const m = /^(-?\d+(?:\.\d+)?)(px|rem|em)?$/.exec(value.trim());
   if (!m) return null;
   const n = Number(m[1]);
+  // Sin unidad, en CSS solo vale el cero.
+  if (!m[2] && n !== 0) return null;
   return m[2] === "rem" || m[2] === "em" ? n * 16 : n;
 }
 
