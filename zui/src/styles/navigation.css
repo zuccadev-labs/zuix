@@ -157,6 +157,84 @@
     color: var(--z-fg);
   }
 
+  /* folder: pestañas de carpeta. La activa es del color del panel y se funde con él; los hombros son dos cuartos de
+     círculo recortados fuera de la pestaña. En vertical no hay carpeta: se queda en pastillas. */
+  .z-tabs__list[data-variant="folder"] {
+    --z-tabs-shoulder: var(--z-radius-lg);
+    --z-tabs-folder: var(--z-surface-solid);
+    gap: 0;
+  }
+  .z-tabs__list[data-variant="folder"][data-orientation="horizontal"] {
+    align-self: stretch;
+    padding-inline-end: var(--z-tabs-shoulder);
+  }
+  .z-tabs__list[data-variant="folder"][data-orientation="horizontal"] .z-tabs__tab {
+    position: relative;
+    height: var(--z-control-height-lg);
+    padding-inline: var(--z-space-5);
+    border: 0;
+    border-radius: var(--z-tabs-shoulder) var(--z-tabs-shoulder) 0 0;
+    background: color-mix(in srgb, var(--z-surface-solid) 88%, var(--z-fg));
+  }
+  .z-tabs__list[data-variant="folder"][data-orientation="horizontal"][data-size="sm"] .z-tabs__tab {
+    height: var(--z-control-height-md);
+    padding-inline: var(--z-space-4);
+  }
+  .z-tabs__list[data-variant="folder"][data-orientation="horizontal"] .z-tabs__tab::before,
+  .z-tabs__list[data-variant="folder"][data-orientation="horizontal"] .z-tabs__tab::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: var(--z-tabs-shoulder);
+    block-size: var(--z-tabs-shoulder);
+    background: inherit;
+    pointer-events: none;
+    -webkit-mask: radial-gradient(circle at 100% 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), #000 var(--z-tabs-shoulder));
+    mask: radial-gradient(circle at 100% 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), #000 var(--z-tabs-shoulder));
+  }
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab::after {
+    inset-inline-start: 100%;
+  }
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab::before {
+    inset-inline-end: 100%;
+  }
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab:dir(ltr)::before,
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab:dir(rtl)::after {
+    -webkit-mask-image: radial-gradient(circle at 0 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), #000 var(--z-tabs-shoulder));
+    mask-image: radial-gradient(circle at 0 0, transparent calc(var(--z-tabs-shoulder) - 0.5px), #000 var(--z-tabs-shoulder));
+  }
+  /* La primera arranca a ras del panel: sin hombro antes. */
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab:first-of-type::before {
+    display: none;
+  }
+  .z-tabs__list[data-variant="folder"] .z-tabs__tab[data-state="active"] {
+    z-index: var(--z-layer-raised);
+    background: var(--z-tabs-folder);
+    color: var(--z-fg);
+  }
+  .z-tabs:has(
+    > .z-tabs__list[data-variant="folder"][data-orientation="horizontal"],
+    > .z-tabs__strip > .z-tabs__list[data-variant="folder"]
+  ) {
+    gap: 0;
+  }
+  .z-tabs:has(> .z-tabs__list[data-variant="folder"], > .z-tabs__strip > .z-tabs__list[data-variant="folder"]) > .z-tabs__panel {
+    padding: var(--z-space-5);
+    border-radius: var(--z-radius-xl);
+    border-start-start-radius: 0;
+    background: var(--z-surface-solid);
+  }
+  @media (forced-colors: active) {
+    .z-tabs__list[data-variant="folder"] .z-tabs__tab {
+      border: 1px solid CanvasText;
+      border-block-end: 0;
+    }
+    .z-tabs__list[data-variant="folder"] .z-tabs__tab::before,
+    .z-tabs__list[data-variant="folder"] .z-tabs__tab::after {
+      display: none;
+    }
+  }
+
   /* underline: línea bajo la activa */
   .z-tabs__list[data-variant="underline"] {
     align-self: stretch;

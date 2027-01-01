@@ -27,7 +27,7 @@
     {
       "name": "variant",
       "type": "enum",
-      "values": ["segmented", "pill", "underline"],
+      "values": ["segmented", "pill", "underline", "folder"],
       "default": "segmented",
       "looks": {
         "segmented": {
@@ -44,6 +44,11 @@
           "title": "Subrayado",
           "use": "Secciones de una página, con muchas pestañas",
           "example": "Subrayado"
+        },
+        "folder": {
+          "title": "Carpeta",
+          "use": "Fichas de una misma persona o pieza, con el contenido en un panel propio",
+          "example": "Carpeta"
         }
       }
     },
@@ -121,7 +126,13 @@
     "glass-highlight",
     "shadow-sm",
     "control-height-md",
-    "space-1-5"
+    "space-1-5",
+    "surface-solid",
+    "radius-lg",
+    "radius-xl",
+    "space-5",
+    "control-height-lg",
+    "layer-raised"
   ],
   "classes": ["z-tabs", "z-tabs__list", "z-tabs__tab", "z-tabs__label", "z-tabs__panel", "z-tabs__strip", "z-tabs__more"],
   "a11y": "Patrón APG «tabs»: roles tablist, tab y tabpanel, flechas entre pestañas, Inicio/Fin y activación automática. Con overflow=\"menu\", el botón «Más» queda fuera del tablist (un tablist solo contiene pestañas): es otra parada de Tab con aria-haspopup=\"menu\", y cada entrada activa su pestaña y le da el foco. Las pestañas que no caben se ocultan con visibility (salen del orden de foco y del árbol de accesibilidad).",
@@ -137,6 +148,10 @@
     {
       "title": "Menú «Más»",
       "code": "<Tabs overflow=\"menu\" items={sections} label=\"Settings\" />"
+    },
+    {
+      "title": "Carpeta",
+      "code": "<Tabs\n  variant=\"folder\"\n  label=\"Patient record\"\n  items={[\n    { value: \"rate\", label: \"Heart rate\", icon: \"heart\", content: <p>Your heart rate has remained normal this week.</p> },\n    { value: \"allergies\", label: \"Allergies\", badge: <Badge tone=\"accent\">2</Badge>, content: <p>Pollen and penicillin.</p> },\n    { value: \"diagnoses\", label: \"Diagnoses\", badge: <Badge tone=\"accent\">4</Badge>, content: <p>Four entries since 2019.</p> },\n  ]}\n/>"
     }
   ],
   "origin": "Tabs (control segmentado) y `.tabstrip` de zutool; variante underline nueva; accesibilidad según el patrón APG, con primitivas propias.",
@@ -153,6 +168,10 @@
     {
       "title": "Subrayado",
       "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"underline\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-underline\" id=\"tab-overview-underline\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-underline\" id=\"tab-activity-underline\">\n      <span class=\"z-tabs__label\">Activity</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-underline\" id=\"tab-settings-underline\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-underline\" aria-labelledby=\"tab-overview-underline\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-underline\" aria-labelledby=\"tab-activity-underline\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-underline\" aria-labelledby=\"tab-settings-underline\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
+    },
+    {
+      "title": "Carpeta",
+      "code": "<div class=\"z-tabs\" data-orientation=\"horizontal\">\n  <div role=\"tablist\" class=\"z-tabs__list\" data-variant=\"folder\" data-size=\"md\" data-orientation=\"horizontal\" aria-label=\"Account sections\">\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"overview\" data-state=\"active\" aria-selected=\"true\" aria-controls=\"panel-overview-folder\" id=\"tab-overview-folder\">\n      <span class=\"z-tabs__label\">Overview</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"activity\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-activity-folder\" id=\"tab-activity-folder\">\n      <span class=\"z-tabs__label\">Activity</span>\n      <span class=\"z-badge\" data-tone=\"neutral\">2</span>\n    </button>\n    <button type=\"button\" role=\"tab\" class=\"z-tabs__tab\" data-value=\"settings\" data-state=\"inactive\" aria-selected=\"false\" aria-controls=\"panel-settings-folder\" id=\"tab-settings-folder\">\n      <z-icon name=\"cog\" size=\"16\"></z-icon>\n      <span class=\"z-tabs__label\">Settings</span>\n    </button>\n  </div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"overview\" data-state=\"active\" id=\"panel-overview-folder\" aria-labelledby=\"tab-overview-folder\" tabindex=\"0\">Overview content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"activity\" data-state=\"inactive\" id=\"panel-activity-folder\" aria-labelledby=\"tab-activity-folder\" tabindex=\"0\" hidden>Activity content.</div>\n  <div role=\"tabpanel\" class=\"z-tabs__panel\" data-value=\"settings\" data-state=\"inactive\" id=\"panel-settings-folder\" aria-labelledby=\"tab-settings-folder\" tabindex=\"0\" hidden>Settings content.</div>\n</div>"
     }
   ]
 }
