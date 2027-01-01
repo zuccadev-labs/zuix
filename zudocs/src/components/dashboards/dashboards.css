@@ -1,0 +1,406 @@
+/* Paneles de ejemplo. Solo reparto: el material de cada pieza lo pone zui y cambia con data-skin. */
+.zd-dash-frame {
+  overflow: clip;
+  border: var(--z-stroke) solid var(--z-line);
+  border-radius: var(--z-radius-panel);
+  container: zd-dash / inline-size;
+}
+.zd-dash {
+  position: relative;
+  display: grid;
+  gap: var(--z-space-4);
+  padding: var(--z-space-6);
+  border-radius: var(--z-radius-panel);
+  text-align: start;
+}
+.zd-dash :is(h3, h4, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+.zd-dash ul {
+  list-style: none;
+}
+.zd-dash__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--z-space-3);
+}
+.zd-dash__row--end {
+  align-items: flex-end;
+}
+.zd-dash__actions {
+  display: flex;
+  gap: var(--z-space-2);
+}
+.zd-dash :is(.zd-dash__title, .zd-dash__hero, .zd-dash__heading) {
+  font-family: var(--z-font-display);
+  line-height: var(--z-leading-tight);
+}
+.zd-dash .zd-dash__title {
+  font-size: var(--z-text-display-sm);
+  font-weight: var(--z-weight-display);
+}
+.zd-dash .zd-dash__heading {
+  font-size: var(--z-text-heading-lg);
+  font-weight: var(--z-figure-weight, var(--z-weight-semibold));
+}
+
+/* ---- Equipo ---- */
+.zd-dash--hardware {
+  gap: var(--z-space-3);
+  max-inline-size: 42rem;
+  margin-inline: auto;
+}
+.zd-dash__bar {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.zd-dash__note {
+  color: var(--z-fg-muted);
+}
+.zd-dash__note b {
+  color: var(--z-fg);
+}
+.zd-dash__drives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: var(--z-space-4);
+}
+.zd-dash__drives li {
+  display: grid;
+  justify-items: center;
+  gap: var(--z-space-1);
+  margin: 0;
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-small);
+  text-align: center;
+}
+.zd-dash__drives .z-progress-ring {
+  margin-block-end: var(--z-space-3);
+}
+.zd-dash__drives b {
+  color: var(--z-fg);
+  font-variant-numeric: tabular-nums;
+}
+.zd-dash__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--z-space-6);
+}
+.zd-dash__pair > section {
+  display: grid;
+  gap: var(--z-space-4);
+  min-inline-size: 0;
+}
+.zd-dash__pair .z-gauge {
+  justify-self: center;
+}
+.zd-dash__pair .z-sparkline {
+  inline-size: 100%;
+  block-size: var(--z-space-14);
+}
+.zd-dash__figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--z-space-4);
+}
+.zd-dash__figure dt {
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-small);
+  font-weight: var(--z-weight-regular);
+}
+.zd-dash__figure dd {
+  color: var(--z-fg-muted);
+}
+.zd-dash__figure b {
+  color: var(--z-fg);
+  font-family: var(--z-font-figure, inherit);
+  font-size: var(--z-text-display-sm);
+  font-weight: var(--z-figure-weight, var(--z-weight-semibold));
+}
+
+/* ---- Salud ---- */
+.zd-dash--health {
+  padding-block-end: var(--z-space-20);
+  overflow: clip;
+}
+.zd-dash__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--z-space-3);
+}
+.zd-dash__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  font-size: var(--z-text-heading-lg);
+  font-weight: var(--z-weight-bold);
+}
+.zd-dash__brand svg,
+.zd-dash__verdict svg {
+  color: var(--z-chart-3);
+}
+.zd-dash__search {
+  display: flex;
+  flex: 0 1 18rem;
+  align-items: center;
+  gap: var(--z-space-2);
+}
+.zd-dash .zd-dash__hero {
+  max-inline-size: 11ch;
+  font-size: var(--z-text-display-lg);
+  font-weight: var(--z-weight-display);
+  letter-spacing: var(--z-tracking-display);
+  text-wrap: balance;
+}
+.zd-dash__main,
+.zd-dash__person {
+  display: grid;
+  align-content: start;
+  gap: var(--z-space-4);
+  min-inline-size: 0;
+}
+.zd-dash .zd-dash__kicker {
+  font-family: var(--z-font-sans);
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-body);
+  font-weight: var(--z-weight-semibold);
+}
+.zd-dash__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-4) var(--z-space-8);
+}
+.zd-dash__metrics dt {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-1-5);
+  color: var(--z-fg-muted);
+  font-weight: var(--z-weight-regular);
+}
+.zd-dash__metrics dd {
+  font-size: var(--z-text-heading-lg);
+  font-weight: var(--z-weight-semibold);
+}
+.zd-dash__dots {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--z-space-2);
+}
+.zd-dash__dots b {
+  font-family: var(--z-font-dots);
+  font-size: var(--z-text-display-lg);
+  font-variation-settings: "ROND" 100;
+  font-weight: 900;
+  line-height: 1;
+}
+.zd-dash__dots[data-size="lg"] b {
+  font-size: calc(var(--z-text-display-lg) * 1.6);
+}
+.zd-dash__dots small {
+  color: var(--z-fg-muted);
+  font-size: var(--z-text-body);
+}
+.zd-dash__ecg {
+  --z-dots-off: transparent;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 59 / 9;
+}
+.zd-dash__half,
+.zd-dash__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--z-space-4);
+}
+/* Ficha negra en los dos temas: usa los tokens de medio, que llevan su propio texto claro. */
+.zd-dash__record {
+  position: relative;
+  border-color: transparent;
+  justify-content: space-between;
+  min-block-size: 18rem;
+  background: color-mix(in srgb, var(--z-shadow-color) 30%, black);
+  color: var(--z-media-fg);
+}
+.zd-dash__record :is(.zd-dash__kicker, small) {
+  color: var(--z-media-fg-muted, var(--z-media-fg));
+}
+.zd-dash__record .z-btn {
+  --z-btn-fg: var(--z-media-fg);
+}
+/* La corona va detrás de los textos, centrada en la ficha. */
+.zd-dash__record .z-particle-ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.zd-dash__record > :not(.z-particle-ring) {
+  position: relative;
+  z-index: var(--z-layer-raised);
+}
+.zd-dash__start {
+  align-self: flex-end;
+}
+.zd-dash__device {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-5);
+  font-size: var(--z-text-heading-lg);
+  text-wrap: balance;
+}
+.zd-dash__watch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 7rem;
+  block-size: 9.5rem;
+}
+.zd-dash__watch::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 1.5rem;
+  border-radius: var(--z-radius-md);
+  background: linear-gradient(to bottom, transparent, var(--z-fg-subtle) 24% 76%, transparent);
+}
+.zd-dash__watch .z-analog-clock {
+  --z-analog-clock-size: 5.5rem;
+  position: relative;
+  padding: var(--z-space-1-5);
+  border: 2px solid var(--z-fg-subtle);
+  border-radius: var(--z-radius-xl);
+  background: var(--z-surface-solid);
+}
+.zd-dash__person {
+  position: relative;
+}
+.zd-dash__photo {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: min(52%, 18rem);
+  fill: var(--z-surface-3);
+}
+.zd-dash__mail {
+  color: var(--z-fg-muted);
+}
+.zd-dash__age {
+  margin-block-start: var(--z-space-8);
+  font-size: var(--z-text-display-sm);
+}
+.zd-dash__facts {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-2);
+  max-inline-size: 22rem;
+}
+.zd-dash__fact {
+  color: var(--z-fg-muted);
+  font-weight: var(--z-weight-regular);
+}
+.zd-dash__facts .z-chip {
+  color: var(--z-fg);
+}
+.zd-dash__person > .z-tabs {
+  position: relative;
+  margin-block-start: var(--z-space-4);
+}
+.zd-dash__rate {
+  display: grid;
+  gap: var(--z-space-4);
+}
+.zd-dash__verdict,
+.zd-dash__trend {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-2);
+  font-size: var(--z-text-small);
+}
+.zd-dash__verdict {
+  flex: 1 1 0;
+  color: var(--z-fg-muted);
+}
+.zd-dash__week {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--z-space-4) var(--z-space-6);
+}
+.zd-dash__week .z-sparkline {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 40 / 10;
+}
+.zd-dash__week > div {
+  display: grid;
+  gap: var(--z-space-1);
+  color: var(--z-fg-muted);
+}
+.zd-dash__week b {
+  color: var(--z-fg);
+}
+.zd-dash__tile {
+  display: grid;
+  align-content: center;
+  gap: var(--z-space-2);
+  padding: var(--z-space-5);
+  border-radius: var(--z-radius-lg);
+  background: var(--z-surface-2);
+  color: var(--z-fg-muted);
+}
+.zd-dash__tile b {
+  color: var(--z-fg);
+}
+.zd-dash__tile > span {
+  display: flex;
+  align-items: center;
+  gap: var(--z-space-1-5);
+}
+.zd-dash__tile[data-solid] {
+  background: var(--z-fg);
+  color: var(--z-canvas);
+}
+.zd-dash__tile[data-solid] b {
+  color: var(--z-canvas);
+  font-size: var(--z-text-display-sm);
+}
+.zd-dash__list {
+  display: grid;
+  gap: var(--z-space-2);
+}
+.zd-dash > .z-arc-menu {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  display: grid;
+  justify-items: center;
+}
+@container zd-dash (inline-size >= 64rem) {
+  .zd-dash--health {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--z-space-6);
+  }
+  .zd-dash__header {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Página ---- */
+/* Un panel necesita más ancho que un texto: ocupa todo el artículo. */
+.zd-article > .zd-dash-section {
+  max-inline-size: none;
+}
+.zd-dash-skins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--z-space-2);
+  margin-block: var(--z-space-6);
+}

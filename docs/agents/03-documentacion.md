@@ -48,7 +48,7 @@ editor o un agente ven los campos válidos; un campo desconocido es un error. El
 | `fonts` | Hojas de estilo de las fuentes. Una ruta local se empaqueta con el sitio; una URL remota funciona, con aviso |
 | `docs.path` | Carpeta de documentación |
 | `docs.areas` | Áreas: cada una es una subcarpeta, una entrada de navbar y una sidebar. `id`, `label`, `icon` y `description` |
-| `pages` | Páginas de catálogo de la suite: `components` (índice y una página por componente, generadas de los manifiestos), `icons`, `tokens`, `loaders`, `effects` y `carousels`. Desactivadas por defecto |
+| `pages` | Páginas de catálogo de la suite: `components` (índice y una página por componente, generadas de los manifiestos), `icons`, `tokens`, `loaders`, `effects`, `carousels` y `dashboards`. Desactivadas por defecto |
 | `home` | Portada: `eyebrow`, `title`, `emphasis`, `subtitle`, `actions` (hasta tres botones), `install` (orden copiable), `sections` y `suite` (cifras y carrusel de la suite zuix). Ver [Portada](../users/05-zudocs.md#portada) |
 | `llms` | `append`: archivo que se añade al final de `llms.txt`. `full`: genera `llms-full.txt` y una copia `.md` por documento (activo por defecto) |
 | `markdown` | `mermaid: true` dibuja los bloques <code>```mermaid</code>. `untrusted: true` rechaza `.mdx` y HTML activo |

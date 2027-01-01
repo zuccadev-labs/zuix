@@ -7,6 +7,10 @@ anotan aquí por versión de la suite: `pnpm bump` cierra esta sección y sube s
 
 ## [Sin publicar]
 
+### Añadido
+
+- Página `Paneles` (`pages.dashboards`): dos paneles completos montados con la suite y un selector de estilo visual.
+
 ## [0.6.7] - 2026-12-30
 
 Sin cambios en este paquete. La versión sube para seguir alineada con la suite.

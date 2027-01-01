@@ -7,7 +7,7 @@
 - [Zuix para usuarios](https://zuccadev-labs.github.io/zuix/docs/users.md): zuix es una suite de UI: tokens, iconos, componentes, layouts y documentación con un solo estándar.
 - [Tokens](https://zuccadev-labs.github.io/zuix/docs/users/tokens.md): @zuccadev-labs/zuix-tokens es la fuente única de los valores de diseño.
 - [Zicon](https://zuccadev-labs.github.io/zuix/docs/users/zicon.md): @zuccadev-labs/zuix-zicon es el estándar iconográfico de la suite.
-- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 276 componentes en 19 grupos.
+- [Zui](https://zuccadev-labs.github.io/zuix/docs/users/zui.md): @zuccadev-labs/zuix-zui es el sistema de componentes de la suite: 278 componentes en 19 grupos.
 - [Zout](https://zuccadev-labs.github.io/zuix/docs/users/zout.md): @zuccadev-labs/zuix-zout es el paquete de layouts y ventanas dinámicas.
 - [Zudocs](https://zuccadev-labs.github.io/zuix/docs/users/zudocs.md): @zuccadev-labs/zuix-zudocs es el estándar de documentación de la suite y su plantilla: un sitio Docusaurus con el estilo liquid glass, que se adapta a otro proyecto o marca editando un solo archivo.
 - [Usar zuix con cualquier framework](https://zuccadev-labs.github.io/zuix/docs/users/frameworks.md): zuix no es una biblioteca de React.
@@ -24,6 +24,7 @@
 - [Actualizar de 0.5 a 0.6](https://zuccadev-labs.github.io/zuix/docs/users/actualizar-de-0-5-a-0-6.md): La 0.6.0 trae dos cambios de marcado que pueden romper a quien escribió selectores o pruebas sobre él.
 - [SEO con zuix](https://zuccadev-labs.github.io/zuix/docs/users/seo.md): Qué hace zuix por el posicionamiento (marcado semántico, enlaces rastreables, encabezados) y qué le toca a la aplicación: render en servidor y metadatos.
 - [Marca propia en tu proyecto](https://zuccadev-labs.github.io/zuix/docs/users/marca-propia.md): Una marca es un archivo JSON con tu paleta, tus fuentes y los valores de cada tema.
+- [Estilos visuales](https://zuccadev-labs.github.io/zuix/docs/users/estilos-visuales.md): Un estilo visual cambia el material de la interfaz: superficies, bordes, sombras, esquinas y trazo.
 
 ## Agentes
 
@@ -70,6 +71,7 @@
 
 ## Componentes: Acciones
 
+- [ArcMenu](https://zuccadev-labs.github.io/zuix/components/actions/arc-menu.md): Menú en arco: un botón fino en el borde inferior abre medio disco con los destinos repartidos sobre su curva y el nombre del que se señala en el centro.
 - [Button](https://zuccadev-labs.github.io/zuix/components/actions/button.md): Acción principal o secundaria con texto, iconos opcionales y estado de carga.
 - [ButtonGroup](https://zuccadev-labs.github.io/zuix/components/actions/button-group.md): Botones relacionados en un bloque: unidos (canto compartido y radios en los extremos) o separados, en horizontal o vertical.
 - [CopyButton](https://zuccadev-labs.github.io/zuix/components/actions/copy-button.md): Botón que copia un texto (un valor o el contenido de otro elemento) al portapapeles y lo confirma con icono y burbuja anunciada.
@@ -192,7 +194,7 @@
 - [PieChart](https://zuccadev-labs.github.io/zuix/components/charts/pie-chart.md): Tarta: como DonutChart sin hueco central; los sectores se separan con un trazo de superficie y el tooltip sale junto al sector.
 - [RadarChart](https://zuccadev-labs.github.io/zuix/components/charts/radar-chart.md): Radar: un eje radial por fila, varias series como polígonos con relleno translúcido, retícula poligonal o circular con escala configurable (mínimo, máximo y divisiones, escrita bajo el radar para no…
 - [ScatterChart](https://zuccadev-labs.github.io/zuix/components/charts/scatter-chart.md): Dispersión: dos medidas por punto, varias series con forma propia (círculo, cuadrado, rombo, triángulo), burbujas con el área proporcional a una tercera medida, recta de regresión lineal opcional por…
-- [Sparkline](https://zuccadev-labs.github.io/zuix/components/charts/sparkline.md): Minigráfico en línea, área o barras: una serie sin ejes, con el último valor marcado.
+- [Sparkline](https://zuccadev-labs.github.io/zuix/components/charts/sparkline.md): Minigráfico en línea, área, barras o matriz de puntos: una serie sin ejes, con el último valor marcado.
 
 ## Componentes: Estado
 
@@ -288,6 +290,7 @@
 - [BorderBeam](https://zuccadev-labs.github.io/zuix/components/effects/border-beam.md): Haz de luz que recorre el borde de lo que envuelve (tarjeta, panel, botón): un anillo enmascarado gira un degradado cónico con transform.
 - [Confetti](https://zuccadev-labs.github.io/zuix/components/effects/confetti.md): Confeti de celebración: una ráfaga de papel (rectángulos y círculos con giro, gravedad y vaivén) en un lienzo fijo encima de la página, con los colores de gráfico de la marca.
 - [Glow](https://zuccadev-labs.github.io/zuix/components/effects/glow.md): Brillo que sigue al puntero sobre el borde, la superficie o ambos de lo que envuelve (spotlight de cristal).
+- [ParticleRing](https://zuccadev-labs.github.io/zuix/components/effects/particle-ring.md): Corona de partículas que gira alrededor de una cifra, para una medición o una grabación en curso.
 - [TextEffect](https://zuccadev-labs.github.io/zuix/components/effects/text-effect.md): Efectos de texto: aparición por palabras o letras (subiendo o desenfocada, al montarse o al entrar en pantalla), degradado con tokens de texto (fijo o en movimiento) y brillo que pasa (shimmer).
 - [Wallpaper](https://zuccadev-labs.github.io/zuix/components/effects/wallpaper.md): Fondo de pantalla: una escena animada (patrón con semilla sobre el lienzo, con dos resplandores esmeralda) detrás de un cristal esmeralda, con el contenido encima.
 

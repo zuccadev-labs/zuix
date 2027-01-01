@@ -142,7 +142,7 @@ se señala con su número de línea. El del sitio de zuix:
     "path": "../docs",
     "areas": [{ "id": "users", "label": "Uso", "icon": "book", "description": "Qué es cada paquete y cómo se usa." }]
   },
-  "pages": { "components": true, "icons": true, "tokens": true, "loaders": true, "effects": true, "carousels": true },
+  "pages": { "components": true, "icons": true, "tokens": true, "loaders": true, "effects": true, "carousels": true, "dashboards": true },
   "home": { "eyebrow": "Suite de UI/UX de código abierto", "title": "Un estándar.", "emphasis": "Cualquier marca.", "suite": true },
   "llms": { "append": "llms.append.md" },
   "search": { "enabled": true, "languages": ["es", "en"] },
@@ -155,8 +155,8 @@ se señala con su número de línea. El del sitio de zuix:
 Las rutas (`docs.path`, `static`, `outDir`, `llms.append`, las hojas locales de `fonts`) son relativas al
 archivo de configuración. La tabla de campos está en [Documentar con zudocs](../agents/03-documentacion.md).
 
-`pages` activa las páginas de catálogo de la suite (`components`, `icons`, `tokens`, `loaders`, `effects` y
-`carousels`). Están desactivadas por
+`pages` activa las páginas de catálogo de la suite (`components`, `icons`, `tokens`, `loaders`, `effects`,
+`carousels` y `dashboards`). Están desactivadas por
 defecto: un proyecto que solo documenta no las declara y el sitio no las genera. `home.suite` hace lo
 mismo con las cifras y el carrusel de la portada. Sin `home`, la portada muestra el nombre, la frase y
 las áreas.
@@ -350,7 +350,7 @@ mal escrito no rompe el build: la página muestra el error de Mermaid en su luga
 | [Componentes](/components) | Índice con tarjetas por categoría y buscador, y una página por componente de `zui` y `zout` (`/components/<grupo>/<componente>`), generada desde los manifiestos. Opcional: `pages.components` |
 | [Iconos](/icons) | Buscador de `zicon` por forma o concepto. Opcional: `pages.icons` |
 | [Tokens](/tokens) | Tokens de la marca activa, en vivo. Opcional: `pages.tokens` |
-| [Cargadores](/loaders), [Efectos](/effects), [Carruseles](/carousels) | Galerías en vivo. Opcionales: `pages.loaders`, `pages.effects` y `pages.carousels` |
+| [Cargadores](/loaders), [Efectos](/effects), [Carruseles](/carousels), [Paneles](/dashboards) | Galerías en vivo. Opcionales: `pages.loaders`, `pages.effects`, `pages.carousels` y `pages.dashboards` |
 | Buscador | Índice local de toda la documentación |
 | `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` | Generados en cada build |
 | Metadatos para buscadores | Título y descripción de cada página (recortada a 160 caracteres), canónica, `og:*`, JSON-LD `WebSite` (y `SoftwareSourceCode`, si hay `repository`) en la portada y `BreadcrumbList` donde hay migas, y `noindex` en la búsqueda y el 404. Ver [SEO con zuix](./18-seo.md#un-sitio-de-documentación-con-zudocs) |
