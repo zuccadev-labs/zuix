@@ -7,6 +7,7 @@ import {
   Button,
   Combobox,
   Field,
+  FileUpload,
   IconButton,
   Input,
   SegmentedControl,
@@ -36,6 +37,7 @@ import {
   type Location,
   type PageNode,
 } from "@zuccadev-labs/zuix-zui/editor";
+import { IMAGES, MAX_IMAGE_MB } from "../media";
 import { copyOf, fieldsOf, isObject, listItems, newItem, objectOf, plainSchema, titleOfItem } from "./data";
 import { SLOTS, blockOf, catalog, emptyZones, textFields, titleOf } from "./model";
 import { DATA_LABELS, PROP_LABELS, VALUE_LABELS } from "./names";
@@ -127,22 +129,71 @@ function JsonControl({ value, onCommit }: { value: JsonValue | undefined; onComm
   );
 }
 
+const IMAGE_TYPES = Object.keys(IMAGES).join(",");
+
 /** Las imágenes de la carpeta pública del proyecto. Se piden una vez por panel: el agente puede haber dejado otra. */
-function MediaControl({ value, onCommit }: { value: string; onCommit: (value: string) => void }) {
+function MediaControl({ label, value, onCommit }: { label: string; value: string; onCommit: (value: string) => void }) {
   const [files, setFiles] = useState<string[] | null>([]);
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState("");
+  // Al elegir otro bloque el panel se va: una subida que termina después deja el archivo, pero no toca la página.
+  const alive = useRef(true);
+  // Mientras sube se puede cambiar otro campo: se confirma sobre lo último, no sobre lo que había al empezar.
+  const commit = useRef(onCommit);
+  commit.current = onCommit;
+  const [uploaded, setUploaded] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `uploaded` vuelve a pedir la lista tras subir una.
   useEffect(() => {
-    let alive = true;
+    alive.current = true;
     fetch("/api/media")
       .then((response) => response.json())
-      .then((found: { files: string[] | null }) => alive && setFiles(found.files))
+      .then((found: { files: string[] | null }) => alive.current && setFiles(found.files))
       .catch(() => {});
     return () => {
-      alive = false;
+      alive.current = false;
     };
-  }, []);
+  }, [uploaded]);
+  const upload = async ([file]: File[]) => {
+    if (!file) return;
+    setError("");
+    setUploading(true);
+    try {
+      const response = await fetch(`/api/media?name=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
+      const result = (await response.json()) as { path?: string; message?: string };
+      if (!result.path) throw new Error(result.message);
+      if (!alive.current) return;
+      commit.current(result.path);
+      setUploaded((count) => count + 1);
+    } catch (reason) {
+      setError(`No se pudo subir ${file.name}: ${(reason as Error).message}`);
+    } finally {
+      setUploading(false);
+    }
+  };
   return (
-    <>
-      <TextControl value={value} placeholder="/img/foto.jpg o https://…" onCommit={onCommit} />
+    <div className="ze-image">
+      <Field label={label}>
+        <TextControl value={value} placeholder="/img/foto.jpg o https://…" onCommit={onCommit} />
+      </Field>
+      {files ? (
+        <FileUpload
+          accept={IMAGE_TYPES}
+          maxSize={MAX_IMAGE_MB * 1024 * 1024}
+          icon="photo"
+          disabled={uploading}
+          label={uploading ? "Subiendo…" : "Subir una imagen"}
+          hint={`Elígela o suéltala aquí. Hasta ${MAX_IMAGE_MB} MB`}
+          onFiles={(chosen) => void upload(chosen)}
+          onReject={([file]) => setError(`${file?.name} no es una imagen admitida o pesa más de ${MAX_IMAGE_MB} MB`)}
+        />
+      ) : (
+        <p className="ze-note">Para subir y elegir aquí las imágenes del proyecto, abre el editor con --public y su carpeta.</p>
+      )}
+      {error ? (
+        <p className="ze-note" role="alert">
+          {error}
+        </p>
+      ) : null}
       {files?.length ? (
         <ul className="ze-media" aria-label="Imágenes del proyecto">
           {files.map((file) => (
@@ -153,10 +204,8 @@ function MediaControl({ value, onCommit }: { value: string; onCommit: (value: st
             </li>
           ))}
         </ul>
-      ) : files === null ? (
-        <p className="ze-note">Para elegir aquí las imágenes del proyecto, abre el editor con --public y su carpeta.</p>
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -326,11 +375,7 @@ function Control({
       </Field>
     );
   if (kind === "image" && !schema.readOnly)
-    return (
-      <Field label={label}>
-        <MediaControl value={(value as string) ?? ""} onCommit={(next) => onCommit(next || null)} />
-      </Field>
-    );
+    return <MediaControl label={label} value={(value as string) ?? ""} onCommit={(next) => onCommit(next || null)} />;
   const number = kind === "number" || schema.type === "number" || schema.type === "integer";
   return (
     <Field label={label}>

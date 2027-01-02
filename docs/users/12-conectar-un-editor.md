@@ -477,7 +477,7 @@ pnpm edit:page ../my-app/home.json --brand ../my-app/acme.brand.json --public ..
 
 Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
 se crea con el primer cambio si no existía. `--brand` abre tu archivo de marca para editarlo, `--css` añade una hoja tuya, `--public`
-permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
+permite elegir las imágenes de esa carpeta y subir otras (quedan en su `img/`), y `--port` fija el puerto.
 
 - **Sobre la página.** Se arrastran bloques desde el panel, se mueven por la página y el texto se escribe con doble clic.
   Al final de la página, un botón añade columnas vacías y otro, secciones ya montadas. Cada bloque tiene sus pestañas de

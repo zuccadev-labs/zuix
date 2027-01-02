@@ -12,7 +12,7 @@ It prints a local address to open in the browser. A page that does not exist yet
 
 | Command | What it does |
 |---|---|
-| `zuix-editor <page.json> [--css <sheet.css>]… [--public <folder>] [--brand <brand.json>] [--port <n>]` | Opens the editor. `--css` adds a sheet of yours to the page; `--brand` opens your brand file to edit it; `--public` lets you pick the images in that folder |
+| `zuix-editor <page.json> [--css <sheet.css>]… [--public <folder>] [--brand <brand.json>] [--port <n>]` | Opens the editor. `--css` adds a sheet of yours to the page; `--brand` opens your brand file to edit it; `--public` lets you upload images to that folder and pick them |
 | `zuix-editor check <page.json> [--json]` | Validates the page. Exits with 1 if it has errors |
 | `zuix-editor blocks [Type]` | Lists the blocks, or prints one as JSON: props, slots, nesting rules and presets |
 | `zuix-editor templates [id]` | Lists the ready-made sections, or prints one as a JSON node |
@@ -67,7 +67,8 @@ the contrast is right.
 ## Images
 
 With `--public`, the editor lists the images in that folder and writes their path from the site root (`/img/photo.jpg`), the
-same one they will have once published. Hidden files and symbolic links are skipped, and nothing but images is served.
+same one they will have once published. Uploading (up to 20 MB) saves the file in `img/` inside it, with a name that is safe in a
+URL; it never overwrites another image. Your agent can drop files in the folder too. Hidden files and symbolic links are skipped, and nothing but images is served.
 
 ## Use the page
 
