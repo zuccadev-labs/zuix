@@ -1,7 +1,7 @@
 // Editor de páginas (editor/) de punta a punta, con su comando y un archivo de verdad: lo que hace la persona llega al
 // archivo, lo que escribe el agente llega al lienzo, y si coinciden nadie pierde nada sin decidirlo.
 import { spawn, spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -24,6 +24,8 @@ export default async function ({ page, test, ok }) {
   const dir = mkdtempSync(join(tmpdir(), "zuix-page-"));
   const file = join(dir, "page.json");
   const brandFile = join(dir, "acme.brand.json");
+  const publicDir = join(dir, "public");
+  mkdirSync(publicDir);
   const write = (body) => writeFileSync(file, JSON.stringify({ ...PAGE, body }, null, 2));
   const read = () => JSON.parse(readFileSync(file, "utf8")).body;
   const until = async (what, check) => {
@@ -42,7 +44,7 @@ export default async function ({ page, test, ok }) {
   write(PAGE.body);
 
   const built = spawnSync(process.execPath, [join(root, "editor/build.mjs")], { encoding: "utf8" });
-  const server = spawn(process.execPath, [join(root, "editor/dist/cli.mjs"), file, "--brand", brandFile]);
+  const server = spawn(process.execPath, [join(root, "editor/dist/cli.mjs"), file, "--brand", brandFile, "--public", publicDir]);
   const editor = await page
     .context()
     .browser()
@@ -784,6 +786,50 @@ export default async function ({ page, test, ok }) {
         view().evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--z-accent").trim().toLowerCase() === "#2563eb"),
       );
       await editor.getByRole("button", { name: "Volver a editar" }).click();
+    });
+
+    await test("editor de páginas: una imagen se sube desde el panel, se elige sola y se ve en la página", async () => {
+      write([{ id: "photo", type: "Image", props: { src: "", alt: "Team" } }]);
+      await until("la imagen en el lienzo", () => node("photo").count());
+      await editor
+        .getByRole("treeitem", { name: /Imagen/ })
+        .first()
+        .click();
+      const input = editor.locator('.ze-image input[type="file"]');
+      await input.setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("x") });
+      await editor.getByRole("alert").getByText("notes.txt no es una imagen admitida").waitFor();
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30"><rect width="40" height="30"/></svg>';
+      await input.setInputFiles({ name: "Our Team.svg", mimeType: "image/svg+xml", buffer: Buffer.from(svg) });
+      await until("la ruta en el archivo", () => read()[0].props.src === "/img/our-team.svg");
+      ok(existsSync(join(publicDir, "img/our-team.svg")), "el archivo no está en la carpeta pública");
+      await until("la imagen pintada", () => node("photo").evaluate((el) => el.naturalWidth === 40));
+      await editor.locator('.ze-media button[aria-pressed="true"][title="/img/our-team.svg"]').waitFor();
+      ok((await editor.getByRole("alert").getByText("notes.txt").count()) === 0, "el aviso anterior sigue a la vista");
+      write(PAGE.body);
+      await until("la página del principio", () => node("cta").isVisible());
+    });
+
+    await test("editor de páginas: un bloque se renombra y se oculta, y sigue en la estructura y en el archivo", async () => {
+      await editor.getByRole("treeitem", { name: /Botón/ }).focus();
+      await editor.keyboard.press("F2");
+      const field = editor.getByRole("textbox", { name: "Nombre del bloque" });
+      await field.fill("Main action");
+      await field.press("Enter");
+      await until("el nombre en el archivo", () => read()[1].name === "Main action");
+      const row = editor.getByRole("treeitem", { name: "Main action" });
+      await row.click({ button: "right" });
+      await editor.getByRole("menuitem", { name: "Ocultar de la página" }).click();
+      await until("oculto en el archivo", () => read()[1].hidden === true);
+      await until("fuera de la página", async () => (await node("cta").count()) === 0);
+      await row.getByRole("img", { name: "Oculto" }).waitFor();
+      await row.click();
+      await editor.getByRole("tab", { name: "Avanzado" }).click();
+      await editor.getByRole("switch", { name: "Sale en la página" }).click();
+      await until("otra vez en la página", () => node("cta").isVisible());
+      await until("sin `hidden` en el archivo", () => !("hidden" in read()[1]));
+      await editor.getByRole("textbox", { name: "Nombre", exact: true }).fill("");
+      await until("sin nombre", () => !("name" in read()[1]));
+      await editor.getByRole("tab", { name: "Contenido" }).click();
     });
 
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {

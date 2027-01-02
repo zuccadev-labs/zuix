@@ -35,7 +35,7 @@ import {
   type RenderPart,
   unfoldPreset,
 } from "./render";
-import { CHILDREN, slotOf } from "./tree";
+import { CHILDREN, slotOf, visibleNodes } from "./tree";
 import { type ElementNode, type PageDocument, type PageNode, isText } from "./types";
 import { type AdaptiveSpec, variantProp } from "./adaptive";
 
@@ -200,7 +200,7 @@ function adaptiveProps(node: { type: string; adaptive?: AdaptiveSpec }, props: R
 /** El documento como un elemento de React (un fragmento con los bloques del cuerpo). */
 export function toReact(doc: PageDocument, o: ReactOptions = {}): ReactElement {
   const blocks = registry([...BUILTIN_BLOCKS, ...(o.blocks ?? [])]);
-  return createElement(Fragment, null, ...nodes(doc.body, blocks, { lang: doc.lang, ...o }));
+  return createElement(Fragment, null, ...nodes(visibleNodes(doc.body), blocks, { lang: doc.lang, ...o }));
 }
 
 function nodes(list: readonly PageNode[], blocks: Map<string, BlockSpec>, o: ReactOptions): ReactNode[] {

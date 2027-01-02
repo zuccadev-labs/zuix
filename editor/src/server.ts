@@ -1,28 +1,21 @@
 // Servidor local del editor. Solo escucha en 127.0.0.1 y solo atiende a su propia página: el nombre del host se
 // comprueba (un dominio ajeno que resuelva a 127.0.0.1 no entra) y para escribir hace falta el origen del editor.
-import { createReadStream, readdirSync, readFileSync, realpathSync, unwatchFile, watchFile } from "node:fs";
+import { createReadStream, mkdirSync, readdirSync, readFileSync, realpathSync, unwatchFile, watchFile, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { basename, extname, join, sep } from "node:path";
 import type { BrandFile, PageDocument } from "@zuccadev-labs/zuix-zui/editor";
 import { fontsOf, readBrand, saveBrand } from "./brand-file";
+import { IMAGES, MAX_IMAGE_MB } from "./media";
 import { readPage, savePage } from "./page-file";
 
-const MAX_BODY = 8 * 1024 * 1024;
+const MB = 1024 * 1024;
+const MAX_PAGE_MB = 8;
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".woff2": "font/woff2",
-};
-const IMAGES: Record<string, string> = {
-  ".avif": "image/avif",
-  ".gif": "image/gif",
-  ".jpeg": "image/jpeg",
-  ".jpg": "image/jpeg",
-  ".png": "image/png",
-  ".svg": "image/svg+xml",
-  ".webp": "image/webp",
 };
 const MAX_IMAGES = 300;
 const EDITOR_CSP =
@@ -70,16 +63,48 @@ function imageAt(root: string, pathname: string): string | null {
   }
 }
 
-async function body(request: IncomingMessage): Promise<string> {
+/**
+ * Guarda una imagen en `img/` de la carpeta pública y devuelve su ruta desde la raíz del sitio, o null si no es una imagen.
+ * Nunca escribe encima de otra: con el mismo contenido se queda la que hay, y si no, se numera.
+ */
+function addImage(root: string, name: string, data: Buffer): string | null {
+  const ext = extname(name).toLowerCase();
+  if (!Object.hasOwn(IMAGES, ext) || !data.length) return null;
+  const folder = join(root, "img");
+  mkdirSync(folder, { recursive: true });
+  if (!realpathSync(folder).startsWith(realpathSync(root) + sep)) throw new Error("la carpeta img es un enlace a otro sitio");
+  // Solo letras, números y guiones: la ruta vale igual en la dirección, en el archivo y en cualquier disco.
+  const slug = basename(name, extname(name))
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .slice(0, 80)
+    .replace(/^-|-$/g, "");
+  for (let n = 1; ; n++) {
+    const file = `${slug || "imagen"}${n > 1 ? `-${n}` : ""}${ext}`;
+    try {
+      writeFileSync(join(folder, file), data, { flag: "wx" });
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      const there = imageAt(root, `/img/${file}`);
+      if (!there || !readFileSync(there).equals(data)) continue;
+    }
+    return `/img/${file}`;
+  }
+}
+
+async function bytes(request: IncomingMessage, mb: number): Promise<Buffer> {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of request as AsyncIterable<Buffer>) {
     size += chunk.length;
-    if (size > MAX_BODY) throw new Error("la página pesa más de 8 MB");
+    if (size > mb * MB) throw new Error(`pesa más de ${mb} MB`);
     chunks.push(chunk);
   }
-  return Buffer.concat(chunks).toString("utf8");
+  return Buffer.concat(chunks);
 }
+const body = async (request: IncomingMessage) => (await bytes(request, MAX_PAGE_MB)).toString("utf8");
 
 export async function serve({
   file,
@@ -118,7 +143,7 @@ export async function serve({
     if (host !== `127.0.0.1:${own}` && host !== `localhost:${own}`) return json(response, 403, { message: "host no admitido" });
     response.setHeader("x-content-type-options", "nosniff");
     response.setHeader("referrer-policy", "no-referrer");
-    const { pathname } = new URL(request.url ?? "/", `http://${host}`);
+    const { pathname, searchParams } = new URL(request.url ?? "/", `http://${host}`);
 
     if (pathname === "/api/page" && request.method === "GET") return json(response, 200, { name: basename(file), ...readPage(file) });
     if (pathname === "/api/page" && request.method === "PUT") {
@@ -152,6 +177,12 @@ export async function serve({
     }
     if (pathname === "/api/media" && request.method === "GET")
       return json(response, 200, { files: publicDir ? images(publicDir).map(encodeURI).sort() : null });
+    if (pathname === "/api/media" && request.method === "POST") {
+      if (request.headers.origin !== `http://${host}`) return json(response, 403, { message: "origen no admitido" });
+      if (!publicDir) return json(response, 404, { message: "el editor se abrió sin carpeta pública" });
+      const path = addImage(publicDir, searchParams.get("name") ?? "", await bytes(request, MAX_IMAGE_MB));
+      return path ? json(response, 201, { path }) : json(response, 415, { message: "no es una imagen admitida" });
+    }
     if (pathname === "/api/events" && request.method === "GET") {
       response.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-store" });
       response.write(": listo\n\n");

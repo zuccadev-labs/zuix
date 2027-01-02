@@ -35,7 +35,15 @@ export interface EditorMessages {
   insert: { node: PageNode; at: Location };
   move: { id: string; at: Location };
   remove: { id: string };
-  update: { id: string; props?: Record<string, JsonValue | null>; style?: Record<string, string | null>; text?: string };
+  /** `null` quita. `name` y `hidden` son del nodo: cómo se llama en la estructura y si sale en la página. */
+  update: {
+    id: string;
+    props?: Record<string, JsonValue | null>;
+    style?: Record<string, string | null>;
+    text?: string;
+    name?: string | null;
+    hidden?: boolean | null;
+  };
   select: { id: string | null };
   hover: { id: string | null };
   undo: Record<string, never>;

@@ -2,7 +2,18 @@
 // añadir del final. Solo mira el documento y avisa de los gestos; quien cambia la página es el editor.
 import { iconElement } from "@zuccadev-labs/zuix-zicon/dom";
 import { closeDrawers, setPanelOpen } from "@zuccadev-labs/zuix-zout/dom";
-import { type Canvas, CHILDREN, isText, findNode, locate, nodeIdAt, pathTo, slotOf, slotsOf } from "@zuccadev-labs/zuix-zui/editor";
+import {
+  type Canvas,
+  CHILDREN,
+  isText,
+  findNode,
+  locate,
+  nodeIdAt,
+  pathTo,
+  slotOf,
+  slotsOf,
+  visibleNodes,
+} from "@zuccadev-labs/zuix-zui/editor";
 import { type FromCanvas, showBrand, type ToCanvas, unwrap, wrap } from "./chrome-messages";
 import { blockOf, type Box, catalog, type Drop, dropTarget, staysPut, titleOf } from "./model";
 
@@ -238,8 +249,10 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
 
   /** Marca los contenedores vacíos para que se vean y se pueda soltar en ellos. */
   const markEmpty = () => {
+    // Un contenedor con todo oculto se ve vacío.
+    const shown = { ...canvas.document, body: visibleNodes(canvas.document.body) };
     for (const el of container.querySelectorAll<HTMLElement>("[data-z-node]")) {
-      const node = findNode(canvas.document, nodeAt(el) ?? "");
+      const node = findNode(shown, nodeAt(el) ?? "");
       const rule = node && !isText(node) ? blockOf(node.type)?.children : undefined;
       // Una sección lleva su título en un hueco y lo que se llena es su cuerpo.
       const body = partOf(el, BODY) ?? (el.matches(".z-tabs__panel") ? el : null);
@@ -253,7 +266,7 @@ export function createChrome(canvas: Canvas, container: HTMLElement): void {
     }
     const image = container.querySelectorAll<HTMLImageElement>("img[data-z-node]");
     for (const el of image) el.toggleAttribute("data-ze-empty", !el.getAttribute("src"));
-    document.documentElement.toggleAttribute("data-ze-blank", !canvas.document.body.length);
+    document.documentElement.toggleAttribute("data-ze-blank", !shown.body.length);
     schedule();
   };
 

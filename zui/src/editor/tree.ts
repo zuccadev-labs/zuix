@@ -255,6 +255,33 @@ export function updateAdaptive(
   });
 }
 
+/** Cambia el nombre de un nodo o lo oculta: `name` vacío o `null` lo quita, y `hidden: false` lo vuelve a mostrar. */
+export function updateNode(doc: PageDocument, id: string, patch: { name?: string | null; hidden?: boolean | null }): PageDocument {
+  return editNode(doc, id, ({ name: oldName, hidden: wasHidden, id: own, type, ...rest }) => {
+    const name = patch.name === undefined ? oldName : patch.name?.trim();
+    const hidden = patch.hidden === undefined ? wasHidden : patch.hidden;
+    return { id: own, type, ...(name ? { name } : {}), ...(hidden ? { hidden } : {}), ...rest };
+  });
+}
+
+/** Los nodos que salen en la página: sin los ocultos, a cualquier profundidad. */
+export function visibleNodes(list: readonly PageNode[]): PageNode[] {
+  return mapTree(list, (node) => {
+    if (isText(node)) return node;
+    const shown = (kids: PageNode[]) => (kids.some(isHidden) ? kids.filter((kid) => !isHidden(kid)) : kids);
+    const children = node.children && shown(node.children);
+    const slots = Object.entries(node.slots ?? {});
+    const changed = slots.some(([, kids]) => shown(kids) !== kids);
+    if (children === node.children && !changed) return node;
+    return {
+      ...node,
+      ...(children ? { children } : {}),
+      ...(changed ? { slots: Object.fromEntries(slots.map(([name, kids]) => [name, shown(kids)])) } : {}),
+    };
+  }).filter((node) => !isHidden(node));
+}
+const isHidden = (node: PageNode) => !isText(node) && node.hidden === true;
+
 /** Cambia el texto de un nodo `#text`. */
 export function updateText(doc: PageDocument, id: string, text: string): PageDocument {
   let hit = false;

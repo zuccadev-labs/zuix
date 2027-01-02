@@ -13,7 +13,7 @@ React: React solo entra por `@zuccadev-labs/zuix-zui/editor/react`.
 |---|---|---|
 | Catálogo | `@zuccadev-labs/zuix-zui/editor/catalog.json` (`@zuccadev-labs/zuix/editor/catalog` como módulo) | Todos los componentes y layouts de zui y zout, más los bloques propios del conector, con sus props como JSON Schema, huecos, reglas de anidado, presets, eventos y accesibilidad. También los tokens editables y el contraste |
 | Esquemas | `/editor/catalog.schema.json`, `/editor/document.schema.json` | JSON Schema 2020-12 del catálogo y del documento |
-| Documento | El JSON que guarda el editor | Árbol de nodos con `id`, `type`, `props`, `children`, `slots`, `style` (solo tokens) y `adaptive` |
+| Documento | El JSON que guarda el editor | Árbol de nodos con `id`, `type`, `props`, `children`, `slots`, `style` (solo tokens), `adaptive`, `name` y `hidden` |
 | Salidas | `toHTML`, `toTrustedHTML`, `renderToDOM`, `toReact` | El marcado de `html.json`, el mismo en el DOM con comportamiento, y elementos de React |
 | Puente | `createCanvas` (dentro del iframe), `connectCanvas` (en el editor) | Protocolo sobre `postMessage` con un `MessagePort` |
 | Marca | `createBrandEditor` | Leer y escribir tokens con su tipo y rango, aplicarlos en vivo, medir el contraste y exportar el archivo de marca |
@@ -273,11 +273,15 @@ Además de los componentes, una página necesita títulos, párrafos e imágenes
   en `slots`.
 - `style` solo admite nombres de token, por propiedad: `padding`, `margin`, `gap` (`space-*`), `background`
   (superficies), `color` (tokens de texto), `radius`, `maxWidth` y `textAlign`. Sale como `var(--z-…)`.
+- `name` es el nombre que da al bloque quien edita, hasta 80 caracteres; no sale en la página. Con `hidden: true` el bloque sigue
+  en el documento, pero no sale en `toHTML`, `renderToDOM` ni `toReact`, tampoco lo que lleva dentro. Un texto (`#text`) no los
+  admite. Una versión de zuix anterior a estos campos rechaza el documento que los use. Para ocultarlo solo en un tamaño de
+  pantalla, `adaptive`.
 - Un bloque `preset` lleva `preset` con el id del preset y no lleva props. Una ficha de datos también lo admite, para que
   las páginas ya guardadas sigan valiendo: el preset pone las props de partida y las del nodo las cambian. Al
   editarla, el puente guarda la ficha entera y quita `preset`. Para hacerlo tú, `detachPreset(doc, id, props)`.
 - Las operaciones (`insertNode`, `moveNode`, `removeNode`, `updateProps`, `updateStyle`, `updateText`,
-  `updateAdaptive`) son inmutables: comparten los nodos que no cambian, así que un historial de deshacer guarda
+  `updateAdaptive`, `updateNode` para `name` y `hidden`) son inmutables: comparten los nodos que no cambian, así que un historial de deshacer guarda
   instantáneas sin copiar el árbol.
 
 ### Validar
@@ -421,7 +425,7 @@ petición y espera la respuesta con su `replyTo`; un `error` la rechaza con su `
 | `load` | `{ document }` (se migra si es anterior) | `changed` |
 | `insert`, `move` | `{ node, at }`, `{ id, at }` con `at = { parent, slot?, index }` | `changed` |
 | `remove` | `{ id }` | `changed` |
-| `update` | `{ id, props?, style?, text? }` (`null` quita) | `changed` |
+| `update` | `{ id, props?, style?, text?, name?, hidden? }` (`null` quita) | `changed` |
 | `adapt` | `{ id, sizeClass, patch: { order?, hidden?, area?, span?, variant?, props? } }` | `changed` |
 | `select`, `hover` | `{ id }` o `{ id: null }` | `selected`, `hovered` |
 | `undo`, `redo` | `{}` | `changed` o `error` |
@@ -477,7 +481,7 @@ pnpm edit:page ../my-app/home.json --brand ../my-app/acme.brand.json --public ..
 
 Imprime una dirección local que se abre en el navegador del mismo equipo. La página se guarda sola en ese archivo, que
 se crea con el primer cambio si no existía. `--brand` abre tu archivo de marca para editarlo, `--css` añade una hoja tuya, `--public`
-permite elegir las imágenes de esa carpeta y `--port` fija el puerto.
+permite elegir las imágenes de esa carpeta y subir otras (quedan en su `img/`), y `--port` fija el puerto.
 
 - **Sobre la página.** Se arrastran bloques desde el panel, se mueven por la página y el texto se escribe con doble clic.
   Al final de la página, un botón añade columnas vacías y otro, secciones ya montadas. Cada bloque tiene sus pestañas de

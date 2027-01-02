@@ -257,6 +257,36 @@ describe("servidor del editor", () => {
     }
   });
 
+  it("sube imágenes a img/ sin escribir encima de otra ni salir de la carpeta", async () => {
+    const root = mkdtempSync(join(tmpdir(), "zuix-subida-"));
+    mkdirSync(join(root, "public"));
+    mkdirSync(join(root, "fuera"));
+    const own = await serve({ file, assets: root, publicDir: join(root, "public") });
+    const post = async (name: string, data: string | Uint8Array<ArrayBuffer>, origin = own.url.slice(0, -1), url = own.url) => {
+      const response = await fetch(`${url}api/media?name=${encodeURIComponent(name)}`, { method: "POST", headers: { origin }, body: data });
+      return [response.status, ((await response.json()) as { path?: string }).path];
+    };
+    try {
+      assert.deepEqual(await post("Foto de Año Nuevo.PNG", "a"), [201, "/img/foto-de-ano-nuevo.png"]);
+      assert.deepEqual(await post("Foto de Año Nuevo.PNG", "a"), [201, "/img/foto-de-ano-nuevo.png"], "la misma no se repite");
+      assert.deepEqual(await post("foto de ano nuevo.png", "b"), [201, "/img/foto-de-ano-nuevo-2.png"]);
+      assert.equal(readFileSync(join(root, "public/img/foto-de-ano-nuevo.png"), "utf8"), "a");
+      assert.deepEqual(await post("../../fuera/x.png", "c"), [201, "/img/x.png"]);
+      assert.deepEqual(await post("写真.webp", "d"), [201, "/img/imagen.webp"]);
+      for (const name of ["page.html", "sin-extension", ".png", ""]) assert.deepEqual(await post(name, "x"), [415, undefined], name);
+      assert.deepEqual(await post("vacia.png", ""), [415, undefined]);
+      assert.deepEqual(await post("x.png", "x", "https://example.com"), [403, undefined]);
+      assert.deepEqual(await post("x.png", "x", app.url.slice(0, -1), app.url), [404, undefined], "sin carpeta pública");
+      rmSync(join(root, "public/img"), { recursive: true });
+      symlinkSync(join(root, "fuera"), join(root, "public/img"));
+      assert.deepEqual(await post("x.png", "x"), [500, undefined]);
+      assert.deepEqual(readdirSync(join(root, "fuera")), []);
+    } finally {
+      await own.close();
+      rmSync(root, { recursive: true });
+    }
+  });
+
   it("solo sirve sus páginas, con política de seguridad", async () => {
     assert.match((await fetch(app.url)).headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
     for (const path of ["cli.mjs", "servida.json", "..%2fservida.json", "nada.js"]) {

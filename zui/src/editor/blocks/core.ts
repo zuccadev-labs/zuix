@@ -67,7 +67,7 @@ export const CORE_BLOCKS: BlockSpec[] = [
     package: "core",
     group: "media",
     title: "Image",
-    description: "Imagen. Sin texto alternativo vacío solo si es decorativa.",
+    description: "Imagen. Lleva texto alternativo; se deja vacío solo si es decorativa.",
     icon: "photo",
     categories: INLINE,
     props: {

@@ -29,6 +29,8 @@ type LooseNode =
   | {
       id?: string;
       type?: string;
+      name?: string;
+      hidden?: boolean;
       props?: Record<string, JsonValue>;
       children?: LooseNode[];
       slots?: Record<string, LooseNode[]>;
@@ -60,6 +62,8 @@ function node(n: LooseNode, nextId: () => string): PageNode {
   if (n.type === "#text") return { id: n.id ?? nextId(), type: "#text", text: n.text ?? "" };
   if (typeof n.type !== "string") throw new Error(`nodo sin tipo: ${JSON.stringify(n).slice(0, 80)}`);
   const out: ElementNode = { id: n.id ?? nextId(), type: n.type };
+  if (n.name) out.name = n.name;
+  if (n.hidden) out.hidden = true;
   if (n.props && Object.keys(n.props).length) out.props = n.props;
   if (n.children?.length) out.children = n.children.map((c) => node(c, nextId));
   if (n.slots && Object.keys(n.slots).length)

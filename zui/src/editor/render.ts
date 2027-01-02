@@ -22,7 +22,7 @@ import type {
   StyleSpec,
 } from "./types";
 import { isText } from "./types";
-import { slotOf, withNewIds } from "./tree";
+import { slotOf, visibleNodes, withNewIds } from "./tree";
 import { adaptiveAttributes } from "./adaptive";
 
 /** Lo que un bloque y las piezas que lleva dentro saben el uno del otro. */
@@ -344,7 +344,7 @@ export function treeHTML(node: Out): string {
  */
 export function toHTML(doc: PageDocument, o: HtmlOptions & { builtins?: readonly BlockSpec[] } = {}): string {
   const blocks = registry([...(o.builtins ?? []), ...(o.blocks ?? [])]);
-  return toTrees(doc.body, blocks, { lang: doc.lang, ...o })
+  return toTrees(visibleNodes(doc.body), blocks, { lang: doc.lang, ...o })
     .map(treeHTML)
     .join("\n");
 }

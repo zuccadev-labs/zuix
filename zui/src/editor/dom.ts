@@ -7,6 +7,7 @@ import { hydrate as hydrateAll, init as initAll } from "../dom/index";
 import { fragment } from "../dom/shared";
 import { BUILTIN_BLOCKS } from "./blocks";
 import { type HtmlOptions, type RawHtml, registry, toTrees } from "./render";
+import { visibleNodes } from "./tree";
 import type { PageDocument } from "./types";
 
 /** Prepara el comportamiento del marcado nuevo dentro de `root`. */
@@ -80,7 +81,7 @@ function build(node: VNode | RawHtml, doc: Document, ids: boolean, ns = ""): Nod
 export function toDOM(doc: PageDocument, owner: Document, o: HtmlOptions = {}): DocumentFragment {
   const blocks = registry([...BUILTIN_BLOCKS, ...(o.blocks ?? [])]);
   const frag = owner.createDocumentFragment();
-  for (const tree of toTrees(doc.body, blocks, { lang: doc.lang, ...o })) {
+  for (const tree of toTrees(visibleNodes(doc.body), blocks, { lang: doc.lang, ...o })) {
     const built = build(tree as VNode | RawHtml, owner, Boolean(o.ids));
     if (built) frag.append(built);
   }

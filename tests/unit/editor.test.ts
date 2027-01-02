@@ -44,12 +44,14 @@ import {
   textOf,
   toHTML,
   toTrustedHTML,
+  updateNode,
   updateProps,
   updateStyle,
   updateText,
   validateDocument,
   validateSchema,
   versionOf,
+  visibleNodes,
   walk,
   withNewIds,
 } from "../../zui/src/editor/index.ts";
@@ -920,5 +922,48 @@ describe("adaptativo", () => {
     d = updateAdaptive(d, "m", "compact", { area: null });
     assert.equal((findNode(d, "m") as ElementNode).adaptive, undefined);
     assert.throws(() => updateAdaptive(d, "m", "huge" as SizeClass, {}), /clase de tamaño/);
+  });
+});
+
+describe("nombre y visibilidad de un bloque", () => {
+  const page = doc([
+    { id: "s", type: "Section", name: "Pricing", children: [{ id: "h", type: "Heading", hidden: true, children: [t("ht", "Soon")] }] },
+    { id: "c", type: "Callout", slots: { title: [t("ct", "Tip")] }, children: [t("cb", "Body")] },
+    { id: "p", type: "Paragraph", hidden: true, children: [t("pt", "Draft")] },
+  ]);
+
+  test("lo oculto no sale en ninguna salida, y el nombre tampoco", () => {
+    const bare = doc([{ id: "s", type: "Section", children: [] }, page.body[1] as PageNode]);
+    assert.deepEqual(codes(page), []);
+    assert.equal(toHTML(page, { catalog }), toHTML(bare, { catalog }));
+    assert.equal(renderToStaticMarkup(toReact(page, { catalog })), renderToStaticMarkup(toReact(bare, { catalog })));
+    assert.doesNotMatch(toHTML(page, { catalog, ids: true }), /Pricing|Soon|Draft|hidden/);
+    assert.equal(visibleNodes(bare.body)[1], bare.body[1], "sin nada oculto se comparten los nodos");
+  });
+
+  test("updateNode pone y quita los dos campos, sin dejar rastro", () => {
+    const named = updateNode(page, "c", { name: " Note ", hidden: true });
+    assert.deepEqual(Object.keys(findNode(named, "c") as ElementNode).slice(0, 4), ["id", "type", "name", "hidden"]);
+    assert.equal((findNode(named, "c") as ElementNode).name, "Note");
+    assert.equal((findNode(updateNode(named, "c", { hidden: false }), "c") as ElementNode).name, "Note");
+    assert.deepEqual(findNode(updateNode(named, "c", { name: "", hidden: false }), "c"), page.body[1]);
+    assert.throws(() => updateNode(page, "ct", { hidden: true }), /nodo de texto/);
+  });
+
+  test("la validación mira lo que se ve: un título oculto no cuenta, y un hueco obligatorio oculto falta", () => {
+    const h1 = (id: string, hidden?: boolean): PageNode => ({
+      id,
+      type: "Heading",
+      ...(hidden ? { hidden } : {}),
+      props: { level: 1 },
+      children: [t(`${id}t`, "Title")],
+    });
+    const warnings = (body: PageNode[]) => validateDocument(doc(body), catalog).warnings.map((w) => w.code);
+    assert.deepEqual(warnings([h1("a"), h1("b")]), ["a11y.multiple-h1"]);
+    assert.deepEqual(warnings([h1("a"), h1("b", true)]), []);
+    const field = (hidden: boolean) =>
+      doc([{ id: "b", type: "Button", children: [{ id: "x", type: "Icon", hidden, props: { name: "check", label: "Save" } }] }]);
+    assert.ok(codes(field(true)).includes("a11y.name"));
+    assert.ok(codes(doc([{ ...(page.body[1] as ElementNode), name: "" }])).includes("document.shape"));
   });
 });
