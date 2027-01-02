@@ -20,7 +20,7 @@ export default async function ({ page: main, test, ok }) {
   const contract = read("zui/html.json").components;
   const page = await main.context().browser().newPage();
   try {
-    await page.clock.install({ time: new Date("2026-11-19T09:42:00Z") });
+    await page.clock.setFixedTime(new Date("2026-11-19T09:42:00Z"));
     await page.route("**/_test/widgets.js", (route) => route.fulfill({ contentType: "text/javascript", body: bundle.outputFiles[0].text }));
     await page.route("**/_test/widgets.html", (route) =>
       route.fulfill({ contentType: "text/html", body: "<!doctype html><html lang=en><body></body></html>" }),
