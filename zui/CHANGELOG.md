@@ -5,6 +5,10 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Corregido
+
+- Conector del editor: la descripción del bloque `Image` explica bien cuándo se deja vacío el texto alternativo.
+
 ## [0.6.8] - 2027-01-01
 
 ### Añadido
