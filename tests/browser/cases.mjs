@@ -3713,9 +3713,10 @@ export const cases = [
       await expectText(page, t("agenda-log"), "Release review: 2026-11-20T16:00 → 2026-11-20T17:00");
       // Redimensionar desde el asa: 30 min más.
       const moved = `${root} .z-agenda__view .z-event[data-key="release-review-2026-11-19-15-00"]`;
-      // Lejos del borde del contenedor: cerca de él, el arrastre desplaza solo (y alarga más).
-      await page.locator(moved).evaluate((el) => el.scrollIntoView({ block: "center" }));
+      // Lejos del borde del contenedor: cerca de él, el arrastre desplaza solo (y alarga más). Se centra después de
+      // `hover`, que si reintenta vuelve a desplazar y puede dejar el evento pegado al borde.
       await page.hover(moved);
+      await page.locator(moved).evaluate((el) => el.scrollIntoView({ block: "center" }));
       // WebKit puede seguir colocando la vista tras scrollIntoView: se mide cuando la caja está quieta.
       const box = await stableBox(page, moved);
       await drag(
