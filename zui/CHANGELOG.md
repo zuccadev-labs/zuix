@@ -5,6 +5,13 @@ versión en toda la suite ([Versionado](https://github.com/zuccadev-labs/zuix/bl
 
 ## [Sin publicar]
 
+### Añadido
+
+- Conector de editores: cada bloque de una página admite `name`, un nombre para encontrarlo que no sale en la página, y `hidden`,
+  que lo deja en el documento sin sacarlo en `toHTML`, `renderToDOM` ni `toReact`. Se cambian con el mensaje `update` o con
+  `updateNode`; `visibleNodes` da los nodos que salen. Las páginas guardadas siguen valiendo. Una versión anterior rechaza una
+  página que use estos campos.
+
 ### Corregido
 
 - Conector del editor: la descripción del bloque `Image` explica bien cuándo se deja vacío el texto alternativo.

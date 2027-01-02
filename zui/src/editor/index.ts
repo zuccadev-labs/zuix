@@ -30,9 +30,11 @@ export {
   slotsOf,
   textOf,
   updateAdaptive,
+  updateNode,
   updateProps,
   updateStyle,
   updateText,
+  visibleNodes,
   walk,
   withNewIds,
 } from "./tree";

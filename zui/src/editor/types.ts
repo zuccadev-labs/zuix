@@ -252,6 +252,10 @@ export interface TextNode {
 export interface ElementNode {
   id: string;
   type: string;
+  /** Nombre que le da quien edita, para encontrarlo en la estructura. No sale en la página. */
+  name?: string;
+  /** Está en el documento, pero no sale en la página ni en ninguna de sus salidas. */
+  hidden?: boolean;
   props?: Record<string, JsonValue>;
   children?: PageNode[];
   slots?: Record<string, PageNode[]>;

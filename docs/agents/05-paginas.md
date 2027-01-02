@@ -26,7 +26,10 @@ este repositorio y tú editas el mismo archivo. No hay servidor MCP: trabajas co
 8. **«Este bloque» es el elegido en el editor.** Si la persona dice «este» o «el seleccionado», ejecuta `selection` antes
    de preguntar cuál es.
 9. **Una sección entera sale de `templates`.** Copia el nodo y dale `id` nuevos. Sus bloques son todos editables.
-10. **Termina con `check`.** Con un código de salida distinto de 0, la página no está lista.
+10. **Un bloque con `name` se llama así para la persona.** Si te pide «la cabecera de precios», búscalo por `name` antes que por
+   su texto, y no lo cambies. Con `"hidden": true` está en el archivo pero no sale en la página: no lo borres por no verlo, y
+   no lo muestres si no te lo piden.
+11. **Termina con `check`.** Con un código de salida distinto de 0, la página no está lista.
 
 ## Patrones
 

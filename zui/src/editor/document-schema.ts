@@ -55,6 +55,8 @@ export const DOCUMENT_JSON_SCHEMA: JsonSchema = {
       properties: {
         id: { $ref: "#/$defs/id" },
         type: { type: "string", pattern: "^[A-Z][A-Za-z0-9]*$" },
+        name: { type: "string", minLength: 1, maxLength: 80 },
+        hidden: { type: "boolean" },
         props: { type: "object", propertyNames: { pattern: "^[A-Za-z][A-Za-z0-9]*$" } },
         children: { $ref: "#/$defs/nodes" },
         slots: { type: "object", propertyNames: { pattern: "^[a-z][A-Za-z0-9]*$" }, additionalProperties: { $ref: "#/$defs/nodes" } },

@@ -520,6 +520,13 @@ body {
 .ze-note[role="alert"] {
   color: var(--z-danger-text);
 }
+.ze-off {
+  color: var(--z-fg-muted);
+}
+.ze-off svg {
+  margin-inline-end: var(--z-space-2);
+  vertical-align: middle;
+}
 .ze-image {
   display: grid;
   gap: var(--z-space-2);

@@ -20,6 +20,7 @@ import {
   SegmentedControl,
   ToastProvider,
   Tree,
+  type TreeNode,
   useToast,
 } from "@zuccadev-labs/zuix-zui";
 import {
@@ -82,6 +83,20 @@ const structureOf = (doc: PageDocument, parent: string, slot: string) => {
   const node = findNode(doc, parent);
   return node && slotOf(node, slot);
 };
+/** Las filas de la estructura: lo que no sale en la página lleva su marca. */
+const rows = (nodes: StructureNode[]): TreeNode[] =>
+  nodes.map(({ hidden, label, children, ...node }) => ({
+    ...node,
+    label: hidden ? (
+      <span className="ze-off">
+        <Icon name="eye-slash" size={14} label="Oculto" />
+        {label}
+      </span>
+    ) : (
+      label
+    ),
+    ...(children ? { children: rows(children) } : {}),
+  }));
 const idsOf = (nodes: StructureNode[]): string[] => nodes.flatMap((n) => (n.children ? [n.id, ...idsOf(n.children)] : []));
 
 type PanelView = "elements" | "block" | "page" | "brand" | "history";
@@ -111,6 +126,7 @@ const SHORTCUTS: [string, string][] = [
   ["Ctrl V", "Pegar"],
   ["Ctrl Shift V", "Pegar solo el estilo"],
   ["Ctrl D", "Duplicar"],
+  ["F2", "Cambiar el nombre, en Estructura"],
   ["Delete", "Borrar"],
   ["Esc", "Quitar la selección"],
   ["Ctrl E", "Buscar un bloque o una acción"],
@@ -353,15 +369,26 @@ function Editor() {
   /** Pide un cambio al lienzo; si no lo admite (un bloque que no puede ir ahí), se dice por qué. */
   const send = useCallback<Send>(
     async (type, payload) => {
-      const p = payload as { id?: string; node?: PageNode; props?: object; style?: object; sizeClass?: string; patch?: object };
+      const p = payload as {
+        id?: string;
+        node?: PageNode;
+        props?: object;
+        style?: object;
+        sizeClass?: string;
+        patch?: object;
+        name?: string | null;
+        hidden?: boolean;
+      };
       const node = p.node ?? (p.id ? findNode(doc, p.id) : null);
       // Un texto suelto se nombra por el bloque que lo lleva.
       const owner = node && isText(node) ? findNode(doc, locate(doc, node.id)?.parent ?? "") : node;
       if (LABELS[type])
         action.current = {
-          label: `${owner ? titleOf(owner.type) : "Página"}: ${LABELS[type].toLowerCase()}`,
+          label: `${owner ? titleOf(owner.type) : "Página"}: ${
+            p.hidden !== undefined ? (p.hidden ? "ocultado" : "mostrado") : p.name !== undefined ? "renombrado" : LABELS[type].toLowerCase()
+          }`,
           ...(type === "update" || type === "adapt"
-            ? { key: [type, p.id, p.sizeClass, Object.keys({ ...p.props, ...p.style, ...p.patch })].join(":") }
+            ? { key: [type, p.id, p.sizeClass, p.hidden, Object.keys({ ...p.props, ...p.style, ...p.patch })].join(":") }
             : {}),
         };
       try {
@@ -632,6 +659,7 @@ function Editor() {
     const parent = at?.parent ?? null;
     const siblings = at ? (parent === null ? doc.body : (structureOf(doc, parent, at.slot) ?? [])) : [];
     const styled = target && !isText(target) && target.style;
+    const off = Boolean(target && !isText(target) && target.hidden);
     return [
       { id: "edit", label: `Editar ${titleOf(target?.type ?? "").toLowerCase()}`, icon: "pencil", onSelect: () => show("block") },
       { type: "separator" },
@@ -645,6 +673,12 @@ function Editor() {
         shortcut: "Ctrl Shift V",
         disabled: !clipboard.current || isText(clipboard.current),
         onSelect: () => pasteStyle(id),
+      },
+      {
+        id: "hidden",
+        label: off ? "Mostrar en la página" : "Ocultar de la página",
+        icon: off ? "eye" : "eye-slash",
+        onSelect: () => void send("update", { id, hidden: !off }),
       },
       { id: "reference", label: "Copiar referencia para el agente", icon: "sparkles", onSelect: () => void copyReference(id) },
       { id: "reset-style", label: "Quitar el estilo", icon: "arrow-uturn-up-left", disabled: !styled, onSelect: () => setStyle(id, {}) },
@@ -915,11 +949,16 @@ function Editor() {
                 >
                   <Tree
                     label="Estructura de la página"
-                    nodes={tree}
+                    nodes={rows(tree)}
                     selected={selected}
                     onSelect={reveal}
                     expanded={expanded}
                     onExpandedChange={(ids) => setCollapsed(idsOf(tree).filter((id) => !ids.includes(id)))}
+                    renamable
+                    renameLabel="Nombre del bloque"
+                    onRename={(id, next) => {
+                      if (next !== flat(tree).find((n) => n.id === id)?.label) void send("update", { id, name: next.slice(0, 80) });
+                    }}
                     draggable
                     onMove={(drop) => {
                       const at = dropLocation(doc, drop.target, drop.position);

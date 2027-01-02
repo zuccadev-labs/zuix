@@ -48,6 +48,7 @@ import {
   slotOf,
   updateAdaptive,
   patchEntries,
+  updateNode,
   updateProps,
   updateStyle,
   updateText,
@@ -316,8 +317,11 @@ export function createCanvas(o: CanvasOptions): Canvas {
     else for (const el of o.container.querySelectorAll<HTMLElement>("[data-z-node]")) visit(el.getAttribute("data-z-node") as string);
     for (const c of containers) {
       const kids = (c.parent === null ? document.body : slotOf(findNode(document, c.parent) ?? { id: "", type: "#text", text: "" }, c.slot))
-        .map((n) => (isText(n) ? null : view.elementOf(n.id)))
-        .filter((e): e is HTMLElement => e !== null);
+        // Con su posición en el documento: un hermano oculto no se ve, pero cuenta.
+        .flatMap((n, index) => {
+          const el = isText(n) ? null : view.elementOf(n.id);
+          return el ? [{ el, index }] : [];
+        });
       const box = rectOf(c.el);
       if (!kids.length) {
         out.push({
@@ -329,14 +333,14 @@ export function createCanvas(o: CanvasOptions): Canvas {
         });
         continue;
       }
-      const rects = kids.map(rectOf);
+      const rects = kids.map((kid) => rectOf(kid.el));
       const row =
         rects.length > 1 && Math.abs((rects[1] as DOMRectLike).y - (rects[0] as DOMRectLike).y) < (rects[0] as DOMRectLike).height / 2;
       for (const [i, r] of rects.entries())
         out.push({
           parent: c.parent,
           slot: c.slot,
-          index: i,
+          index: (kids[i] as (typeof kids)[number]).index,
           orientation: row ? "vertical" : "horizontal",
           rect: row ? { x: r.x, y: r.y, width: 0, height: r.height } : { x: r.x, y: r.y, width: r.width, height: 0 },
         });
@@ -344,7 +348,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
       out.push({
         parent: c.parent,
         slot: c.slot,
-        index: rects.length,
+        index: (kids[kids.length - 1] as (typeof kids)[number]).index + 1,
         orientation: row ? "vertical" : "horizontal",
         rect: row
           ? { x: last.x + last.width, y: last.y, width: 0, height: last.height }
@@ -382,7 +386,7 @@ export function createCanvas(o: CanvasOptions): Canvas {
         case "remove":
           return commit(removeNode(document, msg.payload.id), "remove", reply);
         case "update": {
-          const { id, props, style, text } = msg.payload;
+          const { id, props, style, text, name, hidden } = msg.payload;
           let next = document;
           const node = findNode(document, id);
           // Una ficha que parte de un preset pasa a llevar todas sus props al editarla: así también se pueden quitar.
@@ -397,11 +401,12 @@ export function createCanvas(o: CanvasOptions): Canvas {
           if (style)
             next = updateStyle(next, id, Object.fromEntries(Object.entries(style).map(([k, v]) => [k, v === null ? undefined : v])));
           if (text !== undefined) next = updateText(next, id, String(text));
+          if (name !== undefined || hidden !== undefined) next = updateNode(next, id, { name, hidden });
           const key = `update:${id}:${Object.keys(props ?? {})
             .sort()
             .join(",")}:${Object.keys(style ?? {})
             .sort()
-            .join(",")}:${text !== undefined}`;
+            .join(",")}:${text !== undefined}:${name !== undefined}:${hidden !== undefined}`;
           return commit(next, "update", reply, key);
         }
         case "select":

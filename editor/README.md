@@ -28,6 +28,8 @@ After the first `pnpm edit:page`, the command is `node <this repository>/editor/
 | Add a section | `+` below the page for empty columns, the folder for ready-made sections |
 | Change text | Double-click it. `Enter` keeps the change, `Esc` cancels |
 | Move a block | Drag it on the page or in Structure, or use Move before and Move after in its menu |
+| Rename a block | Press `F2` or double-click it in Structure. The name helps you and your agent find it; it is not on the page |
+| Hide a block | Use Hide from the page in its menu. It stays in the file and in Structure, but not on the page or in the HTML |
 | Duplicate, delete or select its container | Use the bar that floats over the selected block |
 | Change a block | Select it and use the Content, Style and Advanced tabs |
 | Adjust one screen size | Pick the size in the top bar; the Advanced tab then has a section for that size |

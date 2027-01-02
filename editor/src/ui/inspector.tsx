@@ -29,6 +29,7 @@ import {
   type JsonValue,
   locate,
   type PageDocument,
+  pathTo,
   resolveAdaptive,
   resolveTemplate,
   type SizeClass,
@@ -75,12 +76,14 @@ function TextControl({
   multiline,
   type,
   placeholder,
+  maxLength,
 }: {
   value: string;
   onCommit: (value: string) => void;
   multiline?: boolean;
   type?: "number" | "url";
   placeholder?: string;
+  maxLength?: number;
 }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   const [draft, setDraft] = useState(value);
@@ -92,6 +95,7 @@ function TextControl({
     size: "sm" as const,
     value: draft,
     placeholder,
+    maxLength,
     onBlur: () => setDraft(value),
     onChange: (event: { target: { value: string } }) => {
       setDraft(event.target.value);
@@ -703,6 +707,7 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
     const fresh = piece && freshNode(piece);
     if (fresh) void send("insert", { node: withNewIds(fresh, nextId), at: { parent: id, index: node.children?.length ?? 0 } });
   };
+  const inHidden = (pathTo(doc, id) ?? []).slice(0, -1).some((parent) => (findNode(doc, parent) as ElementNode).hidden);
   const zones = fixed ? [] : emptyZones(node);
   const addZone = async (slot: string) => {
     const zone = zones.find((z) => z.slot === slot);
@@ -792,8 +797,25 @@ export function Inspector({ doc, id, tab, onTab, sizeClass, sizeLabel, colors, s
             <Accordion
               type="multiple"
               headingLevel={3}
-              defaultValue={["space", "adaptive"]}
+              defaultValue={["block", "space", "adaptive"]}
               items={[
+                group(
+                  "block",
+                  "Bloque",
+                  <div className="ze-fields">
+                    <Field label="Nombre" hint="Para encontrarlo en Estructura. No sale en la página.">
+                      <TextControl
+                        value={node.name ?? ""}
+                        maxLength={80}
+                        onCommit={(name) => void send("update", { id, name: name || null })}
+                      />
+                    </Field>
+                    <Switch checked={!node.hidden} onCheckedChange={(shown) => void send("update", { id, hidden: !shown })}>
+                      Sale en la página
+                    </Switch>
+                    {inHidden ? <p className="ze-note">Ahora no se ve: está dentro de un bloque oculto.</p> : null}
+                  </div>,
+                ),
                 group("space", "Espacio", styles("margin", "marginBlock", "marginInline", "padding", "paddingBlock", "paddingInline")),
                 group(
                   "adaptive",

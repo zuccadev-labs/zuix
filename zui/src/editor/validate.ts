@@ -14,7 +14,7 @@ import {
 } from "./adaptive";
 import { BUILTIN_BLOCKS, WIDGET_BLOCKS } from "./blocks";
 import { accepts, presetHtml, presetProps, registry, unfoldPreset } from "./render";
-import { CHILDREN, mapTree, slotsOf, textOf, walk } from "./tree";
+import { CHILDREN, mapTree, slotOf, slotsOf, textOf, visibleNodes, walk } from "./tree";
 import { type Catalog, type CatalogBlock, DOCUMENT_SCHEMA_VERSION, type JsonSchema, type PageNode, isText } from "./types";
 
 const BLOCKS = registry(BUILTIN_BLOCKS);
@@ -176,7 +176,7 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
     // El ejemplo entero, con su marcado: no hay nada que mirar dentro.
     const fixed = presetHtml(node, catalog) !== undefined;
     for (const [slot, r] of Object.entries(block.slots)) {
-      if (!fixed && r.required && !(node.slots?.[slot]?.length ?? 0))
+      if (!fixed && r.required && !visibleNodes(node.slots?.[slot] ?? []).length)
         add("nesting.required", `${name(node, path)}: falta «${slot}»`, where);
     }
 
@@ -278,18 +278,25 @@ export function validateDocument(doc: unknown, catalog: Catalog, o: ValidateOpti
     for (const rule of fixed ? [] : block.a11y) {
       if (rule.rule === "name") {
         const named =
-          rule.props.some((p) => typeof node.props?.[p] === "string" && String(node.props[p]).trim()) || (rule.text && textOf(node).trim());
+          rule.props.some((p) => typeof node.props?.[p] === "string" && String(node.props[p]).trim()) ||
+          (rule.text && visibleNodes(slotOf(node)).map(textOf).join("").trim());
         if (!named) add("a11y.name", `${name(node, path)}: ${rule.message}`, where);
       } else if (rule.rule === "alt") {
         if (typeof node.props?.[rule.prop] !== "string") add("a11y.alt", `${name(node, path)}: ${rule.message}`, where);
       } else if (rule.rule === "required-text") {
         const list = rule.slot === CHILDREN ? node.children : node.slots?.[rule.slot];
-        if (!(list ?? []).map(textOf).join("").trim()) add("a11y.text", `${name(node, path)}: ${rule.message}`, where);
+        if (
+          !visibleNodes(list ?? [])
+            .map(textOf)
+            .join("")
+            .trim()
+        )
+          add("a11y.text", `${name(node, path)}: ${rule.message}`, where);
       }
     }
   });
 
-  headings(page.body, (code, message, node, path) =>
+  headings(visibleNodes(page.body), (code, message, node, path) =>
     add(code, message, { nodeId: node.id, path, pointer: pointers.get(node.id) }, "warning"),
   );
   return finish(issues);

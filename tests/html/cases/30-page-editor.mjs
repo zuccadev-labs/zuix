@@ -809,6 +809,29 @@ export default async function ({ page, test, ok }) {
       await until("la página del principio", () => node("cta").isVisible());
     });
 
+    await test("editor de páginas: un bloque se renombra y se oculta, y sigue en la estructura y en el archivo", async () => {
+      await editor.getByRole("treeitem", { name: /Botón/ }).focus();
+      await editor.keyboard.press("F2");
+      const field = editor.getByRole("textbox", { name: "Nombre del bloque" });
+      await field.fill("Main action");
+      await field.press("Enter");
+      await until("el nombre en el archivo", () => read()[1].name === "Main action");
+      const row = editor.getByRole("treeitem", { name: "Main action" });
+      await row.click({ button: "right" });
+      await editor.getByRole("menuitem", { name: "Ocultar de la página" }).click();
+      await until("oculto en el archivo", () => read()[1].hidden === true);
+      await until("fuera de la página", async () => (await node("cta").count()) === 0);
+      await row.getByRole("img", { name: "Oculto" }).waitFor();
+      await row.click();
+      await editor.getByRole("tab", { name: "Avanzado" }).click();
+      await editor.getByRole("switch", { name: "Sale en la página" }).click();
+      await until("otra vez en la página", () => node("cta").isVisible());
+      await until("sin `hidden` en el archivo", () => !("hidden" in read()[1]));
+      await editor.getByRole("textbox", { name: "Nombre", exact: true }).fill("");
+      await until("sin nombre", () => !("name" in read()[1]));
+      await editor.getByRole("tab", { name: "Contenido" }).click();
+    });
+
     await test("editor de páginas: sin fallos de accesibilidad ni errores", async () => {
       const audit = async (where) => {
         await editor.evaluate(axe);

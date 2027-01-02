@@ -139,6 +139,8 @@ export interface StructureNode {
   id: string;
   label: string;
   icon?: IconName;
+  /** No sale en la página: está oculto él o algo que lo contiene. */
+  hidden?: boolean;
   children?: StructureNode[];
 }
 
@@ -201,9 +203,9 @@ export const SLOTS: Record<string, string> = {
 
 /**
  * El árbol de la estructura: los bloques, con el comienzo de su texto para distinguirlos y el hueco en que están si no es
- * el de los hijos. Los textos no son filas aparte: se editan en su bloque.
+ * el de los hijos. Con nombre propio, solo el nombre. Los textos no son filas aparte: se editan en su bloque.
  */
-export function structure(list: readonly PageNode[], slot: string = CHILDREN): StructureNode[] {
+export function structure(list: readonly PageNode[], slot: string = CHILDREN, within = false): StructureNode[] {
   const prefix = slot === CHILDREN ? "" : `${SLOTS[slot] ?? slot}: `;
   return list.flatMap((node) => {
     if (isText(node)) return [];
@@ -215,15 +217,17 @@ export function structure(list: readonly PageNode[], slot: string = CHILDREN): S
     // Una entrada de menú lleva su texto en `label`.
     const name = blockOf(node.type)?.props.required?.includes("label") ? node.props?.label : undefined;
     const shown = text && isText(text) ? text.text.trim() : typeof name === "string" ? name : "";
-    const children = slots.flatMap(([name, kids]) => structure(kids, name));
+    const hidden = within || node.hidden === true;
+    const children = slots.flatMap(([name, kids]) => structure(kids, name, hidden));
     const own = titleOf(node.type);
     // «Barra lateral: Barra lateral» no dice más que «Barra lateral».
     const label = prefix === `${own}: ` ? own : prefix + own;
     return [
       {
         id: node.id,
-        label: shown ? `${label} «${short(shown)}»` : label,
+        label: node.name ?? (shown ? `${label} «${short(shown)}»` : label),
         icon: iconOf(node.type),
+        ...(hidden ? { hidden } : {}),
         ...(children.length ? { children } : {}),
       },
     ];
